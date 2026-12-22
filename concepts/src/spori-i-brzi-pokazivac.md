@@ -127,6 +127,8 @@ druga faza | [3]:glava 2 0 -4 2 (7):susret
 posle 1 koraka | 3 {2}:oba 0 -4 2 7
 ```
 
+Ni lista nije potrebna. Kad su brojevi u nizu ispravna mesta u njemu, `i -> nums[i]` je lanac, a na ponovljen broj vode dva mesta, pa je on ulaz u krug ([Find the Duplicate Number](problem:0287#flojd)).
+
 Isto važi za svaki niz u kome svaka vrednost vodi na tačno jednu sledeću. Ovde je to `x -> (x * x + 1) % 255`, od 3:
 
 ```rust

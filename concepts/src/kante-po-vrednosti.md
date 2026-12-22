@@ -71,6 +71,7 @@ Jedan prolaz za lo i hi, jedan za raspoređivanje, jedan kroz kante: O(n + broj 
 
 - Najveći razmak u nizu brojeva bez uređivanja: [Maximum Gap](problem:0164#kante).
 - Da li među poslednjih k brojeva ima neki sličan: [Contains Duplicate III](problem:0220#kante). Kanta je široka t + 1, pa su brojevi iz iste kante sigurno dovoljno blizu, a osim nje se gledaju samo dve susedne. Kante se ne drže u nizu nego u mapi, jer ih ima mnogo, a popunjenih malo.
+- Odgovor koji ne može da pređe n: [H-Index](problem:0274#brojanje) ima n + 1 kantu, a sve vrednosti od n naviše idu u poslednju.
 - Histogram: broj vrednosti po rasponu, na primer koliko zahteva je trajalo 0–10 ms, 10–20 ms...
 - Mreža za blizinu u prostoru: tačke se razvrstaju u kvadrate, pa se susedi traže samo u susednim kvadratima.
 - Bucket sort, kad su vrednosti ravnomerno rasute.

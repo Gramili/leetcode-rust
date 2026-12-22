@@ -2,7 +2,7 @@
 title: Chunked reading
 serbian: Čitanje u delovima
 summary: Izvor daje podatke u komadima svoje veličine, a program iz njih sastavlja tačno onoliko koliko mu treba, i čuva ostatak za sledeći put.
-related: simulacija, copy-from-slice, niz, vecdeque, impl-fn, impl-i-metode, extend
+related: simulacija, copy-from-slice, niz, vecdeque, impl-fn, impl-i-metode, extend, prefiks-duzine
 ---
 ## Čemu služi
 

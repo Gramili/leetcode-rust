@@ -1,0 +1,5 @@
+[package]
+name = "mem_hash_map_layout"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

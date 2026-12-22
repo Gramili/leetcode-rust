@@ -2,7 +2,7 @@
 title: Canonical form
 serbian: Kanonski oblik
 summary: Od svih jednakovrednih zapisa izaberi jedan stalan, pa se poređenje svodi na običnu jednakost.
-related: hashmap, sortiranje, prebrojavanje, hes-tabela, grupisanje-uzastopnih, entry, preskakanje-duplikata
+related: hashmap, sortiranje, prebrojavanje, hes-tabela, grupisanje-uzastopnih, entry, preskakanje-duplikata, bijekcija
 ---
 ## Ideja
 

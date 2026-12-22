@@ -2,7 +2,7 @@
 title: Grid traversal
 serbian: Kretanje po mreži
 summary: Zadaci u kojima se ide sa polja na susedno polje tabele: koliko ima puteva, koji je najjeftiniji, dokle se stiže.
-related: matrica, dinamicko-programiranje, jedan-red-tabele, binomni-koeficijenti, dajkstrin-algoritam, pretraga-u-sirinu, vracanje-unazad, pretraga-u-dubinu, preplitanje
+related: matrica, dinamicko-programiranje, jedan-red-tabele, binomni-koeficijenti, dajkstrin-algoritam, pretraga-u-sirinu, vracanje-unazad, pretraga-u-dubinu, preplitanje, pretraga-iz-vise-izvora
 ---
 ## O čemu je reč
 
@@ -78,6 +78,7 @@ Nekad nije zatvoreno polje, nego pojedinačan **korak**. U zadatku [Interleaving
 Čim se sme i nazad, redosled „red po red“ više ne važi: gornji sused može da zavisi od donjeg. Petlja bi čitala polja koja nisu gotova. Tada se bira drugačije:
 
 - **Svaki korak vredi isto:** [pretraga u širinu](pojam:pretraga-u-sirinu).
+- **Traži se udaljenost do najbližeg od više mesta:** [pretraga iz više izvora](pojam:pretraga-iz-vise-izvora), kao u zadatku [Walls and Gates](problem:0286#sva_vrata).
 - **Polja imaju cene koje nisu negativne:** [Dajkstrin algoritam](pojam:dajkstrin-algoritam).
 - **Traži se samo šta je povezano**, ili koliko ima odvojenih delova: [popunjavanje oblasti](pojam:popunjavanje-oblasti), kao u zadatku [Number of Islands](problem:0200#poplava).
 - **Traže se svi putevi, ili put bez ponavljanja polja:** [vraćanje unazad](pojam:vracanje-unazad). Broj takvih puteva raste eksponencijalno.

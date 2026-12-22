@@ -1,0 +1,24 @@
+{
+  "mixed": [
+    {"n": 1, "brute_force": 10.6, "two_counters": 2.6, "matrix_power": 2.6, "last_group": 2.1, "two_numbers": 2.9},
+    {"n": 2, "brute_force": 26.6, "two_counters": 3.4, "matrix_power": 3.4, "last_group": 3.1, "two_numbers": 3.9},
+    {"n": 5, "brute_force": 143.0, "two_counters": 7.6, "matrix_power": 10.1, "last_group": 7.5, "two_numbers": 9.2},
+    {"n": 10, "brute_force": 1526.4, "two_counters": 9.3, "matrix_power": 13.2, "last_group": 10.2, "two_numbers": 12.3},
+    {"n": 15, "brute_force": 13551.6, "two_counters": 12.0, "matrix_power": 14.9, "last_group": 11.1, "two_numbers": 12.4},
+    {"n": 20, "brute_force": 133932.0, "two_counters": 12.9, "matrix_power": 16.8, "last_group": 13.1, "two_numbers": 15.9},
+    {"n": 25, "brute_force": 1362268.5, "two_counters": 17.7, "matrix_power": 17.4, "last_group": 17.9, "two_numbers": 16.2},
+    {"n": 30, "brute_force": null, "two_counters": 20.3, "matrix_power": 18.2, "last_group": 19.6, "two_numbers": 16.2},
+    {"n": 43, "brute_force": null, "two_counters": 31.3, "matrix_power": 20.6, "last_group": 30.3, "two_numbers": 20.1}
+  ],
+  "same": [
+    {"n": 1, "brute_force": 10.6, "two_counters": 2.6, "matrix_power": 2.6, "last_group": 2.1, "two_numbers": 2.9},
+    {"n": 2, "brute_force": 26.3, "two_counters": 3.4, "matrix_power": 3.4, "last_group": 3.1, "two_numbers": 3.9},
+    {"n": 5, "brute_force": 179.6, "two_counters": 5.5, "matrix_power": 8.1, "last_group": 5.1, "two_numbers": 9.3},
+    {"n": 10, "brute_force": 2265.5, "two_counters": 6.0, "matrix_power": 11.3, "last_group": 5.2, "two_numbers": 12.5},
+    {"n": 15, "brute_force": 25567.4, "two_counters": 12.1, "matrix_power": 12.8, "last_group": 11.2, "two_numbers": 12.4},
+    {"n": 20, "brute_force": 283389.0, "two_counters": 13.5, "matrix_power": 15.1, "last_group": 12.1, "two_numbers": 16.2},
+    {"n": 25, "brute_force": 3143149.6, "two_counters": 14.0, "matrix_power": 13.9, "last_group": 20.8, "two_numbers": 16.2},
+    {"n": 30, "brute_force": null, "two_counters": 24.1, "matrix_power": 16.3, "last_group": 21.2, "two_numbers": 16.2},
+    {"n": 43, "brute_force": null, "two_counters": 31.6, "matrix_power": 18.5, "last_group": 28.5, "two_numbers": 20.1}
+  ]
+}

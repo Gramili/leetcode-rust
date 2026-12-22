@@ -5,7 +5,7 @@
 //! Stanje je bilo šta što ume `Hash + Eq + Clone`; `next` daje susede.
 //! Stanja se čuvaju jednom, u nizu, a mapa vodi stanje na redni broj.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::hash::Hash;
 
 /// Pretraga u širinu: jedan najkraći put (sa početkom i ciljem), ili `None`.
@@ -183,6 +183,38 @@ where
     paths
 }
 
+/// Za svako dostižno stanje `(udaljenost, redni broj najbližeg izvora)`.
+/// Svi izvori ulaze u red pre prvog koraka, pa jedna pretraga zameni po
+/// jednu od svakog izvora. Kod iste udaljenosti bira se jedan od najbližih.
+/// `next` ide **od izvora ka mestu**; to je važno kad veze imaju smer.
+pub fn distance_to_nearest<S, I>(
+    sources: impl IntoIterator<Item = S>,
+    mut next: impl FnMut(&S) -> I,
+) -> HashMap<S, (u32, usize)>
+where
+    S: Hash + Eq + Clone,
+    I: IntoIterator<Item = S>,
+{
+    let mut nearest = HashMap::new();
+    let mut queue = VecDeque::new();
+    for (i, source) in sources.into_iter().enumerate() {
+        // Isti izvor naveden dvaput zadržava prvi redni broj.
+        if !nearest.contains_key(&source) {
+            nearest.insert(source.clone(), (0, i));
+            queue.push_back((source, 0, i));
+        }
+    }
+    while let Some((at, steps, source)) = queue.pop_front() {
+        for state in next(&at) {
+            if !nearest.contains_key(&state) {
+                nearest.insert(state.clone(), (steps + 1, source));
+                queue.push_back((state, steps + 1, source));
+            }
+        }
+    }
+    nearest
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -260,6 +292,20 @@ mod tests {
                 assert_eq!((path[0], *path.last().unwrap()), ((0, 0), goal));
                 for pair in path.windows(2) {
                     assert!(next(&pair[0]).contains(&pair[1]));
+                }
+            }
+            // Udaljenost do najbližeg izvora: najmanja od posebnih pretraga.
+            let sources = [(0, 0), goal, (0, 0), (size / 2, size / 2)];
+            let near = distance_to_nearest(sources, next);
+            for row in 0..size {
+                for col in 0..size {
+                    let steps = |from| shortest_path(from, &(row, col), next).map(|p| p.len() - 1);
+                    let slow = sources.iter().filter_map(|&s| steps(s)).min();
+                    let fast = near.get(&(row, col));
+                    assert_eq!(fast.map(|f| f.0 as usize), slow);
+                    if let Some(&(d, i)) = fast {
+                        assert_eq!(steps(sources[i]), Some(d as usize));
+                    }
                 }
             }
             let distinct: HashSet<_> = all.iter().collect();

@@ -1,0 +1,26 @@
+{
+  "walls": [
+    {"n": 10, "from_rooms": 11870.1, "from_gates": 2985.6, "sweeps": 1935.5, "all_gates": 992.8},
+    {"n": 30, "from_rooms": 305981.5, "from_gates": 49223.9, "sweeps": 25023.8, "all_gates": 7881.3},
+    {"n": 100, "from_rooms": 11184002.2, "from_gates": 1168101.9, "sweeps": 580581.3, "all_gates": 90591.5},
+    {"n": 250, "from_rooms": 178454971.5, "from_gates": 12820522.5, "sweeps": 4512714.0, "all_gates": 594646.2}
+  ],
+  "open": [
+    {"n": 10, "from_rooms": 11363.8, "from_gates": 4269.6, "sweeps": 1073.6, "all_gates": 1172.6},
+    {"n": 30, "from_rooms": 300292.3, "from_gates": 50057.5, "sweeps": 9519.7, "all_gates": 8603.2},
+    {"n": 100, "from_rooms": 11473321.4, "from_gates": 804513.3, "sweeps": 92113.0, "all_gates": 79857.3},
+    {"n": 250, "from_rooms": 175468739.5, "from_gates": 7219176.0, "sweeps": 558790.4, "all_gates": 450938.1}
+  ],
+  "one": [
+    {"n": 10, "from_rooms": 62797.9, "from_gates": 1186.3, "sweeps": 914.1, "all_gates": 754.6},
+    {"n": 30, "from_rooms": 4444038.9, "from_gates": 7405.3, "sweeps": 8054.5, "all_gates": 5170.0},
+    {"n": 100, "from_rooms": 408365162.0, "from_gates": 75186.5, "sweeps": 89700.8, "all_gates": 51540.4},
+    {"n": 250, "from_rooms": null, "from_gates": 469858.6, "sweeps": 555420.8, "all_gates": 324026.8}
+  ],
+  "corridor": [
+    {"n": 10, "from_rooms": 16782.1, "from_gates": 3221.5, "sweeps": 1204.6, "all_gates": 478.5},
+    {"n": 30, "from_rooms": 565984.2, "from_gates": 212049.0, "sweeps": 20650.4, "all_gates": 3268.2},
+    {"n": 100, "from_rooms": 46626627.0, "from_gates": 23760521.0, "sweeps": 526231.5, "all_gates": 34459.0},
+    {"n": 250, "from_rooms": 1793139079.0, "from_gates": 918919195.0, "sweeps": 7509038.0, "all_gates": 216956.4}
+  ]
+}

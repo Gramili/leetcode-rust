@@ -1,0 +1,5 @@
+[package]
+name = "mem_take_replace_swap"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

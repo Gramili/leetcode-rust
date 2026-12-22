@@ -408,7 +408,8 @@
           <li><b>Protiv:</b> rok čuvanja ključa je dogovor sa svima koji šalju. Ko ponovi posle roka, plaća opet.</li>
           <li><b>Protiv:</b> ponavljanje može da sakrije kvar. Ako se broji samo konačan ishod, ne vidi se da svaki drugi zahtev uspe tek iz drugog puta.</li></ul>`],
         ["Veze sa drugim obrascima", `
-          <ul><li><a href="../outbox/index.html"><b>Transactional outbox</b></a> pravi ponavljanja koja ova stranica podnosi. Zajedno daju poruku koja se ne izgubi i ne uradi dvaput.</li>
+          <ul><li><a href="../lease_fencing/index.html"><b>Lease with fencing token</b></a>: kad isti posao ne ponavlja isti pošiljalac, nego ga uporedo rade dva radnika koji oba misle da imaju pravo.</li>
+          <li><a href="../outbox/index.html"><b>Transactional outbox</b></a> pravi ponavljanja koja ova stranica podnosi. Zajedno daju poruku koja se ne izgubi i ne uradi dvaput.</li>
           <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a> kaže kada prestati sa ponavljanjem za sve zahteve, a ne samo za jedan.</li>
           <li><a href="../saga/index.html"><b>Saga</b></a> ponavlja i korake i njihovo poništavanje, pa oba moraju da budu idempotent.</li>
           <li><a href="../../patterns/decorator/index.html"><b>Decorator</b></a>: ponavljanje se često doda kao omotač oko veze ka serveru, pa ostatak programa za njega ne zna.</li></ul>`],

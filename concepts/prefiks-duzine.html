@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Length prefix</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Length prefix</h1><p><b>Dužina ispred podatka.</b> Ispred podatka piše koliko je dug, pa se njegov kraj zna pre čitanja, a sadržaj sme da bude bilo šta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kad se više podataka nadoveže u jedan niz bajtova, negde mora da piše gde koji prestaje. Razdvajač to kaže tek kad se do njega stigne, i samo ako se isti znak ne javlja u sadržaju. Dužina ispred kaže unapred:</p>
+<div class="strip"><div class="step"><span>poruka</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c compare"><b>#</b></span><span class="c "><b>2</b></span><span class="c "><b>#</b></span><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>#</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>#</b></span><span class="c "><b>c</b></span><span class="c "><b>/</b></span><span class="c "><b>;</b></span></div></div><div class="step"><span>prvi tekst</span><div class="cells"><span class="c dim"><b>4</b></span><span class="c dim"><b>#</b></span><span class="c found"><b>2</b></span><span class="c found"><b>#</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c "><b>0</b></span><span class="c "><b>#</b></span><span class="c "><b>3</b></span><span class="c "><b>#</b></span><span class="c "><b>c</b></span><span class="c "><b>/</b></span><span class="c "><b>;</b></span></div></div></div>
+<p>Prvi tekst je <code>2#ab</code>. I u njemu ima taraba, ali je čitač ne gleda: pročitao je 4, pa uzima četiri bajta, ma šta u njima bilo. Ista poruka, korak po korak, je u zadatku <a href="../problems/leetcode_0271_encode_decode_strings/index.html#duzina_ispred">Encode and Decode Strings</a>.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Pisanje: dužina, znak da je broj gotov, pa sam podatak. Čitanje: broj do tog znaka, pa toliko bajtova odjednom.</p>
+<pre><span class="t-kw">fn</span> encode(items: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">String</span> {
+    items.iter().map(|s| format!(<span class="t-num">"{}#{s}"</span>, s.len())).collect()
+}
+
+<span class="t-com">/// `None` za neispravnu poruku: loš broj, ili manje bajtova nego što piše.</span>
+<span class="t-kw">fn</span> decode(<span class="t-kw">mut</span> rest: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> !rest.is_empty() {
+        <span class="t-kw">let</span> (digits, tail) = rest.split_once(<span class="t-num">'#'</span>)?;
+        <span class="t-kw">let</span> len: <span class="t-ty">usize</span> = digits.parse().ok()?;
+        out.push(tail.get(..len)?);
+        rest = &amp;tail[len..];
+    }
+    <span class="t-ty">Some</span>(out)
+}
+
+<span class="t-kw">let</span> message = encode(&amp;[<span class="t-num">"2#ab"</span>, <span class="t-num">""</span>, <span class="t-num">"c/;"</span>]);
+assert_eq!(message, <span class="t-num">"4#2#ab0#3#c/;"</span>);
+assert_eq!(decode(&amp;message), <span class="t-ty">Some</span>(vec![<span class="t-num">"2#ab"</span>, <span class="t-num">""</span>, <span class="t-num">"c/;"</span>]));
+
+assert_eq!(decode(<span class="t-num">"9#abc"</span>), <span class="t-ty">None</span>); <span class="t-com">// obećano devet, a ima tri</span>
+assert_eq!(decode(<span class="t-num">"x#abc"</span>), <span class="t-ty">None</span>);
+assert_eq!(decode(<span class="t-num">""</span>), <span class="t-ty">Some</span>(vec![]));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Čitač je uvek na jednom od dva mesta: na početku neke dužine ili na kraju poruke. Na početku rada to važi. Ako važi pre jednog podatka, pročitani broj tačno kaže gde se taj podatak završava, pa čitač posle njega opet stoji na početku sledeće dužine ili na kraju.</p>
+<p>U tom obrazloženju se nigde ne pominje <b>šta</b> piše u podatku. Zato metoda radi za tekst, sliku, šifrovane bajtove, pa i za drugu poruku istog oblika. Poruke mogu da se stavljaju jedna u drugu bez ikakve izmene:</p>
+<pre><span class="t-kw">let</span> frame = |s: &amp;<span class="t-ty">str</span>| format!(<span class="t-num">"{}#{s}"</span>, s.len());
+<span class="t-kw">let</span> inner = frame(<span class="t-num">"ab"</span>) + &amp;frame(<span class="t-num">"c"</span>);
+assert_eq!(inner, <span class="t-num">"2#ab1#c"</span>);
+assert_eq!(frame(&amp;inner), <span class="t-num">"7#2#ab1#c"</span>);</pre></div></section>
+<section><h3>Kako se piše sama dužina</h3><div><p>I ona mora negde da se završi. Tri su uobičajena načina:</p>
+<ul><li><b>Cifre i znak posle njih</b>, kao gore. Čitljivo, i nema najveće dužine.</li><li><b>Stalna širina</b>, najčešće četiri bajta. Nema traženja, ali postoji najveća dužina, i obe strane moraju da se slože oko <a href="from-be-bytes-i-to-be-bytes.html">redosleda bajtova</a>.</li><li><b>Promenljiva širina</b>: u svakom bajtu je sedam bitova broja, a osmi kaže da li sledi još jedan. Male dužine tada staju u jedan bajt.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> message = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> item <span class="t-kw">in</span> [&amp;b<span class="t-num">"da"</span>[..], b<span class="t-num">""</span>, b<span class="t-num">"\0\xff"</span>] {
+    message.extend_from_slice(&amp;(item.len() <span class="t-kw">as</span> <span class="t-ty">u32</span>).to_be_bytes());
+    message.extend_from_slice(item);
+}
+assert_eq!(message, b<span class="t-num">"\0\0\0\x02da\0\0\0\0\0\0\0\x02\0\xff"</span>);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Dužina se ne zna pre slanja.</b> Podatak koji tek nastaje mora prvo ceo da se skupi, ili da se pošalje u komadima od kojih svaki ima svoju dužinu.</li><li><b>Zapis menja čovek.</b> Jedno dodato slovo pokvari broj ispred. Za takve fajlove je bolji <a href="escaping.html">znak za izuzetak</a>.</li><li><b>Prenos sa oštećenjima.</b> Posle jednog pogrešnog broja čitač više ne zna gde je, i sve dalje je izgubljeno. Razdvajač bi se našao ponovo.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Jedinica.</b> Dužina je u bajtovima ili u znakovima, ali ista na obe strane. U Rustu <code>len()</code> broji bajtove, i toliko i treba pisati:</li></ul>
+<pre><span class="t-kw">let</span> word = <span class="t-num">"café"</span>;
+assert_eq!((word.len(), word.chars().count()), (<span class="t-num">5</span>, <span class="t-num">4</span>));
+assert!(!word.is_char_boundary(<span class="t-num">4</span>)); <span class="t-com">// rez na 4 pada usred slova é</span></pre>
+<ul><li><b>Tuđa dužina je tuđ podatak.</b> Pre nego što se za nju zauzme memorija, uporedi je sa najvećom dozvoljenom. Bez toga jedna kratka lažna poruka traži gigabajte.</li><li><b>Prekinuta poruka.</b> Kad podataka ima manje nego što piše, to je greška, a ne kraj. Kraj je uredan samo tačno između dva podatka.</li><li><b>Podaci stižu u delovima.</b> I dužina može da bude presečena na pola. O tome je <a href="citanje-u-delovima.html">čitanje u delovima</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0271_encode_decode_strings/index.html">271. Encode and Decode Strings</a>: Spisak tekstova pretvori u jedan tekst i vrati ga nazad, iako u njima sme da bude bilo koji znak. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="citanje-u-delovima.html">Chunked reading</a><a class="tag" href="escaping.html">Escaping</a><a class="tag" href="from-be-bytes-i-to-be-bytes.html">from_be_bytes and to_be_bytes</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="split-at.html">split_at</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":82,"of":163,"prev":{"name":"Length alignment","href":"izjednacavanje-duzina.html"},"next":{"name":"Level-order traversal","href":"obilazak-po-nivoima.html"}}]);</script>
+</body>
+</html>

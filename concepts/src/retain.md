@@ -1,7 +1,7 @@
 ---
 title: retain
 summary: Metoda koja u nizu ostavlja samo elemente koji ispunjavaju uslov, u jednom prolazu i bez novog niza.
-related: citanje-i-pisanje, dedup, swap-remove, vec, hashmap, hashset, vec-remove, drain, partition
+related: citanje-i-pisanje, dedup, swap-remove, vec, hashmap, hashset, vec-remove, drain, partition, kruzni-raspored
 docs: Vec::retain | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain
 docs: Vec::retain_mut | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain_mut
 docs: HashMap::retain | https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.retain

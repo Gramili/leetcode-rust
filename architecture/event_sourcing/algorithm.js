@@ -149,7 +149,7 @@
         <p>Test na 2000 slučajnih istorija potvrđuje da je stanje isto kao kod običnog broja, za svaki dan.</p>`],
       ["Zahtev nije događaj", `
         <p><code>record</code> prvo proveri da li kupac ima dovoljno bodova. „Hoću da potrošim 50“ može da se odbije; „potrošeno je 5“ ne može, jer se već desilo. U spisak ide samo ovo drugo.</p>
-        <p>Kad dve kase odlučuju istovremeno, obe mogu da vide isto stanje. Zato se uz upis šalje i broj događaja koji je odluka videla, a baza odbije upis ako ih je u međuvremenu više.</p>`],
+        <p>Kad dve kase odlučuju istovremeno, obe mogu da vide isto stanje. Zato se uz upis šalje i broj događaja koji je odluka videla, a baza odbije upis ako ih je u međuvremenu više. Isti postupak nad običnim zapisom je <a href="../optimistic_concurrency/index.html">Optimistic concurrency control</a>.</p>`],
       ["Zamka: ispravka menja prošlost, ali ne i odluke", `
         <p>Kupac je kupio za 1000, vratio sve, i potrošio 6 od 10 bodova koje po ispravnom pravilu nema. Ponovljen račun daje <b>−6</b>. To nije kvar u računu: trošenje je stvarno odobreno. Šta sa minusom, odlučuje radnja, a ne program.</p>
         <p>Druga strana iste zamke: ako se pravilo promeni <i>od marta</i>, to nije ispravka greške. Događaji pre marta i dalje se računaju po starom, pa pravilo mora da gleda dan događaja.</p>`],

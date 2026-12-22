@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0288_unique_word_abbreviation"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

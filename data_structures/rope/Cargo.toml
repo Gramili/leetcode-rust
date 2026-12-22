@@ -1,0 +1,9 @@
+[package]
+name = "ds_rope"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }
+ds_gap_buffer = { path = "../gap_buffer" }

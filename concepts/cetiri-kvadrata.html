@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrange's four-square theorem</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Lagrange's four-square theorem</h1><p><b>Lagranžova teorema o četiri kvadrata.</b> Svaki prirodan broj je zbir najviše četiri kvadrata, a tri nisu dovoljna samo za brojeve oblika 4ᵃ · (8b + 7).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Tvrdnja</h3><div><p>Svaki prirodan broj može da se napiše kao zbir <b>najviše četiri</b> kvadrata celih brojeva. To je dokazao Lagranž 1770. godine. Broj može da bude ogroman, a četiri sabirka su i dalje dovoljna.</p>
+<div class="strip"><div class="step"><span>12 =</span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>4</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>13 =</span><div class="cells"><span class="c found"><b>9</b></span><span class="c found"><b>4</b></span></div></div><div class="step"><span>16 =</span><div class="cells"><span class="c found"><b>16</b></span></div></div><div class="step"><span>7 =</span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span></div></div></div>
+<p>Za algoritme je to važno iz jednog razloga: odgovor na pitanje „koliko najmanje kvadrata“ nije nepoznat broj, nego jedan od četiri. Umesto da se traži, može da se <b>proveri kojoj grupi broj pripada</b>.</p></div></section>
+<section><h3>Ko u koju grupu spada</h3><div><div class="scroll"><table><thead><tr><th>Najmanje kvadrata</th><th>Kada</th><th>Ko je dokazao</th></tr></thead><tbody><tr><td>1</td><td>broj je i sam kvadrat</td><td></td></tr><tr><td>2</td><td>svaki prost činilac oblika 4b + 3 javlja se paran broj puta</td><td>Ojler, po Fermaovoj tvrdnji</td></tr><tr><td>4</td><td>broj je oblika 4ᵃ · (8b + 7)</td><td>Ležandr</td></tr><tr><td>3</td><td>sve ostalo</td><td></td></tr></tbody></table></div>
+<p>Uslovi se proveravaju redom: broj koji ispunjava uslov iz prvog reda ispunjava i onaj iz drugog, a pripada grupi 1.</p>
+<p>Treći red je Ležandrova teorema o tri kvadrata. Uslov se čita ovako: deli broj sa 4 dok može, pa pogledaj ostatak pri deljenju sa 8. Ako je 7, tri kvadrata nisu dovoljna.</p>
+<pre><span class="t-com">/// Da li su za n potrebna sva četiri kvadrata.</span>
+<span class="t-kw">fn</span> needs_four(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> &amp;&amp; n % <span class="t-num">4</span> == <span class="t-num">0</span> {
+        n /= <span class="t-num">4</span>;
+    }
+    n % <span class="t-num">8</span> == <span class="t-num">7</span>
+}
+
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">63</span>).filter(|&amp;n| needs_four(n)).collect();
+assert_eq!(first, [<span class="t-num">7</span>, <span class="t-num">15</span>, <span class="t-num">23</span>, <span class="t-num">28</span>, <span class="t-num">31</span>, <span class="t-num">39</span>, <span class="t-num">47</span>, <span class="t-num">55</span>, <span class="t-num">60</span>, <span class="t-num">63</span>]);</pre>
+<p>Takav je približno svaki šesti broj:</p>
+<pre><span class="t-kw">fn</span> needs_four(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> &amp;&amp; n % <span class="t-num">4</span> == <span class="t-num">0</span> {
+        n /= <span class="t-num">4</span>;
+    }
+    n % <span class="t-num">8</span> == <span class="t-num">7</span>
+}
+
+assert_eq!((<span class="t-num">1</span>..=<span class="t-num">60_000</span>).filter(|&amp;n| needs_four(n)).count(), <span class="t-num">9_997</span>);</pre>
+<p>Uz četiri kvadrata ne treba mešati <a href="legendrova-formula.html">Ležandrovu formulu</a>. Ona nosi ime istog matematičara, a govori o nečem sasvim drugom: koliko puta prost broj deli n!.</p></div></section>
+<section><h3>Zašto 8b + 7 ne može sa tri</h3><div><p>Ovaj smer je kratak. Posmatra se samo ostatak pri deljenju sa 8, kao u <a href="modularna-aritmetika.html">modularnoj aritmetici</a>. Kvadrat ima samo tri moguća ostatka:</p>
+<div class="strip"><div class="step"><span>koren  </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>kvadrat</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>9</b></span><span class="c "><b>16</b></span><span class="c "><b>25</b></span><span class="c "><b>36</b></span><span class="c "><b>49</b></span></div></div><div class="step"><span>ostatak</span><div class="cells"><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Zbir tri broja iz skupa 0, 1, 4 nikad ne daje ostatak 7:</p>
+<pre><span class="t-kw">let</span> rests = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> reachable = [<span class="t-kw">false</span>; <span class="t-num">8</span>];
+<span class="t-kw">for</span> a <span class="t-kw">in</span> rests {
+    <span class="t-kw">for</span> b <span class="t-kw">in</span> rests {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> rests {
+            reachable[(a + b + c) % <span class="t-num">8</span>] = <span class="t-kw">true</span>;
+        }
+    }
+}
+assert_eq!(reachable, [<span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>, <span class="t-kw">false</span>]);</pre>
+<p>Sa četiri sabirka 7 može: 4 + 1 + 1 + 1.</p></div></section>
+<section><h3>Zašto se četvorke skidaju</h3><div><p>Neparan kvadrat pri deljenju sa 4 daje ostatak 1, a paran 0. Ako je zbir <b>najviše tri</b> kvadrata deljiv sa 4, neparnih ne sme da bude nijedan: jedan, dva ili tri bi dali ostatak 1, 2 ili 3. Svi koreni su dakle parni i mogu da se prepolove, pa je i četiri puta manji broj zbir isto toliko kvadrata.</p>
+<p>U drugom smeru je očigledno: kad se svaki koren udvostruči, zbir se učetvorostruči. Zato <b>m i 4m imaju isti odgovor</b>. Kod sa četiri sabirka prvi deo ne važi (4 = 1 + 1 + 1 + 1), ali tada je sve jasno i bez njega: ako za 4m ne mogu tri, ne mogu ni za m.</p>
+<p>Obrnuta tvrdnja, da su za <b>sve</b> ostale brojeve tri dovoljna, mnogo je teža. Dokaz traži teoriju kvadratnih oblika, i ovde se koristi kao gotova činjenica. Isto važi i za samu Lagranžovu teoremu. Njen dokaz ima dva dela: proizvod dva zbira četiri kvadrata je opet takav zbir (Ojlerova jednakost), pa je dovoljno dokazati tvrdnju za proste brojeve.</p></div></section>
+<section><h3>Ceo postupak</h3><div><p>Za jedan i dva kvadrata dovoljna su <a href="dva-pokazivaca.html">dva pokazivača</a> preko korena: mali raste, veliki opada.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+<span class="t-kw">fn</span> fewest_squares(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">while</span> n % <span class="t-num">4</span> == <span class="t-num">0</span> {
+        n /= <span class="t-num">4</span>;
+    }
+    <span class="t-kw">if</span> n % <span class="t-num">8</span> == <span class="t-num">7</span> {
+        <span class="t-kw">return</span> <span class="t-num">4</span>;
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = (<span class="t-num">0</span>, n.isqrt());
+    <span class="t-kw">while</span> a &lt;= b {
+        <span class="t-kw">match</span> (a * a + b * b).cmp(&amp;n) {
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Equal</span> =&gt; <span class="t-kw">return</span> <span class="t-kw">if</span> a == <span class="t-num">0</span> { <span class="t-num">1</span> } <span class="t-kw">else</span> { <span class="t-num">2</span> },
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Less</span> =&gt; a += <span class="t-num">1</span>,
+            <span class="t-com">// b ovde nije 0: tada bi i a bilo 0, a zbir premali</span>
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Greater</span> =&gt; b -= <span class="t-num">1</span>,
+        }
+    }
+    <span class="t-num">3</span>
+}
+
+<span class="t-kw">let</span> answers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">16</span>).map(fewest_squares).collect();
+assert_eq!(answers, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);</pre>
+<p>Vreme je O(√n), a memorija O(1). Korak po korak je u zadatku <a href="../problems/leetcode_0279_perfect_squares/index.html#cetiri_kvadrata">Perfect Squares</a>. Tamo su uporedo i dva rešenja koja o kvadratima ne znaju ništa: <a href="../problems/leetcode_0279_perfect_squares/index.html#tabela">tabela</a> i <a href="../problems/leetcode_0279_perfect_squares/index.html#slojevi">pretraga u širinu</a>.</p></div></section>
+<section><h3>Kad trebaju i sami sabirci</h3><div><p>Teorema kaže koliko ih je, ali ne i koji su. Za brojeve do nekoliko miliona sabirci se nađu isprobavanjem. Kad se zna da je odgovor 3, uzima se redom a i traže dva kvadrata za ostatak. Kad je 4, dovoljno je izdvojiti 4ᵃ: broj 8b + 7 umanjen za 1 je 8b + 6, a on je sigurno zbir tri kvadrata.</p>
+<pre><span class="t-com">/// Najkraći zapis; `count` kvadrata je dovoljno.</span>
+<span class="t-kw">fn</span> write(n: <span class="t-ty">u32</span>, count: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;&gt; {
+    <span class="t-kw">if</span> count == <span class="t-num">1</span> {
+        <span class="t-kw">let</span> root = n.isqrt();
+        <span class="t-kw">return</span> (root &gt; <span class="t-num">0</span> &amp;&amp; root * root == n).then(|| vec![n]);
+    }
+    (<span class="t-num">1</span>..=n.isqrt()).rev().find_map(|root| {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> rest = write(n - root * root, count - <span class="t-num">1</span>)?;
+        rest.push(root * root);
+        <span class="t-ty">Some</span>(rest)
+    })
+}
+
+<span class="t-kw">let</span> shortest = |n| (<span class="t-num">1</span>..=<span class="t-num">4</span>).find_map(|count| write(n, count));
+assert_eq!(shortest(<span class="t-num">13</span>), <span class="t-ty">Some</span>(vec![<span class="t-num">4</span>, <span class="t-num">9</span>]));
+assert_eq!(shortest(<span class="t-num">12</span>), <span class="t-ty">Some</span>(vec![<span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]));
+assert_eq!(shortest(<span class="t-num">28</span>), <span class="t-ty">Some</span>(vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">25</span>]));</pre>
+<p>Ovo je <a href="iterativno-produbljivanje.html">postepeno produbljivanje</a>, i kratko je baš zato što dubina ne prelazi četiri.</p></div></section>
+<section><h3>Koliko ima takvih zapisa</h3><div><p>Jakobi je 1834. dao i tačan broj zapisa sa četiri kvadrata, kad se broje i nula, i znak korena, i redosled: 8 puta zbir delilaca broja n koji nisu deljivi sa 4. Pošto je 1 uvek takav delilac, taj broj nikad nije nula, pa iz toga sledi i Lagranžova teorema.</p>
+<pre><span class="t-kw">fn</span> listed(n: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> r = -(n.isqrt())..=n.isqrt();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> a <span class="t-kw">in</span> r.clone() {
+        <span class="t-kw">for</span> b <span class="t-kw">in</span> r.clone() {
+            <span class="t-kw">for</span> c <span class="t-kw">in</span> r.clone() {
+                <span class="t-kw">for</span> d <span class="t-kw">in</span> r.clone() {
+                    count += <span class="t-ty">i32</span>::from(a * a + b * b + c * c + d * d == n);
+                }
+            }
+        }
+    }
+    count
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=<span class="t-num">30</span> {
+    <span class="t-kw">let</span> divisors = (<span class="t-num">1</span>..=n).filter(|d| n % d == <span class="t-num">0</span> &amp;&amp; d % <span class="t-num">4</span> != <span class="t-num">0</span>);
+    assert_eq!(listed(n), <span class="t-num">8</span> * divisors.sum::&lt;<span class="t-ty">i32</span>&gt;());
+}</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Sabirci nisu svi kvadrati.</b> Ako neki nedostaju, ili umesto njih stoje vrednosti novčanica, teorema ne važi. Tada je to <a href="problem-ranca.html">ranac</a>.</li><li><b>Kvadrati moraju da budu različiti.</b> Za 12 bi 4 + 4 + 4 bilo nedozvoljeno, i takvog zapisa nema uopšte.</li><li><b>Drugi stepeni.</b> Slične granice postoje, ali su druge: za kubove je uvek dovoljno devet, a za četvrte stepene devetnaest. To je Varingov problem.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Najveći kvadrat prvi</b> nije tačan postupak, iako je granica mala. Za 12 daje 9 + 1 + 1 + 1. Vidi <a href="pohlepni-izbor.html">Pohlepni izbor</a>.</li><li><b>Nula.</b> Petlja koja deli sa 4 se za n = 0 nikad ne završava, jer je i 0 deljivo sa 4. Proveri je pre petlje.</li><li><b>Zaboravljeno skidanje četvorki.</b> Provera samo <code>n % 8 == 7</code> propusti 28, 60 i 92. Greška je retka, pa lako prođe male testove.</li><li><b>Koren preko decimalnih brojeva.</b> Za 32-bitne brojeve je <code>f64</code> dovoljno tačan. Za 64-bitne može da pogreši za jedan, pa tada koristi <code>isqrt</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0279_perfect_squares/index.html">279. Perfect Squares</a>: Najmanji broj kvadrata celih brojeva čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="iterativno-produbljivanje.html">Iterative deepening</a><a class="tag" href="problem-ranca.html">Knapsack</a><a class="tag" href="legendrova-formula.html">Legendre's formula</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":76,"of":163,"prev":{"name":"Knuth-Morris-Pratt","href":"kmp.html"},"next":{"name":"Lagrangian relaxation","href":"kazna-umesto-ogranicenja.html"}}]);</script>
+</body>
+</html>

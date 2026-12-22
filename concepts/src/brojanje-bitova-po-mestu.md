@@ -51,7 +51,7 @@ Vreme je O(32 · n): niz se pročita 32 puta. Za 30.000 brojeva to je oko milion
 
 ## Kada ne pomaže
 
-- **Ponavljanja nisu ista za sve.** Ako se neki broj javlja dvaput a drugi triput, ostaci se mešaju.
+- **Ponavljanja nisu ista za sve.** Ako se neki broj javlja dvaput a drugi triput, ostaci se mešaju. Kad se zna koje bi vrednosti trebalo da budu tu, umesto ostatka može da se [uporedi broj jedinica](problem:0287#bitovi) sa očekivanim.
 - **Traži se više brojeva.** Ostaci tada opisuju zbir njihovih bitova, a ne svaki posebno.
 - **Za k = 2** je ovo samo sporiji [XOR](pojam:xor): ostatak pri deljenju sa 2 je neparnost, a nju XOR računa za sva mesta odjednom.
 
@@ -59,3 +59,7 @@ Vreme je O(32 · n): niz se pročita 32 puta. Za 30.000 brojeva to je oko milion
 
 - **`1 << 31` kod `i32`** je negativan broj. Sa `u32` i pretvaranjem na kraju zabune nema.
 - **Petlja do 31 umesto do 32** zaboravi znak, pa negativan rezultat izađe pozitivan.
+
+## Brojanje bez petlje po mestima
+
+Brojači za sva mesta mogu da stoje uspravno: jedan broj čuva cifru jedinica svih brojača, drugi cifru dvojki. Novi broj se tada dodaje sa nekoliko operacija, na svim mestima odjednom. U zadatku [Game of Life](problem:0289#red_bitova) su mesta kolone table, pa se živi susedi celog reda broje istovremeno.

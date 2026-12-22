@@ -450,7 +450,8 @@ outcome</code></pre>
           <li><b>Protiv:</b> prazan spisak u starom stanju je kratko vidljiv kodu koji se umetne između dva reda.</li>
           <li><b>Protiv:</b> <code>Option</code> uveden samo zbog iznošenja ostaje u tipu zauvek, i svako čitanje mora da obradi <code>None</code>.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../../concepts/mem-take.html"><b>mem::take</b></a>, <a href="../../concepts/mem-replace.html"><b>mem::replace</b></a> i <a href="../../concepts/mem-swap.html"><b>mem::swap</b></a>: kako rade same funkcije, sa primerima iz zadataka.</li>
+          <ul><li><a href="../../memory/take_replace_swap/index.html"><b>Take, replace and swap</b></a>: iste funkcije na crtežu memorije, reč po reč.</li>
+          <li><a href="../../concepts/mem-take.html"><b>mem::take</b></a>, <a href="../../concepts/mem-replace.html"><b>mem::replace</b></a> i <a href="../../concepts/mem-swap.html"><b>mem::swap</b></a>: kako rade same funkcije, sa primerima iz zadataka.</li>
           <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: kopija koja ne treba jer se podatak samo čita. Ovde ne treba jer original nestaje.</li>
           <li><a href="../../patterns/state/index.html"><b>State</b></a>: isti problem prelaza, kad su stanja zasebni tipovi.</li>
           <li><a href="../typestate/index.html"><b>Typestate</b></a>: prelaz troši staru vrednost, pa pogrešan događaj ne može ni da se napiše.</li>

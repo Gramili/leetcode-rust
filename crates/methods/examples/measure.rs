@@ -753,6 +753,8 @@ fn main() {
             "shortest_path", ALL, |n| { let (w, s) = dictionary(n); cell(|_| (), |()| fewest_steps::shortest_path(w[0], &w[n - 1], |x| variants(&s, x)).map(|p| p.len())) };
             "shortest_path_both_ways", ALL, |n| { let (w, s) = dictionary(n); cell(|_| (), |()| fewest_steps::shortest_path_both_ways(w[0], w[n - 1], |x| variants(&s, x)).map(|p| p.len())) };
             "all_shortest_paths", ALL, |n| { let (w, s) = dictionary(n); cell(|_| (), |()| fewest_steps::all_shortest_paths(w[0], &w[n - 1], |x| variants(&s, x)).len()) };
+            "distance_to_nearest, deset izvora", ALL, |n| { let (w, s) = dictionary(n); cell(|_| (), |()| fewest_steps::distance_to_nearest(w[..10].iter().copied(), |x| variants(&s, x)).len()) };
+            "posebna pretraga od svakog od deset", ALL, |n| { let (w, s) = dictionary(n); cell(|_| (), |()| w[..10].iter().map(|&one| fewest_steps::distance_to_nearest([one], |x| variants(&s, x)).len()).sum::<usize>()) };
         },
     );
 
@@ -1302,6 +1304,62 @@ fn main() {
             "Recent po vremenu, dugačak", ALL, |n| cell(|i| loads(n, i), |v| follow(v, n as u64 * 5));
             "svaki prozor ispočetka, kratak", ALL, |n| cell(|i| values(n, i), |v| window_max::rolling_naive(&v, 8, i64::max));
             "svaki prozor ispočetka, dugačak", 1_000, |n| cell(|i| values(n, i), |v| window_max::rolling_naive(&v, half(n), i64::max));
+        },
+    );
+
+    // Provera od oko mikrosekunde; u stvarnosti traje i minutima, pa je odnos bitan.
+    let check = |value: u64, change: u64| {
+        let work = (0..1_000u64).fold(value, |x, i| black_box(x ^ i));
+        black_box(work);
+        value >= change
+    };
+    // Mesto promene: bilo gde, ili među prvih osam.
+    let anywhere = |n: usize, i: usize| Random(i as u64 * 7919 + 1).below(n) as u64;
+    let early = |_: usize, i: usize| i as u64 % 8;
+    let last = |n: usize| n as u64 - 1;
+    table.add(
+        "prva-promena-odgovora",
+        "mogućih vrednosti; svaka provera traje oko jedne mikrosekunde",
+        &[1_000, 100_000, 1_000_000],
+        ways! {
+            "redom, promena bilo gde", 1_000, |n| cell(|i| anywhere(n, i), |c| (0..n as u64).find(|&v| check(v, c)));
+            "polovljenje (first_true), bilo gde", ALL, |n| cell(|i| anywhere(n, i), |c| first_change::first_true(0..=last(n), |v| check(v, c)));
+            "skokovi (first_true_from), bilo gde", ALL, |n| cell(|i| anywhere(n, i), |c| first_change::first_true_from(0, |v| check(v, c)));
+            "redom, među prvih osam", ALL, |n| cell(|i| early(n, i), |c| (0..n as u64).find(|&v| check(v, c)));
+            "polovljenje (first_true), među prvih osam", ALL, |n| cell(|i| early(n, i), |c| first_change::first_true(0..=last(n), |v| check(v, c)));
+            "skokovi (first_true_from), među prvih osam", ALL, |n| cell(|i| early(n, i), |c| first_change::first_true_from(0, |v| check(v, c)));
+        },
+    );
+
+    // Polovina poslova je od jednog korisnika, a ostali su od √n drugih.
+    let jobs = |n: usize| {
+        let (mut random, users) = (Random(281), n.isqrt());
+        (0..n)
+            .map(|i| match random.below(2) {
+                0 => (0, i),
+                _ => (1 + random.below(users), i),
+            })
+            .collect::<Vec<(usize, usize)>>()
+    };
+    let by_user = move |n: usize| {
+        let mut sources: Vec<Vec<(usize, usize)>> = Vec::new();
+        for job in jobs(n) {
+            if job.0 >= sources.len() {
+                sources.resize_with(job.0 + 1, Vec::new);
+            }
+            sources[job.0].push(job);
+        }
+        sources
+    };
+    table.add(
+        "naizmenicno-opsluzivanje",
+        "poslova; pola je od jednog korisnika, ostalo od √n drugih",
+        &[100, 10_000, 100_000],
+        ways! {
+            "običan red (nije pravedan)", ALL, |n| { let all = jobs(n); cell(|_| all.clone(), |v| { let mut q: std::collections::VecDeque<_> = v.into_iter().collect(); std::iter::from_fn(|| q.pop_front()).map(|j| j.1).fold(0, |a, b| a ^ b) }) };
+            "traženje u zajedničkom spisku", 10_000, |n| { let all = jobs(n); cell(|_| all.clone(), fair_queue::interleave_naive) };
+            "FairQueue, dodaj pa uzmi sve", ALL, |n| { let all = jobs(n); cell(|_| all.clone(), |v| { let mut q = fair_queue::FairQueue::default(); for (k, j) in v { q.push(k, j); } std::iter::from_fn(|| q.pop()).map(|j| j.1).fold(0, |a, b| a ^ b) }) };
+            "interleave, spiskovi već podeljeni", ALL, |n| { let all = by_user(n); cell(|_| all.clone(), fair_queue::interleave) };
         },
     );
 

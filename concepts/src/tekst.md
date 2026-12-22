@@ -2,7 +2,7 @@
 title: Strings
 serbian: Tekst
 summary: Zadaci nad nizom znakova: traženje, poređenje, preuređivanje i čitanje.
-related: podniz, string, as-bytes, niz, palindrom, trie, str-find, kmp, dzokeri-u-obrascu, prelamanje-teksta, rastojanje-izmene
+related: podniz, string, as-bytes, niz, palindrom, trie, str-find, kmp, dzokeri-u-obrascu, prelamanje-teksta, rastojanje-izmene, prefiks-duzine, escaping
 ---
 ## Šta spada ovde
 

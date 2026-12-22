@@ -2,7 +2,7 @@
 title: Boyer-Moore voting
 serbian: Bojer-Murovo glasanje
 summary: Kandidat i broj glasova; različiti elementi se poništavaju u parovima, pa preživi samo vrednost koja zauzima više od pola.
-related: prebrojavanje, hes-tabela, brojanje-bitova-po-mestu, sortiranje, izbor-k-tog-elementa, gruba-sila, niz
+related: prebrojavanje, hes-tabela, brojanje-bitova-po-mestu, sortiranje, izbor-k-tog-elementa, gruba-sila, niz, eliminacija-kandidata
 ---
 ## Čemu služi
 
@@ -51,6 +51,8 @@ glasovi | 1 0 1 0 1 0 1 2 3
 Zamisli da svaki oduzet glas izbaci **par različitih vrednosti**: tekući element i jedan primerak kandidata. Izbacivanje takvog para čuva većinu. Od n elemenata nestanu dva, a od većinskog najviše jedan; ako je imao više od n/2, ima više od (n − 2)/2.
 
 Sve što nije izbačeno je niz primeraka kandidata, koliko ima glasova. Kad bi kandidat bio pogrešan, većinski element bi bio potpuno izbačen, a to je nemoguće, jer većina ne može da nestane izbacivanjem parova različitih. Kandidat je zato jedini mogući većinski element.
+
+Opšti oblik ovog razmišljanja, izbaci ono što sigurno nije odgovor pa proveri ostatak, je na stranici [Eliminacija kandidata](pojam:eliminacija-kandidata).
 
 ## Kad većina nije zagarantovana
 

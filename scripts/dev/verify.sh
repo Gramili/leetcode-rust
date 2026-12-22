@@ -31,6 +31,8 @@ job clippy cargo clippy -q --workspace --all-targets -- -D warnings
 # Ne običan `cargo test --workspace`: vidi CLAUDE.md, „Novi zadatak“.
 job testovi node scripts/dev/tests.mjs 4
 job doktestovi doctests
+# Prekoračenje se u release izdanju ponaša drugačije, pa taj paket ide i tako.
+job release cargo test -q --release -p pat_explicit_overflow --lib
 # Najduži delovi idu prvi, da na kraju niko ne ostane sam.
 for part in {1..8}; do job "memory $part" node scripts/dev/build_algorithms.mjs memory --deo=$part/8; done
 for part in {1..12}; do job "zadaci $part" node scripts/dev/build.mjs --deo=$part/12; done

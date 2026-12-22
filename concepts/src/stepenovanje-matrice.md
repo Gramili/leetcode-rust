@@ -87,7 +87,7 @@ assert_eq!(pair(10), (55, 89));
 assert_eq!(pair(0), (0, 1));
 ```
 
-Tako radi [četvrto rešenje](problem:0070#matrica) zadatka Climbing Stairs. Takvo skraćivanje postoji samo za posebne matrice. Opšti oblik je duži, ali radi za svako pravilo.
+Tako radi [četvrto rešenje](problem:0070#matrica) zadatka Climbing Stairs. Takvo skraćivanje postoji samo za posebne matrice. Opšti oblik je duži, ali radi za svako pravilo. Sa celom matricom 2 × 2 je napisano [izabrano rešenje](problem:0276#matrica) zadatka Paint Fence, gde korak uz sabiranje ima i množenje brojem boja.
 
 ## Kako se matrica sastavi
 

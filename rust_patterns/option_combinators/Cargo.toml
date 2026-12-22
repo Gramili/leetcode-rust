@@ -1,0 +1,5 @@
+[package]
+name = "pat_option_combinators"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

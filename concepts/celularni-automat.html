@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellular automaton</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Cellular automaton</h1><p><b>Celularni automat.</b> Mreža polja u kojoj sledeće stanje svakog polja zavisi samo od njega i suseda, a sva polja se menjaju u istom trenutku.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Celularni automat ima tri dela:</p>
+<ul><li><b>mrežu</b> polja, u redu, u ravni ili u prostoru;</li><li><b>stanje</b> svakog polja, iz malog skupa: živo ili mrtvo, prazno, drvo ili vatra;</li><li><b>pravilo</b>, isto za sva polja, koje iz stanja polja i njegovih suseda daje sledeće stanje.</li></ul>
+<p>U svakom koraku se pravilo primeni na sva polja <b>istovremeno</b>. Ništa drugo ne postoji: nema plana ni pregleda cele mreže. Ipak nastaju oblici koji izgledaju kao da ih neko vodi.</p>
+<p>Koristi se za modele u kojima je sve lokalno: širenje požara, gužva na putu, rast kristala, a u igrama za pravljenje pećina i za vodu koja teče.</p></div></section>
+<section><h3>Igra života</h3><div><p>Najpoznatiji je onaj koji je 1970. smislio Džon Konvej. Polje je živo ili mrtvo i ima osam suseda. Sa tri živa suseda je u sledećem koraku živo, sa dva ostaje kakvo jeste, a inače je mrtvo. To je zadatak <a href="../problems/leetcode_0289_game_of_life/index.html#zadatak">Game of Life</a>.</p>
+<div class="strip"><div class="step"><span>sada: tri živa u redu</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>živih suseda</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>sledeći korak, isti red</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Srednje polje ostaje, krajnja umiru, a iznad i ispod sredine se rađa po jedno, jer tamo ima tri živa suseda. Od vodoravne crtice nastane uspravna, i posle dva koraka je sve kao na početku.</p></div></section>
+<section><h3>Jedna dimenzija</h3><div><p>Najprostija mreža je red, a susedi su levo i desno. Polje i dva suseda imaju 2³ = 8 mogućih stanja, pa je celo pravilo spisak od osam odgovora, dakle jedan broj od 0 do 255:</p>
+<pre><span class="t-com">/// Bit k broja `rule` je odgovor za trojku (levo, polje, desno) = k.</span>
+<span class="t-kw">fn</span> step(cells: &amp;[<span class="t-ty">u8</span>], rule: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt; {
+    <span class="t-kw">let</span> at = |i: <span class="t-ty">usize</span>| cells.get(i).copied().unwrap_or(<span class="t-num">0</span>);
+    (<span class="t-num">0</span>..cells.len())
+        .map(|i| {
+            <span class="t-kw">let</span> left = at(i.wrapping_sub(<span class="t-num">1</span>)); <span class="t-com">// levo od nule nema ničega</span>
+            <span class="t-kw">let</span> three = left &lt;&lt; <span class="t-num">2</span> | cells[i] &lt;&lt; <span class="t-num">1</span> | at(i + <span class="t-num">1</span>);
+            rule &gt;&gt; three &amp; <span class="t-num">1</span>
+        })
+        .collect()
+}
+
+<span class="t-kw">let</span> start = [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>];
+<span class="t-kw">let</span> one = step(&amp;start, <span class="t-num">90</span>);
+<span class="t-kw">let</span> two = step(&amp;one, <span class="t-num">90</span>);
+assert_eq!(one, [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);
+assert_eq!(two, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);</pre>
+<p>Pravilo 90 iz jednog polja crta trougao sastavljen od trouglova. Sva pravila sa malo stanja mogu ovako da se zapišu u tabelu, pa se umesto uslova čita odgovor.</p></div></section>
+<section><h3>Istovremena promena</h3><div><p>Program obrađuje polja jedno po jedno, a pravilo traži da se sva promene odjednom. Ako se novo stanje upiše odmah, sledeći sused ga pročita kao staro, i rezultat je pogrešan:</p>
+<pre><span class="t-com">/// Isto pravilo 90, ali sa upisom u isti red.</span>
+<span class="t-kw">fn</span> careless(cells: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u8</span>]) {
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..cells.len() {
+        <span class="t-kw">let</span> left = <span class="t-kw">if</span> i &gt; <span class="t-num">0</span> { cells[i - <span class="t-num">1</span>] } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+        <span class="t-kw">let</span> right = cells.get(i + <span class="t-num">1</span>).copied().unwrap_or(<span class="t-num">0</span>);
+        cells[i] = left ^ right;
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> cells = [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>];
+careless(&amp;<span class="t-kw">mut</span> cells);
+<span class="t-com">// umesto dva polja, talas se u istom koraku razlio do kraja</span>
+assert_eq!(cells, [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);</pre>
+<p>Staro stanje zato mora negde da ostane dok ga susedi ne pročitaju. Četiri mesta za njega:</p>
+<div class="scroll"><table><thead><tr><th>Gde</th><th>Dodatna memorija</th><th>Primer</th></tr></thead><tbody><tr><td>druga mreža</td><td>cela mreža</td><td><a href="../problems/leetcode_0289_game_of_life/index.html#kopija">kopija table</a></td></tr><tr><td>slobodan bit u istom polju</td><td>ništa</td><td><a href="../problems/leetcode_0289_game_of_life/index.html#drugi_bit">drugi bit</a></td></tr><tr><td>samo prethodni red</td><td>jedan red</td><td><a href="../problems/leetcode_0289_game_of_life/index.html#red_bitova">red u jednom broju</a></td></tr><tr><td>skup živih polja</td><td>po živom polju</td><td><a href="../problems/leetcode_0289_game_of_life/index.html#ziva_polja">samo živa polja</a></td></tr></tbody></table></div>
+<p>Kad se radi mnogo koraka, uobičajene su dve mreže koje menjaju uloge posle svakog. Ništa se ne kopira:</p>
+<pre><span class="t-kw">let</span> (<span class="t-kw">mut</span> now, <span class="t-kw">mut</span> next) = (vec![<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>], vec![<span class="t-num">0</span>; <span class="t-num">4</span>]);
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..now.len() {
+        next[i] = now[(i + <span class="t-num">1</span>) % now.len()]; <span class="t-com">// pravilo: uzmi desnog suseda</span>
+    }
+    std::mem::swap(&amp;<span class="t-kw">mut</span> now, &amp;<span class="t-kw">mut</span> next);
+}
+assert_eq!(now, [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Šta je na ivici</h3><div><p>Pravilo gleda susede, a polje na ivici ih nema sve. Mora da se odluči šta je van mreže:</p>
+<ul><li><b>mrtvo zauvek</b>, kao u zadatku; najjednostavnije je dodati okvir;</li><li><b>krug</b>: levo od prve kolone je poslednja. Indeks se računa po modulu;</li><li><b>nema ivice</b>: čuva se skup živih polja, sa koordinatama koje smeju da budu i negativne.</li></ul>
+<p>Izbor menja rezultat. Oblik koji putuje se na mrtvoj ivici razbije, u krugu se vrati sa druge strane, a bez ivice ode.</p></div></section>
+<section><h3>Kako se ubrzava</h3><div><ul><li><b>Više polja u jednom broju.</b> Kad je stanje jedan bit, 32 ili 64 polja se obrade istom operacijom. Broj suseda se tada računa <a href="brojanje-bitova-po-mestu.html">po mestima</a>, a ne po poljima.</li><li><b>Samo ono što može da se promeni.</b> Polje čija se okolina u prošlom koraku nije promenila neće se promeniti ni u ovom.</li><li><b>Uporedo.</b> Nova mreža zavisi samo od stare, pa delove mogu da računaju različite niti, bez brave.</li></ul></div></section>
+<section><h3>Ponavljanje</h3><div><p>Konačna mreža ima konačno mnogo stanja, a sledeće zavisi samo od sadašnjeg. Zato se niz stanja pre ili posle vrti u krug. Ako se traži stanje posle milijardu koraka, dovoljno je naći krug i uzeti ostatak pri deljenju sa njegovom dužinom. Broj mogućih stanja je ipak ogroman, pa krug može da bude predug da bi se dočekao.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Broji li polje i sebe?</b> Kad se sabira ceo kvadrat 3 × 3, sopstveno stanje mora da se oduzme.</li><li><b>Četiri ili osam suseda.</b> Susedstvo je deo pravila, i nije svuda isto.</li><li><b>Obe mreže iste veličine i očišćene.</b> Kad mreže menjaju uloge, u novoj stoji pretprošlo stanje, pa svako polje mora da se upiše, i ono koje je mrtvo.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0289_game_of_life/index.html">289. Game of Life</a>: Sledeći korak igre života: svako polje živi ili umire prema broju živih suseda, a sva se menjaju istovremeno i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pakovanje-u-bite.html">Bit packing</a><a class="tag" href="brojanje-bitova-po-mestu.html">Counting bits by position</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="simulacija.html">Simulation</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":12,"of":54,"prev":{"name":"Catalan numbers","href":"katalanovi-brojevi.html"},"next":{"name":"Chunked reading","href":"citanje-u-delovima.html"}}]);</script>
+</body>
+</html>

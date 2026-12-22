@@ -25,6 +25,26 @@ window.LC_LIST = {
    "best": "Prevod značenja"
   },
   {
+   "title": "Bulkhead",
+   "summary": "Spor tuđ servis sme da zauzme samo izbrojana mesta, pa ostatak programa radi kao da se ništa nije desilo.",
+   "page": "bulkhead/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Ograničen broj poziva"
+  },
+  {
+   "title": "Cache-aside",
+   "summary": "Program sam puni keš, a izmena posle upisa u bazu obriše ključ; rok ograniči ono što brisanje ne uhvati, a po istekao ključ ide samo jedan.",
+   "page": "cache_aside/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Brisanje ključa, uz rok"
+  },
+  {
    "title": "Circuit breaker",
    "summary": "Kad tuđ servis ne radi, neko vreme se ni ne zove, pa njegov kvar ne zauzme naše radnike.",
    "page": "circuit_breaker/index.html",
@@ -115,6 +135,16 @@ window.LC_LIST = {
    "best": "Tri sloja"
   },
   {
+   "title": "Lease with fencing token",
+   "summary": "Procesu koji je zastao istekne zakup, a on to ne zna. Redni broj uz svaki upis dozvoli skladištu da odbije zakasnelog.",
+   "page": "lease_fencing/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Redni broj uz svaki upis"
+  },
+  {
    "title": "Modular monolith",
    "summary": "Jedan program čiji moduli jedan drugom ne vide podatke, pa izmena u jednom ne pokvari ostale.",
    "page": "modular_monolith/index.html",
@@ -123,6 +153,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Jedan program, zatvoreni moduli"
+  },
+  {
+   "title": "Optimistic concurrency control",
+   "summary": "Uz zapis stoji broj verzije, a upis prolazi samo ako je broj isti kao pri otvaranju, pa drugi radnik ne može tiho da pregazi prvog.",
+   "page": "optimistic_concurrency/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "Broj verzije"
   },
   {
    "title": "Transactional outbox",
@@ -153,6 +193,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Koordinator sa zapisom"
+  },
+  {
+   "title": "Strangler fig",
+   "summary": "Stari program se zamenjuje deo po deo iza jednog ulaza, a novi se prvo samo poredi, pa razliku ne nađe kupac.",
+   "page": "strangler_fig/index.html",
+   "group": "Boundaries",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Strangler fig sa poređenjem"
   }
  ],
  "order": [

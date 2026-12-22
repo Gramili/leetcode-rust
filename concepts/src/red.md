@@ -2,7 +2,7 @@
 title: Queue
 serbian: Red
 summary: Zbirka u kojoj prvi ušao prvi izlazi. Dodaje se na kraj, skida sa čela, pa je to suprotnost steku.
-related: stek, vecdeque, stek-preko-reda, obilazak-po-nivoima, pretraga-u-sirinu, izmena-u-mestu
+related: stek, vecdeque, stek-preko-reda, obilazak-po-nivoima, pretraga-u-sirinu, izmena-u-mestu, kruzni-raspored
 ---
 ## Šta je red
 
@@ -31,6 +31,7 @@ Dodavanje na kraj niza je brzo, ali skidanje sa početka mora da pomeri sve osta
 - **Obilazak po nivoima** u stablu: čvorovi jednog nivoa čekaju u redu da se obrade, pa idu sledeći (vidi [obilazak po nivoima](pojam:obilazak-po-nivoima)).
 - **Pretraga u širinu** u grafu i mreži: najbliža polja se obrađuju prva, a njihovi susedi stanu u red iza njih (vidi [pretraga u širinu](pojam:pretraga-u-sirinu)).
 - **Čekanje poslova** u programu: zahtevi se obrađuju redom kojim su stigli.
+- **Uzimanje ukrug**: ko dobije svoj korak, a ima još posla, vraća se na kraj reda (vidi [kružni raspored](pojam:kruzni-raspored) i zadatak [Zigzag Iterator](problem:0281#red)).
 
 ## Kada red nije pravi izbor
 

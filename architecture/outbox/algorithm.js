@@ -357,7 +357,8 @@
           <li><b>Protiv:</b> duplikati su deo dogovora, pa svaki primalac mora da ih podnese.</li>
           <li><b>Protiv:</b> poruka koju red uvek odbija može da zaustavi sve iza sebe. Posle nekoliko pokušaja treba je skloniti i prijaviti.</li></ul>`],
         ["Veze sa drugim obrascima", `
-          <ul><li><a href="../events/index.html"><b>Events between modules</b></a> objašnjava zašto se uopšte javlja događaj umesto da se modul pozove.</li>
+          <ul><li><a href="../lease_fencing/index.html"><b>Lease with fencing token</b></a>: kad pošiljalaca ima više, pa zastao pošiljalac nastavi posao koji je već preuzeo drugi.</li>
+          <li><a href="../events/index.html"><b>Events between modules</b></a> objašnjava zašto se uopšte javlja događaj umesto da se modul pozove.</li>
           <li><a href="../idempotency/index.html"><b>Idempotency and retries</b></a> je druga polovina ovog obrasca: šta radi primalac kad ista poruka stigne opet.</li>
           <li><a href="../saga/index.html"><b>Saga</b></a> vodi posao kroz više sistema i vraća unazad ono što je urađeno. Poruke između njenih koraka idu baš ovim putem.</li>
           <li><a href="../../patterns/command/index.html"><b>Command</b></a> takođe pretvara poziv u podatak, ali u memoriji, pa ne preživi pad.</li></ul>`],

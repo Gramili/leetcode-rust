@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escaping</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Escaping</h1><p><b>Znak za izuzetak.</b> Znak koji inače ima posebno značenje piše se drugačije kad je deo sadržaja, pa čitač nikad ne mora da pogađa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Čim neki znak u tekstu dobije posebnu ulogu, na primer razdvajač ili navodnik, postavlja se pitanje kako da se on napiše kao <b>običan</b>. Odgovor je dogovor: ispred njega ide znak za izuzetak. U Rustu je to obrnuta kosa crta:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"rekao je \"da\""</span>;
+assert_eq!(text.chars().filter(|c| *c == <span class="t-num">'"'</span>).count(), <span class="t-num">2</span>);</pre>
+<p>Isti dogovor pod drugim imenom imaju JSON, CSV (navodnik se udvoji), HTML (<code>&amp;lt;</code>) i adrese na internetu (<code>%20</code>).</p></div></section>
+<section><h3>Kako radi</h3><div><p>Neka <code>/;</code> znači kraj teksta. Tada kosa crta iz samog teksta mora da se zaštiti, i to tako što se udvoji. Od <code>c/;</code> nastaje <code>c//;</code>, pa oznaka kraja:</p>
+<div class="strip"><div class="step"><span>tekst</span><div class="cells"><span class="c "><b>c</b></span><span class="c "><b>/</b></span><span class="c "><b>;</b></span></div></div><div class="step"><span>poruka</span><div class="cells"><span class="c "><b>c</b></span><span class="c compare"><b>/</b></span><span class="c "><b>/</b></span><span class="c "><b>;</b></span><span class="c active"><b>/</b></span><span class="c active"><b>;</b></span></div></div><div class="step"><span>čitanje</span><div class="cells"><span class="c found"><b>c</b></span><span class="c found"><b>/</b><small>od_dve</small></span><span class="c dim"><b>/</b></span><span class="c found"><b>;</b></span><span class="c dim"><b>/</b></span><span class="c dim"><b>;</b></span></div></div></div>
+<p>Čitač ide sleva. Kad naiđe na crtu, uzima <b>i sledeći znak</b>, i tek taj par nešto znači:</p>
+<pre><span class="t-kw">fn</span> encode(items: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">String</span> {
+    items.iter().map(|s| s.replace(<span class="t-num">'/'</span>, <span class="t-num">"//"</span>) + <span class="t-num">"/;"</span>).collect()
+}
+
+<span class="t-kw">fn</span> decode(message: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> out, <span class="t-kw">mut</span> text) = (<span class="t-ty">Vec</span>::new(), <span class="t-ty">String</span>::new());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> chars = message.chars();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(c) = chars.next() {
+        <span class="t-kw">match</span> c {
+            <span class="t-num">'/'</span> =&gt; <span class="t-kw">match</span> chars.next()? {
+                <span class="t-num">'/'</span> =&gt; text.push(<span class="t-num">'/'</span>),
+                <span class="t-num">';'</span> =&gt; out.push(std::mem::take(&amp;<span class="t-kw">mut</span> text)),
+                _ =&gt; <span class="t-kw">return</span> <span class="t-ty">None</span>, <span class="t-com">// ovakav par se nikad ne piše</span>
+            },
+            c =&gt; text.push(c),
+        }
+    }
+    text.is_empty().then_some(out) <span class="t-com">// ostatak znači da nema kraja</span>
+}
+
+<span class="t-kw">let</span> items = [<span class="t-num">"2#ab"</span>, <span class="t-num">""</span>, <span class="t-num">"c/;"</span>];
+assert_eq!(encode(&amp;items), <span class="t-num">"2#ab/;/;c//;/;"</span>);
+assert_eq!(decode(&amp;encode(&amp;items)).unwrap(), items);
+assert_eq!(decode(<span class="t-num">"ab"</span>), <span class="t-ty">None</span>);
+assert_eq!(decode(<span class="t-num">"a/x"</span>), <span class="t-ty">None</span>);</pre>
+<p>Ceo postupak, znak po znak, je u zadatku <a href="../problems/leetcode_0271_encode_decode_strings/index.html#izuzetak">Encode and Decode Strings</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Posle crte koja počinje par stoji jedan od dogovorenih znakova, i svaki ima jedno značenje. Čitač zato u svakom trenutku zna da li gleda sadržaj ili oznaku. Dva različita spiska ne mogu da daju istu poruku, jer bi ih isti čitač iz nje pročitao isto.</p>
+<p>Dovoljno je zaštititi znak za izuzetak i ono što bi bez njega imalo ulogu. Ovde je to samo crta: <code>;</code> nema značenje kad stoji sam.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Dug sadržaj koji se samo prenosi.</b> Mora da se pogleda svaki znak, i pri pisanju i pri čitanju. <a href="prefiks-duzine.html">Dužina ispred</a> dozvoljava kopiranje u komadu.</li><li><b>Sadržaj pun posebnih znakova.</b> U najgorem slučaju se udvoji svaki. Kod više slojeva se to množi: crta u JSON tekstu unutar drugog JSON teksta se piše sa četiri znaka.</li><li><b>Bajtovi koji nisu tekst.</b> Slika ili šifrovan sadržaj obično idu uz dužinu.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zaštiti i sam znak za izuzetak.</b> To se najčešće zaboravi. Bez udvajanja crte tekst <code>a/</code> ispred kraja daje <code>a//;</code>, i kraj se pročita kao sadržaj.</li><li><b>Redosled zamena.</b> Kad se štiti više znakova uzastopnim <code>replace</code> pozivima, znak za izuzetak ide <b>prvi</b>. Inače se udvoje i crte koje je dodala prethodna zamena:</li></ul>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"a;b"</span>;
+<span class="t-kw">let</span> good = text.replace(<span class="t-num">'/'</span>, <span class="t-num">"//"</span>).replace(<span class="t-num">';'</span>, <span class="t-num">"/;"</span>);
+<span class="t-kw">let</span> bad = text.replace(<span class="t-num">';'</span>, <span class="t-num">"/;"</span>).replace(<span class="t-num">'/'</span>, <span class="t-num">"//"</span>);
+assert_eq!(good, <span class="t-num">"a/;b"</span>);
+assert_eq!(bad, <span class="t-num">"a//;b"</span>); <span class="t-com">// čita se kao: a, prava crta, pa obično ;</span></pre>
+<ul><li><b>Ne traži oznaku bilo gde.</b> U <code>c//;/;</code> se prvi <code>/;</code> nalazi na pogrešnom mestu, jer njegova crta pripada paru ispred. Parovi se broje od početka:</li></ul>
+<pre>assert_eq!(<span class="t-num">"c//;/;"</span>.find(<span class="t-num">"/;"</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// a kraj je na mestu 4</span></pre>
+<ul><li><b>Ne piši svoju zaštitu za tuđi jezik.</b> Za SQL postoje parametri upita, a za HTML i komandnu liniju gotove funkcije. Izostavljen jedan slučaj tu nije greška u prikazu, nego bezbednosni propust.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0271_encode_decode_strings/index.html">271. Encode and Decode Strings</a>: Spisak tekstova pretvori u jedan tekst i vrati ga nazad, iako u njima sme da bude bilo koji znak. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="prefiks-duzine.html">Length prefix</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="split.html">split</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":48,"of":163,"prev":{"name":"Dynamic programming","href":"dinamicko-programiranje.html"},"next":{"name":"Expand around center","href":"sirenje-iz-centra.html"}}]);</script>
+</body>
+</html>

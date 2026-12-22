@@ -28,9 +28,19 @@ window.LC_NAV = {
    "page": "partial_moves/index.html"
   },
   {
+   "title": "Take, replace and swap",
+   "group": "Ownership",
+   "page": "take_replace_swap/index.html"
+  },
+  {
    "title": "Lifetimes",
    "group": "Borrowing",
    "page": "lifetimes/index.html"
+  },
+  {
+   "title": "Reborrowing",
+   "group": "Borrowing",
+   "page": "reborrowing/index.html"
   },
   {
    "title": "RefCell at runtime",
@@ -61,6 +71,16 @@ window.LC_NAV = {
    "title": "Array, Vec and boxed slice",
    "group": "Heap",
    "page": "array_vec_slice/index.html"
+  },
+  {
+   "title": "HashMap in memory",
+   "group": "Heap",
+   "page": "hash_map_layout/index.html"
+  },
+  {
+   "title": "Nested and flat Vec",
+   "group": "Heap",
+   "page": "nested_flat_vec/index.html"
   },
   {
    "title": "String, &str and bytes",
@@ -111,6 +131,11 @@ window.LC_NAV = {
    "title": "Struct layout and padding",
    "group": "Layout",
    "page": "struct_layout/index.html"
+  },
+  {
+   "title": "Async functions and futures",
+   "group": "Concurrency",
+   "page": "async_futures/index.html"
   },
   {
    "title": "Shared state between threads",

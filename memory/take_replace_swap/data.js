@@ -1,0 +1,13 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "replace": "use std::mem;\n\nstruct Draft {\n    text: String,\n    sent: u32,\n}\n\nfn send(draft: &mut Draft) -> String {\n    draft.sent += 1;\n    // Nova vrednost mora da postoji pre nego što stara izađe.\n    let next = String::from(\"Re:\");\n    let text = mem::replace(&mut draft.text, next);\n    text\n}\n\npub fn run(text: &str) -> String {\n    let mut draft = Draft {\n        text: String::from(text),\n        sent: 0,\n    };\n    let out = send(&mut draft);\n    format!(\"{out}|{}|{}\", draft.text, draft.sent)\n}\n",
+  "swap": "use std::mem;\n\nfn turn(front: &mut String, back: &mut String) {\n    mem::swap(front, back);\n    // Stari tekst se briše, a njegovo mesto na heap-u ostaje.\n    back.clear();\n}\n\npub fn run(text: &str) -> String {\n    let mut front = String::from(\"Iva\");\n    let mut back = String::from(text);\n    turn(&mut front, &mut back);\n    // Ima mesta za tri bajta, pa se ne traži novo.\n    back.push_str(\"ok\");\n    format!(\"{front}|{back}\")\n}\n",
+  "take": "use std::mem;\n\nstruct Draft {\n    text: String,\n    sent: u32,\n}\n\nfn send(draft: &mut Draft) -> String {\n    draft.sent += 1;\n    // Tekst izlazi, a na njegovom mestu ostaje prazan String.\n    let text = mem::take(&mut draft.text);\n    text\n}\n\npub fn run(text: &str) -> String {\n    let mut draft = Draft {\n        text: String::from(text),\n        sent: 0,\n    };\n    let out = send(&mut draft);\n    // Nacrt je i dalje ceo, pa u njega može da se piše dalje.\n    draft.text.push_str(\"ok\");\n    format!(\"{out}|{}|{}\", draft.text, draft.sent)\n}\n",
+  "moved_out": "struct Draft {\n    text: String,\n    sent: u32,\n}\n\nfn send(draft: &mut Draft) -> String {\n    draft.sent += 1;\n    let text = draft.text;\n    text\n}\n\npub fn run(text: &str) -> String {\n    let mut draft = Draft {\n        text: String::from(text),\n        sent: 0,\n    };\n    let out = send(&mut draft);\n    format!(\"{out}|{}|{}\", draft.text, draft.sent)\n}\n",
+  "two_elements": "use std::mem;\n\npub fn run(text: &str) -> String {\n    let mut pair = [String::from(\"Iva\"), String::from(text)];\n    mem::swap(&mut pair[0], &mut pair[1]);\n    format!(\"{}|{}\", pair[0], pair[1])\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"hvala\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

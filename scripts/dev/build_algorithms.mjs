@@ -218,7 +218,7 @@ function build(name) {
 const ORDER = ["O(1)", "O(1) po pozivu", "O(log n)", "O(k)", "O(n)", "O(n) po pozivu", "O(n log n)"];
 
 // Redosled grupa za prethodna i sledeća stranica; nepoznate grupe idu posle ovih.
-const GROUP_ORDER = ["Creational", "Structural", "Behavioral", "Arrays", "Searching", "Sorting", "Graphs", "Strings", "Dynamic programming", "Randomized", "Hashing", "Queues", "Caches", "Ordered sets", "Disjoint sets", "Prefix trees", "Range queries", "Arenas", "Text buffers", "Ports and adapters", "Wiring", "Messaging", "Reliability", "Data", "Processing", "Boundaries", "Layers", "Error handling", "Enums and matching", "Iterators", "Types as guarantees", "Ownership and borrowing", "Ownership", "Borrowing", "Stack", "Heap", "Smart pointers", "Static", "Layout", "Traits and dispatch", "Concurrency", "Strings and memory"];
+const GROUP_ORDER = ["Creational", "Structural", "Behavioral", "Arrays", "Searching", "Sorting", "Graphs", "Strings", "Dynamic programming", "Randomized", "Hashing", "Queues", "Caches", "Ordered sets", "Disjoint sets", "Prefix trees", "Range queries", "Arenas", "Persistent", "Text buffers", "Ports and adapters", "Wiring", "Messaging", "Reliability", "Data", "Processing", "Boundaries", "Layers", "Error handling", "Enums and matching", "Iterators", "Types as guarantees", "Ownership and borrowing", "Ownership", "Borrowing", "Stack", "Heap", "Smart pointers", "Static", "Layout", "Traits and dispatch", "Concurrency", "Strings and memory"];
 function writeNav() {
   const items = readdirSync(dirRoot).filter((n) => existsSync(join(dirRoot, n, "nav.json")))
     .map((n) => JSON.parse(readFileSync(join(dirRoot, n, "nav.json"), "utf8")));

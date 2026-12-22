@@ -1,0 +1,26 @@
+{
+  "any": [
+    {"n": 10, "in_order": 78.5, "descend": 30.2, "two_cases": 30.0},
+    {"n": 100, "in_order": 433.4, "descend": 53.9, "two_cases": 41.4},
+    {"n": 1000, "in_order": 3885.3, "descend": 80.8, "two_cases": 45.3},
+    {"n": 10000, "in_order": 60491.5, "descend": 112.9, "two_cases": 63.6}
+  ],
+  "no_right": [
+    {"n": 10, "in_order": 75.6, "descend": 28.0, "two_cases": 28.4},
+    {"n": 100, "in_order": 435.4, "descend": 51.5, "two_cases": 51.0},
+    {"n": 1000, "in_order": 3891.5, "descend": 82.4, "two_cases": 80.7},
+    {"n": 10000, "in_order": 69256.1, "descend": 111.7, "two_cases": 117.6}
+  ],
+  "first": [
+    {"n": 10, "in_order": 49.0, "descend": 20.6, "two_cases": 24.4},
+    {"n": 100, "in_order": 115.8, "descend": 36.2, "two_cases": 34.6},
+    {"n": 1000, "in_order": 206.8, "descend": 48.5, "two_cases": 50.3},
+    {"n": 10000, "in_order": 301.6, "descend": 93.4, "two_cases": 94.6}
+  ],
+  "chain": [
+    {"n": 10, "in_order": 197.8, "descend": 43.1, "two_cases": 35.7},
+    {"n": 100, "in_order": 788.5, "descend": 276.3, "two_cases": 206.5},
+    {"n": 1000, "in_order": 7770.7, "descend": 2585.9, "two_cases": 2753.1},
+    {"n": 10000, "in_order": 156053.6, "descend": 64471.2, "two_cases": 64284.4}
+  ]
+}

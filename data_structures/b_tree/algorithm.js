@@ -408,7 +408,8 @@
       ["Analogija", `
         <p>Biblioteka sa policama i natpisima. Na kraju reda stoji natpis sa nekoliko slova, i jedan pogled na njega isključi skoro sve police. Binarno stablo bi bilo biblioteka sa po jednim slovom na natpisu: posle svakog pogleda hoda se do sledećeg. Čitanje natpisa je brzo, hodanje nije, pa na natpis treba staviti više. Kad se polica napuni, pored nje se stavi nova, i jedan red se dopiše na natpis.</p>`],
       ["Veze sa drugim strukturama", `
-        <ul><li><b>${concept("btreeset", "BTreeSet")}</b> i ${code("BTreeMap")} su ova struktura, sa brisanjem, iteratorima u oba smera i pristupom opsegu.</li>
+        <ul><li><a href="../lsm_tree/index.html"><b>LSM tree</b></a>: druga podela posla. Izmena se ne upisuje na svoje mesto, nego se dopisuje, a redosled se sređuje kasnije, spajanjem.</li>
+          <li><b>${concept("btreeset", "BTreeSet")}</b> i ${code("BTreeMap")} su ova struktura, sa brisanjem, iteratorima u oba smera i pristupom opsegu.</li>
         <li><b>${concept("binarno-stablo-pretrage", "Binarno stablo pretrage")}</b> je krajnost sa jednim ključem po čvoru.</li>
         <li><b><a href="../red_black_tree/index.html">Crveno-crno stablo</a></b> je B-stablo sa ${code("M = 4")} zapisano u binarnim čvorovima: crveni čvor je ključ koji pripada istom širokom čvoru kao njegov roditelj.</li>
         <li><b><a href="${SKIP}">Skip list</a></b> daje isti očekivani broj koraka bez deljenja, ali i bez ključeva koji su u memoriji zajedno.</li>

@@ -109,9 +109,12 @@ Korak po korak je to prikazano u zadatku [Shortest Word Distance II](problem:024
 - **Spajanje uređenih delova.** Kad pri [spajanju](pojam:spajanje-sortiranih-nizova) dugo „pobeđuje“ isti niz, algoritam Timsort prelazi na skokove i ceo komad kopira odjednom.
 - **Pretraživači teksta**, za presek spiskova dokumenata u [invertovanom indeksu](pojam:invertovani-indeks).
 - **Niz nepoznate dužine**, na primer datoteka ili stranice nekog servisa. Gornje granice nema, pa se do nje dođe skokovima.
+- **Greška koja je verovatno blizu.** U zadatku [First Bad Version](problem:0278#skokovi) broj provera zavisi od mesta prve neispravne verzije, a ne od broja verzija.
 - **Kraj grupe jednakih** u uređenom nizu, kao u zadacima [Remove Duplicates](problem:0026#skokovi) i [Find First and Last Position](problem:0034#skokovi).
 
 Samo pravilo 1, 2, 4, 8 je primena [udvostručavanja](pojam:udvostrucavanje).
+
+- **Granica blizu kraja.** Skokovi mogu da krenu i od poslednjeg člana unazad, kao u zadatku [H-Index II](problem:0275#skokovi), gde se uslov uz to ne odnosi na samu vrednost, nego na vrednost i broj članova do kraja.
 
 ## Na šta paziti
 

@@ -381,7 +381,8 @@ for line in cart.iter() {
           <li><b>Protiv:</b> granica se bira prema današnjim metodama. Ako sutra <code>take</code> mora da zna kupca, deo opet treba proširiti.</li>
           <li><b>Protiv:</b> javna metoda ne može da iskoristi podelu po poljima. Korisnik paketa polja ne vidi, pa za njega <code>&amp;mut self</code> ostaje „sve“.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: kopija zbog potpisa koji traži vlasništvo; ovde je zbog potpisa koji traži previše polja.</li>
+          <ul><li><a href="../../memory/reborrowing/index.html"><b>Reborrowing</b></a>: pozajmice polja na crtežu memorije, sa trakom ko kada sme da piše.</li>
+          <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: kopija zbog potpisa koji traži vlasništvo; ovde je zbog potpisa koji traži previše polja.</li>
           <li><a href="../take_replace/index.html"><b>Take and replace</b></a>: kad podatak treba izneti, a ne samo gledati.</li>
           <li><a href="../arena_indices/index.html"><b>Arena indices</b></a>: indeks umesto pozajmice, kad veze među delovima nisu stablo.</li>
           <li><a href="../../concepts/split-at-mut.html"><b>split_at_mut</b></a>: podela niza, sa primerima iz zadataka.</li>

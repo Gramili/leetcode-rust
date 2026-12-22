@@ -1,7 +1,7 @@
 ---
 title: split_at
 summary: Deli tekst ili isečak na dva susedna dela na zadatom mestu, bez kopiranja.
-related: isecak, split, split-once, split-first, split-at-mut, zivotni-vek, rastavljanje-po-gramatici, tekst
+related: isecak, split, split-once, split-first, split-at-mut, zivotni-vek, rastavljanje-po-gramatici, tekst, prefiks-duzine
 docs: str::split_at | https://doc.rust-lang.org/std/primitive.str.html#method.split_at
 docs: str::split_at_checked | https://doc.rust-lang.org/std/primitive.str.html#method.split_at_checked
 docs: slice::split_at | https://doc.rust-lang.org/std/primitive.slice.html#method.split_at

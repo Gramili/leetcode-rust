@@ -15,6 +15,16 @@ window.LC_LIST = {
    "best": "Arena, veze su brojevi"
   },
   {
+   "title": "Associated types vs generic parameters",
+   "summary": "Tip koji bira pozivalac je parametar traita, a tip koji iz toga sledi je pridružen; zamenjene uloge daju E0283 ili E0119.",
+   "page": "associated_types/index.html",
+   "group": "Traits and dispatch",
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": 3,
+   "best": "Mul<Rhs> sa type Output"
+  },
+  {
    "title": "Borrow instead of clone",
    "summary": "Funkcija koja samo čita traži pozajmicu, pa pozivalac ne mora da pravi kopiju da bi zadržao svoje podatke.",
    "page": "borrow_not_clone/index.html",
@@ -55,6 +65,16 @@ window.LC_LIST = {
    "best": "Cow"
   },
   {
+   "title": "Custom iterator instead of returning a Vec",
+   "summary": "Umesto celog niza vraća se iterator koji pamti dokle je stigao, pa pozivalac odlučuje koliko se računa, i kad kraja nema.",
+   "page": "custom_iterator/index.html",
+   "group": "Iterators",
+   "time": "O(k · s)",
+   "space": "O(1)",
+   "solutions": 3,
+   "best": "from_fn i impl Iterator"
+  },
+  {
    "title": "Composition instead of Deref inheritance",
    "summary": "Antiobrazac: Deref daje tuđe metode, ali one nikad ne zovu tvoje, pa se pravilo tiho zaobiđe. Zamena je privatno polje sa izričitim prosleđivanjem.",
    "page": "deref_polymorphism/index.html",
@@ -75,6 +95,16 @@ window.LC_LIST = {
    "best": "Enum i match"
   },
   {
+   "title": "Entry API instead of double lookup",
+   "summary": "Jedno traženje vrati mesto u mapi, pa se na njemu upiše, izmeni ili izbriše, umesto da se isti ključ traži dva ili tri puta.",
+   "page": "entry_api/index.html",
+   "group": "Ownership and borrowing",
+   "time": "O(1) po pozivu",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "match nad Entry"
+  },
+  {
    "title": "Enum state instead of flags",
    "summary": "Polja bool i Option dozvoljavaju ekran koji je i uspeo i pao; enum sa podacima po varijanti ima samo stanja koja postoje.",
    "page": "enum_state/index.html",
@@ -85,6 +115,16 @@ window.LC_LIST = {
    "best": "Enum sa podacima po varijanti"
   },
   {
+   "title": "Error context and source chain",
+   "summary": "Svaki sloj doda šta je radio, a source povezuje do uzroka: ispis kaže i koji fajl, i svaki podatak samo jednom.",
+   "page": "error_context/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Opis po sloju i source"
+  },
+  {
    "title": "Error enum instead of String errors",
    "summary": "Greška kao enum sa From i source: pozivalac bira reakciju po varijanti, a ne po rečima u poruci.",
    "page": "error_enum/index.html",
@@ -93,6 +133,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Enum sa From i source"
+  },
+  {
+   "title": "Explicit overflow handling",
+   "summary": "Šta se dešava kad račun izađe iz tipa piše u kodu, prema značenju broja, umesto da debug padne a release ćutke premota.",
+   "page": "explicit_overflow/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "checked_add i checked_sub"
   },
   {
    "title": "Extension trait for foreign types",
@@ -135,6 +185,16 @@ window.LC_LIST = {
    "best": "Prolaz sa pamćenjem"
   },
   {
+   "title": "Let-else and guard clauses",
+   "summary": "Provera koja ne prolazi odmah napušta funkciju, sa odgovorom u sledećem redu, pa posao ostaje na kraju i bez uvlačenja.",
+   "page": "let_else/index.html",
+   "group": "Enums and matching",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "let else i rani izlaz"
+  },
+  {
    "title": "Short lock scope",
    "summary": "Brava traje koliko i odluka, a ne koliko i posao: proveri i zauzmi zajedno, pusti, pa tek onda čekaj.",
    "page": "lock_scope/index.html",
@@ -163,6 +223,16 @@ window.LC_LIST = {
    "space": "O(1)",
    "solutions": 2,
    "best": "Svaki broj ima svoj tip"
+  },
+  {
+   "title": "Option combinators instead of nested match",
+   "summary": "Koraci od kojih svaki može da ne nađe ništa ređaju se u lanac, pa se rezerva piše jednom, a ne u svakoj grani.",
+   "page": "option_combinators/index.html",
+   "group": "Enums and matching",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "and_then, filter, unwrap_or"
   },
   {
    "title": "Options struct with Default",
@@ -205,6 +275,16 @@ window.LC_LIST = {
    "best": "Čuvar sa Drop"
   },
   {
+   "title": "Safe wrapper around unsafe",
+   "summary": "Uslov se proveri pre unsafe bloka ili ga čuvaju privatna polja, pa bezbedan potpis zaista važi za svaki ulaz.",
+   "page": "safe_unsafe/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "Gotova funkcija iz std"
+  },
+  {
    "title": "Sealed trait instead of open trait",
    "summary": "Javni trait koji spolja svako zove, a niko ne implementira, pa nova metoda ne lomi tuđ kod.",
    "page": "sealed_trait/index.html",
@@ -245,6 +325,16 @@ window.LC_LIST = {
    "best": "Iznošenje samo sadržaja"
   },
   {
+   "title": "TryFrom instead of as",
+   "summary": "Pretvaranje koje ne mora da uspe vrati grešku, umesto da as ćutke napravi drugi broj koji pokvari sve posle sebe.",
+   "page": "try_from_conversion/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "TryFrom za sopstveni tip"
+  },
+  {
    "title": "Typestate instead of runtime flags",
    "summary": "Svako stanje je drugi tip sa svojim metodama, pa se pogrešan redosled poziva ne prevodi, umesto da se proverava zastavicama.",
    "page": "typestate/index.html",
@@ -253,12 +343,23 @@ window.LC_LIST = {
    "space": "O(1)",
    "solutions": 3,
    "best": "Stanje u tipu"
+  },
+  {
+   "title": "Weak back references",
+   "summary": "Roditelj drži decu, a dete do roditelja ima slabu vezu: krug ne nastaje, i zatvaranje zaista zatvori.",
+   "page": "weak_back_refs/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Weak nazad"
   }
  ],
  "order": [
   "O(1)",
   "O(1) po pozivu",
   "O(n)",
-  ""
+  "",
+  "O(k · s)"
  ]
 };

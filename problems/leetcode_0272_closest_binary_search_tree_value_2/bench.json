@@ -1,0 +1,32 @@
+{
+  "few": [
+    {"n": 10, "sort_all": 329.7, "window": 143.7, "two_stacks": 156.2},
+    {"n": 100, "sort_all": 2441.4, "window": 630.0, "two_stacks": 166.8},
+    {"n": 1000, "sort_all": 27701.9, "window": 5609.2, "two_stacks": 225.5},
+    {"n": 10000, "sort_all": 358952.7, "window": 88935.0, "two_stacks": 230.1}
+  ],
+  "low": [
+    {"n": 10, "sort_all": 350.7, "window": 94.0, "two_stacks": 118.1},
+    {"n": 100, "sort_all": 2376.5, "window": 109.1, "two_stacks": 139.2},
+    {"n": 1000, "sort_all": 26657.3, "window": 132.9, "two_stacks": 145.9},
+    {"n": 10000, "sort_all": 364707.3, "window": 167.1, "two_stacks": 187.7}
+  ],
+  "half": [
+    {"n": 10, "sort_all": 349.4, "window": 135.0, "two_stacks": 130.2},
+    {"n": 100, "sort_all": 2479.3, "window": 963.6, "two_stacks": 728.8},
+    {"n": 1000, "sort_all": 28438.5, "window": 8155.9, "two_stacks": 6584.5},
+    {"n": 10000, "sort_all": 370083.1, "window": 122811.6, "two_stacks": 94816.0}
+  ],
+  "all": [
+    {"n": 10, "sort_all": 344.9, "window": 146.7, "two_stacks": 173.7},
+    {"n": 100, "sort_all": 2717.2, "window": 1019.2, "two_stacks": 1530.0},
+    {"n": 1000, "sort_all": 27913.2, "window": 9898.6, "two_stacks": 13040.1},
+    {"n": 10000, "sort_all": 359975.8, "window": 148411.6, "two_stacks": 185412.6}
+  ],
+  "chain": [
+    {"n": 10, "sort_all": 291.5, "window": 125.9, "two_stacks": 131.7},
+    {"n": 100, "sort_all": 2392.7, "window": 590.2, "two_stacks": 453.2},
+    {"n": 1000, "sort_all": 27979.8, "window": 5426.6, "two_stacks": 3389.9},
+    {"n": 10000, "sort_all": 399423.8, "window": 73997.9, "two_stacks": 82054.3}
+  ]
+}

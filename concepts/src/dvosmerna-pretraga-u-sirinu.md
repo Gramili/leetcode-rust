@@ -2,7 +2,7 @@
 title: Bidirectional BFS
 serbian: Dvosmerna pretraga u širinu
 summary: Pretraga kreće i od početka i od cilja, i staje kad se dva talasa dodirnu. Svaki ide samo do pola puta.
-related: pretraga-u-sirinu, graf, hashset, mem-swap, kante-po-obrascu, dajkstrin-algoritam
+related: pretraga-u-sirinu, graf, hashset, mem-swap, kante-po-obrascu, dajkstrin-algoritam, susret-na-sredini
 ---
 ## Ideja
 

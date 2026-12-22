@@ -1,0 +1,16 @@
+{
+  "pogled": [
+    {"n": 10, "with_contains": 1429.3, "with_remove": 976.8, "with_entry": 666.7},
+    {"n": 100, "with_contains": 14787.9, "with_remove": 10473.0, "with_entry": 7145.3},
+    {"n": 1000, "with_contains": 146596.2, "with_remove": 99071.0, "with_entry": 67334.1},
+    {"n": 10000, "with_contains": 1598065.1, "with_remove": 1119474.9, "with_entry": 804292.2},
+    {"n": 100000, "with_contains": 18087660.0, "with_remove": 13867427.0, "with_entry": 11200598.0}
+  ],
+  "vlasnistvo": [
+    {"n": 10, "with_contains": 1719.8, "with_remove": 1325.5, "with_entry": 1257.0, "hits_entry": 976.0, "hits_get_mut": 565.6},
+    {"n": 100, "with_contains": 19298.8, "with_remove": 12959.8, "with_entry": 11763.2, "hits_entry": 9898.7, "hits_get_mut": 5521.4},
+    {"n": 1000, "with_contains": 177669.7, "with_remove": 130485.5, "with_entry": 120817.3, "hits_entry": 99240.2, "hits_get_mut": 59901.0},
+    {"n": 10000, "with_contains": 2027550.8, "with_remove": 1569239.5, "with_entry": 1455080.9, "hits_entry": 1370035.8, "hits_get_mut": 962374.6},
+    {"n": 100000, "with_contains": 27930471.0, "with_remove": 24288215.0, "with_entry": 19882703.0, "hits_entry": 22662739.0, "hits_get_mut": 18970201.0}
+  ]
+}

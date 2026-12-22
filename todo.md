@@ -26,6 +26,8 @@
 
 **Slepa proba ponovljena 22. 12. 2026**, sa svim karticama do `najblizi-dogadjaj`: 15 od 15 tačno, a sva četiri nepokrivena opisa su prepoznata. Našla je grešku u `read_framed` (prekid usred dužine se računao kao uredan kraj) i zastareo spisak nepokrivenog u skillu; oba su ispravljena. Ostale zamerke, nisu urađene: `nadji.mjs` i za nepokriven problem ponudi do četiri kartice; `rastavljanje-na-reci` ne kaže šta kad reč nije u rečniku; `spajanje-uredjenih` ne kaže da se poredi ceo zapis; `povezane-oblasti` ne kaže kako se dobija najveća površina.
 
+**Nove kartice posle bloka 271–290 (22. 12. 2026):** `prva-promena-odgovora`, `naizmenicno-opsluzivanje`; `najmanje-koraka` je dobila `distance_to_nearest`. Opis skilla je dopunjen, a slepa proba sa njima nije ponovljena.
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.
@@ -124,7 +126,7 @@ Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), br
 
 ## Memory: primeri
 
-Celina `memory/` ima 25 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Pet novih (21–25) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+Celina `memory/` ima 30 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Deset novih (21–30) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
 
 Prvih šest (preporuka):
 - [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
@@ -146,10 +148,15 @@ Dodato 22. 12. 2026:
 - [x] 23. Iterator chains: `map` i `filter` su strukture na stack-u, a heap se dira tek kod `collect` → `memory/iterator_chains`
 - [x] 24. Generics and monomorphization: jedna funkcija u kodu, po jedna u programu za svaki tip → `memory/generics`
 - [x] 25. Self-referential struct: zašto struktura ne sme da drži pogled na samu sebe, i šta umesto toga → `memory/self_reference`
+- [x] 26. Reborrowing: kraća pozajmica kroz `&mut`, i kada ne nastane sama → `memory/reborrowing`
+- [x] 27. Take, replace and swap: vrednost iza `&mut` se zameni, a slova na heap-u ostaju → `memory/take_replace_swap`
+- [x] 28. Nested and flat Vec: tabela kao niz nizova i kao jedan blok → `memory/nested_flat_vec`
+- [x] 29. HashMap in memory: šta je na stack-u, šta u tabeli, a šta posebno na heap-u → `memory/hash_map_layout`
+- [x] 30. Async functions and futures: stanje koje preživi `.await`, i zašto `Pin` → `memory/async_futures`
 
 ## Data structures: sledeće strukture
 
-Celina `data_structures/` ima 15 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
+Celina `data_structures/` ima 20 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
 
 Prvih pet (preporuka):
 - [x] 1. Binary heap: stablo smešteno u niz, najmanji je uvek na vrhu (delom u `algorithms/heapsort`) → `data_structures/binary_heap`
@@ -165,20 +172,37 @@ Posle njih:
 - [x] 9. Gap buffer: tekst sa rupom na mestu kursora → `data_structures/gap_buffer`
 - [x] 10. Count-Min Sketch: približno brojanje u maloj, stalnoj memoriji → `data_structures/count_min_sketch`
 
+Dodato 22. 12. 2026, na zahtev korisnika:
+- [x] 11. Bitset: skup malih brojeva kao bitovi, i kad raspon postane preredak → `data_structures/bitset`
+- [x] 12. HyperLogLog: približan broj različitih u stalnoj memoriji → `data_structures/hyperloglog`
+- [x] 13. Rope: dugačak tekst kao stablo komada → `data_structures/rope`
+- [x] 14. K-d tree: najbliža tačka i pravougaonik → `data_structures/kd_tree`
+- [x] 15. LSM tree: dopisivanje pa spajanje, naspram izmene na mestu → `data_structures/lsm_tree`
+
 Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve stranice, povezane međusobno. Postojećem B-tree nedostaje brisanje; to je posebna dopuna.
 
 ## Rust patterns: sledeće stranice
 
-Celina `rust_patterns/` ima 25 stranica. Novih pet, 22. 12. 2026, na zahtev korisnika:
+Celina `rust_patterns/` ima 35 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
 - [x] 1. Enum state instead of flags: `bool` i `Option` polja dozvoljavaju stanja koja ne postoje → `rust_patterns/enum_state`
 - [x] 2. Flexible parameters: `&str`, `AsRef` i `Into` umesto `&String` i `&Vec<T>` → `rust_patterns/flexible_params`
 - [x] 3. Collect into Result: prva greška ili sve greške, bez ručne petlje → `rust_patterns/collect_result`
 - [x] 4. Short lock scope: brava se pušta pre sporog posla; koliko dugo živi privremeni čuvar → `rust_patterns/lock_scope`
 - [x] 5. Options struct with Default: imenovana podešavanja umesto dugog spiska argumenata → `rust_patterns/options_default`
+- [x] 6. Entry API instead of double lookup → `rust_patterns/entry_api`
+- [x] 7. Option combinators instead of nested match → `rust_patterns/option_combinators`
+- [x] 8. Let-else and guard clauses → `rust_patterns/let_else`
+- [x] 9. Custom iterator instead of returning a Vec → `rust_patterns/custom_iterator`
+- [x] 10. Associated types vs generic parameters → `rust_patterns/associated_types`
+- [x] 11. TryFrom instead of as → `rust_patterns/try_from_conversion`
+- [x] 12. Explicit overflow handling → `rust_patterns/explicit_overflow`
+- [x] 13. Weak back references → `rust_patterns/weak_back_refs`
+- [x] 14. Error context and source chain → `rust_patterns/error_context`
+- [x] 15. Safe wrapper around unsafe → `rust_patterns/safe_unsafe`
 
 ## Architecture: sledeće stranice
 
-Celina `architecture/` ima 15 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
+Celina `architecture/` ima 20 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
 
 Prvih pet (preporuka), svaka polazi od kvara koji se odigra korak po korak:
 - [x] 1. Transactional outbox: izmena i poruka se upišu zajedno, pa se poruka ne izgubi kad program padne između (nastavlja `architecture/events`) → `architecture/outbox`
@@ -193,6 +217,13 @@ Posle njih:
 - [x] 8. Actor model: svako stanje ima jednog vlasnika, koji prima poruke redom (srodno: `rust_patterns/channels`) → `architecture/actor_model`
 - [x] 9. Pipes and filters: obrada kao niz malih koraka, i šta biva kad je jedan spor → `architecture/pipes_filters`
 - [x] 10. Functional core, imperative shell: pravila su čiste funkcije, a čitanje i upis su na obodu (srodno: `architecture/hexagonal`) → `architecture/functional_core`
+
+Dodato 22. 12. 2026, na zahtev korisnika:
+- [x] 11. Cache-aside: stara vrednost ostane u kešu, i navala kad ključ istekne → `architecture/cache_aside`
+- [x] 12. Optimistic concurrency control: izgubljena izmena i broj verzije → `architecture/optimistic_concurrency`
+- [x] 13. Lease with fencing token: ko sme da upiše posle pauze → `architecture/lease_fencing`
+- [x] 14. Bulkhead: spor servis ne sme da zauzme sve radnike → `architecture/bulkhead`
+- [x] 15. Strangler fig: zamena starog programa deo po deo → `architecture/strangler_fig`
 
 Mikroservisi namerno nisu na spisku: to je odluka o podeli sistema, a glavne teškoće pokrivaju 1–4 i 7.
 

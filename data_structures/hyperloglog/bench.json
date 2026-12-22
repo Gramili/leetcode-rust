@@ -1,0 +1,32 @@
+{
+  "dodavanje": [
+    { "n": 100, "exact": 30151.410, "linear": 19146.898, "hyperloglog": 20987.645 },
+    { "n": 1000, "exact": 31874.168, "linear": 20217.791, "hyperloglog": 22131.377 },
+    { "n": 10000, "exact": 46230.219, "linear": 21440.365, "hyperloglog": 23147.025 },
+    { "n": 100000, "exact": 71611.648, "linear": 22586.824, "hyperloglog": 24623.170 },
+    { "n": 1000000, "exact": 168767.578, "linear": 22223.721, "hyperloglog": 24310.674 }
+  ],
+  "procena": [
+    { "n": 100, "exact": 1.131, "linear": 2090.143, "hyperloglog": 54508.041 },
+    { "n": 1000, "exact": 1.225, "linear": 2101.823, "hyperloglog": 51738.480 },
+    { "n": 10000, "exact": 1.132, "linear": 2098.890, "hyperloglog": 30736.626 },
+    { "n": 100000, "exact": 1.125, "linear": 2105.542, "hyperloglog": 21611.539 },
+    { "n": 1000000, "exact": 1.130, "linear": 2103.325, "hyperloglog": 21517.259 }
+  ],
+  "memorija": [
+    { "n": 100, "exact": 4406.000, "linear": 16384.000, "hyperloglog": 16384.000 },
+    { "n": 1000, "exact": 64106.000, "linear": 16384.000, "hyperloglog": 16384.000 },
+    { "n": 10000, "exact": 548506.000, "linear": 16384.000, "hyperloglog": 16384.000 },
+    { "n": 100000, "exact": 4765706.000, "linear": 16384.000, "hyperloglog": 16384.000 },
+    { "n": 1000000, "exact": 68317706.000, "linear": 16384.000, "hyperloglog": 16384.000 }
+  ],
+  "greska": [
+    { "n": 100, "linear": 0.203, "hyperloglog": 0.519, "mean": 0.020, "trials": 1000 },
+    { "n": 1000, "linear": 0.197, "hyperloglog": 0.526, "mean": 0.002, "trials": 1000 },
+    { "n": 10000, "linear": 0.197, "hyperloglog": 0.576, "mean": 0.089, "trials": 400 },
+    { "n": 45000, "linear": 0.204, "hyperloglog": 1.766, "mean": 1.647, "trials": 200 },
+    { "n": 100000, "linear": 0.204, "hyperloglog": 0.788, "mean": 0.039, "trials": 100 },
+    { "n": 1000000, "linear": 1.559, "hyperloglog": 0.880, "mean": -0.121, "trials": 40 },
+    { "n": 3000000, "linear": 48.517, "hyperloglog": 0.689, "mean": -0.073, "trials": 20 }
+  ]
+}

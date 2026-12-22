@@ -79,6 +79,8 @@ Treći način koristi izabrano rešenje za [Longest Substring](problem:0003#posl
 
 Dve takve tabele, za dva smera preslikavanja, ima [Isomorphic Strings](problem:0205#zamene).
 
+Indeks može da se složi i iz više delova: [skraćenica reči](problem:0288#tabela) je prvo slovo, poslednje slovo i dužina, pa tabela ima 26 · 26 · 21 = 14.196 mesta.
+
 Još tri primera: cifra kao indeks u [Integer to Roman](problem:0012#tabela) i u [tasterima telefona](problem:0017#red_po_red), i slovo kao indeks u [Roman to Integer](problem:0013#zdesna).
 
 Tabela može da čuva i pomak za svako slovo, kao [Horspul u zadatku 28](problem:0028#horspul). Ako ključevi nisu brojevi, mogu prvo da se prevedu u redne brojeve: tako su zapisane reči u [zadatku 30](problem:0030#brojevi).

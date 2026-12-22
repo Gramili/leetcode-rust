@@ -379,7 +379,8 @@
           <li><b>Protiv:</b> izvedeni <code>Default</code> i <code>Deserialize</code>, i svaki <code>&amp;mut</code> ka unutrašnjosti, tiho otvaraju sporedni ulaz.</li>
           <li><b>Protiv:</b> tip za svaku sitnicu zamara. Opis proizvoda koji sme da bude bilo šta neka ostane <code>String</code>.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: isti omotač, drugi razlog. Tamo se razlikuju dve vrednosti istog oblika, a svaka vrednost je dozvoljena. Ovde tip garantuje šta je <i>unutra</i>.</li>
+          <ul><li><a href="../try_from_conversion/index.html"><b>TryFrom instead of as</b></a>: isto pravilo za brojeve, gde <code>as</code> ćutke promeni vrednost.</li>
+          <li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: isti omotač, drugi razlog. Tamo se razlikuju dve vrednosti istog oblika, a svaka vrednost je dozvoljena. Ovde tip garantuje šta je <i>unutra</i>.</li>
           <li><a href="../typestate/index.html"><b>Typestate instead of runtime flags</b></a>: tip nosi dokaz o tome šta je već urađeno, a ne o sadržaju.</li>
           <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: kako <code>EmailError</code> stigne do onoga ko odlučuje.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: isti postupak nad enumom, gde <code>State::parse</code> stoji na granici.</li>

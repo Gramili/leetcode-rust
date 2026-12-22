@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet in the middle</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Meet in the middle</h1><p><b>Susret na sredini.</b> Podeli izbore na dva dela, nabroji svaki posebno, pa spoji parove koji zajedno daju traženo. Od 2ⁿ mogućnosti ostane oko 2^(n/2).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="gruba-sila.html">Gruba sila</a> nad n izbora prođe kroz sve kombinacije, a njih je 2ⁿ ili više. Ako se izbori podele na dve polovine, svaka ima samo 2^(n/2) kombinacija. Ostaje da se nađe koja leva ide uz koju desnu, a da se ne probaju svi parovi.</p>
+<p>To može kad se rezultat <b>sabira iz dva dela</b>: za levi deo se zna koliko još nedostaje, pa se u spisku desnih delova traži baš ta vrednost. To je isti potez kao <a href="trazenje-dopune.html">traženje dopune</a> u zadatku <a href="../problems/leetcode_0001_two_sum/index.html">Two Sum</a>, samo što su „brojevi“ ovde zbirovi cele polovine.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>sve kombinacije, 2ⁿ</th><th>dve polovine, 2 · 2^(n/2)</th></tr></thead><tbody><tr><td>20</td><td>1.048.576</td><td>2.048</td></tr><tr><td>40</td><td>oko 10¹²</td><td>2.097.152</td></tr></tbody></table></div></div></section>
+<section><h3>Primer: podskup sa zadatim zbirom</h3><div><pre><span class="t-com">/// Zbirovi svih podskupova.</span>
+<span class="t-kw">fn</span> sums(numbers: &amp;[<span class="t-ty">i64</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = vec![<span class="t-num">0</span>];
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> numbers {
+        <span class="t-com">// svaki dosadašnji zbir, bez x i sa njim</span>
+        <span class="t-kw">let</span> with: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; = all.iter().map(|sum| sum + x).collect();
+        all.extend(with);
+    }
+    all
+}
+
+<span class="t-com">/// Koliko podskupova ima zbir `target`?</span>
+<span class="t-kw">fn</span> count(numbers: &amp;[<span class="t-ty">i64</span>], target: <span class="t-ty">i64</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (left, right) = numbers.split_at(numbers.len() / <span class="t-num">2</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> right = sums(right);
+    right.sort_unstable();
+    (sums(left).iter())
+        .map(|sum| {
+            <span class="t-kw">let</span> need = target - sum;
+            <span class="t-kw">let</span> from = right.partition_point(|&amp;r| r &lt; need);
+            <span class="t-kw">let</span> to = right.partition_point(|&amp;r| r &lt;= need);
+            to - from
+        })
+        .sum()
+}
+
+<span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">34</span>, <span class="t-num">4</span>, <span class="t-num">12</span>, <span class="t-num">5</span>, <span class="t-num">2</span>];
+assert_eq!(count(&amp;numbers, <span class="t-num">9</span>), <span class="t-num">2</span>); <span class="t-com">// 4 + 5 i 3 + 4 + 2</span>
+assert_eq!(count(&amp;numbers, <span class="t-num">30</span>), <span class="t-num">0</span>);
+
+<span class="t-kw">let</span> all = sums(&amp;numbers);
+assert_eq!(all.iter().filter(|&amp;&amp;s| s == <span class="t-num">9</span>).count(), <span class="t-num">2</span>); <span class="t-com">// gruba sila</span></pre>
+<p>Za levi zbir 7 (od 3 i 4) i cilj 9 nedostaje 2, a u uređenom spisku desnih zbirova se ona nađe polovljenjem:</p>
+<div class="strip"><div class="step"><span>desni zbirovi</span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>2</b></span><span class="c "><b>5</b></span><span class="c "><b>7</b></span><span class="c "><b>12</b></span><span class="c "><b>14</b></span><span class="c "><b>17</b></span><span class="c "><b>19</b></span></div></div><div class="step"><span>nedostaje    </span><div class="cells"><span class="c found"><b>2</b></span></div></div></div></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Svaki izbor se na tačno jedan način deli na levi i desni deo. Petlja prođe kroz sve leve delove, a za svaki nađe <b>sve</b> desne koji ga dopunjavaju. Zato se nijedan izbor ne izgubi i ne broji dvaput.</p></div></section>
+<section><h3>Uslov: delovi moraju da budu nezavisni</h3><div><p>Vrednost desnog dela ne sme da zavisi od toga šta je izabrano levo. Kod zbira podskupa to važi samo po sebi. Kod drugih zadataka mesto preseka mora da se bira pažljivo.</p>
+<p>U zadatku <a href="../problems/leetcode_0282_expression_add_operators/index.html#susret">Expression Add Operators</a> se između cifara stavljaju znaci. Presek ispred puta ne valja, jer <code>*3</code> nema svoju vrednost dok se ne zna šta je levo. Zato se seče samo ispred plusa ili minusa, a početak uvek sadrži ceo poslednji sabirak.</p>
+<p>Presek ne mora da bude na pola. Kad jedna strana raste brže od druge, ili se skuplje obrađuje, pomeri se tako da obe koštaju približno isto.</p></div></section>
+<section><h3>Kako se traži drugi deo</h3><div><ul><li><b>Uređen spisak i <a href="binarna-pretraga.html">binarna pretraga</a>.</b> Jednake vrednosti stoje jedna do druge, pa se lako uzmu sve. Radi i za pitanje „najbliže cilju“.</li><li><b>Heš mapa</b> od vrednosti ka izborima. Samo za tačno poklapanje.</li><li><b><a href="dva-pokazivaca.html">Dva pokazivača</a></b>, kad se oba spiska urede: levi ide naviše, desni naniže.</li></ul></div></section>
+<section><h3>Cena je memorija</h3><div><p>Vraćanje unazad troši memoriju srazmernu dubini, a ovde ceo spisak jedne strane mora da stane. Za n = 40 je to oko milion zbirova, a za n = 60 već milijarda. Memorija je zato obično ono što prvo ograniči ovu metodu.</p></div></section>
+<section><h3>Srodno</h3><div><p><a href="dvosmerna-pretraga-u-sirinu.html">Dvosmerna pretraga u širinu</a> je ista zamisao u grafu: umesto jednog talasa do cilja, dva koja se sretnu na pola puta.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Malo izbora.</b> Za nekoliko članova je priprema spiska skuplja od same pretrage.</li><li><b>Male cele vrednosti.</b> Za zbir do nekoliko hiljada je <a href="problem-ranca.html">problem ranca</a> polinomski, dakle mnogo bolji.</li><li><b>Dobro odsecanje.</b> Kad se većina grana odbaci rano, obično <a href="vracanje-unazad.html">vraćanje unazad</a> prođe kroz manje mogućnosti nego što ima jedna polovina.</li><li><b>Skoro svaki par je odgovor.</b> Tada posao određuje broj odgovora, a njega nijedna podela ne smanjuje.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0282_expression_add_operators/index.html">282. Expression Add Operators</a>: Umetni +, − i * između cifara, i vrati sve izraze koji imaju zadatu vrednost.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="dvosmerna-pretraga-u-sirinu.html">Bidirectional BFS</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="trazenje-dopune.html">Complement lookup</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":90,"of":163,"prev":{"name":"Matrix transpose","href":"transponovanje.html"},"next":{"name":"Memoization","href":"memoizacija.html"}}]);</script>
+</body>
+</html>

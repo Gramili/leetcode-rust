@@ -1,0 +1,25 @@
+{
+  "chain": [
+    {"n": 3, "brute_force": 26.9, "calls_brute_force": 8.0, "score_table": 54.6, "calls_score_table": 6.0, "eliminate_then_verify": 20.2, "calls_eliminate_then_verify": 6.0, "tournament": 92.3, "calls_tournament": 5.0},
+    {"n": 10, "brute_force": 260.0, "calls_brute_force": 99.0, "score_table": 292.6, "calls_score_table": 90.0, "eliminate_then_verify": 70.4, "calls_eliminate_then_verify": 27.0, "tournament": 177.7, "calls_tournament": 24.0},
+    {"n": 30, "brute_force": 2196.9, "calls_brute_force": 899.0, "score_table": 2680.8, "calls_score_table": 870.0, "eliminate_then_verify": 244.1, "calls_eliminate_then_verify": 87.0, "tournament": 486.2, "calls_tournament": 83.0},
+    {"n": 100, "brute_force": 23202.9, "calls_brute_force": 9999.0, "score_table": 27358.6, "calls_score_table": 9900.0, "eliminate_then_verify": 723.7, "calls_eliminate_then_verify": 297.0, "tournament": 1180.3, "calls_tournament": 291.0},
+    {"n": 300, "brute_force": 204804.9, "calls_brute_force": 89999.0, "score_table": 242687.7, "calls_score_table": 89700.0, "eliminate_then_verify": 2157.8, "calls_eliminate_then_verify": 897.0, "tournament": 3099.4, "calls_tournament": 889.0},
+    {"n": 1000, "brute_force": 2262247.8, "calls_brute_force": 999999.0, "score_table": 2667639.1, "calls_score_table": 999000.0, "eliminate_then_verify": 7709.4, "calls_eliminate_then_verify": 2997.0, "tournament": 12508.2, "calls_tournament": 2988.0}
+  ],
+  "random": [
+    {"n": 3, "brute_force": 22.9, "calls_brute_force": 5.4, "score_table": 63.6, "calls_score_table": 6.0, "eliminate_then_verify": 23.4, "calls_eliminate_then_verify": 5.0, "tournament": 99.2, "calls_tournament": 4.3},
+    {"n": 10, "brute_force": 102.1, "calls_brute_force": 26.8, "score_table": 663.6, "calls_score_table": 90.0, "eliminate_then_verify": 86.8, "calls_eliminate_then_verify": 22.5, "tournament": 196.0, "calls_tournament": 23.6},
+    {"n": 30, "brute_force": 302.1, "calls_brute_force": 86.8, "score_table": 5630.2, "calls_score_table": 870.0, "eliminate_then_verify": 253.2, "calls_eliminate_then_verify": 72.7, "tournament": 456.5, "calls_tournament": 82.1},
+    {"n": 100, "brute_force": 914.4, "calls_brute_force": 321.6, "score_table": 61438.8, "calls_score_table": 9900.0, "eliminate_then_verify": 864.8, "calls_eliminate_then_verify": 258.6, "tournament": 1185.3, "calls_tournament": 290.3},
+    {"n": 300, "brute_force": 3392.2, "calls_brute_force": 911.2, "score_table": 553897.3, "calls_score_table": 89700.0, "eliminate_then_verify": 2862.6, "calls_eliminate_then_verify": 756.2, "tournament": 3611.8, "calls_tournament": 888.8},
+    {"n": 1000, "brute_force": 13630.2, "calls_brute_force": 2954.8, "score_table": 6178198.8, "calls_score_table": 999000.0, "eliminate_then_verify": 10471.8, "calls_eliminate_then_verify": 2471.5, "tournament": 12948.8, "calls_tournament": 2987.0}
+  ],
+  "costly": [
+    {"n": 3, "brute_force": 2407.3, "calls_brute_force": 8.0, "score_table": 1836.7, "calls_score_table": 6.0, "eliminate_then_verify": 1806.1, "calls_eliminate_then_verify": 6.0, "tournament": 1580.0, "calls_tournament": 5.0},
+    {"n": 10, "brute_force": 29747.8, "calls_brute_force": 99.0, "score_table": 27264.8, "calls_score_table": 90.0, "eliminate_then_verify": 8130.0, "calls_eliminate_then_verify": 27.0, "tournament": 7339.4, "calls_tournament": 24.0},
+    {"n": 30, "brute_force": 270495.2, "calls_brute_force": 899.0, "score_table": 261894.6, "calls_score_table": 870.0, "eliminate_then_verify": 26099.2, "calls_eliminate_then_verify": 87.0, "tournament": 25195.4, "calls_tournament": 83.0},
+    {"n": 100, "brute_force": 3023944.7, "calls_brute_force": 9999.0, "score_table": 2979867.2, "calls_score_table": 9900.0, "eliminate_then_verify": 89017.8, "calls_eliminate_then_verify": 297.0, "tournament": 88644.9, "calls_tournament": 291.0},
+    {"n": 300, "brute_force": 27190364.5, "calls_brute_force": 89999.0, "score_table": 27112538.7, "calls_score_table": 89700.0, "eliminate_then_verify": 270402.7, "calls_eliminate_then_verify": 897.0, "tournament": 267647.3, "calls_tournament": 889.0}
+  ]
+}

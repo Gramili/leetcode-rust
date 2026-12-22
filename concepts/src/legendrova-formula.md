@@ -2,7 +2,7 @@
 title: Legendre's formula
 serbian: Ležandrova formula
 summary: Koliko puta prost broj p deli n!, kao zbir n/p + n/p² + n/p³ + ..., bez računanja samog n!.
-related: faktorijel, matematika, cifra-po-cifra, binomni-koeficijenti, trailing-zeros-i-count-ones, sito
+related: faktorijel, matematika, cifra-po-cifra, binomni-koeficijenti, trailing-zeros-i-count-ones, sito, cetiri-kvadrata
 ---
 ## Ideja
 
@@ -18,6 +18,8 @@ n = 100, p = 5       | 100/5={20} 100/25={4} 100/125=0
 ```
 
 U 25! ima dakle 6 petica, a u 100! ih ima 24.
+
+Isto ime nosi i Ležandrova teorema o tri kvadrata, koja sa ovim nema veze. Ona je na stranici [Lagranžova teorema o četiri kvadrata](pojam:cetiri-kvadrata).
 
 ## Zašto je tačno
 

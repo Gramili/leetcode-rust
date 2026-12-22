@@ -312,6 +312,7 @@
         ["Veze sa drugim obrascima", `
           <ul><li><a href="../../patterns/adapter/index.html"><b>Adapter</b></a> prilagodi <i>oblik</i> poziva. Ovaj sloj uz to prevodi pojmove.</li>
           <li><a href="../hexagonal/index.html"><b>Hexagonal architecture</b></a>: prevodilac stoji u adapteru, sa spoljne strane porta.</li>
+          <li><a href="../strangler_fig/index.html"><b>Strangler fig</b></a>: dok novi program zamenjuje stari deo po deo, ovaj sloj stoji između njih.</li>
           <li><a href="../../rust_patterns/match_exhaustive/index.html"><b>Exhaustive match</b></a>: zašto posle prevoda vredi nabrajati sva stanja.</li></ul>`],
       ],
     },

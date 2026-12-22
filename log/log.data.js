@@ -4319,6 +4319,299 @@ window.LC_LOG = {
      }
     ]
    }
+  },
+  {
+   "when": "2026-12-22 11:33",
+   "done": "2026-12-22 13:16",
+   "title": "Zadaci 271–290 i nove stranice po celinama",
+   "summary": "Dvadeset zadataka, deset stranica u Rust patterns, i po pet u Data structures, Memory i Architecture.",
+   "session": "02b5a956",
+   "links": {
+    "problems": [
+     {
+      "label": "271",
+      "name": "271. Encode and Decode Strings",
+      "href": "../problems/leetcode_0271_encode_decode_strings/index.html"
+     },
+     {
+      "label": "272",
+      "name": "272. Closest Binary Search Tree Value II",
+      "href": "../problems/leetcode_0272_closest_binary_search_tree_value_2/index.html"
+     },
+     {
+      "label": "273",
+      "name": "273. Integer to English Words",
+      "href": "../problems/leetcode_0273_integer_to_english_words/index.html"
+     },
+     {
+      "label": "274",
+      "name": "274. H-Index",
+      "href": "../problems/leetcode_0274_h_index/index.html"
+     },
+     {
+      "label": "275",
+      "name": "275. H-Index II",
+      "href": "../problems/leetcode_0275_h_index_2/index.html"
+     },
+     {
+      "label": "276",
+      "name": "276. Paint Fence",
+      "href": "../problems/leetcode_0276_paint_fence/index.html"
+     },
+     {
+      "label": "277",
+      "name": "277. Find the Celebrity",
+      "href": "../problems/leetcode_0277_find_the_celebrity/index.html"
+     },
+     {
+      "label": "278",
+      "name": "278. First Bad Version",
+      "href": "../problems/leetcode_0278_first_bad_version/index.html"
+     },
+     {
+      "label": "279",
+      "name": "279. Perfect Squares",
+      "href": "../problems/leetcode_0279_perfect_squares/index.html"
+     },
+     {
+      "label": "280",
+      "name": "280. Wiggle Sort",
+      "href": "../problems/leetcode_0280_wiggle_sort/index.html"
+     },
+     {
+      "label": "281",
+      "name": "281. Zigzag Iterator",
+      "href": "../problems/leetcode_0281_zigzag_iterator/index.html"
+     },
+     {
+      "label": "282",
+      "name": "282. Expression Add Operators",
+      "href": "../problems/leetcode_0282_expression_add_operators/index.html"
+     },
+     {
+      "label": "283",
+      "name": "283. Move Zeroes",
+      "href": "../problems/leetcode_0283_move_zeroes/index.html"
+     },
+     {
+      "label": "284",
+      "name": "284. Peeking Iterator",
+      "href": "../problems/leetcode_0284_peeking_iterator/index.html"
+     },
+     {
+      "label": "285",
+      "name": "285. Inorder Successor in BST",
+      "href": "../problems/leetcode_0285_inorder_successor_in_bst/index.html"
+     },
+     {
+      "label": "286",
+      "name": "286. Walls and Gates",
+      "href": "../problems/leetcode_0286_walls_and_gates/index.html"
+     },
+     {
+      "label": "287",
+      "name": "287. Find the Duplicate Number",
+      "href": "../problems/leetcode_0287_find_the_duplicate_number/index.html"
+     },
+     {
+      "label": "288",
+      "name": "288. Unique Word Abbreviation",
+      "href": "../problems/leetcode_0288_unique_word_abbreviation/index.html"
+     },
+     {
+      "label": "289",
+      "name": "289. Game of Life",
+      "href": "../problems/leetcode_0289_game_of_life/index.html"
+     },
+     {
+      "label": "290",
+      "name": "290. Word Pattern",
+      "href": "../problems/leetcode_0290_word_pattern/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Length prefix",
+      "name": "Length prefix",
+      "href": "../concepts/prefiks-duzine.html"
+     },
+     {
+      "label": "Escaping",
+      "name": "Escaping",
+      "href": "../concepts/escaping.html"
+     },
+     {
+      "label": "Candidate elimination",
+      "name": "Candidate elimination",
+      "href": "../concepts/eliminacija-kandidata.html"
+     },
+     {
+      "label": "Lagrange's four-square theorem",
+      "name": "Lagrange's four-square theorem",
+      "href": "../concepts/cetiri-kvadrata.html"
+     },
+     {
+      "label": "Round robin",
+      "name": "Round robin",
+      "href": "../concepts/kruzni-raspored.html"
+     },
+     {
+      "label": "Meet in the middle",
+      "name": "Meet in the middle",
+      "href": "../concepts/susret-na-sredini.html"
+     },
+     {
+      "label": "Multi-source BFS",
+      "name": "Multi-source BFS",
+      "href": "../concepts/pretraga-iz-vise-izvora.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Bijection",
+      "name": "Bijection",
+      "href": "../concepts/bijekcija.html"
+     },
+     {
+      "label": "Cellular automaton",
+      "name": "Cellular automaton",
+      "href": "../concepts/celularni-automat.html"
+     }
+    ],
+    "data_structures": [
+     {
+      "label": "Bitset",
+      "name": "Bitset",
+      "href": "../data_structures/bitset/index.html"
+     },
+     {
+      "label": "HyperLogLog",
+      "name": "HyperLogLog",
+      "href": "../data_structures/hyperloglog/index.html"
+     },
+     {
+      "label": "Rope",
+      "name": "Rope",
+      "href": "../data_structures/rope/index.html"
+     },
+     {
+      "label": "K-d tree",
+      "name": "K-d tree",
+      "href": "../data_structures/kd_tree/index.html"
+     },
+     {
+      "label": "LSM tree",
+      "name": "LSM tree",
+      "href": "../data_structures/lsm_tree/index.html"
+     }
+    ],
+    "rust_patterns": [
+     {
+      "label": "Entry API instead of double lookup",
+      "name": "Entry API instead of double lookup",
+      "href": "../rust_patterns/entry_api/index.html"
+     },
+     {
+      "label": "Option combinators instead of nested match",
+      "name": "Option combinators instead of nested match",
+      "href": "../rust_patterns/option_combinators/index.html"
+     },
+     {
+      "label": "Let-else and guard clauses",
+      "name": "Let-else and guard clauses",
+      "href": "../rust_patterns/let_else/index.html"
+     },
+     {
+      "label": "Custom iterator instead of returning a Vec",
+      "name": "Custom iterator instead of returning a Vec",
+      "href": "../rust_patterns/custom_iterator/index.html"
+     },
+     {
+      "label": "Associated types vs generic parameters",
+      "name": "Associated types vs generic parameters",
+      "href": "../rust_patterns/associated_types/index.html"
+     },
+     {
+      "label": "TryFrom instead of as",
+      "name": "TryFrom instead of as",
+      "href": "../rust_patterns/try_from_conversion/index.html"
+     },
+     {
+      "label": "Explicit overflow handling",
+      "name": "Explicit overflow handling",
+      "href": "../rust_patterns/explicit_overflow/index.html"
+     },
+     {
+      "label": "Weak back references",
+      "name": "Weak back references",
+      "href": "../rust_patterns/weak_back_refs/index.html"
+     },
+     {
+      "label": "Error context and source chain",
+      "name": "Error context and source chain",
+      "href": "../rust_patterns/error_context/index.html"
+     },
+     {
+      "label": "Safe wrapper around unsafe",
+      "name": "Safe wrapper around unsafe",
+      "href": "../rust_patterns/safe_unsafe/index.html"
+     }
+    ],
+    "memory": [
+     {
+      "label": "Reborrowing",
+      "name": "Reborrowing",
+      "href": "../memory/reborrowing/index.html"
+     },
+     {
+      "label": "Take, replace and swap",
+      "name": "Take, replace and swap",
+      "href": "../memory/take_replace_swap/index.html"
+     },
+     {
+      "label": "Nested and flat Vec",
+      "name": "Nested and flat Vec",
+      "href": "../memory/nested_flat_vec/index.html"
+     },
+     {
+      "label": "HashMap in memory",
+      "name": "HashMap in memory",
+      "href": "../memory/hash_map_layout/index.html"
+     },
+     {
+      "label": "Async functions and futures",
+      "name": "Async functions and futures",
+      "href": "../memory/async_futures/index.html"
+     }
+    ],
+    "architecture": [
+     {
+      "label": "Cache-aside",
+      "name": "Cache-aside",
+      "href": "../architecture/cache_aside/index.html"
+     },
+     {
+      "label": "Optimistic concurrency control",
+      "name": "Optimistic concurrency control",
+      "href": "../architecture/optimistic_concurrency/index.html"
+     },
+     {
+      "label": "Lease with fencing token",
+      "name": "Lease with fencing token",
+      "href": "../architecture/lease_fencing/index.html"
+     },
+     {
+      "label": "Bulkhead",
+      "name": "Bulkhead",
+      "href": "../architecture/bulkhead/index.html"
+     },
+     {
+      "label": "Strangler fig",
+      "name": "Strangler fig",
+      "href": "../architecture/strangler_fig/index.html"
+     }
+    ]
+   }
   }
  ]
 };

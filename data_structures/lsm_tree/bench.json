@@ -1,0 +1,26 @@
+{
+  "upis": [
+    { "n": 1000, "append_log": 8.6, "runs": 86.8, "lsm": 147.6, "std": 70.8 },
+    { "n": 10000, "append_log": 10.3, "runs": 89.8, "lsm": 323.7, "std": 91.5 },
+    { "n": 100000, "append_log": 4.5, "runs": 90.4, "lsm": 518.5, "std": 116.3 },
+    { "n": 1000000, "append_log": 5.6, "runs": 93.6, "lsm": 723.2, "std": 214.3 }
+  ],
+  "pogodak": [
+    { "n": 1000, "append_log": 364.0, "runs": 43.2, "lsm": 104.0, "std": 60.5 },
+    { "n": 10000, "append_log": 4199.1, "runs": 183.7, "lsm": 162.2, "std": 83.4 },
+    { "n": 100000, "append_log": 48311.1, "runs": 2420.8, "lsm": 267.5, "std": 123.3 },
+    { "n": 1000000, "append_log": null, "runs": 61578.8, "lsm": 612.5, "std": 283.7 }
+  ],
+  "promasaj": [
+    { "n": 1000, "append_log": 694.2, "runs": 43.8, "lsm": 92.2, "std": 62.8 },
+    { "n": 10000, "append_log": 8831.1, "runs": 292.5, "lsm": 134.6, "std": 87.6 },
+    { "n": 100000, "append_log": 92997.3, "runs": 5094.4, "lsm": 192.0, "std": 127.7 },
+    { "n": 1000000, "append_log": null, "runs": 134705.3, "lsm": 389.3, "std": 259.2 }
+  ],
+  "brojanje": [
+    { "n": 1000, "prepisano": 1.00, "najvise": 1000, "delova": 1, "bez_spajanja": 1, "pogodak": 1.000, "promasaj": 0.011, "pogodak_bez": 1.0, "promasaj_bez": 1.0, "strana_lsm": 0.0, "strana_na_mestu": 6.0 },
+    { "n": 10000, "prepisano": 3.60, "najvise": 15000, "delova": 2, "bez_spajanja": 10, "pogodak": 1.007, "promasaj": 0.018, "pogodak_bez": 5.5, "promasaj_bez": 10.0, "strana_lsm": 24.5, "strana_na_mestu": 59.0 },
+    { "n": 100000, "prepisano": 6.52, "najvise": 127000, "delova": 3, "bez_spajanja": 100, "pogodak": 1.014, "promasaj": 0.024, "pogodak_bez": 50.5, "promasaj_bez": 100.0, "strana_lsm": 43.1, "strana_na_mestu": 480.6 },
+    { "n": 1000000, "prepisano": 9.12, "najvise": 1023000, "delova": 6, "bez_spajanja": 1000, "pogodak": 1.035, "promasaj": 0.049, "pogodak_bez": 498.8, "promasaj_bez": 1000.0, "strana_lsm": 67.0, "strana_na_mestu": 919.7 }
+  ]
+}

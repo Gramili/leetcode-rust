@@ -1,0 +1,14 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "by_hand": "use std::fmt::Write;\n\n// Tip nije napisan: može biti bilo šta u šta se piše.\nfn mark(mut out: impl Write) {\n    let _ = out.write_char('!');\n}\n\npub fn run(text: &str) -> String {\n    let mut s = String::with_capacity(text.len() + 2);\n    s.push_str(text);\n    let r = &mut s;\n    // Kraća pozajmica napisana rukom: odlazi ona, a ne r.\n    mark(&mut *r);\n    // Poslednji poziv sme da dobije i sam r.\n    mark(r);\n    s\n}\n",
+  "fields": "struct Message {\n    from: String,\n    body: String,\n}\n\npub fn run(text: &str) -> String {\n    let mut msg = Message {\n        from: String::from(\"Iva\"),\n        body: String::from(text),\n    };\n    let m = &mut msg;\n    // Dva dela iste pozajmice, svaki za svoje polje.\n    let from = &mut m.from;\n    let body = &mut m.body;\n    body.make_ascii_uppercase();\n    from.make_ascii_uppercase();\n    // Oba dela su vraćena, pa m opet pokriva celu strukturu.\n    m.from.truncate(1);\n    format!(\"{}: {}\", msg.from, msg.body)\n}\n",
+  "passed": "fn mark(words: &mut String) {\n    words.push('!');\n}\n\npub fn run(text: &str) -> String {\n    let mut s = String::with_capacity(text.len() + 2);\n    s.push_str(text);\n    let r = &mut s;\n    // Ovde prevodilac sam dopiše: mark(&mut *r).\n    mark(r);\n    // Zato r posle poziva i dalje važi.\n    r.push('?');\n    s\n}\n",
+  "shorter": "pub fn run(text: &str) -> String {\n    let mut s = String::with_capacity(text.len() + 2);\n    s.push_str(text);\n    let r = &mut s;\n    // Isto što poziv uradi sam, ovde napisano rukom.\n    let short = &mut *r;\n    short.push('!');\n    // Kraća pozajmica više ne treba, pa r opet sme da piše.\n    r.push('?');\n    // Kroz &mut može da se napravi i pogled koji samo čita.\n    let look = &*r;\n    let n = look.len();\n    format!(\"{s} {n}\")\n}\n",
+  "generic": "use std::fmt::Write;\n\n// Tip nije napisan: može biti bilo šta u šta se piše.\nfn mark(mut out: impl Write) {\n    let _ = out.write_char('!');\n}\n\npub fn run(text: &str) -> String {\n    let mut s = String::with_capacity(text.len() + 2);\n    s.push_str(text);\n    let r = &mut s;\n    mark(r);\n    r.push('?');\n    s\n}\n",
+  "overlap": "pub fn run(text: &str) -> String {\n    let mut s = String::from(text);\n    let r = &mut s;\n    // Pogled na sama slova, napravljen kroz r.\n    let part = r.as_mut_str();\n    r.push('!');\n    part.make_ascii_uppercase();\n    s\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"hvala\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

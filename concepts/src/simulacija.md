@@ -2,7 +2,7 @@
 title: Simulation
 serbian: Simulacija
 summary: Uradi tačno ono što je u zadatku opisano, korak po korak, i prati stanje.
-related: ciklus-i-korak, matrica, gruba-sila, konacni-automat, obilazak-po-spirali
+related: ciklus-i-korak, matrica, gruba-sila, konacni-automat, obilazak-po-spirali, celularni-automat
 ---
 ## Ideja
 

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0287_find_the_duplicate_number"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

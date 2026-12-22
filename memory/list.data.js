@@ -15,6 +15,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Async functions and futures",
+   "summary": "Šta vrati poziv async fn, šta u toj vrednosti ostane dok se čeka, koliko ona zauzima, i zašto posle prvog poll ne sme da se pomeri.",
+   "page": "async_futures/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Shared and exclusive borrows",
    "summary": "Na šta pokazuju &s i &mut s, dokle važe, i dve greške koje sprečavaju viseći pokazivač.",
    "page": "borrowing/index.html",
@@ -85,6 +95,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "HashMap in memory",
+   "summary": "Gde stoje delovi mape: zapis na stack-u, jedna tabela na heap-u i slova ključeva van nje, i šta se od toga seli kad tabela poraste.",
+   "page": "hash_map_layout/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
    "title": "Iterator chains",
    "summary": "Lanac map i filter je struktura na stack-u koja ne računa ništa dok je neko ne pita. Heap dira tek collect.",
    "page": "iterator_chains/index.html",
@@ -115,6 +135,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Nested and flat Vec",
+   "summary": "Ista tabela kao Vec<Vec<T>>, jedan Vec<T> i Vec<[T; N]>: koliko je blokova na heap-u, kako se računa mesto i kako se menjaju dva reda odjednom.",
+   "page": "nested_flat_vec/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
    "title": "Partial moves",
    "summary": "Iz strukture ode jedno polje, a ostala ostanu: šta posle toga još važi, ko pušta ostatak, i zašto to ne sme kad tip ima Drop.",
    "page": "partial_moves/index.html",
@@ -132,6 +162,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Reborrowing",
+   "summary": "Zašto r = &mut s važi i posle poziva f(r), iako &mut nije Copy; kada kraća pozajmica ne nastane sama, i ko u kom redu sme da piše.",
+   "page": "reborrowing/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   },
   {
@@ -202,6 +242,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Take, replace and swap",
+   "summary": "Iza &mut vrednost ne može da se iznese (E0507): mem::take ostavi praznu, mem::replace zadatu, mem::swap zameni dva mesta, a slova na heap-u ostaju gde jesu.",
+   "page": "take_replace_swap/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 5,
    "best": ""
   },
   {

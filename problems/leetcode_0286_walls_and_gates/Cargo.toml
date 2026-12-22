@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0286_walls_and_gates"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

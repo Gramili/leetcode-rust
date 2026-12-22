@@ -1,0 +1,23 @@
+{
+  "even": [
+    {"n": 10, "from_end": 13.1, "halving": 12.8, "gallop": 12.4, "bounded": 14.0},
+    {"n": 100, "from_end": 67.6, "halving": 31.5, "gallop": 31.1, "bounded": 34.6},
+    {"n": 1000, "from_end": 299.1, "halving": 57.6, "gallop": 56.2, "bounded": 67.0},
+    {"n": 10000, "from_end": 540.9, "halving": 78.2, "gallop": 73.1, "bounded": 77.5},
+    {"n": 100000, "from_end": 1086.5, "halving": 331.4, "gallop": 235.0, "bounded": 225.9}
+  ],
+  "few": [
+    {"n": 10, "from_end": 17.5, "halving": 22.3, "gallop": 20.0, "bounded": 24.5},
+    {"n": 100, "from_end": 22.2, "halving": 33.2, "gallop": 24.8, "bounded": 37.9},
+    {"n": 1000, "from_end": 27.4, "halving": 43.4, "gallop": 30.0, "bounded": 49.2},
+    {"n": 10000, "from_end": 43.7, "halving": 78.2, "gallop": 46.9, "bounded": 68.7},
+    {"n": 100000, "from_end": 114.9, "halving": 349.9, "gallop": 109.1, "bounded": 214.2}
+  ],
+  "full": [
+    {"n": 10, "from_end": 12.1, "halving": 11.8, "gallop": 11.7, "bounded": 12.9},
+    {"n": 100, "from_end": 70.7, "halving": 18.2, "gallop": 22.9, "bounded": 21.1},
+    {"n": 1000, "from_end": 562.0, "halving": 29.0, "gallop": 40.6, "bounded": 37.4},
+    {"n": 10000, "from_end": 586.0, "halving": 61.1, "gallop": 60.4, "bounded": 56.4},
+    {"n": 100000, "from_end": 1009.0, "halving": 287.4, "gallop": 199.0, "bounded": 182.2}
+  ]
+}

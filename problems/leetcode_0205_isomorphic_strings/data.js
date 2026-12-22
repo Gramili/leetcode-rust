@@ -187,6 +187,10 @@ window.LC_DATA = {
    "Teme",
    [
     [
+     "Bijection",
+     "bijekcija.html"
+    ],
+    [
      "Strings",
      "tekst.html"
     ]

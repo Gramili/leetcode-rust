@@ -1,7 +1,7 @@
 ---
 title: peekable
 summary: Iterator kome može da se vidi sledeći element pre nego što se uzme.
-related: while-let, take-while, zip, enumerate, spajanje-sortiranih-nizova, parse, grupisanje-uzastopnih
+related: while-let, take-while, zip, enumerate, spajanje-sortiranih-nizova, parse, grupisanje-uzastopnih, impl-iterator, get-or-insert-with
 docs: Iterator::peekable | https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.peekable
 docs: Peekable::peek | https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.peek
 docs: Peekable::next_if | https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.next_if
@@ -22,6 +22,43 @@ assert_eq!(nums.peek(), Some(&5));
 ```
 
 Iznutra je jednostavno: kad se prvi put pogleda, element se uzme i odloži na jedno mesto sa strane. Sledeći `next` ga pročita odatle.
+
+## Kako je napravljen
+
+Isti omotač se pravi ručno u zadatku [Peeking Iterator](problem:0284). Dovoljna su dva polja, ali drugo je neobično: `Option` u `Option`-u. Spoljni kaže da li je gledano, a unutrašnji šta je viđeno.
+
+```rust
+struct Peeking<I: Iterator> {
+    source: I,
+    // None: nije gledano. Some(None): kraj. Some(Some(x)): x čeka.
+    peeked: Option<Option<I::Item>>,
+}
+
+impl<I: Iterator> Peeking<I> {
+    fn peek(&mut self) -> Option<&I::Item> {
+        self.peeked.get_or_insert_with(|| self.source.next()).as_ref()
+    }
+
+    fn next(&mut self) -> Option<I::Item> {
+        // Ako nešto čeka, uzmi to; inače pravo iz izvora.
+        self.peeked.take().unwrap_or_else(|| self.source.next())
+    }
+}
+
+let mut nums = Peeking { source: [3, 5].into_iter(), peeked: None };
+assert_eq!(nums.peek(), Some(&3));
+assert_eq!(nums.next(), Some(3));
+assert_eq!(nums.next(), Some(5));
+assert_eq!(nums.peek(), None); // sada je u polju Some(None)
+```
+
+Sa jednim `Option` se „nije gledano“ i „nema više“ ne bi razlikovali, pa bi se izvor posle kraja pitao iznova. Kod nekih izvora, kao što je čitanje sa mreže, to je nov zahtev ili čekanje.
+
+## Unapred ili na pitanje
+
+Moguće je i da sledeći element **uvek** bude izvađen. Tada je polje običan `Option`, a `peek` prima `&self`, jer ništa ne menja. Cena je što se izvor čita jedan element ispred, i to već pri pravljenju. Program koji pita za ime, a čita sa tastature, tada čeka unos pre nego što je išta ispisao.
+
+`peekable` zato vadi tek kad neko pita. U zadatku su oba oblika [upoređena i izmerena](problem:0284#na_pitanje): onaj na pitanje je i brži.
 
 ## next_if: uzmi samo ako odgovara
 
@@ -116,6 +153,7 @@ assert_eq!(merged, [1, 2, 4, 4, 9]);
 ## Na šta paziti
 
 - **Mora `mut`.** I samo gledanje menja iterator, jer možda prvi put uzima element. Zato `peek` traži `&mut self`.
+- **Pogled čita izvor.** Posle `peek` je element već izvađen. Ko posle toga nastavi da čita sam izvor, mimo omotača, preskočiće ga.
 - **Referenca na referencu.** Nad `iter()` je element već referenca, pa `peek` vraća `Option<&&T>`. Uz `into_iter()` ili `copied()` je čitljivije.
 - **Vidi se samo jedan unapred.** Za dva unapred treba [isečak](pojam:isecak) i indeks, ili `windows`.
 

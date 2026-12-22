@@ -1,0 +1,5 @@
+[package]
+name = "mem_nested_flat_vec"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

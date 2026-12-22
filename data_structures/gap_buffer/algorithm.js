@@ -233,7 +233,7 @@
         <tr><td>kratak, ili se piše samo na kraju</td><td>${code("String")}</td></tr>
         <tr><td>kuca se na jednom mestu, oblik teksta nepoznat</td><td>gap buffer</td></tr>
         <tr><td>običan tekst u redovima, izmene svuda, prikaz po redovima</td><td>niz redova</td></tr>
-        <tr><td>veoma velik tekst, mnogo kursora, poništavanje izmena</td><td>rope ili piece table; gotov paket <code>ropey</code> (nije meren ovde)</td></tr></tbody></table>`],
+        <tr><td>veoma velik tekst, mnogo kursora, poništavanje izmena</td><td>${page("data_structures/rope", "rope")} ili piece table; gotov paket <code>ropey</code> (nije meren ovde)</td></tr></tbody></table>`],
       ["Šta se menja kad stigne zahtev", `
         <table><thead><tr><th>zahtev</th><th>String</th><th>niz redova</th><th>gap buffer</th></tr></thead><tbody>
         <tr><td>nađi reč</td><td>${code("find")}</td><td>${code("find")} u svakom redu; reč preko preloma traži posebno</td><td>pretraži oba dela, i posebno šav između njih; ili prvo pomeri rupu na kraj</td></tr>
@@ -245,7 +245,7 @@
         <p>Standardna biblioteka nema gap buffer. Najbliži je ${concept("vecdeque", "<code>VecDeque</code>")}: i njemu je slobodan prostor usred niza, ali se dodaje samo na krajeve teksta, a ne na mesto kursora. Za velike tekstove postoji paket <code>ropey</code>, rope nad UTF-8 tekstom (nije meren ovde).</p>`],
       ["Šta je izostavljeno", `
         <ul><li><b>Dva steka.</b> Levo od kursora jedan niz, desno drugi, okrenut naopako. To je gap buffer u dva komada memorije: isti broj prepisanih bajtova, a desni deo ne može da se pročita kao tekst dok se ne okrene. Kako radi, vidi se u pojmu ${concept("dva-steka", "Dva steka")}.</li>
-        <li><b>Rope.</b> Stablo malih komada teksta. Svaka izmena je O(log n), ma gde bila, ali je koda mnogo više i kursor pri čitanju ide kroz stablo. Zaslužuje svoju stranicu.</li>
+        <li><b>${page("data_structures/rope", "Rope")}.</b> Stablo malih komada teksta. Svaka izmena je O(log n), ma gde bila, ali je koda mnogo više i kursor pri čitanju ide kroz stablo. Ima svoju stranicu, i tamo je i ovaj gap buffer izmeren na istim izmenama.</li>
         <li><b>Piece table.</b> Tekst se nikad ne pomera, nego se pamti spisak delova. Slika je u tabu „Dublje“.</li>
         <li><b>${code("Vec<char>")}.</b> Znak je uvek četiri bajta, pa nema brige o granicama, ali je memorije do četiri puta više, a pomeranje ostatka ostaje.</li></ul>`],
     ],

@@ -1,0 +1,13 @@
+{
+  "random": [
+    {"n": 5, "full_copy": 593.1, "second_bit": 448.3, "live_cells": 4156.3, "bit_rows": 132.6},
+    {"n": 10, "full_copy": 2134.5, "second_bit": 1779.6, "live_cells": 16302.6, "bit_rows": 309.6},
+    {"n": 25, "full_copy": 12364.9, "second_bit": 10782.9, "live_cells": 90457.4, "bit_rows": 1006.2}
+  ],
+  "glider": [
+    {"n": 5, "full_copy": 486.0, "second_bit": 338.1, "live_cells": 2202.5, "bit_rows": 133.2},
+    {"n": 10, "full_copy": 1785.2, "second_bit": 1542.5, "live_cells": 2283.2, "bit_rows": 310.6},
+    {"n": 25, "full_copy": 9920.9, "second_bit": 8214.7, "live_cells": 2719.6, "bit_rows": 999.8},
+    {"n": 1000, "full_copy": 16366086.0, "second_bit": 12592118.0, "live_cells": 561458.5, "bit_rows": null}
+  ]
+}

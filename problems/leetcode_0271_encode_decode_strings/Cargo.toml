@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0271_encode_decode_strings"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

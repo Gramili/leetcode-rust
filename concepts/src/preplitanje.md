@@ -2,7 +2,7 @@
 title: Interleaving
 serbian: Preplitanje
 summary: Dva niza se pomešaju u jedan, a svaki zadrži svoj redosled. Broj načina je binomni koeficijent, a svaki način je put kroz mrežu.
-related: kretanje-po-mrezi, spajanje-sortiranih-nizova, binomni-koeficijenti, dinamicko-programiranje, tekst, jedan-red-tabele, zip
+related: kretanje-po-mrezi, spajanje-sortiranih-nizova, binomni-koeficijenti, dinamicko-programiranje, tekst, jedan-red-tabele, zip, kruzni-raspored
 ---
 ## O čemu je reč
 
@@ -99,6 +99,26 @@ Ispravno rešenje prati sva moguća stanja. Posle k pročitanih slova to je skup
 Nije svako preplitanje težak zadatak. Pri [spajanju sortiranih nizova](pojam:spajanje-sortiranih-nizova) se traži samo jedno, i to sortirano. Tu pohlepan izbor jeste ispravan: uvek se uzme manji od dva prva člana. Kad su jednaki, oba izbora daju isti niz vrednosti. Tako rade [Merge Two Sorted Lists](problem:0021) i [Merge Sorted Array](problem:0088).
 
 Razlika je u tome ko određuje redosled. Pri spajanju ga određuju same vrednosti, pa je sledeći član uvek poznat. Pri proveri ga zadaje treća reč, a ona ne kaže iz kog je niza koje slovo.
+
+## Naizmenično, jedan pa jedan
+
+Najprostije preplitanje ne bira ništa: uzima se po jedan član iz svakog niza, ukrug, a ko se potroši ispada. Redosled određuje samo položaj. Prvo idu svi prvi članovi, pa svi drugi, i tako dalje. To je [kružni raspored](pojam:kruzni-raspored).
+
+```niz
+prvi niz | [1] [2]
+drugi niz | (3) (4) (5) (6)
+naizmenično | [1] (3) [2] (4) (5) (6)
+```
+
+Zadatak [Zigzag Iterator](problem:0281) traži baš to, kao iterator koji staje posle svakog člana, i to za bilo koliko nizova. Teškoća je u kraćim nizovima: ko ih obilazi i kad su prazni, za svaki broj plaća onoliko koliko ima nizova.
+
+U biblioteci je najbliži [zip](pojam:zip), ali on staje kod kraćeg niza i ostatak dužeg ostavi:
+
+```rust
+let (a, b) = ([1, 2], [3, 4, 5, 6]);
+let pairs: Vec<i32> = a.iter().zip(&b).flat_map(|(&x, &y)| [x, y]).collect();
+assert_eq!(pairs, [1, 3, 2, 4]); // brojeva 5 i 6 nema
+```
 
 ## Gde se još sreće
 

@@ -1,0 +1,5 @@
+[package]
+name = "pat_safe_unsafe"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -125,7 +125,8 @@
         <li><b>Obe</b> moraju da se završe pre nego što vlasnik nestane ili se preseli.</li></ul>`,
       article: [
         ["Šta ovo košta", `<p>Ništa dok program radi. Pravila se proveravaju pri prevođenju, a u programu ostaje obična adresa od 8 bajtova. Kad se pravila ne mogu proveriti unapred, postoje tipovi koji ih proveravaju u toku rada: <a href="../../rust_patterns/interior_mutability/index.html">Interior mutability</a>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: kad vlasništvo zaista prelazi.</li>
+        ["Povezane stranice", `<ul><li><a href="../reborrowing/index.html"><b>Reborrowing</b></a>: zašto se <code>&amp;mut</code> posle poziva i dalje sme koristiti, iako nije <code>Copy</code>.</li>
+          <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: kad vlasništvo zaista prelazi.</li>
           <li><a href="../lifetimes/index.html"><b>Lifetimes</b></a>: kako se trajanje pozajmice piše u potpisu, i šta znači <code>'a</code>.</li>
           <li><a href="../../rust_patterns/split_borrows/index.html"><b>Split borrows</b></a>: kad dve pozajmice smetaju jedna drugoj, a ne bi morale.</li>
           <li><a href="../../concepts/zivotni-vek.html"><b>Životni vek</b></a>: kao pojam, sa zadacima.</li></ul>`],

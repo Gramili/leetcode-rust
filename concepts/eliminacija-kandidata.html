@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate elimination</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Candidate elimination</h1><p><b>Eliminacija kandidata.</b> Umesto dokazivanja da je neko odgovor, svaki podatak zauvek isključi nekoga ko to ne može da bude; poslednji preostali se na kraju proveri.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Traži se jedan član koji je u nekom odnosu <b>sa svima ostalima</b>: koga znaju svi, ko pobeđuje sve, ko zauzima više od pola. Neposredan put je da se za svakog proveri da li ispunjava uslov. To je n provera, a svaka gleda svih n članova, dakle O(n²).</p>
+<p>Eliminacija postavlja obrnuto pitanje. Ne „da li je ovo odgovor?“, nego <b>„ko posle ovog podatka sigurno nije odgovor?“</b> Ako svaki podatak isključi bar jednog kandidata, posle n − 1 podataka ostaje najviše jedan. Tek on se proverava, i to samo jednom.</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c active"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>0 ne zna 1</span><div class="cells"><span class="c active"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>0 zna 2</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c active"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>2 ne zna 3</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c active"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>2 zna 4</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>provera</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c found"><b>4</b></span></div></div></div>
+<p>Na slici je zadatak <a href="../problems/leetcode_0277_find_the_celebrity/index.html#izbacivanje">Find the Celebrity</a>. Traži se osoba koju znaju svi, a ona ne zna nikoga. Ako a zna b, ispada a. Ako a ne zna b, ispada b.</p></div></section>
+<section><h3>Dva dela, i oba su potrebna</h3><div><pre><span class="t-com">/// Koga svi znaju, a ne zna nikoga. `knows(a, b)`: da li a zna b.</span>
+<span class="t-kw">fn</span> celebrity(n: <span class="t-ty">usize</span>, knows: <span class="t-kw">impl</span> <span class="t-ty">Fn</span>(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) -&gt; <span class="t-ty">bool</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-com">// 1. Izbacivanje: svako pitanje isključi tačno jednog.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> candidate = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> other <span class="t-kw">in</span> <span class="t-num">1</span>..n {
+        <span class="t-kw">if</span> knows(candidate, other) {
+            candidate = other;
+        }
+    }
+    <span class="t-com">// 2. Provera: preostali je jedini mogući, ali nije dokazan.</span>
+    <span class="t-kw">let</span> confirmed = (<span class="t-num">0</span>..n)
+        .filter(|&amp;x| x != candidate)
+        .all(|x| !knows(candidate, x) &amp;&amp; knows(x, candidate));
+    (n &gt; <span class="t-num">0</span> &amp;&amp; confirmed).then_some(candidate)
+}
+
+<span class="t-com">// Svi znaju osobu 2, a ona nikoga.</span>
+assert_eq!(celebrity(<span class="t-num">4</span>, |a, b| b == <span class="t-num">2</span> &amp;&amp; a != <span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+<span class="t-com">// Niko nikoga ne zna: izbacivanje ostavi osobu 0, a provera je obori.</span>
+assert_eq!(celebrity(<span class="t-num">4</span>, |_, _| <span class="t-kw">false</span>), <span class="t-ty">None</span>);
+assert_eq!(celebrity(<span class="t-num">0</span>, |_, _| <span class="t-kw">false</span>), <span class="t-ty">None</span>);</pre>
+<p>Prvi deo odgovara na pitanje <b>ko bi jedini mogao</b>, a drugi <b>da li zaista jeste</b>. Provera sme da se izostavi samo kad je postojanje odgovora zagarantovano.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Dovoljna je jedna rečenica koja važi posle svakog koraka: <b>ko je izbačen, sigurno nije odgovor.</b> Za svakog izbačenog postoji podatak koji ga obara, i taj podatak ostaje tačan zauvek. Zato nema vraćanja.</p>
+<p>Iz toga sledi: ako odgovor postoji, on ne može da bude među izbačenima, pa je to preostali. Ako ne postoji, preostali je slučajan.</p>
+<p>Svaki novi postupak ove vrste se proverava istim pitanjem: <i>koji podatak obara onoga koga upravo izbacujem?</i> Ako ga nema, izbacivanje je samo pretpostavka.</p></div></section>
+<section><h3>Koliko košta</h3><div><div class="scroll"><table><thead><tr><th>deo</th><th>podataka</th></tr></thead><tbody><tr><td>izbacivanje</td><td>n − 1</td></tr><tr><td>provera jednog kandidata</td><td>srazmerno n</td></tr><tr><td>ukupno</td><td>O(n), umesto O(n²)</td></tr></tbody></table></div>
+<p>Memorije ne treba, jer se pamti samo trenutni kandidat.</p></div></section>
+<section><h3>Isti oblik na drugim mestima</h3><div><ul><li><b>Većinski element.</b> <a href="bojer-murovo-glasanje.html">Bojer-Murovo glasanje</a> izbacuje <b>parove</b> različitih brojeva. Većina ne može tako da nestane, pa preživi. I tu je provera obavezna kad većina nije zagarantovana. Primer: <a href="../problems/leetcode_0169_majority_element/index.html#bojer_mur">Majority Element</a>.</li><li><b>Izbacivanje cele grupe.</b> U zadatku <a href="../problems/leetcode_0134_gas_station/index.html#pohlepno">Gas Station</a> neuspela vožnja od početka a do mesta b isključi <b>sve</b> početke između njih, a ne samo a. Zato je jedan prolaz dovoljan.</li><li><b>Red ili kolona.</b> <a href="stepenicasta-pretraga.html">Stepenasta pretraga</a> u uređenoj tabeli jednim poređenjem isključi ceo red ili celu kolonu: <a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html#stepenice">Search a 2D Matrix II</a>.</li><li><b>Polovina.</b> <a href="binarna-pretraga.html">Binarna pretraga</a> jednim pitanjem isključi polovinu preostalih. Za to podaci moraju da budu uređeni.</li></ul>
+<p>Što jedan podatak više isključuje, to je postupak brži. Bez ikakvog reda među podacima obično ispada po jedan, i to je O(n).</p></div></section>
+<section><h3>Turnir: isto izbacivanje, drugi raspored</h3><div><p>Ako se izbacuje u parovima, pa pobednici opet u parovima, poslednji preostali je prošao kroz najmanje ⌊log₂ n⌋ poređenja. Ti podaci mogu da se iskoriste ponovo. Tako radi <a href="../problems/leetcode_0277_find_the_celebrity/index.html#turnir">turnir</a>, koji u proveri preskače ono što je već pitano.</p>
+<p>Poznat srodan primer je traženje <b>dva</b> najveća broja. Drugi najveći je izgubio samo od najvećeg, pa ga treba tražiti među najviše ⌈log₂ n⌉ onih koje je najveći pobedio:</p>
+<pre><span class="t-com">/// Najveći i drugi najveći, uz broj poređenja. Bar dva člana.</span>
+<span class="t-kw">fn</span> two_largest(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-com">// Uz svakog igrača i spisak onih koje je pobedio.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> line: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;)&gt; =
+        nums.iter().map(|&amp;x| (x, vec![])).collect();
+    <span class="t-kw">while</span> line.len() &gt; <span class="t-num">1</span> {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-ty">Vec</span>::new();
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> players = line.into_iter();
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> a) = players.next() {
+            <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> b) = players.next() {
+                count += <span class="t-num">1</span>;
+                <span class="t-kw">if</span> a.<span class="t-num">0</span> &lt; b.<span class="t-num">0</span> {
+                    std::mem::swap(&amp;<span class="t-kw">mut</span> a, &amp;<span class="t-kw">mut</span> b);
+                }
+                a.<span class="t-num">1</span>.push(b.<span class="t-num">0</span>);
+            }
+            next.push(a);
+        }
+        line = next;
+    }
+    <span class="t-kw">let</span> (first, beaten) = line.remove(<span class="t-num">0</span>);
+    count += beaten.len() - <span class="t-num">1</span>;
+    (first, beaten.into_iter().max().unwrap(), count)
+}
+
+<span class="t-com">// Osam brojeva: 7 poređenja za najveći, i još 2 za drugi.</span>
+<span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">6</span>];
+assert_eq!(two_largest(&amp;nums), (<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">9</span>));</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Podatak ne isključuje nikoga.</b> Za „ko ima <b>najviše</b> poznanika“ jedno pitanje ne obara ni jednu ni drugu osobu. Tada se mora <a href="prebrojavanje.html">prebrojati</a>.</li><li><b>Odgovora ima više.</b> Jedan preostali kandidat nije dovoljan. Ponekad se čuva nekoliko mesta, kao kod <a href="../problems/leetcode_0229_majority_element_2/index.html#glasanje">Majority Element II</a>.</li><li><b>Svi podaci su već tu.</b> Kad veze stižu kao spisak, on se ionako mora pročitati ceo, pa je prebrojavanje jednostavnije.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Izostavljena provera.</b> Najčešća greška. Postupak uvek vrati nekoga, i na primerima gde odgovor postoji sve izgleda ispravno.</li><li><b>Izbacivanje pogrešne strane.</b> Za svaki od dva ishoda posebno treba reći ko ispada i zašto. U zadatku sa slavnom osobom „da“ i „ne“ izbacuju različite osobe.</li><li><b>Provera samo onoga što je posle kandidata.</b> Sa onima pre njega kandidat nije ni upoređen. Baš tu se kriju primeri na kojima padne.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0277_find_the_celebrity/index.html">277. Find the Celebrity</a>: Nađi osobu koju znaju svi, a ona ne zna nikoga, uz najviše 3n pitanja. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="bojer-murovo-glasanje.html">Boyer-Moore voting</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="impl-fn.html">impl Fn</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="stepenicasta-pretraga.html">Staircase search</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":20,"of":163,"prev":{"name":"Brute force","href":"gruba-sila.html"},"next":{"name":"Canonical form","href":"kanonski-oblik.html"}}]);</script>
+</body>
+</html>

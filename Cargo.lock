@@ -75,6 +75,17 @@ name = "arch_anti_corruption"
 version = "0.1.0"
 
 [[package]]
+name = "arch_bulkhead"
+version = "0.1.0"
+dependencies = [
+ "arch_circuit_breaker",
+]
+
+[[package]]
+name = "arch_cache_aside"
+version = "0.1.0"
+
+[[package]]
 name = "arch_circuit_breaker"
 version = "0.1.0"
 
@@ -111,7 +122,15 @@ name = "arch_layered"
 version = "0.1.0"
 
 [[package]]
+name = "arch_lease_fencing"
+version = "0.1.0"
+
+[[package]]
 name = "arch_modular_monolith"
+version = "0.1.0"
+
+[[package]]
+name = "arch_optimistic_concurrency"
 version = "0.1.0"
 
 [[package]]
@@ -124,6 +143,10 @@ version = "0.1.0"
 
 [[package]]
 name = "arch_saga"
+version = "0.1.0"
+
+[[package]]
+name = "arch_strangler_fig"
 version = "0.1.0"
 
 [[package]]
@@ -142,6 +165,13 @@ dependencies = [
 
 [[package]]
 name = "ds_binary_heap"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_bitset"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -183,7 +213,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_hyperloglog"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_kd_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_lru_cache"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_lsm_tree"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -201,6 +252,14 @@ dependencies = [
 name = "ds_ring_buffer"
 version = "0.1.0"
 dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_rope"
+version = "0.1.0"
+dependencies = [
+ "ds_gap_buffer",
  "leetcode_types",
 ]
 
@@ -1561,11 +1620,107 @@ dependencies = [
 ]
 
 [[package]]
+name = "leetcode_0271_encode_decode_strings"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0272_closest_binary_search_tree_value_2"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0273_integer_to_english_words"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0274_h_index"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0275_h_index_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0276_paint_fence"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0277_find_the_celebrity"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0278_first_bad_version"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0279_perfect_squares"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0280_wiggle_sort"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0281_zigzag_iterator"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0282_expression_add_operators"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0283_move_zeroes"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0284_peeking_iterator"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0285_inorder_successor_in_bst"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0286_walls_and_gates"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0287_find_the_duplicate_number"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0288_unique_word_abbreviation"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0289_game_of_life"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0290_word_pattern"
+version = "0.1.0"
+
+[[package]]
 name = "leetcode_types"
 version = "0.1.0"
 
 [[package]]
 name = "mem_array_vec_slice"
+version = "0.1.0"
+
+[[package]]
+name = "mem_async_futures"
 version = "0.1.0"
 
 [[package]]
@@ -1597,6 +1752,10 @@ name = "mem_generics"
 version = "0.1.0"
 
 [[package]]
+name = "mem_hash_map_layout"
+version = "0.1.0"
+
+[[package]]
 name = "mem_iterator_chains"
 version = "0.1.0"
 
@@ -1609,11 +1768,19 @@ name = "mem_moves"
 version = "0.1.0"
 
 [[package]]
+name = "mem_nested_flat_vec"
+version = "0.1.0"
+
+[[package]]
 name = "mem_partial_moves"
 version = "0.1.0"
 
 [[package]]
 name = "mem_rc_counts"
+version = "0.1.0"
+
+[[package]]
+name = "mem_reborrowing"
 version = "0.1.0"
 
 [[package]]
@@ -1642,6 +1809,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_struct_layout"
+version = "0.1.0"
+
+[[package]]
+name = "mem_take_replace_swap"
 version = "0.1.0"
 
 [[package]]
@@ -1690,6 +1861,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "pat_associated_types"
+version = "0.1.0"
+
+[[package]]
 name = "pat_borrow_not_clone"
 version = "0.1.0"
 
@@ -1726,6 +1901,10 @@ name = "pat_cow"
 version = "0.1.0"
 
 [[package]]
+name = "pat_custom_iterator"
+version = "0.1.0"
+
+[[package]]
 name = "pat_decorator"
 version = "0.1.0"
 
@@ -1738,11 +1917,23 @@ name = "pat_dispatch"
 version = "0.1.0"
 
 [[package]]
+name = "pat_entry_api"
+version = "0.1.0"
+
+[[package]]
 name = "pat_enum_state"
 version = "0.1.0"
 
 [[package]]
+name = "pat_error_context"
+version = "0.1.0"
+
+[[package]]
 name = "pat_error_enum"
+version = "0.1.0"
+
+[[package]]
+name = "pat_explicit_overflow"
 version = "0.1.0"
 
 [[package]]
@@ -1782,6 +1973,10 @@ name = "pat_iterators"
 version = "0.1.0"
 
 [[package]]
+name = "pat_let_else"
+version = "0.1.0"
+
+[[package]]
 name = "pat_lock_scope"
 version = "0.1.0"
 
@@ -1806,6 +2001,10 @@ name = "pat_observer"
 version = "0.1.0"
 
 [[package]]
+name = "pat_option_combinators"
+version = "0.1.0"
+
+[[package]]
 name = "pat_options_default"
 version = "0.1.0"
 
@@ -1827,6 +2026,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_raii_guard"
+version = "0.1.0"
+
+[[package]]
+name = "pat_safe_unsafe"
 version = "0.1.0"
 
 [[package]]
@@ -1862,9 +2065,17 @@ name = "pat_template_method"
 version = "0.1.0"
 
 [[package]]
+name = "pat_try_from_conversion"
+version = "0.1.0"
+
+[[package]]
 name = "pat_typestate"
 version = "0.1.0"
 
 [[package]]
 name = "pat_visitor"
+version = "0.1.0"
+
+[[package]]
+name = "pat_weak_back_refs"
 version = "0.1.0"

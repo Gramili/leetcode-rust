@@ -23,6 +23,11 @@ window.LC_NAV = {
    "page": "outbox/index.html"
   },
   {
+   "title": "Bulkhead",
+   "group": "Reliability",
+   "page": "bulkhead/index.html"
+  },
+  {
    "title": "Circuit breaker",
    "group": "Reliability",
    "page": "circuit_breaker/index.html"
@@ -33,9 +38,19 @@ window.LC_NAV = {
    "page": "idempotency/index.html"
   },
   {
+   "title": "Lease with fencing token",
+   "group": "Reliability",
+   "page": "lease_fencing/index.html"
+  },
+  {
    "title": "Saga",
    "group": "Reliability",
    "page": "saga/index.html"
+  },
+  {
+   "title": "Cache-aside",
+   "group": "Data",
+   "page": "cache_aside/index.html"
   },
   {
    "title": "CQRS",
@@ -46,6 +61,11 @@ window.LC_NAV = {
    "title": "Event sourcing",
    "group": "Data",
    "page": "event_sourcing/index.html"
+  },
+  {
+   "title": "Optimistic concurrency control",
+   "group": "Data",
+   "page": "optimistic_concurrency/index.html"
   },
   {
    "title": "Pipes and filters",
@@ -61,6 +81,11 @@ window.LC_NAV = {
    "title": "Modular monolith",
    "group": "Boundaries",
    "page": "modular_monolith/index.html"
+  },
+  {
+   "title": "Strangler fig",
+   "group": "Boundaries",
+   "page": "strangler_fig/index.html"
   },
   {
    "title": "Functional core, imperative shell",

@@ -18,6 +18,11 @@ window.LC_NAV = {
    "page": "hash_map/index.html"
   },
   {
+   "title": "HyperLogLog",
+   "group": "Hashing",
+   "page": "hyperloglog/index.html"
+  },
+  {
    "title": "Binary heap",
    "group": "Queues",
    "page": "binary_heap/index.html"
@@ -36,6 +41,16 @@ window.LC_NAV = {
    "title": "B-tree",
    "group": "Ordered sets",
    "page": "b_tree/index.html"
+  },
+  {
+   "title": "Bitset",
+   "group": "Ordered sets",
+   "page": "bitset/index.html"
+  },
+  {
+   "title": "LSM tree",
+   "group": "Ordered sets",
+   "page": "lsm_tree/index.html"
   },
   {
    "title": "Red-black tree",
@@ -63,6 +78,11 @@ window.LC_NAV = {
    "page": "fenwick_tree/index.html"
   },
   {
+   "title": "K-d tree",
+   "group": "Range queries",
+   "page": "kd_tree/index.html"
+  },
+  {
    "title": "Segment tree",
    "group": "Range queries",
    "page": "segment_tree/index.html"
@@ -76,6 +96,11 @@ window.LC_NAV = {
    "title": "Gap buffer",
    "group": "Text buffers",
    "page": "gap_buffer/index.html"
+  },
+  {
+   "title": "Rope",
+   "group": "Text buffers",
+   "page": "rope/index.html"
   }
  ]
 };

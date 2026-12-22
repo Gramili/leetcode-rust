@@ -2,7 +2,7 @@
 title: Knapsack
 serbian: Problem ranca
 summary: Od predmeta sa zadatom težinom treba popuniti ranac. Tabela po popunjenosti zamenjuje isprobavanje svih izbora, a smer petlje određuje da li se predmet troši.
-related: dinamicko-programiranje, kombinacije, vracanje-unazad, odsecanje, pomeranje-bitova
+related: dinamicko-programiranje, kombinacije, vracanje-unazad, odsecanje, pomeranje-bitova, cetiri-kvadrata
 ---
 ## Šta je
 
@@ -78,6 +78,8 @@ assert_eq!(reach(10, 3, 3..=10), [0, 3, 6, 9]);
 ```
 
 Prvi oblik se zove ranac 0/1, a drugi neograničeni ranac. Oba su na delu u susednim zadacima: [Combination Sum](problem:0039#tabela) ide naviše, a [Combination Sum II](problem:0040#tabela) naniže.
+
+U neograničenom obliku se često traži i **najmanji broj predmeta**. Tada u polju stoji taj broj, a `|=` postaje najmanje od `1 + polje[s − w]`. Tako radi [tabela](problem:0279#tabela) u zadatku Perfect Squares, gde su predmeti kvadrati.
 
 Kad svakog predmeta ima određen broj, ide se naniže, a u unutrašnjoj petlji se proba jedan primerak, dva, tri i tako dalje.
 

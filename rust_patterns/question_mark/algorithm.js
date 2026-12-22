@@ -314,7 +314,9 @@
           <li><b>Protiv:</b> <code>Result</code> se širi naviše kroz potpise.</li>
           <li><b>Protiv:</b> tip greške treba održavati, a prevelik enum niko ne čita.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: kako vrh obradi svaku varijantu greške.</li>
+          <ul><li><a href="../let_else/index.html"><b>Let-else and guard clauses</b></a>: rani izlaz kad razlog greške ne treba dalje.</li>
+          <li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: šta greška usput treba da pokupi, da bi se na vrhu znalo gde je nastala.</li>
+          <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: kako vrh obradi svaku varijantu greške.</li>
           <li><a href="../../patterns/chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a>: i tamo nešto putuje dok ne nađe onoga ko ume da odluči.</li>
           <li><a href="../../architecture/hexagonal/index.html"><b>Hexagonal architecture</b></a>: adapter pretvara tuđu grešku u našu.</li></ul>`],
         ["Dokumentacija", `

@@ -25,6 +25,16 @@ window.LC_LIST = {
    "best": "Gomila"
   },
   {
+   "title": "Bitset",
+   "summary": "Skup malih brojeva kao bitovi u nizu u64: presek i unija po 64 broja odjednom, dok je raspon bar malo popunjen.",
+   "page": "bitset/index.html",
+   "group": "Ordered sets",
+   "time": "O(raspon / 64)",
+   "space": "raspon / 8 bajtova",
+   "solutions": 4,
+   "best": "Bitset"
+  },
+  {
    "title": "Bloom filter",
    "summary": "Skup koji ne pamti šta je u njemu: nekoliko bitova po reči, „ne“ je uvek tačno, a „možda“ je retko pogrešno.",
    "page": "bloom_filter/index.html",
@@ -75,6 +85,26 @@ window.LC_LIST = {
    "best": "Vraćanje unazad"
   },
   {
+   "title": "HyperLogLog",
+   "summary": "Približan broj različitih u stalnoj memoriji: najduži niz nula u hešu, po grupama, pa harmonijska sredina.",
+   "page": "hyperloglog/index.html",
+   "group": "Hashing",
+   "time": "O(dužina reči)",
+   "space": "O(1)",
+   "solutions": 3,
+   "best": "HyperLogLog"
+  },
+  {
+   "title": "K-d tree",
+   "summary": "Najbliža tačka i tačke u pravougaoniku: ravan se deli po medijani, čas po x, čas po y, a polovina koju krug ne dodiruje se preskače.",
+   "page": "kd_tree/index.html",
+   "group": "Range queries",
+   "time": "O(log n) prosečno, O(n) najgore",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "K-d tree"
+  },
+  {
    "title": "LRU cache",
    "summary": "Keš sa ograničenim brojem mesta, iz koga ispada ključ koji najduže nije korišćen: hash mapa i dvostruko povezana lista, pa su i čitanje i upis O(1).",
    "page": "lru_cache/index.html",
@@ -83,6 +113,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Mapa i lista"
+  },
+  {
+   "title": "LSM tree",
+   "summary": "Izmene se skupljaju u memoriji i izlivaju u uređene delove koji se ne menjaju, a delovi se spajaju. Upiše se mnogo manje strana nego kod izmene na mestu.",
+   "page": "lsm_tree/index.html",
+   "group": "Ordered sets",
+   "time": "O(log² n) prosečno, O(n) najgore",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "LSM tree"
   },
   {
    "title": "Red-black tree",
@@ -103,6 +143,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Prsten"
+  },
+  {
+   "title": "Rope",
+   "summary": "Dugačak tekst kao uravnoteženo stablo kratkih komada: izmena, isecanje i premeštanje koštaju isto ma gde bili.",
+   "page": "rope/index.html",
+   "group": "Text buffers",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Rope"
   },
   {
    "title": "Segment tree",
@@ -165,8 +215,13 @@ window.LC_LIST = {
   "O(1), rast u proseku O(1)",
   "O(dužina reči + broj redova)",
   "O(dužina reči + k)",
+  "O(dužina reči)",
+  "O(log n) prosečno, O(n) najgore",
+  "O(log² n) prosečno, O(n) najgore",
   "O(n) bitova",
+  "O(raspon / 64)",
   "O(slova)",
+  "raspon / 8 bajtova",
   "upit i dodavanje O(L)"
  ]
 };

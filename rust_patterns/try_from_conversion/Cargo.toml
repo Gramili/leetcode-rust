@@ -1,0 +1,5 @@
+[package]
+name = "pat_try_from_conversion"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

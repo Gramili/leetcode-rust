@@ -179,7 +179,8 @@
         ["A Pin?", `<p><code>Pin</code> je obećanje da se vrednost iza pokazivača više neće pomerati dok ne nestane. Sam ne pravi vezu na sebe i ne ukida nijednu grešku sa ove stranice: struktura bi i dalje morala da čuva sirov pokazivač i da ga čita u <code>unsafe</code> kodu.</p>
           <p>Uz to, obećanje nešto znači samo za tipove koji nisu <code>Unpin</code>. <code>String</code>, brojevi i većina običnih tipova jesu, pa se i iz <code>Pin</code>-a slobodno iznesu; test <code>pin_holds_only_what_is_not_unpin</code> to pokazuje. Autor tipa koji mora da miruje dodaje polje <code>PhantomPinned</code>.</p>
           <p>Zašto onda postoji: prevodilac od <code>async</code> funkcije pravi vrednost koja između dva čekanja čuva i promenljive i poglede na njih. To je struktura koja gleda u sebe, i zato <code>Future::poll</code> traži <code>Pin</code>. Za sopstvene strukture skoro uvek je dovoljan opseg.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravila iz kojih sve ovo sledi.</li>
+        ["Povezane stranice", `<ul><li><a href="../async_futures/index.html"><b>Async functions and futures</b></a>: mesto gde pogled na sopstvenu vrednost stvarno nastaje, i zašto tu treba <code>Pin</code>.</li>
+          <li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravila iz kojih sve ovo sledi.</li>
           <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: šta se pri premeštanju prepisuje.</li>
           <li><a href="../partial_moves/index.html"><b>Partial moves</b></a>: kad iz strukture ode samo jedno polje.</li>
           <li><a href="../vec_growth/index.html"><b>Vec growth</b></a>: isti kvar kad niz poraste dok ga neko gleda.</li></ul>`],

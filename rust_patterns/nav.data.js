@@ -8,9 +8,19 @@ window.LC_NAV = {
    "page": "collect_result/index.html"
   },
   {
+   "title": "Error context and source chain",
+   "group": "Error handling",
+   "page": "error_context/index.html"
+  },
+  {
    "title": "Error enum instead of String errors",
    "group": "Error handling",
    "page": "error_enum/index.html"
+  },
+  {
+   "title": "Explicit overflow handling",
+   "group": "Error handling",
+   "page": "explicit_overflow/index.html"
   },
   {
    "title": "Question mark instead of unwrap",
@@ -21,6 +31,21 @@ window.LC_NAV = {
    "title": "Exhaustive match instead of wildcard",
    "group": "Enums and matching",
    "page": "match_exhaustive/index.html"
+  },
+  {
+   "title": "Let-else and guard clauses",
+   "group": "Enums and matching",
+   "page": "let_else/index.html"
+  },
+  {
+   "title": "Option combinators instead of nested match",
+   "group": "Enums and matching",
+   "page": "option_combinators/index.html"
+  },
+  {
+   "title": "Custom iterator instead of returning a Vec",
+   "group": "Iterators",
+   "page": "custom_iterator/index.html"
   },
   {
    "title": "Iterators instead of index loop",
@@ -48,6 +73,11 @@ window.LC_NAV = {
    "page": "parse_dont_validate/index.html"
   },
   {
+   "title": "TryFrom instead of as",
+   "group": "Types as guarantees",
+   "page": "try_from_conversion/index.html"
+  },
+  {
    "title": "Typestate instead of runtime flags",
    "group": "Types as guarantees",
    "page": "typestate/index.html"
@@ -61,6 +91,11 @@ window.LC_NAV = {
    "title": "Borrow instead of clone",
    "group": "Ownership and borrowing",
    "page": "borrow_not_clone/index.html"
+  },
+  {
+   "title": "Entry API instead of double lookup",
+   "group": "Ownership and borrowing",
+   "page": "entry_api/index.html"
   },
   {
    "title": "Flexible parameters",
@@ -78,6 +113,11 @@ window.LC_NAV = {
    "page": "raii_guard/index.html"
   },
   {
+   "title": "Safe wrapper around unsafe",
+   "group": "Ownership and borrowing",
+   "page": "safe_unsafe/index.html"
+  },
+  {
    "title": "Split borrows instead of borrowing all of self",
    "group": "Ownership and borrowing",
    "page": "split_borrows/index.html"
@@ -86,6 +126,16 @@ window.LC_NAV = {
    "title": "Take and replace instead of clone",
    "group": "Ownership and borrowing",
    "page": "take_replace/index.html"
+  },
+  {
+   "title": "Weak back references",
+   "group": "Ownership and borrowing",
+   "page": "weak_back_refs/index.html"
+  },
+  {
+   "title": "Associated types vs generic parameters",
+   "group": "Traits and dispatch",
+   "page": "associated_types/index.html"
   },
   {
    "title": "Composition instead of Deref inheritance",

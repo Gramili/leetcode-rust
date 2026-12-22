@@ -85,7 +85,11 @@ assert_eq!(integer_sqrt(24), 4);
 assert_eq!(integer_sqrt(25), 5);
 ```
 
+Najčistiji primer je [First Bad Version](problem:0278#polovljenje): verzije su samo brojevi, a pitanje je „da li je ova neispravna“. Tu je važno i koliko je puta pitano, jer svaka provera može da traje minutima. Isto radi `git bisect`.
+
 Tako radi i [Median of Two Sorted Arrays](problem:0004#podela). Tamo se ne traži broj u nizu, nego koliko elemenata kraćeg niza pripada levoj polovini.
+
+Neuređen niz tu nije prepreka. U zadatku [Find the Duplicate Number](problem:0287#polovljenje) se polovi opseg vrednosti, a za svaku sredinu se prebroji koliko brojeva nije veće od nje.
 
 Traženi broj ne mora da bude ni sam odgovor. Kod [kazne umesto ograničenja](pojam:kazna-umesto-ogranicenja) se polovi cena po komadu, dok ih ne ostane dovoljno malo.
 

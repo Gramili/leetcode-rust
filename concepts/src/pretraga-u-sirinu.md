@@ -2,7 +2,7 @@
 title: Breadth-first search
 serbian: Pretraga u širinu
 summary: Obilazi sve što je na jedan korak, pa sve na dva, pa na tri. Prvi dolazak na cilj je zato i najkraći.
-related: vecdeque, graf, dvosmerna-pretraga-u-sirinu, pohlepni-izbor, vracanje-unazad, rekurzija, dinamicko-programiranje, hashset, dajkstrin-algoritam, kretanje-po-mrezi, rastojanje-izmene, pretraga-u-dubinu, obilazak-po-nivoima, popunjavanje-oblasti
+related: vecdeque, graf, dvosmerna-pretraga-u-sirinu, pohlepni-izbor, vracanje-unazad, rekurzija, dinamicko-programiranje, hashset, dajkstrin-algoritam, kretanje-po-mrezi, rastojanje-izmene, pretraga-u-dubinu, obilazak-po-nivoima, popunjavanje-oblasti, pretraga-iz-vise-izvora
 ---
 ## Ideja
 
@@ -67,7 +67,7 @@ Kad su stanja redni brojevi, dovoljan je niz logičkih vrednosti. Kad nisu, na p
 
 ## Kad mreža nije zapisana
 
-Veze obično ne postoje kao podatak, nego se računaju iz pravila zadatka. U zadatku [Jump Game II](problem:0045#red) su stanja mesta u nizu, a veze su dozvoljeni skokovi. Tamo se vidi i kako osobine zadatka pojednostavljuju opšti postupak: viđena mesta su uvek od početka do neke granice, pa umesto tabele dovoljan je jedan broj. U [izabranom rešenju](problem:0045#slojevi) otpada i red, jer je ceo sloj neprekidan deo niza.
+Veze obično ne postoje kao podatak, nego se računaju iz pravila zadatka. U zadatku [Perfect Squares](problem:0279#slojevi) su stanja brojevi, a korak je oduzimanje jednog kvadrata. U zadatku [Jump Game II](problem:0045#red) su stanja mesta u nizu, a veze su dozvoljeni skokovi. Tamo se vidi i kako osobine zadatka pojednostavljuju opšti postupak: viđena mesta su uvek od početka do neke granice, pa umesto tabele dovoljan je jedan broj. U [izabranom rešenju](problem:0045#slojevi) otpada i red, jer je ceo sloj neprekidan deo niza.
 
 ## Poređenje sa obilaskom u dubinu
 
@@ -91,4 +91,5 @@ Broj stanja je ono na šta treba paziti. Kod slagalica i igara ume da bude ogrom
 
 - **Svi koraci moraju da vrede isto.** Ako jedan put košta 1, a drugi 5, manje koraka ne znači i manju cenu. Tada treba postupak koji uvek uzima najjeftinije stanje, sa [hipom](pojam:binaryheap) umesto reda.
 - **Stek umesto reda.** `pop_back` ili `pop` umesto `pop_front` daje obilazak u dubinu. Program i dalje nađe cilj, samo broj koraka više nije najmanji.
+- **Više početaka.** Ne treba posebna pretraga za svaki: svi uđu u red na početku. Vidi [pretragu iz više izvora](pojam:pretraga-iz-vise-izvora).
 - **Početak je ujedno cilj.** Odgovor je tada 0. Provera pri izlasku iz reda to obrađuje sama.

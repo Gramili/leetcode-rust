@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0277_find_the_celebrity"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,23 @@
+{
+  "even": [
+    {"n": 10, "brute_force": 21.4, "sort": 132.6, "select": 115.7, "counting": 55.3},
+    {"n": 30, "brute_force": 41.8, "sort": 206.9, "select": 282.7, "counting": 118.0},
+    {"n": 100, "brute_force": 353.2, "sort": 917.0, "select": 798.0, "counting": 241.6},
+    {"n": 1000, "brute_force": 141285.5, "sort": 11594.9, "select": 4936.0, "counting": 1737.2},
+    {"n": 5000, "brute_force": 5767361.8, "sort": 66200.5, "select": 20316.7, "counting": 10622.1}
+  ],
+  "skewed": [
+    {"n": 10, "brute_force": 70.9, "sort": 92.0, "select": 122.7, "counting": 71.6},
+    {"n": 30, "brute_force": 321.4, "sort": 187.0, "select": 235.7, "counting": 122.8},
+    {"n": 100, "brute_force": 2838.8, "sort": 563.7, "select": 622.1, "counting": 305.5},
+    {"n": 1000, "brute_force": 277035.0, "sort": 4329.5, "select": 4138.2, "counting": 2524.7},
+    {"n": 5000, "brute_force": 6829047.7, "sort": 19396.6, "select": 18097.7, "counting": 12404.8}
+  ],
+  "few": [
+    {"n": 10, "brute_force": 73.4, "sort": 102.1, "select": 130.0, "counting": 72.0},
+    {"n": 30, "brute_force": 349.7, "sort": 180.9, "select": 203.4, "counting": 134.5},
+    {"n": 100, "brute_force": 3046.5, "sort": 630.6, "select": 487.9, "counting": 315.5},
+    {"n": 1000, "brute_force": 281438.2, "sort": 3160.4, "select": 3679.8, "counting": 2453.8},
+    {"n": 5000, "brute_force": 6914766.6, "sort": 15024.2, "select": 17388.8, "counting": 11929.1}
+  ]
+}

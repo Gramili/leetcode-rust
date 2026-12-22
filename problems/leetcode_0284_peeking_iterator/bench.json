@@ -1,0 +1,23 @@
+{
+  "ask": [
+    {"n": 10, "collect_all": 27.6, "eager": 24.6, "lazy": 23.2, "standard": 22.2},
+    {"n": 100, "collect_all": 68.8, "eager": 74.2, "lazy": 63.1, "standard": 64.4},
+    {"n": 1000, "collect_all": 444.1, "eager": 529.7, "lazy": 438.1, "standard": 433.1},
+    {"n": 10000, "collect_all": 4023.2, "eager": 5061.3, "lazy": 4024.8, "standard": 4098.3},
+    {"n": 100000, "collect_all": 26220.7, "eager": 32619.5, "lazy": 24476.4, "standard": 24497.4}
+  ],
+  "plain": [
+    {"n": 10, "collect_all": 26.5, "eager": 32.0, "lazy": 21.1, "standard": 18.9},
+    {"n": 100, "collect_all": 108.1, "eager": 174.0, "lazy": 88.9, "standard": 87.3},
+    {"n": 1000, "collect_all": 807.2, "eager": 1437.2, "lazy": 730.0, "standard": 725.9},
+    {"n": 10000, "collect_all": 7812.8, "eager": 14302.0, "lazy": 7500.9, "standard": 7531.5},
+    {"n": 100000, "collect_all": 62424.7, "eager": 127803.3, "lazy": 54508.5, "standard": 54201.2}
+  ],
+  "first": [
+    {"n": 10, "collect_all": 1255.0, "eager": 699.3, "lazy": 653.1, "standard": 649.1},
+    {"n": 100, "collect_all": 11407.0, "eager": 726.4, "lazy": 617.1, "standard": 619.8},
+    {"n": 1000, "collect_all": 113863.0, "eager": 926.9, "lazy": 806.5, "standard": 811.1},
+    {"n": 10000, "collect_all": 1140291.9, "eager": 2308.5, "lazy": 2217.0, "standard": 2203.7},
+    {"n": 100000, "collect_all": 11336573.0, "eager": 1803.6, "lazy": 1831.5, "standard": 1709.2}
+  ]
+}

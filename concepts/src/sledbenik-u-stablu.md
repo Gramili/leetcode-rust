@@ -73,6 +73,20 @@ assert_eq!(successor(&root, 25), None);
 
 Druga i treća provera pokazuju zašto je silazak od korena zgodan. Sledbenik je nekad u desnom podstablu, a nekad je predak. Ko kreće od samog čvora mora da razlikuje ta dva slučaja, a za drugi mu treba i put naviše. Silazak od korena o tome ne mora da zna ništa.
 
+## Kad je dat sam čvor
+
+U zadatku [Inorder Successor in BST](problem:0285) dato je stablo, ali i čvor čiji se sledbenik traži. Tada postoje dva slučaja:
+
+1. **Čvor ima desno dete.** Sledbenik je najmanji u desnom podstablu: jednom desno, pa levo dokle ide. Koren za to nije ni potreban.
+2. **Desnog deteta nema.** Sledbenik je predak: poslednji od koga se na putu od korena skrenulo levo. To je isti silazak kao gore, samo što sme da stane čim stigne do čvora.
+
+```niz
+sledbenik od 10, ima desno | ~2 ~4 ~7 [10] {12}:sledbenik ~15 ~20 ~25
+sledbenik od 7, nema desno | ~2 ~4 [7] {10}:predak ~12 ~15 ~20 ~25
+```
+
+Oba oblika su O(h). [Dva slučaja](problem:0285#dva_slucaja) su brža u proseku, jer je put kroz desno podstablo obično kratak. [Silazak od korena](problem:0285#silazak) je kraći za pisanje i radi i za vrednost koje u stablu nema.
+
 ## Zašto je tačno
 
 Tokom silaska važi: ako sledbenik nije već zapamćeni kandidat, onda je u podstablu u koje se upravo ulazi.
@@ -87,6 +101,10 @@ Ponavljanjem „daj sledbenika poslednje vrednosti“ dobija se [iterator](pojam
 - sledbenik svaki put silazi ispočetka, pa ceo obilazak košta O(n · h), a pamti jedan broj.
 
 Taj jedan broj ima prednost koju stek nema: ostaje ispravan i kad se stablo između dva koraka promeni, i može da se zapiše u fajl ili pošalje u adresi stranice. Zato se u bazama duge liste prelistavaju tako, sa `WHERE id > 120 ORDER BY id LIMIT 20`.
+
+## Na obe strane od cilja
+
+Zadatak [Closest Binary Search Tree Value II](problem:0272#dva-steka) traži k vrednosti oko cilja. Tamo jedan stek daje sledbenike, a drugi, u ogledalu, prethodnike. Oba se napune istim silaskom, pa se uzima bliži od dva vrha.
 
 ## U standardnoj biblioteci
 

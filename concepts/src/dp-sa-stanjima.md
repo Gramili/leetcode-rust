@@ -120,4 +120,5 @@ Pravilo je isto kao kod odluka: za svako stanje jedan broj, i svaki novi se rač
 - [Najveći i najmanji proizvod](problem:0152#najveci_i_najmanji): dva stanja nisu odluke, nego krajnosti. Pamti se najveći i najmanji proizvod koji se završava na ovom mestu, jer negativan broj zameni njihove uloge.
 - [Bojenje kuća](problem:0256#tri_zbira): stanje je boja poslednje kuće, a prelaz je dozvoljen samo između različitih boja. Najkraći primer sa tri stanja, i sa zamkom oko redosleda upisa.
 - [Bojenje kuća u k boja](problem:0265#dva_najmanja): stanja ima k, a prelaz u svako čita sva ostala. Umesto k zbirova dovoljna su dva najmanja, i posao po kući padne sa k² na k.
+- [Bojenje ograde](problem:0276#dva_broja): boje su ravnopravne, pa stanje nije boja, nego samo da li se ponovila. Dva broja se sabiraju, a ne porede, jer se traži koliko načina ima.
 - [Kuće u krugu](problem:0213#jedan_prolaz): stanje je odluka sa samog početka. Jedan račun zna za prvu kuću, a drugi se pravi da ne postoji.

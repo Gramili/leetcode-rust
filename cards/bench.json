@@ -192,11 +192,11 @@
   },
   "najmanje-koraka": {
     "n": "reči od 6 slova (azbuka od 8), sused = jedno slovo drugačije",
-    "ways": ["poređenje sa svima", "shortest_path", "shortest_path_both_ways", "all_shortest_paths"],
+    "ways": ["poređenje sa svima", "shortest_path", "shortest_path_both_ways", "all_shortest_paths", "distance_to_nearest, deset izvora", "posebna pretraga od svakog od deset"],
     "rows": [
-      [10, [201, 98], [1281, 98], [1516, 204], [1298, 118]],
-      [1000, [7566, 172], [2726, 172], [3181, 286], [2877, 264]],
-      [100000, null, [59770329, 2293872], [488946, 79760], [21806389, 2296576]]
+      [10, [167, 98], [1061, 98], [1311, 204], [1106, 118], [10720, 992], [11067, 212]],
+      [1000, [6325, 172], [2268, 172], [2569, 286], [2344, 264], [14287, 992], [14608, 236]],
+      [100000, null, [48127373, 2293872], [406308, 79760], [18631628, 2296576], [185380095, 6488144], [1877347835, 6488288]]
     ]
   },
   "najnize-stanje": {
@@ -332,6 +332,24 @@
       [1000, [1596249, 16000], [28802, 16000], [10750, 16000], [10612, 16000], [57, 16], [116, 16], [58, 16]],
       [100000, null, [4187757, 1600000], [1188292, 1600000], [1144048, 1600000], [5788, 1600], [67802, 1600], [5008, 1600]],
       [1000000, null, [51877796, 16000000], [12098711, 16000000], [11736392, 16000000], [116531, 16000], [693467, 16000], [95963, 16000]]
+    ]
+  },
+  "prva-promena-odgovora": {
+    "n": "mogućih vrednosti; svaka provera traje oko jedne mikrosekunde",
+    "ways": ["redom, promena bilo gde", "polovljenje (first_true), bilo gde", "skokovi (first_true_from), bilo gde", "redom, među prvih osam", "polovljenje (first_true), među prvih osam", "skokovi (first_true_from), među prvih osam"],
+    "rows": [
+      [1000, [388543, 0], [16788, 0], [30368, 0], [7974, 0], [16789, 0], [7813, 0]],
+      [100000, null, [29986, 0], [52462, 0], [7463, 0], [27702, 0], [7235, 0]],
+      [1000000, null, [33280, 0], [62177, 0], [7445, 0], [33255, 0], [7244, 0]]
+    ]
+  },
+  "naizmenicno-opsluzivanje": {
+    "n": "poslova; pola je od jednog korisnika, ostalo od √n drugih",
+    "ways": ["običan red (nije pravedan)", "traženje u zajedničkom spisku", "FairQueue, dodaj pa uzmi sve", "interleave, spiskovi već podeljeni"],
+    "rows": [
+      [100, [184, 0], [45966, 5536], [7879, 2048], [829, 1952]],
+      [10000, [22602, 0], [292782713, 658576], [652548, 153488], [54549, 163232]],
+      [100000, [267020, 0], null, [6072473, 1194512], [864523, 1610144]]
     ]
   }
 }

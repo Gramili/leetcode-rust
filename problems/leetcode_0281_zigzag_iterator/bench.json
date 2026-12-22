@@ -1,0 +1,20 @@
+{
+  "two": [
+    {"n": 10, "all_first": 127.1, "cursor": 98.3, "queue": 122.5, "rounds": 127.8, "ring_vec": 96.1, "swap_two": 76.8},
+    {"n": 100, "all_first": 594.6, "cursor": 547.8, "queue": 672.4, "rounds": 432.9, "ring_vec": 324.1, "swap_two": 492.4},
+    {"n": 1000, "all_first": 5730.7, "cursor": 3737.0, "queue": 7072.0, "rounds": 3400.1, "ring_vec": 2592.0, "swap_two": 3473.4},
+    {"n": 10000, "all_first": 51500.2, "cursor": 36701.1, "queue": 53984.7, "rounds": 32062.8, "ring_vec": 22626.4, "swap_two": 33780.6}
+  ],
+  "many": [
+    {"n": 10, "all_first": 140.3, "cursor": 114.3, "queue": 161.1, "rounds": 156.6, "ring_vec": 135.5},
+    {"n": 100, "all_first": 841.5, "cursor": 749.5, "queue": 987.5, "rounds": 756.7, "ring_vec": 726.4},
+    {"n": 1000, "all_first": 6750.9, "cursor": 6213.7, "queue": 8665.2, "rounds": 5864.7, "ring_vec": 5174.2},
+    {"n": 10000, "all_first": 51524.6, "cursor": 50972.9, "queue": 65238.2, "rounds": 37753.1, "ring_vec": 30292.9}
+  ],
+  "one_long": [
+    {"n": 10, "all_first": 203.9, "cursor": 167.5, "queue": 263.8, "rounds": 186.9, "ring_vec": 257.9},
+    {"n": 100, "all_first": 4883.5, "cursor": 5792.9, "queue": 1963.7, "rounds": 1663.2, "ring_vec": 2800.4},
+    {"n": 1000, "all_first": 293384.7, "cursor": 476259.4, "queue": 16182.6, "rounds": 14541.4, "ring_vec": 85319.5},
+    {"n": 10000, "all_first": 27003330.6, "cursor": 46677511.6, "queue": 182296.4, "rounds": 158178.1, "ring_vec": 11350386.4}
+  ]
+}

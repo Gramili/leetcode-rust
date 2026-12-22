@@ -1,0 +1,26 @@
+{
+  "letters": [
+    {"n": 3, "two_maps": 369.8, "last_place": 385.2, "letter_table": 165.0},
+    {"n": 10, "two_maps": 1719.7, "last_place": 1793.5, "letter_table": 664.8},
+    {"n": 26, "two_maps": 4141.2, "last_place": 4247.4, "letter_table": 1963.0},
+    {"n": 30, "two_maps": 4601.8, "last_place": 4586.6, "letter_table": 2217.0},
+    {"n": 100, "two_maps": 10590.2, "last_place": 10602.0, "letter_table": 4805.5},
+    {"n": 300, "two_maps": 26238.1, "last_place": 26548.2, "letter_table": 9630.2}
+  ],
+  "few": [
+    {"n": 3, "two_maps": 371.3, "last_place": 385.1, "letter_table": 143.9},
+    {"n": 10, "two_maps": 1077.5, "last_place": 1317.4, "letter_table": 349.8},
+    {"n": 26, "two_maps": 2398.5, "last_place": 2711.0, "letter_table": 740.7},
+    {"n": 30, "two_maps": 2666.7, "last_place": 2990.1, "letter_table": 839.3},
+    {"n": 100, "two_maps": 8125.9, "last_place": 8515.3, "letter_table": 2678.8},
+    {"n": 300, "two_maps": 23050.2, "last_place": 23283.5, "letter_table": 7086.8}
+  ],
+  "alike": [
+    {"n": 3, "two_maps": 354.6, "last_place": 364.5, "letter_table": 175.4},
+    {"n": 10, "two_maps": 1632.0, "last_place": 1633.4, "letter_table": 890.5},
+    {"n": 26, "two_maps": 3812.7, "last_place": 3841.7, "letter_table": 3049.1},
+    {"n": 30, "two_maps": 4120.2, "last_place": 4117.5, "letter_table": 3132.5},
+    {"n": 100, "two_maps": 9021.1, "last_place": 9353.6, "letter_table": 4592.9},
+    {"n": 300, "two_maps": 22926.1, "last_place": 23874.5, "letter_table": 8621.6}
+  ]
+}

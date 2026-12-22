@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0282_expression_add_operators"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

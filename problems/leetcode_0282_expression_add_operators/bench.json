@@ -1,0 +1,38 @@
+{
+  "small": [
+    {"n": 1, "brute_force": 49.2, "backtracking": 57.8, "meet_in_middle": 195.3, "bounded": 96.8},
+    {"n": 2, "brute_force": 202.2, "backtracking": 113.6, "meet_in_middle": 291.1, "bounded": 163.8},
+    {"n": 3, "brute_force": 1002.3, "backtracking": 366.4, "meet_in_middle": 582.5, "bounded": 406.3},
+    {"n": 4, "brute_force": 4683.0, "backtracking": 1286.8, "meet_in_middle": 964.3, "bounded": 1379.2},
+    {"n": 5, "brute_force": 23511.9, "backtracking": 4993.1, "meet_in_middle": 2165.7, "bounded": 5069.9},
+    {"n": 6, "brute_force": 123842.2, "backtracking": 19737.1, "meet_in_middle": 5638.0, "bounded": 18487.2},
+    {"n": 7, "brute_force": 632477.9, "backtracking": 78248.1, "meet_in_middle": 9311.5, "bounded": 69452.2},
+    {"n": 8, "brute_force": 2622062.5, "backtracking": 317266.5, "meet_in_middle": 25510.9, "bounded": 236156.7},
+    {"n": 9, "brute_force": 11948632.0, "backtracking": 1269477.5, "meet_in_middle": 100967.0, "bounded": 987595.0},
+    {"n": 10, "brute_force": 49055449.0, "backtracking": 5021517.5, "meet_in_middle": 169380.2, "bounded": 3708670.5}
+  ],
+  "large": [
+    {"n": 1, "brute_force": 53.2, "backtracking": 62.5, "meet_in_middle": 194.9, "bounded": 96.5},
+    {"n": 2, "brute_force": 201.8, "backtracking": 112.4, "meet_in_middle": 326.0, "bounded": 136.8},
+    {"n": 3, "brute_force": 1038.3, "backtracking": 374.2, "meet_in_middle": 612.9, "bounded": 152.4},
+    {"n": 4, "brute_force": 4687.5, "backtracking": 1264.9, "meet_in_middle": 947.3, "bounded": 174.0},
+    {"n": 5, "brute_force": 23539.2, "backtracking": 5304.2, "meet_in_middle": 2139.8, "bounded": 212.7},
+    {"n": 6, "brute_force": 130690.7, "backtracking": 19473.0, "meet_in_middle": 5488.8, "bounded": 279.7},
+    {"n": 7, "brute_force": 567747.0, "backtracking": 78120.6, "meet_in_middle": 8601.0, "bounded": 496.1},
+    {"n": 8, "brute_force": 2615812.5, "backtracking": 340459.6, "meet_in_middle": 22921.6, "bounded": 778.0},
+    {"n": 9, "brute_force": 11095178.0, "backtracking": 1270455.5, "meet_in_middle": 89546.6, "bounded": 803.8},
+    {"n": 10, "brute_force": 48908789.5, "backtracking": 4912536.0, "meet_in_middle": 137117.2, "bounded": 4669.2}
+  ],
+  "zeros": [
+    {"n": 1, "brute_force": 70.3, "backtracking": 102.0, "meet_in_middle": 270.6, "bounded": 142.0},
+    {"n": 2, "brute_force": 235.2, "backtracking": 200.1, "meet_in_middle": 431.3, "bounded": 251.3},
+    {"n": 3, "brute_force": 1223.6, "backtracking": 671.7, "meet_in_middle": 1002.0, "bounded": 766.2},
+    {"n": 4, "brute_force": 4848.5, "backtracking": 1707.5, "meet_in_middle": 2006.8, "bounded": 1860.6},
+    {"n": 5, "brute_force": 24916.8, "backtracking": 5942.4, "meet_in_middle": 5438.4, "bounded": 6069.3},
+    {"n": 6, "brute_force": 102460.9, "backtracking": 11776.1, "meet_in_middle": 17092.8, "bounded": 14556.8},
+    {"n": 7, "brute_force": 459463.4, "backtracking": 37267.6, "meet_in_middle": 48930.1, "bounded": 42582.7},
+    {"n": 8, "brute_force": 1991462.0, "backtracking": 112768.2, "meet_in_middle": 135965.7, "bounded": 127134.0},
+    {"n": 9, "brute_force": 8592049.0, "backtracking": 373911.9, "meet_in_middle": 487180.4, "bounded": 418503.5},
+    {"n": 10, "brute_force": 36903170.5, "backtracking": 1247252.2, "meet_in_middle": 1573098.5, "bounded": 1370812.8}
+  ]
+}

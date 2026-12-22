@@ -192,7 +192,8 @@
       article: [
         ["Kada je ovo korisno", `<p>Kad funkcija dobije strukturu u vlasništvo i svako polje treba negde drugde: zahtev se razloži na zaglavlja i telo, podešavanja na delove programa. Razlaganje tada zameni niz poziva <code>clone</code>. Ako strukturu ne poseduješ, nego je samo gledaš, treba ti pogled ili <code>mem::take</code>.</p>`],
         ["Dve pozajmice različitih polja", `<p>Isto praćenje po poljima dozvoljava i da se jedno polje menja dok se drugo čita. To je <a href="../../rust_patterns/split_borrows/index.html">Split borrows</a>, sa istim ograničenjem: kroz metodu se ne vidi koja polja su u pitanju.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: premeštanje cele vrednosti.</li>
+        ["Povezane stranice", `<ul><li><a href="../take_replace_swap/index.html"><b>Take, replace and swap</b></a>: kako se vrednost iznese iza <code>&amp;mut</code>, gde delimično premeštanje ne sme.</li>
+          <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: premeštanje cele vrednosti.</li>
           <li><a href="../drop_order/index.html"><b>Drop order</b></a>: red nestajanja promenljivih i elemenata niza.</li>
           <li><a href="../vec_of_strings/index.html"><b>Vec of strings</b></a>: zašto element niza ne može da ode kao polje.</li>
           <li><a href="../self_reference/index.html"><b>Self-referential struct</b></a>: šta je sa pogledom kad se struktura preseli.</li>

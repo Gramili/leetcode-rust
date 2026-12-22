@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijection</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bijection</h1><p><b>Bijekcija (veza jedan na jedan).</b> Svaki član jednog skupa ima tačno jedan par u drugom, i obrnuto. Jedna mapa proverava samo pola toga.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Preslikavanje svakom članu prvog skupa daje jedan član drugog: slovu reč, kupcu šifru, starom nazivu nov. Ono je <b>bijekcija</b> kad važi i obrnuto: svaki član drugog skupa pripada tačno jednom članu prvog.</p>
+<p>To su dva odvojena pravila:</p>
+<ol><li><b>Isto u isto.</b> Jedan ključ nema dve vrednosti. Bez toga to nije ni preslikavanje.</li><li><b>Različito u različito.</b> Dva ključa nemaju istu vrednost. Preslikavanje sa ovim svojstvom se zove <i>injekcija</i> ili „jedan na jedan“.</li></ol>
+<p>Za punu bijekciju treba još da u drugom skupu niko ne ostane bez para. Kad se drugi skup sastoji baš od vrednosti koje su se pojavile, to važi samo po sebi, pa ostaju dva pravila.</p></div></section>
+<section><h3>Zašto jedna mapa nije dovoljna</h3><div><p>Obrazac <code>abcb</code> i reči <code>pas mis pas mis</code> daju parove a→pas, b→mis, c→pas, b→mis. Mapa od slova ka reči ne vidi nikakav problem, jer nijedno slovo nema dve reči:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">/// Proverava samo prvo pravilo.</span>
+<span class="t-kw">fn</span> one_way&lt;'a&gt;(keys: &amp;<span class="t-ty">str</span>, values: &amp;[&amp;'a <span class="t-ty">str</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> map: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, &amp;'a <span class="t-ty">str</span>&gt; = <span class="t-ty">HashMap</span>::new();
+    (keys.chars().zip(values)).all(|(k, v)| *map.entry(k).or_insert(v) == *v)
+}
+
+assert!(!one_way(<span class="t-num">"aa"</span>, &amp;[<span class="t-num">"pas"</span>, <span class="t-num">"mis"</span>])); <span class="t-com">// isto slovo, dve reči: vidi</span>
+assert!(one_way(<span class="t-num">"abcb"</span>, &amp;[<span class="t-num">"pas"</span>, <span class="t-num">"mis"</span>, <span class="t-num">"pas"</span>, <span class="t-num">"mis"</span>])); <span class="t-com">// a i c: ne vidi</span></pre>
+<p>Mapa se uvek pita po ključu. Pitanje „da li je ova vrednost već nečija“ ide u drugom smeru, i na njega ona nema brz odgovor.</p></div></section>
+<section><h3>Četiri načina da se proveri i drugi smer</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Šta se pamti</th><th>Kada</th></tr></thead><tbody><tr><td>dve mape</td><td>ključ → vrednost i vrednost → ključ</td><td>opšti slučaj; zna se i s kim je sukob</td></tr><tr><td>mapa i skup</td><td>ključ → vrednost, i skup zauzetih vrednosti</td><td>kad nije važno čija je vrednost</td></tr><tr><td>traženje kroz vrednosti</td><td>samo jedna mapa ili tabela</td><td>kad ključeva ima malo, na primer 26</td></tr><tr><td>poslednje mesto</td><td>za ključ i za vrednost, gde su poslednji put viđeni</td><td>kad se samo traži da ili ne</td></tr></tbody></table></div>
+<p>Dve mape, u jednom prolazu:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> one_to_one(pairs: &amp;[(&amp;<span class="t-ty">str</span>, &amp;<span class="t-ty">str</span>)]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> to, <span class="t-kw">mut</span> back) = (<span class="t-ty">HashMap</span>::new(), <span class="t-ty">HashMap</span>::new());
+    pairs.iter().all(|&amp;(a, b)| {
+        *to.entry(a).or_insert(b) == b &amp;&amp; *back.entry(b).or_insert(a) == a
+    })
+}
+
+assert!(one_to_one(&amp;[(<span class="t-num">"K1"</span>, <span class="t-num">"A"</span>), (<span class="t-num">"K2"</span>, <span class="t-num">"B"</span>), (<span class="t-num">"K1"</span>, <span class="t-num">"A"</span>)]));
+assert!(!one_to_one(&amp;[(<span class="t-num">"K1"</span>, <span class="t-num">"A"</span>), (<span class="t-num">"K1"</span>, <span class="t-num">"B"</span>)])); <span class="t-com">// jedan ključ, dve vrednosti</span>
+assert!(!one_to_one(&amp;[(<span class="t-num">"K1"</span>, <span class="t-num">"A"</span>), (<span class="t-num">"K2"</span>, <span class="t-num">"A"</span>)])); <span class="t-com">// dva ključa, ista vrednost</span></pre>
+<p>Isto se vidi na slici, gde je u prvom redu ključ, a u drugom vrednost:</p>
+<div class="strip"><div class="step"><span>ključ     </span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c compare"><b>c</b></span><span class="c "><b>b</b></span></div></div><div class="step"><span>vrednost  </span><div class="cells"><span class="c "><b>pas</b></span><span class="c "><b>mis</b></span><span class="c compare"><b>pas</b></span><span class="c "><b>mis</b></span></div></div></div></div></section>
+<section><h3>Provera brojanjem</h3><div><p>Bijekcija može da se prepozna i bez mapa. Uzmi sve <b>različite parove</b>. Ako ih ima tačno koliko i različitih ključeva, nijedan ključ nije u dva para. Ako ih ima koliko i različitih vrednosti, nije ni nijedna vrednost.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">fn</span> by_counting(pairs: &amp;[(<span class="t-ty">char</span>, <span class="t-ty">char</span>)]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> all: <span class="t-ty">HashSet</span>&lt;_&gt; = pairs.iter().collect();
+    <span class="t-kw">let</span> left: <span class="t-ty">HashSet</span>&lt;_&gt; = pairs.iter().map(|p| p.<span class="t-num">0</span>).collect();
+    <span class="t-kw">let</span> right: <span class="t-ty">HashSet</span>&lt;_&gt; = pairs.iter().map(|p| p.<span class="t-num">1</span>).collect();
+    all.len() == left.len() &amp;&amp; all.len() == right.len()
+}
+
+assert!(by_counting(&amp;[(<span class="t-num">'e'</span>, <span class="t-num">'a'</span>), (<span class="t-num">'g'</span>, <span class="t-num">'d'</span>), (<span class="t-num">'g'</span>, <span class="t-num">'d'</span>)]));
+assert!(!by_counting(&amp;[(<span class="t-num">'b'</span>, <span class="t-num">'b'</span>), (<span class="t-num">'a'</span>, <span class="t-num">'a'</span>), (<span class="t-num">'d'</span>, <span class="t-num">'b'</span>)]));</pre>
+<p>Sporije je, i ne kaže gde je sukob, ali je dobra nezavisna provera u testu. U SQL-u je to najkraći oblik: uporede se <code>COUNT(DISTINCT ...)</code> za parove, za prvu i za drugu kolonu.</p></div></section>
+<section><h3>Bijekcija kao način brojanja</h3><div><p>Ako između dva skupa postoji bijekcija, oni imaju isti broj članova. Zato se umesto jednog skupa može brojati drugi, lakši. Podskupova od n članova ima 2ⁿ, jer svaki odgovara tačno jednom broju od n bitova: bit kaže da li je član uzet.</p>
+<p>Iz istog razloga <a href="bijektivni-brojni-sistem.html">bijektivni brojni sistem</a> ima to ime: svaki broj ima tačno jedan zapis. A <a href="kanonski-oblik.html">kanonski oblik</a> pravi vezu jedan na jedan između grupa jednakih stvari i njihovih zapisa.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Provera samo jednog smera.</b> Najčešća greška. Test koji je hvata: isti ulaz sa zamenjenim stranama mora da da isti odgovor.</li><li><b>Različite dužine.</b> Kad se dva spiska uparuju po mestu, <code>zip</code> staje kod kraćeg i ćutke odbaci višak. Dužine se zato porede posebno.</li><li><b>Sukob samo na prvom mestu.</b> Kad se čiste stvarni podaci, korisnije je prijaviti sve sporne parove nego stati na prvom.</li><li><b>Mapa prepiše staru vrednost.</b> <code>insert</code> u Rustu vrati prethodnu vrednost, i ona ne sme da se zanemari: baš ona pokazuje sukob.</li></ul></div></section>
+<section><h3>Na delu</h3><div><p><a href="../problems/leetcode_0290_word_pattern/index.html#zadatak">Word Pattern</a> traži bijekciju između slova i reči, i pokazuje gde jedna mapa pogreši. <a href="../problems/leetcode_0205_isomorphic_strings/index.html#zamene">Isomorphic Strings</a> traži isto između slova dve reči, pa mape mogu da budu male tabele.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0205_isomorphic_strings/index.html">205. Isomorphic Strings</a>: Proveri da li se jedna reč može dobiti od druge zamenom slova jedan na jedan.</li><li><a href="../problems/leetcode_0290_word_pattern/index.html">290. Word Pattern</a>: Proveri da li tekst prati obrazac: slova i reči su vezani jedan na jedan.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bijektivni-brojni-sistem.html">Bijective numeration</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="entry.html">entry</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="permutacije.html">Permutations</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":3,"of":54,"prev":{"name":"Balanced tree","href":"uravnotezeno-stablo.html"},"next":{"name":"Bijective numeration","href":"bijektivni-brojni-sistem.html"}}]);</script>
+</body>
+</html>

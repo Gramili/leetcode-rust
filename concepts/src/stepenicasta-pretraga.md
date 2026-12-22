@@ -2,7 +2,7 @@
 title: Staircase search
 serbian: Stepeničasta pretraga
 summary: U tabeli čiji redovi i kolone rastu, kreni iz gornjeg desnog ugla. Svako poređenje odbaci ceo red ili celu kolonu.
-related: matrica, binarna-pretraga, dva-pokazivaca, partition-point, kretanje-po-mrezi
+related: matrica, binarna-pretraga, dva-pokazivaca, partition-point, kretanje-po-mrezi, eliminacija-kandidata
 ---
 ## Ideja
 

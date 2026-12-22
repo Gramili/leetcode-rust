@@ -489,7 +489,8 @@ while let Some(inner) = cause {
           <li><b>Protiv:</b> varijanta kaže <i>šta</i>, ali ne i <i>gde</i>. Ako <code>pay</code> zoveš sa tri mesta, greška ne zna sa kog je.</li>
           <li><b>Protiv:</b> velika varijanta povećava <code>Result</code> i na uspešnom putu, jer enum zauzima koliko njegov najveći član. Clippy to javlja kao <code>result_large_err</code>; lek je <code>Box</code> oko tog člana.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: kako greška uopšte stigne do pozivaoca. Ova stranica nastavlja odatle.</li>
+          <ul><li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: kako greška nosi i ono što se radilo na svakom sloju.</li>
+          <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: kako greška uopšte stigne do pozivaoca. Ova stranica nastavlja odatle.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: zašto grana <code>_</code> poništava korist.</li>
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: iznos koji je već broj ne može kasnije da bude loš iznos.</li>
           <li><a href="../raii_guard/index.html"><b>RAII guard instead of manual cleanup</b></a>: šta se dešava sa pozajmljenim kad upitnik izađe ranije.</li>

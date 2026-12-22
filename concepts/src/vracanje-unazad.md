@@ -2,7 +2,7 @@
 title: Backtracking
 serbian: Vraćanje unazad
 summary: Izaberi, reši ostatak, povuci izbor. Tako se nabroje sve mogućnosti uz samo jednu radnu kopiju.
-related: rekurzija, gruba-sila, push-i-pop, memoizacija, katalanovi-brojevi, permutacije, kombinacije, odsecanje, najmanje-mogucnosti-prvo, sirenje-ogranicenja, hipov-algoritam, n-dama, pretraga-u-dubinu, podskupovi
+related: rekurzija, gruba-sila, push-i-pop, memoizacija, katalanovi-brojevi, permutacije, kombinacije, odsecanje, najmanje-mogucnosti-prvo, sirenje-ogranicenja, hipov-algoritam, n-dama, pretraga-u-dubinu, podskupovi, susret-na-sredini
 ---
 ## Čemu služi
 
@@ -110,6 +110,8 @@ Koja još pitanja mogu da se postave pre ulaska u granu, i koliko koštaju, piš
 - **Traži se samo broj načina ili najbolja vrednost.** Ako se isti ostatak pojavljuje u više grana, dovoljno je rešiti ga jednom: [memoizacija](pojam:memoizacija) ili [dinamičko programiranje](pojam:dinamicko-programiranje).
 - **Svaki korak ima samo jedan razuman izbor.** Tada nema šta da se vraća, i dovoljna je obična petlja.
 
+- **Završetak ne zavisi od početka.** Tada isti završeci ne moraju da se obilaze za svaki početak ponovo: [susret na sredini](pojam:susret-na-sredini).
+
 ## Na šta paziti
 
 - **Svako `push` ima svoje `pop`**, i kad se iz petlje izlazi ranije. Najbezbednije je da stoje jedno ispod drugog, sa samo jednim pozivom između.
@@ -119,5 +121,7 @@ Koja još pitanja mogu da se postave pre ulaska u granu, i koliko koštaju, piš
 Korak po korak: [slova na tasterima telefona](problem:0017#vracanje).
 
 Put po tabli slova, gde se polje pri povratku oslobađa: [Word Search](problem:0079#tabela).
+
+Izraz koji se gradi uz svoju vrednost, gde množenje popravlja poslednji sabirak: [Expression Add Operators](problem:0282#vracanje).
 
 Najpoznatiji primer je [raspored dama](problem:0051#pregled_table): postavi damu, reši red ispod, pa je skloni.

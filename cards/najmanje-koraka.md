@@ -1,9 +1,9 @@
 ---
 title: Najmanje koraka između dva stanja
-when: Stanje se menja korak po korak, svaki korak vredi isto, a traži se najmanji broj koraka do cilja, jedan takav niz koraka ili svi najkraći.
-signals: najmanje koraka, najkraći niz izmena, slovo po slovo, jedna izmena odjednom, lanac reči, prelaz između verzija, put kroz lavirint, najmanje poteza, koliko je daleko, stepen povezanosti, prijatelj prijatelja, sve najkraće putanje, word ladder, fewest steps, shortest path unweighted, minimum moves, degrees of separation, BFS, bidirectional search, all shortest paths, state space search
+when: Stanje se menja korak po korak, svaki korak vredi isto, a traži se najmanji broj koraka do cilja, jedan takav niz koraka ili svi najkraći; ili koliko je svako mesto daleko od najbližeg od više zadatih.
+signals: najmanje koraka, najkraći niz izmena, slovo po slovo, jedna izmena odjednom, lanac reči, prelaz između verzija, put kroz lavirint, najmanje poteza, koliko je daleko, stepen povezanosti, prijatelj prijatelja, sve najkraće putanje, udaljenost do najbližeg, najbliži izlaz, najbliža stanica, najbliži od više, mapa udaljenosti, širenje požara, word ladder, fewest steps, shortest path unweighted, minimum moves, degrees of separation, BFS, bidirectional search, all shortest paths, state space search, multi-source BFS, distance to nearest, nearest exit, distance map, distance transform
 code: fewest_steps
-problems: 0126, 0127
+problems: 0126, 0127, 0286
 ---
 **Prvo proveri**
 - Da li svaki korak zaista vredi isto? Ako koraci imaju cenu (vreme, novac, dužina puta), ovo ne važi; vidi karticu `najjeftiniji-put`.
@@ -13,11 +13,13 @@ problems: 0126, 0127
 **Uzmi**
 - cilj je poznat, a susedstvo obostrano (izmena slova se može i vratiti): `shortest_path_both_ways`. Širi se od oba kraja, uvek manja granica, pa obiđe mnogo manje stanja.
 - susedstvo nije obostrano, ili cilj nije jedno stanje: `shortest_path`, pretraga u širinu. Niz posećenih je ujedno i red.
+- za **svako** mesto treba udaljenost do najbližeg od više zadatih (izlaza, stanica, magacina): `distance_to_nearest`. Daje i koji je izvor najbliži.
 - trebaju svi najkraći nizovi: `all_shortest_paths`. Pamti sve roditelje iz prethodnog sloja, pa sastavi nizove od cilja unazad.
 
 **Drugačije ako**
 - skup stanja je mali (desetine): susede je jednostavnije naći poređenjem sa svima nego pravljenjem varijanti i skupa.
 - mnogo pitanja nad istim rečnikom: jednom napravi kante po obrascu (`h*t` → hit, hot, hat), pa su susedi gotovi za svako pitanje (zadatak 127).
+- udaljenost do najbližeg izvora se traži na gustoj tabeli polja: umesto mape uzmi niz, kao rešenje `all_gates` u zadatku 286. Bez prepreka, i kad je memorije malo, dovoljan je prolaz napred pa nazad kroz tabelu (`sweeps`). Pretragu ne pokreći od svakog izvora posebno.
 - treba samo broj najkraćih nizova: saberi brojeve roditelja po slojevima, ne pravi nizove.
 
-**Zamka:** stanje se označava kad ulazi u red, inače isto stanje uđe mnogo puta. Kod svih najkraćih nizova je obrnuto: stanje se zaključava tek posle celog sloja, inače se izgube nizovi koji do njega stižu drugim roditeljem. Broj najkraćih nizova može da raste eksponencijalno. Pretraga u dubinu ovde ne daje najkraći niz, a kad puta nema, isproba sve puteve.
+**Zamka:** kod više izvora svi moraju da uđu u red pre prvog koraka, inače prvi dolazak nije najkraći. Stanje se označava kad ulazi u red, inače isto stanje uđe mnogo puta. Kod svih najkraćih nizova je obrnuto: stanje se zaključava tek posle celog sloja, inače se izgube nizovi koji do njega stižu drugim roditeljem. Broj najkraćih nizova može da raste eksponencijalno. Pretraga u dubinu ovde ne daje najkraći niz, a kad puta nema, isproba sve puteve.

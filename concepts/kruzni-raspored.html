@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round robin</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Round robin</h1><p><b>Kružni raspored.</b> Učesnici dolaze na red ukrug, svaki po jedan korak, pa niko ne čeka da neko drugi završi sve svoje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Više učesnika ima posla, a radi samo jedan radnik. Najprostije je završiti sve od prvog, pa sve od drugog. Tada onaj ko je stigao sa jednim sitnim poslom čeka da se završi hiljadu tuđih.</p>
+<p>Kružni raspored to menja jednim pravilom: <b>svako dobija po jedan korak, pa red prelazi na sledećeg, a posle poslednjeg dolazi opet prvi.</b> Ko više nema posla, ispada iz kruga.</p>
+<div class="strip"><div class="step"><span>poslovi A</span><div class="cells"><span class="c active"><b>a1</b></span><span class="c active"><b>a2</b></span><span class="c active"><b>a3</b></span></div></div><div class="step"><span>poslovi B</span><div class="cells"><span class="c compare"><b>b1</b></span></div></div><div class="step"><span>poslovi C</span><div class="cells"><span class="c found"><b>c1</b></span><span class="c found"><b>c2</b></span></div></div><div class="step"><span>redom, jedan po jedan</span><div class="cells"><span class="c active"><b>a1</b></span><span class="c active"><b>a2</b></span><span class="c active"><b>a3</b></span><span class="c compare"><b>b1</b></span><span class="c found"><b>c1</b></span><span class="c found"><b>c2</b></span></div></div><div class="step"><span>kružno</span><div class="cells"><span class="c active"><b>a1</b></span><span class="c compare"><b>b1</b></span><span class="c found"><b>c1</b></span><span class="c active"><b>a2</b></span><span class="c found"><b>c2</b></span><span class="c active"><b>a3</b></span></div></div></div>
+<p>U poslednjem redu B je gotov posle drugog koraka, a ne posle četvrtog. Ukupan posao je isti, samo je drugačije poređan.</p></div></section>
+<section><h3>Oblik sa redom</h3><div><p><a href="red.html">Red</a> čuva i ko učestvuje i kojim redosledom. Skini prvog, uradi jedan korak, i ako mu je ostalo posla, vrati ga na kraj:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">fn</span> round_robin&lt;<span class="t-ty">T</span>&gt;(sources: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting: <span class="t-ty">VecDeque</span>&lt;_&gt; = sources.into_iter().map(<span class="t-ty">Vec</span>::into_iter).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> source) = waiting.pop_front() {
+        <span class="t-com">// Prazan izvor vrati None, i tada se ne vraća u red.</span>
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(item) = source.next() {
+            out.push(item);
+            waiting.push_back(source);
+        }
+    }
+    out
+}
+
+<span class="t-kw">let</span> jobs = vec![vec![<span class="t-num">"a1"</span>, <span class="t-num">"a2"</span>, <span class="t-num">"a3"</span>], vec![<span class="t-num">"b1"</span>], vec![<span class="t-num">"c1"</span>, <span class="t-num">"c2"</span>]];
+assert_eq!(round_robin(jobs), [<span class="t-num">"a1"</span>, <span class="t-num">"b1"</span>, <span class="t-num">"c1"</span>, <span class="t-num">"a2"</span>, <span class="t-num">"c2"</span>, <span class="t-num">"a3"</span>]);</pre>
+<p>Svaki korak je O(1), bez obzira na to koliko je učesnika. Isto rešenje, kao iterator koji staje posle svakog elementa, je u zadatku <a href="../problems/leetcode_0281_zigzag_iterator/index.html#red">Zigzag Iterator</a>.</p></div></section>
+<section><h3>Zašto redosled ostaje isti</h3><div><p>U jednom krugu svako jednom bude na čelu i jednom ode na kraj. Odlaze istim redom kojim su bili na čelu, pa je na početku sledećeg kruga redosled isti kao na početku prethodnog. Ko je ispao, samo nedostaje; ostali se ne ispremeštaju.</p>
+<p>Iz toga sledi i koliko se najduže čeka: između dva svoja koraka učesnik sačeka najviše po jedan korak svakog drugog. Sa k učesnika to je najviše k − 1 korak, ma koliko posla drugi imali. To je ono što se zove <b>pravednost</b>.</p></div></section>
+<section><h3>Oblik sa mestom</h3><div><p>Kad su svi učesnici poznati unapred, ne moraju da se sele. Dovoljan je broj onog ko je na redu, a sledeći je <code>(turn + 1) % n</code>, kao u <a href="ciklus-i-korak.html">ciklusu</a>. Teškoća su oni koji ispadaju:</p>
+<ul><li>ako ostanu na mestu, preskaču se u svakom krugu iznova, pa krug košta k i kad radi samo jedan;</li><li>ako se izbace odmah, svi iza njih se pomeraju za jedno mesto;</li><li>ako se izbace <b>na kraju kruga</b>, jednim <a href="retain.html">retain</a>, cena je najviše jedan pregled po koraku koji je krug upravo uradio.</li></ul>
+<p>Sva tri oblika su upoređena u zadatku <a href="../problems/leetcode_0281_zigzag_iterator/index.html#krugovi">281</a>, sa merenjem.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> left = vec![(<span class="t-num">"A"</span>, <span class="t-num">3</span>), (<span class="t-num">"B"</span>, <span class="t-num">1</span>), (<span class="t-num">"C"</span>, <span class="t-num">2</span>)];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> order = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> !left.is_empty() {
+    <span class="t-com">// Jedan krug: svako po jedan korak.</span>
+    <span class="t-kw">for</span> (name, count) <span class="t-kw">in</span> &amp;<span class="t-kw">mut</span> left {
+        order.push(*name);
+        *count -= <span class="t-num">1</span>;
+    }
+    <span class="t-com">// Tek sada ispadaju oni koji su završili.</span>
+    left.retain(|&amp;(_, count)| count &gt; <span class="t-num">0</span>);
+}
+assert_eq!(order, [<span class="t-num">"A"</span>, <span class="t-num">"B"</span>, <span class="t-num">"C"</span>, <span class="t-num">"A"</span>, <span class="t-num">"C"</span>, <span class="t-num">"A"</span>]);</pre></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Operativni sistem</b> deli procesor tako što svaki program dobije kratak odsečak vremena, pa dolazi sledeći.</li><li><b>Raspodela zahteva</b> na više servera: prvi zahtev prvom, drugi drugom, i ukrug. Ovde se kruži po radnicima, a ne po poslovima.</li><li><b>Poslovi više korisnika</b>: po jedan red za svakog korisnika, i jedan red korisnika koji nešto čekaju. Ko pošalje deset hiljada poslova ne zaustavlja ostale.</li><li><b>Preuzimanje sa više sajtova</b>: po jedna strana sa svakog, da se nijedan ne optereti.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Koraci nisu jednako dugi.</b> Jedan korak od sekunde i jedan od milisekunde nisu jednako vredni, pa se deli vreme ili količina, a ne broj koraka.</li><li><b>Neki su važniji.</b> Tada treba težina (dva koraka za jednog, jedan za drugog) ili red sa prednošću, kao što je <a href="binaryheap.html">BinaryHeap</a>.</li><li><b>Traži se da prvi bude gotov što pre.</b> Kružni raspored sve završi kasno: A bi redom bio gotov posle trećeg koraka, a kružno tek posle šestog.</li><li><b>Redosled određuju same vrednosti.</b> To je <a href="spajanje-sortiranih-nizova.html">spajanje sortiranih nizova</a>, gde se uzima najmanji, a ne sledeći po redu.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Vraćanje u red onog ko je završio.</b> Red nikad ne postane prazan, pa se petlja ne završi, ili se od njega traži posao koji nema.</li><li><b>Izbacivanje tekućeg, pa povećanje brojača.</b> Kad se učesnik izbaci iz niza, na njegovo mesto dođe sledeći. Ako se brojač ipak poveća, on je preskočen.</li><li><b>Prazni na početku.</b> Pravilo „u krugu nema praznih“ mora da važi i pre prvog koraka.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Sa redom: O(1) po koraku i O(k) memorije za k učesnika. Sa mestom i čišćenjem na kraju kruga: O(1) u proseku, a pojedinačan korak najviše O(k).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0281_zigzag_iterator/index.html">281. Zigzag Iterator</a>: Iterator koji naizmenično uzima po jedan broj iz dva niza, a uz dodatno pitanje iz k nizova ukrug.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="impl-iterator.html">impl Iterator</a><a class="tag" href="preplitanje.html">Interleaving</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="red.html">Queue</a><a class="tag" href="retain.html">retain</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":127,"of":163,"prev":{"name":"Root-to-leaf path","href":"put-od-korena-do-lista.html"},"next":{"name":"Self join","href":"samospajanje.html"}}]);</script>
+</body>
+</html>

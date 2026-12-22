@@ -397,7 +397,8 @@
           <li><b>Protiv:</b> prag i pauza su nagađanje dok se ne vide pravi kvarovi. Predugačka pauza produži kvar i kad je prošao.</li>
           <li><b>Protiv:</b> svaka kopija programa ima svoj prekidač i sama otkriva kvar. Sa 20 kopija to je do 40 čekanja, a ne dva.</li></ul>`],
         ["Veze sa drugim obrascima", `
-          <ul><li><a href="../../patterns/state/index.html"><b>State</b></a>: isti graf stanja i isti <code>enum</code>, ali ovde stanje menja i vreme, a ne samo radnja.</li>
+          <ul><li><a href="../bulkhead/index.html"><b>Bulkhead</b></a>: ograniči koliko niti sme istovremeno da čeka servis. Štiti i kad je servis samo spor, pa grešaka nema.</li>
+          <li><a href="../../patterns/state/index.html"><b>State</b></a>: isti graf stanja i isti <code>enum</code>, ali ovde stanje menja i vreme, a ne samo radnja.</li>
           <li><a href="../../patterns/proxy/index.html"><b>Proxy</b></a>: prekidač se često stavi u zamenika servisa, pa pozivalac za njega i ne zna. Rezervni odgovor tada mora da stane u isti interfejs.</li>
           <li><a href="../hexagonal/index.html"><b>Hexagonal architecture</b></a>: mesto prekidača je u adapteru, a odluka šta bez cene je u jezgru.</li>
           <li><a href="../outbox/index.html"><b>Outbox</b></a>: kad posao ne sme da se preskoči, nego samo da sačeka. Prekidač tada odlučuje kada red vredi prazniti.</li></ul>`],

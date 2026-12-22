@@ -422,7 +422,8 @@
         <li><b>Memorija je tvrda granica</b>, a promašaj je samo sporiji, ne i pogrešan.</li>
         <li><b>Ne</b> kad su ključevi ravnomerno nasumični: tada svako pravilo pogađa podjednako često, pa je bolje najprostije.</li>
         <li><b>Ne</b> kad podaci zastarevaju. LRU ne zna da li je vrednost i dalje tačna; za to treba rok ili poruka da se nešto promenilo.</li></ul>`],
-      ["Veze sa drugim strukturama", `<ul><li>${HASH} je polovina izabranog rešenja: ona nalazi, a ništa ne zna o redosledu.</li>
+      ["Veze sa drugim strukturama", `<ul><li><a href="../../architecture/cache_aside/index.html"><b>Cache-aside</b></a>: kako se keš drži uz bazu, i kad u njemu ostane stara vrednost.</li>
+          <li>${HASH} je polovina izabranog rešenja: ona nalazi, a ništa ne zna o redosledu.</li>
         <li>${concept("povezana-lista", "Povezana lista")} je druga polovina, i jedan od retkih slučajeva gde je lista pravi izbor: vadi se iz sredine, a mesto je već poznato.</li>
         <li><a href="../ring_buffer/index.html">Ring buffer</a> daje red dolaska. Kad čitanje ne treba da osvežava, on je dovoljan i mnogo jeftiniji.</li>
         <li>${concept("lru-kes", "LRU keš")} je stranica pojma, sa spiskom zadataka.</li></ul>`],

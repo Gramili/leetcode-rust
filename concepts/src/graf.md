@@ -2,7 +2,7 @@
 title: Graph
 serbian: Graf
 summary: Čvorovi i veze među njima. Mnogi zadaci postaju laki tek kad se prepozna da su u stvari graf.
-related: pretraga-u-sirinu, dvosmerna-pretraga-u-sirinu, pretraga-u-dubinu, dajkstrin-algoritam, binarno-stablo, kretanje-po-mrezi, hashmap, vracanje-unazad, topolosko-sortiranje, skidanje-listova
+related: pretraga-u-sirinu, dvosmerna-pretraga-u-sirinu, pretraga-u-dubinu, dajkstrin-algoritam, binarno-stablo, kretanje-po-mrezi, hashmap, vracanje-unazad, topolosko-sortiranje, skidanje-listova, eliminacija-kandidata
 ---
 ## Šta je graf
 
