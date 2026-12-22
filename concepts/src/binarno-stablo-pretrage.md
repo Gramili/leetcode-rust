@@ -76,6 +76,10 @@ Važi i obrnuto: ako obilazak daje strogo rastući niz, stablo je ispravno. Zato
 
 Prvo pitanje je zadatak [98](problem:0098#prethodni), a poslednje zadatak [99](problem:0099#padovi). Sam obilazak je opisan na stranici [Obilazak stabla](pojam:obilazak-stabla).
 
+## Preorder je takođe dovoljan
+
+Redosled čvor, levo, desno kod stabla pretrage određuje ceo oblik, jer vrednost sama kaže na koju stranu ide. Nije svaki niz takav: kad se jednom ode desno od čvora, ništa manje od njega više ne sme da stigne. Provera je u zadatku [255](problem:0255#stek).
+
 ## Intervali
 
 Na pravilo se može gledati i odozgo. Koren sme da bude bilo šta. Čim se ode levo od čvora 5, sve ispod mora da bude manje od 5. Ako se zatim ode desno od čvora 2, mora da bude i veće od 2. Svaki čvor tako dobija interval, a postavili su ga **svi** njegovi preci:

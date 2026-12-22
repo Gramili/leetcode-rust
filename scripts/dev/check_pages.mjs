@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 
-const root = join(import.meta.dirname, "../.."), profile = mkdtempSync(join(tmpdir(), "leetcode-chrome-"));
+const root = join(import.meta.dirname, "../..");
 // Svaka stanica putanje se otvara i iz putanje, da se vidi da red putanje postoji.
 const window = {};
 vm.runInNewContext(readFileSync(join(root, "paths/paths.data.js"), "utf8"), { window });
@@ -19,27 +19,42 @@ const pages = ["index.html", "log/index.html", "map/index.html", "paths/index.ht
   ...["algorithms", "data_structures", "patterns", "rust_patterns", "memory", "architecture"].flatMap((unit) => [`${unit}/index.html`,
     ...readdirSync(join(root, unit), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `${unit}/${e.name}/index.html`)])];
 
-const chrome = spawn(process.env.CHROME ?? "google-chrome", ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-const port = await new Promise((done, fail) => {
-  let log = "";
-  chrome.stderr.on("data", (d) => { const m = /127\.0\.0\.1:(\d+)/.exec(log += d); if (m) done(m[1]); });
-  chrome.on("error", fail);
-  chrome.on("exit", () => fail(new Error(`Chrome se ugasio:\n${log}`)));
-});
-const target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((done) => { ws.onopen = done; });
+// Više pregledača uporedo, svaki uzima sledeću stranicu sa spiska. Zasebni procesi, a ne kartice:
+// kartica u pozadini ne crta, pa bi provera na njoj čekala zauvek. POSLOVA=1 vraća rad redom.
+const JOBS = Number(process.env.POSLOVA ?? 4);
+async function browser() {
+  const profile = mkdtempSync(join(tmpdir(), "leetcode-chrome-"));
+  const chrome = spawn(process.env.CHROME ?? "google-chrome", ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  const port = await new Promise((done, fail) => {
+    let log = "";
+    chrome.stderr.on("data", (d) => { const m = /127\.0\.0\.1:(\d+)/.exec(log += d); if (m) done(m[1]); });
+    chrome.on("error", fail);
+    chrome.on("exit", () => fail(new Error(`Chrome se ugasio:\n${log}`)));
+  });
+  const target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((done) => { ws.onopen = done; });
 
-let id = 0, thrown = [];
-const waiting = new Map(), events = new Map();
-ws.onmessage = ({ data }) => {
-  const m = JSON.parse(data);
-  if (m.id) { waiting.get(m.id)(m.result); waiting.delete(m.id); }
-  else if (m.method === "Runtime.exceptionThrown") thrown.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
-  else events.get(m.method)?.();
-};
-const send = (method, params = {}) => new Promise((done) => { waiting.set(++id, done); ws.send(JSON.stringify({ id, method, params })); });
-const open = async (url) => { const loaded = new Promise((done) => events.set("Page.loadEventFired", done)); await send("Page.navigate", { url }); await loaded; };
+  let id = 0, thrown = [];
+  const waiting = new Map(), events = new Map();
+  ws.onmessage = ({ data }) => {
+    const m = JSON.parse(data);
+    if (m.id) { waiting.get(m.id)(m.result); waiting.delete(m.id); }
+    else if (m.method === "Runtime.exceptionThrown") thrown.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+    else events.get(m.method)?.();
+  };
+  const send = (method, params = {}) => new Promise((done) => { waiting.set(++id, done); ws.send(JSON.stringify({ id, method, params })); });
+  const open = async (url) => { const loaded = new Promise((done) => events.set("Page.loadEventFired", done)); await send("Page.navigate", { url }); await loaded; };
+  const close = async () => {
+    chrome.removeAllListeners("exit");
+    const gone = new Promise((done) => chrome.on("exit", done));
+    // Uredno gašenje: posle kill() pomoćni procesi još pišu u profil.
+    send("Browser.close");
+    await gone;
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  };
+  return { send, open, close, clear: () => (thrown = []), thrown: () => thrown };
+}
 
 const probe = `(async () => {
   await document.fonts.ready;
@@ -73,28 +88,26 @@ const probe = `(async () => {
 })()`;
 
 let bad = 0;
-await send("Runtime.enable");
-await send("Page.enable");
 for (const width of [1500]) {
-  await send("Emulation.setDeviceMetricsOverride", { width, height: 850, deviceScaleFactor: 1, mobile: width < 1000 });
-  const steps = new Map();
-  for (const page of pages) {
-    thrown = [];
-    await open("about:blank");
-    const [file, query] = page.split("?");
-    await open(pathToFileURL(join(root, file)).href + (query ? `?${query}` : ""));
-    const { result } = await send("Runtime.evaluate", { expression: probe, awaitPromise: true, returnByValue: true });
-    for (const problem of [...thrown, ...(result.value?.out ?? ["provera nije uspela"])]) { bad++; console.log(`${page} (${width}): ${problem}`); }
-    for (const [list, prev, next] of result.value?.steps ?? []) steps.set(`${list} ${result.value.path}`, { list, prev, next, path: result.value.path });
-  }
+  const steps = new Map(), queue = [...pages];
+  await Promise.all(Array.from({ length: JOBS }, async () => {
+    const { send, open, close, clear, thrown } = await browser();
+    await send("Runtime.enable");
+    await send("Page.enable");
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 850, deviceScaleFactor: 1, mobile: width < 1000 });
+    for (let page; (page = queue.shift()); ) {
+      clear();
+      await open("about:blank");
+      const [file, query] = page.split("?");
+      await open(pathToFileURL(join(root, file)).href + (query ? `?${query}` : ""));
+      const { result } = await send("Runtime.evaluate", { expression: probe, awaitPromise: true, returnByValue: true });
+      for (const problem of [...thrown(), ...(result.value?.out ?? ["provera nije uspela"])]) { bad++; console.log(`${page} (${width}): ${problem}`); }
+      for (const [list, prev, next] of result.value?.steps ?? []) steps.set(`${list} ${result.value.path}`, { list, prev, next, path: result.value.path });
+    }
+    await close();
+  }));
   if (!steps.size) { bad++; console.log("nijedna stranica nema prethodnu i sledeću"); }
   for (const s of steps.values()) if (s.next && steps.get(`${s.list} ${s.next}`)?.prev !== s.path) { bad++; console.log(`${s.path}: sledeća (${s.list}) ne vodi nazad`); }
 }
 console.log(bad ? `grešaka: ${bad}` : `${pages.length} stranica u redu`);
-chrome.removeAllListeners("exit");
-const gone = new Promise((done) => chrome.on("exit", done));
-// Uredno gašenje: posle kill() pomoćni procesi još pišu u profil.
-send("Browser.close");
-await gone;
-rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 process.exit(bad ? 1 : 0);

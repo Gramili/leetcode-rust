@@ -1,0 +1,26 @@
+{
+  "tree": [
+    {"n": 10, "trace_parent": 902.7, "union_find": 272.0, "peel_leaves": 283.5, "counted_walk": 401.7},
+    {"n": 100, "trace_parent": 10888.3, "union_find": 2235.8, "peel_leaves": 2382.4, "counted_walk": 3289.1},
+    {"n": 1000, "trace_parent": 99536.9, "union_find": 28655.2, "peel_leaves": 28479.0, "counted_walk": 38516.7},
+    {"n": 2000, "trace_parent": 199181.0, "union_find": 57480.4, "peel_leaves": 56719.7, "counted_walk": 76170.4}
+  ],
+  "chain": [
+    {"n": 10, "trace_parent": 681.9, "union_find": 229.6, "peel_leaves": 216.1, "counted_walk": 357.1},
+    {"n": 100, "trace_parent": 9031.0, "union_find": 2142.2, "peel_leaves": 1964.4, "counted_walk": 2720.1},
+    {"n": 1000, "trace_parent": 95709.7, "union_find": 28014.0, "peel_leaves": 25224.5, "counted_walk": 34572.3},
+    {"n": 2000, "trace_parent": 185334.2, "union_find": 54801.4, "peel_leaves": 49209.5, "counted_walk": 66610.9}
+  ],
+  "cycle": [
+    {"n": 10, "trace_parent": 680.9, "union_find": 218.6, "peel_leaves": 227.1, "counted_walk": 382.8},
+    {"n": 100, "trace_parent": 9701.7, "union_find": 1931.1, "peel_leaves": 2333.1, "counted_walk": 3289.9},
+    {"n": 1000, "trace_parent": 86264.5, "union_find": 25607.9, "peel_leaves": 28843.8, "counted_walk": 37868.3},
+    {"n": 2000, "trace_parent": 177912.6, "union_find": 55261.2, "peel_leaves": 56931.6, "counted_walk": 76974.6}
+  ],
+  "extra": [
+    {"n": 10, "trace_parent": 1318.5, "union_find": 292.7, "peel_leaves": 291.9, "counted_walk": 291.5},
+    {"n": 100, "trace_parent": 15952.4, "union_find": 2650.7, "peel_leaves": 2668.0, "counted_walk": 2652.7},
+    {"n": 1000, "trace_parent": 166508.8, "union_find": 26940.6, "peel_leaves": 27974.6, "counted_walk": 27627.1},
+    {"n": 2000, "trace_parent": 337396.8, "union_find": 86637.5, "peel_leaves": 86066.2, "counted_walk": 86253.1}
+  ]
+}

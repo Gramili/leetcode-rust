@@ -1,7 +1,7 @@
 ---
 title: unsigned_abs
 summary: Apsolutna vrednost celog broja kao tip bez znaka, ispravna i za najmanji mogući broj.
-related: abs-diff, min-max, i64-from, operacije-nad-bitovima, matematika, checked-mul, oznaka-u-znaku, try-from, brzo-stepenovanje, checked-add-signed
+related: abs-diff, min-max, i64-from, operacije-nad-bitovima, matematika, checked-mul, oznaka-u-znaku, try-from, brzo-stepenovanje, checked-add-signed, wrapping-neg
 docs: i32::unsigned_abs | https://doc.rust-lang.org/std/primitive.i32.html#method.unsigned_abs
 docs: i32::checked_abs | https://doc.rust-lang.org/std/primitive.i32.html#method.checked_abs
 docs: i32::wrapping_neg | https://doc.rust-lang.org/std/primitive.i32.html#method.wrapping_neg

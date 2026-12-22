@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0269_alien_dictionary"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

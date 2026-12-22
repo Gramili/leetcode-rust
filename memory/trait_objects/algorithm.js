@@ -122,7 +122,7 @@
         <p>Veličine su za 64-bitni računar. <code>dyn</code> uzmi kad se tip zaista bira dok program radi. Kad je poznat pri prevođenju, dovoljno je <code>impl Area</code>.</p>`,
       article: [
         ["Koje metode mogu u tabelu", `<p>Samo one za koje jedan zapis važi za sve tipove. Metoda sa sopstvenim generičkim tipom, ili ona koja vraća <code>Self</code>, ne može; takav trait uz <code>dyn</code> daje E0038. Metoda se može izuzeti sa <code>where Self: Sized</code>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../../rust_patterns/dispatch/index.html"><b>Enum, dyn and generics</b></a>: koji pristup kada.</li><li><a href="../../patterns/strategy/index.html"><b>Strategy</b></a>: obrazac koji se često piše sa <code>dyn</code>.</li><li><a href="../closures/index.html"><b>Closures</b></a>: <code>Box&lt;dyn Fn&gt;</code> ima istu građu.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../../rust_patterns/dispatch/index.html"><b>Enum, dyn and generics</b></a>: koji pristup kada.</li><li><a href="../../patterns/strategy/index.html"><b>Strategy</b></a>: obrazac koji se često piše sa <code>dyn</code>.</li><li><a href="../closures/index.html"><b>Closures</b></a>: <code>Box&lt;dyn Fn&gt;</code> ima istu građu.</li><li><a href="../generics/index.html"><b>Generics and monomorphization</b></a>: posebna funkcija za svaki tip, bez tabele.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/reference/types/trait-object.html" target="_blank" rel="noopener">Trait objects</a> u Rust Reference, i <a href="https://doc.rust-lang.org/book/ch18-02-trait-objects.html" target="_blank" rel="noopener">poglavlje u knjizi</a>.</p>`],
       ],
     },

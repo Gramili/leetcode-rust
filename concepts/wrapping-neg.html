@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wrapping_neg</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">wrapping_neg</h1><p>Promena znaka koja za najmanji broj vraća njega samog umesto da prekine program; postoji i za tipove bez znaka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.wrapping_neg" target="_blank" rel="noopener">i32::wrapping_neg ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_neg" target="_blank" rel="noopener">u32::wrapping_neg ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.checked_neg" target="_blank" rel="noopener">i32::checked_neg ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Za skoro svaki broj je isto što i minus ispred njega:</p>
+<pre>assert_eq!(5_i32.wrapping_neg(), -<span class="t-num">5</span>);
+assert_eq!((-5_i32).wrapping_neg(), <span class="t-num">5</span>);
+assert_eq!(0_i32.wrapping_neg(), <span class="t-num">0</span>);</pre>
+<p>Razlika je u jednom jedinom broju. Tip <code>i32</code> ide od −2147483648 do 2147483647, pa najmanji broj nema pozitivan par. Običan minus tu izlazi iz opsega: u razvojnoj verziji prekida program, a u konačnoj, bez uključene provere, vraća isti broj. <code>wrapping_neg</code> uvek radi ovo drugo:</p>
+<pre>assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_neg(), <span class="t-ty">None</span>);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.wrapping_neg(), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);</pre></div></section>
+<section><h3>Zašto baš isti broj</h3><div><p>U zapisu koji računari koriste, dvojnom komplementu, znak se menja tako što se <b>svi bitovi obrnu, pa se doda jedan</b>:</p>
+<pre><span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">5</span>, -<span class="t-num">5</span>, <span class="t-num">0</span>, <span class="t-num">12_345</span>, <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>] {
+    assert_eq!(x.wrapping_neg(), (!x).wrapping_add(<span class="t-num">1</span>));
+}</pre>
+<p>Najmanji broj ima samo jednu jedinicu, na mestu znaka. Obrtanjem se od nje dobije nula i iza nje sve jedinice. Dodavanje jednog prenosi redom kroz sve te jedinice i vrati početni zapis. Na osam bitova:</p>
+<div class="strip"><div class="step"><span>i8::MIN        </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>obrnuti bitovi </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>plus jedan     </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div></div></div></section>
+<section><h3>Najčešća upotreba: najniža jedinica</h3><div><p>Presek broja i njegovog negativnog para ostavlja samo najnižu jedinicu:</p>
+<div class="strip"><div class="step"><span>x        </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>−x       </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>x &amp; −x   </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Levo od najniže jedinice su svi bitovi obrnuti, pa je presek nula. Desno od nje su u oba broja nule. Samo je ona sama jedinica u oba.</p>
+<pre><span class="t-kw">fn</span> lowest_bit(x: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    x &amp; x.wrapping_neg()
+}
+
+assert_eq!(lowest_bit(0b0010_1100), 0b0000_0100);
+assert_eq!(lowest_bit(-<span class="t-num">6</span>), <span class="t-num">2</span>);
+assert_eq!(lowest_bit(<span class="t-num">0</span>), <span class="t-num">0</span>); <span class="t-com">// nula nema nijednu</span></pre>
+<p>Ovo je mesto gde <code>wrapping_neg</code> stvarno vredi. Broj koji nastane iz <a href="xor.html">XOR-a</a> sme da bude bilo koji zapis, pa i <code>i32::MIN</code>:</p>
+<pre><span class="t-com">// 5 i ovaj broj se razlikuju samo u bitu znaka</span>
+<span class="t-kw">let</span> diff = <span class="t-num">5</span> ^ -<span class="t-num">2_147_483_643</span>;
+assert_eq!(diff, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+assert_eq!(lowest_bit(diff), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>); <span class="t-com">// baš taj bit, bez prekida</span></pre>
+<p>Tako se bira bit za podelu u zadatku <a href="../problems/leetcode_0260_single_number_3/index.html#podela">Single Number III</a>. Sa <code>diff &amp; -diff</code> bi rešenje prošlo skoro sve probe, a palo na ovoj.</p></div></section>
+<section><h3>Tip bez znaka</h3><div><p>Za <code>u32</code> operator <code>-</code> ne postoji, i prevodilac ga odbija:</p>
+<pre><span class="t-kw">let</span> x = 12_u32;
+<span class="t-kw">let</span> y = -x;</pre>
+<p><code>wrapping_neg</code> postoji, i daje broj koji sa polaznim u zbiru pravi nulu, kad se višak iznad 32 bita odbaci:</p>
+<pre><span class="t-kw">let</span> x = 12_u32;
+assert_eq!(x.wrapping_neg(), <span class="t-num">4_294_967_284</span>);
+assert_eq!(x.wrapping_add(x.wrapping_neg()), <span class="t-num">0</span>);
+assert_eq!(x &amp; x.wrapping_neg(), <span class="t-num">4</span>); <span class="t-com">// najniža jedinica, isto kao za i32</span></pre>
+<p>Za skup zapisan u <a href="bitmaska.html">bitmaski</a> je ovo uobičajen oblik, jer se maske drže u tipu bez znaka.</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Vraća</th><th>Za <code>i32::MIN</code></th></tr></thead><tbody><tr><td><code>-x</code></td><td><code>i32</code></td><td>prekid u razvojnoj verziji</td></tr><tr><td><code>checked_neg()</code></td><td><code>Option&lt;i32&gt;</code></td><td><code>None</code></td></tr><tr><td><code>saturating_neg()</code></td><td><code>i32</code></td><td><code>i32::MAX</code>, dakle približno</td></tr><tr><td><code>overflowing_neg()</code></td><td><code>(i32, bool)</code></td><td>isti broj i <code>true</code></td></tr><tr><td><code>wrapping_neg()</code></td><td><code>i32</code></td><td>isti broj</td></tr></tbody></table></div>
+<pre>assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.saturating_neg(), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.overflowing_neg(), (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-kw">true</span>));
+assert_eq!(7_i32.overflowing_neg(), (-<span class="t-num">7</span>, <span class="t-kw">false</span>));</pre></div></section>
+<section><h3>Kada ne treba</h3><div><ul><li><b>Kad broj znači količinu.</b> Stanje na računu ili temperatura posle promene znaka ne smeju tiho da ostanu isti. Tu ide <code>checked_neg</code>, ili širi tip.</li><li><b>Kad treba apsolutna vrednost.</b> Za to je <a href="unsigned-abs.html">unsigned_abs</a>, koji je tačan za svaki broj.</li><li><b>Kad je dovoljan redni broj bita.</b> <code>trailing_zeros</code> ga daje direktno, bez izdvajanja; vidi <a href="trailing-zeros-i-count-ones.html">trailing_zeros i count_ones</a>.</li></ul>
+<p>Pravilo je isto kao za <a href="wrapping-add.html">wrapping_add</a>: „wrapping“ znači da su važni <b>bitovi</b>, a ne vrednost broja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0260_single_number_3/index.html">260. Single Number III</a>: Svaki broj se javlja dvaput osim dva; nađi ta dva bez dodatne memorije.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="brisanje-najnizeg-bita.html">Clearing the lowest set bit</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a><a class="tag" href="wrapping-add.html">wrapping_add</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":119,"of":120,"prev":{"name":"wrapping_add","href":"wrapping-add.html"},"next":{"name":"zip","href":"zip.html"}}]);</script>
+</body>
+</html>

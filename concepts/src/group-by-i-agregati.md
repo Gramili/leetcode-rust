@@ -2,7 +2,7 @@
 title: GROUP BY and aggregates
 serbian: GROUP BY i agregati
 summary: GROUP BY od svih redova sa istim ključem pravi jedan, a agregati (COUNT, SUM, MAX) kažu šta o grupi ostaje zapisano.
-related: prozorska-funkcija, podupit, spajanje-tabela, baze-podataka, relaciona-tabela, null-u-sql, samospajanje, prebrojavanje
+related: prozorska-funkcija, podupit, spajanje-tabela, baze-podataka, relaciona-tabela, null-u-sql, samospajanje, prebrojavanje, uslovni-agregat
 ---
 ## Čemu služi
 
@@ -85,6 +85,8 @@ HAVING COUNT(*) >= 2;     -- HR sada ima jednog, pa ispada
 ```
 
 Uslov nad agregatom u `WHERE` ne prolazi, jer zbir tada još ne postoji. Obrnuto, uslov nad običnom kolonom u `HAVING` ume da prođe, ali se nepotrebno slažu redovi koji će ionako biti bačeni. Najkraći primer za `HAVING` je traženje ponovljenih vrednosti, `HAVING COUNT(*) > 1`, u [zadatku 182](problem:0182#grupe).
+
+Kad uslov važi samo za **jedan** od brojeva u izveštaju, na primer za otkazane, ali ne i za sve vožnje, ne može ni u `WHERE` ni u `HAVING`. Tada ide u sam agregat: [uslovni agregat](pojam:uslovni-agregat), kao u [zadatku 262](problem:0262#dva_spajanja).
 
 ## Šta agregat radi sa NULL
 

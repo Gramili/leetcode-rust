@@ -76,6 +76,7 @@ Drugi radi samo za malu azbuku i, sa jednim bajtom, za reči do 255 slova. Pore�
 
 - **Razlomak:** podeli oba broja najvećim zajedničkim deliocem, a znak drži u brojiocu.
 - **Skup brojeva:** sortiran niz. Zato se u zadatku [3Sum](problem:0015) trojke grade od sortiranog niza, pa se ista trojka prepozna bez posebnog poređenja.
+- **Isto do pomeraja:** od svakog člana oduzmi prvi, a ako su vrednosti u krugu, uzmi ostatak. Tako se grupišu [reči pomerene u azbuci](problem:0249#udaljenost_od_prvog); vidi [Modularna aritmetika](pojam:modularna-aritmetika).
 - **Par bez redosleda:** `(min(a, b), max(a, b))`.
 - **Oblik reči:** svako slovo zameni rednim brojem prvog pojavljivanja. `egg` i `add` postaju 0, 1, 1. Umesto rednog broja može i [mesto prvog pojavljivanja](problem:0205#kanonski).
 

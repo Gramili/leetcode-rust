@@ -2,7 +2,7 @@
 title: Counting
 serbian: Prebrojavanje
 summary: Za svaki element se pamti koliko puta se pojavljuje, pa redosled prestaje da bude bitan.
-related: hashmap, entry, direktno-adresiranje, klizni-prozor, hes-tabela, sortiranje, kanonski-oblik, pokretna-linija, holandska-zastava
+related: hashmap, entry, direktno-adresiranje, klizni-prozor, hes-tabela, sortiranje, kanonski-oblik, pokretna-linija, holandska-zastava, parnost
 ---
 ## Ideja
 
@@ -63,6 +63,18 @@ assert!(!same_letters("rast", "srast"));
 assert!(!same_letters("aab", "abb"));
 ```
 
+To je zadatak [Valid Anagram](problem:0242#brojaci). Kad su slova samo a–z, dovoljno je 26 brojača, a za tekst na bilo kom jeziku broje se znakovi u [mapi](problem:0242#mapa), a ne bajtovi. Različiti znakovi umeju da se sastoje od istih bajtova:
+
+```rust
+let bytes = |word: &str| {
+    let mut b = word.as_bytes().to_vec();
+    b.sort_unstable();
+    b
+};
+// Nijedno zajedničko slovo, a bajtovi su isti: C4, 8D, C5 i A1.
+assert_eq!(bytes("čš"), bytes("ġō"));
+```
+
 Isto može i [sortiranjem](pojam:sortiranje) oba teksta, u O(n log n) umesto O(n). Sortiranje je kraće za pisanje, a prebrojavanje može da se **popravlja** kad se podaci malo promene, što sortiran spisak ne dozvoljava lako.
 
 [Skup](pojam:hashset) za ovo nije dovoljan. On zna da li nešto postoji, ali ne i koliko puta, pa bi `aab` i `abb` bili isti.
@@ -118,6 +130,10 @@ assert_eq!(anagram_starts("abab", "ab"), [0, 1, 2]);
 ```
 
 Umesto dve tabele, koliko treba i koliko ima, dovoljna je jedna sa razlikom. Isti postupak, samo sa celim rečima umesto slova, je [rešenje zadatka 30](problem:0030#brojevi).
+
+## Kad je dovoljna parnost
+
+Ponekad broj uopšte nije bitan, nego samo da li je paran. Tada umesto brojača služi jedan bit, a svih 26 staje u jedan broj; vidi [Parity](pojam:parnost) i zadatak [Palindrome Permutation](problem:0266#maska).
 
 ## Složenost
 

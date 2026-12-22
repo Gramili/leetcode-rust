@@ -5,6 +5,16 @@ window.LC_LIST = {
  "store": "leetcode-memory",
  "rows": [
   {
+   "title": "Array, Vec and boxed slice",
+   "summary": "Isti brojevi kao [T; N], Vec<T> i Box<[T]>: šta je na stack-u, šta na heap-u, i ko pamti dužinu.",
+   "page": "array_vec_slice/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Shared and exclusive borrows",
    "summary": "Na šta pokazuju &s i &mut s, dokle važe, i dve greške koje sprečavaju viseći pokazivač.",
    "page": "borrowing/index.html",
@@ -65,6 +75,26 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Generics and monomorphization",
+   "summary": "Od jednog zapisa sa T prevodilac pravi po jednu verziju za svaki tip: drugi okvir, drugi raspored i običan poziv, bez tabele.",
+   "page": "generics/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Iterator chains",
+   "summary": "Lanac map i filter je struktura na stack-u koja ne računa ništa dok je neko ne pita. Heap dira tek collect.",
+   "page": "iterator_chains/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
    "title": "Lifetimes",
    "summary": "Šta znači 'a u potpisu, i zašto pogled ne sme da nadživi vlasnika. Uz crtež stoji i traka trajanja.",
    "page": "lifetimes/index.html",
@@ -82,6 +112,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Partial moves",
+   "summary": "Iz strukture ode jedno polje, a ostala ostanu: šta posle toga još važi, ko pušta ostatak, i zašto to ne sme kad tip ima Drop.",
+   "page": "partial_moves/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   },
   {
@@ -108,6 +148,16 @@ window.LC_LIST = {
    "title": "RefCell at runtime",
    "summary": "Brojač pozajmica koji se menja dok program radi: dva čitaoca, jedan koji menja, i panika kad se pravilo prekrši.",
    "page": "refcell_runtime/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Self-referential struct",
+   "summary": "Zašto struktura ne može da čuva pogled na sopstvene podatke, ni kad su na heap-u, i šta se umesto toga koristi: opseg, vlasnik posebno ili Rc.",
+   "page": "self_reference/index.html",
    "group": "Borrowing",
    "time": "",
    "space": "",

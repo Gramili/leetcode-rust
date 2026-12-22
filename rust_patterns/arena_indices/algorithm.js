@@ -312,7 +312,7 @@
         <p>U ovoj zbirci: ${problem("0208_implement_trie", "niz_cvorova", "trie u jednom nizu")}, gde je veza takođe redni broj, i ${problem("0146_lru_cache", "lista", "LRU keš")}, čija je dvostruko povezana lista baš krug koji bi sa ${code("Rc")} curio. U oba je izmereno i poređeno sa drugim oblicima.</p>
         <p>Paket <code>petgraph</code> čvorove i ivice grafa čuva u dva niza i vraća ih kao ${code("NodeIndex")} i ${code("EdgeIndex")}. Nije meren ovde.</p>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>Arena sa generacijom.</b> Dopuna izabranog, a ne drugo rešenje. Slika i kod su u tabu „Dublje“, a gotovi paketi su <code>slotmap</code> i <code>generational-arena</code> (nije mereno ovde).</li>
+        <ul><li><b>Arena sa generacijom.</b> Dopuna izabranog, a ne drugo rešenje. Slika i kod su u tabu „Dublje“, cela struktura sa merenjem je <a href="../../data_structures/slab_generations/index.html">Slab with generations</a>, a gotovi paketi su <code>slotmap</code> i <code>generational-arena</code> (nije mereno ovde).</li>
         <li><b>Prvo dete i sledeći brat umesto spiska dece.</b> Dva broja po folderu i nijedan dodatni ${code("Vec")}. Štedi zauzimanja, ali je dodavanje na kraj i čitanje dece manje pregledno. Nije mereno.</li>
         <li><b><code>Box</code> nadole, bez veze nagore.</b> Najprostije stablo. Ako ti putanja ne treba, ili je pamtiš dok silaziš, uzmi njega.</li>
         <li><b>Arena koja deli reference</b>, paketi <code>bumpalo</code> i <code>typed-arena</code>. Veze su ${code("&'a Node")}, pa nema zastarelih brojeva, ali pojedinačnog brisanja nema uopšte. Nije mereno.</li></ul>`],

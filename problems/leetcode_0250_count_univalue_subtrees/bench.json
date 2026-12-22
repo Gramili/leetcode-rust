@@ -1,0 +1,26 @@
+{
+  "equal": [
+    {"n": 10, "top_down": 402.8, "reverse_levels": 265.1, "bottom_up": 132.4},
+    {"n": 100, "top_down": 7121.5, "reverse_levels": 1651.7, "bottom_up": 1463.1},
+    {"n": 300, "top_down": 25653.2, "reverse_levels": 4799.5, "bottom_up": 4358.4},
+    {"n": 1000, "top_down": 104553.2, "reverse_levels": 16635.5, "bottom_up": 14274.7}
+  ],
+  "groups": [
+    {"n": 10, "top_down": 344.4, "reverse_levels": 292.7, "bottom_up": 139.8},
+    {"n": 100, "top_down": 4365.7, "reverse_levels": 1928.3, "bottom_up": 1474.9},
+    {"n": 300, "top_down": 12682.3, "reverse_levels": 5697.1, "bottom_up": 4449.8},
+    {"n": 1000, "top_down": 42410.3, "reverse_levels": 18710.9, "bottom_up": 14839.3}
+  ],
+  "random": [
+    {"n": 10, "top_down": 182.2, "reverse_levels": 278.7, "bottom_up": 130.9},
+    {"n": 100, "top_down": 1944.3, "reverse_levels": 1714.5, "bottom_up": 1392.2},
+    {"n": 300, "top_down": 5872.9, "reverse_levels": 4893.9, "bottom_up": 4158.0},
+    {"n": 1000, "top_down": 19522.2, "reverse_levels": 16200.9, "bottom_up": 14068.8}
+  ],
+  "chain": [
+    {"n": 10, "top_down": 456.3, "reverse_levels": 303.6, "bottom_up": 121.6},
+    {"n": 100, "top_down": 44309.4, "reverse_levels": 1565.2, "bottom_up": 1517.1},
+    {"n": 300, "top_down": 391880.0, "reverse_levels": 4418.8, "bottom_up": 4466.4},
+    {"n": 1000, "top_down": 4701411.4, "reverse_levels": 14226.9, "bottom_up": 15306.0}
+  ]
+}

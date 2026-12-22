@@ -1103,6 +1103,11 @@ window.LC_LOG = {
       "href": "../concepts/karacubin-algoritam.html"
      },
      {
+      "label": "Lexicographic order",
+      "name": "Lexicographic order",
+      "href": "../concepts/leksikografski-poredak.html"
+     },
+     {
       "label": "Long multiplication",
       "name": "Long multiplication",
       "href": "../concepts/mnozenje-na-papiru.html"
@@ -3936,6 +3941,381 @@ window.LC_LOG = {
       "label": "Option and enum size",
       "name": "Option and enum size",
       "href": "../memory/enum_size/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-22 07:55",
+   "done": "2026-12-22 10:57",
+   "title": "Zadaci od 241 i nove stranice po celinama",
+   "summary": "Zadaci 241–270, deset stranica u Architecture, i po pet u Data structures, Rust patterns i Memory.",
+   "session": "42de93db",
+   "links": {
+    "problems": [
+     {
+      "label": "241",
+      "name": "241. Different Ways to Add Parentheses",
+      "href": "../problems/leetcode_0241_different_ways_to_add_parentheses/index.html"
+     },
+     {
+      "label": "242",
+      "name": "242. Valid Anagram",
+      "href": "../problems/leetcode_0242_valid_anagram/index.html"
+     },
+     {
+      "label": "243",
+      "name": "243. Shortest Word Distance",
+      "href": "../problems/leetcode_0243_shortest_word_distance/index.html"
+     },
+     {
+      "label": "244",
+      "name": "244. Shortest Word Distance II",
+      "href": "../problems/leetcode_0244_shortest_word_distance_2/index.html"
+     },
+     {
+      "label": "245",
+      "name": "245. Shortest Word Distance III",
+      "href": "../problems/leetcode_0245_shortest_word_distance_3/index.html"
+     },
+     {
+      "label": "246",
+      "name": "246. Strobogrammatic Number",
+      "href": "../problems/leetcode_0246_strobogrammatic_number/index.html"
+     },
+     {
+      "label": "247",
+      "name": "247. Strobogrammatic Number II",
+      "href": "../problems/leetcode_0247_strobogrammatic_number_2/index.html"
+     },
+     {
+      "label": "248",
+      "name": "248. Strobogrammatic Number III",
+      "href": "../problems/leetcode_0248_strobogrammatic_number_3/index.html"
+     },
+     {
+      "label": "249",
+      "name": "249. Group Shifted Strings",
+      "href": "../problems/leetcode_0249_group_shifted_strings/index.html"
+     },
+     {
+      "label": "250",
+      "name": "250. Count Univalue Subtrees",
+      "href": "../problems/leetcode_0250_count_univalue_subtrees/index.html"
+     },
+     {
+      "label": "251",
+      "name": "251. Flatten 2D Vector",
+      "href": "../problems/leetcode_0251_flatten_2d_vector/index.html"
+     },
+     {
+      "label": "252",
+      "name": "252. Meeting Rooms",
+      "href": "../problems/leetcode_0252_meeting_rooms/index.html"
+     },
+     {
+      "label": "253",
+      "name": "253. Meeting Rooms II",
+      "href": "../problems/leetcode_0253_meeting_rooms_2/index.html"
+     },
+     {
+      "label": "254",
+      "name": "254. Factor Combinations",
+      "href": "../problems/leetcode_0254_factor_combinations/index.html"
+     },
+     {
+      "label": "255",
+      "name": "255. Verify Preorder Sequence in Binary Search Tree",
+      "href": "../problems/leetcode_0255_verify_preorder_sequence_in_binary_search_tree/index.html"
+     },
+     {
+      "label": "256",
+      "name": "256. Paint House",
+      "href": "../problems/leetcode_0256_paint_house/index.html"
+     },
+     {
+      "label": "257",
+      "name": "257. Binary Tree Paths",
+      "href": "../problems/leetcode_0257_binary_tree_paths/index.html"
+     },
+     {
+      "label": "258",
+      "name": "258. Add Digits",
+      "href": "../problems/leetcode_0258_add_digits/index.html"
+     },
+     {
+      "label": "259",
+      "name": "259. 3Sum Smaller",
+      "href": "../problems/leetcode_0259_three_sum_smaller/index.html"
+     },
+     {
+      "label": "260",
+      "name": "260. Single Number III",
+      "href": "../problems/leetcode_0260_single_number_3/index.html"
+     },
+     {
+      "label": "261",
+      "name": "261. Graph Valid Tree",
+      "href": "../problems/leetcode_0261_graph_valid_tree/index.html"
+     },
+     {
+      "label": "262",
+      "name": "262. Trips and Users",
+      "href": "../problems/leetcode_0262_trips_and_users/index.html"
+     },
+     {
+      "label": "263",
+      "name": "263. Ugly Number",
+      "href": "../problems/leetcode_0263_ugly_number/index.html"
+     },
+     {
+      "label": "264",
+      "name": "264. Ugly Number II",
+      "href": "../problems/leetcode_0264_ugly_number_2/index.html"
+     },
+     {
+      "label": "265",
+      "name": "265. Paint House II",
+      "href": "../problems/leetcode_0265_paint_house_2/index.html"
+     },
+     {
+      "label": "266",
+      "name": "266. Palindrome Permutation",
+      "href": "../problems/leetcode_0266_palindrome_permutation/index.html"
+     },
+     {
+      "label": "267",
+      "name": "267. Palindrome Permutation II",
+      "href": "../problems/leetcode_0267_palindrome_permutation_2/index.html"
+     },
+     {
+      "label": "268",
+      "name": "268. Missing Number",
+      "href": "../problems/leetcode_0268_missing_number/index.html"
+     },
+     {
+      "label": "269",
+      "name": "269. Alien Dictionary",
+      "href": "../problems/leetcode_0269_alien_dictionary/index.html"
+     },
+     {
+      "label": "270",
+      "name": "270. Closest Binary Search Tree Value",
+      "href": "../problems/leetcode_0270_closest_binary_search_tree_value/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Exponential search",
+      "name": "Exponential search",
+      "href": "../concepts/eksponencijalna-pretraga.html"
+     },
+     {
+      "label": "Inverted index",
+      "name": "Inverted index",
+      "href": "../concepts/invertovani-indeks.html"
+     },
+     {
+      "label": "Digit DP",
+      "name": "Digit DP",
+      "href": "../concepts/cifarski-dp.html"
+     },
+     {
+      "label": "Difference array",
+      "name": "Difference array",
+      "href": "../concepts/niz-razlika.html"
+     },
+     {
+      "label": "Digital root",
+      "name": "Digital root",
+      "href": "../concepts/digitalni-koren.html"
+     },
+     {
+      "label": "Trial division",
+      "name": "Trial division",
+      "href": "../concepts/probno-deljenje.html"
+     },
+     {
+      "label": "Leaf peeling",
+      "name": "Leaf peeling",
+      "href": "../concepts/skidanje-listova.html"
+     },
+     {
+      "label": "Arithmetic series",
+      "name": "Arithmetic series",
+      "href": "../concepts/gausov-zbir.html"
+     },
+     {
+      "label": "Conditional aggregation",
+      "name": "Conditional aggregation",
+      "href": "../concepts/uslovni-agregat.html"
+     },
+     {
+      "label": "Parity",
+      "name": "Parity",
+      "href": "../concepts/parnost.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Modular arithmetic",
+      "name": "Modular arithmetic",
+      "href": "../concepts/modularna-aritmetika.html"
+     },
+     {
+      "label": "Smooth numbers",
+      "name": "Smooth numbers",
+      "href": "../concepts/glatki-brojevi.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "into_iter",
+      "name": "into_iter",
+      "href": "../concepts/into-iter.html"
+     },
+     {
+      "label": "truncate",
+      "name": "truncate",
+      "href": "../concepts/truncate.html"
+     },
+     {
+      "label": "wrapping_neg",
+      "name": "wrapping_neg",
+      "href": "../concepts/wrapping-neg.html"
+     }
+    ],
+    "data_structures": [
+     {
+      "label": "Segment tree",
+      "name": "Segment tree",
+      "href": "../data_structures/segment_tree/index.html"
+     },
+     {
+      "label": "Red-black tree",
+      "name": "Red-black tree",
+      "href": "../data_structures/red_black_tree/index.html"
+     },
+     {
+      "label": "Slab with generations",
+      "name": "Slab with generations",
+      "href": "../data_structures/slab_generations/index.html"
+     },
+     {
+      "label": "Gap buffer",
+      "name": "Gap buffer",
+      "href": "../data_structures/gap_buffer/index.html"
+     },
+     {
+      "label": "Count-Min Sketch",
+      "name": "Count-Min Sketch",
+      "href": "../data_structures/count_min_sketch/index.html"
+     }
+    ],
+    "rust_patterns": [
+     {
+      "label": "Enum state instead of flags",
+      "name": "Enum state instead of flags",
+      "href": "../rust_patterns/enum_state/index.html"
+     },
+     {
+      "label": "Flexible parameters",
+      "name": "Flexible parameters",
+      "href": "../rust_patterns/flexible_params/index.html"
+     },
+     {
+      "label": "Collect into Result",
+      "name": "Collect into Result",
+      "href": "../rust_patterns/collect_result/index.html"
+     },
+     {
+      "label": "Short lock scope",
+      "name": "Short lock scope",
+      "href": "../rust_patterns/lock_scope/index.html"
+     },
+     {
+      "label": "Options struct with Default",
+      "name": "Options struct with Default",
+      "href": "../rust_patterns/options_default/index.html"
+     }
+    ],
+    "memory": [
+     {
+      "label": "Array, Vec and boxed slice",
+      "name": "Array, Vec and boxed slice",
+      "href": "../memory/array_vec_slice/index.html"
+     },
+     {
+      "label": "Partial moves",
+      "name": "Partial moves",
+      "href": "../memory/partial_moves/index.html"
+     },
+     {
+      "label": "Iterator chains",
+      "name": "Iterator chains",
+      "href": "../memory/iterator_chains/index.html"
+     },
+     {
+      "label": "Generics and monomorphization",
+      "name": "Generics and monomorphization",
+      "href": "../memory/generics/index.html"
+     },
+     {
+      "label": "Self-referential struct",
+      "name": "Self-referential struct",
+      "href": "../memory/self_reference/index.html"
+     }
+    ],
+    "architecture": [
+     {
+      "label": "Transactional outbox",
+      "name": "Transactional outbox",
+      "href": "../architecture/outbox/index.html"
+     },
+     {
+      "label": "Idempotency and retries",
+      "name": "Idempotency and retries",
+      "href": "../architecture/idempotency/index.html"
+     },
+     {
+      "label": "Circuit breaker",
+      "name": "Circuit breaker",
+      "href": "../architecture/circuit_breaker/index.html"
+     },
+     {
+      "label": "Saga",
+      "name": "Saga",
+      "href": "../architecture/saga/index.html"
+     },
+     {
+      "label": "Event sourcing",
+      "name": "Event sourcing",
+      "href": "../architecture/event_sourcing/index.html"
+     },
+     {
+      "label": "CQRS",
+      "name": "CQRS",
+      "href": "../architecture/cqrs/index.html"
+     },
+     {
+      "label": "Modular monolith",
+      "name": "Modular monolith",
+      "href": "../architecture/modular_monolith/index.html"
+     },
+     {
+      "label": "Actor model",
+      "name": "Actor model",
+      "href": "../architecture/actor_model/index.html"
+     },
+     {
+      "label": "Pipes and filters",
+      "name": "Pipes and filters",
+      "href": "../architecture/pipes_filters/index.html"
+     },
+     {
+      "label": "Functional core, imperative shell",
+      "name": "Functional core, imperative shell",
+      "href": "../architecture/functional_core/index.html"
      }
     ]
    }

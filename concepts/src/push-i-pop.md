@@ -98,7 +98,7 @@ assert_eq!(made, ["kao", "kap", "kat"]);
 assert_eq!(word, "ka");
 ```
 
-Korak po korak se to vidi u zadatku [Letter Combinations](problem:0017#vracanje). Ako se doda više od jednog elementa, zgodnije je zapamtiti dužinu i vratiti je sa `truncate`:
+Korak po korak se to vidi u zadatku [Letter Combinations](problem:0017#vracanje). Ako se doda više od jednog elementa, zgodnije je zapamtiti dužinu i vratiti je sa [truncate](pojam:truncate):
 
 ```rust
 let mut path = String::from("src");

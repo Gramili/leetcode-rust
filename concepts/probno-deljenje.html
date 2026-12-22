@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial division</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Trial division</h1><p><b>Probno deljenje.</b> Delioci broja se traže isprobavanjem redom, ali samo do korena, jer svaki veći delilac ima manjeg para.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Da li je broj prost? Koji sve brojevi ga dele? Od kojih prostih činilaca je sastavljen? Sva tri pitanja imaju isti najjednostavniji odgovor: probaj redom 2, 3, 4… i gledaj ostatak pri deljenju.</p>
+<p>Ono što postupak čini upotrebljivim je mesto na kom se staje. Delioci idu u parovima, čiji je proizvod n:</p>
+<div class="strip"><div class="step"><span>delioci broja 100</span><div class="cells"><span class="c active"><b>2</b></span><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span><span class="c found"><b>10</b></span><span class="c "><b>20</b></span><span class="c "><b>25</b></span><span class="c "><b>50</b></span></div></div><div class="step"><span>njihov par       </span><div class="cells"><span class="c "><b>50</b></span><span class="c "><b>25</b></span><span class="c "><b>20</b></span><span class="c found"><b>10</b></span><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Levo od sredine su manji iz parova, desno veći. Kad bi oba iz para bila veća od korena, proizvod bi bio veći od n. Zato <b>manji nikad ne prelazi √n</b>, i dovoljno je ići dotle. Za deset miliona je to 3.162 broja, a ne deset miliona.</p></div></section>
+<section><h3>Tri pitanja, jedna petlja</h3><div><p>Da li je broj prost:</p>
+<pre><span class="t-kw">fn</span> is_prime(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    n &gt; <span class="t-num">1</span> &amp;&amp; (<span class="t-num">2</span>..).take_while(|d| d * d &lt;= n).all(|d| n % d != <span class="t-num">0</span>)
+}
+
+assert!(is_prime(<span class="t-num">2</span>));
+assert!(is_prime(<span class="t-num">9_973</span>));
+assert!(!is_prime(<span class="t-num">1</span>));
+assert!(!is_prime(<span class="t-num">49</span>)); <span class="t-com">// 7 · 7: jednakost u uslovu je važna</span></pre>
+<p>Svi parovi. Kvadrat ima jedan par od dva ista broja, i pri nabrajanju delilaca se on uzima jednom:</p>
+<pre><span class="t-kw">fn</span> divisors(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> small = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> large = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> d = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> d * d &lt;= n {
+        <span class="t-kw">if</span> n % d == <span class="t-num">0</span> {
+            small.push(d);
+            <span class="t-kw">if</span> d != n / d {
+                large.push(n / d);
+            }
+        }
+        d += <span class="t-num">1</span>;
+    }
+    <span class="t-com">// manji su rasli, pa njihovi parovi opadaju</span>
+    small.extend(large.into_iter().rev());
+    small
+}
+
+assert_eq!(divisors(<span class="t-num">100</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">25</span>, <span class="t-num">50</span>, <span class="t-num">100</span>]);
+assert_eq!(divisors(<span class="t-num">7</span>), [<span class="t-num">1</span>, <span class="t-num">7</span>]);</pre>
+<p>Prosti činioci. Kad se nađe delilac, broj se njime odmah podeli, i to dok god može:</p>
+<pre><span class="t-kw">fn</span> prime_factors(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> factors = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> d = <span class="t-num">2</span>;
+    <span class="t-kw">while</span> d * d &lt;= n {
+        <span class="t-kw">while</span> n % d == <span class="t-num">0</span> {
+            factors.push(d);
+            n /= d; <span class="t-com">// i granica se time smanji</span>
+        }
+        d += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">if</span> n &gt; <span class="t-num">1</span> {
+        factors.push(n); <span class="t-com">// ostao je jedan prost, veći od korena</span>
+    }
+    factors
+}
+
+assert_eq!(prime_factors(<span class="t-num">360</span>), [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);
+assert_eq!(prime_factors(<span class="t-num">97</span>), [<span class="t-num">97</span>]);
+assert_eq!(prime_factors(<span class="t-num">1</span>), []);
+assert_eq!(prime_factors(<span class="t-num">9_999_360</span>).last(), <span class="t-ty">Some</span>(&amp;<span class="t-num">31</span>));</pre>
+<p>Nigde se ne proverava da li je <code>d</code> prost, a ipak se u rezultatu nađu samo prosti. Kad petlja stigne do 4, sve dvojke su već izvađene, pa 4 više ne može da deli ostatak.</p></div></section>
+<section><h3>Granica koja se pomera</h3><div><p>U poslednjem primeru se n smanjuje, a sa njim i koren do kog se ide. Za 9.999.360 petlja stane već kod broja 8, umesto kod 3.163: kad se izvade 2, 3, 5 i 7, ostane samo 31. Najgori slučaj je i dalje prost broj: ništa se ne izvadi, i ide se do kraja.</p>
+<p>U zadatku <a href="../problems/leetcode_0254_factor_combinations/index.html#do_korena">Factor Combinations</a> isto to radi rekurzija: svaki poziv ide do korena <b>svog</b> ostatka, a ne početnog broja.</p></div></section>
+<section><h3>Isprobavaj samo ono što ima smisla</h3><div><p>Broj koji ne deli n ne deli ni ostatak posle deljenja. Ako se isti n rastavlja mnogo puta, delioci se zato nađu jednom, a posle se bira samo među njima. U <a href="../problems/leetcode_0254_factor_combinations/index.html#samo_delioci">istom zadatku</a> od 3.161 kandidata tako ostane najviše 224.</p>
+<p>Broj proba može da se smanji i kod jednog prolaza. Parni posle dvojke ne trebaju, pa se ide 2, 3, 5, 7, 9…, i proba je upola manje. Ako su prosti brojevi do √n već poznati, dovoljno je probati samo njih.</p>
+<pre><span class="t-kw">fn</span> is_prime(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">if</span> n &lt; <span class="t-num">4</span> {
+        <span class="t-kw">return</span> n &gt; <span class="t-num">1</span>;
+    }
+    n % <span class="t-num">2</span> != <span class="t-num">0</span> &amp;&amp; (<span class="t-num">3</span>..).step_by(<span class="t-num">2</span>).take_while(|d| d * d &lt;= n).all(|d| n % d != <span class="t-num">0</span>)
+}
+
+<span class="t-kw">let</span> count = (<span class="t-num">0</span>..<span class="t-num">1_000</span>).filter(|&amp;n| is_prime(n)).count();
+assert_eq!(count, <span class="t-num">168</span>);</pre></div></section>
+<section><h3>Kada uzeti nešto drugo</h3><div><ul><li><b>Dozvoljeni činioci su poznati unapred.</b> Tada se skidaju samo oni i pogleda se ostatak, bez hoda do korena: <a href="../problems/leetcode_0263_ugly_number/index.html#skidanje">Ugly Number</a>, i stranica <a href="glatki-brojevi.html">Smooth numbers</a>.</li><li><b>Treba za sve brojeve do granice.</b> Probno deljenje svakog posebno ponavlja isti posao. <a href="sito.html">Sito</a> ih obradi zajedno; razlika se vidi u zadatku <a href="../problems/leetcode_0204_count_primes/index.html#sito">Count Primes</a>.</li><li><b>Treba samo zajednički delilac dva broja.</b> <a href="najveci-zajednicki-delilac.html">Euklidov postupak</a> ga nađe bez ijednog činioca, i mnogo brže.</li><li><b>Broj ima dvadeset i više cifara.</b> Koren je tada deset milijardi. Za proveru prostosti i za rastavljanje velikih brojeva koriste se drugi postupci, iz gotove biblioteke.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Stroga nejednakost.</b> Sa <code>d * d &lt; n</code> se kvadrat prostog broja proglasi prostim: 9, 25, 49.</li><li><b>Prekoračenje.</b> <code>d * d</code> za n blizu granice tipa ne staje. Uslov <code>d &lt;= n / d</code> znači isto, a ne može da se prelije. Alternativa je širi tip, ili <a href="checked-mul.html">checked_mul</a>.</li><li><b>Decimalni koren.</b> <code>(n as f64).sqrt() as u64</code> je za velike brojeve zaokružen, pa ume da promaši za jedan. Poređenje kvadrata u celim brojevima nema taj problem.</li><li><b>Zaboravljen ostatak.</b> Kod prostih činilaca posle petlje može da ostane jedan veliki. Bez poslednjeg <code>if</code> bi za 14 rezultat bio samo 2.</li><li><b>Brojevi 0 i 1.</b> Jedinica nije prost broj i nema prostih činilaca. Nulu dele svi brojevi, pa <code>prime_factors(0)</code> traži poseban uslov ako takav ulaz može da stigne.</li></ul>
+<pre><span class="t-com">// Isti uslov, bez opasnosti od prelivanja.</span>
+<span class="t-kw">fn</span> is_prime(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    n &gt; <span class="t-num">1</span> &amp;&amp; (<span class="t-num">2</span>..).take_while(|&amp;d| d &lt;= n / d).all(|d| n % d != <span class="t-num">0</span>)
+}
+
+assert!(is_prime(<span class="t-num">4_294_967_291</span>)); <span class="t-com">// najveći prost u u32</span>
+assert_eq!(65_536_u32.checked_mul(<span class="t-num">65_536</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Složenost</h3><div><p><b>O(√n)</b> deljenja za jedan broj, i <b>O(1)</b> memorije pored rezultata. Koren raste sporo u odnosu na n, ali u odnosu na <b>broj cifara</b> raste naglo: dve cifre više znače deset puta više posla.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0254_factor_combinations/index.html">254. Factor Combinations</a>: Svi načini da se broj napiše kao proizvod manjih činilaca, svaki jednom.</li><li><a href="../problems/leetcode_0263_ugly_number/index.html">263. Ugly Number</a>: Da li broj nema drugih prostih činilaca osim 2, 3 i 5.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="sito.html">Sieve</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":148,"of":156,"prev":{"name":"Tree traversal","href":"obilazak-stabla.html"},"next":{"name":"Trie","href":"trie.html"}}]);</script>
+</body>
+</html>

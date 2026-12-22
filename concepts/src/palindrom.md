@@ -2,7 +2,7 @@
 title: Palindrome
 serbian: Palindrom
 summary: Niz koji se isto čita sleva nadesno i zdesna nalevo.
-related: tekst, dva-pokazivaca, matematika, manacherov-algoritam, dp-po-intervalima
+related: tekst, dva-pokazivaca, matematika, manacherov-algoritam, dp-po-intervalima, parnost
 ---
 ## Šta je palindrom
 
@@ -50,6 +50,12 @@ dodat par k | [k] (a) {p} (a) [k]
 ```
 
 Iz prvog smera se dobija provera od krajeva ka sredini. Iz drugog se dobija traženje od sredine ka krajevima, koje odjednom nalazi sve palindrome sa istom sredinom.
+
+## Palindrom od zadatih slova
+
+Sve što nije u sredini dolazi u paru. Zato se od datih slova palindrom može složiti tačno kad je najviše jedno od njih neparno, a za to je dovoljna [parnost](pojam:parnost), bez tačnih brojeva. Vidi [Palindrome Permutation](problem:0266#zadatak).
+
+Leva polovina uz to određuje desnu. Ko nabraja sve palindrome, nabraja samo redoslede polovine: za 16 slova najviše 40.320, umesto milijardi. Vidi [Palindrome Permutation II](problem:0267#polovina).
 
 ## Broj kao palindrom
 

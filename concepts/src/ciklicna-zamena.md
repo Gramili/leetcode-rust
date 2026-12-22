@@ -131,4 +131,4 @@ Poslednji red objašnjava zašto je zamena često sporija, iako je broj koraka s
 - **`while`, a ne `if`.** Broj koji stigne zamenom takođe mora da se obradi. Sa `if` bi ostao na pogrešnom mestu, a petlja se na njega ne bi vratila.
 - **Granica pre pretvaranja.** Negativan `i32` pretvoren sa `as usize` postaje ogroman broj. Provera `>= 1` mora da bude prva.
 - **Menja ulaz.** Ako je raspored važan, potrebna je kopija, a time se gubi glavna prednost.
-- **Brojevi od 0 do n − 1** idu na mesto v, bez oduzimanja. Pomešana dva dogovora daju grešku za jedan.
+- **Brojevi od 0 do n − 1** idu na mesto v, bez oduzimanja, kao u zadatku [Missing Number](problem:0268#svoje_mesto). Pomešana dva dogovora daju grešku za jedan.

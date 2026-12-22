@@ -1,0 +1,9 @@
+[package]
+name = "ds_red_black_tree"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+ds_b_tree = { path = "../b_tree" }
+leetcode_types = { path = "../../crates/leetcode_types" }

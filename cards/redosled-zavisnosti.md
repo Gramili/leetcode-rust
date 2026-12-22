@@ -1,9 +1,9 @@
 ---
 title: Redosled poslova sa zavisnostima
 when: Neki poslovi smeju tek posle drugih (koraci izgradnje, migracije, tabele sa stranim ključevima, uvoz modula, pokretanje servisa), a treba redosled, grupe koje mogu uporedo, ili poruka koji se poslovi čekaju u krug.
-signals: zavisnosti, redosled po zavisnostima, zavisi od, koji korak prvo, redosled izvršavanja, redosled migracija, redosled brisanja tabela, redosled punjenja tabela, strani ključevi, kružna zavisnost, krug u zavisnostima, kružni uvoz, šta može paralelno, šta može uporedo, faze izgradnje, pokretanje servisa, redosled računanja formula, predmeti sa preduslovima, topološko sortiranje, dependency order, depends on, dependency graph, build order, migration order, foreign key order, seed order, topological sort, toposort, circular dependency, circular import, dependency cycle, startup order, task graph, DAG, pipeline steps, parallel stages, spreadsheet recalculation, prerequisites
+signals: zavisnosti, redosled po zavisnostima, zavisi od, koji korak prvo, redosled izvršavanja, redosled migracija, redosled brisanja tabela, redosled punjenja tabela, strani ključevi, kružna zavisnost, krug u zavisnostima, kružni uvoz, šta može paralelno, šta može uporedo, faze izgradnje, pokretanje servisa, redosled računanja formula, predmeti sa preduslovima, topološko sortiranje, dependency order, depends on, dependency graph, build order, migration order, foreign key order, seed order, topological sort, toposort, circular dependency, circular import, dependency cycle, startup order, task graph, DAG, pipeline steps, parallel stages, spreadsheet recalculation, prerequisites, zaključi redosled iz primera, nepoznat redosled, spoji redosled kolona iz više fajlova, redosled statusa iz istorije, infer order from examples, merge column order, reconstruct ordering, custom sort order
 code: dependency_order
-problems: 0207, 0210
+problems: 0207, 0210, 0269
 ---
 **Prvo proveri**
 - Radi li to već alat? Alati za izgradnju i migracije, `docker compose` (`depends_on`) i paketni menadžeri sami računaju redosled. Piši svoj samo za sopstvene korake.
@@ -21,6 +21,7 @@ problems: 0207, 0210
 - traje različito dugo, a radi se uporedo: grupe nisu najbrže, jer brz posao iz naredne grupe čeka najsporiji iz prethodne. Drži brojače i pokreni svaki posao čim njegov padne na nulu; to je petlja iz `run_order`, samo što kraj posla javlja radnik.
 - pita se samo ima li kruga u grafu koji je već u brojevima 0..n: obilazak sa tri boje iz zadatka 207. Stane čim naiđe na krug, pa je tada brži, ali je rekurzivan.
 - svako čeka najviše jednog (preusmeravanja, `parent_id`): graf ne treba. Uzmi karticu `krug-u-lancu`, a za hijerarhiju `stablo`.
+- zavisnosti niko nije zapisao, nego se redosled **čita iz primera koji su već uređeni** (redosled kolona iz više izvoza, redosled statusa iz istorije naloga, nepoznato pravilo sortiranja, zadatak 269): iz svakog primera uzmi samo susedne parove, jer ostali slede iz njih, pa `run_order`. Kod uređenih *tekstova* svaki susedni par daje najviše jedno pravilo, sa prvog mesta na kom se razlikuju; sve iza toga ne govori ništa. Stavke koje nisu ni u jednom pravilu takođe moraju u rezultat. Krug znači da primeri protivreče jedan drugom, a `Cycle` kaže koje stavke. Ako je redosleda moguće više, primeri nisu dovoljni da se pravilo pouzdano odredi: to je tačno kad je u nekom trenutku slobodno više od jedne stavke.
 - zavisnosti su meke (poželjno, a ne obavezno) ili krug sme da postoji: ovo ne pomaže. Prvo izbaci meke, ili članove kruga obradi zajedno kao jedan posao (jako povezane komponente, nisu merene ovde).
 - poslova je desetak i piše se jednokratna skripta: i prolazak „uzmi sve koji mogu, pa ponovo“ je dobar, uz proveru da je prolaz nekoga doneo. Na dugom lancu je kvadratan.
 

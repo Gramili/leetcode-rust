@@ -50,6 +50,39 @@ Recimo da je zbir premali. Desni broj je najveći koji je još u igri. Levi broj
 
 Svaki korak odbacuje jedan broj, a sa njim i **sve** njegove preostale parove. Pre nego što upotrebiš dva pokazivača, proveri da li možeš da izgovoriš ovakvo obrazloženje. Ako ne možeš, tehnika verovatno ne važi za taj zadatak.
 
+## Prebroj celu grupu odjednom
+
+Kad se traži **koliko** parova ima zbir ispod granice, isti prolaz ne mora da posećuje svaki par. Ako je zbir levog i desnog dovoljno mali, levom odgovaraju i svi između njih, jer su manji od desnog. Dodaje se `r - l`, a ne 1:
+
+```niz
+2 + 15 = 17, previše | [2]:L 3 7 8 11 (15):R
+2 + 11 = 13 < 14, dodaj 4 | [2]:L {3} {7} {8} {11}:R ~15
+3 + 11 = 14, nije manje | ~2 [3]:L 7 8 (11):R ~15
+3 + 8 = 11 < 14, dodaj 2 | ~2 [3]:L {7} {8}:R ~11 ~15
+```
+
+```rust
+/// Broj parova sa zbirom strogo manjim od `limit`; niz je sortiran.
+fn pairs_below(numbers: &[i32], limit: i32) -> usize {
+    let (mut l, mut r, mut count) = (0, numbers.len().saturating_sub(1), 0);
+    while l < r {
+        if numbers[l] + numbers[r] < limit {
+            count += r - l;
+            l += 1;
+        } else {
+            r -= 1;
+        }
+    }
+    count
+}
+
+assert_eq!(pairs_below(&[2, 3, 7, 8, 11, 15], 14), 6);
+assert_eq!(pairs_below(&[2, 3, 7, 8, 11, 15], 100), 15); // svi parovi
+assert_eq!(pairs_below(&[], 14), 0);
+```
+
+Broj koraka je i dalje najviše n, i kad parova ima mnogo više. Sa još jednim brojem to je zadatak [3Sum Smaller](problem:0259#dva_pokazivaca). Tamo se vidi i sledeći korak: kad se vrednosti često ponavljaju, pokazivači se kreću po [grupama jednakih](problem:0259#grupe).
+
 ## Oba u istom smeru
 
 Druga varijanta: jedan pokazivač čita, a drugi pamti dokle je rezultat složen. To je [čitanje i pisanje](pojam:citanje-i-pisanje). Služi za izmenu niza bez dodatne memorije. Uklanjanje duplikata iz sortiranog niza, [zadatak 26](problem:0026#citanje_i_pisanje):

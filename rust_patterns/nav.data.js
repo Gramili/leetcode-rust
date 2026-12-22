@@ -3,6 +3,11 @@ window.LC_NAV = {
  "title": "Rust patterns",
  "items": [
   {
+   "title": "Collect into Result",
+   "group": "Error handling",
+   "page": "collect_result/index.html"
+  },
+  {
    "title": "Error enum instead of String errors",
    "group": "Error handling",
    "page": "error_enum/index.html"
@@ -23,9 +28,19 @@ window.LC_NAV = {
    "page": "iterators/index.html"
   },
   {
+   "title": "Enum state instead of flags",
+   "group": "Types as guarantees",
+   "page": "enum_state/index.html"
+  },
+  {
    "title": "Newtype instead of primitive",
    "group": "Types as guarantees",
    "page": "newtype/index.html"
+  },
+  {
+   "title": "Options struct with Default",
+   "group": "Types as guarantees",
+   "page": "options_default/index.html"
   },
   {
    "title": "Parse, don't validate",
@@ -46,6 +61,11 @@ window.LC_NAV = {
    "title": "Borrow instead of clone",
    "group": "Ownership and borrowing",
    "page": "borrow_not_clone/index.html"
+  },
+  {
+   "title": "Flexible parameters",
+   "group": "Ownership and borrowing",
+   "page": "flexible_params/index.html"
   },
   {
    "title": "Interior mutability behind a shared reference",
@@ -91,6 +111,11 @@ window.LC_NAV = {
    "title": "Channels instead of shared state",
    "group": "Concurrency",
    "page": "channels/index.html"
+  },
+  {
+   "title": "Short lock scope",
+   "group": "Concurrency",
+   "page": "lock_scope/index.html"
   },
   {
    "title": "Cow instead of always cloning",

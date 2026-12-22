@@ -148,6 +148,7 @@ Pitanje koje odlučuje: *ko zna odgovor?* Ako ga zna ono što je ispod, podatak 
 - **Pogrešan podatak za prazno mesto.** Visina praznog je nula. Najmanja vrednost praznog podstabla nije nula, nego „nema je“, pa za nju treba `Option` ili najveći mogući broj.
 - **Krajnji odgovor nije uvek ono što vraća koren.** Najduži put između dva čvora može da leži ceo u levom podstablu. Tada se uz visinu vraća i najbolji do sada.
 - **Dubina.** Rekurzija otvori onoliko poziva koliko je stablo visoko. Za vrlo duboka stabla koristi spisak koji se čita unazad.
+- **Skraćeno `&&`.** Kad poziv usput i broji, `f(levo) && f(desno)` posle lošeg levog odgovora desnu stranu ne obiđe, i broj ispadne premali. Prvo oba poziva u dve promenljive, pa onda `&&`. Vidi se u zadatku [Count Univalue Subtrees](problem:0250#od_dece).
 - **Rani prekid.** Ko vraća par `(visina, u_redu)`, a ne proveri drugo polje, obiđe celo stablo i kad je odgovor već poznat. Rezultat je tačan, samo je posao suvišan.
 
 ## Složenost

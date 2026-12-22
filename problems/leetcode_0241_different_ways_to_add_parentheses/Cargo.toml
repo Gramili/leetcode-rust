@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0241_different_ways_to_add_parentheses"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0268_missing_number"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

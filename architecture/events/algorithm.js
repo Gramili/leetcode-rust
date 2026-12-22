@@ -130,9 +130,9 @@
         <p><code>next</code> se pomera tek <b>posle</b> uspešne obrade. Ako pošta zakaže kod broja 2, ostaje na 2, i sledeći krug počinje odatle. Test prolazi kroz sve slučajeve, i bez kvara i sa kvarom kod svake porudžbine: računi su uvek 1, 2, 3, tim redom.</p>`],
       ["Najvažnija zamka: dvaput", `
         <p>U ovom primeru svaki račun stigne tačno jednom. U stvarnosti program može da se ugasi <i>posle</i> slanja, a <i>pre</i> nego što je <code>next</code> sačuvan. Pri pokretanju šalje opet. Ne može se imati i „nikad izgubljeno“ i „nikad dvaput“ kad su slanje i pamćenje na dva mesta.</p>
-        <p>Zato obrada mora da podnese ponavljanje. Događaj nosi <code>id</code>, pa modul može da proveri da li je taj broj već obradio. Za prihod to nije sitnica: dvaput dodat iznos je pogrešan izveštaj.</p>`],
+        <p>Zato obrada mora da podnese ponavljanje. Događaj nosi <code>id</code>, pa modul može da proveri da li je taj broj već obradio (kako, na stranici <a href="../idempotency/index.html">Idempotency and retries</a>). Za prihod to nije sitnica: dvaput dodat iznos je pogrešan izveštaj.</p>`],
       ["Gde se dnevnik čuva", `
-        <p>Ovde je <code>Vec</code> u memoriji, pa nestaje sa programom. Da bi važilo sve što piše gore, dnevnik i <code>next</code> moraju na disk. Najčešće je to tabela u istoj bazi, i događaj se upisuje <b>u istoj transakciji</b> sa naplatom. Taj oblik se zove <i>outbox</i>. Tako ne može da se desi naplata bez događaja, ni događaj bez naplate.</p>`],
+        <p>Ovde je <code>Vec</code> u memoriji, pa nestaje sa programom. Da bi važilo sve što piše gore, dnevnik i <code>next</code> moraju na disk. Najčešće je to tabela u istoj bazi, i događaj se upisuje <b>u istoj transakciji</b> sa naplatom. Taj oblik se zove <a href="../outbox/index.html"><i>outbox</i></a>. Tako ne može da se desi naplata bez događaja, ni događaj bez naplate.</p>`],
       ["Redosled i zastoj", `
         <p>Čitalac staje na prvom neuspelom, pa se redosled čuva. Cena je da jedan događaj koji <i>nikad</i> ne uspe zaustavi sve iza sebe. Zato se posle nekoliko pokušaja takav događaj skloni sa strane i prijavi čoveku.</p>`],
     ],

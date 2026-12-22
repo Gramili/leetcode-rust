@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular arithmetic</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Modular arithmetic</h1><p><b>Modularna aritmetika.</b> Računanje u krugu: posle poslednje vrednosti opet dolazi prva, pa se umesto broja pamti samo njegov ostatak.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Na satu posle 23 dolazi 0. Posle nedelje dolazi ponedeljak, a iza slova z, kad se azbuka gleda kao krug, opet a. U svim tim slučajevima postoji <b>n mesta u krugu</b>, i pomeranje za n vraća na isto mesto.</p>
+<p>Zato je od svakog broja važan samo <b>ostatak pri deljenju sa n</b>. Broj n se zove modul. Dva broja sa istim ostatkom su u krugu isto mesto: 1, 27 i −25 su sa modulom 26 jedno te isto.</p>
+<div class="strip"><div class="step"><span>broj        </span><div class="cells"><span class="c "><b>-3</b></span><span class="c "><b>-2</b></span><span class="c "><b>-1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>mesto, n = 4</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c found"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c found"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Red ispod se ponavlja i levo od nule, bez prekida. Važno je da računanje u programu daje isto to, a operator <code>%</code> nad negativnim brojevima ne daje.</p></div></section>
+<section><h3>Šta sme da se računa</h3><div><p>Sabiranje, oduzimanje i množenje smeju da se skrate na ostatak u bilo kom trenutku. Krajnji ostatak je isti, bez obzira na to koliko je puta skraćeno usput.</p>
+<pre><span class="t-kw">let</span> (a, b, c) = (1_234_567_u64, <span class="t-num">7_654_321</span>, <span class="t-num">999</span>);
+<span class="t-kw">let</span> n = <span class="t-num">97</span>;
+
+<span class="t-com">// skraćeno tek na kraju, i skraćeno posle svakog koraka</span>
+<span class="t-kw">let</span> once = (a * b + c) % n;
+<span class="t-kw">let</span> always = ((a % n) * (b % n) % n + c % n) % n;
+assert_eq!(once, always);</pre>
+<p>Razlog: broj je <code>k · n + ostatak</code>. Kad se dva takva saberu ili pomnože, svi članovi sa n su deljivi sa n i u ostatku nestaju. Zato međurezultat ne mora nikad da postane veliki. Na tome počiva <a href="kotrljajuci-hes.html">kotrljajući heš</a>.</p>
+<p>Isto pravilo objašnjava zašto zbir cifara čuva ostatak pri deljenju sa 9: 10 i 1 imaju isti ostatak, pa i svaki stepen desetke. Na tome počiva <a href="digitalni-koren.html">digitalni koren</a>.</p>
+<p><b>Deljenje ne sme.</b> 8 i 2 imaju isti ostatak sa modulom 6, a 8 / 2 = 4 i 2 / 2 = 1 nemaju. Ni poređenje ne prolazi: od dva mesta na krugu nijedno nije „veće“.</p>
+<pre>assert_eq!(<span class="t-num">8</span> % <span class="t-num">6</span>, <span class="t-num">2</span> % <span class="t-num">6</span>);
+assert_ne!((<span class="t-num">8</span> / <span class="t-num">2</span>) % <span class="t-num">6</span>, (<span class="t-num">2</span> / <span class="t-num">2</span>) % <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Razdaljina u krugu</h3><div><p>Koliko koraka unapred ima od mesta <code>a</code> do mesta <code>b</code>? Na pravoj je to <code>b - a</code>, a u krugu isti broj sveden na ostatak:</p>
+<pre><span class="t-com">/// Koraka unapred od a do b, u krugu od n mesta (oba su manja od n).</span>
+<span class="t-kw">fn</span> forward(a: <span class="t-ty">u8</span>, b: <span class="t-ty">u8</span>, n: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">u8</span> {
+    (b + n - a) % n
+}
+
+assert_eq!(forward(<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">26</span>), <span class="t-num">3</span>);
+assert_eq!(forward(<span class="t-num">25</span>, <span class="t-num">0</span>, <span class="t-num">26</span>), <span class="t-num">1</span>); <span class="t-com">// od z do a je jedan korak</span>
+assert_eq!(forward(<span class="t-num">0</span>, <span class="t-num">25</span>, <span class="t-num">26</span>), <span class="t-num">25</span>); <span class="t-com">// a od a do z dvadeset pet</span>
+assert_eq!(forward(<span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">26</span>), <span class="t-num">0</span>);</pre>
+<p>Najkraći put sme i unazad, pa je to manji od dva smera:</p>
+<pre><span class="t-kw">fn</span> shortest(a: <span class="t-ty">u32</span>, b: <span class="t-ty">u32</span>, n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> forward = (b + n - a) % n;
+    forward.min(n - forward)
+}
+
+assert_eq!(shortest(<span class="t-num">23</span>, <span class="t-num">1</span>, <span class="t-num">24</span>), <span class="t-num">2</span>); <span class="t-com">// od 23 h do 1 h</span>
+assert_eq!(shortest(<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">24</span>), <span class="t-num">0</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0249_group_shifted_strings/index.html#udaljenost_od_prvog">Group Shifted Strings</a> je krug azbuka. Reči <code>az</code> i <code>ba</code> su pomerene jedna u odnosu na drugu, a to se vidi tek kad se razlika računa ukrug: 25 u oba slučaja, umesto 25 i −1.</p></div></section>
+<section><h3>Pomeraj se u razlici poništi</h3><div><p>Kad se svim članovima doda isti broj s, razlike među njima ostaju iste, jer je <code>(b + s) - (a + s) = b - a</code>. U krugu važi isto. Zato je niz razlika dobar <a href="kanonski-oblik.html">kanonski oblik</a> za sve što je „isto do pomeraja“: reč pomerenu u azbuci, melodiju u drugom tonalitetu, raspored koji počinje drugog dana.</p>
+<pre><span class="t-kw">fn</span> shape(tones: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt; {
+    <span class="t-kw">let</span> first = tones[<span class="t-num">0</span>];
+    tones.iter().map(|t| (t + <span class="t-num">12</span> - first) % <span class="t-num">12</span>).collect()
+}
+
+<span class="t-kw">let</span> original = [<span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">7</span>]; <span class="t-com">// C, E, G</span>
+<span class="t-kw">let</span> moved = [<span class="t-num">7</span>, <span class="t-num">11</span>, <span class="t-num">2</span>]; <span class="t-com">// G, H, D</span>
+assert_eq!(shape(&amp;original), [<span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">7</span>]);
+assert_eq!(shape(&amp;original), shape(&amp;moved));</pre></div></section>
+<section><h3>Negativni brojevi</h3><div><p>U matematici je ostatak uvek od 0 do n − 1. U Rustu, kao i u C-u i Javi, <code>%</code> uzima znak deljenika, pa je <code>-1 % 26</code> jednako −1, a ne 25. Dva su izlaza:</p>
+<ul><li><b>Broj sa znakom:</b> <a href="div-euclid.html">rem_euclid</a>, koji uvek vraća vrednost od 0 naviše.</li><li><b>Broj bez znaka:</b> dodaj n <b>pre</b> oduzimanja. Oduzimanje ispod nule bi u razvojnoj verziji prekinulo program, a u <code>--release</code> dalo ogroman broj.</li></ul>
+<pre>assert_eq!(-<span class="t-num">1</span> % <span class="t-num">26</span>, -<span class="t-num">1</span>);
+assert_eq!((-1_i32).rem_euclid(<span class="t-num">26</span>), <span class="t-num">25</span>);
+
+<span class="t-kw">let</span> (a, b) = (1_u8, 0_u8);
+assert_eq!(b.checked_sub(a), <span class="t-ty">None</span>); <span class="t-com">// samo oduzimanje ne može</span>
+assert_eq!((b + <span class="t-num">26</span> - a) % <span class="t-num">26</span>, <span class="t-num">25</span>);</pre>
+<p>Ko ogroman broj koji ostane posle prelivanja ipak podeli sa 26, ne dobija ni prekid programa ni tačan rezultat, jer 256 nije deljivo sa 26:</p>
+<pre>assert_eq!(0_u8.wrapping_sub(<span class="t-num">1</span>) % <span class="t-num">26</span>, <span class="t-num">21</span>); <span class="t-com">// treba 25</span>
+assert_eq!(0_u8.wrapping_sub(<span class="t-num">1</span>) % <span class="t-num">16</span>, <span class="t-num">15</span>); <span class="t-com">// 256 jeste deljivo sa 16</span></pre></div></section>
+<section><h3>Kretanje ukrug kroz niz</h3><div><p>Mesta u nizu od n članova čine krug kad se posle poslednjeg nastavlja od prvog: red u krugu, smenjivanje dežurnih, kružni bafer.</p>
+<pre><span class="t-kw">let</span> days = [<span class="t-num">"pon"</span>, <span class="t-num">"uto"</span>, <span class="t-num">"sre"</span>, <span class="t-num">"čet"</span>, <span class="t-num">"pet"</span>, <span class="t-num">"sub"</span>, <span class="t-num">"ned"</span>];
+<span class="t-kw">let</span> n = days.len();
+<span class="t-kw">let</span> today = <span class="t-num">5</span>;
+
+assert_eq!(days[(today + <span class="t-num">3</span>) % n], <span class="t-num">"uto"</span>); <span class="t-com">// tri dana posle subote</span>
+assert_eq!(days[(today + n - <span class="t-num">6</span>) % n], <span class="t-num">"ned"</span>); <span class="t-com">// šest dana pre nje</span>
+assert_eq!(days[(today + <span class="t-num">100</span>) % n], <span class="t-num">"pon"</span>); <span class="t-com">// sto dana posle nje</span></pre>
+<p>Kad se stalno skače za isti broj mesta, obiđe se ceo krug samo ako korak i n nemaju zajedničkog delioca. O tome govori <a href="ciklus-i-korak.html">Ciklus i korak</a>.</p></div></section>
+<section><h3>Računar već radi po modulu</h3><div><p>Tip <code>u8</code> ima 256 vrednosti, i <a href="wrapping-add.html">wrapping_add</a> posle 255 nastavlja od 0. To je računanje sa modulom 256, a za <code>u32</code> sa modulom 2³². Zato proizvod koji se usput prelio ima tačan ostatak, i ako pravi rezultat staje u tip, tačan je i ceo. To koristi zadatak <a href="../problems/leetcode_0238_product_of_array_except_self/index.html#zadatak">Product of Array Except Self</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>%</code> nad negativnim brojem.</b> Daje negativan ostatak, pa ne može da bude ni indeks ni ključ u mapi.</li><li><b>Redosled oduzimanja i dodavanja.</b> Za tipove bez znaka <code>b - a + n</code> puca, a <code>b + n - a</code> ne.</li><li><b>Jedno dodavanje nije uvek dovoljno.</b> <code>(b + n - a) % n</code> važi kad je a najviše b + n. Ako pomeraj može da bude proizvoljno velik, prvo ga skrati: <code>(b + n - a % n) % n</code>.</li><li><b>Modul nula.</b> Ostatak pri deljenju nulom prekida program. Kod praznog niza je n = 0, pa taj slučaj ide pre računanja.</li><li><b>Prelivanje pre skraćivanja.</b> Proizvod dva broja manja od n može da bude skoro n². Ako n nije malo, množi se u širem tipu.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Svaka operacija je O(1). Deljenje je ipak među sporijim naredbama procesora. Kad je modul stalan, kao 26, kompajler ga zameni množenjem. Kad je stepen dvojke, ostatak je samo nekoliko najnižih bitova, i zato kružni baferi često imaju takvu dužinu.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0249_group_shifted_strings/index.html">249. Group Shifted Strings</a>: Spoji u grupe reči koje se jedna iz druge dobijaju pomeranjem svih slova za isti broj mesta, ukrug.</li><li><a href="../problems/leetcode_0258_add_digits/index.html">258. Add Digits</a>: Sabiraj cifre broja dok ne ostane jedna; može i bez ijedne petlje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="digitalni-koren.html">Digital root</a><a class="tag" href="div-euclid.html">div_euclid</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="kotrljajuci-hes.html">Rolling hash</a><a class="tag" href="rotiran-niz.html">Rotated array</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":32,"of":52,"prev":{"name":"Matrix","href":"matrica.html"},"next":{"name":"N-Queens","href":"n-dama.html"}}]);</script>
+</body>
+</html>

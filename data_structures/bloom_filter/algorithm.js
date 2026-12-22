@@ -209,7 +209,7 @@
       ["Zašto je klasičan filter sporiji od blokova", `
         <p>Dve su cene. Prva je ostatak pri deljenju za svako mesto, jer veličina nije stepen dvojke. Druga je petlja sa izlaskom na prvoj nuli: kad je polovina bitova 1, procesor ne može da pogodi gde će se stati. Filter po blokovima nema ni jedno ni drugo za pojedinačne bitove. Deo vremena koji je obojici isti je računanje heša, bajt po bajt.</p>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>Filter sa brojačima.</b> Umesto bita stoji brojač, obično od četiri bita, pa dodavanje povećava, a brisanje smanjuje. Ista ideja, četiri puta više memorije. Ako se obriše reč koja nikad nije dodata, pojavljuje se i lažno „ne“.</li>
+        <ul><li><b>Filter sa brojačima.</b> Umesto bita stoji brojač, obično od četiri bita, pa dodavanje povećava, a brisanje smanjuje. Ista ideja, četiri puta više memorije. Ako se obriše reč koja nikad nije dodata, pojavljuje se i lažno „ne“. Kad je pitanje „koliko puta“, a ne „da li“, brojači postaju <a href="../count_min_sketch/index.html">Count-Min Sketch</a>.</li>
         <li><b>Cuckoo filter.</b> U maloj hash tabeli čuva kratke otiske umesto reči. Ume da briše, a dodavanje ponekad ne uspe. To je druga struktura.</li>
         <li><b>Xor i ribbon filteri.</b> Manji su od Bloom filtera, ali se prave odjednom, kad su sve reči poznate.</li>
         <li><b>Skup heševa.</b> ${code("HashSet<u64>")} bez reči troši bar 9 bajtova po reči, a lažni odgovori su praktično nemogući. Dobra sredina kad su reči dugačke, a memorija nije presudna.</li></ul>`],

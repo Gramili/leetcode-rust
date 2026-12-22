@@ -2,7 +2,7 @@
 title: Kahn's algorithm
 serbian: Kanov algoritam
 summary: Za svaku stavku se broji koliko ih još čeka. Na red ide ko padne na nulu, i time smanjuje broj onima iza sebe.
-related: topolosko-sortiranje, dfs-sa-tri-boje, ponavljanje-prolaza, graf, red, vecdeque, pretraga-u-sirinu
+related: topolosko-sortiranje, dfs-sa-tri-boje, ponavljanje-prolaza, graf, red, vecdeque, pretraga-u-sirinu, skidanje-listova
 ---
 ## Ideja
 

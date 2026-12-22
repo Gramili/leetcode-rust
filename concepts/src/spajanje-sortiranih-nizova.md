@@ -114,6 +114,8 @@ Za k nizova postoje tri puta, i sva tri su prikazana u zadatku [Merge k Sorted L
 
 Treći način, primenjen na nizove od po jednog elementa, jeste **sortiranje spajanjem**. Opisan je na stranici [Podeli pa vladaj](pojam:podeli-pa-vladaj).
 
+Nizovi ne moraju ni da postoje unapred. U zadatku [Ugly Number II](problem:0264#tri_pokazivaca) se spajaju dvostruki, trostruki i petostruki članovi niza koji upravo nastaje. Isti broj tamo stiže iz više nizova, pa se pomera **svaki** pokazivač koji ga je dao.
+
 ## Isti hod, drugo pitanje
 
 Kad se po dva uređena niza ide istovremeno, ne mora da se pravi spoj. Istim hodom se nalaze:

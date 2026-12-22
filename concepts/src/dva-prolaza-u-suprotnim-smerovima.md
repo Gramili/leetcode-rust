@@ -71,6 +71,8 @@ Dva prolaza ne moraju ni da idu jedan za drugim. Kod [Maximum Product Subarray](
 
 Isto rade i [prefiksni maksimumi](pojam:prefiksni-maksimumi) i [prefiksni zbirovi](pojam:prefiksni-zbirovi) kad se računaju sa oba kraja. Proizvod svih ostalih brojeva bez deljenja je još jedan primer: proizvod levo puta proizvod desno. Kod [Product of Array Except Self](problem:0238#u_mestu) drugi prolaz dovršava ono što je prvi zapisao u isti niz; opšti oblik je na stranici [Prefiksni proizvodi](pojam:prefiksni-proizvodi).
 
+Kad se traži najmanji od svih osim jednog, ova dva prolaza rade, ali nisu neophodna: dovoljna su dva najmanja broja. Obe varijante su u zadatku [Paint House II](problem:0265#sa_obe_strane).
+
 ## Kada ne pomaže
 
 - Kad vrednost na mestu zavisi od **konačnih** vrednosti obe strane, koje se i same menjaju. Tada dva prolaza ne konvergiraju, i treba ponavljati do stabilnog stanja ili obrađivati redom po nekom ključu (kod Candy, [po oceni](problem:0135#po_oceni)).

@@ -2,7 +2,7 @@
 title: Clearing the lowest set bit
 serbian: Brisanje najnižeg bita
 summary: Izraz n & (n − 1) gasi najnižu jedinicu broja i ne dira ostale, pa se preko jedinica prelazi bez zadržavanja na nulama.
-related: operacije-nad-bitovima, bitmaska, trailing-zeros-i-count-ones, pomeranje-bitova, gosperov-postupak, binarni-zapis
+related: operacije-nad-bitovima, bitmaska, trailing-zeros-i-count-ones, pomeranje-bitova, gosperov-postupak, binarni-zapis, wrapping-neg
 docs: u32::count_ones | https://doc.rust-lang.org/std/primitive.u32.html#method.count_ones
 docs: u32::trailing_zeros | https://doc.rust-lang.org/std/primitive.u32.html#method.trailing_zeros
 docs: u32::is_power_of_two | https://doc.rust-lang.org/std/primitive.u32.html#method.is_power_of_two
@@ -135,7 +135,7 @@ assert_eq!(n | (n - 1), 0b1011_0111);
 assert_eq!(n | (n + 1), 0b1011_0101);
 ```
 
-Zašto radi oblik sa `wrapping_neg`, piše na stranici [trailing_zeros i count_ones](pojam:trailing-zeros-i-count-ones).
+Zašto radi oblik sa `wrapping_neg`, piše na stranici [wrapping_neg](pojam:wrapping-neg). Izdvojena jedinica služi za podelu niza u zadatku [Single Number III](problem:0260#podela).
 
 ## Zamke
 

@@ -2,6 +2,7 @@
 // Pravi data.js (Rust izvorni kod + merenja) za svaki zadatak i proverava animaciju.
 //   node scripts/dev/build.mjs            svi zadaci
 //   node scripts/dev/build.mjs 0001       samo zadaci čije ime sadrži "0001"
+//   node scripts/dev/build.mjs --deo=2/4  svaki četvrti zadatak, za uporedan rad (verify.sh); tabele i pojmove piše samo deo 1
 // Uvek ponovo pravi i podatke za tabele (shared/catalog.data.js) i stranice pojmova (concepts/*.html).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -26,7 +27,7 @@ const RANDOM_INPUTS = 500;
 const RANDOM_SQL = 60; // svaki SQL i shell ulaz pokreće program, pa je slučajnih manje
 
 // Od najbržeg ka najsporijem; po ovome glavna tabela sortira složenost.
-const COMPLEXITY = ["O(1)", "O(σ)", "O(log log n)", "O(log w)", "O(log min(m, n))", "O(log(m + n))", "O(log(m · n))", "O(log n)", "O(log² n)", "O(√n)", "O(h)", "O(d)", "O(k)", "O(h + k)", "O(min(m, n))", "O(min(k, n/2))", "O(m)", "O(w)", "O(n)", "O(N)", "O(L)", "O(n · α(n))", "O(n · 26)", "O(max(m, n))", "O(m + n)", "O(D + n)", "O(n + e)", "O(n + h)", "O(R)", "O(n + R)", "O(n + d log d)", "O(n log k)", "O(n log log n)", "O(n log n)", "O(n log C)", "O(m log n)", "O(min(m, n) · log max(m, n))", "O(L log n)", "O((m + n) log(m + n))", "O(R log n)", "O(n · min(k, n/2))", "O(k · n)", "O(n · L / 64)", "O(n · L)", "O(R · L)", "O(n · w)", "O(n · L²)", "O(R · L²)", "O(D + n · L)", "O(n · (L + r))", "O(n√n)", "O(n^1,59)", "O(m · n / 64)", "O(k · n log k)", "O(k · n log(k · n))", "O(n · d)", "O(n · h)", "O(h²)", "O(n + h · K)", "O(m · n)", "O(D + n · L²)", "O(n · m · L)", "O(m · n · α(n))", "O(m · n · α(m · n))", "O(m · n log m)", "O(m · n log(m · n))", "O(m · n · log H)", "O(n · (n + e))", "O(n²)", "O(L²)", "O(m · n²)", "O(k²)", "O(k · n²)", "O(m²)", "O(m · n · min(m, n))", "O(m · n · min(m, n)²)", "O(m · n · min(m, n)³)", "O(m² · n)", "O(m² · n + K)", "O(m · n · (m + n))", "O(H · m · n)", "O(n² log n)", "O(n² log C)", "O(n² · r)", "O(n³)", "O(m² · n²)", "O(n⁴ / 64)", "O(n⁴)", "O(1,3ⁿ)", "O(1,6ⁿ)", "O(n · h · K)", "O(h · D)", "O(k · K)", "O(n · K)", "O(n · d · K)", "O(n² · K)", "O(m · n · K)", "O(n · D)", "O(P · d)", "O(P · m²)", "O(2ᵈ)", "O(2ⁿ)", "O(bᵈ)", "O(2ⁿ + k · K)", "O(2ⁿ + n · K)", "O(2ᵐ⁺ⁿ)", "O(3ⁿ)", "O(3ᵐ⁺ⁿ)", "O(5ⁿ)", "O(m · 2ⁿ)", "O(n · 2ⁿ)", "O(m · n · 3ᵏ)", "O(m · n · 3^L)", "O(m · n · 3^L · L)", "O(R · m · n · 3^L)", "O(Cₙ)", "O(n · Cₙ)", "O(n · 4ⁿ)", "O(8ⁿ)", "O(9ᵐ)", "O(h · nʰ)", "O(n!)", "O(n · n!)", "O(n! · n)", "O(n² · n!)"];
+const COMPLEXITY = ["O(1)", "O(σ)", "O(log log n)", "O(log w)", "O(log min(m, n))", "O(log(m + n))", "O(log(m · n))", "O(log n)", "O(log² n)", "O(√n)", "O(h)", "O(d)", "O(D)", "O(k)", "O(h + k)", "O(min(m, n))", "O(min(k, n/2))", "O(m)", "O(w)", "O(n)", "O(N)", "O(L)", "O(n · α(n))", "O(n · 26)", "O(max(m, n))", "O(m log(1 + n/m))", "O(m + n)", "O(D + n)", "O(n + e)", "O(n + h)", "O(R)", "O(n + R)", "O(n + d log d)", "O(n log k)", "O(n log log n)", "O(n log n)", "O(n log C)", "O(m log n)", "O(min(m, n) · log max(m, n))", "O(L log n)", "O((m + n) log(m + n))", "O(R log n)", "O(n · min(k, n/2))", "O(k · n)", "O(n · L / 64)", "O(n · L)", "O(R · L)", "O(n · w)", "O(n · L²)", "O(R · L²)", "O(D + n · L)", "O(n · (L + r))", "O(n√n)", "O(n^1,59)", "O(m · n / 64)", "O(k · n log k)", "O(k · n log n)", "O(k · n log(k · n))", "O(n · d)", "O(n · h)", "O(h²)", "O(n + h · K)", "O(m · n)", "O(D + n · L²)", "O(n · m · L)", "O(m · n · α(n))", "O(m · n · α(m · n))", "O(m · n log m)", "O(m · n log(m · n))", "O(m · n · log H)", "O(n · (n + e))", "O(n log n + k²)", "O(n²)", "O(L²)", "O(m · n²)", "O(k²)", "O(k · n²)", "O(n · k²)", "O(n² · L)", "O(m²)", "O(m · n · min(m, n))", "O(m · n · min(m, n)²)", "O(m · n · min(m, n)³)", "O(m² · n)", "O(m² · n + K)", "O(m · n · (m + n))", "O(H · m · n)", "O(n² log n)", "O(n² log C)", "O(n² · r)", "O(n³)", "O(m² · n²)", "O(n⁴ / 64)", "O(n⁴)", "O(1,3ⁿ)", "O(1,6ⁿ)", "O(K)", "O(n · h · K)", "O(h · D)", "O(k · K)", "O(√n + K · D)", "O(K · √n)", "O(n · K)", "O(n · d · K)", "O(n² · K)", "O(m · n · K)", "O(n · D)", "O(P · d)", "O(P · m²)", "O(2ᵈ)", "O(2ⁿ)", "O(bᵈ)", "O(2ⁿ + k · K)", "O(2ⁿ + n · K)", "O(2ᵐ⁺ⁿ)", "O(3ⁿ)", "O(3ᵐ⁺ⁿ)", "O(5ⁿ)", "O(m · 2ⁿ)", "O(n · 2ⁿ)", "O(n · 5^(n/2))", "O(m · n · 3ᵏ)", "O(m · n · 3^L)", "O(m · n · 3^L · L)", "O(R · m · n · 3^L)", "O(Cₙ)", "O(n · Cₙ)", "O(n · 4ⁿ)", "O(8ⁿ)", "O(9ᵐ)", "O(10ⁿ)", "O(h · nʰ)", "O(n!)", "O(n · n!)", "O(n! · n)", "O(n² · n!)"];
 const DIFFICULTY = ["Lako", "Srednje", "Teško"];
 
 function loadSpec(name) {
@@ -135,7 +136,9 @@ function build(name) {
 }
 
 const everything = readdirSync(join(root, "problems")).filter((n) => /^leetcode_\d{4}_/.test(n) && existsSync(join(root, "problems", n, "problem.js"))).sort();
-const names = everything.filter((n) => n.includes(filter));
+const [part, parts] = (process.argv.find((a) => a.startsWith("--deo="))?.slice(6) ?? "1/1").split("/").map(Number);
+if (!(part >= 1 && part <= parts)) { console.error("--deo=1/4"); process.exit(1); }
+const names = everything.filter((n) => n.includes(filter)).filter((_, i) => i % parts === part - 1);
 if (!names.length) { console.error("Nema takvog zadatka."); process.exit(1); }
 const problems = everything.map((name) => { const { spec } = loadSpec(name); return { name, card: spec.meta.card, row: catalogRow(name, spec), scenes: spec.scenes.map((s) => s.id) }; });
 for (const { row } of problems) for (const g of GROUPS) row[g.id] = [...row[g.id]].sort(alphabetical);
@@ -143,6 +146,7 @@ for (const { row } of problems) for (const g of GROUPS) row[g.id] = [...row[g.id
 const cards = loadCards(root), { count } = checkDecisions(cards, problems);
 const concepts = loadConcepts(root, problems);
 for (const name of names) build(name);
+if (part > 1) { console.log(`deo ${part}/${parts}: ${names.length} zadataka`); process.exit(0); }
 writeConcepts(root, problems, concepts, loadSpec(everything[0]).LC.paint);
 writeFileSync(join(root, "shared/catalog.data.js"), `// Generisano: node scripts/dev/build.mjs. Ne menjati ručno.\nwindow.LC_CATALOG = ${JSON.stringify({ rows: problems.map((p) => p.row), concepts: conceptRows(concepts), difficulty: DIFFICULTY, complexity: COMPLEXITY }, null, 1)};\n`);
 console.log(`spiskovi: zadataka ${problems.length}, pojmova ${concepts.sources.length}, kartica ${cards.length} (zadataka: ${count.card} na kartici, ${count.waits} čeka, ${count.exercise} samo vežba)`);

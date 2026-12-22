@@ -103,6 +103,8 @@ Takvo pitanje postoji samo kad ima jeftin odgovor. Ovde ga ima jer zavisi od dve
 
 Tačan odgovor nekad daje i obična formula. U zadatku [Combination Sum III](problem:0216#vracanje) preostale cifre su uzastopni brojevi, pa se od njih može dobiti **svaki** zbir između najmanjeg i najvećeg. Dva poređenja su tada dovoljna, bez ikakve tabele. Čim među brojevima ima rupa, isto pitanje je opet samo neophodno.
 
+Još kraće je u zadatku [Factor Combinations](problem:0254#do_korena): kad je kvadrat kandidata veći od ostatka, nema ga više šta da pomnoži. Svaki poziv je tamo nastao posle jednog upisanog rezultata, pa ih nema više nego rezultata, i još početni.
+
 Suprotan primer je [Scramble String](problem:0087#slova). Pitanje „imaju li delovi ista slova“ je samo neophodno. Na običnim rečima preskoči skoro sve, a kad se slova ponavljaju, broj poziva opet naglo raste.
 
 ## Pitanje takođe košta

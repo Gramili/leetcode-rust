@@ -1,0 +1,30 @@
+{
+  "dodavanje": [
+    { "n": 100, "exact": 45224.660, "sketch": 32882.453, "conservative": 54640.766 },
+    { "n": 1000, "exact": 47225.680, "sketch": 34173.906, "conservative": 56896.312 },
+    { "n": 10000, "exact": 54113.438, "sketch": 35518.285, "conservative": 57946.879 },
+    { "n": 100000, "exact": 60863.703, "sketch": 36599.410, "conservative": 60361.473 },
+    { "n": 1000000, "exact": 83816.352, "sketch": 36883.668, "conservative": 62058.855 }
+  ],
+  "pitanje": [
+    { "n": 100, "exact": 42192.441, "sketch": 31554.168, "conservative": 31613.367 },
+    { "n": 1000, "exact": 43517.449, "sketch": 32468.336, "conservative": 32599.008 },
+    { "n": 10000, "exact": 50131.043, "sketch": 33604.020, "conservative": 35043.879 },
+    { "n": 100000, "exact": 59406.113, "sketch": 34205.008, "conservative": 33925.383 },
+    { "n": 1000000, "exact": 82122.242, "sketch": 34173.359, "conservative": 28975.488 }
+  ],
+  "memorija": [
+    { "n": 100, "exact": 5316.000, "sketch": 2097152.000, "conservative": 2097152.000 },
+    { "n": 1000, "exact": 78613.000, "sketch": 2097152.000, "conservative": 2097152.000 },
+    { "n": 10000, "exact": 650542.000, "sketch": 2097152.000, "conservative": 2097152.000 },
+    { "n": 100000, "exact": 5425495.000, "sketch": 2097152.000, "conservative": 2097152.000 },
+    { "n": 1000000, "exact": 80203237.000, "sketch": 2097152.000, "conservative": 2097152.000 }
+  ],
+  "visak": [
+    { "n": 1024, "sketch": 375.964, "conservative": 219.621, "bound": 2654.6, "over": 0.000, "over_conservative": 0.000 },
+    { "n": 4096, "sketch": 64.430, "conservative": 36.214, "bound": 663.6, "over": 0.000, "over_conservative": 0.000 },
+    { "n": 16384, "sketch": 8.683, "conservative": 4.387, "bound": 165.9, "over": 0.000, "over_conservative": 0.000 },
+    { "n": 65536, "sketch": 0.541, "conservative": 0.220, "bound": 41.5, "over": 0.002, "over_conservative": 0.000 },
+    { "n": 262144, "sketch": 0.007, "conservative": 0.003, "bound": 10.4, "over": 0.000, "over_conservative": 0.000 }
+  ]
+}

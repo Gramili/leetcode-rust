@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverted index</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Inverted index</h1><p><b>Invertovani indeks.</b> Za svaku vrednost unapred zapisan spisak mesta na kojima stoji, pa upit ne čita ceo ulaz.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Niz odgovara na pitanje „šta stoji na mestu 3?“. Često je potrebno obrnuto: „<b>gde</b> stoji reč luk?“. Bez pripreme se za to čita ceo niz, svaki put.</p>
+<p>Invertovani indeks je unapred zapisan odgovor za svaku vrednost: spisak mesta na kojima se nalazi.</p>
+<div class="strip"><div class="step"><span>reči</span><div class="cells"><span class="c "><b>luk</b><small>0</small></span><span class="c "><b>so</b><small>1</small></span><span class="c "><b>luk</b><small>2</small></span><span class="c "><b>med</b><small>3</small></span><span class="c "><b>luk</b><small>4</small></span></div></div><div class="step"><span>luk</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>so</span><div class="cells"><span class="c "><b>1</b></span></div></div><div class="step"><span>med</span><div class="cells"><span class="c "><b>3</b></span></div></div></div>
+<p>Isto to stoji na kraju stručne knjige: pojam, pa brojevi strana. Knjiga ide od strane ka rečima, a registar od reči ka stranama. Otud i naziv.</p></div></section>
+<section><h3>Kod</h3><div><p>Jedno čitanje, i <a href="hashmap.html">HashMap</a> čije su vrednosti spiskovi:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> words = [<span class="t-num">"luk"</span>, <span class="t-num">"so"</span>, <span class="t-num">"luk"</span>, <span class="t-num">"med"</span>, <span class="t-num">"luk"</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> places: <span class="t-ty">HashMap</span>&lt;&amp;<span class="t-ty">str</span>, <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> (i, word) <span class="t-kw">in</span> words.iter().enumerate() {
+    places.entry(word).or_default().push(i);
+}
+
+assert_eq!(places[<span class="t-num">"luk"</span>], [<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]);
+assert_eq!(places[<span class="t-num">"so"</span>], [<span class="t-num">1</span>]);
+assert_eq!(places.get(<span class="t-num">"sir"</span>), <span class="t-ty">None</span>);</pre>
+<p><a href="or-default.html">or_default</a> napravi prazan spisak kad se vrednost pojavi prvi put.</p></div></section>
+<section><h3>Spiskovi su odmah uređeni</h3><div><p>Niz se čita sleva nadesno, pa se u svaki spisak dopisuju sve veća mesta. <b>Sortiranje nije potrebno</b>, a uređenost je ono što indeks čini korisnim:</p>
+<ul><li>prvo i poslednje mesto su na krajevima spiska;</li><li>broj pojava između dva mesta daju dve <a href="binarna-pretraga.html">binarne pretrage</a>;</li><li>dva spiska se porede uporednim hodom, bez heširanja.</li></ul>
+<pre><span class="t-com">/// Koliko puta vrednost stoji na mestima od `from` do `to`, bez `to`.</span>
+<span class="t-kw">fn</span> count_between(places: &amp;[<span class="t-ty">usize</span>], from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    places.partition_point(|&amp;p| p &lt; to) - places.partition_point(|&amp;p| p &lt; from)
+}
+
+assert_eq!(count_between(&amp;[<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>], <span class="t-num">1</span>, <span class="t-num">5</span>), <span class="t-num">2</span>);
+assert_eq!(count_between(&amp;[<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>], <span class="t-num">5</span>, <span class="t-num">9</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Upit sa dve vrednosti</h3><div><p>Najčešći upit gleda dva spiska: gde su obe vrednosti (presek), ili koliko su blizu. Izbor postupka zavisi od njihovih dužina m i n:</p>
+<div class="scroll"><table><thead><tr><th>postupak</th><th>vreme</th><th>kad je dobar</th></tr></thead><tbody><tr><td><a href="dva-pokazivaca.html">dva pokazivača</a></td><td>O(m + n)</td><td>dužine su slične</td></tr><tr><td><a href="binarna-pretraga.html">binarna pretraga</a> dužeg</td><td>O(m log n)</td><td>jedan je mnogo kraći</td></tr><tr><td><a href="eksponencijalna-pretraga.html">eksponencijalna pretraga</a></td><td>O(m log(1 + n/m))</td><td>odnos dužina se ne zna</td></tr></tbody></table></div>
+<p>Sva tri su prikazana i izmerena u zadatku <a href="../problems/leetcode_0244_shortest_word_distance_2/index.html#dva_pokazivaca">Shortest Word Distance II</a>.</p></div></section>
+<section><h3>Koliko košta</h3><div><p><b>Pravljenje je O(n)</b> u proseku, uz jedno heširanje po članu. <b>Memorija je O(n)</b>: svako mesto je zapisano tačno jednom, a svaka različita vrednost još jednom kao ključ.</p>
+<p>Heširanje i dopisivanje su mnogo skuplji od običnog čitanja. Za jedno pitanje je zato brži jedan prolaz, kao u zadatku <a href="../problems/leetcode_0243_shortest_word_distance/index.html#jedan_prolaz">Shortest Word Distance</a>. Indeks se isplati kad se nad istim podacima pita više puta.</p></div></section>
+<section><h3>U pretraživačima i bazama</h3><div><p>Pretraživač teksta za svaku reč čuva uređen spisak dokumenata, a često i mesta u svakom od njih. Upit od dve reči je presek dva spiska. Upit pod navodnicima traži i da mesta budu susedna.</p>
+<p>Spiskovi se čuvaju sabijeno: umesto brojeva stoje razlike između susednih, koje su male. Reči koje su skoro u svakom dokumentu imaju ogromne spiskove, pa se od njih nikad ne kreće. Prvo se uzme najređa.</p>
+<p>Indeks nad kolonom u <a href="baze-podataka.html">bazi podataka</a> služi istoj svrsi: od vrednosti vodi ka redovima u kojima je. Zato pre pisanja sopstvenog treba proveriti da li ga baza već ima.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Podaci koji se menjaju.</b> Brisanje ili umetanje u sredinu niza pomera sva mesta iza, pa indeks prestaje da važi. Tada se umesto mesta čuva stalna oznaka zapisa.</li><li><b>Vrednost koje nema.</b> <code>places[&quot;sir&quot;]</code> prekida program, a <code>get</code> vraća <code>None</code>. Prvi oblik je u redu samo kad se zna da vrednost postoji.</li><li><b>Mali broj mogućih vrednosti.</b> Kad su vrednosti mala slova ili brojevi do nekoliko hiljada, umesto mape je dovoljan niz spiskova.</li><li><b>Isti spisak dvaput.</b> Kad se traži rastojanje između dve pojave <b>iste</b> vrednosti, poređenje spiska sa samim sobom daje 0. Tada se gledaju susedna mesta; vidi <a href="../problems/leetcode_0245_shortest_word_distance_3/index.html#poslednji_pogodak">Shortest Word Distance III</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0244_shortest_word_distance_2/index.html">244. Shortest Word Distance II</a>: Struktura nad spiskom reči koja na mnogo upita vraća najmanje rastojanje dve reči.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="eksponencijalna-pretraga.html">Exponential search</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="or-default.html">or_default</a><a class="tag" href="trie.html">Trie</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":67,"of":156,"prev":{"name":"Interval DP","href":"dp-po-intervalima.html"},"next":{"name":"Iterative deepening","href":"iterativno-produbljivanje.html"}}]);</script>
+</body>
+</html>

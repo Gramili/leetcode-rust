@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Parity</h1><p><b>Parnost.</b> Umesto celog broja pamti se samo da li je paran ili neparan. To je jedan bit, i često je dovoljan za odgovor.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Parnost broja je odgovor na jedno pitanje: da li se može podeliti u parove bez ostatka. Kad zadatak pita „da li sve ima svog para“, „da li je prekidač na kraju uključen“ ili „može li ovo ikako da se izvede“, tačan broj često nije bitan. Dovoljno je znati da li je paran.</p>
+<div class="strip"><div class="step"><span>slovo</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>c</b></span><span class="c "><b>r</b></span></div></div><div class="step"><span>koliko puta</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>parnost</span><div class="cells"><span class="c found"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span></div></div></div>
+<p>Od broja se tako zadrži samo poslednji bit. Manje se pamti, a ponekad se iz parnosti odmah vidi i da rešenje <b>ne postoji</b>.</p></div></section>
+<section><h3>Računanje sa parnostima</h3><div><p>Parnost zbira zavisi samo od parnosti sabiraka. Isto i isto daje parno, različito daje neparno. To je tačno operacija <a href="xor.html">XOR</a> nad jednim bitom:</p>
+<pre><span class="t-kw">for</span> a <span class="t-kw">in</span> <span class="t-num">0</span>..20_u32 {
+    <span class="t-kw">for</span> b <span class="t-kw">in</span> <span class="t-num">0</span>..20_u32 {
+        assert_eq!((a + b) % <span class="t-num">2</span>, (a % <span class="t-num">2</span>) ^ (b % <span class="t-num">2</span>));
+    }
+}</pre>
+<p>Zato brojač nikad ne mora ni da postoji. Dovoljan je bit koji se kod svakog pojavljivanja obrne:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> odd = <span class="t-kw">false</span>;
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">7</span> {
+    odd = !odd;
+}
+assert!(odd); <span class="t-com">// sedam obrtanja: neparno</span></pre></div></section>
+<section><h3>Dvadeset šest parnosti odjednom</h3><div><p>Kad se prati parnost više stvari, svaka dobije svoj bit u <a href="bitmaska.html">maski</a>. XOR sa <code>1 &lt;&lt; k</code> obrne samo bit k, a ostale ne dira:</p>
+<pre><span class="t-com">/// Bit slova je 1 kad se ono javlja neparan broj puta.</span>
+<span class="t-kw">fn</span> odd_letters(word: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    word.bytes().fold(<span class="t-num">0</span>, |odd, letter| odd ^ <span class="t-num">1</span> &lt;&lt; (letter - <span class="t-num">b'a'</span>))
+}
+
+assert_eq!(odd_letters(<span class="t-num">"abab"</span>), <span class="t-num">0</span>);
+assert_eq!(odd_letters(<span class="t-num">"aaab"</span>), 0b11);         <span class="t-com">// a triput, b jednom</span>
+assert_eq!(odd_letters(<span class="t-num">"caaracr"</span>), 0b1);       <span class="t-com">// samo a</span></pre>
+<p>Od slova reči može da se složi <a href="palindrom.html">palindrom</a> tačno kad je u toj maski najviše jedna jedinica. To je izabrano rešenje zadatka <a href="../problems/leetcode_0266_palindrome_permutation/index.html#maska">Palindrome Permutation</a>. Ista maska u <a href="../problems/leetcode_0267_palindrome_permutation_2/index.html#polovina">sledećem zadatku</a> kaže i <b>kada</b> je par potpun: bit se tada vrati na nulu.</p></div></section>
+<section><h3>Parnost dela teksta</h3><div><p>Parnosti se mogu i oduzimati, a oduzimanje je opet XOR. Ako se zna maska za svaki početak reči, maska dela od i do j je XOR dve maske. Radi isto kao <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>:</p>
+<pre><span class="t-kw">let</span> word = <span class="t-num">"xabbay"</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> prefix = vec![0_u32];
+<span class="t-kw">for</span> letter <span class="t-kw">in</span> word.bytes() {
+    <span class="t-kw">let</span> last = prefix[prefix.len() - <span class="t-num">1</span>];
+    prefix.push(last ^ <span class="t-num">1</span> &lt;&lt; (letter - <span class="t-num">b'a'</span>));
+}
+
+<span class="t-com">// Deo „abba“, od mesta 1 do mesta 5: sva slova su u parovima.</span>
+assert_eq!(prefix[<span class="t-num">5</span>] ^ prefix[<span class="t-num">1</span>], <span class="t-num">0</span>);
+<span class="t-com">// Deo „abb“: bez para je samo a.</span>
+assert_eq!(prefix[<span class="t-num">4</span>] ^ prefix[<span class="t-num">1</span>], 0b1);</pre></div></section>
+<section><h3>Parnost kao dokaz da ne može</h3><div><p>Ako svaki dozvoljen potez čuva neku parnost, stanje sa drugom parnošću je nedostižno, ma koliko se poteza napravilo. Ne mora ništa da se pretražuje.</p>
+<p>Primer: na tablu su napisani brojevi, a potez briše dva i upisuje njihovu razliku. Parnost zbira se pri tome ne menja, jer su a + b i a − b iste parnosti. Od brojeva 1 do 10, čiji je zbir 55, zato nikad ne može da ostane nula:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> board: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">10</span>).collect();
+<span class="t-kw">let</span> before = board.iter().sum::&lt;<span class="t-ty">i32</span>&gt;() % <span class="t-num">2</span>;
+<span class="t-kw">while</span> board.len() &gt; <span class="t-num">1</span> {
+    <span class="t-kw">let</span> (a, b) = (board.pop().unwrap(), board.pop().unwrap());
+    board.push((a - b).abs());
+    assert_eq!(board.iter().sum::&lt;<span class="t-ty">i32</span>&gt;() % <span class="t-num">2</span>, before);
+}
+assert_eq!(board[<span class="t-num">0</span>] % <span class="t-num">2</span>, <span class="t-num">1</span>); <span class="t-com">// neparan, dakle nije nula</span></pre>
+<p>Ista vrsta dokaza kod slova glasi: zbir svih pojavljivanja je dužina reči. Kad je dužina parna, neparnih slova ima paran broj. Tačno jedno neparno slovo se tada ne može ni desiti.</p></div></section>
+<section><h3>Bit parnosti kod prenosa podataka</h3><div><p>Uz svaki bajt može da se pošalje još jedan bit, takav da ukupan broj jedinica bude paran. Ako se u prenosu obrne jedan bit, broj postane neparan i greška se primeti:</p>
+<pre><span class="t-kw">let</span> byte = 0b0110_1001_u8;
+<span class="t-kw">let</span> check = byte.count_ones() % <span class="t-num">2</span>; <span class="t-com">// bit koji se šalje uz bajt</span>
+assert_eq!((byte.count_ones() + check) % <span class="t-num">2</span>, <span class="t-num">0</span>);
+
+<span class="t-kw">let</span> damaged = byte ^ 0b0000_1000; <span class="t-com">// jedan bit se pokvario</span>
+assert_eq!((damaged.count_ones() + check) % <span class="t-num">2</span>, <span class="t-num">1</span>); <span class="t-com">// primećeno</span>
+
+<span class="t-kw">let</span> twice = byte ^ 0b0001_1000; <span class="t-com">// pokvarila su se dva</span>
+assert_eq!((twice.count_ones() + check) % <span class="t-num">2</span>, <span class="t-num">0</span>); <span class="t-com">// nije primećeno</span></pre>
+<p>Poslednji red pokazuje i granicu: dve greške se ponište, baš kao dva ista slova.</p></div></section>
+<section><h3>Kada nije dovoljna</h3><div><ul><li><b>Traži se koliko, a ne da li ima para.</b> Parnost ne razlikuje dva od četiri. Za to služi <a href="prebrojavanje.html">prebrojavanje</a>.</li><li><b>„Nijednom“ i „dvaput“ izgledaju isto.</b> Oba su parna. Ako je razlika bitna, treba još jedan bit: da li se uopšte pojavilo.</li><li><b>Grupe nisu parovi, nego trojke.</b> Tada se računa po modulu 3; vidi <a href="modularna-aritmetika.html">Modularna aritmetika</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><p><b>Neparno nije isto što i jednom.</b> Slovo koje se javlja tri puta je neparno, a ima i par. U zadatku sa svim palindromima baš na tome padaju rešenja koja neparno slovo stave samo u sredinu.</p>
+<p><b>Ostatak negativnog broja.</b> U Rustu je <code>-3 % 2</code> jednako −1, a ne 1. Provera <code>x % 2 == 1</code> zato za negativne neparne brojeve ne radi. Ispravno je <code>x % 2 != 0</code>, ili <code>x &amp; 1 == 1</code>:</p>
+<pre>assert_eq!(-<span class="t-num">3</span> % <span class="t-num">2</span>, -<span class="t-num">1</span>);
+assert!(-<span class="t-num">3</span> % <span class="t-num">2</span> != <span class="t-num">0</span>);
+assert_eq!(-<span class="t-num">3</span> &amp; <span class="t-num">1</span>, <span class="t-num">1</span>);</pre>
+<p><b>Odgovor se ne zna pre kraja.</b> Dok ima nepročitanih elemenata, svaki može nekom da bude par. Zbog toga petlja koja prati parnost po pravilu mora da stigne do kraja ulaza.</p></div></section>
+<section><h3>Složenost</h3><div><p>O(n) vremena, jedna laka operacija po elementu. Memorija je jedan bit po vrsti elementa, pa cela engleska azbuka staje u jedan <code>u32</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0266_palindrome_permutation/index.html">266. Palindrome Permutation</a>: Da li se od svih slova reči, u drugom redosledu, može složiti palindrom.</li><li><a href="../problems/leetcode_0267_palindrome_permutation_2/index.html">267. Palindrome Permutation II</a>: Svi različiti palindromi koji se mogu složiti od svih slova reči.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":101,"of":156,"prev":{"name":"Pareto front","href":"pareto-front.html"},"next":{"name":"Pattern buckets","href":"kante-po-obrascu.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital root</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Digital root</h1><p><b>Digitalni koren.</b> Cifra koja ostane kad se cifre broja sabiraju dok ne ostane samo jedna. Zavisi jedino od ostatka pri deljenju sa 9, pa se dobija bez ijednog sabiranja cifara.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Cifre broja se saberu. Ako zbir ima više od jedne cifre, saberu se i njegove, i tako do kraja. Poslednja cifra je digitalni koren.</p>
+<div class="strip"><div class="step"><span>5978, zbir 29</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>9</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>29, zbir 11  </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>11, zbir 2   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>koren        </span><div class="cells"><span class="c found"><b>2</b></span></div></div></div>
+<p>Izgleda kao da se do odgovora mora doći krug po krug. Ne mora: isti broj se dobija jednim ostatkom.</p></div></section>
+<section><h3>Zašto baš devet</h3><div><p>U dekadnom zapisu cifra na mestu stotina vredi sto puta više od same sebe, a na mestu desetica deset puta. Oba ta broja su za jedan veća od broja sastavljenog od samih devetki: 100 = 99 + 1, 10 = 9 + 1. Zato je:</p>
+<div class="scroll"><table><thead><tr><th>Broj</th><th>Deo od devetki</th><th>Zbir cifara</th></tr></thead><tbody><tr><td>352</td><td>3 · 99 + 5 · 9 = 342</td><td>3 + 5 + 2 = 10</td></tr><tr><td>5978</td><td>5 · 999 + 9 · 99 + 7 · 9 = 5949</td><td>5 + 9 + 7 + 8 = 29</td></tr></tbody></table></div>
+<p>Deo od devetki je deljiv sa 9. Kad se umesto broja uzme zbir njegovih cifara, nestane samo taj deo, pa <b>ostatak pri deljenju sa 9 ostaje isti</b>. To važi i za sledeći krug, i za svaki posle njega. Koren je zato cifra sa istim ostatkom kao i polazni broj.</p>
+<pre><span class="t-kw">fn</span> digit_sum(<span class="t-kw">mut</span> n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        sum += n % <span class="t-num">10</span>;
+        n /= <span class="t-num">10</span>;
+    }
+    sum
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">100_000</span> {
+    assert_eq!(digit_sum(n) % <span class="t-num">9</span>, n % <span class="t-num">9</span>);
+}</pre>
+<p>Odatle i školsko pravilo: broj je deljiv sa 9 tačno kad mu je zbir cifara deljiv sa 9. Za 3 važi isto, jer 3 deli 9.</p></div></section>
+<section><h3>Od ostatka do cifre</h3><div><p>Ostataka je devet, od 0 do 8, a cifara deset. Dve cifre, 0 i 9, imaju isti ostatak. Koja od njih je koren?</p>
+<p>Nula ne može da nastane od broja većeg od nule, jer je bar jedna njegova cifra veća od nule, pa je i zbir veći. Znači: koren nule je 0, a koren svakog drugog broja deljivog sa 9 je <b>9</b>.</p>
+<div class="strip"><div class="step"><span>broj    </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>10</b></span><span class="c "><b>11</b></span><span class="c "><b>12</b></span></div></div><div class="step"><span>broj % 9</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c compare"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>koren   </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c found"><b>9</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Uslov za devetku može da se izbegne. Oduzmi 1 pre deljenja, pa ga dodaj posle:</p>
+<pre><span class="t-kw">fn</span> root(n: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-num">1</span> + (n - <span class="t-num">1</span>) % <span class="t-num">9</span>
+}
+
+assert_eq!(root(<span class="t-num">5978</span>), <span class="t-num">2</span>);
+assert_eq!(root(<span class="t-num">18</span>), <span class="t-num">9</span>); <span class="t-com">// 17 % 9 = 8, pa 9</span>
+assert_eq!(root(<span class="t-num">10</span>), <span class="t-num">1</span>);
+assert_eq!(root(<span class="t-num">0</span>), <span class="t-num">0</span>); <span class="t-com">// -1 % 9 je -1</span></pre>
+<p>Isti potez vredi za svaki krug koji se broji <b>od jedinice</b>, na primer mesece: posle dvanaestog dolazi prvi.</p>
+<pre><span class="t-kw">fn</span> month_after(month: <span class="t-ty">u32</span>, steps: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-num">1</span> + (month - <span class="t-num">1</span> + steps) % <span class="t-num">12</span>
+}
+
+assert_eq!(month_after(<span class="t-num">12</span>, <span class="t-num">1</span>), <span class="t-num">1</span>);
+assert_eq!(month_after(<span class="t-num">10</span>, <span class="t-num">2</span>), <span class="t-num">12</span>); <span class="t-com">// (10 + 2) % 12 bi dalo 0</span></pre></div></section>
+<section><h3>Nula i negativan ostatak</h3><div><p>Formula za nulu radi samo zato što ostatak u Rustu zadržava znak deljenika. Tri oblika koja izgledaju isto daju tri različita ishoda:</p>
+<pre><span class="t-com">// % zadržava znak, i rezultat je tačan</span>
+assert_eq!(<span class="t-num">1</span> + (0_i32 - <span class="t-num">1</span>) % <span class="t-num">9</span>, <span class="t-num">0</span>);
+
+<span class="t-com">// rem_euclid nikad nije negativan, pa nula dobija 9</span>
+assert_eq!(<span class="t-num">1</span> + (0_i32 - <span class="t-num">1</span>).rem_euclid(<span class="t-num">9</span>), <span class="t-num">9</span>);
+
+<span class="t-com">// tip bez znaka uopšte ne može da oduzme</span>
+assert_eq!(0_u32.checked_sub(<span class="t-num">1</span>), <span class="t-ty">None</span>);</pre>
+<p>Za tip bez znaka je sigurnije napisati uslov:</p>
+<pre><span class="t-kw">fn</span> root(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">match</span> n {
+        <span class="t-num">0</span> =&gt; <span class="t-num">0</span>,
+        _ =&gt; <span class="t-num">1</span> + (n - <span class="t-num">1</span>) % <span class="t-num">9</span>,
+    }
+}
+
+assert_eq!(root(<span class="t-num">0</span>), <span class="t-num">0</span>);
+assert_eq!(root(<span class="t-ty">u64</span>::<span class="t-ty">MAX</span>), <span class="t-num">6</span>);</pre>
+<p>Razlika između dva ostatka je objašnjena na stranici <a href="div-euclid.html">div_euclid</a>.</p></div></section>
+<section><h3>Kad broj ne staje ni u jedan tip</h3><div><p>Za formulu broj mora da postoji kao vrednost. Kad stiže kao tekst od hiljadu cifara, ili deo po deo, koren se vodi usput. Čim zbir pređe 9, oduzme se 9:</p>
+<pre><span class="t-kw">fn</span> root_of_text(digits: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> root = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> digit <span class="t-kw">in</span> digits.chars().filter_map(|c| c.to_digit(<span class="t-num">10</span>)) {
+        root += digit;
+        <span class="t-kw">if</span> root &gt; <span class="t-num">9</span> {
+            root -= <span class="t-num">9</span>; <span class="t-com">// najviše 9 + 9 = 18, pa je jednom dovoljno</span>
+        }
+    }
+    root
+}
+
+assert_eq!(root_of_text(<span class="t-num">"5978"</span>), <span class="t-num">2</span>);
+assert_eq!(root_of_text(&amp;<span class="t-num">"7"</span>.repeat(<span class="t-num">1_000</span>)), <span class="t-num">7</span>);</pre>
+<p>Oduzimanje devetke je isto što i sabiranje cifara: broj 10 + c ima zbir cifara 1 + c. Cifra 9 zato ne menja ništa, i sme da se preskoči, osim kad je do tada zbir nula.</p>
+<p>Oba oblika, i formula i jedan prolaz, prikazani su u zadatku <a href="../problems/leetcode_0258_add_digits/index.html#formula">Add Digits</a>.</p></div></section>
+<section><h3>Provera računa</h3><div><p>Ostaci smeju da se sabiraju i množe umesto samih brojeva (<a href="modularna-aritmetika.html">modularna aritmetika</a>). Zato se sabiranje i množenje mogu proveriti na jednocifrenim brojevima. Taj postupak se zove izbacivanje devetki.</p>
+<pre><span class="t-kw">fn</span> root(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">0</span> { <span class="t-num">0</span> } <span class="t-kw">else</span> { <span class="t-num">1</span> + (n - <span class="t-num">1</span>) % <span class="t-num">9</span> }
+}
+<span class="t-com">/// Da li je a · b = c možda tačno?</span>
+<span class="t-kw">fn</span> plausible(a: <span class="t-ty">u64</span>, b: <span class="t-ty">u64</span>, c: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">bool</span> {
+    root(root(a) * root(b)) == root(c)
+}
+
+assert_eq!(<span class="t-num">38</span> * <span class="t-num">47</span>, <span class="t-num">1786</span>);
+assert!(plausible(<span class="t-num">38</span>, <span class="t-num">47</span>, <span class="t-num">1786</span>));
+assert!(!plausible(<span class="t-num">38</span>, <span class="t-num">47</span>, <span class="t-num">1796</span>)); <span class="t-com">// jedna pogrešna cifra se vidi</span>
+assert!(plausible(<span class="t-num">38</span>, <span class="t-num">47</span>, <span class="t-num">1768</span>)); <span class="t-com">// zamenjene cifre se ne vide</span></pre>
+<p>Neslaganje sigurno znači grešku. Slaganje ne znači da je račun tačan: zbir cifara je isti kad cifre zamene mesta, a i kad se umesto 0 napiše 9.</p>
+<p>Baš zamena susednih cifara je česta greška pri kucanju. Zato kontrolne cifre u stvarnim brojevima, kao što su brojevi računa i knjiga, ne koriste običan zbir, nego različite težine po mestima ili drugi delilac.</p></div></section>
+<section><h3>Druge osnove</h3><div><p>U osnovi b mesto vredi stepen broja b, a on je za jedan veći od umnoška broja b − 1. Ulogu devetke zato igra b − 1. Za zapis sa šesnaest cifara je to 15, a za osmični 7.</p>
+<pre><span class="t-kw">fn</span> root_in_base(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>, base: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">while</span> n &gt;= base {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+        <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+            sum += n % base;
+            n /= base;
+        }
+        n = sum;
+    }
+    n
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">10_000</span> {
+    assert_eq!(root_in_base(n, <span class="t-num">16</span>), <span class="t-num">1</span> + (n - <span class="t-num">1</span>) % <span class="t-num">15</span>);
+    assert_eq!(root_in_base(n, <span class="t-num">8</span>), <span class="t-num">1</span> + (n - <span class="t-num">1</span>) % <span class="t-num">7</span>);
+}</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Pravilo nije običan zbir.</b> Za kvadrate cifara veza sa ostatkom nestaje, i brojevi umeju da se vrte ukrug. Tako je u zadatku <a href="../problems/leetcode_0202_happy_number/index.html#zadatak">Happy Number</a>.</li><li><b>Treba sam zbir cifara, ili broj krugova.</b> Ostatak govori samo gde se stiže. Brojevi 2 i 1.999.999.982 imaju isti koren, a sasvim različite zbirove.</li><li><b>Treba razlikovati brojeve.</b> Korena ima samo devet, i nula, pa je kao sažetak podatka beskoristan.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>n % 9</code> umesto korena.</b> Greši samo za umnoške broja 9, pa prolazi većinu primera.</li><li><b>Granica pri oduzimanju.</b> Uslov je <code>&gt; 9</code>, a ne <code>&gt;= 9</code>. Inače 9 postaje 0.</li><li><b>Nula sa tipom bez znaka.</b> <code>n - 1</code> tada prekida program u razvojnoj verziji.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Formula je <b>O(1)</b>. Prolaz kroz cifre je <b>O(log n)</b>, koliko broj ima cifara. Simulacija je takođe O(log n): posle prvog kruga ostane broj od najviše dve ili tri cifre za sve što staje u 64 bita. Izmerene razlike su u <a href="../problems/leetcode_0258_add_digits/index.html#poredjenje">poređenju</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0258_add_digits/index.html">258. Add Digits</a>: Sabiraj cifre broja dok ne ostane jedna; može i bez ijedne petlje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="div-euclid.html">div_euclid</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="simulacija.html">Simulation</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":36,"of":156,"prev":{"name":"Difference from minimum","href":"razlika-od-minimuma.html"},"next":{"name":"Digit by digit","href":"cifra-po-cifra.html"}}]);</script>
+</body>
+</html>

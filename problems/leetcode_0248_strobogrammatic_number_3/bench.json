@@ -1,0 +1,24 @@
+{
+  "wide": [
+    {"n": 1, "brute_force": 53.3, "generate": 92.5, "digit_dp": 54.5},
+    {"n": 2, "brute_force": 203.3, "generate": 146.1, "digit_dp": 58.8},
+    {"n": 3, "brute_force": 1982.6, "generate": 306.4, "digit_dp": 61.5},
+    {"n": 4, "brute_force": 21744.6, "generate": 553.4, "digit_dp": 63.5},
+    {"n": 6, "brute_force": 2551805.0, "generate": 2314.2, "digit_dp": 65.8},
+    {"n": 8, "brute_force": null, "generate": 10919.8, "digit_dp": 67.8},
+    {"n": 10, "brute_force": null, "generate": 52336.3, "digit_dp": 67.4},
+    {"n": 12, "brute_force": null, "generate": 261080.1, "digit_dp": 68.0},
+    {"n": 15, "brute_force": null, "generate": 3569552.5, "digit_dp": 69.6}
+  ],
+  "narrow": [
+    {"n": 1, "brute_force": 53.5, "generate": 93.3, "digit_dp": 51.2},
+    {"n": 2, "brute_force": 129.2, "generate": 93.1, "digit_dp": 53.6},
+    {"n": 3, "brute_force": 217.0, "generate": 209.2, "digit_dp": 57.4},
+    {"n": 4, "brute_force": 238.7, "generate": 324.0, "digit_dp": 59.4},
+    {"n": 6, "brute_force": 254.1, "generate": 1375.9, "digit_dp": 62.5},
+    {"n": 8, "brute_force": 262.3, "generate": 6649.4, "digit_dp": 65.7},
+    {"n": 10, "brute_force": 265.1, "generate": 29839.5, "digit_dp": 65.0},
+    {"n": 12, "brute_force": 272.3, "generate": 149934.3, "digit_dp": 66.8},
+    {"n": 15, "brute_force": 283.0, "generate": 2538885.5, "digit_dp": 69.6}
+  ]
+}

@@ -1,0 +1,27 @@
+---
+title: Najbliži zapis iz drugog spiska, po vremenu ili mestu
+when: Dva uređena spiska (dnevnik grešaka i izmene podešavanja, uplate i računi, merenja dva senzora) treba spojiti tako da svaki zapis iz prvog dobije najbliži ili poslednji raniji iz drugog, a vremena nisu ista.
+signals: najbliži po vremenu, najbliži događaj, poslednji pre, šta se desilo pre greške, važeća vrednost u trenutku, kurs na dan, poslednje poznato stanje, uparivanje po vremenu, spajanje merenja dva senzora, vremena se ne poklapaju, dve reči blizu u tekstu, rastojanje reči, asof join, as-of, nearest timestamp, closest event, last known value, match by time, tolerance join, align time series, word distance, proximity
+code: nearest_event
+problems: 0243, 0244, 0245
+---
+**Prvo proveri**
+- Jesu li podaci u bazi? Tamo je to upit po indeksu: za svaki događaj `ORDER BY vreme DESC LIMIT 1` uz `vreme <= događaj` (u PostgreSQL-u kroz `LATERAL`). Neke baze za to imaju poseban `ASOF JOIN`.
+- Poklapaju li se vremena tačno? Tada je to obično uparivanje: kartica `uparivanje-po-kljucu`.
+- Jesu li oba spiska uređena, i po istom satu? Dva računara imaju različit sat, pa razlika od nekoliko sekundi ume da obrne redosled uzroka i posledice.
+
+**Uzmi**
+- šta je važilo u tom trenutku (podešavanje, kurs, poslednja izmena pre greške): `last_before`. Zapis iz istog trenutka se računa.
+- najbliže merenje, svejedno pre ili posle: `nearest`. Kod jednake udaljenosti uzima raniji.
+
+Obe vraćaju mesto zapisa, a ne samo udaljenost, i traže najveću dozvoljenu udaljenost. Kroz drugi spisak se ide skokovima i nikad se ne vraća, pa isti kod radi i kad je on približno iste dužine i kad je hiljadama puta duži.
+
+**Drugačije ako**
+- spiskovi su uvek slične dužine: dva pokazivača, korak po korak (zadatak 244), su prostija i ne sporija.
+- događaji stižu uživo, već po redu: ne čuvaj spisak, pamti samo poslednji viđen od svake vrste (zadatak 243). To daje poslednji raniji; za najbliži se čeka i prvi sledeći.
+- traži se najbliži par iste vrste (dve iste greške najbliže jedna drugoj): dovoljno je poređenje suseda u jednom uređenom spisku (zadatak 245).
+- zapisi pripadaju različitim kupcima ili uređajima: prvo podela po ključu (kartica `grupisanje`), pa ovo u svakoj grupi.
+- jedan zapis sme da bude upotrebljen samo jednom (jedna uplata, jedan račun): ovo to ne obećava, dva događaja mogu da dobiju isti zapis. To je dodela jedan na jedan i traži drugi postupak.
+- jedno pitanje, a ne ceo spisak: kartica `opseg-u-uredjenom`, i pogledaj zapis sa obe strane granice.
+
+**Zamka:** posle polovljenja najbliži nije uvek onaj na granici, nego i njegov levi sused; ko pogleda samo desnog, dobije odgovor koji izgleda ispravno i ponekad je pogrešan. Bez najveće dozvoljene udaljenosti svaki događaj nešto dobije, pa se greška od danas veže za izmenu od prošle godine. Isti spisak na obe strane daje udaljenost nula, jer svaki zapis nađe samog sebe.

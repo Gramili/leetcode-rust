@@ -1,0 +1,26 @@
+{
+  "short": [
+    {"n": 3, "all_pairs": 342.6, "finish_order": 316.6, "kahn": 201.5},
+    {"n": 10, "all_pairs": 965.6, "finish_order": 568.8, "kahn": 448.0},
+    {"n": 30, "all_pairs": 2668.3, "finish_order": 1134.3, "kahn": 1093.4},
+    {"n": 100, "all_pairs": 16132.4, "finish_order": 2801.8, "kahn": 2974.1}
+  ],
+  "long": [
+    {"n": 3, "all_pairs": 497.3, "finish_order": 410.8, "kahn": 290.5},
+    {"n": 10, "all_pairs": 1212.5, "finish_order": 795.3, "kahn": 632.1},
+    {"n": 30, "all_pairs": 3228.5, "finish_order": 1776.7, "kahn": 1670.3},
+    {"n": 100, "all_pairs": 18157.0, "finish_order": 4856.3, "kahn": 4960.9}
+  ],
+  "shared": [
+    {"n": 3, "all_pairs": 684.0, "finish_order": 558.6, "kahn": 427.9},
+    {"n": 10, "all_pairs": 3965.4, "finish_order": 1298.5, "kahn": 1196.6},
+    {"n": 30, "all_pairs": 27969.4, "finish_order": 3345.9, "kahn": 3455.2},
+    {"n": 100, "all_pairs": 297844.9, "finish_order": 10185.4, "kahn": 10891.0}
+  ],
+  "broken": [
+    {"n": 3, "all_pairs": 332.5, "finish_order": 305.2, "kahn": 202.3},
+    {"n": 10, "all_pairs": 911.0, "finish_order": 474.0, "kahn": 392.7},
+    {"n": 30, "all_pairs": 2175.4, "finish_order": 878.6, "kahn": 887.8},
+    {"n": 100, "all_pairs": 15339.2, "finish_order": 2590.4, "kahn": 2651.8}
+  ]
+}

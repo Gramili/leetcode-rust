@@ -1,7 +1,7 @@
 ---
 title: XOR
 summary: Isključivo ili: bit je 1 kad su dva bita različita. Broj sam sa sobom daje nulu, pa se parovi poništavaju.
-related: operacije-nad-bitovima, bitmaska, pomeranje-bitova, brojanje-bitova-po-mestu, konacni-automat, grejov-kod, fold
+related: operacije-nad-bitovima, bitmaska, pomeranje-bitova, brojanje-bitova-po-mestu, konacni-automat, grejov-kod, fold, wrapping-neg, parnost
 ---
 ## Čemu služi
 
@@ -50,7 +50,16 @@ assert_eq!(nums.iter().fold(0, |acc, &x| acc ^ x), 7);
 
 **Zašto je tačno, bit po bit.** Uzmi jedno mesto, na primer bit 3. Bit 3 rezultata je 1 tačno kad je broj jedinica na tom mestu, u celom nizu, **neparan**. Svaki par donosi na to mesto 0 ili 2 jedinice, dakle paran broj. Neparnost zato zavisi samo od usamljenog broja. To važi za svako mesto, pa se rezultat i usamljen broj slažu u svim bitovima.
 
-Drugim rečima: XOR je sabiranje bez prenosa, sabiranje po modulu 2 na svakom mestu posebno. Kad se brojevi ponavljaju triput, isti postupak se radi po modulu 3; vidi [Brojanje bitova po mestu](pojam:brojanje-bitova-po-mestu).
+Drugim rečima: XOR je sabiranje bez prenosa, sabiranje po modulu 2 na svakom mestu posebno. Kad se brojevi ponavljaju triput, isti postupak se radi po modulu 3; vidi [Brojanje bitova po mestu](pojam:brojanje-bitova-po-mestu). Šta se sve može zaključiti samo iz parnog i neparnog, opisuje stranica [Parity](pojam:parnost).
+
+Parovi ne moraju da postoje u ulazu, mogu i da se naprave. Kad iz brojeva od 0 do n nedostaje jedan, uz svaki broj se u XOR doda i njegovo mesto. Tada je bez para samo onaj koji nedostaje: [Missing Number](problem:0268#xor).
+
+```rust
+let nums = [3, 0, 5, 1, 6, 2];
+let n = nums.len() as i32; // broj n nema svoje mesto, pa se dodaje
+let acc = nums.iter().zip(0..).fold(n, |acc, (&x, i)| acc ^ i ^ x);
+assert_eq!(acc, 4);
+```
 
 ## Obrtanje odabranih bitova
 
@@ -80,10 +89,26 @@ Najviša jedinica je prvo mesto razlike gledano **sleva**. Iznad nje je početak
 
 Susedni brojevi u [Grejovom kodu](pojam:grejov-kod) se razlikuju u jednom bitu, a nalaze se baš ovako: `i ^ (i >> 1)`.
 
+## Dva usamljena broja
+
+Kad par nemaju dva broja, XOR celog niza je njihova razlika `a ^ b`. Bilo koja njena jedinica deli niz na dve strane: članovi para su uvek na istoj, a dva tražena broja na različitim. Na jednoj strani zato ostaje samo jedan od njih, a drugi se dobija iz razlike:
+
+```rust
+let nums = [1, 2, 1, 3, 2, 5];
+let diff = nums.iter().fold(0_i32, |acc, &x| acc ^ x);
+assert_eq!(diff, 3 ^ 5);
+
+let bit = diff & diff.wrapping_neg(); // najniža jedinica razlike
+let a = nums.iter().filter(|&&x| x & bit != 0).fold(0, |acc, &x| acc ^ x);
+assert_eq!((a, diff ^ a), (3, 5));
+```
+
+Korak po korak: [Single Number III](problem:0260#podela). Zašto stoji [wrapping_neg](pojam:wrapping-neg), a ne običan minus, piše na njegovoj stranici.
+
 ## Kada ne pomaže
 
 - **Broj se javlja triput.** Neparan broj ponavljanja se ne poništava. Tri jednaka broja daju taj broj, pa XOR celog niza meša usamljen broj sa svim trojkama.
-- **Dva usamljena broja.** Rezultat je njihov XOR, a ne jedan od njih. Treba još jedan korak: podeliti niz po bitu u kom se razlikuju.
+- **Dva usamljena broja.** Rezultat je njihov XOR, a ne jedan od njih. Treba još jedan korak: podeliti niz po bitu u kom se razlikuju. Vidi ispod.
 - **Stavke nisu brojevi.** Za tekst ili zapise treba skup ili mapa.
 
 ## Zamke

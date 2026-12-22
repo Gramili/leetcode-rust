@@ -1,7 +1,7 @@
 ---
 title: div_euclid
 summary: Celobrojno deljenje koje sa pozitivnim deliocem uvek zaokružuje naniže, i za negativne brojeve. Par mu je rem_euclid, ostatak koji nikad nije negativan.
-related: kante-po-vrednosti, matematika, abs-diff, ciklus-i-korak, try-from
+related: modularna-aritmetika, digitalni-koren, kante-po-vrednosti, matematika, abs-diff, ciklus-i-korak, try-from
 docs: i32::div_euclid | https://doc.rust-lang.org/std/primitive.i32.html#method.div_euclid
 docs: i32::rem_euclid | https://doc.rust-lang.org/std/primitive.i32.html#method.rem_euclid
 docs: Aritmetički operatori | https://doc.rust-lang.org/reference/expressions/operator-expr.html#arithmetic-and-logical-binary-operators
@@ -83,6 +83,15 @@ assert_eq!(7_i32.div_euclid(-4), -1);
 assert_eq!(-7_i32.div_euclid(4), -1); // minus se primeni na kraju
 assert_eq!((-7_i32).div_euclid(4), -2);
 assert_eq!(i32::MIN.checked_div_euclid(-1), None);
+```
+
+## Kada je baš negativan ostatak potreban
+
+U zadatku [Add Digits](problem:0258#formula) je odgovor `1 + (num - 1) % 9`. Za nulu to daje 1 + (−1) = 0, i tačno je samo zato što `%` zadržava znak. Sa `rem_euclid` bi ispalo 1 + 8 = 9.
+
+```rust
+assert_eq!(1 + (0_i32 - 1) % 9, 0);
+assert_eq!(1 + (0_i32 - 1).rem_euclid(9), 9);
 ```
 
 ## Kada ne treba

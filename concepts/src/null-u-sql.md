@@ -82,7 +82,7 @@ Zadaci 176 i 177 traže baš drugi oblik. Scena [Druga plata po visini nije drug
 ## Zamke
 
 - **Uslov u `WHERE` posle `LEFT JOIN`.** `WHERE a.state = 'Srbija'` izbacuje upravo redove koje je `LEFT` sačuvao. Uslov treba da stoji u `ON`. U sceni [LEFT JOIN](problem:0175#spoj) se vidi koji red tako nestane.
-- **`NOT IN` sa spiskom u kom je `NULL`.** `3 NOT IN (1, NULL)` znači „3 nije 1 **i** 3 nije nepoznato“. Drugi deo je nepoznat, pa je ceo izraz nepoznat, i upit ne vraća **nijedan** red. Na to se nailazi u [zadatku 183](problem:0183#ne_u_listi); `NOT EXISTS` tu zamku nema, a `NOT IN` je se reši uslovom `WHERE kolona IS NOT NULL` u podupitu.
+- **`NOT IN` sa spiskom u kom je `NULL`.** `3 NOT IN (1, NULL)` znači „3 nije 1 **i** 3 nije nepoznato“. Drugi deo je nepoznat, pa je ceo izraz nepoznat, i upit ne vraća **nijedan** red. Na to se nailazi u [zadatku 183](problem:0183#ne_u_listi); `NOT EXISTS` tu zamku nema, a `NOT IN` je se reši uslovom `WHERE kolona IS NOT NULL` u podupitu. Kad je kolona u podupitu ključ, kao `users_id` u [zadatku 262](problem:0262#spisak), `NULL` ne može da se pojavi i `NOT IN` je bezbedan.
 - **Suprotno pitanje.** „Ko zarađuje više od šefa“ i `NOT` od istog uslova zajedno ne daju sve zaposlene: direktor, koji šefa nema, nije ni u jednom spisku. Vidi se u sceni [Podupit po redu](problem:0181#podupit).
 - **Brojanje.** `COUNT(*)` broji redove, a `COUNT(city)` samo one u kojima je `city` poznat. Razlika između ta dva je broj redova sa `NULL`.
 - **Računanje.** `5 + NULL` je `NULL`. Jedno nepoznato polje pokvari ceo zbir u izrazu `a + b`, dok ga agregat `SUM(a)` preskoči.

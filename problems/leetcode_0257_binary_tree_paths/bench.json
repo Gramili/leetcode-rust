@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 3, "text_copies": 305.4, "join_values": 293.3, "shared_text": 248.7, "length_stack": 281.7, "write_macro": 292.4},
+    {"n": 10, "text_copies": 1323.4, "join_values": 1096.7, "shared_text": 782.1, "length_stack": 884.2, "write_macro": 927.5},
+    {"n": 30, "text_copies": 5392.6, "join_values": 4657.2, "shared_text": 2596.4, "length_stack": 2742.1, "write_macro": 2874.0},
+    {"n": 100, "text_copies": 17019.3, "join_values": 18923.1, "shared_text": 7931.8, "length_stack": 8148.9, "write_macro": 9055.1}
+  ],
+  "balanced": [
+    {"n": 3, "text_copies": 295.8, "join_values": 386.5, "shared_text": 284.8, "length_stack": 363.3, "write_macro": 374.6},
+    {"n": 10, "text_copies": 1288.8, "join_values": 1196.0, "shared_text": 817.7, "length_stack": 872.7, "write_macro": 910.0},
+    {"n": 30, "text_copies": 4494.0, "join_values": 4715.7, "shared_text": 2600.3, "length_stack": 2666.7, "write_macro": 2803.4},
+    {"n": 100, "text_copies": 16389.7, "join_values": 15069.6, "shared_text": 7536.9, "length_stack": 7597.5, "write_macro": 9081.7}
+  ],
+  "chain": [
+    {"n": 3, "text_copies": 338.7, "join_values": 281.3, "shared_text": 303.1, "length_stack": 324.8, "write_macro": 320.2},
+    {"n": 10, "text_copies": 1455.4, "join_values": 789.2, "shared_text": 738.3, "length_stack": 788.5, "write_macro": 892.5},
+    {"n": 30, "text_copies": 5470.3, "join_values": 2204.1, "shared_text": 1974.3, "length_stack": 1969.6, "write_macro": 2355.8},
+    {"n": 100, "text_copies": 19603.2, "join_values": 7630.4, "shared_text": 4782.9, "length_stack": 4637.9, "write_macro": 5633.6}
+  ]
+}

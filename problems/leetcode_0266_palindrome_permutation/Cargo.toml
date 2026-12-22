@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0266_palindrome_permutation"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

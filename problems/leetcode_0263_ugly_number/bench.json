@@ -1,0 +1,26 @@
+{
+  "ugly": [
+    {"n": 5, "factorize": 56.36, "divide_out": 12.11, "one_remainder": 17.56, "shift_loop": 15.11, "only_divide": 13.91},
+    {"n": 10, "factorize": 98.24, "divide_out": 16.30, "one_remainder": 16.46, "shift_loop": 20.30, "only_divide": 14.15},
+    {"n": 15, "factorize": 135.90, "divide_out": 21.27, "one_remainder": 15.62, "shift_loop": 25.15, "only_divide": 13.84},
+    {"n": 20, "factorize": 174.86, "divide_out": 27.23, "one_remainder": 15.29, "shift_loop": 29.72, "only_divide": 14.06},
+    {"n": 25, "factorize": 213.84, "divide_out": 31.81, "one_remainder": 14.93, "shift_loop": 33.64, "only_divide": 13.53},
+    {"n": 31, "factorize": 262.87, "divide_out": 35.33, "one_remainder": 14.51, "shift_loop": 38.88, "only_divide": 14.33}
+  ],
+  "random": [
+    {"n": 5, "factorize": 49.54, "divide_out": 12.54, "one_remainder": 12.10, "shift_loop": 10.65, "only_divide": 14.34},
+    {"n": 10, "factorize": 95.70, "divide_out": 14.42, "one_remainder": 12.69, "shift_loop": 10.05, "only_divide": 14.16},
+    {"n": 15, "factorize": 235.30, "divide_out": 14.48, "one_remainder": 12.46, "shift_loop": 10.02, "only_divide": 13.70},
+    {"n": 20, "factorize": 811.07, "divide_out": 14.35, "one_remainder": 12.38, "shift_loop": 10.03, "only_divide": 13.50},
+    {"n": 25, "factorize": 3352.45, "divide_out": 14.29, "one_remainder": 12.21, "shift_loop": 9.89, "only_divide": 13.13},
+    {"n": 31, "factorize": 19014.94, "divide_out": 14.28, "one_remainder": 11.88, "shift_loop": 9.99, "only_divide": 12.69}
+  ],
+  "prime": [
+    {"n": 5, "factorize": 29.88, "divide_out": 4.03, "one_remainder": 4.21, "shift_loop": 3.89, "only_divide": 14.46},
+    {"n": 10, "factorize": 117.23, "divide_out": 4.01, "one_remainder": 4.22, "shift_loop": 3.91, "only_divide": 14.11},
+    {"n": 15, "factorize": 641.88, "divide_out": 4.11, "one_remainder": 4.21, "shift_loop": 3.93, "only_divide": 13.68},
+    {"n": 20, "factorize": 3349.77, "divide_out": 4.00, "one_remainder": 4.19, "shift_loop": 3.87, "only_divide": 13.30},
+    {"n": 25, "factorize": 18731.04, "divide_out": 4.02, "one_remainder": 4.20, "shift_loop": 3.88, "only_divide": 13.07},
+    {"n": 31, "factorize": 149081.17, "divide_out": 4.05, "one_remainder": 4.19, "shift_loop": 3.89, "only_divide": 12.50}
+  ]
+}

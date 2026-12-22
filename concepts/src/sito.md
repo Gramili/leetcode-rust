@@ -2,7 +2,7 @@
 title: Sieve
 serbian: Sito
 summary: Umesto da se svaki broj ispituje, redom se precrtavaju umnošci prostih brojeva. Ono što ostane neprecrtano je prosto.
-related: gruba-sila, step-by, direktno-adresiranje, matematika, najveci-zajednicki-delilac, fill, vec
+related: gruba-sila, step-by, direktno-adresiranje, matematika, najveci-zajednicki-delilac, fill, vec, probno-deljenje
 ---
 ## Čemu služi
 
@@ -206,7 +206,7 @@ Ovde se umnošci obilaze za svaki broj, a ne samo za proste, pa je posla n/1 + n
 
 ## Kada ne pomaže
 
-- **Jedan broj.** Deljenje do korena traži √n koraka i nimalo memorije, a sito n. Za brojeve od dvadeset cifara ni to nije dovoljno, i koriste se posebni testovi prostosti iz biblioteka.
+- **Jedan broj.** [Probno deljenje](pojam:probno-deljenje) do korena traži √n koraka i nimalo memorije, a sito n. Za brojeve od dvadeset cifara ni to nije dovoljno, i koriste se posebni testovi prostosti iz biblioteka.
 - **Granica nije poznata unapred.** Sito mora da zna dokle ide. Može da se produžava blok po blok, ili da se granica udvostruči i sve uradi ponovo.
 - **Traži se „k-ti prost broj“.** Prvo treba proceniti granicu ispod koje ih ima bar k.
 

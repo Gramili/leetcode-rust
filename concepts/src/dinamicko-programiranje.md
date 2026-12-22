@@ -2,7 +2,7 @@
 title: Dynamic programming
 serbian: Dinamičko programiranje
 summary: Veliki zadatak se rešava iz odgovora na manje, a svaki manji se računa samo jednom.
-related: memoizacija, rekurzija, matrica, gruba-sila, pohlepni-izbor, katalanovi-brojevi, problem-ranca, prefiksni-maksimumi, pretraga-u-sirinu, kadaneov-algoritam, jedan-red-tabele, kretanje-po-mrezi, fibonacijevi-brojevi, stepenovanje-matrice, rastojanje-izmene, majersov-postupak, dp-po-intervalima, dp-sa-stanjima, dp-nad-prefiksima
+related: memoizacija, rekurzija, matrica, gruba-sila, pohlepni-izbor, katalanovi-brojevi, problem-ranca, prefiksni-maksimumi, pretraga-u-sirinu, kadaneov-algoritam, jedan-red-tabele, kretanje-po-mrezi, fibonacijevi-brojevi, stepenovanje-matrice, rastojanje-izmene, majersov-postupak, dp-po-intervalima, dp-sa-stanjima, dp-nad-prefiksima, cifarski-dp
 ---
 ## Ideja
 

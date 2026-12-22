@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0250_count_univalue_subtrees"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

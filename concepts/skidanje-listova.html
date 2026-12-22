@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf peeling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Leaf peeling</h1><p><b>Skidanje listova.</b> Iz neusmerenog grafa se skida čvor po čvor koji ima samo jednu vezu. Stablo tako nestane celo, a ono što ostane sadrži krug.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>U neusmerenom <a href="graf.html">grafu</a> je <b>list</b> čvor sa tačno jednom vezom. On ne može da bude deo kruga, jer se u krugu u svaki čvor uđe jednom vezom, a izađe drugom. Zato sme da se skine, zajedno sa svojom vezom, i pitanje o krugu ostaje isto.</p>
+<p>Kad se list skine, njegovom susedu je jedna veza manje. Možda je sad i on list. Postupak se ponavlja dok listova ima.</p>
+<p>Za graf sa vezama 0–1, 1–2, 2–3, 3–1, gde su 1, 2 i 3 u krugu:</p>
+<div class="strip"><div class="step"><span>broj veza na početku</span><div class="cells"><span class="c active"><b>1</b><small>0</small></span><span class="c "><b>3</b><small>1</small></span><span class="c "><b>2</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span></div></div><div class="step"><span>skinut 0            </span><div class="cells"><span class="c dim"><b>0</b><small>0</small></span><span class="c compare"><b>2</b><small>1</small></span><span class="c "><b>2</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span></div></div></div>
+<p>Gore je broj veza, a ispod broj čvora. Posle prvog koraka više nijedan čvor nema samo jednu vezu, pa se staje. Preostale tri veze su krug.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p><b>Krug ostaje.</b> Svaki njegov član ima u krugu dva suseda. Da bi se neko od njih skinuo, morao bi prvo da ostane sa jednom vezom, a to može tek pošto se skine njegov sused iz kruga. Pošto to važi za svakog člana, niko ne može da bude prvi.</p>
+<p><b>Bez kruga ne ostane ništa.</b> Kreni od bilo kog čvora sa vezom i idi dalje, nikad odmah nazad istom vezom. Kad kruga nema, nijedan čvor se ne ponovi, a čvorova je konačno mnogo, pa se put završi. Završava se u čvoru iz kog nema druge veze, dakle u listu. Dok god ima veza, ima i lista.</p></div></section>
+<section><h3>Veza sa Kanovim algoritmom</h3><div><p><a href="kanov-algoritam.html">Kanov algoritam</a> radi isto to na usmerenom grafu: skida čvor u koji ne ulazi nijedna strelica. Razlika je samo u broju koji se gleda.</p>
+<div class="scroll"><table><thead><tr><th></th><th>usmeren graf</th><th>neusmeren graf</th></tr></thead><tbody><tr><td>skida se kad je broj</td><td>0 strelica koje ulaze</td><td>1 veza</td></tr><tr><td>red skidanja znači</td><td>redosled poslova</td><td>od ivice ka sredini</td></tr><tr><td>ostatak</td><td>krug i sve iza njega</td><td>krugovi i putevi između njih</td></tr></tbody></table></div></div></section>
+<section><h3>Bez spiska suseda</h3><div><p>Skidanje lista traži samo jedan podatak o susedima: ko je onaj poslednji. Za to ne treba spisak. Dovoljan je <a href="xor.html">XOR</a> brojeva svih suseda. Skinuti sused se izbaci tako što se njegov broj još jednom primeni, a kad ostane jedan, XOR je baš njegov broj.</p>
+<pre><span class="t-com">/// Koliko veza ostane kad se skinu svi listovi. Nula znači da kruga nema.</span>
+<span class="t-kw">fn</span> left_after_peeling(n: <span class="t-ty">usize</span>, edges: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> nodes = vec![(<span class="t-num">0</span>, <span class="t-num">0</span>); n]; <span class="t-com">// broj veza, XOR suseda</span>
+    <span class="t-kw">for</span> &amp;(a, b) <span class="t-kw">in</span> edges {
+        <span class="t-kw">for</span> (here, there) <span class="t-kw">in</span> [(a, b), (b, a)] {
+            nodes[here].<span class="t-num">0</span> += <span class="t-num">1</span>;
+            nodes[here].<span class="t-num">1</span> ^= there;
+        }
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left = edges.len();
+    <span class="t-kw">for</span> start <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> leaf = start;
+        <span class="t-kw">while</span> <span class="t-kw">let</span> (<span class="t-num">1</span>, next) = nodes[leaf] {
+            nodes[leaf].<span class="t-num">0</span> = <span class="t-num">0</span>;
+            nodes[next].<span class="t-num">0</span> -= <span class="t-num">1</span>;
+            nodes[next].<span class="t-num">1</span> ^= leaf;
+            left -= <span class="t-num">1</span>;
+            leaf = next; <span class="t-com">// samo je on mogao da postane list</span>
+        }
+    }
+    left
+}
+
+assert_eq!(left_after_peeling(<span class="t-num">4</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>)]), <span class="t-num">0</span>);
+assert_eq!(left_after_peeling(<span class="t-num">4</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>)]), <span class="t-num">3</span>);</pre>
+<p>Ni red čekanja ne treba. Skidanje menja samo jednog suseda, pa novi list može da bude jedino on, i petlja odmah nastavlja od njega. Korak po korak je to prikazano u zadatku <a href="../problems/leetcode_0261_graph_valid_tree/index.html#listovi">Graph Valid Tree</a>.</p></div></section>
+<section><h3>Šta još daje</h3><div><ul><li><b>Sredina stabla.</b> Kad se listovi skidaju u krugovima, svi trenutni odjednom, poslednji preostali čvor (ili dva) je sredina najdužeg puta. Otuda se do svih ostalih stiže u najmanje koraka. Za to redosled jeste važan, pa je potreban red ili dva spiska.</li><li><b>Obrada od dece ka roditeljima.</b> Svaki čvor se skine tek pošto su skinuti svi iza njega. Zato se pri skidanju u suseda može preneti zbir ili najveća vrednost, bez rekurzije i bez biranja korena.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Treba reći koja veza je zatvorila krug.</b> Skidanje pokaže samo sve što je ostalo. <a href="disjunktni-skupovi.html">Union-Find</a> javlja baš onu vezu koja je bila suvišna.</li><li><b>Treba proveriti povezanost.</b> Dva odvojena stabla se takođe skinu do kraja. Uz skidanje mora da ide i broj veza: graf bez kruga je povezan tačno kad ih ima n − 1.</li><li><b>Graf je usmeren.</b> Tu jedna veza ne znači isto; uzmi Kanov algoritam.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Poslednja veza ima list na oba kraja.</b> Kad se jedan skine, drugi padne na nulu, a ne na jedan. Broj skinutih čvorova je zato za jedan manji od veličine stabla. Broji veze, a ne čvorove.</li><li><b>Skinutom listu broj veza mora na nulu.</b> Inače se skine još jednom.</li><li><b>Ono što ostane nije samo krug.</b> Put koji spaja dva kruga takođe ostaje, jer mu krajevi nikad ne postanu listovi.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Vreme O(n + e): svaka veza se jednom upiše i najviše jednom skine. Memorija O(n) sa XOR-om, a O(n + e) kad se čuva spisak suseda.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0261_graph_valid_tree/index.html">261. Graph Valid Tree</a>: Da li n čvorova i spisak neusmerenih veza čine stablo: sve povezano, a bez kruga.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="topolosko-sortiranje.html">Topological sort</a><a class="tag" href="disjunktni-skupovi.html">Union-Find</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":76,"of":156,"prev":{"name":"Lazy deletion","href":"lenjo-brisanje.html"},"next":{"name":"Legendre's formula","href":"legendrova-formula.html"}}]);</script>
+</body>
+</html>

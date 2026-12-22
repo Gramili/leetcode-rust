@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional aggregation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Conditional aggregation</h1><p><b>Uslovni agregat (CASE WHEN).</b> Uslov se stavi u sam agregat, pa jedan prolaz kroz grupu daje više brojeva: sve, samo neke, i njihov udeo.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p><code>WHERE</code> bira redove za <b>ceo</b> upit. Često, međutim, jedan izveštaj traži nekoliko brojeva, i svaki po svom uslovu: koliko je bilo porudžbina, koliko ih je otkazano, koliko novca su donele plaćene, koliki je udeo otkazanih. Jedan <code>WHERE</code> to ne može, jer bi uslov za otkazane izbacio sve ostale.</p>
+<p>Rešenje je da svi redovi ostanu u grupi, a da uslov odluči <b>koliko koji vredi</b>. Red koji se broji vredi 1, a ostali 0. Zbir tih brojeva je onda broj redova koji ispunjavaju uslov.</p>
+<p>Svi primeri rade nad ovom tabelom:</p>
+<pre>CREATE TABLE Orders (day TEXT, status TEXT, amount INTEGER);
+INSERT INTO Orders VALUES
+  ('pon', 'paid', 30), ('pon', 'cancelled', 50), ('pon', 'paid', 20),
+  ('uto', 'paid', 40), ('uto', 'paid', 10);</pre>
+<pre>SELECT day,
+  COUNT(*) AS sve,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS otkazane,
+  SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) AS placeno
+FROM Orders
+GROUP BY day
+ORDER BY day;
+-- pon 3 1 50
+-- uto 2 0 50</pre>
+<p>Sva tri broja nastaju u istom prolazu, iz istih redova.</p></div></section>
+<section><h3>CASE WHEN</h3><div><p><code>CASE</code> je izraz, kao <code>match</code> ili <code>if</code> koji vraća vrednost. Uslovi se čitaju redom, i važi prvi koji je tačan:</p>
+<pre>SELECT amount,
+  CASE
+    WHEN amount &gt;= 40 THEN 'velika'
+    WHEN amount &gt;= 20 THEN 'srednja'
+    ELSE 'mala'
+  END AS velicina
+FROM Orders
+WHERE day = 'uto'
+ORDER BY amount DESC;
+-- 40 velika
+-- 10 mala</pre>
+<ul><li>Kad nijedan uslov nije tačan, a nema <code>ELSE</code>, rezultat je <a href="null-u-sql.html">NULL</a>.</li><li>Uslov koji je <i>nepoznat</i>, na primer <code>status = 'paid'</code> kad je status <code>NULL</code>, nije tačan, pa se ide dalje.</li><li>Sme da stoji svuda gde sme vrednost: u <code>SELECT</code>, u agregatu, u <code>ORDER BY</code>, pa i u <code>GROUP BY</code>, kad se grupiše po izračunatom razredu.</li></ul></div></section>
+<section><h3>Udeo je prosek nula i jedinica</h3><div><p>Zbir nula i jedinica, podeljen brojem redova, jeste udeo jedinica. A zbir podeljen brojem je prosek. Zato udeo ne mora ručno da se deli:</p>
+<div class="strip"><div class="step"><span>status        </span><div class="cells"><span class="c "><b>paid</b></span><span class="c compare"><b>cancelled</b></span><span class="c "><b>paid</b></span></div></div><div class="step"><span>koliko vredi  </span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>zbir i broj   </span><div class="cells"><span class="c found"><b>1</b><small>zbir</small></span><span class="c "><b>3</b><small>redova</small></span></div></div></div>
+<pre>SELECT day,
+  ROUND(AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END), 2) AS udeo
+FROM Orders
+GROUP BY day
+ORDER BY day;
+-- pon 0.33
+-- uto 0.0</pre>
+<p>Prednost nije samo u dužini. <code>AVG</code> uvek deli brojem redova iz iste grupe, pa brojilac i imenilac ne mogu da se raziđu. Ovo je izabrano rešenje <a href="../problems/leetcode_0262_trips_and_users/index.html#dva_spajanja">zadatka 262</a>.</p></div></section>
+<section><h3>ELSE 0 ili bez ELSE</h3><div><p>Agregati preskaču <code>NULL</code>. Zato izostavljen <code>ELSE</code> kod nekih agregata ne smeta, a kod drugih menja smisao:</p>
+<div class="scroll"><table><thead><tr><th>izraz</th><th>ocena</th><th>šta se dobije</th></tr></thead><tbody><tr><td><code>COUNT(CASE WHEN u THEN 1 END)</code></td><td>ispravno</td><td>broj redova sa uslovom</td></tr><tr><td><code>COUNT(CASE WHEN u THEN 1 ELSE 0 END)</code></td><td><b>pogrešno</b></td><td>broj svih redova, jer <code>COUNT</code> broji i nule</td></tr><tr><td><code>SUM(CASE WHEN u THEN 1 END)</code></td><td>skoro ispravno</td><td><code>NULL</code> umesto 0 kad takvih nema</td></tr><tr><td><code>AVG(CASE WHEN u THEN 1 END)</code></td><td><b>pogrešno za udeo</b></td><td>1 ili <code>NULL</code>, jer prosek vidi samo jedinice</td></tr><tr><td><code>AVG(CASE WHEN u THEN amount END)</code></td><td>ispravno</td><td>prosek samo onih sa uslovom</td></tr></tbody></table></div>
+<p>Pravilo: <code>COUNT</code> broji ono što <b>nije</b> <code>NULL</code>, pa <code>ELSE</code> ne sme. <code>SUM</code> i <code>AVG</code> za udeo hoće nulu, pa <code>ELSE 0</code> mora. Poslednji red tabele je namerno bez <code>ELSE</code>: nula bi pokvarila prosek iznosa.</p>
+<pre>SELECT day,
+  COUNT(CASE WHEN status = 'cancelled' THEN 1 END) AS broj,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 END) AS zbir,
+  AVG(CASE WHEN status = 'cancelled' THEN 1 END) AS prosek
+FROM Orders
+GROUP BY day
+ORDER BY day;
+-- pon 1 1 1.0
+-- uto 0 NULL NULL</pre></div></section>
+<section><h3>Kraći oblici</h3><div><ul><li>MySQL i SQLite: poređenje je broj 0 ili 1, pa može <code>SUM(status = 'cancelled')</code> i <code>AVG(status = 'cancelled')</code>. Razlika postoji kad je <code>status</code> nepoznat: poređenje je tada <code>NULL</code>, pa ga <code>AVG</code> izostavi i iz imenioca, dok <code>CASE ... ELSE 0</code> takav red broji kao nulu.</li><li>PostgreSQL i SQLite od verzije 3.30: <code>COUNT(*) FILTER (WHERE status = 'cancelled')</code>. Kaže tačno ono što se misli. MySQL to nema.</li><li>MySQL: <code>IF(uslov, 1, 0)</code> je isto što i <code>CASE</code> sa jednim uslovom.</li></ul>
+<p><code>CASE</code> radi svuda, i zato je ovde podrazumevan.</p></div></section>
+<section><h3>Deljenje celih brojeva</h3><div><p>Ko ipak deli ručno, treba da zna šta njegova baza radi sa dva cela broja:</p>
+<div class="scroll"><table><thead><tr><th>baza</th><th><code>1 / 3</code></th></tr></thead><tbody><tr><td>SQLite, PostgreSQL, SQL Server</td><td><code>0</code></td></tr><tr><td>MySQL, MariaDB</td><td><code>0.3333</code></td></tr></tbody></table></div>
+<p>U prvima bi <code>SUM(...) / COUNT(*)</code> za svaki udeo manji od jedan dalo nulu, bez poruke. Zato se jedna strana <b>pre</b> deljenja pretvori u decimalni broj: <code>1.0 * SUM(...) / COUNT(*)</code>. U sceni <a href="../problems/leetcode_0262_trips_and_users/index.html#spisak">Spisak blokiranih</a> se vidi na kom mestu to stoji. SQLite i MariaDB su ovde provereni, a za ostale to kaže njihova dokumentacija.</p></div></section>
+<section><h3>Uslov u WHERE, u CASE ili u oba</h3><div><p>Pitanje je na koliko brojeva uslov utiče:</p>
+<ul><li>na <b>sve</b> u izveštaju (period, samo naši korisnici, bez probnih naloga): <code>WHERE</code>. Redovi otpadaju pre grupisanja, pa je i posla manje.</li><li>na <b>jedan</b> od njih (otkazane, plaćene, sa popustom): <code>CASE</code> unutar agregata.</li></ul>
+<p>U zadatku 262 blokirani korisnici menjaju i brojilac i imenilac, pa idu u izbor redova. Status menja samo brojilac, pa ide u <code>CASE</code>. Kad se te dve stvari zamene, upit radi, a broj je pogrešan.</p></div></section>
+<section><h3>Redovi u kolone</h3><div><p>Isti postupak pravi i široku tabelu, sa jednom kolonom za svaku vrednost. To se zove obrtanje tabele (pivot):</p>
+<pre>SELECT status,
+  SUM(CASE WHEN day = 'pon' THEN amount ELSE 0 END) AS pon,
+  SUM(CASE WHEN day = 'uto' THEN amount ELSE 0 END) AS uto
+FROM Orders
+GROUP BY status
+ORDER BY status;
+-- cancelled 50 0
+-- paid 50 50</pre>
+<p>Vrednosti moraju da se znaju unapred, jer upit mora da navede svaku kolonu.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Uslov ostavlja vrlo malo redova, a drugi broj nije potreban.</b> Tada je <code>WHERE</code> bolji: može da iskoristi indeks, a <code>CASE</code> mora da pročita sve.</li><li><b>Brojevi dolaze iz različitih tabela.</b> Tada se svaki izračuna posebno, pa se spoje po ključu. Tako radi scena <a href="../problems/leetcode_0262_trips_and_users/index.html#dva_brojanja">Dva brojanja</a>, i tu dan bez otkazanih mora da se sačuva sa <code>LEFT JOIN</code> i <code>COALESCE</code>.</li><li><b>Grupa bez ijednog reda</b> ne nastaje ni ovde. Dan bez porudžbina se ne pojavljuje sa nulom, nego ga nema. Vidi <a href="group-by-i-agregati.html">GROUP BY i agregati</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0262_trips_and_users/index.html">262. Trips and Users</a>: Udeo otkazanih vožnji po danu, samo među vožnjama u kojima ni klijent ni vozač nisu blokirani.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="group-by-i-agregati.html">GROUP BY and aggregates</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="podupit.html">Subquery</a><a class="tag" href="spajanje-tabela.html">Table join</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":25,"of":156,"prev":{"name":"Complete binary tree","href":"potpuno-binarno-stablo.html"},"next":{"name":"Constraint propagation","href":"sirenje-ogranicenja.html"}}]);</script>
+</body>
+</html>

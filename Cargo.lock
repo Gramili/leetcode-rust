@@ -67,7 +67,15 @@ name = "algo_reservoir_sampling"
 version = "0.1.0"
 
 [[package]]
+name = "arch_actor_model"
+version = "0.1.0"
+
+[[package]]
 name = "arch_anti_corruption"
+version = "0.1.0"
+
+[[package]]
+name = "arch_circuit_breaker"
 version = "0.1.0"
 
 [[package]]
@@ -75,7 +83,19 @@ name = "arch_composition_root"
 version = "0.1.0"
 
 [[package]]
+name = "arch_cqrs"
+version = "0.1.0"
+
+[[package]]
+name = "arch_event_sourcing"
+version = "0.1.0"
+
+[[package]]
 name = "arch_events"
+version = "0.1.0"
+
+[[package]]
+name = "arch_functional_core"
 version = "0.1.0"
 
 [[package]]
@@ -83,7 +103,27 @@ name = "arch_hexagonal"
 version = "0.1.0"
 
 [[package]]
+name = "arch_idempotency"
+version = "0.1.0"
+
+[[package]]
 name = "arch_layered"
+version = "0.1.0"
+
+[[package]]
+name = "arch_modular_monolith"
+version = "0.1.0"
+
+[[package]]
+name = "arch_outbox"
+version = "0.1.0"
+
+[[package]]
+name = "arch_pipes_filters"
+version = "0.1.0"
+
+[[package]]
+name = "arch_saga"
 version = "0.1.0"
 
 [[package]]
@@ -115,7 +155,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_count_min_sketch"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_fenwick_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_gap_buffer"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -136,6 +190,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_red_black_tree"
+version = "0.1.0"
+dependencies = [
+ "ds_b_tree",
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_ring_buffer"
 version = "0.1.0"
 dependencies = [
@@ -143,7 +205,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_segment_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_skip_list"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_slab_generations"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -1342,7 +1418,154 @@ name = "leetcode_0240_search_a_2d_matrix_2"
 version = "0.1.0"
 
 [[package]]
+name = "leetcode_0241_different_ways_to_add_parentheses"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0242_valid_anagram"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0243_shortest_word_distance"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0244_shortest_word_distance_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0245_shortest_word_distance_3"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0246_strobogrammatic_number"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0247_strobogrammatic_number_2"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0248_strobogrammatic_number_3"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0249_group_shifted_strings"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0250_count_univalue_subtrees"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0251_flatten_2d_vector"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0252_meeting_rooms"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0253_meeting_rooms_2"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0254_factor_combinations"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0255_verify_preorder_sequence_in_binary_search_tree"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0256_paint_house"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0257_binary_tree_paths"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0258_add_digits"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0259_three_sum_smaller"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0260_single_number_3"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0261_graph_valid_tree"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0263_ugly_number"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0264_ugly_number_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0265_paint_house_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0266_palindrome_permutation"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0267_palindrome_permutation_2"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0268_missing_number"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0269_alien_dictionary"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0270_closest_binary_search_tree_value"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "leetcode_types"
+version = "0.1.0"
+
+[[package]]
+name = "mem_array_vec_slice"
 version = "0.1.0"
 
 [[package]]
@@ -1370,11 +1593,23 @@ name = "mem_for_loop"
 version = "0.1.0"
 
 [[package]]
+name = "mem_generics"
+version = "0.1.0"
+
+[[package]]
+name = "mem_iterator_chains"
+version = "0.1.0"
+
+[[package]]
 name = "mem_lifetimes"
 version = "0.1.0"
 
 [[package]]
 name = "mem_moves"
+version = "0.1.0"
+
+[[package]]
+name = "mem_partial_moves"
 version = "0.1.0"
 
 [[package]]
@@ -1387,6 +1622,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_refcell_runtime"
+version = "0.1.0"
+
+[[package]]
+name = "mem_self_reference"
 version = "0.1.0"
 
 [[package]]
@@ -1471,6 +1710,10 @@ name = "pat_channels"
 version = "0.1.0"
 
 [[package]]
+name = "pat_collect_result"
+version = "0.1.0"
+
+[[package]]
 name = "pat_command"
 version = "0.1.0"
 
@@ -1495,6 +1738,10 @@ name = "pat_dispatch"
 version = "0.1.0"
 
 [[package]]
+name = "pat_enum_state"
+version = "0.1.0"
+
+[[package]]
 name = "pat_error_enum"
 version = "0.1.0"
 
@@ -1508,6 +1755,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_factory_method"
+version = "0.1.0"
+
+[[package]]
+name = "pat_flexible_params"
 version = "0.1.0"
 
 [[package]]
@@ -1531,6 +1782,10 @@ name = "pat_iterators"
 version = "0.1.0"
 
 [[package]]
+name = "pat_lock_scope"
+version = "0.1.0"
+
+[[package]]
 name = "pat_match_exhaustive"
 version = "0.1.0"
 
@@ -1548,6 +1803,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_observer"
+version = "0.1.0"
+
+[[package]]
+name = "pat_options_default"
 version = "0.1.0"
 
 [[package]]

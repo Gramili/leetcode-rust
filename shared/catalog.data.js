@@ -10916,6 +10916,1354 @@ window.LC_CATALOG = {
     "Stepenice iz ugla"
    ],
    "lang": "rust"
+  },
+  {
+   "number": 241,
+   "title": "Different Ways to Add Parentheses",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/different-ways-to-add-parentheses/",
+   "page": "problems/leetcode_0241_different_ways_to_add_parentheses/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: u programu se zna kojim redom se izraz računa, a nabrajanje svih rasporeda zagrada nema primenu",
+   "summary": "Vrednosti izraza za sve načine da se u njega postave zagrade.",
+   "topics": [
+    "Catalan numbers",
+    "Dynamic programming",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Counting",
+    "Divide and conquer",
+    "Interval DP",
+    "Recursion"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "dedup",
+    "enumerate",
+    "match",
+    "parse",
+    "push and pop",
+    "Slice",
+    "split_at_mut",
+    "split_first and split_last",
+    "wrapping_add",
+    "zip"
+   ],
+   "best": "Tabela delova",
+   "chosen": [
+    "Interval DP"
+   ],
+   "time": "O(Cₙ)",
+   "space": "O(Cₙ)",
+   "solutions": [
+    "Rekurzija",
+    "Stek i vraćanje unazad",
+    "Tabela delova",
+    "Vrednost i broj načina"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 242,
+   "title": "Valid Anagram",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/valid-anagram/",
+   "page": "problems/leetcode_0242_valid_anagram/index.html",
+   "date": "2026-12-22",
+   "card": "grupisanje",
+   "summary": "Da li se jedna reč dobija premeštanjem slova druge.",
+   "topics": [
+    "Hash table",
+    "Sorting",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Canonical form",
+    "Counting",
+    "Direct addressing",
+    "Hash table",
+    "Sorting"
+   ],
+   "structures": [
+    "Array",
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "entry",
+    "match",
+    "match guards",
+    "or_default",
+    "position",
+    "swap_remove",
+    "zip"
+   ],
+   "best": "Brojači slova",
+   "chosen": [
+    "Counting",
+    "Direct addressing"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Precrtavanje",
+    "Sortiranje",
+    "Heš mapa",
+    "Brojači slova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 243,
+   "title": "Shortest Word Distance",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/shortest-word-distance/",
+   "page": "problems/leetcode_0243_shortest_word_distance/index.html",
+   "date": "2026-12-22",
+   "card": "najblizi-dogadjaj",
+   "summary": "Najmanje rastojanje između dve različite reči u spisku.",
+   "topics": [
+    "Array",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "enumerate",
+    "if let"
+   ],
+   "best": "Jedan prolaz",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Dva spiska mesta",
+    "Jedan prolaz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 244,
+   "title": "Shortest Word Distance II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/shortest-word-distance-ii/",
+   "page": "problems/leetcode_0244_shortest_word_distance_2/index.html",
+   "date": "2026-12-22",
+   "card": "najblizi-dogadjaj",
+   "summary": "Struktura nad spiskom reči koja na mnogo upita vraća najmanje rastojanje dve reči.",
+   "topics": [
+    "Array",
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Exponential search",
+    "Inverted index",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "impl and methods",
+    "or_default",
+    "partition_point"
+   ],
+   "best": "Skokovi",
+   "chosen": [
+    "Exponential search",
+    "Inverted index"
+   ],
+   "time": "O(m log(1 + n/m))",
+   "space": "O(N)",
+   "solutions": [
+    "Prolaz za svaki upit",
+    "Dva pokazivača",
+    "Binarna pretraga",
+    "Skokovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 245,
+   "title": "Shortest Word Distance III",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/shortest-word-distance-iii/",
+   "page": "problems/leetcode_0245_shortest_word_distance_3/index.html",
+   "date": "2026-12-22",
+   "card": "najblizi-dogadjaj",
+   "summary": "Najmanje rastojanje između dve reči u spisku, koje smeju da budu i iste.",
+   "topics": [
+    "Array",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "enumerate",
+    "if let"
+   ],
+   "best": "Poslednji pogodak",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Dva slučaja",
+    "Poslednji pogodak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 246,
+   "title": "Strobogrammatic Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/strobogrammatic-number/",
+   "page": "problems/leetcode_0246_strobogrammatic_number/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: da li se broj isto čita naopačke je zagonetka; poređenje sa oba kraja je već u zadacima sa palindromima",
+   "summary": "Da li se broj, dat kao tekst, vidi isto i kad se list okrene naopačke.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Direct addressing",
+    "Simulation",
+    "Two pointers"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "const",
+    "match",
+    "rev",
+    "with_capacity"
+   ],
+   "best": "Sa oba kraja",
+   "chosen": [
+    "Direct addressing",
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Okrenuta kopija",
+    "Sa oba kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 247,
+   "title": "Strobogrammatic Number II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/strobogrammatic-number-ii/",
+   "page": "problems/leetcode_0247_strobogrammatic_number_2/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: brojevi koji se isto čitaju naopačke su zagonetka; nabrajanje svih izbora redom već je na kartici za kombinacije",
+   "summary": "Svi brojevi sa n cifara koji se vide isto i kad se list okrene naopačke.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Dynamic programming"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "match",
+    "Slice",
+    "String::from_utf8",
+    "with_capacity"
+   ],
+   "best": "Od krajeva ka sredini",
+   "chosen": [
+    "Backtracking"
+   ],
+   "time": "O(n · K)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Od sredine ka spolja",
+    "Od krajeva ka sredini"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 248,
+   "title": "Strobogrammatic Number III",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/strobogrammatic-number-iii/",
+   "page": "problems/leetcode_0248_strobogrammatic_number_3/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: brojanje brojeva po obliku cifara je zagonetka; deo koji se sreće, opseg kao razlika dva početka, već je na stranici pojma Prefiksni zbirovi",
+   "summary": "Koliko brojeva između dve granice od najviše 15 cifara izgleda isto i naopačke.",
+   "topics": [
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Digit DP"
+   ],
+   "structures": [
+    "Array",
+    "String"
+   ],
+   "rust": [
+    "Ordering",
+    "parse",
+    "rev",
+    "Slice"
+   ],
+   "best": "Cifru po cifru",
+   "chosen": [
+    "Digit DP"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Nabrajanje",
+    "Cifru po cifru"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 249,
+   "title": "Group Shifted Strings",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/group-shifted-strings/",
+   "page": "problems/leetcode_0249_group_shifted_strings/index.html",
+   "date": "2026-12-22",
+   "card": "grupisanje",
+   "summary": "Spoji u grupe reči koje se jedna iz druge dobijaju pomeranjem svih slova za isti broj mesta, ukrug.",
+   "topics": [
+    "Hash table",
+    "Modular arithmetic",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Canonical form",
+    "Grouping consecutive runs",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "entry",
+    "into_values",
+    "last_mut",
+    "match guards",
+    "or_default",
+    "Ordering",
+    "sort_by",
+    "windows",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Udaljenost od prvog slova kao ključ",
+   "chosen": [
+    "Canonical form"
+   ],
+   "time": "O(k · n)",
+   "space": "O(k · n)",
+   "solutions": [
+    "Sa svakom grupom",
+    "Sortiranje po koracima",
+    "Udaljenost od prvog slova kao ključ"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 250,
+   "title": "Count Univalue Subtrees",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/count-univalue-subtrees/",
+   "page": "problems/leetcode_0250_count_univalue_subtrees/index.html",
+   "date": "2026-12-22",
+   "card": "stablo",
+   "summary": "Izbroj podstabla u kojima svi čvorovi imaju istu vrednost.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Brute force",
+    "Depth-first search",
+    "Level-order traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "enumerate",
+    "if let",
+    "let else",
+    "push and pop",
+    "Rc and RefCell",
+    "rev"
+   ],
+   "best": "Od dece ka roditelju",
+   "chosen": [
+    "Bottom-up tree recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Svako podstablo iznova",
+    "Spisak po nivoima, unazad",
+    "Od dece ka roditelju"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 251,
+   "title": "Flatten 2D Vector",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/flatten-2d-vector/",
+   "page": "problems/leetcode_0251_flatten_2d_vector/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: obilazak spiska spiskova je gotov u biblioteci, `into_iter().flatten()`, i sam preskače prazne",
+   "summary": "Iterator kroz spisak redova: next vraća brojeve red po red, a prazni redovi ne smeju da zavaraju has_next.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Auxiliary array",
+    "Simulation"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "flat_map",
+    "get",
+    "impl and methods",
+    "into_iter",
+    "join and concat",
+    "while let"
+   ],
+   "best": "Red i mesto u redu",
+   "chosen": [
+    "Simulation"
+   ],
+   "time": "O(n + R)",
+   "space": "O(1)",
+   "solutions": [
+    "Sve u jedan niz",
+    "Red i mesto u redu",
+    "Iterator flatten"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 252,
+   "title": "Meeting Rooms",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/meeting-rooms/",
+   "page": "problems/leetcode_0252_meeting_rooms/index.html",
+   "date": "2026-12-22",
+   "card": "najvece-istovremeno",
+   "summary": "Preklapaju li se ikoja dva sastanka, odnosno može li jedna osoba da stigne na sve.",
+   "topics": [
+    "Array",
+    "Intervals",
+    "Sorting"
+   ],
+   "techniques": [
+    "Brute force",
+    "Direct addressing",
+    "Sorting"
+   ],
+   "structures": [
+    "BTreeSet",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "fill",
+    "is_some_and and is_none_or",
+    "sort_unstable_by_key",
+    "windows"
+   ],
+   "best": "Uredi po početku, pa susedi",
+   "chosen": [
+    "Sorting"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Uređen kalendar",
+    "Vreme kao niz polja",
+    "Uredi po početku, pa susedi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 253,
+   "title": "Meeting Rooms II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+   "page": "problems/leetcode_0253_meeting_rooms_2/index.html",
+   "date": "2026-12-22",
+   "card": "najvece-istovremeno",
+   "summary": "Najmanji broj soba za sve sastanke, odnosno koliko ih najviše traje istovremeno.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Brute force",
+    "Difference array",
+    "Greedy",
+    "Prefix sums",
+    "Sorting",
+    "Sweep line",
+    "Two pointers"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Vec"
+   ],
+   "rust": [
+    "BinaryHeap",
+    "is_some_and and is_none_or",
+    "Reverse",
+    "sort_unstable_by_key",
+    "zip"
+   ],
+   "best": "Počeci i krajevi odvojeno",
+   "chosen": [
+    "Sorting",
+    "Sweep line",
+    "Two pointers"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila po počecima",
+    "Gomila soba po kraju",
+    "Promene na osi vremena",
+    "Počeci i krajevi odvojeno"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 254,
+   "title": "Factor Combinations",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/factor-combinations/",
+   "page": "problems/leetcode_0254_factor_combinations/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: programu od svih rastavljanja trebaju najviše parovi (redovi puta kolone), a za njih je dovoljna jedna petlja do korena",
+   "summary": "Svi načini da se broj napiše kao proizvod manjih činilaca, svaki jednom.",
+   "topics": [
+    "Combinations",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Pruning",
+    "Recursion",
+    "Trial division"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "clone",
+    "enumerate",
+    "extend",
+    "push and pop",
+    "Slice",
+    "take_while",
+    "with_capacity"
+   ],
+   "best": "Samo delioci",
+   "chosen": [
+    "Backtracking",
+    "Pruning",
+    "Trial division"
+   ],
+   "time": "O(√n + K · D)",
+   "space": "O(D)",
+   "solutions": [
+    "Svi brojevi redom",
+    "Do korena",
+    "Samo delioci"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 255,
+   "title": "Verify Preorder Sequence in Binary Search Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/",
+   "page": "problems/leetcode_0255_verify_preorder_sequence_in_binary_search_tree/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: zapis stabla u programima uz vrednost nosi i roditelja ili dubinu, pa se oblik ne pogađa iz samih brojeva; stek predaka je na stranici Monotoni stek",
+   "summary": "Da li je niz različitih brojeva preorder nekog stabla pretrage, uz O(1) dodatne memorije.",
+   "topics": [
+    "Array",
+    "Binary search tree",
+    "Recursion",
+    "Stack"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "In-place modification",
+    "Monotonic stack",
+    "Recursion",
+    "Tree from traversals"
+   ],
+   "structures": [
+    "Binary search tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "i32::MIN and i32::MAX",
+    "let else",
+    "position",
+    "push and pop",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "while let"
+   ],
+   "best": "Stek u samom nizu",
+   "chosen": [
+    "In-place modification",
+    "Monotonic stack"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Podela po korenu",
+    "Granice za svako mesto",
+    "Stek predaka",
+    "Stek u samom nizu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 256,
+   "title": "Paint House",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/paint-house/",
+   "page": "problems/leetcode_0256_paint_house/index.html",
+   "date": "2026-12-22",
+   "card": "najjeftiniji-put",
+   "summary": "Najmanja cena bojenja kuća u tri boje, kad susedne ne smeju da budu iste.",
+   "topics": [
+    "Array",
+    "Dynamic programming"
+   ],
+   "techniques": [
+    "Brute force",
+    "In-place modification",
+    "Recursion",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "if let",
+    "let else",
+    "Slice patterns",
+    "split_at_mut",
+    "split_first and split_last"
+   ],
+   "best": "Tri zbira",
+   "chosen": [
+    "Rolling array",
+    "State machine DP"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela u ulazu",
+    "Tri zbira"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 257,
+   "title": "Binary Tree Paths",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/binary-tree-paths/",
+   "page": "problems/leetcode_0257_binary_tree_paths/index.html",
+   "date": "2026-12-22",
+   "card": "stablo",
+   "summary": "Svi putevi od korena do lista, svaki kao tekst sa strelicama između vrednosti.",
+   "topics": [
+    "Binary tree",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Depth-first search",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary tree",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "format!",
+    "if let",
+    "join and concat",
+    "push and pop",
+    "Rc and RefCell",
+    "truncate"
+   ],
+   "best": "Zajednički tekst",
+   "chosen": [
+    "Backtracking",
+    "Root-to-leaf path"
+   ],
+   "time": "O(n + h · K)",
+   "space": "O(h)",
+   "solutions": [
+    "Kopija teksta",
+    "Brojevi do lista",
+    "Zajednički tekst"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 258,
+   "title": "Add Digits",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/add-digits/",
+   "page": "problems/leetcode_0258_add_digits/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: digitalni koren se u programima ne traži; kontrolne cifre brojeva računa, knjiga i kartica imaju svoja pravila i gotove biblioteke",
+   "summary": "Sabiraj cifre broja dok ne ostane jedna; može i bez ijedne petlje.",
+   "topics": [
+    "Math",
+    "Modular arithmetic"
+   ],
+   "techniques": [
+    "Digital root",
+    "Digit by digit",
+    "Simulation"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "div_euclid"
+   ],
+   "best": "Formula",
+   "chosen": [
+    "Digital root"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Simulacija",
+    "Jedan prolaz",
+    "Formula"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 259,
+   "title": "3Sum Smaller",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/3sum-smaller/",
+   "page": "problems/leetcode_0259_three_sum_smaller/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: broj trojki ispod praga se u programima ne traži; pravilo „prebroj grupu odjednom“ je na stranici pojma Two pointers",
+   "summary": "Prebroj trojke mesta čiji je zbir strogo manji od cilja.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Counting",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "chunk_by",
+    "partition_point",
+    "Slice",
+    "with_capacity"
+   ],
+   "best": "Dva pokazivača nad grupama",
+   "chosen": [
+    "Counting",
+    "Sorting",
+    "Two pointers"
+   ],
+   "time": "O(n log n + k²)",
+   "space": "O(k)",
+   "solutions": [
+    "Gruba sila",
+    "Binarna pretraga trećeg",
+    "Dva pokazivača",
+    "Dva pokazivača nad grupama"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 260,
+   "title": "Single Number III",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/single-number-iii/",
+   "page": "problems/leetcode_0260_single_number_3/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: XOR trik važi samo kad su tačno dva broja bez para, a svi ostali tačno dvaput; za zapise bez para služi skup, sa kartice uparivanje-po-kljucu",
+   "summary": "Svaki broj se javlja dvaput osim dva; nađi ta dva bez dodatne memorije.",
+   "topics": [
+    "Array",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Hash table",
+    "Sorting",
+    "XOR"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "fold",
+    "get",
+    "with_capacity",
+    "wrapping_neg"
+   ],
+   "best": "XOR i podela po bitu",
+   "chosen": [
+    "XOR"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Skup bez para",
+    "Sortiranje",
+    "XOR i podela po bitu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 261,
+   "title": "Graph Valid Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/graph-valid-tree/",
+   "page": "problems/leetcode_0261_graph_valid_tree/index.html",
+   "date": "2026-12-22",
+   "card": "povezane-oblasti",
+   "summary": "Da li n čvorova i spisak neusmerenih veza čine stablo: sve povezano, a bez kruga.",
+   "topics": [
+    "Graph"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Leaf peeling",
+    "Union-Find",
+    "XOR"
+   ],
+   "structures": [
+    "Graph",
+    "Stack",
+    "Union-Find",
+    "Vec"
+   ],
+   "rust": [
+    "push and pop",
+    "while let"
+   ],
+   "best": "Skidanje listova",
+   "chosen": [
+    "Leaf peeling",
+    "XOR"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Obilazak sa prethodnim",
+    "Union-Find",
+    "Skidanje listova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 262,
+   "title": "Trips and Users",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/trips-and-users/",
+   "page": "problems/leetcode_0262_trips_and_users/index.html",
+   "date": "2026-12-22",
+   "card": "grupisanje",
+   "summary": "Udeo otkazanih vožnji po danu, samo među vožnjama u kojima ni klijent ni vozač nisu blokirani.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Conditional aggregation",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Subquery",
+    "Table join"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "Dva spajanja i uslovni prosek",
+   "chosen": [
+    "Conditional aggregation",
+    "GROUP BY and aggregates",
+    "Table join"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Dva spajanja i uslovni prosek",
+    "NOT IN nad spiskom blokiranih",
+    "Dva brojanja i LEFT JOIN"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 263,
+   "title": "Ugly Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/ugly-number/",
+   "page": "problems/leetcode_0263_ugly_number/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: takvi brojevi su u programima važni samo kao dužine za brzu Furijeovu transformaciju, a tada se traži prva pogodna dužina, i biblioteke za to imaju gotovu funkciju",
+   "summary": "Da li broj nema drugih prostih činilaca osim 2, 3 i 5.",
+   "topics": [
+    "Math",
+    "Smooth numbers"
+   ],
+   "techniques": [
+    "Brute force",
+    "Trial division"
+   ],
+   "structures": [
+    "Binary representation"
+   ],
+   "rust": [
+    "Bit shifts",
+    "const",
+    "i64::from",
+    "trailing_zeros and count_ones"
+   ],
+   "best": "Jedan ostatak",
+   "chosen": [],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Rastavljanje",
+    "Skidanje činilaca",
+    "Jedan ostatak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 264,
+   "title": "Ugly Number II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/ugly-number-ii/",
+   "page": "problems/leetcode_0264_ugly_number_2/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: redom po veličini takvi brojevi u programima ne trebaju, a prvu pogodnu dužinu za Furijeovu transformaciju daje gotova funkcija; spajanje uređenih izvora ima svoju karticu, a ovde se nizovi prave iz istog niza",
+   "summary": "Koji je n-ti po veličini broj bez drugih prostih činilaca osim 2, 3 i 5.",
+   "topics": [
+    "Dynamic programming",
+    "Math",
+    "Smooth numbers"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Dynamic programming",
+    "Exponential search",
+    "Merging sorted arrays"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Vec"
+   ],
+   "rust": [
+    "BinaryHeap",
+    "extend",
+    "leading_zeros and ilog2",
+    "Reverse",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Tri pokazivača",
+   "chosen": [
+    "Dynamic programming",
+    "Merging sorted arrays"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Provera redom",
+    "Hip",
+    "Prebrojavanje",
+    "Tri pokazivača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 265,
+   "title": "Paint House II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/paint-house-ii/",
+   "page": "problems/leetcode_0265_paint_house_2/index.html",
+   "date": "2026-12-22",
+   "card": "najjeftiniji-put",
+   "summary": "Najmanja cena bojenja kuća u k boja, kad susedne ne smeju da budu iste.",
+   "topics": [
+    "Array",
+    "Dynamic programming"
+   ],
+   "techniques": [
+    "Forward and backward passes",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "enumerate",
+    "fold",
+    "mem::swap",
+    "Slice"
+   ],
+   "best": "Dva najmanja",
+   "chosen": [
+    "Rolling array",
+    "State machine DP"
+   ],
+   "time": "O(k · n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svi prethodni zbirovi",
+    "Sa obe strane",
+    "Dva najmanja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 266,
+   "title": "Palindrome Permutation",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/palindrome-permutation/",
+   "page": "problems/leetcode_0266_palindrome_permutation/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: pitanje da li reč može da postane palindrom je zagonetka; brojanje po ključu je već na kartici za grupisanje",
+   "summary": "Da li se od svih slova reči, u drugom redosledu, može složiti palindrom.",
+   "topics": [
+    "Bit manipulation",
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Counting",
+    "Direct addressing",
+    "Hash table",
+    "Parity",
+    "Sorting",
+    "XOR"
+   ],
+   "structures": [
+    "Array",
+    "HashSet",
+    "String"
+   ],
+   "rust": [
+    "Bit shifts",
+    "chunk_by",
+    "trailing_zeros and count_ones"
+   ],
+   "best": "Maska parnosti",
+   "chosen": [
+    "Bitmask",
+    "Parity",
+    "XOR"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sortiranje",
+    "Skup bez para",
+    "Brojači slova",
+    "Maska parnosti"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 267,
+   "title": "Palindrome Permutation II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/palindrome-permutation-ii/",
+   "page": "problems/leetcode_0267_palindrome_permutation_2/index.html",
+   "date": "2026-12-22",
+   "card": "sve-kombinacije",
+   "summary": "Svi različiti palindromi koji se mogu složiti od svih slova reči.",
+   "topics": [
+    "Factorial",
+    "Palindrome",
+    "Permutations",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Counting",
+    "Lexicographic order",
+    "Parity",
+    "Symmetry"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "chunk_by",
+    "let else",
+    "rposition",
+    "Slice",
+    "String::from_utf8",
+    "swap and reverse",
+    "trailing_zeros and count_ones",
+    "with_capacity"
+   ],
+   "best": "Sledeća leva polovina",
+   "chosen": [
+    "Lexicographic order",
+    "Parity",
+    "Symmetry"
+   ],
+   "time": "O(n · K)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Isto slovo na oba kraja",
+    "Sledeća leva polovina"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 268,
+   "title": "Missing Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/missing-number/",
+   "page": "problems/leetcode_0268_missing_number/index.html",
+   "date": "2026-12-22",
+   "card": "samo vežba: zbir i XOR važe samo kad iz potpuno poznatog opsega nedostaje tačno jedan, bez ponavljanja; u stvarnim podacima se traže sve rupe, a to je na kartici spajanje-opsega",
+   "summary": "U nizu su različiti brojevi od 0 do n, bez jednog; nađi koji nedostaje.",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Math"
+   ],
+   "techniques": [
+    "Arithmetic series",
+    "Cyclic sort",
+    "Direct addressing",
+    "In-place modification",
+    "Sorting",
+    "XOR"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "fold",
+    "position",
+    "sum and product",
+    "zip"
+   ],
+   "best": "Gausov zbir",
+   "chosen": [
+    "Arithmetic series"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sortiranje",
+    "Tabela viđenih",
+    "Svaki na svoje mesto",
+    "XOR mesta i brojeva",
+    "Gausov zbir"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 269,
+   "title": "Alien Dictionary",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/alien-dictionary/",
+   "page": "problems/leetcode_0269_alien_dictionary/index.html",
+   "date": "2026-12-22",
+   "card": "redosled-zavisnosti",
+   "summary": "Red slova nepoznate azbuke, pročitan iz spiska reči koje su po njoj uređene.",
+   "topics": [
+    "Graph",
+    "Lexicographic order",
+    "Strings",
+    "Topological sort"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Brute force",
+    "Depth-first search",
+    "Kahn's algorithm",
+    "Recursion",
+    "Repeated passes",
+    "Three-color DFS"
+   ],
+   "structures": [
+    "Bitmask",
+    "Graph",
+    "String"
+   ],
+   "rust": [
+    "Bit shifts",
+    "char::from",
+    "impl and methods",
+    "let else",
+    "match guards",
+    "trailing_zeros and count_ones",
+    "windows",
+    "zip"
+   ],
+   "best": "Kanov algoritam",
+   "chosen": [
+    "Bitmask",
+    "Kahn's algorithm"
+   ],
+   "time": "O(n · L)",
+   "space": "O(σ)",
+   "solutions": [
+    "Svaki par reči",
+    "Obrnut završni red",
+    "Kanov algoritam"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 270,
+   "title": "Closest Binary Search Tree Value",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/closest-binary-search-tree-value/",
+   "page": "problems/leetcode_0270_closest_binary_search_tree_value/index.html",
+   "date": "2026-12-22",
+   "card": "opseg-u-uredjenom",
+   "summary": "Vrednost iz stabla pretrage koja je najbliža zadatom realnom broju; kod jednake udaljenosti manja.",
+   "topics": [
+    "Binary search tree"
+   ],
+   "techniques": [
+    "Binary search",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary search tree",
+    "Stack"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "f64",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Silazak ka cilju",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(h)",
+   "space": "O(1)",
+   "solutions": [
+    "Celo stablo",
+    "Po redu do cilja",
+    "Silazak ka cilju"
+   ],
+   "lang": "rust"
   }
  ],
  "concepts": [
@@ -10944,7 +12292,9 @@ window.LC_CATALOG = {
      128,
      164,
      220,
-     228
+     228,
+     243,
+     245
     ]
    }
   },
@@ -11051,7 +12401,10 @@ window.LC_CATALOG = {
      221,
      223,
      234,
-     240
+     240,
+     249,
+     252,
+     255
     ]
    }
   },
@@ -11085,6 +12438,32 @@ window.LC_CATALOG = {
      117,
      148,
      203
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Arithmetic series",
+   "serbian": "Gausov zbir",
+   "slug": "gausov-zbir",
+   "summary": "Zbir uzastopnih brojeva se dobija formulom n · (n + 1) / 2, bez petlje, jer krajevi u paru uvek daju isto.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "checked_mul",
+    "Math",
+    "Prefix sums",
+    "sum and product",
+    "wrapping_add",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     268
     ],
     "structures": [],
     "rust": []
@@ -11186,7 +12565,19 @@ window.LC_CATALOG = {
      228,
      229,
      238,
-     239
+     239,
+     243,
+     244,
+     245,
+     251,
+     252,
+     253,
+     255,
+     256,
+     259,
+     260,
+     265,
+     268
     ],
     "techniques": [],
     "structures": [
@@ -11214,7 +12605,11 @@ window.LC_CATALOG = {
      202,
      205,
      223,
-     233
+     233,
+     242,
+     248,
+     258,
+     266
     ],
     "rust": []
    }
@@ -11270,7 +12665,9 @@ window.LC_CATALOG = {
      165,
      205,
      214,
-     227
+     227,
+     246,
+     249
     ]
    }
   },
@@ -11361,7 +12758,8 @@ window.LC_CATALOG = {
      189,
      203,
      206,
-     234
+     234,
+     251
     ],
     "structures": [],
     "rust": []
@@ -11441,7 +12839,13 @@ window.LC_CATALOG = {
      140,
      179,
      212,
-     216
+     216,
+     241,
+     247,
+     248,
+     254,
+     257,
+     267
     ],
     "structures": [],
     "rust": []
@@ -11584,12 +12988,16 @@ window.LC_CATALOG = {
      64,
      215,
      218,
-     239
+     239,
+     253,
+     264
     ],
     "rust": [
      215,
      218,
-     239
+     239,
+     253,
+     264
     ]
    }
   },
@@ -11627,7 +13035,8 @@ window.LC_CATALOG = {
     ],
     "structures": [
      222,
-     231
+     231,
+     263
     ],
     "rust": []
    }
@@ -11647,6 +13056,7 @@ window.LC_CATALOG = {
     "Branchless search",
     "Divide and conquer",
     "Doubling",
+    "Exponential search",
     "Interpolation search",
     "Newton's method",
     "Ordering",
@@ -11696,7 +13106,11 @@ window.LC_CATALOG = {
      229,
      230,
      235,
-     240
+     240,
+     244,
+     259,
+     264,
+     270
     ],
     "structures": [],
     "rust": []
@@ -11762,13 +13176,17 @@ window.LC_CATALOG = {
      109,
      173,
      230,
-     235
+     235,
+     255,
+     270
     ],
     "techniques": [],
     "structures": [
      173,
      230,
-     235
+     235,
+     255,
+     270
     ],
     "rust": []
    }
@@ -11826,7 +13244,9 @@ window.LC_CATALOG = {
      199,
      222,
      226,
-     236
+     236,
+     250,
+     257
     ],
     "techniques": [],
     "structures": [
@@ -11859,7 +13279,9 @@ window.LC_CATALOG = {
      199,
      222,
      226,
-     236
+     236,
+     250,
+     257
     ],
     "rust": []
    }
@@ -11950,7 +13372,10 @@ window.LC_CATALOG = {
      191,
      201,
      211,
-     231
+     231,
+     260,
+     266,
+     268
     ],
     "techniques": [],
     "structures": [],
@@ -11996,12 +13421,15 @@ window.LC_CATALOG = {
      131,
      211,
      213,
-     216
+     216,
+     266,
+     269
     ],
     "structures": [
      201,
      211,
-     216
+     216,
+     269
     ],
     "rust": []
    }
@@ -12090,7 +13518,10 @@ window.LC_CATALOG = {
      216,
      221,
      222,
-     231
+     231,
+     263,
+     266,
+     269
     ]
    }
   },
@@ -12178,7 +13609,10 @@ window.LC_CATALOG = {
      226,
      230,
      235,
-     236
+     236,
+     250,
+     257,
+     270
     ]
    }
   },
@@ -12214,7 +13648,8 @@ window.LC_CATALOG = {
      222,
      230,
      235,
-     236
+     236,
+     250
     ],
     "structures": [],
     "rust": []
@@ -12444,7 +13879,24 @@ window.LC_CATALOG = {
      233,
      238,
      239,
-     240
+     240,
+     242,
+     243,
+     244,
+     245,
+     247,
+     248,
+     249,
+     250,
+     252,
+     253,
+     254,
+     256,
+     259,
+     263,
+     264,
+     267,
+     269
     ],
     "structures": [],
     "rust": []
@@ -12472,7 +13924,8 @@ window.LC_CATALOG = {
     "structures": [
      208,
      218,
-     220
+     220,
+     252
     ],
     "rust": []
    }
@@ -12502,7 +13955,9 @@ window.LC_CATALOG = {
      127,
      149,
      193,
-     205
+     205,
+     242,
+     249
     ],
     "structures": [],
     "rust": []
@@ -12556,7 +14011,8 @@ window.LC_CATALOG = {
     "topics": [
      22,
      95,
-     96
+     96,
+     241
     ],
     "techniques": [],
     "structures": [],
@@ -12617,7 +14073,8 @@ window.LC_CATALOG = {
     "rust": [
      43,
      60,
-     166
+     166,
+     269
     ]
    }
   },
@@ -12702,7 +14159,10 @@ window.LC_CATALOG = {
      91,
      102,
      187,
-     218
+     218,
+     259,
+     266,
+     267
     ]
    }
   },
@@ -12807,7 +14267,8 @@ window.LC_CATALOG = {
     "Bitmask",
     "Bit shifts",
     "Gosper's hack",
-    "trailing_zeros and count_ones"
+    "trailing_zeros and count_ones",
+    "wrapping_neg"
    ],
    "problems": {
     "topics": [],
@@ -12880,7 +14341,11 @@ window.LC_CATALOG = {
      199,
      216,
      226,
-     235
+     235,
+     250,
+     254,
+     257,
+     270
     ]
    }
   },
@@ -12911,7 +14376,8 @@ window.LC_CATALOG = {
      62,
      77,
      93,
-     216
+     216,
+     254
     ],
     "techniques": [],
     "structures": [],
@@ -12972,6 +14438,32 @@ window.LC_CATALOG = {
    }
   },
   {
+   "title": "Conditional aggregation",
+   "serbian": "Uslovni agregat (CASE WHEN)",
+   "slug": "uslovni-agregat",
+   "summary": "Uslov se stavi u sam agregat, pa jedan prolaz kroz grupu daje više brojeva: sve, samo neke, i njihov udeo.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "Databases",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     262
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
    "title": "const",
    "slug": "const",
    "summary": "Vrednost poznata već pri prevođenju. Ne pravi se u toku rada i ne može da se promeni.",
@@ -13010,7 +14502,9 @@ window.LC_CATALOG = {
      207,
      210,
      215,
-     231
+     231,
+     246,
+     263
     ]
    }
   },
@@ -13090,7 +14584,8 @@ window.LC_CATALOG = {
      157,
      158,
      186,
-     189
+     189,
+     265
     ]
    }
   },
@@ -13135,6 +14630,7 @@ window.LC_CATALOG = {
     "entry",
     "HashMap",
     "Hash table",
+    "Parity",
     "Sliding window",
     "Sorting",
     "Sweep line"
@@ -13162,7 +14658,12 @@ window.LC_CATALOG = {
      192,
      212,
      215,
-     229
+     229,
+     241,
+     242,
+     259,
+     266,
+     267
     ],
     "structures": [],
     "rust": []
@@ -13237,7 +14738,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      41,
-     189
+     189,
+     268
     ],
     "structures": [],
     "rust": []
@@ -13274,7 +14776,8 @@ window.LC_CATALOG = {
      184,
      185,
      196,
-     197
+     197,
+     262
     ],
     "techniques": [],
     "structures": [],
@@ -13305,7 +14808,8 @@ window.LC_CATALOG = {
     "rust": [
      26,
      83,
-     218
+     218,
+     241
     ]
    }
   },
@@ -13420,7 +14924,37 @@ window.LC_CATALOG = {
      210,
      211,
      212,
-     226
+     226,
+     250,
+     257,
+     261,
+     269
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Difference array",
+   "serbian": "Niz razlika",
+   "slug": "niz-razlika",
+   "summary": "Umesto vrednosti se pamte promene između suseda, pa dodavanje celom delu niza košta samo dva upisa.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Coordinate compression",
+    "Counting",
+    "Direct addressing",
+    "Intervals",
+    "Prefix sums",
+    "scan",
+    "Sweep line"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     253
     ],
     "structures": [],
     "rust": []
@@ -13450,6 +14984,31 @@ window.LC_CATALOG = {
    }
   },
   {
+   "title": "Digital root",
+   "serbian": "Digitalni koren",
+   "slug": "digitalni-koren",
+   "summary": "Cifra koja ostane kad se cifre broja sabiraju dok ne ostane samo jedna. Zavisi jedino od ostatka pri deljenju sa 9, pa se dobija bez ijednog sabiranja cifara.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Digit by digit",
+    "div_euclid",
+    "Greatest common divisor",
+    "Math",
+    "Modular arithmetic",
+    "Simulation"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     258
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
    "title": "Digit by digit",
    "serbian": "Cifra po cifra",
    "slug": "cifra-po-cifra",
@@ -13459,6 +15018,8 @@ window.LC_CATALOG = {
    ],
    "related": [
     "Carry propagation",
+    "Digital root",
+    "Digit DP",
     "Long multiplication",
     "Math",
     "parse",
@@ -13486,7 +15047,35 @@ window.LC_CATALOG = {
      201,
      202,
      231,
-     233
+     233,
+     258
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Digit DP",
+   "serbian": "Dinamičko programiranje po ciframa",
+   "slug": "cifarski-dp",
+   "summary": "Koliko brojeva do granice ima neko svojstvo cifara: prati se granica cifru po cifru, a slobodan ostatak se ne nabraja nego računa.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Combinations",
+    "Digit by digit",
+    "Dynamic programming",
+    "Finite automaton",
+    "Lexicographic order",
+    "Memoization",
+    "Prefix sums",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     248
     ],
     "structures": [],
     "rust": []
@@ -13562,7 +15151,12 @@ window.LC_CATALOG = {
      202,
      205,
      208,
-     211
+     211,
+     242,
+     246,
+     252,
+     266,
+     268
     ],
     "structures": [],
     "rust": []
@@ -13578,7 +15172,9 @@ window.LC_CATALOG = {
    "related": [
     "abs_diff",
     "Cycle and stride",
+    "Digital root",
     "Math",
+    "Modular arithmetic",
     "try_from",
     "Value buckets"
    ],
@@ -13587,7 +15183,8 @@ window.LC_CATALOG = {
     "techniques": [],
     "structures": [],
     "rust": [
-     220
+     220,
+     258
     ]
    }
   },
@@ -13635,7 +15232,9 @@ window.LC_CATALOG = {
      191,
      198,
      218,
-     227
+     227,
+     241,
+     255
     ],
     "structures": [],
     "rust": []
@@ -13653,6 +15252,7 @@ window.LC_CATALOG = {
     "Binary search",
     "Bit manipulation",
     "Bit shifts",
+    "Exponential search",
     "Fast exponentiation",
     "Gray code",
     "Math",
@@ -13805,6 +15405,7 @@ window.LC_CATALOG = {
     "Breadth-first search",
     "Brute force",
     "Catalan numbers",
+    "Digit DP",
     "DP over prefixes",
     "Edit distance",
     "Fibonacci numbers",
@@ -13828,7 +15429,11 @@ window.LC_CATALOG = {
      188,
      198,
      213,
-     221
+     221,
+     241,
+     256,
+     264,
+     265
     ],
     "techniques": [
      5,
@@ -13864,7 +15469,9 @@ window.LC_CATALOG = {
      139,
      152,
      161,
-     221
+     221,
+     247,
+     264
     ],
     "structures": [],
     "rust": []
@@ -13936,7 +15543,9 @@ window.LC_CATALOG = {
      187,
      208,
      228,
-     229
+     229,
+     242,
+     249
     ]
    }
   },
@@ -14029,7 +15638,13 @@ window.LC_CATALOG = {
      205,
      209,
      211,
-     238
+     238,
+     241,
+     243,
+     245,
+     250,
+     254,
+     265
     ]
    }
   },
@@ -14053,6 +15668,33 @@ window.LC_CATALOG = {
     "techniques": [
      5,
      132
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Exponential search",
+   "serbian": "Eksponencijalna pretraga",
+   "slug": "eksponencijalna-pretraga",
+   "summary": "Granica se traži skokovima 1, 2, 4, 8, pa se polovi samo poslednji skok; cena zavisi od udaljenosti, a ne od dužine niza.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Doubling",
+    "Interpolation search",
+    "Inverted index",
+    "Merging sorted arrays",
+    "partition_point",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     244,
+     264
     ],
     "structures": [],
     "rust": []
@@ -14106,7 +15748,9 @@ window.LC_CATALOG = {
      216,
      226,
      236,
-     239
+     239,
+     254,
+     264
     ]
    }
   },
@@ -14131,7 +15775,8 @@ window.LC_CATALOG = {
     "structures": [],
     "rust": [
      50,
-     65
+     65,
+     270
     ]
    }
   },
@@ -14159,7 +15804,8 @@ window.LC_CATALOG = {
      47,
      60,
      119,
-     172
+     172,
+     267
     ],
     "techniques": [],
     "structures": [],
@@ -14272,7 +15918,8 @@ window.LC_CATALOG = {
      75,
      80,
      200,
-     204
+     204,
+     252
     ]
    }
   },
@@ -14359,7 +16006,8 @@ window.LC_CATALOG = {
      101,
      112,
      212,
-     218
+     218,
+     251
     ]
    }
   },
@@ -14424,7 +16072,10 @@ window.LC_CATALOG = {
      188,
      221,
      227,
-     239
+     239,
+     260,
+     265,
+     268
     ]
    }
   },
@@ -14451,7 +16102,8 @@ window.LC_CATALOG = {
      93,
      100,
      179,
-     228
+     228,
+     257
     ]
    }
   },
@@ -14482,7 +16134,8 @@ window.LC_CATALOG = {
      135,
      152,
      161,
-     238
+     238,
+     265
     ],
     "structures": [],
     "rust": []
@@ -14547,7 +16200,9 @@ window.LC_CATALOG = {
      212,
      221,
      229,
-     240
+     240,
+     251,
+     260
     ]
    }
   },
@@ -14618,6 +16273,7 @@ window.LC_CATALOG = {
     "Dijkstra's algorithm",
     "Grid traversal",
     "HashMap",
+    "Leaf peeling",
     "Topological sort"
    ],
    "problems": {
@@ -14628,7 +16284,9 @@ window.LC_CATALOG = {
      138,
      200,
      207,
-     210
+     210,
+     261,
+     269
     ],
     "techniques": [],
     "structures": [
@@ -14636,7 +16294,9 @@ window.LC_CATALOG = {
      127,
      133,
      207,
-     210
+     210,
+     261,
+     269
     ],
     "rust": []
    }
@@ -14725,7 +16385,8 @@ window.LC_CATALOG = {
      89,
      122,
      134,
-     135
+     135,
+     253
     ],
     "structures": [],
     "rust": []
@@ -14779,6 +16440,7 @@ window.LC_CATALOG = {
     "techniques"
    ],
    "related": [
+    "Conditional aggregation",
     "Counting",
     "Databases",
     "NULL in SQL",
@@ -14798,7 +16460,8 @@ window.LC_CATALOG = {
      182,
      184,
      185,
-     196
+     196,
+     262
     ],
     "structures": [],
     "rust": []
@@ -14832,7 +16495,8 @@ window.LC_CATALOG = {
      159,
      180,
      192,
-     228
+     228,
+     249
     ],
     "structures": [],
     "rust": []
@@ -14880,6 +16544,7 @@ window.LC_CATALOG = {
     "Hash table",
     "if let",
     "into_values",
+    "Inverted index",
     "or_default",
     "Sliding window",
     "with_capacity"
@@ -14918,7 +16583,10 @@ window.LC_CATALOG = {
      220,
      228,
      229,
-     236
+     236,
+     242,
+     244,
+     249
     ],
     "rust": []
    }
@@ -14961,7 +16629,9 @@ window.LC_CATALOG = {
      202,
      217,
      219,
-     236
+     236,
+     260,
+     266
     ],
     "rust": []
    }
@@ -15007,7 +16677,10 @@ window.LC_CATALOG = {
      202,
      217,
      219,
-     220
+     220,
+     242,
+     244,
+     249
     ],
     "techniques": [
      187,
@@ -15016,7 +16689,10 @@ window.LC_CATALOG = {
      212,
      217,
      219,
-     228
+     228,
+     242,
+     260,
+     266
     ],
     "structures": [],
     "rust": []
@@ -15104,7 +16780,8 @@ window.LC_CATALOG = {
      174,
      188,
      231,
-     239
+     239,
+     255
     ]
    }
   },
@@ -15141,7 +16818,8 @@ window.LC_CATALOG = {
      224,
      227,
      228,
-     233
+     233,
+     263
     ]
    }
   },
@@ -15183,7 +16861,12 @@ window.LC_CATALOG = {
      198,
      212,
      213,
-     226
+     226,
+     243,
+     245,
+     250,
+     256,
+     257
     ]
    }
   },
@@ -15214,7 +16897,10 @@ window.LC_CATALOG = {
      208,
      211,
      225,
-     232
+     232,
+     244,
+     251,
+     269
     ]
    }
   },
@@ -15370,7 +17056,10 @@ window.LC_CATALOG = {
      212,
      215,
      226,
-     234
+     234,
+     255,
+     256,
+     268
     ],
     "structures": [],
     "rust": []
@@ -15497,7 +17186,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      87,
-     95
+     95,
+     241
     ],
     "structures": [],
     "rust": []
@@ -15528,11 +17218,39 @@ window.LC_CATALOG = {
      163,
      218,
      223,
-     228
+     228,
+     252,
+     253
     ],
     "techniques": [],
     "structures": [],
     "rust": []
+   }
+  },
+  {
+   "title": "into_iter",
+   "slug": "into-iter",
+   "summary": "Pretvara zbirku u iterator koji predaje same elemente u vlasništvo, a ne reference na njih.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "clone",
+    "Drop",
+    "enumerate",
+    "flat_map",
+    "impl Iterator",
+    "into_values",
+    "Vec",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     251
+    ]
    }
   },
   {
@@ -15555,8 +17273,37 @@ window.LC_CATALOG = {
     "structures": [],
     "rust": [
      49,
-     228
+     228,
+     249
     ]
+   }
+  },
+  {
+   "title": "Inverted index",
+   "serbian": "Invertovani indeks",
+   "slug": "invertovani-indeks",
+   "summary": "Za svaku vrednost unapred zapisan spisak mesta na kojima stoji, pa upit ne čita ceo ulaz.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "Exponential search",
+    "HashMap",
+    "Hash table",
+    "Merging sorted arrays",
+    "or_default",
+    "Trie",
+    "Two pointers",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     244
+    ],
+    "structures": [],
+    "rust": []
    }
   },
   {
@@ -15622,7 +17369,9 @@ window.LC_CATALOG = {
      220,
      227,
      239,
-     240
+     240,
+     252,
+     253
     ]
    }
   },
@@ -15679,7 +17428,9 @@ window.LC_CATALOG = {
      113,
      140,
      151,
-     179
+     179,
+     251,
+     257
     ]
    }
   },
@@ -15723,6 +17474,7 @@ window.LC_CATALOG = {
    "related": [
     "Breadth-first search",
     "Graph",
+    "Leaf peeling",
     "Queue",
     "Repeated passes",
     "Three-color DFS",
@@ -15733,7 +17485,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      207,
-     210
+     210,
+     269
     ],
     "structures": [],
     "rust": []
@@ -15863,7 +17616,8 @@ window.LC_CATALOG = {
     "structures": [],
     "rust": [
      56,
-     57
+     57,
+     249
     ]
    }
   },
@@ -15919,8 +17673,34 @@ window.LC_CATALOG = {
      70,
      109,
      201,
-     233
+     233,
+     264
     ]
+   }
+  },
+  {
+   "title": "Leaf peeling",
+   "serbian": "Skidanje listova",
+   "slug": "skidanje-listova",
+   "summary": "Iz neusmerenog grafa se skida čvor po čvor koji ima samo jednu vezu. Stablo tako nestane celo, a ono što ostane sadrži krug.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Depth-first search",
+    "Graph",
+    "Kahn's algorithm",
+    "Topological sort",
+    "Union-Find",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     261
+    ],
+    "structures": [],
+    "rust": []
    }
   },
   {
@@ -16051,7 +17831,13 @@ window.LC_CATALOG = {
      222,
      229,
      230,
-     234
+     234,
+     250,
+     255,
+     256,
+     267,
+     269,
+     270
     ]
    }
   },
@@ -16085,7 +17871,8 @@ window.LC_CATALOG = {
      116,
      117,
      124,
-     199
+     199,
+     250
     ],
     "structures": [],
     "rust": []
@@ -16097,7 +17884,8 @@ window.LC_CATALOG = {
    "slug": "leksikografski-poredak",
    "summary": "Poređenje nizova kao reči u rečniku: odlučuje prvo mesto na kom se razlikuju.",
    "groups": [
-    "topics"
+    "topics",
+    "techniques"
    ],
    "related": [
     "Factorial number system",
@@ -16114,9 +17902,12 @@ window.LC_CATALOG = {
      60,
      77,
      165,
-     179
+     179,
+     269
     ],
-    "techniques": [],
+    "techniques": [
+     267
+    ],
     "structures": [],
     "rust": []
    }
@@ -16424,7 +18215,11 @@ window.LC_CATALOG = {
      227,
      233,
      235,
-     236
+     236,
+     241,
+     242,
+     246,
+     247
     ]
    }
   },
@@ -16490,7 +18285,11 @@ window.LC_CATALOG = {
      144,
      145,
      160,
-     161
+     161,
+     242,
+     249,
+     269,
+     270
     ]
    }
   },
@@ -16553,7 +18352,13 @@ window.LC_CATALOG = {
      224,
      227,
      231,
-     233
+     233,
+     248,
+     254,
+     258,
+     263,
+     264,
+     268
     ],
     "techniques": [],
     "structures": [],
@@ -16619,7 +18424,9 @@ window.LC_CATALOG = {
      212,
      216,
      221,
-     240
+     240,
+     256,
+     265
     ],
     "rust": []
    }
@@ -16813,7 +18620,8 @@ window.LC_CATALOG = {
      217,
      221,
      225,
-     226
+     226,
+     265
     ]
    }
   },
@@ -16896,7 +18704,8 @@ window.LC_CATALOG = {
      23,
      88,
      148,
-     218
+     218,
+     264
     ],
     "structures": [],
     "rust": []
@@ -16922,6 +18731,35 @@ window.LC_CATALOG = {
     "techniques": [
      37
     ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Modular arithmetic",
+   "serbian": "Modularna aritmetika",
+   "slug": "modularna-aritmetika",
+   "summary": "Računanje u krugu: posle poslednje vrednosti opet dolazi prva, pa se umesto broja pamti samo njegov ostatak.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Canonical form",
+    "Cycle and stride",
+    "Digital root",
+    "div_euclid",
+    "Greatest common divisor",
+    "Math",
+    "Rolling hash",
+    "Rotated array",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [
+     249,
+     258
+    ],
+    "techniques": [],
     "structures": [],
     "rust": []
    }
@@ -16978,7 +18816,8 @@ window.LC_CATALOG = {
      42,
      84,
      85,
-     188
+     188,
+     255
     ],
     "structures": [],
     "rust": []
@@ -17243,7 +19082,8 @@ window.LC_CATALOG = {
      177,
      181,
      183,
-     185
+     185,
+     262
     ],
     "structures": [],
     "rust": []
@@ -17452,7 +19292,10 @@ window.LC_CATALOG = {
      169,
      187,
      208,
-     229
+     229,
+     242,
+     244,
+     249
     ]
    }
   },
@@ -17488,7 +19331,9 @@ window.LC_CATALOG = {
      165,
      167,
      179,
-     215
+     215,
+     248,
+     249
     ]
    }
   },
@@ -17528,6 +19373,7 @@ window.LC_CATALOG = {
     "Interval DP",
     "Manacher's algorithm",
     "Math",
+    "Parity",
     "Strings",
     "Two pointers"
    ],
@@ -17539,7 +19385,9 @@ window.LC_CATALOG = {
      131,
      132,
      214,
-     234
+     234,
+     266,
+     267
     ],
     "techniques": [],
     "structures": [],
@@ -17574,6 +19422,32 @@ window.LC_CATALOG = {
    }
   },
   {
+   "title": "Parity",
+   "serbian": "Parnost",
+   "slug": "parnost",
+   "summary": "Umesto celog broja pamti se samo da li je paran ili neparan. To je jedan bit, i često je dovoljan za odgovor.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Counting",
+    "Modular arithmetic",
+    "Palindrome",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     266,
+     267
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
    "title": "parse",
    "slug": "parse",
    "summary": "Pretvara tekst u broj ili drugi tip, i vraća grešku ako tekst nije ispravan.",
@@ -17596,7 +19470,9 @@ window.LC_CATALOG = {
      65,
      93,
      150,
-     165
+     165,
+     241,
+     248
     ]
    }
   },
@@ -17664,7 +19540,9 @@ window.LC_CATALOG = {
      170,
      209,
      229,
-     240
+     240,
+     244,
+     259
     ]
    }
   },
@@ -17751,7 +19629,8 @@ window.LC_CATALOG = {
      46,
      47,
      51,
-     60
+     60,
+     267
     ],
     "techniques": [],
     "structures": [],
@@ -17839,7 +19718,10 @@ window.LC_CATALOG = {
      161,
      162,
      166,
-     186
+     186,
+     242,
+     255,
+     268
     ]
    }
   },
@@ -17912,6 +19794,7 @@ window.LC_CATALOG = {
    "related": [
     "Array",
     "Complement lookup",
+    "Difference array",
     "fold",
     "HashMap",
     "Kadane's algorithm",
@@ -17928,7 +19811,8 @@ window.LC_CATALOG = {
      134,
      207,
      209,
-     210
+     210,
+     253
     ],
     "structures": [],
     "rust": []
@@ -17969,7 +19853,8 @@ window.LC_CATALOG = {
      140,
      163,
      212,
-     216
+     216,
+     254
     ],
     "structures": [],
     "rust": []
@@ -18054,7 +19939,14 @@ window.LC_CATALOG = {
      226,
      227,
      230,
-     232
+     232,
+     241,
+     250,
+     254,
+     255,
+     257,
+     261,
+     270
     ]
    }
   },
@@ -18228,7 +20120,10 @@ window.LC_CATALOG = {
      226,
      230,
      235,
-     236
+     236,
+     250,
+     257,
+     270
     ]
    }
   },
@@ -18343,7 +20238,13 @@ window.LC_CATALOG = {
      206,
      212,
      216,
-     234
+     234,
+     241,
+     247,
+     250,
+     254,
+     255,
+     257
     ],
     "techniques": [
      2,
@@ -18435,7 +20336,14 @@ window.LC_CATALOG = {
      230,
      234,
      235,
-     236
+     236,
+     241,
+     254,
+     255,
+     256,
+     257,
+     269,
+     270
     ],
     "structures": [],
     "rust": []
@@ -18525,7 +20433,8 @@ window.LC_CATALOG = {
      184,
      185,
      196,
-     197
+     197,
+     262
     ],
     "rust": []
    }
@@ -18573,7 +20482,8 @@ window.LC_CATALOG = {
    "problems": {
     "topics": [],
     "techniques": [
-     210
+     210,
+     269
     ],
     "structures": [],
     "rust": []
@@ -18673,7 +20583,10 @@ window.LC_CATALOG = {
      203,
      206,
      214,
-     238
+     238,
+     246,
+     248,
+     250
     ]
    }
   },
@@ -18701,7 +20614,9 @@ window.LC_CATALOG = {
      64,
      174,
      179,
-     215
+     215,
+     253,
+     264
     ]
    }
   },
@@ -18796,7 +20711,9 @@ window.LC_CATALOG = {
      161,
      174,
      200,
-     221
+     221,
+     256,
+     265
     ],
     "structures": [],
     "rust": []
@@ -18880,7 +20797,8 @@ window.LC_CATALOG = {
      113,
      129,
      235,
-     236
+     236,
+     257
     ],
     "structures": [],
     "rust": []
@@ -18972,7 +20890,8 @@ window.LC_CATALOG = {
      81,
      146,
      154,
-     227
+     227,
+     267
     ]
    }
   },
@@ -19153,6 +21072,7 @@ window.LC_CATALOG = {
     "Greatest common divisor",
     "Math",
     "step_by",
+    "Trial division",
     "Vec"
    ],
    "problems": {
@@ -19221,7 +21141,10 @@ window.LC_CATALOG = {
      157,
      158,
      168,
-     202
+     202,
+     246,
+     251,
+     258
     ],
     "structures": [],
     "rust": []
@@ -19350,7 +21273,15 @@ window.LC_CATALOG = {
      214,
      217,
      227,
-     228
+     228,
+     241,
+     247,
+     248,
+     254,
+     255,
+     259,
+     265,
+     267
     ]
    }
   },
@@ -19390,7 +21321,8 @@ window.LC_CATALOG = {
      212,
      213,
      218,
-     223
+     223,
+     256
     ]
    }
   },
@@ -19466,6 +21398,33 @@ window.LC_CATALOG = {
    }
   },
   {
+   "title": "Smooth numbers",
+   "serbian": "Glatki brojevi",
+   "slug": "glatki-brojevi",
+   "summary": "Brojevi koji se rastavljaju samo na male proste činioce. Sa granicom 5 to su proizvodi dvojki, trojki i petica, koje LeetCode zove ružnim brojevima.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Factorial",
+    "Greatest common divisor",
+    "Math",
+    "Merging sorted arrays",
+    "Modular arithmetic",
+    "Trial division"
+   ],
+   "problems": {
+    "topics": [
+     263,
+     264
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
    "title": "sort_by",
    "slug": "sort-by",
    "summary": "Sortira niz na mestu po poretku koji zada funkcija za dva elementa, kad redosled ne može ili ne treba da se svede na ključ.",
@@ -19486,7 +21445,8 @@ window.LC_CATALOG = {
     "techniques": [],
     "structures": [],
     "rust": [
-     179
+     179,
+     249
     ]
    }
   },
@@ -19528,7 +21488,9 @@ window.LC_CATALOG = {
      169,
      179,
      215,
-     217
+     217,
+     242,
+     252
     ],
     "techniques": [
      1,
@@ -19572,7 +21534,15 @@ window.LC_CATALOG = {
      215,
      217,
      219,
-     229
+     229,
+     242,
+     249,
+     252,
+     253,
+     259,
+     260,
+     266,
+     268
     ],
     "structures": [],
     "rust": []
@@ -19625,7 +21595,9 @@ window.LC_CATALOG = {
      1,
      11,
      56,
-     135
+     135,
+     252,
+     253
     ]
    }
   },
@@ -19750,7 +21722,8 @@ window.LC_CATALOG = {
      214,
      215,
      218,
-     239
+     239,
+     255
     ]
    }
   },
@@ -19782,7 +21755,9 @@ window.LC_CATALOG = {
      87,
      120,
      189,
-     216
+     216,
+     241,
+     256
     ]
    }
   },
@@ -19817,7 +21792,10 @@ window.LC_CATALOG = {
      115,
      120,
      122,
-     213
+     213,
+     241,
+     255,
+     256
     ]
    }
   },
@@ -19926,7 +21904,8 @@ window.LC_CATALOG = {
      224,
      225,
      227,
-     232
+     232,
+     255
     ],
     "techniques": [],
     "structures": [
@@ -19965,7 +21944,11 @@ window.LC_CATALOG = {
      226,
      227,
      232,
-     236
+     236,
+     241,
+     255,
+     261,
+     270
     ],
     "rust": []
    }
@@ -20044,7 +22027,9 @@ window.LC_CATALOG = {
      123,
      152,
      188,
-     213
+     213,
+     256,
+     265
     ],
     "structures": [],
     "rust": []
@@ -20187,7 +22172,17 @@ window.LC_CATALOG = {
      212,
      214,
      224,
-     227
+     227,
+     241,
+     242,
+     246,
+     247,
+     248,
+     249,
+     257,
+     266,
+     267,
+     269
     ],
     "rust": []
    }
@@ -20216,7 +22211,9 @@ window.LC_CATALOG = {
      71,
      151,
      168,
-     214
+     214,
+     247,
+     267
     ]
    }
   },
@@ -20301,7 +22298,20 @@ window.LC_CATALOG = {
      212,
      214,
      224,
-     227
+     227,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     257,
+     266,
+     267,
+     269
     ],
     "techniques": [],
     "structures": [],
@@ -20417,7 +22427,8 @@ window.LC_CATALOG = {
      183,
      184,
      185,
-     196
+     196,
+     262
     ],
     "structures": [],
     "rust": []
@@ -20480,7 +22491,8 @@ window.LC_CATALOG = {
      135,
      191,
      209,
-     216
+     216,
+     268
     ]
    }
   },
@@ -20524,7 +22536,8 @@ window.LC_CATALOG = {
      189,
      199,
      210,
-     215
+     215,
+     267
     ]
    }
   },
@@ -20579,7 +22592,8 @@ window.LC_CATALOG = {
      27,
      119,
      127,
-     236
+     236,
+     242
     ]
    }
   },
@@ -20595,6 +22609,7 @@ window.LC_CATALOG = {
     "BinaryHeap",
     "Coordinate compression",
     "Counting",
+    "Difference array",
     "flat_map",
     "Intervals",
     "Ordering",
@@ -20605,7 +22620,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      56,
-     218
+     218,
+     253
     ],
     "structures": [],
     "rust": []
@@ -20635,7 +22651,8 @@ window.LC_CATALOG = {
      52,
      89,
      106,
-     119
+     119,
+     267
     ],
     "structures": [],
     "rust": []
@@ -20665,7 +22682,8 @@ window.LC_CATALOG = {
      181,
      183,
      184,
-     185
+     185,
+     262
     ],
     "structures": [],
     "rust": []
@@ -20775,7 +22793,8 @@ window.LC_CATALOG = {
      161,
      172,
      204,
-     235
+     235,
+     254
     ]
    }
   },
@@ -20825,7 +22844,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      207,
-     210
+     210,
+     269
     ],
     "structures": [],
     "rust": []
@@ -20872,7 +22892,8 @@ window.LC_CATALOG = {
    "problems": {
     "topics": [
      207,
-     210
+     210,
+     269
     ],
     "techniques": [],
     "structures": [],
@@ -20893,7 +22914,8 @@ window.LC_CATALOG = {
     "Gosper's hack",
     "Gray code",
     "leading_zeros and ilog2",
-    "Minimum remaining values"
+    "Minimum remaining values",
+    "wrapping_neg"
    ],
    "problems": {
     "topics": [],
@@ -20910,7 +22932,11 @@ window.LC_CATALOG = {
      149,
      166,
      191,
-     216
+     216,
+     263,
+     266,
+     267,
+     269
     ]
    }
   },
@@ -20936,7 +22962,8 @@ window.LC_CATALOG = {
     "topics": [],
     "techniques": [
      105,
-     106
+     106,
+     255
     ],
     "structures": [],
     "rust": []
@@ -21034,7 +23061,35 @@ window.LC_CATALOG = {
      145,
      173,
      230,
-     236
+     236,
+     270
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Trial division",
+   "serbian": "Probno deljenje",
+   "slug": "probno-deljenje",
+   "summary": "Delioci broja se traže isprobavanjem redom, ali samo do korena, jer svaki veći delilac ima manjeg para.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Brute force",
+    "checked_mul",
+    "Greatest common divisor",
+    "Math",
+    "Pruning",
+    "Sieve"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     254,
+     263
     ],
     "structures": [],
     "rust": []
@@ -21101,6 +23156,33 @@ window.LC_CATALOG = {
     "rust": [
      58,
      165
+    ]
+   }
+  },
+  {
+   "title": "truncate",
+   "slug": "truncate",
+   "summary": "Skrati Vec ili String na zadatu dužinu, a zauzetu memoriju zadrži.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Backtracking",
+    "push and pop",
+    "Read and write pointers",
+    "Root-to-leaf path",
+    "splice",
+    "String",
+    "Vec",
+    "Vec::drain",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     257
     ]
    }
   },
@@ -21183,7 +23265,13 @@ window.LC_CATALOG = {
      167,
      170,
      228,
-     234
+     234,
+     243,
+     244,
+     245,
+     246,
+     253,
+     259
     ],
     "structures": [],
     "rust": []
@@ -21230,6 +23318,7 @@ window.LC_CATALOG = {
     "Depth-first search",
     "Flood fill",
     "HashMap",
+    "Leaf peeling",
     "Matrix",
     "Vec"
    ],
@@ -21238,12 +23327,14 @@ window.LC_CATALOG = {
     "techniques": [
      128,
      130,
-     200
+     200,
+     261
     ],
     "structures": [
      128,
      130,
-     200
+     200,
+     261
     ],
     "rust": []
    }
@@ -21265,7 +23356,8 @@ window.LC_CATALOG = {
     "i64::from",
     "Math",
     "Sign as a marker",
-    "try_from"
+    "try_from",
+    "wrapping_neg"
    ],
    "problems": {
     "topics": [],
@@ -21513,7 +23605,29 @@ window.LC_CATALOG = {
      236,
      238,
      239,
-     240
+     240,
+     241,
+     242,
+     243,
+     244,
+     245,
+     247,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     257,
+     259,
+     260,
+     261,
+     264,
+     265,
+     267,
+     268
     ],
     "rust": []
    }
@@ -21759,7 +23873,12 @@ window.LC_CATALOG = {
      232,
      234,
      235,
-     236
+     236,
+     251,
+     255,
+     261,
+     264,
+     270
     ]
    }
   },
@@ -21868,7 +23987,10 @@ window.LC_CATALOG = {
      217,
      219,
      223,
-     239
+     239,
+     249,
+     252,
+     269
     ]
    }
   },
@@ -21938,7 +24060,15 @@ window.LC_CATALOG = {
      219,
      220,
      238,
-     239
+     239,
+     246,
+     247,
+     249,
+     254,
+     259,
+     260,
+     264,
+     267
     ]
    }
   },
@@ -21956,7 +24086,8 @@ window.LC_CATALOG = {
     "get",
     "Myers' bit-parallel algorithm",
     "Rolling hash",
-    "saturating_mul"
+    "saturating_mul",
+    "wrapping_neg"
    ],
    "problems": {
     "topics": [],
@@ -21972,7 +24103,33 @@ window.LC_CATALOG = {
      191,
      212,
      215,
-     238
+     238,
+     241
+    ]
+   }
+  },
+  {
+   "title": "wrapping_neg",
+   "slug": "wrapping-neg",
+   "summary": "Promena znaka koja za najmanji broj vraća njega samog umesto da prekine program; postoji i za tipove bez znaka.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Clearing the lowest set bit",
+    "i32::MIN and i32::MAX",
+    "trailing_zeros and count_ones",
+    "unsigned_abs",
+    "wrapping_add",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     260
     ]
    }
   },
@@ -21990,14 +24147,20 @@ window.LC_CATALOG = {
     "Counting bits by position",
     "Finite automaton",
     "fold",
-    "Gray code"
+    "Gray code",
+    "Parity",
+    "wrapping_neg"
    ],
    "problems": {
     "topics": [],
     "techniques": [
      136,
      137,
-     201
+     201,
+     260,
+     261,
+     266,
+     268
     ],
     "structures": [],
     "rust": []
@@ -22051,7 +24214,13 @@ window.LC_CATALOG = {
      221,
      235,
      238,
-     239
+     239,
+     241,
+     242,
+     249,
+     253,
+     268,
+     269
     ]
    }
   }
@@ -22074,6 +24243,7 @@ window.LC_CATALOG = {
   "O(√n)",
   "O(h)",
   "O(d)",
+  "O(D)",
   "O(k)",
   "O(h + k)",
   "O(min(m, n))",
@@ -22086,6 +24256,7 @@ window.LC_CATALOG = {
   "O(n · α(n))",
   "O(n · 26)",
   "O(max(m, n))",
+  "O(m log(1 + n/m))",
   "O(m + n)",
   "O(D + n)",
   "O(n + e)",
@@ -22116,6 +24287,7 @@ window.LC_CATALOG = {
   "O(n^1,59)",
   "O(m · n / 64)",
   "O(k · n log k)",
+  "O(k · n log n)",
   "O(k · n log(k · n))",
   "O(n · d)",
   "O(n · h)",
@@ -22130,11 +24302,14 @@ window.LC_CATALOG = {
   "O(m · n log(m · n))",
   "O(m · n · log H)",
   "O(n · (n + e))",
+  "O(n log n + k²)",
   "O(n²)",
   "O(L²)",
   "O(m · n²)",
   "O(k²)",
   "O(k · n²)",
+  "O(n · k²)",
+  "O(n² · L)",
   "O(m²)",
   "O(m · n · min(m, n))",
   "O(m · n · min(m, n)²)",
@@ -22152,9 +24327,12 @@ window.LC_CATALOG = {
   "O(n⁴)",
   "O(1,3ⁿ)",
   "O(1,6ⁿ)",
+  "O(K)",
   "O(n · h · K)",
   "O(h · D)",
   "O(k · K)",
+  "O(√n + K · D)",
+  "O(K · √n)",
   "O(n · K)",
   "O(n · d · K)",
   "O(n² · K)",
@@ -22173,6 +24351,7 @@ window.LC_CATALOG = {
   "O(5ⁿ)",
   "O(m · 2ⁿ)",
   "O(n · 2ⁿ)",
+  "O(n · 5^(n/2))",
   "O(m · n · 3ᵏ)",
   "O(m · n · 3^L)",
   "O(m · n · 3^L · L)",
@@ -22182,6 +24361,7 @@ window.LC_CATALOG = {
   "O(n · 4ⁿ)",
   "O(8ⁿ)",
   "O(9ᵐ)",
+  "O(10ⁿ)",
   "O(h · nʰ)",
   "O(n!)",
   "O(n · n!)",

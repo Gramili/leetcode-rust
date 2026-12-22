@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth numbers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Smooth numbers</h1><p><b>Glatki brojevi.</b> Brojevi koji se rastavljaju samo na male proste činioce. Sa granicom 5 to su proizvodi dvojki, trojki i petica, koje LeetCode zove ružnim brojevima.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta su</h3><div><p>Broj je <b>p-gladak</b> ako nijedan njegov prost činilac nije veći od p. Najčešća granica je 5, i tada su dozvoljeni samo 2, 3 i 5:</p>
+<div class="strip"><div class="step"><span>5-glatki  </span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c found"><b>4</b></span><span class="c found"><b>5</b></span><span class="c found"><b>6</b></span><span class="c found"><b>8</b></span><span class="c found"><b>9</b></span><span class="c found"><b>10</b></span><span class="c found"><b>12</b></span><span class="c found"><b>15</b></span></div></div><div class="step"><span>nisu      </span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>11</b></span><span class="c "><b>13</b></span><span class="c "><b>14</b></span></div></div><div class="step"><span>zbog čega </span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>11</b></span><span class="c "><b>13</b></span><span class="c "><b>7</b></span></div></div></div>
+<p>Isti brojevi imaju više imena: Hamingovi brojevi u knjigama o programiranju, regularni brojevi u istoriji matematike, a <b>ružni brojevi</b> (ugly numbers) na LeetCode-u. Jedinica je među njima. Ona nema nijedan prost činilac, pa nema ni preveliki.</p></div></section>
+<section><h3>Provera jednog broja</h3><div><p>Dozvoljeni činioci se skidaju dok ih ima. Ako na kraju ostane 1, drugih činilaca nije ni bilo:</p>
+<pre><span class="t-kw">fn</span> is_smooth(<span class="t-kw">mut</span> n: <span class="t-ty">u64</span>, primes: &amp;[<span class="t-ty">u64</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> <span class="t-kw">false</span>; <span class="t-com">// nula se deli svime, pa petlja ne bi stala</span>
+    }
+    <span class="t-kw">for</span> &amp;p <span class="t-kw">in</span> primes {
+        <span class="t-kw">while</span> n % p == <span class="t-num">0</span> {
+            n /= p;
+        }
+    }
+    n == <span class="t-num">1</span>
+}
+
+assert!(is_smooth(<span class="t-num">12</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]));
+assert!(!is_smooth(<span class="t-num">14</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>])); <span class="t-com">// ostane 7</span>
+assert!(is_smooth(<span class="t-num">14</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>]));
+assert!(is_smooth(<span class="t-num">1</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]));</pre>
+<p>Broj ne mora da se rastavi do kraja, kao kod <a href="probno-deljenje.html">probnog deljenja</a>. Dovoljno je proveriti nekoliko unapred poznatih činilaca, i zato je posao mali i za ogroman broj. Obe varijante i treća, sa jednim jedinim deljenjem, stoje jedna pored druge u zadatku <a href="../problems/leetcode_0263_ugly_number/index.html#skidanje">Ugly Number</a>.</p></div></section>
+<section><h3>Tri broja umesto jednog</h3><div><p>Svaki 5-gladak broj je 2^a · 3^b · 5^c, i to na samo jedan način. Broj je zato isto što i trojka (a, b, c), a množenje brojeva je sabiranje trojki. Odatle slede dve korisne stvari:</p>
+<ul><li><b>x deli y</b> tačno kad nijedan izložilac u x nije veći od onog u y;</li><li>svi glatki brojevi do neke granice su delioci jednog velikog, onog sa najvećim izložiocima.</li></ul>
+<pre><span class="t-com">// Najviše trojki i petica koje jedan i32 može da ima.</span>
+<span class="t-kw">let</span> all = 3_u64.pow(<span class="t-num">19</span>) * 5_u64.pow(<span class="t-num">13</span>);
+assert!(3_u64.pow(<span class="t-num">20</span>) &gt; <span class="t-ty">i32</span>::<span class="t-ty">MAX</span> <span class="t-kw">as</span> <span class="t-ty">u64</span> &amp;&amp; 5_u64.pow(<span class="t-num">14</span>) &gt; <span class="t-ty">i32</span>::<span class="t-ty">MAX</span> <span class="t-kw">as</span> <span class="t-ty">u64</span>);
+
+assert_eq!(all % (<span class="t-num">3</span> * <span class="t-num">3</span> * <span class="t-num">5</span>), <span class="t-num">0</span>); <span class="t-com">// samo trojke i petice</span>
+assert_ne!(all % (<span class="t-num">3</span> * <span class="t-num">7</span>), <span class="t-num">0</span>); <span class="t-com">// sedmica nema para</span></pre></div></section>
+<section><h3>Koliko ih ima</h3><div><p>Na početku su česti, a onda se naglo prorede:</p>
+<div class="scroll"><table><thead><tr><th>do</th><th>5-glatkih</th></tr></thead><tbody><tr><td>100</td><td>34</td></tr><tr><td>1.000</td><td>86</td></tr><tr><td>10.000</td><td>175</td></tr><tr><td>1.000.000</td><td>507</td></tr><tr><td>2.147.483.647, najveći <code>i32</code></td><td>1.691</td></tr></tbody></table></div>
+<p>Razlog se vidi iz trojki. Ako je granica N, izložilac a ne prelazi log₂ N, b ne prelazi log₃ N, a c log₅ N. Broj trojki zato raste kao <b>treći stepen logaritma</b>, mnogo sporije od N. Prebrojati ih može i bez nabrajanja: za svaki par (b, c) se zna koliko dvojki još staje.</p>
+<pre><span class="t-kw">fn</span> count(limit: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> fives = limit;
+    <span class="t-kw">while</span> fives &gt; <span class="t-num">0</span> {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> rest = fives;
+        <span class="t-kw">while</span> rest &gt; <span class="t-num">0</span> {
+            total += rest.ilog2() + <span class="t-num">1</span>; <span class="t-com">// 1, 2, 4, ... do rest</span>
+            rest /= <span class="t-num">3</span>;
+        }
+        fives /= <span class="t-num">5</span>;
+    }
+    total
+}
+
+assert_eq!(count(<span class="t-num">12</span>), <span class="t-num">10</span>);
+assert_eq!(count(<span class="t-num">100</span>), <span class="t-num">34</span>);
+assert_eq!(count(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span> <span class="t-kw">as</span> <span class="t-ty">u64</span>), <span class="t-num">1_691</span>);</pre></div></section>
+<section><h3>Kako se nabrajaju po veličini</h3><div><p>Tri petlje po izložiocima daju sve brojeve, ali izmešano. Redom po veličini se dobijaju iz jednog zapažanja: svaki osim jedinice je 2, 3 ili 5 puta neki <b>manji</b> gladak broj. Niz zato može da se pravi od samog sebe:</p>
+<pre><span class="t-kw">fn</span> first(count: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> found = vec![<span class="t-num">1</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> at = [<span class="t-num">0</span>; <span class="t-num">3</span>]; <span class="t-com">// čiji je proizvod na redu, za svaki činilac</span>
+    <span class="t-kw">while</span> found.len() &lt; count {
+        <span class="t-kw">let</span> next = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>].iter().zip(at).map(|(p, i)| p * found[i]).min().unwrap();
+        found.push(next);
+        <span class="t-kw">for</span> (p, i) <span class="t-kw">in</span> [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>].iter().zip(&amp;<span class="t-kw">mut</span> at) {
+            <span class="t-kw">if</span> p * found[*i] == next {
+                *i += <span class="t-num">1</span>; <span class="t-com">// svaki koji je dao ovaj broj, a ne samo prvi</span>
+            }
+        }
+    }
+    found
+}
+
+assert_eq!(first(<span class="t-num">11</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">10</span>, <span class="t-num">12</span>, <span class="t-num">15</span>]);</pre>
+<p>To je <a href="spajanje-sortiranih-nizova.html">spajanje uređenih nizova</a>, samo što nizovi nastaju usput. Korak po korak: <a href="../problems/leetcode_0264_ugly_number_2/index.html#tri_pokazivaca">Ugly Number II</a>. Isti zadatak pokazuje i <a href="../problems/leetcode_0264_ugly_number_2/index.html#hip">hip</a>, i <a href="../problems/leetcode_0264_ugly_number_2/index.html#prebrojavanje">prebrojavanje sa binarnom pretragom</a>.</p></div></section>
+<section><h3>Gde se sreću u stvarnim programima</h3><div><ul><li><b>Dužina za brzu Furijeovu transformaciju.</b> FFT deli ulaz na jednake delove, pa je najbrži kad se dužina rastavlja na male činioce. Signal se zato dopuni nulama do prve glatke dužine. Biblioteke za to imaju gotovu funkciju, na primer <code>next_fast_len</code> u SciPy.</li><li><b>Podela bez ostatka.</b> Sat ima 60 minuta, a krug 360 stepeni. Oba broja su glatka i imaju mnogo delilaca, pa se lako dele na polovine, trećine, četvrtine i petine.</li><li><b>Konačan zapis razlomka.</b> 1/n ima konačno mnogo cifara u osnovi 60 tačno kad je n 5-gladak. U osnovi 10 su dozvoljeni samo 2 i 5, i zato je 1/3 beskonačan decimalan broj.</li></ul>
+<p>Prva glatka dužina od zadate naviše, bez biblioteke:</p>
+<pre><span class="t-kw">fn</span> next_smooth(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = n.next_power_of_two(); <span class="t-com">// sigurno dovoljno</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> fives = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> fives &lt; best {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> x = fives;
+        <span class="t-kw">while</span> x &lt; best {
+            <span class="t-com">// x puta najmanji stepen dvojke koji stigne do n</span>
+            best = best.min(x * n.div_ceil(x).next_power_of_two());
+            x *= <span class="t-num">3</span>;
+        }
+        fives *= <span class="t-num">5</span>;
+    }
+    best
+}
+
+assert_eq!(next_smooth(<span class="t-num">1_000</span>), <span class="t-num">1_000</span>); <span class="t-com">// 2³ · 5³</span>
+assert_eq!(next_smooth(<span class="t-num">1_025</span>), <span class="t-num">1_080</span>); <span class="t-com">// stepen dvojke bi bio 2.048</span>
+assert_eq!(next_smooth(<span class="t-num">7</span>), <span class="t-num">8</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Nula.</b> Deljiva je svakim brojem, pa petlja za skidanje činilaca nikad ne stane. Mora da se odbije unapred.</li><li><b>Negativni brojevi.</b> Definicija govori samo o pozitivnim.</li><li><b>Isti broj na dva načina.</b> 6 je i 2 · 3 i 3 · 2. Kod nabrajanja mora da se upiše jednom.</li><li><b>Prekoračenje.</b> Proizvod sa 5 izađe iz tipa pre samog broja koji se traži. Hip kandidate pravi unapred, pa mu treba širi tip.</li><li><b>Glatko nije isto što i deljivo sa 2, 3 ili 5.</b> Broj 14 je paran, a nije 5-gladak: pitanje je da li ima <b>još nešto</b>, a ne da li ima dozvoljeni činilac.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0263_ugly_number/index.html">263. Ugly Number</a>: Da li broj nema drugih prostih činilaca osim 2, 3 i 5.</li><li><a href="../problems/leetcode_0264_ugly_number_2/index.html">264. Ugly Number II</a>: Koji je n-ti po veličini broj bez drugih prostih činilaca osim 2, 3 i 5.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="probno-deljenje.html">Trial division</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":43,"of":52,"prev":{"name":"Sliding window","href":"klizni-prozor.html"},"next":{"name":"Sorting","href":"sortiranje.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0263_ugly_number"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

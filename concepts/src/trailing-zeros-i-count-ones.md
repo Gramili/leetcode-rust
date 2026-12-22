@@ -1,7 +1,7 @@
 ---
 title: trailing_zeros and count_ones
 summary: Broj nula na desnom kraju binarnog zapisa i broj jedinica u njemu; u maski su to najmanji element i veličina skupa.
-related: bitmaska, operacije-nad-bitovima, pomeranje-bitova, najmanje-mogucnosti-prvo, leading-zeros-i-ilog2, gosperov-postupak, grejov-kod
+related: bitmaska, operacije-nad-bitovima, pomeranje-bitova, najmanje-mogucnosti-prvo, leading-zeros-i-ilog2, gosperov-postupak, grejov-kod, wrapping-neg
 docs: u16::trailing_zeros | https://doc.rust-lang.org/std/primitive.u16.html#method.trailing_zeros
 docs: u16::count_ones | https://doc.rust-lang.org/std/primitive.u16.html#method.count_ones
 docs: u16::wrapping_neg | https://doc.rust-lang.org/std/primitive.u16.html#method.wrapping_neg

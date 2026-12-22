@@ -20,4 +20,4 @@ problems: 0157, 0158
 - treba red po red: `BufReader::lines` (ili `read_line` u isti `String`, da se ne zauzima memorija za svaki red).
 - izvor je ogroman, a treba samo deo: preskoči višak sa `io::copy` u `io::sink()` ili `seek`, umesto čitanja u bafer.
 
-**Zamka:** jedan `read` sme da vrati manje nego što je traženo, i to nije kraj izvora; samo 0 je kraj. Ostatak komada u lokalnoj promenljivoj nestaje između dva poziva, pa mora da bude u strukturi. Kod zapisa sa dužinom ispred, dužina iz tuđeg izvora mora da se ograniči pre zauzimanja memorije.
+**Zamka:** jedan `read` sme da vrati manje nego što je traženo, i to nije kraj izvora; samo 0 je kraj. Ostatak komada u lokalnoj promenljivoj nestaje između dva poziva, pa mora da bude u strukturi. Kod zapisa sa dužinom ispred, dužina iz tuđeg izvora mora da se ograniči pre zauzimanja memorije. Ako `read_exact` prekine istek vremena, već pročitani bajtovi su izgubljeni; tada čitaj sa `read` u sopstveni bafer. `ChunkReader` ne prenosi grešku izvora: ako `next` može da ne uspe, neka vraća `Result`.

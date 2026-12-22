@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digit DP</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Digit DP</h1><p><b>Dinamičko programiranje po ciframa.</b> Koliko brojeva do granice ima neko svojstvo cifara: prati se granica cifru po cifru, a slobodan ostatak se ne nabraja nego računa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Kakva pitanja rešava</h3><div><p>„Koliko brojeva od <code>a</code> do <code>b</code> ima svojstvo koje zavisi od njihovih <b>cifara</b>?“ Na primer: nema dve jednake cifre zaredom, zbir cifara je deljiv sa 7, ne sadrži četvorku, ili se vidi isto i naopačke.</p>
+<p>Opseg ume da ima milijarde milijardi brojeva, a cifara je i tada samo osamnaest. Digit DP radi posao srazmeran broju <b>cifara</b>. Naziv znači dinamičko programiranje nad ciframa; na srpskom nema ustaljenog imena.</p></div></section>
+<section><h3>Prvo: od dve granice na jednu</h3><div><p>Opseg od <code>a</code> do <code>b</code> je razlika dva početka: svi do <code>b</code>, bez onih ispod <code>a</code>. Isti potez kao kod <a href="prefiksni-zbirovi.html">prefiksnih zbirova</a>. Ostaje jedno pitanje: koliko ih ima do jedne granice?</p></div></section>
+<section><h3>Ključno zapažanje</h3><div><p>Uzmi broj manji od granice, iste dužine. Do nekog mesta su im cifre iste, a na prvom mestu gde se razlikuju broj ima <b>manju</b> cifru. Sve posle toga je slobodno: šta god da stoji, broj ostaje manji.</p>
+<div class="strip"><div class="step"><span>granica</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>7</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>prva manja</span><div class="cells"><span class="c active"><b>3</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>ista, pa manja</span><div class="cells"><span class="c compare"><b>5</b></span><span class="c active"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>dve iste, pa manja</span><div class="cells"><span class="c compare"><b>5</b></span><span class="c compare"><b>2</b></span><span class="c active"><b>6</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>sve iste</span><div class="cells"><span class="c compare"><b>5</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>4</b></span></div></div></div>
+<p>Svaki broj do granice je u tačno jednom od tih redova. Prazna mesta se ne nabrajaju. Dovoljno je znati na koliko načina mogu da se popune, a to ne zavisi od granice.</p></div></section>
+<section><h3>Dva dela rešenja</h3><div><ol><li><b>Tabela slobodnih ostataka.</b> Koliko ima načina da se popuni k mesta, ako je do sada važno samo <i>stanje</i>. To je pravo <a href="dinamicko-programiranje.html">dinamičko programiranje</a>: red za k mesta se računa iz reda za k − 1.</li><li><b>Hod po granici.</b> Za svako mesto se saberu ostaci za sve manje cifre, pa se pređe na istu cifru i ide dalje.</li></ol>
+<p>Stanje je ono što od prethodnih cifara treba zapamtiti da bi se ostatak ispravno popunio. Za „nema dve iste zaredom“ je to poslednja cifra. Za „zbir je deljiv sa 7“ je zbir do sada, po modulu 7. Što je manje stanja, to je tabela manja.</p></div></section>
+<section><h3>Primer: bez dve jednake cifre zaredom</h3><div><p>Ovde je dovoljno pratiti poslednju cifru. Kad je ona poznata, sledeća sme da bude bilo koja od preostalih devet, pa slobodan ostatak od k mesta ima 9ᵏ mogućnosti. Tabela se svodi na stepene:</p>
+<pre><span class="t-com">/// Koliko brojeva od 1 do `bound` nema dve jednake cifre zaredom.</span>
+<span class="t-kw">fn</span> count(bound: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> digits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = bound
+        .to_string()
+        .bytes()
+        .map(|b| <span class="t-ty">u64</span>::from(b - <span class="t-num">b'0'</span>))
+        .collect();
+    <span class="t-kw">let</span> n = digits.len();
+
+    <span class="t-com">// kraći brojevi: prva cifra nije nula, svaka sledeća je jedna od devet</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total: <span class="t-ty">u64</span> = (<span class="t-num">1</span>..n).map(|len| 9_u64.pow(len <span class="t-kw">as</span> <span class="t-ty">u32</span>)).sum();
+
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> previous = <span class="t-ty">None</span>;
+    <span class="t-kw">for</span> (i, &amp;digit) <span class="t-kw">in</span> digits.iter().enumerate() {
+        <span class="t-kw">let</span> first = <span class="t-ty">u64</span>::from(i == <span class="t-num">0</span>); <span class="t-com">// na početku ne sme nula</span>
+        <span class="t-kw">let</span> smaller = (first..digit).filter(|d| <span class="t-ty">Some</span>(*d) != previous).count();
+        total += smaller <span class="t-kw">as</span> <span class="t-ty">u64</span> * 9_u64.pow((n - i - <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">u32</span>);
+        <span class="t-kw">if</span> previous == <span class="t-ty">Some</span>(digit) {
+            <span class="t-kw">return</span> total; <span class="t-com">// granica sama krši pravilo, dalje se ne prati</span>
+        }
+        previous = <span class="t-ty">Some</span>(digit);
+    }
+    total + <span class="t-num">1</span> <span class="t-com">// i sama granica ispunjava uslov</span>
+}
+
+<span class="t-com">// poređenje sa prebrojavanjem jedan po jedan</span>
+<span class="t-kw">let</span> slow = |bound: <span class="t-ty">u64</span>| {
+    (<span class="t-num">1</span>..=bound)
+        .filter(|x| x.to_string().as_bytes().windows(<span class="t-num">2</span>).all(|w| w[<span class="t-num">0</span>] != w[<span class="t-num">1</span>]))
+        .count() <span class="t-kw">as</span> <span class="t-ty">u64</span>
+};
+<span class="t-kw">for</span> bound <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">3000</span> {
+    assert_eq!(count(bound), slow(bound));
+}
+assert_eq!(count(<span class="t-num">999_999_999_999_999_999</span>), <span class="t-num">168_856_464_709_124_010</span>);</pre>
+<p>Poslednji red odgovara na pitanje o milijardu milijardi brojeva, u osamnaest koraka.</p></div></section>
+<section><h3>Primer: zbir cifara deljiv sa 7</h3><div><p>Kad stanja ima više, tabela je stvarno tabela. <code>free[k][r]</code> je broj načina da se popuni k mesta tako da zbir, zajedno sa dosadašnjim ostatkom r, bude deljiv sa 7. Vodeće nule ovde ne smetaju, jer ne menjaju zbir, pa kraći brojevi ne traže poseban slučaj.</p>
+<pre><span class="t-com">/// Koliko brojeva od 0 do `bound` ima zbir cifara deljiv sa 7.</span>
+<span class="t-kw">fn</span> count(bound: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> digits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = bound
+        .to_string()
+        .bytes()
+        .map(|b| <span class="t-ty">usize</span>::from(b - <span class="t-num">b'0'</span>))
+        .collect();
+    <span class="t-kw">let</span> n = digits.len();
+
+    <span class="t-com">// nijedno mesto: uspeva samo ako je zbir već deljiv</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> free = vec![[0_u64; <span class="t-num">7</span>]; n + <span class="t-num">1</span>];
+    free[<span class="t-num">0</span>][<span class="t-num">0</span>] = <span class="t-num">1</span>;
+    <span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">1</span>..=n {
+        <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">7</span> {
+            free[k][r] = (<span class="t-num">0</span>..<span class="t-num">10</span>).map(|d| free[k - <span class="t-num">1</span>][(r + d) % <span class="t-num">7</span>]).sum();
+        }
+    }
+
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> total, <span class="t-kw">mut</span> rest) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> (i, &amp;digit) <span class="t-kw">in</span> digits.iter().enumerate() {
+        <span class="t-kw">for</span> smaller <span class="t-kw">in</span> <span class="t-num">0</span>..digit {
+            total += free[n - i - <span class="t-num">1</span>][(rest + smaller) % <span class="t-num">7</span>];
+        }
+        rest = (rest + digit) % <span class="t-num">7</span>;
+    }
+    total + <span class="t-ty">u64</span>::from(rest == <span class="t-num">0</span>)
+}
+
+<span class="t-kw">let</span> digit_sum = |x: <span class="t-ty">u64</span>| -&gt; <span class="t-ty">u64</span> {
+    x.to_string().bytes().map(|b| <span class="t-ty">u64</span>::from(b - <span class="t-num">b'0'</span>)).sum()
+};
+<span class="t-kw">let</span> slow = |bound: <span class="t-ty">u64</span>| (<span class="t-num">0</span>..=bound).filter(|x| digit_sum(*x) % <span class="t-num">7</span> == <span class="t-num">0</span>).count() <span class="t-kw">as</span> <span class="t-ty">u64</span>;
+<span class="t-kw">for</span> bound <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3000</span> {
+    assert_eq!(count(bound), slow(bound));
+}</pre>
+<p>Posao je broj cifara, puta broj stanja, puta deset.</p></div></section>
+<section><h3>Oblik sa rekurzijom</h3><div><p>Često se isto piše kao funkcija sa <a href="memoizacija.html">memoizacijom</a>, koja bira cifru po cifru i nosi tri podatka:</p>
+<ul><li><b>mesto</b> na kom se stoji;</li><li><b>stanje</b>, ono što je važno od prethodnih cifara;</li><li><b>da li se još prati granica</b>. Dok se prati, cifra ide najviše do cifre granice. Čim se izabere manja, ide do 9, i više se ne vraća na praćenje.</li></ul>
+<p>Rezultat sme da se pamti samo kad se granica <b>ne</b> prati, jer tada ne zavisi od nje. Deo koji je prati je jedan jedini put, pa se ionako ne ponavlja. Hod po granici iz prethodnih primera je taj put, napisan kao petlja.</p></div></section>
+<section><h3>Kad je desna polovina određena levom</h3><div><p>U zadatku <a href="../problems/leetcode_0248_strobogrammatic_number_3/index.html#cifra_po_cifra">Strobogrammatic Number III</a> se broje brojevi koji se vide isto i naopačke. Cifra na početku tu određuje cifru na kraju, pa slobodnih mesta ima upola manje. Granica se prati samo do sredine.</p>
+<p>Na kraju ostaje jedan broj, čija je leva polovina ista kao u granici. Njegova desna polovina nije izabrana nego izračunata, i može da bude i veća od granice. Zato se poredi posebno. To je razlika u odnosu na primere iznad, gde je poslednji broj uvek sama granica.</p></div></section>
+<section><h3>Kad može i jednostavnije</h3><div><p>Ako se broje <b>cifre</b>, a ne brojevi, mesta su često nezavisna i svako se računa za sebe. Tako radi <a href="../problems/leetcode_0233_number_of_digit_one/index.html#mesto">Number of Digit One</a>: koliko puta je jedinica na jedinicama, koliko na deseticama. Isti zadatak ima i <a href="../problems/leetcode_0233_number_of_digit_one/index.html#vodeca">rešenje po vodećoj cifri</a>, koje je već na pola puta do ovog postupka.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Vodeće nule.</b> Kod nekih svojstava ne smetaju (zbir cifara), a kod nekih menjaju odgovor („nema dve iste zaredom“, „ne sadrži nulu“). Tada se kraći brojevi broje posebno, ili se u stanje doda „broj još nije počeo“.</li><li><b>Sama granica.</b> Hod po granici broji strogo manje. Ona se dodaje na kraju, i to samo ako i sama ima traženo svojstvo.</li><li><b>Donja granica.</b> Oduzimaju se brojevi <b>ispod</b> nje. Ko oduzme i nju, izgubi jedan broj baš kad ona ispunjava uslov.</li><li><b>Granica koja prekida.</b> Čim njena cifra prekrši pravilo, petlja mora da stane. Dalje bi se brojali brojevi koji ga već krše.</li><li><b>Veličina brojeva.</b> Odgovor raste skoro kao i sam opseg, pa često traži <code>u64</code>, ili ostatak pri deljenju nekim brojem kad ga zadatak propiše.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Svojstvo ne zavisi od cifara nego od vrednosti: da li je broj prost, ili potpun kvadrat. Iz cifara se to ne vidi uz malo stanja.</li><li>Stanje mora da pamti skoro sve prethodne cifre. Tabela je tada velika koliko i samo nabrajanje.</li><li>Traže se sami brojevi, a ne koliko ih je. Tada mora da se <a href="vracanje-unazad.html">nabraja</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0248_strobogrammatic_number_3/index.html">248. Strobogrammatic Number III</a>: Koliko brojeva između dve granice od najviše 15 cifara izgleda isto i naopačke.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="dp-sa-stanjima.html">State machine DP</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":38,"of":156,"prev":{"name":"Digit by digit","href":"cifra-po-cifra.html"},"next":{"name":"Dijkstra's algorithm","href":"dajkstrin-algoritam.html"}}]);</script>
+</body>
+</html>

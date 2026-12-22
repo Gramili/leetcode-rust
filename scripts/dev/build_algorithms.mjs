@@ -5,6 +5,7 @@
 //   node scripts/dev/build_algorithms.mjs                    svi algoritmi
 //   node scripts/dev/build_algorithms.mjs rust_patterns      svi Rust obrasci
 //   node scripts/dev/build_algorithms.mjs rust_patterns borrow    samo oni čije ime sadrži "borrow"
+//   node scripts/dev/build_algorithms.mjs memory --deo=2/4  svaka četvrta, za uporedan rad (verify.sh); spisak i veze piše samo deo 1
 import { strictCheck } from "./strict.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -217,7 +218,7 @@ function build(name) {
 const ORDER = ["O(1)", "O(1) po pozivu", "O(log n)", "O(k)", "O(n)", "O(n) po pozivu", "O(n log n)"];
 
 // Redosled grupa za prethodna i sledeća stranica; nepoznate grupe idu posle ovih.
-const GROUP_ORDER = ["Creational", "Structural", "Behavioral", "Arrays", "Searching", "Sorting", "Graphs", "Strings", "Dynamic programming", "Randomized", "Hashing", "Queues", "Caches", "Ordered sets", "Disjoint sets", "Prefix trees", "Range queries", "Ports and adapters", "Wiring", "Messaging", "Boundaries", "Layers", "Error handling", "Enums and matching", "Iterators", "Types as guarantees", "Ownership and borrowing", "Ownership", "Borrowing", "Stack", "Heap", "Smart pointers", "Static", "Layout", "Traits and dispatch", "Concurrency", "Strings and memory"];
+const GROUP_ORDER = ["Creational", "Structural", "Behavioral", "Arrays", "Searching", "Sorting", "Graphs", "Strings", "Dynamic programming", "Randomized", "Hashing", "Queues", "Caches", "Ordered sets", "Disjoint sets", "Prefix trees", "Range queries", "Arenas", "Text buffers", "Ports and adapters", "Wiring", "Messaging", "Reliability", "Data", "Processing", "Boundaries", "Layers", "Error handling", "Enums and matching", "Iterators", "Types as guarantees", "Ownership and borrowing", "Ownership", "Borrowing", "Stack", "Heap", "Smart pointers", "Static", "Layout", "Traits and dispatch", "Concurrency", "Strings and memory"];
 function writeNav() {
   const items = readdirSync(dirRoot).filter((n) => existsSync(join(dirRoot, n, "nav.json")))
     .map((n) => JSON.parse(readFileSync(join(dirRoot, n, "nav.json"), "utf8")));
@@ -259,12 +260,17 @@ function listPage(kind, items) {
 `;
 }
 
-const names = readdirSync(dirRoot).filter((n) => existsSync(join(dirRoot, n, "algorithm.js"))).sort().filter((n) => n.includes(filter));
-if (!names.length) { console.error("Nema takvog algoritma."); process.exit(1); }
-const built = names.map(build);
+const [part, parts] = (process.argv.find((a) => a.startsWith("--deo="))?.slice(6) ?? "1/1").split("/").map(Number);
+if (!(part >= 1 && part <= parts)) { console.error("--deo=1/4"); process.exit(1); }
+const chosen = readdirSync(dirRoot).filter((n) => existsSync(join(dirRoot, n, "algorithm.js"))).sort().filter((n) => n.includes(filter));
+if (!chosen.length) { console.error("Nema takvog algoritma."); process.exit(1); }
+const names = chosen.filter((_, i) => i % parts === part - 1);
+for (const name of names) build(name);
+if (part > 1) { console.log(`${kind}, deo ${part}/${parts}: ${names.length}`); process.exit(0); }
+const built = chosen.map((name) => ({ name, spec: loadSpec(join(dirRoot, name)).spec }));
 // Prethodna i sledeća stranica: svaka jedinica piše nav.json, a nav.data.js se uvek piše iz svih.
 for (const { name, spec } of built) writeFileSync(join(dirRoot, name, "nav.json"), JSON.stringify({ title: spec.title, group: spec.group ?? "", page: `${name}/index.html` }));
 writeNav();
 // Tabela pokriva sve u celini, pa se piše samo kad se grade svi.
-if (!filter) writeFileSync(join(dirRoot, "index.html"), listPage(kind, built.map(({ name, spec }) => ({ name, spec }))));
-console.log(`${kind}: ${built.length}`);
+if (!filter) writeFileSync(join(dirRoot, "index.html"), listPage(kind, built));
+console.log(`${kind}: ${names.length} od ${chosen.length}`);

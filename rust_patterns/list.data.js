@@ -35,6 +35,16 @@ window.LC_LIST = {
    "best": "Kanal"
   },
   {
+   "title": "Collect into Result",
+   "summary": "Niz pojedinačnih ishoda postaje jedan: ceo spisak ili prva greška, umesto da se loši elementi tiho preskoče.",
+   "page": "collect_result/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "collect u Result"
+  },
+  {
    "title": "Cow instead of always cloning",
    "summary": "Funkcija vraća pogled na ulaz kad nema šta da se promeni, a nov tekst samo kad mora.",
    "page": "cow/index.html",
@@ -65,6 +75,16 @@ window.LC_LIST = {
    "best": "Enum i match"
   },
   {
+   "title": "Enum state instead of flags",
+   "summary": "Polja bool i Option dozvoljavaju ekran koji je i uspeo i pao; enum sa podacima po varijanti ima samo stanja koja postoje.",
+   "page": "enum_state/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Enum sa podacima po varijanti"
+  },
+  {
    "title": "Error enum instead of String errors",
    "summary": "Greška kao enum sa From i source: pozivalac bira reakciju po varijanti, a ne po rečima u poruci.",
    "page": "error_enum/index.html",
@@ -83,6 +103,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Extension trait"
+  },
+  {
+   "title": "Flexible parameters",
+   "summary": "Potpis &String tera pozivaoca na kopiju; &str prima svaki tekst, a impl Into<String> ide samo tamo gde se vrednost čuva.",
+   "page": "flexible_params/index.html",
+   "group": "Ownership and borrowing",
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "&str za čitanje, Into za čuvanje"
   },
   {
    "title": "Interior mutability behind a shared reference",
@@ -105,6 +135,16 @@ window.LC_LIST = {
    "best": "Prolaz sa pamćenjem"
   },
   {
+   "title": "Short lock scope",
+   "summary": "Brava traje koliko i odluka, a ne koliko i posao: proveri i zauzmi zajedno, pusti, pa tek onda čekaj.",
+   "page": "lock_scope/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Rezervacija pod kratkom bravom"
+  },
+  {
    "title": "Exhaustive match instead of wildcard",
    "summary": "Match bez grane _ ne da programu da se prevede dok svako novo stanje ne dobije svoj odgovor.",
    "page": "match_exhaustive/index.html",
@@ -123,6 +163,16 @@ window.LC_LIST = {
    "space": "O(1)",
    "solutions": 2,
    "best": "Svaki broj ima svoj tip"
+  },
+  {
+   "title": "Options struct with Default",
+   "summary": "Dva zamenjena bool argumenta se prevedu i isključe zaštitu veze; struktura sa imenovanim poljima i ..Default::default() to ne dozvoljava.",
+   "page": "options_default/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Struktura podešavanja"
   },
   {
    "title": "Parse, don't validate",

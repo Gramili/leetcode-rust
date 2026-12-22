@@ -2,7 +2,7 @@
 title: Binary search
 serbian: Binarna pretraga
 summary: Svako poređenje odbaci polovinu preostalih mogućnosti, pa je koraka samo log n.
-related: sortiranje, dva-pokazivaca, ordering, niz, izbor-k-tog-elementa, partition-point, podeli-pa-vladaj, udvostrucavanje, binary-search, rotiran-niz, pretraga-bez-grananja, interpolaciona-pretraga, njutnova-metoda, stepenicasta-pretraga
+related: sortiranje, dva-pokazivaca, ordering, niz, izbor-k-tog-elementa, partition-point, podeli-pa-vladaj, udvostrucavanje, binary-search, rotiran-niz, pretraga-bez-grananja, interpolaciona-pretraga, njutnova-metoda, stepenicasta-pretraga, eksponencijalna-pretraga
 ---
 ## Ideja
 

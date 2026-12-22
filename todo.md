@@ -24,6 +24,8 @@
 
 **Posle prerade 201–240 (20. 12. 2026):** iznova su napisane `redosled-zavisnosti`, `pretraga-po-prefiksu`, `najveci-k`, `najvece-istovremeno`, `izraz-iz-teksta` i `maksimum-u-prozoru`, sa modulima i merenjem. Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlozi koji nisu napravljeni, jer su ređi: `bez-jednog` (šta ostaje bez svakog pojedinačnog člana, 0238), preklapanje kraja jednog i početka drugog izvoda (KMP, 0214), zbir nad prozorom koji ne može da se oduzme (dva steka, 0232).
 
+**Slepa proba ponovljena 22. 12. 2026**, sa svim karticama do `najblizi-dogadjaj`: 15 od 15 tačno, a sva četiri nepokrivena opisa su prepoznata. Našla je grešku u `read_framed` (prekid usred dužine se računao kao uredan kraj) i zastareo spisak nepokrivenog u skillu; oba su ispravljena. Ostale zamerke, nisu urađene: `nadji.mjs` i za nepokriven problem ponudi do četiri kartice; `rastavljanje-na-reci` ne kaže šta kad reč nije u rečniku; `spajanje-uredjenih` ne kaže da se poredi ceo zapis; `povezane-oblasti` ne kaže kako se dobija najveća površina.
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.
@@ -122,7 +124,7 @@ Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), br
 
 ## Memory: primeri
 
-Celina `memory/` ima 20 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Novih predloga trenutno nema. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+Celina `memory/` ima 25 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Pet novih (21–25) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
 
 Prvih šest (preporuka):
 - [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
@@ -138,9 +140,16 @@ Posle njih:
 - [x] 9. Struct layout and padding: prazni bajtovi između polja, i redosled polja uz `repr(C)` → `memory/struct_layout`
 - [x] 10. Option and enum size: zašto je `Option<Box<T>>` iste veličine kao `Box<T>`, a `Option<u64>` duplo veći od `u64` → `memory/enum_size`
 
+Dodato 22. 12. 2026:
+- [x] 21. Array, Vec and boxed slice: `[T; N]` ceo na stack-u, `Vec` sa praznim mestom, `Box<[T]>` bez njega → `memory/array_vec_slice`
+- [x] 22. Partial moves: iz strukture ode jedno polje, a ostala ostanu; kad to ne sme → `memory/partial_moves`
+- [x] 23. Iterator chains: `map` i `filter` su strukture na stack-u, a heap se dira tek kod `collect` → `memory/iterator_chains`
+- [x] 24. Generics and monomorphization: jedna funkcija u kodu, po jedna u programu za svaki tip → `memory/generics`
+- [x] 25. Self-referential struct: zašto struktura ne sme da drži pogled na samu sebe, i šta umesto toga → `memory/self_reference`
+
 ## Data structures: sledeće strukture
 
-Celina `data_structures/` ima 10 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i prvih pet sa ovog spiska (20. 12. 2026). Predlozi od 20. 12. 2026, redom kojim bi se radili; izbor još nije potvrđen. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
+Celina `data_structures/` ima 15 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
 
 Prvih pet (preporuka):
 - [x] 1. Binary heap: stablo smešteno u niz, najmanji je uvek na vrhu (delom u `algorithms/heapsort`) → `data_structures/binary_heap`
@@ -150,31 +159,40 @@ Prvih pet (preporuka):
 - [x] 5. Fenwick tree: zbir dela niza koji se stalno menja → `data_structures/fenwick_tree`
 
 Posle njih:
-- [ ] 6. Segment tree: isto, ali i najmanji, najveći i izmena celog opsega
-- [ ] 7. Red-black tree: stablo koje se samo ispravlja rotacijama
-- [ ] 8. Slab with generations: mesta se ponovo koriste, a stari ključ se prepozna kao nevažeći (srodno: `rust_patterns/arena_indices`)
-- [ ] 9. Gap buffer: tekst sa rupom na mestu kursora
-- [ ] 10. Count-Min Sketch: približno brojanje u maloj, stalnoj memoriji
+- [x] 6. Segment tree: isto, ali i najmanji, najveći i izmena celog opsega → `data_structures/segment_tree`
+- [x] 7. Red-black tree: stablo koje se samo ispravlja rotacijama → `data_structures/red_black_tree`
+- [x] 8. Slab with generations: mesta se ponovo koriste, a stari ključ se prepozna kao nevažeći (srodno: `rust_patterns/arena_indices`) → `data_structures/slab_generations`
+- [x] 9. Gap buffer: tekst sa rupom na mestu kursora → `data_structures/gap_buffer`
+- [x] 10. Count-Min Sketch: približno brojanje u maloj, stalnoj memoriji → `data_structures/count_min_sketch`
 
 Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve stranice, povezane međusobno. Postojećem B-tree nedostaje brisanje; to je posebna dopuna.
 
+## Rust patterns: sledeće stranice
+
+Celina `rust_patterns/` ima 25 stranica. Novih pet, 22. 12. 2026, na zahtev korisnika:
+- [x] 1. Enum state instead of flags: `bool` i `Option` polja dozvoljavaju stanja koja ne postoje → `rust_patterns/enum_state`
+- [x] 2. Flexible parameters: `&str`, `AsRef` i `Into` umesto `&String` i `&Vec<T>` → `rust_patterns/flexible_params`
+- [x] 3. Collect into Result: prva greška ili sve greške, bez ručne petlje → `rust_patterns/collect_result`
+- [x] 4. Short lock scope: brava se pušta pre sporog posla; koliko dugo živi privremeni čuvar → `rust_patterns/lock_scope`
+- [x] 5. Options struct with Default: imenovana podešavanja umesto dugog spiska argumenata → `rust_patterns/options_default`
+
 ## Architecture: sledeće stranice
 
-Celina `architecture/` ima 5 stranica (Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer, Layered architecture). Predlozi od 20. 12. 2026, redom kojim bi se radili; izbor još nije potvrđen. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
+Celina `architecture/` ima 15 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
 
 Prvih pet (preporuka), svaka polazi od kvara koji se odigra korak po korak:
-- [ ] 1. Transactional outbox: izmena i poruka se upišu zajedno, pa se poruka ne izgubi kad program padne između (nastavlja `architecture/events`)
-- [ ] 2. Idempotency and retries: isti zahtev stigne dvaput, a naplati se jednom (nastavlja 1)
-- [ ] 3. Circuit breaker: tuđ servis ne radi, pa se neko vreme ni ne zove
-- [ ] 4. Saga: posao kroz više servisa; kad treći korak padne, prva dva se poništavaju
-- [ ] 5. Event sourcing: čuva se svaka promena, a stanje se izračuna iz njih
+- [x] 1. Transactional outbox: izmena i poruka se upišu zajedno, pa se poruka ne izgubi kad program padne između (nastavlja `architecture/events`) → `architecture/outbox`
+- [x] 2. Idempotency and retries: isti zahtev stigne dvaput, a naplati se jednom (nastavlja 1) → `architecture/idempotency`
+- [x] 3. Circuit breaker: tuđ servis ne radi, pa se neko vreme ni ne zove → `architecture/circuit_breaker`
+- [x] 4. Saga: posao kroz više servisa; kad treći korak padne, prva dva se poništavaju → `architecture/saga`
+- [x] 5. Event sourcing: čuva se svaka promena, a stanje se izračuna iz njih → `architecture/event_sourcing`
 
 Posle njih:
-- [ ] 6. CQRS: odvojeni oblici podataka za upis i za čitanje
-- [ ] 7. Modular monolith: jedan program sa čvrstim granicama između modula
-- [ ] 8. Actor model: svako stanje ima jednog vlasnika, koji prima poruke redom (srodno: `rust_patterns/channels`)
-- [ ] 9. Pipes and filters: obrada kao niz malih koraka, i šta biva kad je jedan spor
-- [ ] 10. Functional core, imperative shell: pravila su čiste funkcije, a čitanje i upis su na obodu (srodno: `architecture/hexagonal`)
+- [x] 6. CQRS: odvojeni oblici podataka za upis i za čitanje → `architecture/cqrs`
+- [x] 7. Modular monolith: jedan program sa čvrstim granicama između modula → `architecture/modular_monolith`
+- [x] 8. Actor model: svako stanje ima jednog vlasnika, koji prima poruke redom (srodno: `rust_patterns/channels`) → `architecture/actor_model`
+- [x] 9. Pipes and filters: obrada kao niz malih koraka, i šta biva kad je jedan spor → `architecture/pipes_filters`
+- [x] 10. Functional core, imperative shell: pravila su čiste funkcije, a čitanje i upis su na obodu (srodno: `architecture/hexagonal`) → `architecture/functional_core`
 
 Mikroservisi namerno nisu na spisku: to je odluka o podeli sistema, a glavne teškoće pokrivaju 1–4 i 7.
 

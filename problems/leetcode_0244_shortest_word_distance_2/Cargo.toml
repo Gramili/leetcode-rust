@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0244_shortest_word_distance_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

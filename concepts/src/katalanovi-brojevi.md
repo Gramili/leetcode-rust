@@ -16,7 +16,7 @@ Isti broj je odgovor na niz naizgled različitih pitanja:
 
 - na koliko načina n parova zagrada može ispravno da se rasporedi ([Generate Parentheses](problem:0022));
 - koliko ima različitih binarnih stabala pretrage sa n čvorova ([Unique Binary Search Trees](problem:0096));
-- na koliko načina može da se postavi zagrada u proizvod od n + 1 činilaca;
+- na koliko načina mogu da se postave zagrade u izraz od n + 1 brojeva ([Different Ways to Add Parentheses](problem:0241));
 - na koliko načina se mnogougao sa n + 2 temena deli na trouglove;
 - na koliko načina n elemenata može da se stavi na stek i skine sa njega.
 
@@ -98,7 +98,7 @@ U tabeli složenosti se zato piše Cₙ umesto 4ⁿ kad algoritam radi samo onol
 
 Kad ručno prebrojiš male slučajeve i dobiješ 1, 2, 5, 14, gotovo sigurno je u pitanju ovaj niz. Sledeći korak je da nađeš šta strukturu deli na dva nezavisna dela: prvi par zagrada, koren stabla, poslednje množenje. Kad se to nađe, formula i program slede sami.
 
-Isto rastavljanje može i da **nabroji** strukture, a ne samo da ih prebroji. Umesto da se množe brojevi, spaja se svaki levi deo sa svakim desnim, kao u rešenju [Rastavljanje po prvom paru](problem:0022#prvi_par), ili kod nabrajanja svih stabala u zadatku [Unique Binary Search Trees II](problem:0095).
+Isto rastavljanje može i da **nabroji** strukture, a ne samo da ih prebroji. Umesto da se množe brojevi, spaja se svaki levi deo sa svakim desnim, kao u rešenju [Rastavljanje po prvom paru](problem:0022#prvi_par), kod nabrajanja svih stabala u zadatku [Unique Binary Search Trees II](problem:0095), ili svih vrednosti izraza u zadatku [Different Ways to Add Parentheses](problem:0241#tabela). U poslednjem Katalanovi brojevi služe i samom rešenju: unapred kažu koliko mesta u nizu treba kom delu.
 
 ## Na šta paziti
 

@@ -201,7 +201,7 @@
       ["Složenost", `
         <p>Najgore je O(n) po operaciji, i O(n²) za pravljenje. Nasumičan redosled u proseku daje put od oko 1,39 · log₂ n poređenja. Memorija je 12 bajtova po ključu: ključ i dva redna broja dece.</p>`],
       ["Kako se to obično popravlja", `
-        <p>${concept("uravnotezeno-stablo", "Uravnotežena stabla")} (AVL, crveno-crno) posle svakog dodavanja proveravaju visine i po potrebi okrenu nekoliko čvorova. Visina tada ostaje O(log n), ali čvor i dalje ima jedan ključ, pa je čitanja koliko i poređenja. B-stablo oba problema rešava odjednom.</p>`],
+        <p>${concept("uravnotezeno-stablo", "Uravnotežena stabla")} (AVL, <a href="../red_black_tree/index.html">crveno-crno</a>) posle svakog dodavanja proveravaju visine i po potrebi okrenu nekoliko čvorova. Visina tada ostaje O(log n), ali čvor i dalje ima jedan ključ, pa je čitanja koliko i poređenja. B-stablo oba problema rešava odjednom.</p>`],
       ["Detalji u Rustu", `
         <ul><li>Deca su niz od dva broja, pa se strana bira mestom 0 ili 1, a ne dvema granama koje rade isto.</li>
         <li>${code("while let Some(node) = self.nodes.get_mut(...)")} pokriva i prazno stablo: mesto 0 tada ne postoji, i petlja se preskoči.</li></ul>`],
@@ -329,7 +329,7 @@
         <tr><td>vrednost uz ključ</td><td>još jedan niz ili par</td><td>polje u čvoru</td><td>još jedan niz u čvoru, da ključevi ostanu zajedno</td></tr>
         <tr><td>podaci su na disku</td><td>upis menja pola fajla</td><td>čitanje po poređenju</td><td>jedno čitanje po nivou; zato baze koriste ovo</td></tr></tbody></table>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>AVL i crveno-crno stablo.</b> Rešavaju samo jedan od dva problema binarnog stabla, oblik, a čvor im i dalje ima jedan ključ. Opisana su u pojmu ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}.</li>
+        <ul><li><b>AVL i crveno-crno stablo.</b> Rešavaju samo jedan od dva problema binarnog stabla, oblik, a čvor im i dalje ima jedan ključ. Crveno-crno je napravljeno i izmereno na stranici <a href="../red_black_tree/index.html">Red-black tree</a>, a pravilo AVL stabla je u pojmu ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}.</li>
         <li><b>B+ stablo.</b> Svi ključevi su u listovima, a listovi su i međusobno vezani, pa je prolaz po redu obična šetnja kroz listu. Deljenje i rast su isti. To je oblik koji se najčešće sreće u bazama.</li>
         <li><b>Skip list.</b> Isti zadatak bez uravnotežavanja, sa visinama iz novčića: <a href="${SKIP}">posebna stranica</a>.</li>
         <li><b>Deljenje u povratku.</b> Može i da se prvo siđe do lista, pa da se puni čvorovi dele na putu naviše. Čvorovi su tada nešto puniji, ali put mora da se pamti.</li></ul>`],
@@ -410,7 +410,7 @@
       ["Veze sa drugim strukturama", `
         <ul><li><b>${concept("btreeset", "BTreeSet")}</b> i ${code("BTreeMap")} su ova struktura, sa brisanjem, iteratorima u oba smera i pristupom opsegu.</li>
         <li><b>${concept("binarno-stablo-pretrage", "Binarno stablo pretrage")}</b> je krajnost sa jednim ključem po čvoru.</li>
-        <li><b>Crveno-crno stablo</b> je B-stablo sa ${code("M = 4")} zapisano u binarnim čvorovima: crveni čvor je ključ koji pripada istom širokom čvoru kao njegov roditelj.</li>
+        <li><b><a href="../red_black_tree/index.html">Crveno-crno stablo</a></b> je B-stablo sa ${code("M = 4")} zapisano u binarnim čvorovima: crveni čvor je ključ koji pripada istom širokom čvoru kao njegov roditelj.</li>
         <li><b><a href="${SKIP}">Skip list</a></b> daje isti očekivani broj koraka bez deljenja, ali i bez ključeva koji su u memoriji zajedno.</li>
         <li>Strukturu su objavili R. Bayer i E. McCreight početkom sedamdesetih, za podatke na disku.</li></ul>`],
     ],

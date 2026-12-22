@@ -1,9 +1,9 @@
 ---
 title: Povezane oblasti u mreži
 when: Mreža polja (mapa, slika, tabela, plan): treba naći povezane oblasti, njihov broj i veličinu, ili šta je povezano sa ivicom, izlazom ili zadatim poljima.
-signals: povezane oblasti, ostrva, jezera, mrlje na slici, popunjavanje bojom, kanta za boju, spojene ćelije, šta je zatvoreno, okruženo, dostupno od ulaza, izlaz iz lavirinta, broj oblasti, najveća oblast, piksel, mapa, mreža, flood fill, connected components, islands, regions, blobs, surrounded, reachable cells, paint bucket, grid, union find
+signals: povezane oblasti, ostrva, jezera, mrlje na slici, popunjavanje bojom, kanta za boju, spojene ćelije, šta je zatvoreno, okruženo, dostupno od ulaza, izlaz iz lavirinta, broj oblasti, najveća oblast, piksel, mapa, mreža, flood fill, connected components, islands, regions, blobs, surrounded, reachable cells, paint bucket, grid, union find, suvišna veza, petlja u mreži, da li je mreža stablo, sve povezano bez kruga, network loop, redundant link, is it a tree, spanning tree
 code: connected_areas
-problems: 0130, 0200
+problems: 0130, 0200, 0261
 ---
 **Prvo proveri**
 - Da li se susedi računaju u četiri ili u osam smerova (dijagonala)? Kod je za četiri; za osam dodaj četiri dijagonalna suseda.
@@ -17,6 +17,7 @@ problems: 0130, 0200
 **Drugačije ako**
 - veze stižu jedna po jedna (nov put, spojena ćelija), a između njih se pita „jesu li ova dva povezana“: `DisjointSets`. Isto važi kad se polja dodaju, a posle svakog treba broj oblasti: plus jedan za novo polje, minus jedan za svako spajanje koje je zaista spojilo. Za jedno pitanje nad gotovom mrežom je sporiji od steka i troši više memorije, osim kad su skoro sve oblasti od po jednog polja (zadatak 200).
 - mreža stiže red po red ili je veća od memorije (ogromna slika, fajl), a treba broj oblasti ili zbir po oblasti: pamti samo grupe prethodnog reda i spajaj ih sa nizovima novog (zadatak 200, rešenje „Red po red“). Memorija prati širinu, a ne visinu mreže. Ne kaže koja polja čine koju oblast, i sporije je od steka kad mreža već stoji u memoriji.
+- veze su proizvoljne i neusmerene (kablovi između uređaja, putevi, cevi), a treba proveriti da je **sve povezano, a nigde nema petlje** (zadatak 261): prvo broj veza, mora da ih bude tačno n − 1. Zatim `DisjointSets`: `union` koji vrati `false` je baš ta suvišna veza, i možeš je prijaviti. Ako je potreban samo odgovor da ili ne, isto brzo je i skidanje čvorova sa jednom vezom, bez traženja predstavnika. Sam broj veza ne dokazuje ništa: petlja na jednom mestu i odvojen uređaj na drugom daju isti broj. Ista veza upisana dvaput je takođe petlja, pa prvo izbaci duplikate ako to nije namera. Kad veze imaju smer, uzmi karticu `redosled-zavisnosti`.
 - treba i najmanji broj koraka do polja, a ne samo da li se stiže: red umesto steka (vidi karticu `najmanje-koraka`). Za samo dosezanje je red neznatno sporiji.
 - mreža je ogromna i retka (koordinate do milijardu): umesto niza `seen` koristi `HashSet` posećenih koordinata.
 

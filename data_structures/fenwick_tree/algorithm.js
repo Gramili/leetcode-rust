@@ -157,7 +157,7 @@
     id: "fenwick", tab: "3. Fenwick tree", name: "Fenwick tree", file: "fenwick", title: "Zbir skida najniži bit, izmena ga dodaje", height: 378, best: true,
     time: "O(log n)", space: "O(n)",
     lead: "Polje i čuva zbir onoliko elemenata kolika je najniža jedinica broja i. Zbir ide naniže skidajući tu jedinicu, izmena naviše dodajući je.",
-    pro: "Obe operacije su O(log n), u jednom nizu iste veličine kao ulaz; dve petlje od po tri reda", con: "Radi samo za ono što se može oduzeti; za najmanji ili najveći u delu niza treba segmentno stablo",
+    pro: "Obe operacije su O(log n), u jednom nizu iste veličine kao ulaz; dve petlje od po tri reda", con: "Radi samo za ono što se može oduzeti; za najmanji ili najveći u delu niza treba segment tree",
     article: [
       ["Ideja", `
         <p>Polja se broje od 1. Polje i sabira poslednjih ${code("low_bit(i)")} elemenata među prvih i. Neparna polja drže po jedan element, svako drugo parno po dva, a polje 8 svih prvih osam.</p>`],
@@ -240,11 +240,12 @@
         <tr><td>ne menja se</td><td>${page("algorithms/prefix_sums", "prefiksne zbirove")}</td></tr>
         <tr><td>kratak, do stotinak</td><td>običan niz i ${code("iter().sum()")}</td></tr>
         <tr><td>menja se, traži se zbir ili broj</td><td>Fenwick tree</td></tr>
-        <tr><td>menja se, traži se najmanji ili najveći</td><td>segmentno stablo</td></tr>
+        <tr><td>menja se, traži se najmanji ili najveći</td><td>${page("data_structures/segment_tree", "segment tree")}</td></tr>
         <tr><td>podaci su u bazi</td><td>${code("SUM")} uz indeks na koloni po kojoj se bira deo, pa tek ako to nije dovoljno, posebna struktura</td></tr></tbody></table>`],
       ["Šta se menja kad stigne zahtev", `
         <table><thead><tr><th>zahtev</th><th>običan niz</th><th>prefiksni zbirovi</th><th>Fenwick tree</th></tr></thead><tbody>
         <tr><td>dodaj isto celom delu, pitaj za jedan element</td><td>petlja kroz deo</td><td>čuvaj razlike suseda, pa je to dve izmene i prolaz</td><td>čuvaj razlike suseda: dve izmene, a element je ${code("prefix")}</td></tr>
+        <tr><td>dodaj isto celom delu, pitaj za zbir dela</td><td>dve petlje</td><td>pravljenje iznova posle izmene</td><td>dva takva stabla; mereno na stranici ${page("data_structures/segment_tree", "Segment tree")}</td></tr>
         <tr><td>nađi mesto gde zbir pređe granicu</td><td>petlja</td><td>polovljenje, O(log n)</td><td>spuštanje po bitovima, O(log n); slika u tabu „Dublje“</td></tr>
         <tr><td>najmanji u delu niza</td><td>petlja</td><td>ne može, oduzimanje ne postoji</td><td>ne može za proizvoljan deo; segmentno stablo</td></tr>
         <tr><td>dopiši element na kraj</td><td>${code("push")}</td><td>${code("push")} novog zbira</td><td>${code("push")} zbira za njegov deo, O(log n)</td></tr>
@@ -253,7 +254,7 @@
       ["Gotovo u Rustu", `
         <p>Standardna biblioteka nema nijednu strukturu za ovaj posao. Postoje paketi, ali kod je kratak: dve petlje i pomoćna funkcija, pa se obično prepiše u program.</p>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>Segmentno stablo.</b> Suštinski drugačije i moćnije, sa dvostruko više memorije i više koda. Mereno je gore, a zaslužuje sopstvenu stranicu.</li>
+        <ul><li><b>${page("data_structures/segment_tree", "Segment tree")}.</b> Suštinski drugačije i moćnije, sa više memorije i više koda. Gore je meren njegov najkraći oblik, samo za zbirove; na posebnoj stranici je onaj koji ume i najmanji, najveći i izmenu celog opsega.</li>
         <li><b>Podela na blokove od √n.</b> Uz niz se čuva zbir svakog bloka: izmena je O(1), a zbir O(√n). Lako se piše, ali na velikom nizu zaostaje. Nije mereno ovde.</li>
         <li><b>Uređeno stablo sa zbirovima u čvorovima.</b> Potrebno tek kad se elementi i ubacuju u sredinu.</li></ul>`],
     ],
@@ -313,7 +314,7 @@
       ["Gde zbir pređe granicu", `
         <p>Polja na stepenima dvojke su već zbirovi od početka, pa mogu da posluže kao prvi koraci polovljenja. Posle svakog prihvaćenog dela sledeće polje počinje baš tamo gde se on završio, tako da se ništa ne računa ponovo. Uslov je da elementi nisu negativni; inače zbir može i da opadne, pa „prvo mesto gde pređe“ ne mora da se nađe ovako.</p>`],
       ["Zašto samo ono što može da se oduzme", `
-        <p>Zbir dela od l do r nastaje oduzimanjem dva prefiksa. To radi za sabiranje, za XOR, i za množenje ostataka kad postoji inverz. Za najveći ne radi: ako je najveći među prvih 10 jednak 8, i među prva 4 isto 8, o ostalih šest se ne zna ništa. Segmentno stablo deli baš traženi deo na komade, pa mu oduzimanje ne treba.</p>`],
+        <p>Zbir dela od l do r nastaje oduzimanjem dva prefiksa. To radi za sabiranje, za XOR, i za množenje ostataka kad postoji inverz. Za najveći ne radi: ako je najveći među prvih 10 jednak 8, i među prva 4 isto 8, o ostalih šest se ne zna ništa. ${page("data_structures/segment_tree", "Segment tree")} deli baš traženi deo na komade, pa mu oduzimanje ne treba.</p>`],
       ["Analogija", `
         <p>Blagajna koja pravi zbirne priznanice. Na svaku drugu staje zbir dve, na svaku četvrtu zbir četiri, na svaku osmu zbir osam. Ko želi promet posle 13 dana, uzme priznanicu za prvih osam, za sledeća četiri i za trinaesti dan. Kad se naknadno ispravi jedan dan, ispravlja se samo onih nekoliko priznanica u koje je on ušao.</p>`],
       ["Veze sa drugim strukturama", `

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponential search</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Exponential search</h1><p><b>Eksponencijalna pretraga.</b> Granica se traži skokovima 1, 2, 4, 8, pa se polovi samo poslednji skok; cena zavisi od udaljenosti, a ne od dužine niza.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="binarna-pretraga.html">Binarna pretraga</a> uvek kreće od sredine <b>celog</b> niza. To je dobro kad se o traženom mestu ne zna ništa. Ali često se zna da je ono verovatno <b>blizu početka</b>, ili blizu mesta na kom se stalo prošli put.</p>
+<p>Tada se prvo skače: 1, 2, 4, 8 mesta. Dok su pogledani članovi manji od traženog, skok se udvostručuje. Prvi koji nije manji zatvara deo u kom je granica, i samo se taj deo polovi.</p>
+<div class="strip"><div class="step"><span>traži se 14</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>3</b></span><span class="c "><b>4</b></span><span class="c active"><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>9</b></span><span class="c "><b>11</b></span><span class="c compare"><b>15</b></span><span class="c "><b>18</b></span><span class="c "><b>20</b></span></div></div><div class="step"><span>polovi se</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>4</b></span><span class="c dim"><b>6</b></span><span class="c active"><b>7</b></span><span class="c active"><b>9</b></span><span class="c active"><b>11</b></span><span class="c "><b>15</b></span><span class="c dim"><b>18</b></span><span class="c dim"><b>20</b></span></div></div><div class="step"><span>granica</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>4</b></span><span class="c dim"><b>6</b></span><span class="c dim"><b>7</b></span><span class="c dim"><b>9</b></span><span class="c dim"><b>11</b></span><span class="c found"><b>15</b></span><span class="c dim"><b>18</b></span><span class="c dim"><b>20</b></span></div></div></div>
+<p>Pogledani su članovi na mestima 0, 1, 3 i 7. Mesta posle njih nisu ni dodirnuta, ma koliko niz bio dugačak.</p>
+<p>Naziv potiče od veličine skokova, koja raste kao stepen dvojke. Vreme <b>ne</b> raste eksponencijalno, nego logaritamski. Na engleskom se zove i <i>galloping search</i>, galop.</p></div></section>
+<section><h3>Kod</h3><div><p>Funkcija vraća isto što i <a href="partition-point.html">partition_point</a>: koliko članova sa početka je manje od traženog.</p>
+<pre><span class="t-kw">fn</span> gallop(sorted: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-com">// Gledaju se mesta 0, 1, 3, 7, 15...</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> jump = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> jump &lt;= sorted.len() &amp;&amp; sorted[jump - <span class="t-num">1</span>] &lt; target {
+        jump *= <span class="t-num">2</span>;
+    }
+    <span class="t-com">// Prvih jump / 2 članova je sigurno manje od traženog.</span>
+    <span class="t-kw">let</span> (low, high) = (jump / <span class="t-num">2</span>, (jump - <span class="t-num">1</span>).min(sorted.len()));
+    low + sorted[low..high].partition_point(|&amp;x| x &lt; target)
+}
+
+<span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">11</span>, <span class="t-num">15</span>, <span class="t-num">18</span>, <span class="t-num">20</span>];
+assert_eq!(gallop(&amp;nums, <span class="t-num">14</span>), <span class="t-num">7</span>);
+assert_eq!(gallop(&amp;nums, <span class="t-num">0</span>), <span class="t-num">0</span>);
+assert_eq!(gallop(&amp;nums, <span class="t-num">100</span>), <span class="t-num">10</span>);
+assert_eq!(gallop(&amp;[], <span class="t-num">5</span>), <span class="t-num">0</span>);
+
+<span class="t-com">// Isto što i polovljenje celog niza, za svaki traženi broj.</span>
+<span class="t-kw">for</span> target <span class="t-kw">in</span> -<span class="t-num">1</span>..<span class="t-num">25</span> {
+    <span class="t-kw">let</span> expected = nums.partition_point(|&amp;x| x &lt; target);
+    assert_eq!(gallop(&amp;nums, target), expected);
+}</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Niz je uređen, pa kad je član na mestu <code>jump - 1</code> manji od traženog, manji su i svi pre njega. Petlja zato posle svakog uspešnog skoka zna da je prvih <code>jump</code> članova iza granice. Posle udvostručavanja je to <code>jump / 2</code>.</p>
+<p>Kad petlja stane, dva su razloga moguća. Ili pogledani član nije manji, pa je granica na njemu ili levo. Ili je skok prešao kraj, pa je granica u ostatku niza. U oba slučaja je između <code>low</code> i <code>high</code>, i polovljenje tog dela daje tačan odgovor.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Neka je granica udaljena g mesta od početka. Skokova ima oko log₂ g, a deo koji ostaje nije duži od g, pa je i polovljenja toliko. Ukupno je to <b>O(log g)</b>.</p>
+<div class="scroll"><table><thead><tr><th>granica na mestu</th><th>skokovi i polovljenje</th><th>binarna pretraga milion članova</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>oko 20</td></tr><tr><td>10</td><td>oko 8</td><td>oko 20</td></tr><tr><td>1.000</td><td>oko 20</td><td>oko 20</td></tr><tr><td>500.000</td><td>oko 40</td><td>oko 20</td></tr></tbody></table></div>
+<p>Poslednji red je cena: kad je granica daleko, poređenja ima do dvaput više nego kod običnog polovljenja. Isplati se kad je granica <b>obično blizu</b>.</p></div></section>
+<section><h3>Najvažnija primena: dva niza nejednakih dužina</h3><div><p>Neka za svaki član kraćeg niza (m članova) treba naći mesto u dužem (n članova). Tri su načina:</p>
+<ul><li><b><a href="dva-pokazivaca.html">Dva pokazivača</a></b> pročitaju oba niza, O(m + n). Loše kad je m mnogo manje.</li><li><b>Binarna pretraga za svaki član</b>, O(m log n). Loše kad je m blizu n.</li><li><b>Skokovi od mesta na kom se stalo</b>, O(m log(1 + n/m)). Dobro u oba slučaja.</li></ul>
+<p>Treći red se dobija ovako. Udaljenosti između uzastopnih granica su g₁, g₂, … i zajedno ne prelaze n. Zbir njihovih logaritama je najveći kad su sve jednake, dakle po n/m. Za m = n je logaritam stalan broj i vreme je linearno, a za malo m se dobija isto što i kod binarne pretrage.</p>
+<pre><span class="t-com">/// Zajednički članovi dva uređena niza bez ponavljanja.</span>
+<span class="t-kw">fn</span> common(short: &amp;[<span class="t-ty">i32</span>], long: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> at = <span class="t-num">0</span>; <span class="t-com">// sve pre ovoga je manje od trenutnog člana</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> short {
+        <span class="t-kw">let</span> rest = &amp;long[at..];
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> jump = <span class="t-num">1</span>;
+        <span class="t-kw">while</span> jump &lt;= rest.len() &amp;&amp; rest[jump - <span class="t-num">1</span>] &lt; x {
+            jump *= <span class="t-num">2</span>;
+        }
+        <span class="t-kw">let</span> (low, high) = (jump / <span class="t-num">2</span>, (jump - <span class="t-num">1</span>).min(rest.len()));
+        at += low + rest[low..high].partition_point(|&amp;y| y &lt; x);
+        <span class="t-kw">if</span> long.get(at) == <span class="t-ty">Some</span>(&amp;x) {
+            out.push(x);
+        }
+    }
+    out
+}
+
+<span class="t-kw">let</span> long: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">100_000</span>).map(|x| <span class="t-num">2</span> * x).collect();
+assert_eq!(common(&amp;[<span class="t-num">7</span>, <span class="t-num">500</span>, <span class="t-num">501</span>, <span class="t-num">150_000</span>], &amp;long), [<span class="t-num">500</span>, <span class="t-num">150_000</span>]);</pre>
+<p>Korak po korak je to prikazano u zadatku <a href="../problems/leetcode_0244_shortest_word_distance_2/index.html#skokovi">Shortest Word Distance II</a>, gde se umesto jednakih traže <b>najbliži</b> članovi. Tamo je i izmereno koliko se dobija kad su dužine nejednake, a koliko gubi kad su iste.</p></div></section>
+<section><h3>Gde se još sreće</h3><div><ul><li><b>Spajanje uređenih delova.</b> Kad pri <a href="spajanje-sortiranih-nizova.html">spajanju</a> dugo „pobeđuje“ isti niz, algoritam Timsort prelazi na skokove i ceo komad kopira odjednom.</li><li><b>Pretraživači teksta</b>, za presek spiskova dokumenata u <a href="invertovani-indeks.html">invertovanom indeksu</a>.</li><li><b>Niz nepoznate dužine</b>, na primer datoteka ili stranice nekog servisa. Gornje granice nema, pa se do nje dođe skokovima.</li><li><b>Kraj grupe jednakih</b> u uređenom nizu, kao u zadacima <a href="../problems/leetcode_0026_remove_duplicates/index.html#skokovi">Remove Duplicates</a> i <a href="../problems/leetcode_0034_first_last_position/index.html#skokovi">Find First and Last Position</a>.</li></ul>
+<p>Samo pravilo 1, 2, 4, 8 je primena <a href="udvostrucavanje.html">udvostručavanja</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Skok preko kraja.</b> Provera dužine stoji ispred čitanja, a gornja granica za polovljenje se skrati na dužinu niza.</li><li><b>Pomeranje za jedan.</b> Posle <code>jump</code> uspešnih članova gleda se mesto <code>jump - 1</code>, a ne <code>jump</code>. Najsigurnija provera je poređenje sa <code>partition_point</code> za svaku dužinu i svako mesto granice.</li><li><b>Zaboravljen početak.</b> Kad se traži u ostatku niza, rezultat se broji od početka isečka, pa mu se dodaje <code>at</code>.</li><li><b>Jednako dugi nizovi.</b> Složenost je tada ista kao kod dva pokazivača, ali je korak skuplji. Ako su dužine poznate, mogu da odluče koji se postupak koristi.</li><li><b>Neuređen niz.</b> Kao i kod svake pretrage koja preskače, greška se ne prijavi, nego je odgovor besmislen.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0244_shortest_word_distance_2/index.html">244. Shortest Word Distance II</a>: Struktura nad spiskom reči koja na mnogo upita vraća najmanje rastojanje dve reči.</li><li><a href="../problems/leetcode_0264_ugly_number_2/index.html">264. Ugly Number II</a>: Koji je n-ti po veličini broj bez drugih prostih činilaca osim 2, 3 i 5.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="interpolaciona-pretraga.html">Interpolation search</a><a class="tag" href="invertovani-indeks.html">Inverted index</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":48,"of":156,"prev":{"name":"Expand around center","href":"sirenje-iz-centra.html"},"next":{"name":"Fast exponentiation","href":"brzo-stepenovanje.html"}}]);</script>
+</body>
+</html>

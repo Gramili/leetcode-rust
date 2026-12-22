@@ -67,7 +67,7 @@
     pro: "Poziv je razrešen pri prevođenju i telo može da se umetne; nema ni pokazivača ni oznake", con: "Mešan spisak ne može da postoji, pa se redosled iz podešavanja gubi",
     article: [
       ["Ideja", `
-        <p>Prevodilac za svaki tip sa kojim je <code>run</code> pozvana napravi njenu kopiju i u njoj upiše pravu funkciju. To se zove <i>monomorfizacija</i>. U kopiji za <code>Plus</code> više nema nikakvog traita: ostaje petlja koja sabira.</p>`],
+        <p>Prevodilac za svaki tip sa kojim je <code>run</code> pozvana napravi njenu kopiju i u njoj upiše pravu funkciju. To se zove <i>monomorfizacija</i>; kako se te kopije razlikuju u memoriji, pokazuje <a href="../../memory/generics/index.html">Generics and monomorphization</a>. U kopiji za <code>Plus</code> više nema nikakvog traita: ostaje petlja koja sabira.</p>`],
       ["Gde puca", `
         <p><code>F</code> je <b>jedan</b> tip za ceo spisak. <code>[Plus(3), Times(2)]</code> se ne prevodi (E0308), jer niz mora da ima iste elemente, i tu ne pomaže to što oba tipa imaju isti trait.</p>
         <p>Ono što se tada nameće je po jedan spisak za svaku vrstu, kao u <code>run_grouped</code>. To se prevodi i izgleda uredno, a daje pogrešan broj čim su vrste u podešavanjima izmešane.</p>`],

@@ -2,7 +2,7 @@
 title: Prefix sums
 serbian: Prefiksni zbirovi
 summary: Zbirovi od početka niza do svakog mesta. Zbir bilo kog dela je tada razlika dva broja.
-related: kadaneov-algoritam, prefiksni-proizvodi, prefiksni-maksimumi, scan, trazenje-dopune, hashmap, klizni-prozor, niz, fold
+related: niz-razlika, kadaneov-algoritam, prefiksni-proizvodi, prefiksni-maksimumi, scan, trazenje-dopune, hashmap, klizni-prozor, niz, fold
 ---
 ## Ideja
 
@@ -106,7 +106,7 @@ assert_eq!(p[3][3] - p[1][3] - p[3][1] + p[1][1], 28);
 
 ## Obrnuto: niz razlika
 
-Ako se mnogo puta nekom delu niza dodaje isti broj, a čita se tek na kraju, radi se suprotno. Na početak dela se upiše +v, odmah iza kraja −v, i na kraju se naprave prefiksni zbirovi. Svaka izmena tako košta O(1), bez obzira na dužinu dela.
+Ako se mnogo puta nekom delu niza dodaje isti broj, a čita se tek na kraju, radi se suprotno. Na početak dela se upiše +v, odmah iza kraja −v, i na kraju se naprave prefiksni zbirovi. Svaka izmena tako košta O(1), bez obzira na dužinu dela. Postupak ima i svoju stranicu, [Difference array](pojam:niz-razlika).
 
 ```rust
 let mut change = [0; 6];

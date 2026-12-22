@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>truncate</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">truncate</h1><p>Skrati Vec ili String na zadatu dužinu, a zauzetu memoriju zadrži.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.truncate" target="_blank" rel="noopener">String::truncate ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.truncate" target="_blank" rel="noopener">Vec::truncate ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>truncate(len)</code> ostavi prvih <code>len</code> elemenata, a sve iza njih odbaci. Postoji i za <code>Vec</code> i za <code>String</code>. Kod teksta je dužina u <b>bajtovima</b>, isto kao kod <code>len()</code>.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>];
+numbers.truncate(<span class="t-num">2</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">7</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"src/main.rs"</span>);
+text.truncate(<span class="t-num">3</span>);
+assert_eq!(text, <span class="t-num">"src"</span>);</pre>
+<div class="strip"><div class="step"><span>pre        </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c active"><b>1</b></span><span class="c active"><b>9</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>truncate(2)</span><div class="cells"><span class="c found"><b>4</b></span><span class="c found"><b>7</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>9</b></span><span class="c dim"><b>3</b></span></div></div></div>
+<p>Argument je <b>nova dužina</b>, a ne broj elemenata koji se skidaju. Ako je veći od trenutne dužine, ne dešava se ništa, i to nije greška:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">4</span>, <span class="t-num">7</span>];
+numbers.truncate(<span class="t-num">10</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">7</span>]);</pre></div></section>
+<section><h3>Memorija ostaje</h3><div><p>Menja se samo dužina. Kapacitet je isti, pa sledeće dodavanje piše po već zauzetom mestu:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::with_capacity(<span class="t-num">100</span>);
+text.push_str(<span class="t-num">"neki tekst"</span>);
+<span class="t-kw">let</span> room = text.capacity();
+text.truncate(<span class="t-num">4</span>);
+assert_eq!(text, <span class="t-num">"neki"</span>);
+assert_eq!(text.capacity(), room);</pre>
+<p>Zato je dobar za bafer koji se stalno puni i prazni. Ako memoriju zaista treba vratiti, posle ide <code>shrink_to_fit</code>.</p>
+<p>Kod brojeva i teksta skraćivanje ne zavisi od toga koliko se odbacuje. Kad elementi sami nešto poseduju, na primer <code>Vec&lt;String&gt;</code>, svaki odbačen mora da se oslobodi, pa cena raste sa njihovim brojem.</p></div></section>
+<section><h3>Zapamti dužinu, dopiši, skrati</h3><div><p>Najvažnija upotreba je <a href="vracanje-unazad.html">vraćanje unazad</a> kad jedan korak dodaje <b>promenljiv broj</b> elemenata. <code>pop</code> skida tačno jedan, pa bi moralo da se broji. Umesto toga se zapamti dužina pre dodavanja:</p>
+<pre><span class="t-com">/// Ispisuje sve putanje; `text` je na izlasku isti kao na ulasku.</span>
+<span class="t-kw">fn</span> visit(name: &amp;<span class="t-ty">str</span>, kids: &amp;[&amp;<span class="t-ty">str</span>], text: &amp;<span class="t-kw">mut</span> <span class="t-ty">String</span>, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;) {
+    <span class="t-kw">let</span> before = text.len();
+    text.push_str(name);
+    out.push(text.clone());
+    <span class="t-kw">for</span> kid <span class="t-kw">in</span> kids {
+        <span class="t-kw">let</span> before = text.len();
+        text.push(<span class="t-num">'/'</span>);
+        text.push_str(kid);
+        out.push(text.clone());
+        text.truncate(before); <span class="t-com">// skida i kosu crtu i ime</span>
+    }
+    text.truncate(before);
+}
+
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> text, <span class="t-kw">mut</span> out) = (<span class="t-ty">String</span>::new(), <span class="t-ty">Vec</span>::new());
+visit(<span class="t-num">"src"</span>, &amp;[<span class="t-num">"lib.rs"</span>, <span class="t-num">"main.rs"</span>], &amp;<span class="t-kw">mut</span> text, &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out, [<span class="t-num">"src"</span>, <span class="t-num">"src/lib.rs"</span>, <span class="t-num">"src/main.rs"</span>]);
+assert!(text.is_empty());</pre>
+<p>Na delu je u zadatku <a href="../problems/leetcode_0257_binary_tree_paths/index.html#zajednicki">Binary Tree Paths</a>, gde čvor u tekst doda od jednog do šest znakova. Kad obilazak ne ide rekurzijom, isti poziv se radi pre upisa umesto posle, kao kod <a href="../problems/leetcode_0113_path_sum_2/index.html#dubina">steka sa dubinom</a>.</p></div></section>
+<section><h3>Odsecanje viška na kraju</h3><div><p>Druga česta upotreba je posle prolaza koji u istom nizu <a href="citanje-i-pisanje.html">čita i piše</a>. Dobri elementi su skupljeni na početku, a iza njih su ostaci:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">0</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> write = <span class="t-num">0</span>;
+<span class="t-kw">for</span> read <span class="t-kw">in</span> <span class="t-num">0</span>..numbers.len() {
+    <span class="t-kw">if</span> numbers[read] != <span class="t-num">0</span> {
+        numbers[write] = numbers[read];
+        write += <span class="t-num">1</span>;
+    }
+}
+numbers.truncate(write);
+assert_eq!(numbers, [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>]);</pre>
+<p>Isto važi i za „prvih k“: sortiraj, pa <code>truncate(k)</code>.</p></div></section>
+<section><h3>Šta umesto njega</h3><div><div class="scroll"><table><thead><tr><th>Potrebno je</th><th>Uzmi</th></tr></thead><tbody><tr><td>skini poslednji i vrati ga</td><td><code>pop</code></td></tr><tr><td>odbaci sve</td><td><code>clear</code>, isto što i <code>truncate(0)</code></td></tr><tr><td>odbačeni deo je i dalje potreban</td><td><code>split_off(len)</code>, vraća ga kao nov niz</td></tr><tr><td>izbaci nešto iz sredine</td><td><a href="drain.html">drain</a></td></tr><tr><td>samo gledaj kraći deo, bez izmene</td><td><code>&amp;numbers[..len]</code></td></tr></tbody></table></div></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Sredina znaka.</b> Kod teksta dužina mora da padne na granicu znaka. Slovo <code>č</code> zauzima dva bajta, pa skraćivanje usred njega prekida program. Dužina zapamćena sa <code>text.len()</code> je uvek ispravna granica, dokle god se tekst posle toga samo dopisivao.</li><li><b>Zamena dužine i broja.</b> Za skidanje poslednja tri elementa treba <code>truncate(len - 3)</code>, a kad ih ima manje od tri, oduzimanje pukne. Tada pomaže <code>len.saturating_sub(3)</code>.</li><li><b>Izlazak pre skraćivanja.</b> <code>return</code> ili <code>?</code> između dopisivanja i <code>truncate</code> ostavi višak u zajedničkom baferu.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"čaj"</span>);
+text.truncate(<span class="t-num">1</span>); <span class="t-com">// usred slova č</span></pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0257_binary_tree_paths/index.html">257. Binary Tree Paths</a>: Svi putevi od korena do lista, svaki kao tekst sa strelicama između vrednosti.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="put-od-korena-do-lista.html">Root-to-leaf path</a><a class="tag" href="splice.html">splice</a><a class="tag" href="string.html">String</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="drain.html">Vec::drain</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":108,"of":120,"prev":{"name":"trim","href":"trim.html"},"next":{"name":"try_from","href":"try-from.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "free": [
+    {"n": 10, "brute_force": 392.4, "ordered_set": 544.6, "timeline": 207752.7, "sort_neighbors": 244.1, "sort_in_place": 253.3},
+    {"n": 100, "brute_force": 19479.4, "ordered_set": 8367.3, "timeline": 182329.9, "sort_neighbors": 2566.1, "sort_in_place": 3495.0},
+    {"n": 1000, "brute_force": 1465289.4, "ordered_set": 122853.6, "timeline": 239963.0, "sort_neighbors": 36952.4, "sort_in_place": 41560.5},
+    {"n": 10000, "brute_force": 150271629.0, "ordered_set": 1651561.2, "timeline": 773233.3, "sort_neighbors": 384242.1, "sort_in_place": 736719.7}
+  ],
+  "tight": [
+    {"n": 10, "brute_force": 333.0, "ordered_set": 476.1, "timeline": 292.1, "sort_neighbors": 246.4, "sort_in_place": 247.2},
+    {"n": 100, "brute_force": 19279.6, "ordered_set": 8357.7, "timeline": 2802.0, "sort_neighbors": 2573.7, "sort_in_place": 3375.0},
+    {"n": 1000, "brute_force": 1442169.6, "ordered_set": 122954.8, "timeline": 34029.1, "sort_neighbors": 37257.9, "sort_in_place": 41402.7},
+    {"n": 10000, "brute_force": 148853291.5, "ordered_set": 1688627.8, "timeline": 330358.0, "sort_neighbors": 387966.8, "sort_in_place": 736440.5}
+  ],
+  "ordered": [
+    {"n": 10, "brute_force": 194.4, "ordered_set": 387.1, "timeline": 178380.6, "sort_neighbors": 172.1, "sort_in_place": 154.8},
+    {"n": 100, "brute_force": 7051.2, "ordered_set": 6391.1, "timeline": 181501.7, "sort_neighbors": 1426.7, "sort_in_place": 1430.2},
+    {"n": 1000, "brute_force": 615760.6, "ordered_set": 114672.1, "timeline": 238094.8, "sort_neighbors": 21966.1, "sort_in_place": 13949.6},
+    {"n": 10000, "brute_force": 81464418.0, "ordered_set": 1499419.5, "timeline": 735881.7, "sort_neighbors": 205717.9, "sort_in_place": 213822.5}
+  ],
+  "clash": [
+    {"n": 10, "brute_force": 181.3, "ordered_set": 256.9, "timeline": 140732.1, "sort_neighbors": 243.6, "sort_in_place": 249.2},
+    {"n": 100, "brute_force": 1148.9, "ordered_set": 1241.6, "timeline": 147937.9, "sort_neighbors": 2516.6, "sort_in_place": 3182.4},
+    {"n": 1000, "brute_force": 10784.8, "ordered_set": 11281.7, "timeline": 191911.0, "sort_neighbors": 42551.5, "sort_in_place": 47257.2},
+    {"n": 10000, "brute_force": 204698.4, "ordered_set": 199053.9, "timeline": 591360.9, "sort_neighbors": 457053.9, "sort_in_place": 831908.7}
+  ]
+}

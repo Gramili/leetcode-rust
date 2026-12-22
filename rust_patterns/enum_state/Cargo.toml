@@ -1,0 +1,5 @@
+[package]
+name = "pat_enum_state"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,18 @@
+{
+  "shuffled": [
+    {"n": 2, "hash_set": 105.8, "sorting": 42.5, "xor_split": 35.0},
+    {"n": 10, "hash_set": 316.2, "sorting": 127.6, "xor_split": 37.8},
+    {"n": 100, "hash_set": 2743.3, "sorting": 922.7, "xor_split": 63.7},
+    {"n": 1000, "hash_set": 27073.8, "sorting": 11458.5, "xor_split": 304.2},
+    {"n": 10000, "hash_set": 274804.2, "sorting": 141286.6, "xor_split": 2875.3},
+    {"n": 30000, "hash_set": 876395.5, "sorting": 464375.3, "xor_split": 9331.6}
+  ],
+  "sorted": [
+    {"n": 2, "hash_set": 105.2, "sorting": 35.6, "xor_split": 32.8},
+    {"n": 10, "hash_set": 315.8, "sorting": 56.1, "xor_split": 35.4},
+    {"n": 100, "hash_set": 2501.4, "sorting": 160.3, "xor_split": 65.0},
+    {"n": 1000, "hash_set": 24382.0, "sorting": 1036.9, "xor_split": 312.4},
+    {"n": 10000, "hash_set": 239986.2, "sorting": 9724.7, "xor_split": 2889.4},
+    {"n": 30000, "hash_set": 802227.8, "sorting": 28763.3, "xor_split": 8963.7}
+  ]
+}

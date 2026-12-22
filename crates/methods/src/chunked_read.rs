@@ -52,12 +52,21 @@ pub fn read_n(source: &mut impl Read, n: usize) -> io::Result<Vec<u8>> {
 }
 
 /// Zapisi sa dužinom ispred (4 bajta, veliki endijan), kao u mnogim
-/// mrežnim protokolima. `None` na čistom kraju izvora.
+/// mrežnim protokolima. `None` na čistom kraju izvora, a `UnexpectedEof`
+/// kad izvor stane usred zapisa, pa i usred same dužine.
 pub fn read_framed(source: &mut impl Read) -> io::Result<Option<Vec<u8>>> {
     let mut len = [0; 4];
-    match source.read_exact(&mut len) {
-        Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => return Ok(None),
-        other => other?,
+    // `read_exact` ne kaže da li je pre kraja išta pročitano, a baš to deli
+    // uredan kraj od prekinutog zapisa. Zato se dužina čita ručno.
+    let mut got = 0;
+    while got < len.len() {
+        match source.read(&mut len[got..]) {
+            Ok(0) if got == 0 => return Ok(None),
+            Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()),
+            Ok(n) => got += n,
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(e),
+        }
     }
     read_n(source, u32::from_be_bytes(len) as usize).map(Some)
 }
@@ -111,5 +120,21 @@ mod tests {
             got.push(record);
         }
         assert_eq!(got, [b"zdravo".to_vec(), vec![], b"svete".to_vec()]);
+    }
+
+    #[test]
+    fn cut_record_is_an_error_not_an_end() {
+        // Prazan izvor je uredan kraj; svaki prekid posle toga je greška,
+        // i usred dužine i usred sadržaja.
+        let whole = [0, 0, 0, 2, b'o', b'k'];
+        for cut in 0..=whole.len() {
+            let mut r = ChunkReader::new(pieces(&whole[..cut], &[1, 2]));
+            let got = read_framed(&mut r).map_err(|e| e.kind());
+            match cut {
+                0 => assert_eq!(got, Ok(None)),
+                6 => assert_eq!(got, Ok(Some(b"ok".to_vec()))),
+                _ => assert_eq!(got, Err(io::ErrorKind::UnexpectedEof), "{cut}"),
+            }
+        }
     }
 }

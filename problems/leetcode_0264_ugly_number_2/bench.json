@@ -1,0 +1,10 @@
+{
+  "n": [
+    {"n": 1, "check_each": 7.7, "heap": 21.6, "count": 7.1, "three_pointers": 23.6, "once": 30.6, "products": 4265.7, "table": 4.3, "multiply": 20.9},
+    {"n": 10, "check_each": 37.8, "heap": 298.2, "count": 60.2, "three_pointers": 47.5, "once": 228.5, "products": 5558.8, "table": 4.3, "multiply": 61.6},
+    {"n": 50, "check_each": 787.8, "heap": 1569.3, "count": 273.2, "three_pointers": 162.6, "once": 817.2, "products": 5791.1, "table": 4.4, "multiply": 252.1},
+    {"n": 100, "check_each": 5115.7, "heap": 3343.0, "count": 539.7, "three_pointers": 342.8, "once": 1596.1, "products": 6021.6, "table": 4.4, "multiply": 485.3},
+    {"n": 1000, "check_each": 307795988.0, "heap": 61516.2, "count": 5971.6, "three_pointers": 3257.7, "once": 20717.8, "products": 7062.5, "table": 4.2, "multiply": 4772.3},
+    {"n": 1690, "check_each": 12736218189.0, "heap": 114532.2, "count": 10230.8, "three_pointers": 5570.4, "once": 39547.3, "products": 6805.0, "table": 4.6, "multiply": 7937.8}
+  ]
+}

@@ -54,6 +54,8 @@ Najčešći put do sopstvenog iteratora je već napisana petlja koja treba da st
 
 Tako je u zadatku [173](problem:0173#stek) nastao iterator nad stablom. Obilazak iz zadatka [94](problem:0094#stek) drži stek u lokalnoj promenljivoj. Kad stek postane polje, `next` odradi jedan krug i vrati se, a obilazak čeka sledeći poziv. Sam tekst zadatka pita baš to: šta iterator mora da zapamti između dva poziva.
 
+Isto važi i za dve petlje jednu u drugoj: u zadatku [251](problem:0251#dva_indeksa) njihova dva brojača, red i mesto, postaju dva polja.
+
 ## Lenjost
 
 Adapteri kao `map` i `filter` ne rade ništa dok ih neko ne povuče. Zato i iterator bez kraja ima smisla:

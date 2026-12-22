@@ -293,6 +293,63 @@ fn main() {
         },
     );
 
+    // Zapisa je n, a događaja `share` puta manje, raspoređenih kroz isto vreme.
+    let two_logs = |n: usize, share: usize| {
+        let mut random = Random(29);
+        let mut list = |len: usize| {
+            let mut v: Vec<u64> = (0..len).map(|_| random.below(n * 8) as u64).collect();
+            v.sort_unstable();
+            v
+        };
+        (list((n / share).max(1)), list(n))
+    };
+    let every_pair = |events: &[u64], records: &[u64]| {
+        events
+            .iter()
+            .map(|e| (0..records.len()).min_by_key(|&i| records[i].abs_diff(*e)))
+            .collect::<Vec<_>>()
+    };
+    let halving = |events: &[u64], records: &[u64]| {
+        events
+            .iter()
+            .map(|e| {
+                let at = records.partition_point(|r| r < e);
+                (at.saturating_sub(1)..(at + 1).min(records.len()))
+                    .min_by_key(|&i| records[i].abs_diff(*e))
+            })
+            .collect::<Vec<_>>()
+    };
+    let step_by_step = |events: &[u64], records: &[u64]| {
+        let mut at = 0;
+        events
+            .iter()
+            .map(|e| {
+                while at < records.len() && records[at] < *e {
+                    at += 1;
+                }
+                (at.saturating_sub(1)..(at + 1).min(records.len()))
+                    .min_by_key(|&i| records[i].abs_diff(*e))
+            })
+            .collect::<Vec<_>>()
+    };
+    let leaping = |events: &[u64], records: &[u64]| {
+        nearest_event::nearest(events, |e| *e, records, |r| *r, u64::MAX)
+    };
+    table.add(
+        "najblizi-dogadjaj",
+        "zapisa; događaja je isto toliko, ili 1000 puta manje",
+        &[1_000, 100_000, 1_000_000],
+        ways! {
+            "svi parovi, isto toliko", 1_000, |n| { let (e, r) = two_logs(n, 1); cell(|_| (), |()| every_pair(&e, &r)) };
+            "polovljenje, isto toliko", ALL, |n| { let (e, r) = two_logs(n, 1); cell(|_| (), |()| halving(&e, &r)) };
+            "korak po korak, isto toliko", ALL, |n| { let (e, r) = two_logs(n, 1); cell(|_| (), |()| step_by_step(&e, &r)) };
+            "skokovi (nearest), isto toliko", ALL, |n| { let (e, r) = two_logs(n, 1); cell(|_| (), |()| leaping(&e, &r)) };
+            "polovljenje, malo događaja", ALL, |n| { let (e, r) = two_logs(n, 1000); cell(|_| (), |()| halving(&e, &r)) };
+            "korak po korak, malo događaja", ALL, |n| { let (e, r) = two_logs(n, 1000); cell(|_| (), |()| step_by_step(&e, &r)) };
+            "skokovi (nearest), malo događaja", ALL, |n| { let (e, r) = two_logs(n, 1000); cell(|_| (), |()| leaping(&e, &r)) };
+        },
+    );
+
     let sources = |n: usize| {
         let mut random = Random(17);
         (0..16)

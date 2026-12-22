@@ -138,6 +138,12 @@ let both = left & (right >> 2);
 assert_eq!(both, 0b00001);
 ```
 
+## Polje sa spiskom vrednosti
+
+Polje ne mora da čuva jedan broj. U zadatku [Different Ways to Add Parentheses](problem:0241#tabela) se traže vrednosti izraza za **sve** rasporede zagrada, pa polje čuva spisak svih vrednosti tog dela. Svaki rez spaja svaku vrednost levog dela sa svakom vrednošću desnog.
+
+Broj polja je i dalje O(n²), ali posao više nije O(n³): spiskovi rastu kao [Katalanovi brojevi](pojam:katalanovi-brojevi), pa toliko košta i poslednje polje. Kad se jednake vrednosti čuvaju jednom, [uz broj načina](problem:0241#brojanje), spiskovi umeju da budu mnogo kraći.
+
 ## Složenost
 
 | oblik | polja | posao po polju | ukupno |

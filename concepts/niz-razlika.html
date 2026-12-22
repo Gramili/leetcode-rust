@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difference array</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Difference array</h1><p><b>Niz razlika.</b> Umesto vrednosti se pamte promene između suseda, pa dodavanje celom delu niza košta samo dva upisa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p>Dat je niz i mnogo naredbi oblika „od mesta a do mesta b dodaj v“. Vrednosti su potrebne tek na kraju, kad su sve naredbe izvršene. Doslovno izvršavanje za svaku naredbu prođe ceo deo, pa hiljadu naredbi nad delovima od po milion mesta znači milijardu upisa.</p>
+<p>Većina tog posla je ista: susedna mesta unutar dela dobijaju isti dodatak. Razlika među njima se ne menja. Menja se samo na <b>dva</b> mesta: na početku dela i odmah iza njegovog kraja.</p></div></section>
+<section><h3>Ideja</h3><div><p>Ne pamti vrednosti, nego koliko se svaka razlikuje od prethodne. Dodavanje broja v delu od a do b (bez b) tada je:</p>
+<ul><li>na mestu a razlika poraste za v;</li><li>na mestu b razlika opadne za v.</li></ul>
+<p>Kad su sve naredbe upisane, vrednosti se dobiju jednim sabiranjem sleva. Ovako izgleda dodavanje broja 2 delu od 1 do 4, pa broja 5 delu od 3 do 6:</p>
+<div class="strip"><div class="step"><span>mesto    </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>promene  </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>5</b></span><span class="c compare"><b>-2</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>-5</b></span></div></div><div class="step"><span>zbir     </span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>2</b></span><span class="c active"><b>2</b></span><span class="c active"><b>7</b></span><span class="c active"><b>5</b></span><span class="c active"><b>5</b></span><span class="c "><b>0</b></span></div></div></div>
+<pre><span class="t-com">/// Naredbe su (od, do, koliko), a kraj ne pripada delu.</span>
+<span class="t-kw">fn</span> apply(len: <span class="t-ty">usize</span>, commands: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>, <span class="t-ty">i64</span>)]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> change = vec![<span class="t-num">0</span>; len + <span class="t-num">1</span>]; <span class="t-com">// jedno mesto više, za kraj = len</span>
+    <span class="t-kw">for</span> &amp;(from, to, amount) <span class="t-kw">in</span> commands {
+        change[from] += amount;
+        change[to] -= amount;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+    change[..len]
+        .iter()
+        .map(|delta| {
+            sum += delta;
+            sum
+        })
+        .collect()
+}
+
+assert_eq!(apply(<span class="t-num">7</span>, &amp;[(<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">5</span>)]), [<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">0</span>]);</pre>
+<p>Svaka naredba je O(1), ma koliko deo bio dug, a završno sabiranje O(n).</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Zbir promena do mesta i sadrži +v ako je početak dela na mestu i ili pre njega, a −v ako je i kraj do tada prošao. Unutar dela je dakle uračunato samo +v, pre njega ništa, a posle njega se dva broja ponište. Pošto se naredbe samo sabiraju, svaka se može posmatrati odvojeno, a redosled nije važan.</p></div></section>
+<section><h3>Dva lica istog postupka</h3><div><p>Niz razlika i <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a> su obrnute radnje, kao oduzimanje i sabiranje:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Menja se</th><th>Pita se</th><th>Priprema</th></tr></thead><tbody><tr><td>prefiksni zbirovi</td><td>ništa</td><td>zbir bilo kog dela, mnogo puta</td><td>niz se jednom sabere</td></tr><tr><td>niz razlika</td><td>ceo deo, mnogo puta</td><td>sve vrednosti, jednom</td><td>na kraju se jednom sabere</td></tr></tbody></table></div>
+<p>Od niza se razlike dobiju oduzimanjem suseda, a od razlika niz sabiranjem:</p>
+<pre><span class="t-kw">let</span> values = [<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> deltas = vec![values[<span class="t-num">0</span>]];
+deltas.extend(values.windows(<span class="t-num">2</span>).map(|pair| pair[<span class="t-num">1</span>] - pair[<span class="t-num">0</span>]));
+assert_eq!(deltas, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">0</span>, -<span class="t-num">3</span>]);
+
+<span class="t-kw">let</span> back: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = deltas
+    .iter()
+    .scan(<span class="t-num">0</span>, |sum, delta| {
+        *sum += delta;
+        <span class="t-ty">Some</span>(*sum)
+    })
+    .collect();
+assert_eq!(back, values);</pre></div></section>
+<section><h3>Koliko ih traje istovremeno</h3><div><p>Najčešća primena je kad svaki zapis dodaje jedan: sastanak, gost u hotelu, otvorena veza. Zbir je tada broj onih koji u tom trenutku traju, a najveći zbir je najveća gužva:</p>
+<pre><span class="t-kw">fn</span> busiest(stays: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)], days: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> change = vec![<span class="t-num">0</span>; days + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> &amp;(arrive, leave) <span class="t-kw">in</span> stays {
+        change[arrive] += <span class="t-num">1</span>;
+        change[leave] -= <span class="t-num">1</span>; <span class="t-com">// na dan odlaska soba je slobodna</span>
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> now, <span class="t-kw">mut</span> most) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> delta <span class="t-kw">in</span> change {
+        now += delta;
+        most = most.max(now);
+    }
+    most
+}
+
+assert_eq!(busiest(&amp;[(<span class="t-num">1</span>, <span class="t-num">5</span>), (<span class="t-num">2</span>, <span class="t-num">8</span>), (<span class="t-num">5</span>, <span class="t-num">9</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>)], <span class="t-num">10</span>), <span class="t-num">3</span>);
+assert_eq!(busiest(&amp;[(<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">6</span>)], <span class="t-num">10</span>), <span class="t-num">1</span>); <span class="t-com">// dodir: ista soba</span></pre>
+<p>Tako radi <a href="../problems/leetcode_0253_meeting_rooms_2/index.html#promene">jedno od rešenja</a> zadatka Meeting Rooms II. Kraj i početak u istom trenutku se saberu na istom mestu pre nego što se zbir pogleda, pa se dodir reši sam.</p></div></section>
+<section><h3>Kraj pripada ili ne pripada</h3><div><p>U primerima gore kraj <b>ne pripada</b> delu, pa se minus upisuje baš na njega. Ako pripada, minus ide jedno mesto dalje, na <code>b + 1</code>. Greška za jedan se ovde vidi kao gost koji je otišao dan ranije ili kasnije. Zato prvo zapiši koje pravilo važi, pa tek onda kod.</p></div></section>
+<section><h3>Kad je osa duga</h3><div><p>Niz ima onoliko mesta koliko i osa. Za minute dana je to 1.440, za dane u godini 365, a za milisekunde previše. Tada postoje dva izlaza:</p>
+<ul><li><b>Zadrži samo mesta na kojima se nešto menja.</b> Događaji se urede po mestu i sabiraju redom; to je <a href="pokretna-linija.html">pokretna linija</a>. Plaća se uređivanje, a dužina ose više nije važna.</li><li><b>Prenumeriši mesta</b> redom po veličini, pa koristi niz razlika nad malim brojevima; vidi <a href="sazimanje-koordinata.html">Coordinate compression</a>.</li></ul></div></section>
+<section><h3>U dve dimenzije</h3><div><p>Pravougaoniku se dodaje sa četiri upisa: plus u gornjem levom uglu, minus desno od gornjeg desnog i ispod donjeg levog, i opet plus dijagonalno iza donjeg desnog, jer je taj deo oduzet dvaput. Na kraju se sabere po redovima, pa po kolonama:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> d = [[<span class="t-num">0</span>; <span class="t-num">5</span>]; <span class="t-num">5</span>];
+<span class="t-com">// Dodaj 1 redovima 1 i 2, u kolonama 1 do 3.</span>
+<span class="t-kw">let</span> (top, bottom, left, right) = (<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>);
+d[top][left] += <span class="t-num">1</span>;
+d[top][right] -= <span class="t-num">1</span>;
+d[bottom][left] -= <span class="t-num">1</span>;
+d[bottom][right] += <span class="t-num">1</span>;
+
+<span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">5</span> {
+        d[r][c] += d[r][c - <span class="t-num">1</span>];
+    }
+}
+<span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">5</span> {
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+        d[r][c] += d[r - <span class="t-num">1</span>][c];
+    }
+}
+assert_eq!(d[<span class="t-num">1</span>], [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(d[<span class="t-num">2</span>], [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(d[<span class="t-num">3</span>], [<span class="t-num">0</span>; <span class="t-num">5</span>]);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Vrednost je potrebna usred naredbi.</b> Jedno čitanje traži sabiranje od početka, dakle O(n). Kad se izmene i čitanja smenjuju, odgovara Fenvikovo stablo (<i>Fenwick tree</i>) nad razlikama: i jedno i drugo je O(log n).</li><li><b>Dodatak nije sabiranje.</b> „Postavi na v“ ili „uzmi veći“ ne može da se poništi na kraju dela. Za najveću vrednost koja važi treba <a href="../problems/leetcode_0218_the_skyline_problem/index.html#gomila">gomila</a>.</li><li><b>Naredbi je malo i kratke su.</b> Tada je obično popunjavanje jednostavnije i ne sporije.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dužina.</b> Niz promena ima jedno mesto više od niza vrednosti. Bez njega deo koji ide do samog kraja izlazi iz granica.</li><li><b>Znak.</b> Promene su i negativne, pa tip mora da bude sa znakom, i kad su same vrednosti uvek pozitivne.</li><li><b>Prekoračenje.</b> Zbir na jednom mestu može da skupi sve naredbe. Ako su dodaci veliki, uzmi <code>i64</code>.</li><li><b>Decimalni brojevi.</b> <code>+v</code> i <code>−v</code> se posle mnogo drugih sabiranja ne ponište tačno, pa iza dela može da ostane sitan ostatak umesto nule.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0253_meeting_rooms_2/index.html">253. Meeting Rooms II</a>: Najmanji broj soba za sve sastanke, odnosno koliko ih najviše traje istovremeno.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="sazimanje-koordinata.html">Coordinate compression</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="scan.html">scan</a><a class="tag" href="pokretna-linija.html">Sweep line</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":34,"of":156,"prev":{"name":"Depth-first search","href":"pretraga-u-dubinu.html"},"next":{"name":"Difference from minimum","href":"razlika-od-minimuma.html"}}]);</script>
+</body>
+</html>

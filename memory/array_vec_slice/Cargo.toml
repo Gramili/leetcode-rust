@@ -1,0 +1,5 @@
+[package]
+name = "mem_array_vec_slice"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

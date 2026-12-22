@@ -2,7 +2,7 @@
 title: Sweep line
 serbian: Pokretna linija
 summary: Zamišljena linija klizi preko ose i staje samo tamo gde se nešto menja. U svakom trenutku se zna šta je presečeno.
-related: sazimanje-koordinata, intervali, sortiranje, flat-map, ordering, prebrojavanje, binaryheap, prefiksni-maksimumi
+related: niz-razlika, sazimanje-koordinata, intervali, sortiranje, flat-map, ordering, prebrojavanje, binaryheap, prefiksni-maksimumi
 ---
 ## Ideja
 
@@ -43,6 +43,8 @@ assert_eq!(most_at_once(&[(9, 10), (10, 11)]), 1); // ista sala
 ```
 
 Koji početak pripada kom kraju više nije poznato, i nije ni potrebno. To je snaga postupka: zadatak sa parovima je postao zadatak sa nizom brojeva.
+
+Isti račun može i bez spajanja u parove: počeci i krajevi se urede svaki za sebe, i prolaze sa dva pokazivača. To je izabrano rešenje zadatka [Meeting Rooms II](problem:0253#dva_niza).
 
 ## Šta kad se dva događaja poklope
 
@@ -107,7 +109,7 @@ mesto     | 0 1 2 3 4 5 6
 pokriveno | _ 1 [2] [2] 1 1 _
 ```
 
-To je O(n + h), gde je h dužina ose. Za male brojeve je odlično, a za vreme u milisekundama neupotrebljivo.
+To je [niz razlika](pojam:niz-razlika), O(n + h), gde je h dužina ose. Za male brojeve je odlično, a za vreme u milisekundama neupotrebljivo.
 
 ## Kad nije dovoljan broj
 

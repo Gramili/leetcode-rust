@@ -18,14 +18,64 @@ window.LC_NAV = {
    "page": "events/index.html"
   },
   {
+   "title": "Transactional outbox",
+   "group": "Messaging",
+   "page": "outbox/index.html"
+  },
+  {
+   "title": "Circuit breaker",
+   "group": "Reliability",
+   "page": "circuit_breaker/index.html"
+  },
+  {
+   "title": "Idempotency and retries",
+   "group": "Reliability",
+   "page": "idempotency/index.html"
+  },
+  {
+   "title": "Saga",
+   "group": "Reliability",
+   "page": "saga/index.html"
+  },
+  {
+   "title": "CQRS",
+   "group": "Data",
+   "page": "cqrs/index.html"
+  },
+  {
+   "title": "Event sourcing",
+   "group": "Data",
+   "page": "event_sourcing/index.html"
+  },
+  {
+   "title": "Pipes and filters",
+   "group": "Processing",
+   "page": "pipes_filters/index.html"
+  },
+  {
    "title": "Anti-corruption layer",
    "group": "Boundaries",
    "page": "anti_corruption/index.html"
   },
   {
+   "title": "Modular monolith",
+   "group": "Boundaries",
+   "page": "modular_monolith/index.html"
+  },
+  {
+   "title": "Functional core, imperative shell",
+   "group": "Layers",
+   "page": "functional_core/index.html"
+  },
+  {
    "title": "Layered architecture",
    "group": "Layers",
    "page": "layered/index.html"
+  },
+  {
+   "title": "Actor model",
+   "group": "Concurrency",
+   "page": "actor_model/index.html"
   }
  ]
 };

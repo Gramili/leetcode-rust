@@ -86,6 +86,8 @@ Zadatak [Largest Rectangle in Histogram](problem:0084#stek) je isti obrazac sa o
 
 Na steku ne moraju da budu pojedinačni brojevi. U zadatku [Best Time to Buy and Sell Stock IV](problem:0188#doline) su parovi dolina i vrh: doline odozdo naviše rastu, vrhovi opadaju, pa je svaka trgovina unutar one ispod sebe.
 
+Stek ne mora ni da bude poseban niz. Kad ulaz posle čitanja više ne treba, stek staje u njegov pročitani deo, jer na njemu nikad nema više elemenata nego što je pročitano. Tako [zadatak 255](problem:0255#u_nizu) proverava preorder stabla pretrage uz O(1) dodatne memorije.
+
 Metoda `pop_if` skida vrh samo ako ispunjava uslov. Postoji od Rusta 1.86, pa se u starijem kodu viđa duži oblik, sa `last` i `pop`.
 
 ## Četiri varijante

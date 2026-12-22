@@ -35,6 +35,16 @@ window.LC_LIST = {
    "best": "Bloom filter"
   },
   {
+   "title": "Count-Min Sketch",
+   "summary": "Približno brojanje u stalnoj memoriji: nekoliko redova brojača, a od njih se uzima najmanji. Nikad ne kaže premalo.",
+   "page": "count_min_sketch/index.html",
+   "group": "Hashing",
+   "time": "O(dužina reči + broj redova)",
+   "space": "O(1)",
+   "solutions": 3,
+   "best": "Count-Min Sketch"
+  },
+  {
    "title": "Fenwick tree",
    "summary": "Zbir dela niza koji se menja: polje i čuva zbir onoliko elemenata kolika je najniža jedinica broja i, pa su i izmena i zbir O(log n).",
    "page": "fenwick_tree/index.html",
@@ -43,6 +53,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Fenwick tree"
+  },
+  {
+   "title": "Gap buffer",
+   "summary": "Tekst sa praznim prostorom na mestu gde se kuca: slovo ne pomera ništa, a rupa se prenosi tek kad se kuca negde drugde.",
+   "page": "gap_buffer/index.html",
+   "group": "Text buffers",
+   "time": "O(1) amortizovano, O(n) posle skoka",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Gap buffer"
   },
   {
    "title": "Hash map",
@@ -65,6 +85,16 @@ window.LC_LIST = {
    "best": "Mapa i lista"
   },
   {
+   "title": "Red-black tree",
+   "summary": "Binarno stablo pretrage koje se samo ispravlja: jedan bit boje po čvoru i najviše tri rotacije po izmeni drže O(log n) za svaki redosled, i pri brisanju.",
+   "page": "red_black_tree/index.html",
+   "group": "Ordered sets",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Red-black tree"
+  },
+  {
    "title": "Ring buffer",
    "summary": "Red u kome se niko ne pomera: početak obilazi krug, a oslobođena mesta se ponovo koriste. Napravljen od običnog Vec-a, sa maskom i rastom.",
    "page": "ring_buffer/index.html",
@@ -75,6 +105,16 @@ window.LC_LIST = {
    "best": "Prsten"
   },
   {
+   "title": "Segment tree",
+   "summary": "Izmena celog opsega i zbir, najmanji ili najveći u opsegu, sve O(log n): čvorovi drže gotove odgovore za polovine niza, a izmena se deci predaje tek kad zatreba.",
+   "page": "segment_tree/index.html",
+   "group": "Range queries",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Segment tree"
+  },
+  {
    "title": "Skip list",
    "summary": "Uređen skup od povezane liste: svaki čvor dobije nasumičnu visinu, gornje trake preskaču, i pretraga je očekivano O(log n) bez ikakvog uravnotežavanja.",
    "page": "skip_list/index.html",
@@ -83,6 +123,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 2,
    "best": "Skip list"
+  },
+  {
+   "title": "Slab with generations",
+   "summary": "Skladište koje samo izdaje ključeve: mesta se koriste ponovo, a stari ključ se prepozna po rednom broju korišćenja.",
+   "page": "slab_generations/index.html",
+   "group": "Arenas",
+   "time": "O(1)",
+   "space": "O(n)",
+   "solutions": 4,
+   "best": "Slab sa generacijama"
   },
   {
    "title": "Trie",
@@ -106,11 +156,14 @@ window.LC_LIST = {
   }
  ],
  "order": [
+  "O(1)",
   "O(log n)",
   "O(n)",
+  "O(1) amortizovano, O(n) posle skoka",
   "O(1) prosečno",
   "O(1) prosečno, O(n) najgore",
   "O(1), rast u proseku O(1)",
+  "O(dužina reči + broj redova)",
   "O(dužina reči + k)",
   "O(n) bitova",
   "O(slova)",

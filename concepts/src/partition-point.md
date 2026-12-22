@@ -129,4 +129,4 @@ Tako se rešava i [Find First and Last Position](problem:0034#dve_granice).
 
 Najviše oko log₂ n poziva uslova: za milion elemenata oko dvadeset. To se isplati kad se pretražuje više puta. Za jedno pitanje nad nesortiranim nizom jeftiniji je običan prolaz, jer samo sortiranje košta više od njega. A kad se granica od pitanja do pitanja pomera samo u jednom smeru, [dva pokazivača](pojam:dva-pokazivaca) ne moraju uopšte da pretražuju.
 
-Kad je granica verovatno blizu, pretraga se prvo suzi skokovima koji se udvostručuju: [Remove Duplicates](problem:0026#skokovi).
+Kad je granica verovatno blizu, pretraga se prvo suzi skokovima koji se udvostručuju, i to je [eksponencijalna pretraga](pojam:eksponencijalna-pretraga). Primer je zadatak [Remove Duplicates](problem:0026#skokovi).

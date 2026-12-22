@@ -2,7 +2,7 @@
 title: Digit by digit
 serbian: Cifra po cifra
 summary: Broj se rastavlja deljenjem sa 10 i sastavlja množenjem sa 10, bez pretvaranja u tekst.
-related: matematika, prenos-cifre, rev, parse, rimski-brojevi, mnozenje-na-papiru
+related: matematika, prenos-cifre, rev, parse, rimski-brojevi, mnozenje-na-papiru, cifarski-dp, digitalni-koren
 ---
 ## Dve osnovne operacije
 
@@ -90,5 +90,7 @@ let byte = b'7';
 assert_eq!(byte - b'0', 7);
 assert_eq!('7'.to_digit(10), Some(7));
 ```
+
+Kad se od cifara traži samo zbir sveden na jednu cifru, ne moraju ni da se rastavljaju: dovoljan je ostatak pri deljenju sa 9. Vidi [digitalni koren](pojam:digitalni-koren) i zadatak [Add Digits](problem:0258#formula).
 
 Isti postupak u binarnom zapisu daje količnik bez deljenja: [Divide Two Integers](problem:0029#bit_po_bit).

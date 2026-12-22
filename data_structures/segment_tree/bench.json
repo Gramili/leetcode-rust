@@ -1,0 +1,34 @@
+{
+  "opseg": [
+    { "n": 10, "plain": 12.63, "eager": 63.71, "lazy": 67.73, "fenwick": null },
+    { "n": 100, "plain": 36.80, "eager": 326.10, "lazy": 176.81, "fenwick": null },
+    { "n": 1000, "plain": 234.88, "eager": 2372.11, "lazy": 310.05, "fenwick": null },
+    { "n": 10000, "plain": 2278.19, "eager": 22768.37, "lazy": 453.62, "fenwick": null },
+    { "n": 100000, "plain": 24741.70, "eager": 233495.92, "lazy": 634.04, "fenwick": null },
+    { "n": 1000000, "plain": 247800.48, "eager": 2623978.12, "lazy": 1129.74, "fenwick": null }
+  ],
+  "kratko": [
+    { "n": 10, "plain": 14.73, "eager": 64.20, "lazy": 66.02, "fenwick": null },
+    { "n": 100, "plain": 18.72, "eager": 139.45, "lazy": 139.65, "fenwick": null },
+    { "n": 1000, "plain": 18.75, "eager": 180.55, "lazy": 188.37, "fenwick": null },
+    { "n": 10000, "plain": 19.51, "eager": 229.08, "lazy": 240.93, "fenwick": null },
+    { "n": 100000, "plain": 24.11, "eager": 253.19, "lazy": 263.39, "fenwick": null },
+    { "n": 1000000, "plain": 28.88, "eager": 480.93, "lazy": 541.01, "fenwick": null }
+  ],
+  "zbir": [
+    { "n": 10, "plain": 11.20, "eager": 54.37, "lazy": 57.29, "fenwick": 13.66 },
+    { "n": 100, "plain": 18.55, "eager": 276.64, "lazy": 154.86, "fenwick": 21.06 },
+    { "n": 1000, "plain": 76.01, "eager": 2035.70, "lazy": 264.70, "fenwick": 27.47 },
+    { "n": 10000, "plain": 757.49, "eager": 19565.69, "lazy": 391.73, "fenwick": 36.45 },
+    { "n": 100000, "plain": 9985.61, "eager": 207270.08, "lazy": 531.68, "fenwick": 69.96 },
+    { "n": 1000000, "plain": 124026.82, "eager": 2581450.35, "lazy": 1127.70, "fenwick": 198.16 }
+  ],
+  "tacka": [
+    { "n": 10, "plain": 8.62, "eager": 44.03, "lazy": 54.64, "fenwick": 10.60 },
+    { "n": 100, "plain": 11.16, "eager": 85.05, "lazy": 104.69, "fenwick": 12.63 },
+    { "n": 1000, "plain": 36.24, "eager": 136.85, "lazy": 167.91, "fenwick": 15.38 },
+    { "n": 10000, "plain": 314.35, "eager": 228.94, "lazy": 278.03, "fenwick": 21.74 },
+    { "n": 100000, "plain": 4842.85, "eager": 321.06, "lazy": 385.73, "fenwick": 27.58 },
+    { "n": 1000000, "plain": 44996.32, "eager": 483.34, "lazy": 635.91, "fenwick": 40.64 }
+  ]
+}

@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 
 const root = join(import.meta.dirname, "../.."), [what, dir, ...groups] = process.argv.slice(2);
 if (!["make", "merge"].includes(what) || !dir || !groups.length) { console.error("node scripts/dev/copies.mjs make|merge <folder> A B ..."); process.exit(1); }
-const skip = (path) => /^(concepts\/[^/]+\.html|shared\/catalog\.data\.js|log\/(log\.data\.js|index\.html)|problems\/[^/]+\/data\.js|Cargo\.lock|(target|scratch|\.claude|tmp_[^/]+)(\/.*)?)$/.test(path);
+const skip = (path) => /^(concepts\/[^/]+\.html|shared\/catalog\.data\.js|log\/(log\.data\.js|index\.html)|problems\/[^/]+\/data\.js|[^/]+\/(nav|list)\.data\.js|Cargo\.lock|(target|scratch|\.git|\.claude|tmp_[^/]+)(\/.*)?)$/.test(path);
 
 if (what === "make") {
   if (existsSync(dir)) throw new Error(`${dir} već postoji`);
@@ -30,6 +30,12 @@ if (what === "make") {
     const { status } = spawnSync("git", ["merge-file", "-L", "projekat", "-L", "base", "-L", g, here, base, mine]);
     // Dve grupe često dopune isti red „related“; tu je ispravno zadržati oba spiska.
     if (status) writeFileSync(here, readFileSync(here, "utf8").replace(/^<{7}.*\nrelated: (.*)\n={7}\nrelated: (.*)\n>{7}.*\n/gm, (_, a, b) => `related: ${[...new Set([...a.split(", "), ...b.split(", ")])].join(", ")}\n`));
+    // Isto važi za `signals` i `problems` na karticama: ceo sukob se razreši samo ako su to jedine razlike.
+    if (status && path.startsWith("cards/")) writeFileSync(here, readFileSync(here, "utf8").replace(/^<{7}.*\n([\s\S]*?)\n={7}\n([\s\S]*?)\n>{7}.*\n/gm, (all, a, b) => {
+      const [x, y] = [a.split("\n"), b.split("\n")], key = (l) => /^(signals|problems): /.exec(l)?.[0];
+      if (x.length !== y.length || !x.every((l, i) => l === y[i] || (key(l) && key(l) === key(y[i])))) return all;
+      return x.map((l, i) => (l === y[i] ? l : key(l) + [...new Set([...l.slice(key(l).length).split(", "), ...y[i].slice(key(l).length).split(", ")])].join(", "))).join("\n") + "\n";
+    }));
     // COMPLEXITY u build.mjs: nova oznaka ide iza one koja joj prethodi u kopiji.
     if (status && path === "scripts/dev/build.mjs") writeFileSync(here, readFileSync(here, "utf8").replace(/^<{7}.*\n(const COMPLEXITY = .*)\n={7}\n(const COMPLEXITY = .*)\n>{7}.*\n/m, (_, a, b) => {
       const [ours, theirs] = [a, b].map((l) => [...l.matchAll(/"([^"]+)"/g)].map((m) => m[1]));

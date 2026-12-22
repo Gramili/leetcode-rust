@@ -1,7 +1,7 @@
 ---
 title: wrapping_add
 summary: Sabiranje koje namerno zadrži samo onoliko bitova koliko staje u tip, umesto da prekine program.
-related: checked-mul, saturating-mul, checked-add-signed, operacije-nad-bitovima, kotrljajuci-hes, majersov-postupak, get
+related: checked-mul, saturating-mul, checked-add-signed, operacije-nad-bitovima, kotrljajuci-hes, majersov-postupak, get, wrapping-neg
 docs: i32::wrapping_add | https://doc.rust-lang.org/std/primitive.i32.html#method.wrapping_add
 docs: u32::wrapping_mul | https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_mul
 docs: std::num::Wrapping | https://doc.rust-lang.org/std/num/struct.Wrapping.html

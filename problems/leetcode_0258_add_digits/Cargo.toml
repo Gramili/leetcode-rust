@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0258_add_digits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

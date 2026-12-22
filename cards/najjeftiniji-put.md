@@ -3,7 +3,7 @@ title: Najjeftiniji put kroz mrežu ili kroz niz koraka
 when: Ide se kroz mrežu polja ili kroz korake redom (dani, faze), svaki izbor ima cenu, a traži se najmanji zbir. Ne za mrežu puteva, obilazak svih mesta ni dodelu jedan na jedan.
 signals: najjeftiniji put, najkraći put, najmanji zbir, mreža, mapa polja, prepreke, zabranjeno polje, plan po danima, izbor varijante, cena prelaza, trošak promene, faze, lavirint, šav kroz sliku, cheapest path, shortest path, minimum cost, grid, obstacles, stages, switching cost, seam carving, pathfinding, dynamic programming, Dijkstra
 code: cheapest_path
-problems: 0063, 0064, 0120
+problems: 0063, 0064, 0120, 0256, 0265
 bench: najjeftiniji-put, najjeftiniji-put-koraci
 ---
 **Prvo proveri**
@@ -21,6 +21,8 @@ bench: najjeftiniji-put, najjeftiniji-put-koraci
 - svaki korak košta isto: pretraga u širinu, običan red umesto hipa.
 - treba samo cena, bez puta: jedan red zbirova (zadatak 64, `one_row`).
 - pišeš sam, a početak je jedan i krajeva mnogo: prostije je računati od krajeva ka početku, jer nema ivičnih slučajeva ni traženja najmanjeg na kraju (zadatak 120). Rezultat je isti.
+- u svakom koraku je ista šaka mogućnosti (tri boje, dve smene), ista ne sme dvaput zaredom, a treba samo cena: po jedan zbir za svaku mogućnost, bez tabele i bez zauzimanja memorije (zadatak 256, `three_sums`). Nove zbirove izračunaj sve iz starih, pa tek onda upiši.
+- isto to, ali je mogućnosti mnogo (dvadeset smena, sto ruta): pamti samo najmanji prethodni zbir, čiji je, i drugi najmanji (zadatak 265, `two_smallest`). Posao po koraku tada raste sa brojem mogućnosti, a ne sa njegovim kvadratom. Važi samo kad su svi prelazi besplatni osim zabranjenog ponavljanja; čim cena zavisi od para, vrati se na `through_stages`.
 - traži se broj puteva, a ne najjeftiniji: isti prolaz, sabiranje umesto minimuma (zadatak 63).
 - cilj je jedan i daleko, a mreža velika: A*, Dajkstra sa procenom preostalog puta. Nije mereno ovde.
 

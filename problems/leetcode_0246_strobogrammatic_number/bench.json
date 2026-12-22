@@ -1,0 +1,18 @@
+{
+  "yes": [
+    {"n": 1, "rotated_copy": 44.9, "two_ends": 23.7, "match_pairs": 31.5, "every_pair": 30.9},
+    {"n": 2, "rotated_copy": 41.4, "two_ends": 23.0, "match_pairs": 32.3, "every_pair": 34.6},
+    {"n": 5, "rotated_copy": 48.8, "two_ends": 26.5, "match_pairs": 48.8, "every_pair": 58.5},
+    {"n": 10, "rotated_copy": 56.7, "two_ends": 29.2, "match_pairs": 67.9, "every_pair": 105.4},
+    {"n": 20, "rotated_copy": 76.7, "two_ends": 36.3, "match_pairs": 116.9, "every_pair": 189.2},
+    {"n": 50, "rotated_copy": 133.6, "two_ends": 56.3, "match_pairs": 247.4, "every_pair": 434.7}
+  ],
+  "any": [
+    {"n": 1, "rotated_copy": 41.9, "two_ends": 27.2, "match_pairs": 29.1, "every_pair": 28.4},
+    {"n": 2, "rotated_copy": 43.8, "two_ends": 23.0, "match_pairs": 28.8, "every_pair": 28.7},
+    {"n": 5, "rotated_copy": 45.7, "two_ends": 23.0, "match_pairs": 29.2, "every_pair": 28.7},
+    {"n": 10, "rotated_copy": 46.0, "two_ends": 23.3, "match_pairs": 29.3, "every_pair": 28.7},
+    {"n": 20, "rotated_copy": 46.4, "two_ends": 22.9, "match_pairs": 29.1, "every_pair": 28.3},
+    {"n": 50, "rotated_copy": 45.6, "two_ends": 23.5, "match_pairs": 29.6, "every_pair": 28.8}
+  ]
+}

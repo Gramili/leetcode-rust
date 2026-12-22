@@ -2,7 +2,7 @@
 title: Doubling
 serbian: Udvostručavanje
 summary: Korak se u svakom krugu udvostruči, pa se i do ogromnih vrednosti stiže za nekoliko desetina koraka.
-related: binarna-pretraga, pomeranje-bitova, operacije-nad-bitovima, rekurzija, matematika, brzo-stepenovanje, stepenovanje-matrice, podskupovi, grejov-kod
+related: binarna-pretraga, pomeranje-bitova, operacije-nad-bitovima, rekurzija, matematika, brzo-stepenovanje, stepenovanje-matrice, podskupovi, grejov-kod, eksponencijalna-pretraga
 ---
 ## Ideja
 
@@ -114,7 +114,7 @@ assert_eq!(run_length(&[5, 5, 5, 5, 5, 5, 5, 8, 8]), 7);
 assert_eq!(run_length(&[1, 2, 3]), 1);
 ```
 
-Cena zavisi od udaljenosti granice, a ne od dužine niza. Ako je granica blizu, posao je gotov u dva ili tri koraka. Postupak se naziva i eksponencijalna pretraga, a koristi ga jedno od rešenja za [Remove Duplicates](problem:0026#skokovi).
+Cena zavisi od udaljenosti granice, a ne od dužine niza. Ako je granica blizu, posao je gotov u dva ili tri koraka. Postupak se naziva i [eksponencijalna pretraga](pojam:eksponencijalna-pretraga), a koristi ga jedno od rešenja za [Remove Duplicates](problem:0026#skokovi).
 
 ## Rast niza
 

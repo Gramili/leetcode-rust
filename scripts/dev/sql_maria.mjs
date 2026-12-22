@@ -11,7 +11,8 @@ import { setupSql } from "./sql_check.mjs";
 
 const root = join(import.meta.dirname, "../.."), tmp = mkdtempSync(join(tmpdir(), "maria-")), socket = join(tmp, "s");
 const client = (input) => execFileSync("mariadb", ["--no-defaults", "-uroot", "-S", socket, "--batch"], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
-const text = (row) => JSON.stringify(Object.entries(row).map(([k, v]) => [k, String(v)]).sort());
+// MariaDB piše 0.50, a animacija 0.5: decimalni broj se poredi po vrednosti.
+const text = (row) => JSON.stringify(Object.entries(row).map(([k, v]) => [k, /^-?\d+\.\d+$/.test(v) ? String(Number(v)) : String(v)]).sort());
 
 function loadSpec(dir) {
   let spec;

@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 3, "brute_force": 17.4, "binary_search": 30.1, "two_pointers": 27.0, "grouped_values": 107.0},
+    {"n": 10, "brute_force": 144.9, "binary_search": 222.1, "two_pointers": 176.9, "grouped_values": 382.0},
+    {"n": 30, "brute_force": 2132.5, "binary_search": 2398.3, "two_pointers": 1490.7, "grouped_values": 1773.1},
+    {"n": 100, "brute_force": 41692.1, "binary_search": 38282.8, "two_pointers": 16704.3, "grouped_values": 10656.0},
+    {"n": 300, "brute_force": 799182.8, "binary_search": 444385.4, "two_pointers": 152383.9, "grouped_values": 33197.7},
+    {"n": 1000, "brute_force": 25501417.3, "binary_search": 6337647.7, "two_pointers": 1653132.7, "grouped_values": 50391.9},
+    {"n": 3500, "brute_force": null, "binary_search": 97395415.0, "two_pointers": 19833468.0, "grouped_values": 89316.4}
+  ],
+  "distinct": [
+    {"n": 3, "brute_force": 17.8, "binary_search": 30.3, "two_pointers": 27.3, "grouped_values": 108.2},
+    {"n": 10, "brute_force": 151.6, "binary_search": 229.0, "two_pointers": 182.9, "grouped_values": 401.1},
+    {"n": 30, "brute_force": 2234.7, "binary_search": 2471.6, "two_pointers": 1393.8, "grouped_values": 2125.4},
+    {"n": 100, "brute_force": 42297.9, "binary_search": 39403.1, "two_pointers": 16761.7, "grouped_values": 15589.9},
+    {"n": 201, "brute_force": 259432.8, "binary_search": 182825.6, "two_pointers": 67102.2, "grouped_values": 40086.9}
+  ]
+}

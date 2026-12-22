@@ -1,0 +1,20 @@
+{
+  "anywhere": [
+    {"n": 10, "whole_tree": 77.8, "stop_after": 110.7, "descend": 28.7},
+    {"n": 100, "whole_tree": 723.9, "stop_after": 446.0, "descend": 57.3},
+    {"n": 1000, "whole_tree": 7894.8, "stop_after": 4046.7, "descend": 80.3},
+    {"n": 10000, "whole_tree": 124156.6, "stop_after": 70486.0, "descend": 108.5}
+  ],
+  "low": [
+    {"n": 10, "whole_tree": 68.9, "stop_after": 43.7, "descend": 24.5},
+    {"n": 100, "whole_tree": 616.3, "stop_after": 116.3, "descend": 39.4},
+    {"n": 1000, "whole_tree": 7351.6, "stop_after": 204.5, "descend": 55.2},
+    {"n": 10000, "whole_tree": 122797.7, "stop_after": 260.6, "descend": 99.4}
+  ],
+  "chain": [
+    {"n": 10, "whole_tree": 80.0, "stop_after": 80.7, "descend": 42.4},
+    {"n": 100, "whole_tree": 639.5, "stop_after": 365.1, "descend": 259.3},
+    {"n": 1000, "whole_tree": 8146.2, "stop_after": 4063.3, "descend": 3027.6},
+    {"n": 10000, "whole_tree": 167033.9, "stop_after": 77273.9, "descend": 66232.1}
+  ]
+}

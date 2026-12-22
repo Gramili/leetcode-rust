@@ -2,7 +2,7 @@
 title: Union-Find
 serbian: Disjunktni skupovi
 summary: Elementi su podeljeni u grupe koje se samo spajaju. Dve operacije, „spoji dve grupe“ i „u kojoj je grupi“, rade za skoro stalno vreme.
-related: popunjavanje-oblasti, hashmap, pretraga-u-dubinu, pretraga-u-sirinu, matrica, vec
+related: popunjavanje-oblasti, hashmap, pretraga-u-dubinu, pretraga-u-sirinu, matrica, vec, skidanje-listova
 ---
 ## Čemu služi
 
@@ -95,7 +95,7 @@ Kad je pitanje „da li je element povezan sa *bilo čim* iz neke cele kategorij
 
 ## Kada je bolja pretraga
 
-Kad su sve veze poznate unapred i treba samo jednom podeliti elemente u grupe, [pretraga u dubinu](pojam:pretraga-u-dubinu) ili [popunjavanje oblasti](pojam:popunjavanje-oblasti) daju isto, uz manje pisanja i obično brže: svaki element se obiđe jednom, bez traženja korena. Disjunktni skupovi su na svom terenu kad veze **stižu jedna po jedna**, a pitanja se postavljaju između njih: da li nova ivica pravi krug (Kruskalov algoritam), koliko je grupa ostalo posle svake vesti, kada su se dva elementa prvi put spojila.
+Kad su sve veze poznate unapred i treba samo jednom podeliti elemente u grupe, [pretraga u dubinu](pojam:pretraga-u-dubinu) ili [popunjavanje oblasti](pojam:popunjavanje-oblasti) daju isto, uz manje pisanja i obično brže: svaki element se obiđe jednom, bez traženja korena. Disjunktni skupovi su na svom terenu kad veze **stižu jedna po jedna**, a pitanja se postavljaju između njih: da li nova ivica pravi krug (Kruskalov algoritam, zadatak [Graph Valid Tree](problem:0261#skupovi)), koliko je grupa ostalo posle svake vesti, kada su se dva elementa prvi put spojila.
 
 ## Zamke
 

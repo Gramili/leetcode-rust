@@ -79,6 +79,7 @@ Izbor ključa zavisi od pitanja:
 |---|---|
 | spoji one koji se dodiruju | početku |
 | izaberi najviše njih koji se ne dodiruju | kraju |
+| preklapaju li se ikoja dva | početku, pa samo [susedi](problem:0252#susedi) |
 | koliko ih se istovremeno preklapa | svim krajevima, kao [pokretna linija](pojam:pokretna-linija) |
 
 Za drugi red je razlog [pohlepni izbor](pojam:pohlepni-izbor): onaj koji se najranije završava ostavlja najviše mesta za ostale.

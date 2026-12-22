@@ -73,7 +73,7 @@ Prelazak na veći tip je opisan na stranici [i64::from](pojam:i64-from), a rasto
 
 ## Korisne formule
 
-- Zbir prvih n prirodnih brojeva je n · (n + 1) / 2.
+- Zbir prvih n prirodnih brojeva je n · (n + 1) / 2. Zašto, piše na stranici [Gausov zbir](pojam:gausov-zbir).
 - Broj parova od n elemenata je n · (n − 1) / 2. Otuda [gruba sila](pojam:gruba-sila) nad parovima ima složenost O(n²).
 - Broj cifara raste kao logaritam broja: deset puta veći broj ima samo jednu cifru više.
 

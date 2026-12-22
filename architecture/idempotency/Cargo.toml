@@ -1,0 +1,5 @@
+[package]
+name = "arch_idempotency"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

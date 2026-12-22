@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "cross_out": 106.9, "sorting": 183.3, "hash_map": 602.1, "letter_counts": 48.7, "one_table": 68.7, "by_eight": 595.0},
+    {"n": 100, "cross_out": 1419.2, "sorting": 1994.4, "hash_map": 3680.2, "letter_counts": 182.7, "one_table": 271.7, "by_eight": 667.7},
+    {"n": 1000, "cross_out": 25158.7, "sorting": 18896.7, "hash_map": 29149.3, "letter_counts": 1590.8, "one_table": 2461.5, "by_eight": 1688.8},
+    {"n": 10000, "cross_out": 405052.5, "sorting": 158364.3, "hash_map": 293535.5, "letter_counts": 15042.7, "one_table": 23483.2, "by_eight": 11114.6},
+    {"n": 50000, "cross_out": 2487519.5, "sorting": 752118.8, "hash_map": 1412156.5, "letter_counts": 72681.3, "one_table": 115654.2, "by_eight": 52952.8}
+  ],
+  "blocks": [
+    {"n": 10, "cross_out": 66.1, "sorting": 75.4, "hash_map": 365.7, "letter_counts": 65.5, "one_table": 74.6, "by_eight": 638.0},
+    {"n": 100, "cross_out": 1736.6, "sorting": 607.9, "hash_map": 2877.9, "letter_counts": 211.4, "one_table": 350.5, "by_eight": 700.3},
+    {"n": 1000, "cross_out": 136112.6, "sorting": 4822.1, "hash_map": 28090.9, "letter_counts": 1853.0, "one_table": 3444.7, "by_eight": 1875.5},
+    {"n": 10000, "cross_out": 13459626.0, "sorting": 45481.4, "hash_map": 279382.8, "letter_counts": 18198.5, "one_table": 33295.9, "by_eight": 13284.1},
+    {"n": 50000, "cross_out": 334757659.5, "sorting": 235852.3, "hash_map": 1414356.0, "letter_counts": 97999.9, "one_table": 174078.7, "by_eight": 71459.2}
+  ],
+  "early": [
+    {"n": 10, "cross_out": 30.4, "sorting": 179.9, "hash_map": 398.5, "letter_counts": 45.6, "one_table": 38.3, "by_eight": 558.0},
+    {"n": 100, "cross_out": 87.0, "sorting": 1789.6, "hash_map": 1953.0, "letter_counts": 181.3, "one_table": 119.6, "by_eight": 656.8},
+    {"n": 1000, "cross_out": 593.2, "sorting": 14822.9, "hash_map": 15789.3, "letter_counts": 1505.3, "one_table": 895.0, "by_eight": 1667.3},
+    {"n": 10000, "cross_out": 5496.2, "sorting": 128871.8, "hash_map": 153727.1, "letter_counts": 14519.0, "one_table": 8647.7, "by_eight": 11658.6},
+    {"n": 50000, "cross_out": 32517.8, "sorting": 629343.8, "hash_map": 766226.2, "letter_counts": 76882.7, "one_table": 48048.4, "by_eight": 60855.3}
+  ]
+}

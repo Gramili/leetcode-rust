@@ -1,7 +1,7 @@
 ---
 title: HashMap
 summary: Heš tabela iz standardne biblioteke Rusta: upis i pretraga po ključu u proseku O(1).
-related: hes-tabela, trazenje-dopune, with-capacity, if-let, hashset, klizni-prozor, entry, prebrojavanje, or-default, into-values
+related: hes-tabela, trazenje-dopune, with-capacity, if-let, hashset, klizni-prozor, entry, prebrojavanje, or-default, into-values, invertovani-indeks
 ---
 ## Osnovna upotreba
 

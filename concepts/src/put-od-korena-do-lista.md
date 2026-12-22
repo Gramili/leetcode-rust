@@ -149,7 +149,7 @@ for (depth, name) in rows {
 assert_eq!(full, ["src", "src/shared", "src/shared/lc.js", "src/main.rs"]);
 ```
 
-Ovo radi nad svakim spiskom u kom je roditelj pre dece i u kom su potomci odmah iza svog čvora, dakle i bez ikakvog stabla u memoriji. Na delu je u zadatku [Path Sum II](problem:0113#dubina). Dužina do koje se put skrati je korisna i sama: najmanja takva dužina između dva čvora kaže koliko predaka im je zajedničko. Na tome počiva [traženje najnižeg zajedničkog pretka](problem:0236#jedan_put).
+Ovo radi nad svakim spiskom u kom je roditelj pre dece i u kom su potomci odmah iza svog čvora, dakle i bez ikakvog stabla u memoriji. Na delu je u zadatku [Path Sum II](problem:0113#dubina). Kad je put tekst, a ne niz, umesto dubine se pamti dužina teksta, kao u zadatku [Binary Tree Paths](problem:0257#zajednicki). Dužina do koje se put skrati je korisna i sama: najmanja takva dužina između dva čvora kaže koliko predaka im je zajedničko. Na tome počiva [traženje najnižeg zajedničkog pretka](problem:0236#jedan_put).
 
 ## Treći način: veze ka roditelju
 

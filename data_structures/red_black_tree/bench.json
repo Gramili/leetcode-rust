@@ -1,0 +1,30 @@
+{
+  "uzlazno": [
+    { "n": 100, "search_tree": 137.7, "rebuilt": 140.3, "red_black": 44.6, "b_tree": 22.0, "std": 28.7 },
+    { "n": 1000, "search_tree": 1225.2, "rebuilt": 617.5, "red_black": 68.1, "b_tree": 48.5, "std": 52.3 },
+    { "n": 10000, "search_tree": 12203.9, "rebuilt": 4206.6, "red_black": 81.5, "b_tree": 60.9, "std": 62.8 },
+    { "n": 100000, "search_tree": null, "rebuilt": null, "red_black": 121.9, "b_tree": 63.7, "std": 72.5 },
+    { "n": 1000000, "search_tree": null, "rebuilt": null, "red_black": 190.5, "b_tree": 78.4, "std": 83.5 }
+  ],
+  "dodavanje": [
+    { "n": 100, "search_tree": 48.5, "rebuilt": 52.4, "red_black": 62.5, "b_tree": 36.8, "std": 42.7 },
+    { "n": 1000, "search_tree": 68.3, "rebuilt": 72.5, "red_black": 88.3, "b_tree": 53.4, "std": 58.7 },
+    { "n": 10000, "search_tree": 96.4, "rebuilt": 97.7, "red_black": 117.0, "b_tree": 64.6, "std": 71.5 },
+    { "n": 100000, "search_tree": 149.2, "rebuilt": 147.9, "red_black": 173.9, "b_tree": 94.5, "std": 96.1 },
+    { "n": 1000000, "search_tree": 252.0, "rebuilt": 232.6, "red_black": 315.3, "b_tree": 128.9, "std": 141.5 }
+  ],
+  "trazenje": [
+    { "n": 100, "search_tree": 41.3, "rebuilt": 41.0, "red_black": 39.4, "b_tree": 21.9, "std": 29.0 },
+    { "n": 1000, "search_tree": 63.0, "rebuilt": 63.5, "red_black": 70.9, "b_tree": 42.9, "std": 52.5 },
+    { "n": 10000, "search_tree": 110.8, "rebuilt": 114.9, "red_black": 106.8, "b_tree": 61.8, "std": 70.6 },
+    { "n": 100000, "search_tree": 196.3, "rebuilt": 166.2, "red_black": 192.4, "b_tree": 99.2, "std": 106.2 },
+    { "n": 1000000, "search_tree": 357.8, "rebuilt": 239.1, "red_black": 470.3, "b_tree": 157.6, "std": 172.5 }
+  ],
+  "smena": [
+    { "n": 100, "search_tree": 55.6, "rebuilt": 55.3, "red_black": 67.7, "b_tree": null, "std": 47.5 },
+    { "n": 1000, "search_tree": 167.6, "rebuilt": 85.6, "red_black": 92.3, "b_tree": null, "std": 79.7 },
+    { "n": 10000, "search_tree": 119.2, "rebuilt": 121.3, "red_black": 129.6, "b_tree": null, "std": 99.3 },
+    { "n": 100000, "search_tree": 204.5, "rebuilt": 195.9, "red_black": 225.9, "b_tree": null, "std": 137.4 },
+    { "n": 1000000, "search_tree": 367.1, "rebuilt": 281.2, "red_black": 470.8, "b_tree": null, "std": 205.3 }
+  ]
+}

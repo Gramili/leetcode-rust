@@ -24,6 +24,7 @@ pub mod join_by_key;
 pub mod longest_window;
 pub mod lowest_balance;
 pub mod merge_sorted;
+pub mod nearest_event;
 pub mod nesting;
 pub mod overlap_peak;
 pub mod overlapping_ranges;

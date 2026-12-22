@@ -23,6 +23,11 @@ window.LC_NAV = {
    "page": "moves/index.html"
   },
   {
+   "title": "Partial moves",
+   "group": "Ownership",
+   "page": "partial_moves/index.html"
+  },
+  {
    "title": "Lifetimes",
    "group": "Borrowing",
    "page": "lifetimes/index.html"
@@ -33,14 +38,29 @@ window.LC_NAV = {
    "page": "refcell_runtime/index.html"
   },
   {
+   "title": "Self-referential struct",
+   "group": "Borrowing",
+   "page": "self_reference/index.html"
+  },
+  {
    "title": "Shared and exclusive borrows",
    "group": "Borrowing",
    "page": "borrowing/index.html"
   },
   {
+   "title": "Iterator chains",
+   "group": "Stack",
+   "page": "iterator_chains/index.html"
+  },
+  {
    "title": "Recursion and stack overflow",
    "group": "Stack",
    "page": "recursion/index.html"
+  },
+  {
+   "title": "Array, Vec and boxed slice",
+   "group": "Heap",
+   "page": "array_vec_slice/index.html"
   },
   {
    "title": "String, &str and bytes",
@@ -76,6 +96,11 @@ window.LC_NAV = {
    "title": "Static memory",
    "group": "Static",
    "page": "static_memory/index.html"
+  },
+  {
+   "title": "Generics and monomorphization",
+   "group": "Layout",
+   "page": "generics/index.html"
   },
   {
    "title": "Option and enum size",

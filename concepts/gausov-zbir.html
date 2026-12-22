@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic series</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Arithmetic series</h1><p><b>Gausov zbir.</b> Zbir uzastopnih brojeva se dobija formulom n · (n + 1) / 2, bez petlje, jer krajevi u paru uvek daju isto.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Koliko je 1 + 2 + ... + 100? Umesto sto sabiranja, uzmi po jedan broj sa svakog kraja: 1 + 100, 2 + 99, 3 + 98. Svaki par daje 101, jer je levi porastao za jedan, a desni opao za jedan. Parova je 50, dakle zbir je 5.050.</p>
+<div class="strip"><div class="step"><span>broj             </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>6</b></span></div></div><div class="step"><span>isto, obrnuto    </span><div class="cells"><span class="c compare"><b>6</b></span><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>zbir po koloni   </span><div class="cells"><span class="c found"><b>7</b></span><span class="c found"><b>7</b></span><span class="c found"><b>7</b></span><span class="c found"><b>7</b></span><span class="c found"><b>7</b></span><span class="c found"><b>7</b></span></div></div></div>
+<p>Kad se isti red napiše i obrnuto, svaka kolona daje n + 1, a kolona je n. To je dvaput traženi zbir, pa se deli sa 2:</p>
+<p><b>1 + 2 + ... + n = n · (n + 1) / 2</b></p>
+<p>Sa nulom na početku se ništa ne menja, jer ona ništa ne dodaje. Priča kaže da je ovo kao dečak primetio Karl Fridrih Gaus, pa otuda uobičajen naziv; formula je mnogo starija.</p>
+<pre><span class="t-kw">fn</span> triangle(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    n * (n + <span class="t-num">1</span>) / <span class="t-num">2</span>
+}
+
+assert_eq!(triangle(<span class="t-num">6</span>), <span class="t-num">21</span>);
+assert_eq!(triangle(<span class="t-num">100</span>), <span class="t-num">5_050</span>);
+assert_eq!(triangle(<span class="t-num">0</span>), <span class="t-num">0</span>);
+assert!((<span class="t-num">0</span>..<span class="t-num">1_000</span>).all(|n| triangle(n) == (<span class="t-num">1</span>..=n).sum()));</pre></div></section>
+<section><h3>Zašto je deljenje uvek bez ostatka</h3><div><p>Od dva uzastopna broja jedan je paran, pa je i njihov proizvod paran. Celobrojno deljenje zato ništa ne odseca, ali samo ako dođe <b>posle</b> množenja:</p>
+<pre><span class="t-kw">let</span> n = 7_u32;
+assert_eq!(n * (n + <span class="t-num">1</span>) / <span class="t-num">2</span>, <span class="t-num">28</span>);
+assert_eq!(n / <span class="t-num">2</span> * (n + <span class="t-num">1</span>), <span class="t-num">24</span>); <span class="t-com">// 7 / 2 je 3, i polovina je izgubljena</span></pre></div></section>
+<section><h3>Opštiji oblik</h3><div><p>Isto važi za svaki niz sa stalnim korakom, na primer 5, 8, 11, 14. Prvi i poslednji daju isto što i drugi i pretposlednji. Zbir je zato <b>broj članova puta (prvi + poslednji), pa podeljeno sa 2</b>:</p>
+<pre><span class="t-kw">fn</span> series(first: <span class="t-ty">i64</span>, step: <span class="t-ty">i64</span>, count: <span class="t-ty">i64</span>) -&gt; <span class="t-ty">i64</span> {
+    <span class="t-kw">let</span> last = first + step * (count - <span class="t-num">1</span>);
+    count * (first + last) / <span class="t-num">2</span>
+}
+
+assert_eq!(series(<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">4</span>), <span class="t-num">5</span> + <span class="t-num">8</span> + <span class="t-num">11</span> + <span class="t-num">14</span>);
+assert_eq!(series(<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">100</span>), <span class="t-num">5_050</span>);
+assert_eq!(series(<span class="t-num">10</span>, -<span class="t-num">2</span>, <span class="t-num">5</span>), <span class="t-num">10</span> + <span class="t-num">8</span> + <span class="t-num">6</span> + <span class="t-num">4</span> + <span class="t-num">2</span>);</pre>
+<p>Zbir od a do b je i razlika dva puna zbira, <code>triangle(b) - triangle(a - 1)</code>. To je isto oduzimanje kao kod <a href="prefiksni-zbirovi.html">prefiksnih zbirova</a>, samo se zbirovi ne pamte, nego računaju.</p></div></section>
+<section><h3>Čemu služi u zadacima</h3><div><p><b>Provera potpunosti.</b> Kad se zna koji bi brojevi trebalo da budu tu, zna se i njihov zbir. Razlika prema stvarnom zbiru je ono što nedostaje. To je izabrano rešenje zadatka <a href="../problems/leetcode_0268_missing_number/index.html#zbir">Missing Number</a>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">6</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> n = nums.len() <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+assert_eq!(n * (n + <span class="t-num">1</span>) / <span class="t-num">2</span> - nums.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">4</span>);</pre>
+<p><b>Brojanje parova i delova.</b> Niz od n članova ima n · (n + 1) / 2 neprekidnih delova: jedan dužine n, dva dužine n − 1, i tako do n dužine 1. Parova različitih mesta je n · (n − 1) / 2. Zato je <a href="gruba-sila.html">gruba sila</a> nad svim parovima O(n²), iako unutrašnja petlja svaki put bude kraća.</p>
+<p><b>Zbir petlje koja se skraćuje.</b> Kad petlja u petlji uradi 1, pa 2, pa 3 koraka, ukupno je oko n² / 2. Polovina se u O zapisu ne vidi, ali se u merenju vidi.</p></div></section>
+<section><h3>Zamka: prelivanje</h3><div><p>Proizvod se računa pre deljenja, pa može da ne stane i kad konačan zbir staje. U <code>i32</code> je najveći bezbedan n 46.340:</p>
+<pre>assert_eq!(46_340_i32.checked_mul(<span class="t-num">46_341</span>), <span class="t-ty">Some</span>(<span class="t-num">2_147_441_940</span>));
+assert_eq!(46_341_i32.checked_mul(<span class="t-num">46_342</span>), <span class="t-ty">None</span>);
+
+<span class="t-com">// u i64 nema problema ni za najveći i32</span>
+<span class="t-kw">let</span> n = <span class="t-ty">i64</span>::from(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);
+assert!(n.checked_mul(n + <span class="t-num">1</span>).is_some());</pre>
+<p>Kad se zbir poredi sa zbirom niza, postoji i drugi put. Sabiranje i oduzimanje smeju da se preliju ako se radi sa <code>wrapping_add</code> i <code>wrapping_sub</code>, jer je razlika na kraju ipak tačna. Formulu ipak treba izračunati u većem tipu, pa tek onda skratiti, jer deljenje posle prelivanja nije tačno:</p>
+<pre><span class="t-kw">let</span> n = 100_000_i32;
+<span class="t-kw">let</span> expected = (<span class="t-ty">i64</span>::from(n) * <span class="t-ty">i64</span>::from(n + <span class="t-num">1</span>) / <span class="t-num">2</span>) <span class="t-kw">as</span> <span class="t-ty">i32</span>; <span class="t-com">// ne staje</span>
+<span class="t-kw">let</span> sum = (<span class="t-num">0</span>..=n)
+    .filter(|&amp;x| x != <span class="t-num">77</span>)
+    .fold(0_i32, |acc, x| acc.wrapping_add(x)); <span class="t-com">// ne staje ni ovo</span>
+assert_eq!(expected.wrapping_sub(sum), <span class="t-num">77</span>); <span class="t-com">// a razlika je tačna</span></pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Nedostaje više od jednog broja.</b> Jedan zbir je jedna jednačina. Za dva broja treba još jedna, na primer zbir kvadrata, a za više je bolja tabela viđenih.</li><li><b>Ulaz nije proveren.</b> Ako se neki broj ponavlja, razlika je i dalje neki broj, samo pogrešan. Zbir ne ume da kaže da nešto nije u redu.</li><li><b>Brojevi nisu na stalnom razmaku.</b> Za 1, 2, 4, 8 važi druga formula, a za proizvoljne vrednosti nema nijedne.</li></ul>
+<p>Ako prelivanje smeta, isti posao za jedan broj koji nedostaje radi i <a href="xor.html">XOR</a>, koji nikad ne naraste preko bitova najvećeg broja. Vidi scenu <a href="../problems/leetcode_0268_missing_number/index.html#xor">XOR</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0268_missing_number/index.html">268. Missing Number</a>: U nizu su različiti brojevi od 0 do n, bez jednog; nađi koji nedostaje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="sum-i-product.html">sum and product</a><a class="tag" href="wrapping-add.html">wrapping_add</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":4,"of":156,"prev":{"name":"Appending to a list tail","href":"dodavanje-na-kraj-liste.html"},"next":{"name":"Auxiliary array","href":"pomocni-niz.html"}}]);</script>
+</body>
+</html>
