@@ -1,0 +1,44 @@
+{
+  "add": [
+    {"n": 10, "by_length": 158.3, "branching_trie": 183.5, "letter_sets": 230.5},
+    {"n": 100, "by_length": 46.6, "branching_trie": 89.2, "letter_sets": 64.8},
+    {"n": 1000, "by_length": 40.4, "branching_trie": 83.7, "letter_sets": 49.4},
+    {"n": 10000, "by_length": 26.3, "branching_trie": 88.0, "letter_sets": 42.5}
+  ],
+  "exact": [
+    {"n": 10, "by_length": 34.7, "branching_trie": 34.4, "letter_sets": 34.0},
+    {"n": 100, "by_length": 70.2, "branching_trie": 39.4, "letter_sets": 35.4},
+    {"n": 1000, "by_length": 323.0, "branching_trie": 57.3, "letter_sets": 43.5},
+    {"n": 10000, "by_length": 2704.6, "branching_trie": 86.6, "letter_sets": 154.2}
+  ],
+  "back": [
+    {"n": 10, "by_length": 37.7, "branching_trie": 45.8, "letter_sets": 33.9},
+    {"n": 100, "by_length": 73.0, "branching_trie": 58.5, "letter_sets": 34.4},
+    {"n": 1000, "by_length": 293.2, "branching_trie": 89.7, "letter_sets": 41.2},
+    {"n": 10000, "by_length": 2198.7, "branching_trie": 109.3, "letter_sets": 128.6}
+  ],
+  "front": [
+    {"n": 10, "by_length": 35.5, "branching_trie": 172.7, "letter_sets": 33.6},
+    {"n": 100, "by_length": 86.3, "branching_trie": 468.1, "letter_sets": 34.6},
+    {"n": 1000, "by_length": 445.6, "branching_trie": 691.4, "letter_sets": 41.6},
+    {"n": 10000, "by_length": 3489.8, "branching_trie": 1070.5, "letter_sets": 138.6}
+  ],
+  "dense": [
+    {"n": 10, "by_length": 46.4, "branching_trie": 189.2, "letter_sets": 29.1},
+    {"n": 100, "by_length": 239.4, "branching_trie": 696.6, "letter_sets": 29.7},
+    {"n": 1000, "by_length": 2156.0, "branching_trie": 2272.4, "letter_sets": 71.8},
+    {"n": 10000, "by_length": 15434.4, "branching_trie": 4380.4, "letter_sets": 365.0}
+  ],
+  "many": [
+    {"n": 10, "by_length": 42.9, "branching_trie": 699.7, "letter_sets": 34.3},
+    {"n": 100, "by_length": 128.4, "branching_trie": 4886.9, "letter_sets": 35.5},
+    {"n": 1000, "by_length": 456.2, "branching_trie": 20207.1, "letter_sets": 34.4},
+    {"n": 10000, "by_length": 544.4, "branching_trie": 19832.8, "letter_sets": 40.3}
+  ],
+  "memory": [
+    {"n": 10, "by_length": 58.4, "branching_trie": 1384.8, "letter_sets": 1314.4},
+    {"n": 100, "by_length": 17.2, "branching_trie": 1106.2, "letter_sets": 173.0},
+    {"n": 1000, "by_length": 11.3, "branching_trie": 884.8, "letter_sets": 33.9},
+    {"n": 10000, "by_length": 8.7, "branching_trie": 707.8, "letter_sets": 26.7}
+  ]
+}

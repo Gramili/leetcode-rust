@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String::from_utf8</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">String::from_utf8</h1><p>Pravi tekst od niza bajtova, bez kopiranja, uz proveru da su bajtovi ispravan UTF-8.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.from_utf8" target="_blank" rel="noopener">String::from_utf8 ↗</a><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes" target="_blank" rel="noopener">String::into_bytes ↗</a><a href="https://doc.rust-lang.org/std/str/fn.from_utf8.html" target="_blank" rel="noopener">str::from_utf8 ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Preuzme <code>Vec&lt;u8&gt;</code> i od njega napravi <a href="string.html">String</a>:</p>
+<pre><span class="t-kw">let</span> bytes = vec![<span class="t-num">b'1'</span>, <span class="t-num">b'0'</span>, <span class="t-num">b'1'</span>];
+assert_eq!(<span class="t-ty">String</span>::from_utf8(bytes), <span class="t-ty">Ok</span>(<span class="t-num">"101"</span>.to_string()));</pre>
+<p><code>String</code> je iznutra baš niz bajtova, uz obećanje da su oni ispravan zapis UTF-8. Zato se bajtovi <b>ne kopiraju</b>. Funkcija ih samo pregleda i promeni tip.</p></div></section>
+<section><h3>Put tamo i nazad</h3><div><p>Obrnuta metoda je <code>into_bytes</code>. Zajedno omogućavaju da se tekst promeni na mestu, kao običan niz:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"1011"</span>);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> digits = text.into_bytes(); <span class="t-com">// text više ne postoji</span>
+digits[<span class="t-num">1</span>] = <span class="t-num">b'1'</span>;
+digits.reverse();
+
+<span class="t-kw">let</span> text = <span class="t-ty">String</span>::from_utf8(digits).unwrap();
+assert_eq!(text, <span class="t-num">"1111"</span>);</pre>
+<p>Ceo put koristi isti komad memorije:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"1011"</span>);
+<span class="t-kw">let</span> before = text.as_ptr();
+<span class="t-kw">let</span> text = <span class="t-ty">String</span>::from_utf8(text.into_bytes()).unwrap();
+assert_eq!(text.as_ptr(), before);</pre>
+<p>Na tome počiva <a href="../problems/leetcode_0067_add_binary/index.html#u_mestu">izmena u mestu</a> u zadatku Add Binary: zbir se upisuje preko cifara dužeg broja.</p></div></section>
+<section><h3>Zašto ne direktno nad String</h3><div><p><code>String</code> ne dozvoljava <code>text[1] = b'1'</code>. Slovo može da zauzima i dva, tri ili četiri bajta, pa bi promena jednog od njih napravila tekst koji nije ispravan. Zato promena ide preko <code>Vec&lt;u8&gt;</code>, a ispravnost se proveri kad bajtovi opet postaju tekst.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"1011"</span>);
+text[<span class="t-num">1</span>] = <span class="t-num">b'1'</span>; <span class="t-com">// String se ne može indeksirati brojem</span></pre></div></section>
+<section><h3>Kad bajtovi nisu ispravni</h3><div><p>Rezultat je <code>Result</code>. Greška kaže dokle je sve bilo u redu, i može da vrati bajtove:</p>
+<pre><span class="t-kw">let</span> error = <span class="t-ty">String</span>::from_utf8(vec![<span class="t-num">b'o'</span>, <span class="t-num">b'k'</span>, 0xFF]).unwrap_err();
+assert_eq!(error.utf8_error().valid_up_to(), <span class="t-num">2</span>);
+assert_eq!(error.into_bytes(), [<span class="t-num">b'o'</span>, <span class="t-num">b'k'</span>, 0xFF]);</pre>
+<p>Kad smo bajtove sami upisali i znamo da su to samo ASCII znakovi, <code>unwrap</code> ne može da prekine program. Cifre, engleska slova i znakovi sa tastature imaju kodove ispod 128, i svaki takav bajt je sam za sebe ispravan UTF-8.</p>
+<p>Ako podaci dolaze spolja, a svejedno je šta biva sa neispravnim delovima, postoji <code>from_utf8_lossy</code>. Ona na njihovo mesto stavlja znak <code>�</code>:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-ty">String</span>::from_utf8_lossy(&amp;[<span class="t-num">b'o'</span>, <span class="t-num">b'k'</span>, 0xFF]);
+assert_eq!(text, <span class="t-num">"ok\u{FFFD}"</span>);</pre></div></section>
+<section><h3>Samo pogled, bez preuzimanja</h3><div><p>Za pozajmljene bajtove služi <code>std::str::from_utf8</code>. Ona vraća <code>&amp;str</code> nad istom memorijom:</p>
+<pre><span class="t-kw">let</span> bytes: &amp;[<span class="t-ty">u8</span>] = b<span class="t-num">"2026-12-13"</span>;
+<span class="t-kw">let</span> year = std::<span class="t-ty">str</span>::from_utf8(&amp;bytes[..<span class="t-num">4</span>]).unwrap();
+assert_eq!(year, <span class="t-num">"2026"</span>);</pre></div></section>
+<section><h3>Ili skupljanje znakova</h3><div><p>Isti tekst se može dobiti i od iteratora znakova, uz <a href="char-from.html">char::from</a>:</p>
+<pre><span class="t-kw">let</span> digits = [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> text: <span class="t-ty">String</span> = digits.iter().map(|&amp;d| <span class="t-ty">char</span>::from(<span class="t-num">b'0'</span> + d)).collect();
+assert_eq!(text, <span class="t-num">"101"</span>);</pre>
+<p>To je kraće i nema <code>unwrap</code>. Dobar je izbor kad rezultat ionako tek nastaje. <code>from_utf8</code> je bolji kad bajtovi već stoje u <code>Vec&lt;u8&gt;</code>, jer tada nema ni novog zauzimanja ni dodavanja znak po znak.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Vrednost i znak.</b> Bajt 1 nije isto što i bajt <code>b'1'</code>. Niz <code>[1, 0, 1]</code> jeste ispravan UTF-8, ali su to nevidljivi znakovi:</li></ul>
+<pre><span class="t-kw">let</span> text = <span class="t-ty">String</span>::from_utf8(vec![<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]).unwrap();
+assert_eq!(text, <span class="t-num">"\u{1}\u{0}\u{1}"</span>);
+assert_ne!(text, <span class="t-num">"101"</span>);</pre>
+<ul><li><b>Okretanje bajtova</b> je bezbedno samo za ASCII. Dva bajta slova <code>č</code> u obrnutom redu nisu ispravna:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> bytes = <span class="t-ty">String</span>::from(<span class="t-num">"č"</span>).into_bytes();
+bytes.reverse();
+assert!(<span class="t-ty">String</span>::from_utf8(bytes).is_err());</pre></div></section>
+<section><h3>Cena</h3><div><p>Provera prođe kroz sve bajtove, pa je vreme O(n). Za ASCII gleda više bajtova odjednom, i to je obično mali deo ukupnog posla. Dodatne memorije nema. Postoji i <code>from_utf8_unchecked</code>, bez provere, ali samo u <code>unsafe</code> bloku: ako bajtovi nisu ispravni, program više nema nikakvih garancija.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0151_reverse_words/index.html">151. Reverse Words in a String</a>: Reči teksta obrnutim redom, sa po jednim razmakom između.</li><li><a href="../problems/leetcode_0168_excel_column_title/index.html">168. Excel Sheet Column Title</a>: Naziv kolone u tabeli (A, Z, AA, ...) za dati redni broj.</li><li><a href="../problems/leetcode_0214_shortest_palindrome/index.html">214. Shortest Palindrome</a>: Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="char-from.html">char::from</a><a class="tag" href="parse.html">parse</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":96,"of":117,"prev":{"name":"str::find","href":"str-find.html"},"next":{"name":"strip_prefix","href":"strip-prefix.html"}}]);</script>
+</body>
+</html>

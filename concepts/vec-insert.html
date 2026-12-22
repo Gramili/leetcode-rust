@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vec::insert</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Vec::insert</h1><p>Ubacuje element na zadato mesto u Vec i pomera sve iza njega za jedno udesno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.insert" target="_blank" rel="noopener">Vec::insert ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.remove" target="_blank" rel="noopener">Vec::remove ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.extend_from_slice" target="_blank" rel="noopener">Vec::extend_from_slice ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice" target="_blank" rel="noopener">Vec::splice ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>insert(at, x)</code> stavlja x na mesto <code>at</code>. Element koji je tu stajao i svi iza njega pomere se za jedno udesno.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+nums.insert(<span class="t-num">1</span>, <span class="t-num">9</span>);
+assert_eq!(nums, [<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">4</span>]);</pre>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>9</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>4</b></span></div></div></div>
+<p>Prvo ide mesto, pa vrednost. Kad su oba cela broja, lako se zamene, a prevodilac to ne može uvek da primeti.</p></div></section>
+<section><h3>Koja mesta su dozvoljena</h3><div><p>Od 0 do dužine, <b>zaključno</b>. Mesto jednako dužini znači dodavanje na kraj, isto kao <a href="push-i-pop.html">push</a>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">1</span>];
+nums.insert(<span class="t-num">2</span>, <span class="t-num">7</span>); <span class="t-com">// dužina je 2, pa je ovo kraj</span>
+nums.insert(<span class="t-num">0</span>, <span class="t-num">5</span>); <span class="t-com">// početak</span>
+assert_eq!(nums, [<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">7</span>]);</pre>
+<p>Dalje od kraja program staje sa porukom, a ne popunjava prazninu:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">1</span>];
+nums.insert(<span class="t-num">5</span>, <span class="t-num">7</span>);</pre>
+<p>U nizu od n elemenata ima dakle n + 1 mesto za nov. To je cela ideja prvog rešenja zadatka <a href="../problems/leetcode_0046_permutations/index.html#umetanje">Permutations</a>: od svakog kraćeg redosleda, umetanjem istog broja na sva mesta, nastane n + 1 duži.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Svi iza mesta moraju da se pomere, pa je cena O(n − at). Na kraju je skoro besplatno, a na početku najskuplje.</p>
+<p>Česta greška je umetanje na početak u petlji:</p>
+<pre><span class="t-com">// Sporo: svako umetanje pomera sve dotadašnje, ukupno O(n²).</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> slow = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> x <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+    slow.insert(<span class="t-num">0</span>, x);
+}
+
+<span class="t-com">// Brzo: dodaj na kraj, pa obrni jednom. Ukupno O(n).</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> fast: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">5</span>).collect();
+fast.reverse();
+
+assert_eq!(slow, [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(slow, fast);</pre>
+<p>Za mali niz je pomeranje ipak vrlo brzo, jer se memorija prepisuje odjednom, a ne element po element.</p></div></section>
+<section><h3>Kad nema mesta</h3><div><p>Ako je <code>Vec</code> popunjen do kapaciteta, <code>insert</code> prvo traži veći komad memorije i sve preseli. To se lako previdi posle <code>clone</code>, jer kopija dobija prostor samo za postojeće elemente. Kad se zna da sledi umetanje, prostor se uzme unapred:</p>
+<pre><span class="t-kw">let</span> order = [<span class="t-num">3</span>, <span class="t-num">1</span>];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-ty">Vec</span>::with_capacity(order.len() + <span class="t-num">1</span>);
+next.extend_from_slice(&amp;order); <span class="t-com">// prepiše sve odjednom</span>
+next.insert(<span class="t-num">1</span>, <span class="t-num">2</span>); <span class="t-com">// prostor već postoji</span>
+
+assert_eq!(next, [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);
+assert!(next.capacity() &gt;= <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Umetanje u sortiran niz</h3><div><p>Mesto se nađe <a href="partition-point.html">binarnom pretragom</a>, a <code>insert</code> sačuva poredak:</p>
+<pre><span class="t-kw">fn</span> insert_sorted(sorted: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, x: <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> at = sorted.partition_point(|&amp;y| y &lt; x);
+    sorted.insert(at, x);
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>];
+insert_sorted(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">5</span>);
+insert_sorted(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">0</span>);
+assert_eq!(nums, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">9</span>]);</pre>
+<p>Traženje je O(log n), ali je umetanje i dalje O(n). Za mnogo umetanja je bolje sve dodati na kraj pa jednom sortirati, ili uzeti <code>BTreeSet</code>.</p></div></section>
+<section><h3>Srodne metode</h3><div><ul><li><a href="vec-remove.html">remove(at)</a> radi obrnuto: vadi element i pomera ostale ulevo, takođe O(n).</li><li><a href="swap-remove.html">swap_remove</a> vadi u O(1), ali kvari redosled.</li><li><a href="splice.html">splice</a> umeće više elemenata odjednom, sa samo jednim pomeranjem:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">5</span>];
+nums.splice(<span class="t-num">1</span>..<span class="t-num">1</span>, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]); <span class="t-com">// prazan opseg: ništa se ne briše</span>
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);
+
+assert_eq!(nums.remove(<span class="t-num">0</span>), <span class="t-num">1</span>);
+assert_eq!(nums, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Umetanje tokom obilaska.</b> Dok traje <code>for x in &amp;nums</code>, prevodilac ne dozvoljava <code>nums.insert(..)</code>. I kad se ide po brojevima mesta, treba računati da se sve iza umetnutog pomerilo.</li><li><b>Ne postoji na isečku.</b> Isečak ima stalnu dužinu. Za umetanje je potreban ceo <code>Vec</code>.</li><li><b>Ista reč, drugo značenje.</b> Kod <code>HashMap</code> i <code>HashSet</code> metoda <code>insert</code> nema mesto i ne pomera ništa. Ona kaže i da li je ključ već postojao.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0059_spiral_matrix_2/index.html">59. Spiral Matrix II</a>: Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="splice.html">splice</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="vec-remove.html">Vec::remove</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":110,"of":117,"prev":{"name":"Vec::drain","href":"drain.html"},"next":{"name":"Vec::remove","href":"vec-remove.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>join and concat</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">join and concat</h1><p>Spajaju spisak tekstova ili nizova u jedan. join između delova stavlja razdvajač, a concat ništa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.join" target="_blank" rel="noopener">slice::join ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.concat" target="_blank" rel="noopener">slice::concat ↗</a><a href="https://doc.rust-lang.org/std/slice/trait.Join.html" target="_blank" rel="noopener">Osobina Join ↗</a></p></div></section>
+<section><h3>Šta rade</h3><div><p>Obe metode pripadaju isečku čiji su elementi tekstovi, i vraćaju nov <a href="string.html">String</a>:</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"shall"</span>, <span class="t-num">"be"</span>];
+assert_eq!(words.join(<span class="t-num">" "</span>), <span class="t-num">"shall be"</span>);
+assert_eq!(words.join(<span class="t-num">", "</span>), <span class="t-num">"shall, be"</span>);
+assert_eq!(words.concat(), <span class="t-num">"shallbe"</span>);</pre>
+<div class="strip"><div class="step"><span>delovi</span><div class="cells"><span class="c found"><b>ab</b></span><span class="c found"><b>c</b></span><span class="c found"><b>de</b></span></div></div><div class="step"><span>join(-)</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c compare"><b>-</b></span><span class="c "><b>c</b></span><span class="c compare"><b>-</b></span><span class="c "><b>d</b></span><span class="c "><b>e</b></span></div></div></div>
+<p>Razdvajač ide samo <b>između</b> delova. Iza poslednjeg ga nema, pa ne mora ni da se skida.</p></div></section>
+<section><h3>Ivični slučajevi nestaju</h3><div><p>Jedan deo nema sa čim da se spoji, a prazan spisak daje prazan tekst:</p>
+<pre>assert_eq!([<span class="t-num">"sam"</span>].join(<span class="t-num">" "</span>), <span class="t-num">"sam"</span>);
+<span class="t-kw">let</span> none: [&amp;<span class="t-ty">str</span>; <span class="t-num">0</span>] = [];
+assert_eq!(none.join(<span class="t-num">" "</span>), <span class="t-num">""</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0068_text_justification/index.html#u_krug">Text Justification</a> poslednji red i red sa jednom reči zato mogu da imaju istu granu koda. Razmak se stavi između reči ako ih ima više, a ako je samo jedna, ništa se ne dešava.</p></div></section>
+<section><h3>Rade i za Vec&lt;String&gt;</h3><div><p>Elementi mogu da budu <code>&amp;str</code> ili <code>String</code>:</p>
+<pre><span class="t-kw">let</span> words: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; = vec![<span class="t-num">"a"</span>.to_string(), <span class="t-num">"b"</span>.to_string()];
+assert_eq!(words.join(<span class="t-num">"-"</span>), <span class="t-num">"a-b"</span>);
+assert_eq!(words[..<span class="t-num">1</span>].join(<span class="t-num">"-"</span>), <span class="t-num">"a"</span>); <span class="t-com">// i za deo vektora</span></pre></div></section>
+<section><h3>Iterator nema join</h3><div><p>Metoda postoji za isečak, a ne za iterator. Delovi prvo moraju u vektor:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> text: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; = numbers.iter().map(|x| x.to_string()).collect();
+assert_eq!(text.join(<span class="t-num">", "</span>), <span class="t-num">"3, 1, 2"</span>);</pre>
+<p>Za spajanje <b>bez</b> razdvajača vektor ne treba, jer <code>collect</code> ume pravo u <code>String</code>:</p>
+<pre><span class="t-kw">let</span> text: <span class="t-ty">String</span> = [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>].into_iter().rev().collect();
+assert_eq!(text, <span class="t-num">"cba"</span>);</pre></div></section>
+<section><h3>I za nizove</h3><div><p>Isto važi za nizove nizova. Razdvajač je tada jedan element ili isečak:</p>
+<pre><span class="t-kw">let</span> rows = [vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>]];
+assert_eq!(rows.concat(), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(rows.join(&amp;<span class="t-num">0</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">3</span>]);</pre>
+<p>Ovako se <a href="matrica.html">matrica</a> zgodno pretvori u jedan red.</p></div></section>
+<section><h3>Suprotno od split</h3><div><p><a href="split.html">split</a> seče, a <code>join</code> spaja. Ako je razdvajač isti, dobija se početni tekst:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"a,,b,"</span>;
+<span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = text.split(<span class="t-num">','</span>).collect();
+assert_eq!(parts, [<span class="t-num">"a"</span>, <span class="t-num">""</span>, <span class="t-num">"b"</span>, <span class="t-num">""</span>]);
+assert_eq!(parts.join(<span class="t-num">","</span>), text);</pre>
+<p>Sa <code>split_whitespace</code> to ne važi, jer se višestruki razmaci izgube. To je ujedno kratak način da se tekst sredi:</p>
+<pre><span class="t-kw">let</span> messy = <span class="t-num">"  fly   me  to "</span>;
+<span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = messy.split_whitespace().collect();
+assert_eq!(parts.join(<span class="t-num">" "</span>), <span class="t-num">"fly me to"</span>);</pre></div></section>
+<section><h3>Cena</h3><div><p>Dužina rezultata se izračuna unapred, pa se memorija zauzima jednom, a svaki deo se prepiše jednom. Ukupno je O(n) za n znakova rezultata.</p>
+<p>Petlja sa <code>+</code> ili <code>format!</code> u svakom koraku pravi nov tekst i prepisuje sve dotadašnje, što je O(n²). Petlja sa <code>push_str</code> u jedan <code>String</code> je opet O(n), i kod nje delovi ne moraju da budu u vektoru. Tako radi <a href="../problems/leetcode_0068_text_justification/index.html#deljenje">izabrano rešenje</a> u istom zadatku: kopira svaku reč tačno jednom.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Razdvajač je tekst, a ne znak.</b> <code>words.join(' ')</code> se ne prevodi, a <code>words.join(&quot; &quot;)</code> da.</li><li><b><code>concat()</code> i <code>concat!</code></b> nisu isto. Makro <code>concat!</code> spaja zapise poznate pri prevođenju u <code>&amp;'static str</code>.</li><li><b>Brojevi se ne spajaju sami.</b> Prvo ih pretvori u tekst.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0093_restore_ip_addresses/index.html">93. Restore IP Addresses</a>: Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0151_reverse_words/index.html">151. Reverse Words in a String</a>: Reči teksta obrnutim redom, sa po jednim razmakom između.</li><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chain.html">chain</a><a class="tag" href="format.html">format!</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="repeat.html">repeat</a><a class="tag" href="split.html">split</a><a class="tag" href="string.html">String</a><a class="tag" href="prelamanje-teksta.html">Text wrapping</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":47,"of":117,"prev":{"name":"is_some_and and is_none_or","href":"is-some-and-i-is-none-or.html"},"next":{"name":"last_mut","href":"last-mut.html"}}]);</script>
+</body>
+</html>

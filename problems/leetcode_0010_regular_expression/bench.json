@@ -1,0 +1,22 @@
+{
+  "stars": [
+    {"n": 5, "recursive": 175.7, "memo": 350.1, "dp_table": 300.5, "dp_row": 142.1, "nfa": 160.1},
+    {"n": 10, "recursive": 7137.3, "memo": 893.3, "dp_table": 704.5, "dp_row": 331.9, "nfa": 363.7},
+    {"n": 15, "recursive": 1290220.0, "memo": 1981.1, "dp_table": 1289.5, "dp_row": 701.5, "nfa": 742.4},
+    {"n": 20, "recursive": 75150934.0, "memo": 3156.2, "dp_table": 2040.4, "dp_row": 1124.8, "nfa": 1176.5},
+    {"n": 30, "recursive": null, "memo": 6467.2, "dp_table": 4119.8, "dp_row": 2447.1, "nfa": 2533.9},
+    {"n": 100, "recursive": null, "memo": 70704.3, "dp_table": 40135.0, "dp_row": 27103.4, "nfa": 27690.2},
+    {"n": 300, "recursive": null, "memo": 650529.7, "dp_table": 331364.5, "dp_row": 242103.3, "nfa": 234542.7},
+    {"n": 1000, "recursive": null, "memo": 8100286.0, "dp_table": 3880437.0, "dp_row": 2667981.0, "nfa": 2588680.5}
+  ],
+  "plain": [
+    {"n": 5, "recursive": 45.3, "memo": 232.8, "dp_table": 300.6, "dp_row": 137.6, "nfa": 115.1},
+    {"n": 10, "recursive": 54.2, "memo": 428.7, "dp_table": 747.6, "dp_row": 342.4, "nfa": 156.2},
+    {"n": 15, "recursive": 63.3, "memo": 645.9, "dp_table": 1304.3, "dp_row": 657.8, "nfa": 196.9},
+    {"n": 20, "recursive": 72.3, "memo": 769.4, "dp_table": 2137.0, "dp_row": 1168.2, "nfa": 246.1},
+    {"n": 30, "recursive": 90.7, "memo": 1103.2, "dp_table": 4486.6, "dp_row": 2642.5, "nfa": 329.1},
+    {"n": 100, "recursive": 233.7, "memo": 6062.1, "dp_table": 46232.1, "dp_row": 29268.6, "nfa": 899.4},
+    {"n": 300, "recursive": 606.5, "memo": 19301.2, "dp_table": 382375.1, "dp_row": 262175.8, "nfa": 2658.7},
+    {"n": 1000, "recursive": 1967.9, "memo": 409927.4, "dp_table": 4432052.0, "dp_row": 2879380.5, "nfa": 8482.6}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 25.7, "by_lead": 12.8, "by_place": 7.6},
+    {"n": 100, "brute_force": 307.9, "by_lead": 22.6, "by_place": 11.2},
+    {"n": 1000, "brute_force": 4298.9, "by_lead": 32.6, "by_place": 15.4},
+    {"n": 10000, "brute_force": 56571.4, "by_lead": 44.4, "by_place": 20.1},
+    {"n": 100000, "brute_force": 684543.6, "by_lead": 52.9, "by_place": 24.3},
+    {"n": 1000000, "brute_force": 7271516.0, "by_lead": 63.3, "by_place": 28.4},
+    {"n": 10000000, "brute_force": 101630959.0, "by_lead": 73.7, "by_place": 33.0},
+    {"n": 100000000, "brute_force": null, "by_lead": 84.7, "by_place": 37.6},
+    {"n": 1000000000, "brute_force": null, "by_lead": 97.2, "by_place": 45.8}
+  ],
+  "small": [
+    {"n": 10, "brute_force": 8.9, "by_lead": 11.6, "by_place": 9.8},
+    {"n": 100, "brute_force": 77.3, "by_lead": 22.3, "by_place": 17.6},
+    {"n": 1000, "brute_force": 1079.6, "by_lead": 32.1, "by_place": 25.1},
+    {"n": 10000, "brute_force": 14606.6, "by_lead": 40.2, "by_place": 32.8},
+    {"n": 100000, "brute_force": 186280.8, "by_lead": 50.2, "by_place": 40.5},
+    {"n": 1000000, "brute_force": 2192838.5, "by_lead": 59.7, "by_place": 48.0},
+    {"n": 10000000, "brute_force": 33924150.0, "by_lead": 69.4, "by_place": 55.9},
+    {"n": 100000000, "brute_force": null, "by_lead": 79.6, "by_place": 66.0},
+    {"n": 1000000000, "brute_force": null, "by_lead": 89.4, "by_place": 74.5}
+  ]
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>const</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">const</h1><p>Vrednost poznata već pri prevođenju. Ne pravi se u toku rada i ne može da se promeni.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants" target="_blank" rel="noopener">Konstante (knjiga) ↗</a><a href="https://doc.rust-lang.org/reference/items/constant-items.html" target="_blank" rel="noopener">Konstante (referenca jezika) ↗</a><a href="https://doc.rust-lang.org/reference/const_eval.html#const-functions" target="_blank" rel="noopener">Izračunavanje pri prevođenju ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>const</code> daje ime vrednosti koju kompajler izračuna dok prevodi program. Kad se program pokrene, ona je već gotova.</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">LIMIT</span>: <span class="t-ty">i32</span> = <span class="t-num">3999</span>;
+<span class="t-kw">const</span> <span class="t-ty">SECONDS_PER_DAY</span>: <span class="t-ty">u32</span> = <span class="t-num">24</span> * <span class="t-num">60</span> * <span class="t-num">60</span>; <span class="t-com">// izračuna se pri prevođenju</span>
+
+assert_eq!(<span class="t-ty">LIMIT</span>, <span class="t-num">3999</span>);
+assert_eq!(<span class="t-ty">SECONDS_PER_DAY</span>, <span class="t-num">86_400</span>);</pre>
+<p>Dva pravila se razlikuju od <code>let</code>: tip mora da se napiše, a ime se po dogovoru piše velikim slovima.</p></div></section>
+<section><h3>Tabela unutar funkcije</h3><div><p>Konstanta sme da stoji i unutar funkcije. Tada se vidi samo u njoj, ali se <b>ne</b> pravi iznova pri svakom pozivu.</p>
+<pre><span class="t-kw">fn</span> ones(digit: <span class="t-ty">usize</span>) -&gt; &amp;'static <span class="t-ty">str</span> {
+    <span class="t-kw">const</span> <span class="t-ty">ONES</span>: [&amp;<span class="t-ty">str</span>; <span class="t-num">5</span>] = [<span class="t-num">""</span>, <span class="t-num">"I"</span>, <span class="t-num">"II"</span>, <span class="t-num">"III"</span>, <span class="t-num">"IV"</span>];
+    <span class="t-ty">ONES</span>[digit]
+}
+
+assert_eq!(ones(<span class="t-num">3</span>), <span class="t-num">"III"</span>);
+assert_eq!(ones(<span class="t-num">0</span>), <span class="t-num">""</span>);</pre>
+<p>Za zadatke sa LeetCode-a je to zgodno, jer sve što rešenju treba ostaje u jednoj funkciji. Tako stoje tabele u zadatku <a href="../problems/leetcode_0012_integer_to_roman/index.html#tabela">Integer to Roman</a>. Za razliku od njih, <code>HashMap</code> ne može da bude obična konstanta, jer zauzima memoriju na heap-u, a to je moguće tek kad program radi.</p></div></section>
+<section><h3>Dužina niza je deo tipa</h3><div><p>U <code>[&amp;str; 5]</code> mora da piše tačan broj elemenata. Ako neki nedostaje, program se ne prevodi:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">ONES</span>: [&amp;<span class="t-ty">str</span>; <span class="t-num">10</span>] = [<span class="t-num">""</span>, <span class="t-num">"I"</span>, <span class="t-num">"II"</span>, <span class="t-num">"III"</span>]; <span class="t-com">// samo četiri</span></pre>
+<p>Kod ručno pisanih tabela je to besplatna provera.</p></div></section>
+<section><h3>Konstanta iz bloka koda</h3><div><p>Vrednost ne mora da se napiše element po element. Može da se izračuna u bloku, i tada su dozvoljene i promenljive i petlje <code>while</code>. Sve se to izvrši pri prevođenju.</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">VALUE</span>: [<span class="t-ty">i32</span>; <span class="t-num">128</span>] = {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> value = [<span class="t-num">0</span>; <span class="t-num">128</span>];
+    value[<span class="t-num">b'I'</span> <span class="t-kw">as</span> <span class="t-ty">usize</span>] = <span class="t-num">1</span>;
+    value[<span class="t-num">b'V'</span> <span class="t-kw">as</span> <span class="t-ty">usize</span>] = <span class="t-num">5</span>;
+    value[<span class="t-num">b'X'</span> <span class="t-kw">as</span> <span class="t-ty">usize</span>] = <span class="t-num">10</span>;
+    value
+};
+
+<span class="t-kw">const</span> <span class="t-ty">SQUARES</span>: [<span class="t-ty">u32</span>; <span class="t-num">6</span>] = {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> squares = [<span class="t-num">0</span>; <span class="t-num">6</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> i = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> i &lt; <span class="t-num">6</span> {
+        squares[i] = (i * i) <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+        i += <span class="t-num">1</span>;
+    }
+    squares
+};
+
+assert_eq!(<span class="t-ty">VALUE</span>[<span class="t-ty">usize</span>::from(<span class="t-num">b'X'</span>)], <span class="t-num">10</span>);
+assert_eq!(<span class="t-ty">VALUE</span>[<span class="t-ty">usize</span>::from(<span class="t-num">b'A'</span>)], <span class="t-num">0</span>);
+assert_eq!(<span class="t-ty">SQUARES</span>, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">16</span>, <span class="t-num">25</span>]);</pre>
+<p>Prvi primer je tabela iz zadatka <a href="../problems/leetcode_0013_roman_to_integer/index.html#zdesna">Roman to Integer</a>.</p>
+<p>U bloku ne radi sve. Petlja <code>for</code> i pretvaranje <code>usize::from</code> tu nisu dozvoljeni, pa se koriste <code>while</code> i <code>as</code>. Funkcija koju takav blok poziva mora i sama da bude označena sa <code>const fn</code>:</p>
+<pre><span class="t-kw">const</span> <span class="t-kw">fn</span> square(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    n * n
+}
+
+<span class="t-kw">const</span> <span class="t-ty">AREA</span>: <span class="t-ty">u32</span> = square(<span class="t-num">12</span>);
+assert_eq!(<span class="t-ty">AREA</span>, <span class="t-num">144</span>);
+assert_eq!(square(<span class="t-num">3</span>), <span class="t-num">9</span>); <span class="t-com">// radi i kao obična funkcija</span></pre></div></section>
+<section><h3>Greška se vidi pri prevođenju</h3><div><p>Prekoračenje ili pogrešan indeks u konstanti ne čeka pokretanje programa:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">TOO_BIG</span>: <span class="t-ty">i32</span> = <span class="t-ty">i32</span>::<span class="t-ty">MAX</span> + <span class="t-num">1</span>;</pre></div></section>
+<section><h3>const, static i let</h3><div><div class="scroll"><table><thead><tr><th></th><th><code>let</code></th><th><code>const</code></th><th><code>static</code></th></tr></thead><tbody><tr><td>Kada nastaje</td><td>u toku rada</td><td>pri prevođenju</td><td>pri prevođenju</td></tr><tr><td>Gde je</td><td>na steku</td><td>upiše se tamo gde se koristi</td><td>jedno mesto u programu</td></tr><tr><td>Može van funkcije</td><td>ne</td><td>da</td><td>da</td></tr></tbody></table></div>
+<p><code>static</code> ima jednu stalnu adresu. Potreban je retko, najčešće za veoma velike tabele ili za stanje koje dele niti. Za sve ostalo je <code>const</code> uobičajen izbor.</p></div></section>
+<section><h3>Na šta paziti</h3><div><p><b>Svaka upotreba je kopija.</b> Izmena preko konstante ne menja konstantu, nego privremenu kopiju koja odmah nestaje:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">START</span>: [<span class="t-ty">i32</span>; <span class="t-num">3</span>] = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> working = <span class="t-ty">START</span>; <span class="t-com">// kopija koja sme da se menja</span>
+working[<span class="t-num">0</span>] = <span class="t-num">9</span>;
+assert_eq!(working, [<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(<span class="t-ty">START</span>, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p><b>Ne može da zavisi od ulaza.</b> Ako vrednost zavisi od parametra funkcije, ostaje <code>let</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0012_integer_to_roman/index.html">12. Integer to Roman</a>: Napiši ceo broj od 1 do 3999 rimskim brojevima.</li><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0123_best_time_stock_3/index.html">123. Best Time to Buy and Sell Stock III</a>: Najveća ukupna zarada sa najviše dve trgovine koje se ne preklapaju.</li><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0141_linked_list_cycle/index.html">141. Linked List Cycle</a>: Da li povezana lista ima krug, bez dodatne memorije.</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li><li><a href="../problems/leetcode_0204_count_primes/index.html">204. Count Primes</a>: Koliko ima prostih brojeva strogo manjih od n?</li><li><a href="../problems/leetcode_0205_isomorphic_strings/index.html">205. Isomorphic Strings</a>: Proveri da li se jedna reč može dobiti od druge zamenom slova jedan na jedan.</li><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li><li><a href="../problems/leetcode_0231_power_of_two/index.html">231. Power of Two</a>: Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="zivotni-vek.html">Lifetimes</a><a class="tag" href="match.html">match</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":18,"of":117,"prev":{"name":"clone","href":"clone.html"},"next":{"name":"copy_from_slice","href":"copy-from-slice.html"}}]);</script>
+</body>
+</html>

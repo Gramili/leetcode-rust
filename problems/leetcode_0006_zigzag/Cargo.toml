@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0006_zigzag"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

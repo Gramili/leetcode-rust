@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0232_implement_queue_using_stacks"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

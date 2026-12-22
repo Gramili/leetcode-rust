@@ -1,0 +1,24 @@
+{
+  "even": [
+    {"n": 10, "linear_scan": 16.3, "classic": 26.9, "interpolation": 28.3, "branchless": 24.4},
+    {"n": 30, "linear_scan": 21.9, "classic": 34.7, "interpolation": 34.6, "branchless": 33.9},
+    {"n": 100, "linear_scan": 43.6, "classic": 46.6, "interpolation": 43.9, "branchless": 44.7},
+    {"n": 300, "linear_scan": 104.0, "classic": 64.0, "interpolation": 55.5, "branchless": 61.1},
+    {"n": 1000, "linear_scan": 314.6, "classic": 101.1, "interpolation": 83.0, "branchless": 94.8},
+    {"n": 3000, "linear_scan": 914.4, "classic": 183.7, "interpolation": 157.4, "branchless": 173.9},
+    {"n": 10000, "linear_scan": 2974.8, "classic": 367.7, "interpolation": 325.1, "branchless": 350.8},
+    {"n": 30000, "linear_scan": 8311.7, "classic": 408.8, "interpolation": 340.0, "branchless": 395.9},
+    {"n": 100000, "linear_scan": 26222.3, "classic": 445.2, "interpolation": 363.1, "branchless": 426.0}
+  ],
+  "uneven": [
+    {"n": 10, "linear_scan": 16.4, "classic": 27.8, "interpolation": 42.1, "branchless": 24.4},
+    {"n": 30, "linear_scan": 21.9, "classic": 35.7, "interpolation": 93.1, "branchless": 33.9},
+    {"n": 100, "linear_scan": 43.6, "classic": 47.5, "interpolation": 222.2, "branchless": 44.7},
+    {"n": 300, "linear_scan": 104.1, "classic": 65.1, "interpolation": 497.9, "branchless": 61.0},
+    {"n": 1000, "linear_scan": 314.7, "classic": 102.4, "interpolation": 1193.4, "branchless": 94.8},
+    {"n": 3000, "linear_scan": 914.3, "classic": 184.5, "interpolation": 2755.4, "branchless": 174.2},
+    {"n": 10000, "linear_scan": 2942.6, "classic": 356.5, "interpolation": 6563.9, "branchless": 341.3},
+    {"n": 30000, "linear_scan": 8325.1, "classic": 407.2, "interpolation": 13888.5, "branchless": 393.9},
+    {"n": 100000, "linear_scan": 26143.8, "classic": 453.9, "interpolation": 30300.9, "branchless": 427.8}
+  ]
+}

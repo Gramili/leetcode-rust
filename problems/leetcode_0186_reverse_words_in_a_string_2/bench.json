@@ -1,0 +1,35 @@
+{
+  "words": [
+    {"n": 10, "second_array": 65.1, "word_to_front": 52.5, "two_reversals": 35.8},
+    {"n": 30, "second_array": 133.6, "word_to_front": 189.9, "two_reversals": 98.2},
+    {"n": 100, "second_array": 347.7, "word_to_front": 747.5, "two_reversals": 272.8},
+    {"n": 300, "second_array": 912.7, "word_to_front": 3451.9, "two_reversals": 799.4},
+    {"n": 1000, "second_array": 3060.4, "word_to_front": 23829.5, "two_reversals": 2705.1},
+    {"n": 3000, "second_array": 8792.9, "word_to_front": 176596.7, "two_reversals": 7787.5},
+    {"n": 10000, "second_array": 40106.5, "word_to_front": 1941056.2, "two_reversals": 26021.7},
+    {"n": 30000, "second_array": 131568.0, "word_to_front": null, "two_reversals": 80911.2},
+    {"n": 100000, "second_array": 446194.2, "word_to_front": null, "two_reversals": 265113.2}
+  ],
+  "letters": [
+    {"n": 10, "second_array": 70.3, "word_to_front": 108.6, "two_reversals": 26.3},
+    {"n": 30, "second_array": 135.5, "word_to_front": 398.8, "two_reversals": 64.9},
+    {"n": 100, "second_array": 371.0, "word_to_front": 1697.6, "two_reversals": 149.2},
+    {"n": 300, "second_array": 1038.0, "word_to_front": 8463.4, "two_reversals": 406.0},
+    {"n": 1000, "second_array": 3798.4, "word_to_front": 74402.9, "two_reversals": 1305.8},
+    {"n": 3000, "second_array": 10202.5, "word_to_front": 573403.8, "two_reversals": 3893.6},
+    {"n": 10000, "second_array": 34207.2, "word_to_front": 6495428.2, "two_reversals": 12774.8},
+    {"n": 30000, "second_array": 144232.7, "word_to_front": null, "two_reversals": 39674.0},
+    {"n": 100000, "second_array": 497210.7, "word_to_front": null, "two_reversals": 131537.5}
+  ],
+  "long": [
+    {"n": 10, "second_array": 49.4, "word_to_front": 13.4, "two_reversals": 26.8},
+    {"n": 30, "second_array": 72.8, "word_to_front": 26.3, "two_reversals": 53.8},
+    {"n": 100, "second_array": 164.1, "word_to_front": 81.4, "two_reversals": 114.5},
+    {"n": 300, "second_array": 447.9, "word_to_front": 403.7, "two_reversals": 343.5},
+    {"n": 1000, "second_array": 1315.0, "word_to_front": 2429.6, "two_reversals": 1079.4},
+    {"n": 3000, "second_array": 3850.5, "word_to_front": 13837.3, "two_reversals": 3227.1},
+    {"n": 10000, "second_array": 13608.2, "word_to_front": 114815.4, "two_reversals": 10755.4},
+    {"n": 30000, "second_array": 81707.6, "word_to_front": null, "two_reversals": 33228.8},
+    {"n": 100000, "second_array": 273611.6, "word_to_front": null, "two_reversals": 110836.2}
+  ]
+}

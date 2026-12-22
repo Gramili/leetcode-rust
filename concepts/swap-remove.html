@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swap_remove</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">swap_remove</h1><p>Uklanja element na datom mestu u O(1), tako što na njegovo mesto stavi poslednji.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap_remove" target="_blank" rel="noopener">Vec::swap_remove ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.remove" target="_blank" rel="noopener">Vec::remove ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>nums.swap_remove(i)</code> uklanja element na mestu <code>i</code> i vraća ga. Na oslobođeno mesto dolazi <b>poslednji</b> element, a niz se skrati za jedan.</p>
+<div class="strip"><div class="step"><span>pre                 </span><div class="cells"><span class="c "><b>10</b></span><span class="c compare"><b>20</b></span><span class="c "><b>30</b></span><span class="c "><b>40</b></span><span class="c active"><b>50</b></span></div></div><div class="step"><span>posle swap_remove(1)</span><div class="cells"><span class="c "><b>10</b></span><span class="c found"><b>50</b></span><span class="c "><b>30</b></span><span class="c "><b>40</b></span></div></div></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>, <span class="t-num">50</span>];
+<span class="t-kw">let</span> gone = nums.swap_remove(<span class="t-num">1</span>);
+
+assert_eq!(gone, <span class="t-num">20</span>);
+assert_eq!(nums, [<span class="t-num">10</span>, <span class="t-num">50</span>, <span class="t-num">30</span>, <span class="t-num">40</span>]);</pre>
+<p>Ako se uklanja baš poslednji, nema ko da dođe na njegovo mesto, i ponaša se kao <code>pop</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">10</span>, <span class="t-num">20</span>];
+assert_eq!(nums.swap_remove(<span class="t-num">1</span>), <span class="t-num">20</span>);
+assert_eq!(nums, [<span class="t-num">10</span>]);</pre></div></section>
+<section><h3>Razlika prema remove</h3><div><div class="scroll"><table><thead><tr><th></th><th><code>remove(i)</code></th><th><code>swap_remove(i)</code></th></tr></thead><tbody><tr><td>Redosled ostalih</td><td>ostaje</td><td>menja se</td></tr><tr><td>Vreme</td><td>O(n), pomera sve iza mesta i</td><td>O(1)</td></tr><tr><td>Šta vraća</td><td>uklonjen element</td><td>uklonjen element</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> b = a.clone();
+a.remove(<span class="t-num">0</span>);
+b.swap_remove(<span class="t-num">0</span>);
+
+assert_eq!(a, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(b, [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Obe metode prekidaju program ako mesto ne postoji. Za razliku od <code>pop</code>, ne vraćaju <code>Option</code>.</p></div></section>
+<section><h3>Uklanjanje više elemenata u petlji</h3><div><p>Posle poziva na mestu <code>i</code> stoji element koji je stigao sa kraja i koji još niko nije pogledao. Zato se <code>i</code> uvećava samo kad element ostaje:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">7</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> i = <span class="t-num">0</span>;
+<span class="t-kw">while</span> i &lt; nums.len() {
+    <span class="t-kw">if</span> nums[i] == <span class="t-num">7</span> {
+        nums.swap_remove(i); <span class="t-com">// i ostaje isto</span>
+    } <span class="t-kw">else</span> {
+        i += <span class="t-num">1</span>;
+    }
+}
+assert_eq!(nums, [<span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<p>U primeru se na prvo mesto redom dovuku dve sedmice sa kraja, i obe odmah odu. Da se <code>i</code> uvek uvećavalo, jedna bi ostala. Koraci su prikazani u zadatku <a href="../problems/leetcode_0027_remove_element/index.html#zamena_sa_poslednjim">27. Remove Element</a>.</p>
+<p>Za uklanjanje mnogo elemenata po uslovu obično je bolji <a href="retain.html">retain</a>. Takođe je O(n), čuva redosled, i nema indeksa sa kojim može da se pogreši. Malo premeštanja ne znači uvek i manje vremena, što se vidi i u merenju tog zadatka.</p></div></section>
+<section><h3>Gde je pravi izbor</h3><div><ul><li><b>Skup elemenata bez redosleda</b>, iz kog se jedan po jedan uklanja sa poznatog mesta. Na primer spisak aktivnih zadataka, neprijatelja u igri ili slobodnih mesta.</li><li><b>Nasumično izvlačenje.</b> Izabere se nasumično mesto i element se izvuče u O(1).</li><li><b>Veliki elementi</b>, kod kojih je premeštanje skupo.</li></ul>
+<p>Česta kombinacija je <code>Vec</code> uz mapu koja pamti na kom je mestu koji element. Tada su i dodavanje i uklanjanje i nasumičan izbor u O(1). Posle <code>swap_remove</code> samo treba ispraviti mesto elementa koji je premešten:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> items = vec![<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> place: <span class="t-ty">HashMap</span>&lt;_, _&gt; = items.iter().enumerate().map(|(i, &amp;x)| (x, i)).collect();
+
+<span class="t-com">// Ukloni "b", ma gde bio.</span>
+<span class="t-kw">let</span> i = place.remove(<span class="t-num">"b"</span>).unwrap();
+items.swap_remove(i);
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;moved) = items.get(i) {
+    place.insert(moved, i); <span class="t-com">// "d" je sada na mestu 1</span>
+}
+
+assert_eq!(items, [<span class="t-num">"a"</span>, <span class="t-num">"d"</span>, <span class="t-num">"c"</span>]);
+assert_eq!(place[<span class="t-num">"d"</span>], <span class="t-num">1</span>);</pre>
+<p>Uslov <code>if let</code> pokriva slučaj kad je uklonjen poslednji element, pa na mestu <code>i</code> nema nikoga.</p></div></section>
+<section><h3>Kada ne koristiti</h3><div><ul><li>Kad je niz sortiran. Poslednji je najveći, pa bi sortiranost bila izgubljena već posle prvog uklanjanja.</li><li>Kad neko drugi pamti indekse elemenata. Indeks poslednjeg se menja, a to niko ne javlja.</li></ul>
+<p>Kad redosled mora da ostane isti, služi <a href="vec-remove.html">Vec::remove</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0027_remove_element/index.html">27. Remove Element</a>: Ukloni iz niza svako pojavljivanje datog broja, u istom nizu.</li><li><a href="../problems/leetcode_0119_pascals_triangle_2/index.html">119. Pascal's Triangle II</a>: Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="retain.html">retain</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="vec-insert.html">Vec::insert</a><a class="tag" href="vec-remove.html">Vec::remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":100,"of":117,"prev":{"name":"swap and reverse","href":"swap-i-reverse.html"},"next":{"name":"take","href":"take.html"}}]);</script>
+</body>
+</html>

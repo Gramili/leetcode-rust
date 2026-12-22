@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option::insert</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Option::insert</h1><p>Upiši vrednost u Option i odmah dobij promenljivu referencu na nju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.insert" target="_blank" rel="noopener">Option::insert ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Posle običnog upisa <code>slot = Some(x)</code> do vrednosti opet mora da se dođe kroz proveru, iako je jasno da postoji. <code>insert</code> spaja ta dva koraka: upiše vrednost i vrati referencu na nju.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> slot = <span class="t-ty">None</span>;
+
+<span class="t-kw">let</span> value = slot.insert(<span class="t-num">5</span>);
+*value += <span class="t-num">1</span>; <span class="t-com">// menja se ono što je upisano</span>
+
+assert_eq!(slot, <span class="t-ty">Some</span>(<span class="t-num">6</span>));</pre>
+<p>Ako je nešto već bilo unutra, biće zamenjeno, a stara vrednost se oslobađa.</p></div></section>
+<section><h3>Zašto je korisno kod lista</h3><div><p>Pri gradnji liste posle svakog dodatog čvora treba preći na <b>njegovo</b> polje <code>next</code>. Bez <code>insert</code> je za to potreban <code>unwrap</code>:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_to_vec};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-ty">None</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> tail = &amp;<span class="t-kw">mut</span> head;
+<span class="t-kw">for</span> value <span class="t-kw">in</span> [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>] {
+    *tail = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(value)));
+    tail = &amp;<span class="t-kw">mut</span> tail.as_mut().unwrap().next;
+}
+assert_eq!(list_to_vec(&amp;head), [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);</pre>
+<p>Sa <code>insert</code> je to jedan red i nema ničega što bi moglo da pukne:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_to_vec};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-ty">None</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> tail = &amp;<span class="t-kw">mut</span> head;
+<span class="t-kw">for</span> value <span class="t-kw">in</span> [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>] {
+    tail = &amp;<span class="t-kw">mut</span> tail.insert(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(value))).next;
+}
+assert_eq!(list_to_vec(&amp;head), [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);</pre>
+<p>Red se čita iznutra ka spolja:</p>
+<ol><li><code>Box::new(ListNode::new(value))</code> napravi čvor.</li><li><code>tail.insert(...)</code> ga upiše na prazno mesto i vrati referencu na njega.</li><li><code>.next</code> je njegovo polje, koje je još prazno.</li><li><code>&amp;mut</code> uzima referencu na to polje, i to je novi <code>tail</code>.</li></ol></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Ako je prazno</th><th>Ako je popunjeno</th><th>Vraća</th></tr></thead><tbody><tr><td><code>insert(x)</code></td><td>Upiše <code>x</code></td><td>Zameni sa <code>x</code></td><td><code>&amp;mut T</code></td></tr><tr><td><code>get_or_insert(x)</code></td><td>Upiše <code>x</code></td><td>Ne dira</td><td><code>&amp;mut T</code></td></tr><tr><td><code>get_or_insert_with(f)</code></td><td>Upiše <code>f()</code></td><td>Ne dira</td><td><code>&amp;mut T</code></td></tr><tr><td><code>replace(x)</code></td><td>Upiše <code>x</code></td><td>Zameni sa <code>x</code></td><td>Staru vrednost</td></tr></tbody></table></div>
+<p>Razlika između <code>insert</code> i <code>get_or_insert</code> je dakle u tome šta se dešava kad vrednost već postoji:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = <span class="t-ty">Some</span>(<span class="t-num">1</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> b = <span class="t-ty">Some</span>(<span class="t-num">1</span>);
+
+a.insert(<span class="t-num">9</span>);
+b.get_or_insert(<span class="t-num">9</span>);
+
+assert_eq!(a, <span class="t-ty">Some</span>(<span class="t-num">9</span>)); <span class="t-com">// zamenjeno</span>
+assert_eq!(b, <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// ostalo staro</span></pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Ne mešaj sa <code>HashMap::insert</code>. Ta metoda vraća staru vrednost, a ne referencu na novu.</li><li>Kompajler upozorava ako se rezultat <code>insert</code> ne iskoristi. Ako ti referenca ne treba, običan upis <code>slot = Some(x)</code> je jasniji.</li></ul>
+<p>Korak po korak, u zadatku: <a href="../problems/leetcode_0002_add_two_numbers/index.html#nova_lista">Add Two Numbers, nova lista u petlji</a>.</p>
+<p>Vraćena referenca se koristi i u zadatku <a href="../problems/leetcode_0024_swap_pairs/index.html#u_mestu">Swap Nodes in Pairs</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0024_swap_pairs/index.html">24. Swap Nodes in Pairs</a>: Zameni mesta svaka dva susedna čvora povezane liste.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html">206. Reverse Linked List</a>: Obrni povezanu listu i vrati njen novi početak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="get-or-insert-with.html">get_or_insert_with</a><a class="tag" href="mut-option.html">&amp;mut Option</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":63,"of":117,"prev":{"name":"Option\u003cBox\u003cT>>","href":"option-box.html"},"next":{"name":"Option::replace","href":"option-replace.html"}}]);</script>
+</body>
+</html>

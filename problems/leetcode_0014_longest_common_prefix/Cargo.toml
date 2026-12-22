@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0014_longest_common_prefix"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

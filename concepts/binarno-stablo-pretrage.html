@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search tree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Binary search tree</h1><p><b>Binarno stablo pretrage.</b> Stablo u kom je levo od svakog čvora sve manje, a desno sve veće od njega.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Pravilo</h3><div><p>Binarno stablo pretrage (engleski: <i>binary search tree</i>, BST) je <a href="binarno-stablo.html">binarno stablo</a> u kom za <b>svaki</b> čvor važi:</p>
+<ul><li>svaka vrednost u njegovom levom podstablu je manja od njegove;</li><li>svaka vrednost u njegovom desnom podstablu je veća od njegove.</li></ul>
+<p>Reč „podstablo“ je ovde najvažnija. Pravilo ne govori samo o deci, nego o svima ispod.</p></div></section>
+<section><h3>Najčešća zabluda</h3><div><p>Stablo <code>[5, 2, 8, null, null, 3, 9]</code> izgleda ispravno ako se svaki čvor uporedi samo sa svojom decom: 2 &lt; 5 &lt; 8 i 3 &lt; 8 &lt; 9. Ipak nije, jer je 3 u <b>desnom</b> podstablu petice.</p>
+<div class="strip"><div class="step"><span>po redu obilaska</span><div class="cells"><span class="c "><b>2</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>3</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span></div></div></div>
+<p>Broj 3 stoji iza petice, dakle pretraga za njim bi od korena otišla levo i ne bi ga našla. Zadatak <a href="../problems/leetcode_0098_validate_bst/index.html#zadatak">Validate Binary Search Tree</a> je ceo o ovoj zamci.</p></div></section>
+<section><h3>Čemu služi</h3><div><p>Traženje liči na <a href="binarna-pretraga.html">binarnu pretragu</a>: u svakom čvoru jedno poređenje kaže na koju stranu treba ići, a druga strana otpada cela.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-com">/// Dodaje vrednost na jedino mesto na kom pravilo i dalje važi.</span>
+<span class="t-kw">fn</span> insert(<span class="t-kw">mut</span> spot: &amp;<span class="t-kw">mut</span> <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, val: <span class="t-ty">i32</span>) {
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot {
+        spot = <span class="t-kw">if</span> val &lt; node.val { &amp;<span class="t-kw">mut</span> node.left } <span class="t-kw">else</span> { &amp;<span class="t-kw">mut</span> node.right };
+    }
+    *spot = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left: <span class="t-ty">None</span>, right: <span class="t-ty">None</span> }));
+}
+
+<span class="t-kw">fn</span> contains(<span class="t-kw">mut</span> spot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, val: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot {
+        <span class="t-kw">if</span> val == node.val {
+            <span class="t-kw">return</span> <span class="t-kw">true</span>;
+        }
+        spot = <span class="t-kw">if</span> val &lt; node.val { &amp;node.left } <span class="t-kw">else</span> { &amp;node.right };
+    }
+    <span class="t-kw">false</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> root = <span class="t-ty">None</span>;
+<span class="t-kw">for</span> val <span class="t-kw">in</span> [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">8</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">9</span>] {
+    insert(&amp;<span class="t-kw">mut</span> root, val);
+}
+assert!(contains(&amp;root, <span class="t-num">3</span>));
+assert!(!contains(&amp;root, <span class="t-num">7</span>));</pre>
+<p>Oba postupka prođu najviše jedan put od korena naniže, dakle O(h) koraka. Za razliku od uređenog niza, ni dodavanje ne pomera ostale elemente.</p></div></section>
+<section><h3>Obilazak po redu daje uređen niz</h3><div><p>Ako se čvorovi obiđu redosledom levo, čvor, desno, vrednosti izlaze <b>od najmanje ka najvećoj</b>. Razlog je samo pravilo: pre čvora dolazi sve manje od njega, posle njega sve veće.</p>
+<p>Važi i obrnuto: ako obilazak daje strogo rastući niz, stablo je ispravno. Zato se mnoga pitanja o stablu pretrage pretvore u pitanja o uređenom nizu:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje o stablu</th><th>Pitanje o nizu</th></tr></thead><tbody><tr><td>Da li je stablo ispravno?</td><td>Da li niz strogo raste?</td></tr><tr><td>Koji je k-ti najmanji?</td><td>Koji je k-ti element?</td></tr><tr><td>Koje su dve vrednosti zamenjene?</td><td>Na kojim mestima niz opada?</td></tr></tbody></table></div>
+<p>Prvo pitanje je zadatak <a href="../problems/leetcode_0098_validate_bst/index.html#prethodni">98</a>, a poslednje zadatak <a href="../problems/leetcode_0099_recover_bst/index.html#padovi">99</a>. Sam obilazak je opisan na stranici <a href="obilazak-stabla.html">Obilazak stabla</a>.</p></div></section>
+<section><h3>Intervali</h3><div><p>Na pravilo se može gledati i odozgo. Koren sme da bude bilo šta. Čim se ode levo od čvora 5, sve ispod mora da bude manje od 5. Ako se zatim ode desno od čvora 2, mora da bude i veće od 2. Svaki čvor tako dobija interval, a postavili su ga <b>svi</b> njegovi preci:</p>
+<div class="scroll"><table><thead><tr><th>Korak</th><th>Dozvoljeno ispod</th></tr></thead><tbody><tr><td>koren 5</td><td>bilo šta</td></tr><tr><td>levo od 5</td><td>manje od 5</td></tr><tr><td>pa desno od 2</td><td>između 2 i 5</td></tr></tbody></table></div>
+<p>Zato jedno poređenje sa dve granice zamenjuje poređenje sa celim podstablom.</p>
+<p>Ista misao radi i za dve vrednosti odjednom: dok su obe na istoj strani čvora, silazi se za njima, a prvi čvor koji ih razdvoji je njihov najniži zajednički predak. Vidi <a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html#silazak">zadatak 235</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Jednake vrednosti.</b> Ovde nisu dozvoljene, i poređenje je strogo. U drugim zadacima se duplikati smeju javiti na jednoj strani, pa to uvek treba proveriti.</li><li><b>Najmanji i najveći <code>i32</code>.</b> Oni su dozvoljene vrednosti, pa ne mogu da znače „nema granice“. Pomaže <code>i64</code> ili <code>Option</code>.</li><li><b>Oblik nije garantovan.</b> Kad se dodaju već uređene vrednosti, nastane lanac, i pretraga je O(n). Stabla koja se sama uravnotežuju, kao crveno-crna i B-stabla, to sprečavaju. Šta se time dobija, piše na stranici <a href="uravnotezeno-stablo.html">Uravnoteženo stablo</a>, a kako se postiže na stranici <a href="rotacija-stabla.html">Rotacija stabla</a>.</li></ul></div></section>
+<section><h3>U standardnoj biblioteci</h3><div><p>Rust nema gotovo obično stablo pretrage, jer ga retko vredi pisati. <code>BTreeMap</code> i <code>BTreeSet</code> nude isto: uređene ključeve, brzo traženje i prolaz redom. Iznutra je to B-stablo, kome čvor drži više vrednosti, pa ređe skače po memoriji.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeSet</span>;
+
+<span class="t-kw">let</span> set = <span class="t-ty">BTreeSet</span>::from([<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">8</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]);
+assert!(set.iter().is_sorted());
+assert_eq!(set.range(<span class="t-num">4</span>..).next(), <span class="t-ty">Some</span>(&amp;<span class="t-num">5</span>)); <span class="t-com">// prvi koji nije manji od 4</span></pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0095_unique_bst_2/index.html">95. Unique Binary Search Trees II</a>: Sva različita stabla pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html">230. Kth Smallest Element in a BST</a>: k-ta najmanja vrednost u binarnom stablu pretrage: obilazak po redu koji stane čim izbroji k čvorova.</li><li><a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html">235. Lowest Common Ancestor of a Binary Search Tree</a>: Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="morisov-obilazak.html">Morris traversal</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="rotacija-stabla.html">Tree rotation</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":6,"of":50,"prev":{"name":"Binary search","href":"binarna-pretraga.html"},"next":{"name":"Binary tree","href":"binarno-stablo.html"}},{"label":"Strukture podataka","href":"strukture.html","at":5,"of":21,"prev":{"name":"Binary representation","href":"binarni-zapis.html"},"next":{"name":"Binary tree","href":"binarno-stablo.html"}}]);</script>
+</body>
+</html>

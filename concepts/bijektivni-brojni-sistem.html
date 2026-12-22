@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijective numeration</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bijective numeration</h1><p><b>Bijektivni brojni sistem.</b> Pozicioni zapis bez cifre nula: cifre su od 1 do k. Tako se pišu nazivi kolona u tabelama (A, Z, AA) i oznake a, b, ..., z, aa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>U običnom sistemu sa osnovom 10 cifre su od 0 do 9, a mesta vrede 1, 10, 100... U <b>bijektivnom</b> sistemu sa osnovom k mesta vrede isto (1, k, k², ...), ali su cifre od <b>1 do k</b>. Nule nema.</p>
+<p>Nazivi kolona u tabelama su upravo to, sa k = 26: A vredi 1, B vredi 2, ..., Z vredi 26.</p>
+<div class="strip"><div class="step"><span>vrednost mesta</span><div class="cells"><span class="c "><b>26²=676</b></span><span class="c "><b>26¹=26</b></span><span class="c "><b>26⁰=1</b></span></div></div><div class="step"><span>cifra         </span><div class="cells"><span class="c active"><b>A=1</b></span><span class="c active"><b>B=2</b></span><span class="c active"><b>C=3</b></span></div></div></div>
+<p>ABC = 1 · 676 + 2 · 26 + 3 · 1 = 731.</p>
+<p>Reč „bijektivni“ znači da je veza između pozitivnih brojeva i zapisa jedan na jedan: svaki broj od 1 naviše ima tačno jedan zapis, i svaki niz cifara od 1 do k je zapis tačno jednog broja. U običnom sistemu to ne važi, jer <code>7</code>, <code>07</code> i <code>007</code> označavaju isti broj.</p></div></section>
+<section><h3>Kako izgleda brojanje</h3><div><div class="strip"><div class="step"><span>desetični   </span><div class="cells"><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c active"><b>10</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>bijektivni 26</span><div class="cells"><span class="c "><b>Y</b></span><span class="c "><b>Z</b></span><span class="c active"><b>AA</b></span><span class="c "><b>AB</b></span></div></div></div>
+<p>Posle najveće cifre ne dolazi „jedan i nula“, nego <b>dve najmanje cifre</b>: posle Z ide AA, posle ZZ ide AAA. Zato je zapis od dva slova uvek veći od zapisa od jednog, a vodeća cifra nikad ne može da se izostavi.</p>
+<p>Koliko ima zapisa po dužini? Od jednog slova 26, od dva 26², od tri 26³. Svaki zapis dužine d je veći od svih kraćih, pa ih ima tačno onoliko koliko i brojeva u tom opsegu:</p>
+<pre><span class="t-com">// poslednja kolona sa d slova: 26 + 26² + ... + 26^d</span>
+<span class="t-kw">let</span> last = |d: <span class="t-ty">u32</span>| (<span class="t-num">1</span>..=d).map(|i| 26_u64.pow(i)).sum::&lt;<span class="t-ty">u64</span>&gt;();
+assert_eq!(last(<span class="t-num">1</span>), <span class="t-num">26</span>); <span class="t-com">// Z</span>
+assert_eq!(last(<span class="t-num">2</span>), <span class="t-num">702</span>); <span class="t-com">// ZZ</span>
+assert_eq!(last(<span class="t-num">3</span>), <span class="t-num">18_278</span>); <span class="t-com">// ZZZ</span></pre></div></section>
+<section><h3>Iz zapisa u broj</h3><div><p>Isto kao u bilo kom pozicionom sistemu: vrednost puta osnova plus nova cifra, <a href="cifra-po-cifra.html">cifru po cifru</a>.</p>
+<pre><span class="t-kw">fn</span> value(title: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u64</span> {
+    title.bytes().fold(<span class="t-num">0</span>, |n, b| n * <span class="t-num">26</span> + <span class="t-ty">u64</span>::from(b - <span class="t-num">b'A'</span> + <span class="t-num">1</span>))
+}
+
+assert_eq!(value(<span class="t-num">"A"</span>), <span class="t-num">1</span>);
+assert_eq!(value(<span class="t-num">"Z"</span>), <span class="t-num">26</span>);
+assert_eq!(value(<span class="t-num">"AA"</span>), <span class="t-num">27</span>);
+assert_eq!(value(<span class="t-num">"ABC"</span>), <span class="t-num">731</span>);</pre>
+<p>Jedina razlika je <code>+ 1</code>: slovo A je cifra 1, ne 0. Korak po korak, i zašto međurezultat nikad ne pređe odgovor: <a href="../problems/leetcode_0171_excel_sheet_column_number/index.html#horner">Excel Sheet Column Number</a>. Isti zbir, sabran zdesna po težinama mesta, je u <a href="../problems/leetcode_0171_excel_sheet_column_number/index.html#tezine">drugom rešenju</a>.</p></div></section>
+<section><h3>Iz broja u zapis</h3><div><p>Obično se cifre dobijaju ostacima pri deljenju. Ovde ostatak <code>n % 26</code> ide od 0 do 25, a cifre od 1 do 26. Rešenje je da se <b>pre</b> deljenja oduzme jedan:</p>
+<pre><span class="t-kw">fn</span> title(<span class="t-kw">mut</span> n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        n -= <span class="t-num">1</span>; <span class="t-com">// cifra 1..=26 postaje ostatak 0..=25</span>
+        out.push(<span class="t-num">b'A'</span> + (n % <span class="t-num">26</span>) <span class="t-kw">as</span> <span class="t-ty">u8</span>);
+        n /= <span class="t-num">26</span>;
+    }
+    out.reverse();
+    <span class="t-ty">String</span>::from_utf8(out).unwrap()
+}
+
+assert_eq!(title(<span class="t-num">26</span>), <span class="t-num">"Z"</span>);
+assert_eq!(title(<span class="t-num">27</span>), <span class="t-num">"AA"</span>);
+assert_eq!(title(<span class="t-num">702</span>), <span class="t-num">"ZZ"</span>);
+assert_eq!(title(<span class="t-num">2_147_483_647</span>), <span class="t-num">"FXSHRXW"</span>);</pre>
+<p>Zašto je to tačno: neka poslednja cifra vredi c (od 1 do 26), a ostale cifre zajedno vrede r. Tada je n = 26 · r + c, pa je n − 1 = 26 · r + (c − 1). Pošto je c − 1 od 0 do 25, to je baš ostatak pri deljenju sa 26, a r je količnik. Dakle ostatak je poslednja cifra umanjena za jedan, a količnik je broj koji opisuju ostale cifre. Na delu: <a href="../problems/leetcode_0168_excel_column_title/index.html#oduzmi_jedan">Excel Sheet Column Title</a>.</p>
+<p>Drugi put do istog rezultata: prvo se odredi dužina zapisa (oduzimaju se grupe od 26, 26², ...), pa se ostatak zapiše u običnoj osnovi 26 sa tačno toliko cifara, gde je A nula. Unutar grupe iste dužine vodeće A je prava nula, jer je dužina već poznata. Vidi <a href="../problems/leetcode_0168_excel_column_title/index.html#duzina">prvo dužina</a>.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Kolone u tabelama</b>: Excel, LibreOffice, Google tabele.</li><li><b>Oznake spiskova</b>: a, b, ..., z, aa, ab (HTML <code>&lt;ol type=&quot;a&quot;&gt;</code>).</li><li><b>Imena koja se generišu</b>: kratka imena promenljivih u alatima za sažimanje koda idu a, b, ..., z, aa, ...</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Obična podela.</b> <code>n % 26</code> za n = 26 daje 0, a slova vrednosti 0 nema. Ko to ispravi samo upisivanjem Z, a ne umanji količnik, dobije <code>AZ</code> umesto <code>Z</code>.</li><li><b>Brojanje od nule.</b> Ako je u programu prva kolona 0 (indeks), prvo dodaj jedan, pa tek onda pretvaraj.</li><li><b>Pretpostavka o dužini.</b> <code>ZZ</code> je 702, pa „dva slova“ ne znači „do 26 · 26 = 676“.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0168_excel_column_title/index.html">168. Excel Sheet Column Title</a>: Naziv kolone u tabeli (A, Z, AA, ...) za dati redni broj.</li><li><a href="../problems/leetcode_0171_excel_sheet_column_number/index.html">171. Excel Sheet Column Number</a>: Redni broj kolone u tabeli za dati naziv (A, Z, AA, ...).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="faktorijelni-brojni-sistem.html">Factorial number system</a><a class="tag" href="matematika.html">Math</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":3,"of":50,"prev":{"name":"Balanced tree","href":"uravnotezeno-stablo.html"},"next":{"name":"Binary representation","href":"binarni-zapis.html"}}]);</script>
+</body>
+</html>

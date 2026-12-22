@@ -1,0 +1,23 @@
+{
+  "dense": [
+    {"n": 10, "iterative_deepening": 24984.5, "path_queue": 12670.0, "parent_lists": 12500.8, "bidirectional": 11668.3},
+    {"n": 30, "iterative_deepening": 27069.1, "path_queue": 16071.0, "parent_lists": 15235.7, "bidirectional": 13877.1},
+    {"n": 100, "iterative_deepening": 146164.9, "path_queue": 76760.1, "parent_lists": 64841.0, "bidirectional": 31315.1},
+    {"n": 300, "iterative_deepening": 1454565.9, "path_queue": 734890.9, "parent_lists": 387962.5, "bidirectional": 87745.5},
+    {"n": 500, "iterative_deepening": 4995494.8, "path_queue": 2374575.1, "parent_lists": 696397.2, "bidirectional": 139926.0}
+  ],
+  "sparse": [
+    {"n": 10, "iterative_deepening": 55988.4, "path_queue": 20398.0, "parent_lists": 20018.4, "bidirectional": 20514.4},
+    {"n": 30, "iterative_deepening": 56476.5, "path_queue": 22708.5, "parent_lists": 22500.4, "bidirectional": 22651.3},
+    {"n": 100, "iterative_deepening": 65685.1, "path_queue": 30971.8, "parent_lists": 30915.4, "bidirectional": 31118.5},
+    {"n": 300, "iterative_deepening": 84732.6, "path_queue": 52031.7, "parent_lists": 52683.6, "bidirectional": 52690.9},
+    {"n": 500, "iterative_deepening": 112524.1, "path_queue": 78974.6, "parent_lists": 80051.1, "bidirectional": 79797.4}
+  ],
+  "none": [
+    {"n": 10, "iterative_deepening": 4747.4, "path_queue": 4494.1, "parent_lists": 4434.0, "bidirectional": 4469.5},
+    {"n": 30, "iterative_deepening": 30554.9, "path_queue": 11361.9, "parent_lists": 11188.1, "bidirectional": 9535.4},
+    {"n": 100, "iterative_deepening": null, "path_queue": 530849.3, "parent_lists": 297535.5, "bidirectional": 17336.5},
+    {"n": 300, "iterative_deepening": null, "path_queue": 3701337.8, "parent_lists": 931545.6, "bidirectional": 39727.4},
+    {"n": 500, "iterative_deepening": null, "path_queue": 11383923.4, "parent_lists": 1532225.6, "bidirectional": 65977.0}
+  ]
+}

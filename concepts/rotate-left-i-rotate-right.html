@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rotate_left and rotate_right</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">rotate_left and rotate_right</h1><p>Pomeraju ceo isečak ukrug: ono što ispadne na jednom kraju vraća se na drugi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.rotate_right" target="_blank" rel="noopener">slice::rotate_right ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.rotate_left" target="_blank" rel="noopener">slice::rotate_left ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.rotate_left" target="_blank" rel="noopener">u32::rotate_left ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.rotate_right" target="_blank" rel="noopener">VecDeque::rotate_right ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>rotate_right(k)</code> premešta poslednjih k elemenata na početak, a ostale pomera za k mesta udesno:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+v.rotate_right(<span class="t-num">2</span>);
+assert_eq!(v, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>posle rotate_right(2)</span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<p><code>rotate_left(k)</code> radi obrnuto: prvih k ide na kraj.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+v.rotate_left(<span class="t-num">2</span>);
+assert_eq!(v, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p>Redosled unutar oba dela ostaje isti. Niz je samo presečen na jednom mestu, i delovi su zamenili mesta.</p></div></section>
+<section><h3>Dva smera, isto pomeranje</h3><div><p>Za niz dužine n, pomeranje za k udesno je isto što i pomeranje za n − k ulevo:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> b = a;
+a.rotate_right(<span class="t-num">2</span>);
+b.rotate_left(<span class="t-num">5</span> - <span class="t-num">2</span>);
+assert_eq!(a, b);</pre></div></section>
+<section><h3>k sme da bude najviše dužina</h3><div><p>Pomeranje za celu dužinu je dozvoljeno i ne menja ništa. Za jedan više program se prekida:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+v.rotate_right(<span class="t-num">3</span>);
+assert_eq!(v, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+
+<span class="t-kw">let</span> result = std::panic::catch_unwind(|| [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>].rotate_right(<span class="t-num">4</span>));
+assert!(result.is_err());</pre>
+<p>Kad k može da bude veće, uzima se ostatak, jer se posle n pomeranja sve vraća na početak. Vidi <a href="ciklus-i-korak.html">Ciklus i korak</a>. Prazan niz mora da se proveri pre toga, jer je deljenje nulom greška:</p>
+<pre><span class="t-kw">fn</span> rotate(v: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) {
+    <span class="t-kw">if</span> !v.is_empty() {
+        v.rotate_right(k % v.len());
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>];
+rotate(&amp;<span class="t-kw">mut</span> v, <span class="t-num">4</span>);
+assert_eq!(v, [<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);
+rotate(&amp;<span class="t-kw">mut</span> [], <span class="t-num">4</span>); <span class="t-com">// ne radi ništa</span></pre></div></section>
+<section><h3>Primer iz zadatka</h3><div><p>U zadatku <a href="../problems/leetcode_0061_rotate_list/index.html#niz">Rotate List</a> čvorovi povezane liste stanu u <code>Vec</code>, jedan poziv ih pomeri, pa se ponovo povežu. Izabrano rešenje tamo ipak <a href="../problems/leetcode_0061_rotate_list/index.html#jedan_rez">preseče samu listu</a>, jer se kod liste pomeranje svodi na tri veze. Kod niza takve prečice nema: svaki element mora da promeni mesto.</p></div></section>
+<section><h3>Nad delom niza</h3><div><p>Metoda postoji na <a href="isecak.html">isečku</a>, pa može i nad delom. Time se element premesti sa jednog mesta na drugo, a svi između se pomere za jedno:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>, <span class="t-num">'d'</span>, <span class="t-num">'e'</span>];
+<span class="t-com">// 'e' ide na mesto 1, a 'b', 'c' i 'd' se pomere udesno.</span>
+v[<span class="t-num">1</span>..].rotate_right(<span class="t-num">1</span>);
+assert_eq!(v, [<span class="t-num">'a'</span>, <span class="t-num">'e'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>, <span class="t-num">'d'</span>]);</pre>
+<p>To je kraće i brže nego <a href="vec-remove.html">Vec::remove</a> pa <a href="vec-insert.html">Vec::insert</a>, jer se rep niza ne pomera dvaput.</p></div></section>
+<section><h3>Kako bi se uradilo ručno</h3><div><p>Uobičajen način bez dodatnog niza su tri obrtanja:</p>
+<pre><span class="t-kw">fn</span> rotate_right(v: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) {
+    v.reverse(); <span class="t-com">// 5 4 3 2 1</span>
+    <span class="t-kw">let</span> (front, back) = v.split_at_mut(k);
+    front.reverse(); <span class="t-com">// 4 5</span>
+    back.reverse(); <span class="t-com">// 1 2 3</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+rotate_right(&amp;<span class="t-kw">mut</span> v, <span class="t-num">2</span>);
+assert_eq!(v, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Zašto to radi, i kako izgleda nad listom, prikazuje <a href="../problems/leetcode_0061_rotate_list/index.html#tri_obrtanja">tri obrtanja</a>. Za niz brojeva isti postupak, i još tri druga, poredi zadatak <a href="../problems/leetcode_0189_rotate_array/index.html#tri_obrtanja">Rotate Array</a>.</p>
+<p>Gotova metoda bira između više postupaka. U Rustu 1.91 je za <code>i32</code> ovako: ako kraći deo ima najviše 64 broja, stavi se na stek i ostali se pomere u jednom potezu, a inače se menjaju blokovi. Korak po korak je to u <a href="../problems/leetcode_0189_rotate_array/index.html#biblioteka">sceni o biblioteci</a>. Kako bira nije obećano u dokumentaciji, pa sme i da se promeni.</p></div></section>
+<section><h3>Cena</h3><div><p>Vreme je O(n), a dodatna memorija je mala i stalna. I pomeranje za jedno mesto prolazi kroz ceo niz.</p>
+<p>Ako se niz često pomera za po jedno mesto, bolji je <a href="vecdeque.html">VecDeque</a>. Kod njega se pomera samo početak, pa je cena jednog pomeranja stalna:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">VecDeque</span>::from([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+queue.rotate_left(<span class="t-num">1</span>);
+assert_eq!(queue, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Smer.</b> „Udesno“ znači ka većim indeksima. Ako u zadatku piše da se čita od drugog mesta, proveri na tri elementa.</li><li><b>Pomera se sadržaj, a ne pogled.</b> Kad je dovoljno da se niz <i>čita</i> od nekog mesta ukrug, jeftinije je da se ništa ne pomera:</li></ul>
+<pre><span class="t-kw">let</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> seen: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = v.iter().cycle().skip(<span class="t-num">3</span>).take(<span class="t-num">5</span>).copied().collect();
+assert_eq!(seen, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<ul><li><b><code>rotate_left</code> nad brojem</b> je druga metoda, istog imena. Ona ukrug pomera bitove, a pomeraj sme da bude i veći od širine broja.</li></ul></div></section>
+<section><h3>Isto ime nad brojem</h3><div><p>Bit koji kod običnog <a href="pomeranje-bitova.html">pomeranja</a> ispadne levo ovde se vrati desno:</p>
+<pre>assert_eq!(0b1001_0000_u8 &lt;&lt; <span class="t-num">1</span>, 0b0010_0000);
+assert_eq!(0b1001_0000_u8.rotate_left(<span class="t-num">1</span>), 0b0010_0001);
+assert_eq!(0xABCD_1234_u32.rotate_left(<span class="t-num">16</span>), 0x1234_ABCD);</pre>
+<p>Rotacija za pola širine zameni gornju i donju polovinu. Tako počinje <a href="../problems/leetcode_0190_reverse_bits/index.html#zamene">izabrano rešenje za Reverse Bits</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0061_rotate_list/index.html">61. Rotate List</a>: Pomeri povezanu listu za k mesta udesno.</li><li><a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html">186. Reverse Words in a String II</a>: Obrni redosled reči u nizu znakova, bez drugog niza.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="fill.html">fill</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":79,"of":117,"prev":{"name":"Reverse","href":"reverse.html"},"next":{"name":"rposition","href":"rposition.html"}}]);</script>
+</body>
+</html>

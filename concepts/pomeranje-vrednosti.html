@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifting values</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Shifting values</h1><p><b>Pomeranje vrednosti.</b> Rupa se zatvara tako što se vrednosti iza nje pomere za jedno mesto, a mesta ostaju gde jesu. U nizu je to pravilo, a u povezanoj listi skoro uvek suvišan posao.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Kad iz sredine nečega nestane jedan podatak, ostane rupa. Može da se zatvori na dva načina: da se promeni <b>raspored mesta</b>, ili da se mesta ostave, a promeni <b>šta na njima piše</b>. Ovo je drugi način.</p>
+<div class="strip"><div class="step"><span>briše se 5</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>9</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>svi iza za jedno ulevo</span><div class="cells"><span class="c "><b>4</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>9</b></span><span class="c compare"><b>3</b></span><span class="c dim"><b>3</b></span></div></div><div class="step"><span>poslednje mesto se odseče</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>9</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Posle prvog prepisivanja tražene vrednosti više nema, ali susedna stoji dvaput. Svaki sledeći korak gura taj duplikat udesno. Kad stigne do kraja, iza njega nema nikoga i može da se odbaci.</p></div></section>
+<section><h3>Niz: tu je neizbežno</h3><div><p>U nizu su elementi u memoriji jedan do drugog, bez praznina. Zato svako brisanje i svako umetanje u sredini pomera ostatak. Tačno to rade <a href="vec-remove.html">Vec::remove</a> i <a href="vec-insert.html">Vec::insert</a>. Ručno, sa <a href="copy-within.html">copy_within</a>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> items = vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> at = <span class="t-num">1</span>;
+items.copy_within(at + <span class="t-num">1</span>.., at);
+items.pop(); <span class="t-com">// duplikat sa kraja</span>
+assert_eq!(items, [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> same = vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>];
+same.remove(<span class="t-num">1</span>);
+assert_eq!(same, items);</pre>
+<p>Složenost je O(n), ali jedan po jedan bajt se ne pomera: ceo blok se prepiše odjednom, pa je za kratke nizove to vrlo brzo.</p>
+<p>Skupo postaje kad se ponavlja. Brisanje k elemenata sa k poziva <code>remove</code> pomera isti rep k puta. <a href="retain.html">retain</a> svaki element pomeri najviše jednom, odmah na konačno mesto:</p>
+<pre><span class="t-com">/// Koliko se vrednosti pomeri kad se parni brišu jedan po jedan.</span>
+<span class="t-kw">fn</span> one_by_one(items: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> at, <span class="t-kw">mut</span> moved) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> at &lt; items.len() {
+        <span class="t-kw">if</span> items[at] % <span class="t-num">2</span> == <span class="t-num">0</span> {
+            moved += items.len() - at - <span class="t-num">1</span>;
+            items.remove(at);
+        } <span class="t-kw">else</span> {
+            at += <span class="t-num">1</span>;
+        }
+    }
+    moved
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">1_000</span>).collect();
+assert_eq!(one_by_one(&amp;<span class="t-kw">mut</span> items), <span class="t-num">250_000</span>);
+
+<span class="t-com">// U jednom prolazu: pomera se samo ono što ostaje, svako po jednom.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> again: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">1_000</span>).collect();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> moved = <span class="t-num">0</span>;
+again.retain(|x| {
+    <span class="t-kw">let</span> keep = x % <span class="t-num">2</span> != <span class="t-num">0</span>;
+    moved += <span class="t-ty">usize</span>::from(keep);
+    keep
+});
+assert_eq!((again, moved), (items, <span class="t-num">500</span>));</pre></div></section>
+<section><h3>Povezana lista: radi, ali bez potrebe</h3><div><p>Ista zamisao može i u <a href="povezana-lista.html">povezanoj listi</a>. Čvorovi i veze ostanu, a vrednosti se pomere za po jedan čvor unapred:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> delete(node: &amp;<span class="t-kw">mut</span> <span class="t-ty">Node</span>) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> current = node;
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">let</span> next = current.next.as_deref().expect(<span class="t-num">"čvor nije poslednji"</span>);
+        current.val = next.val;
+        <span class="t-kw">if</span> next.next.is_none() {
+            <span class="t-kw">break</span>;
+        }
+        current = current.next.as_deref_mut().unwrap();
+    }
+    current.next = <span class="t-ty">None</span>; <span class="t-com">// duplikat sa kraja</span>
+}
+
+<span class="t-kw">let</span> list = |vals: &amp;[<span class="t-ty">i32</span>]| {
+    <span class="t-kw">let</span> front = |next, &amp;val| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, next }));
+    vals.iter().rev().fold(<span class="t-ty">None</span>, front)
+};
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list(&amp;[<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>]).unwrap();
+delete(head.next.as_deref_mut().unwrap());
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> at = <span class="t-ty">Some</span>(&amp;*head);
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = at {
+    seen.push(node.val);
+    at = node.next.as_deref();
+}
+assert_eq!(seen, [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">3</span>]);</pre>
+<p>Ali u listi duplikat ne mora da putuje do kraja. Mesta nisu vezana za susedstvo u memoriji, pa čvor može da se izostavi iz sredine čim se pojavi višak. To je <a href="preskakanje-cvora.html">preskakanje čvora</a>: jedno prepisivanje umesto n. Obe verzije su u zadatku 237: <a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html#pomeranje">pomeranje</a> i <a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html#kopija">useljenje sledećeg</a>, sa izmerenom razlikom.</p>
+<div class="scroll"><table><thead><tr><th>Gde</th><th>Cena jednog brisanja</th><th>Zašto</th></tr></thead><tbody><tr><td>niz, redosled važan</td><td>O(n), u bloku</td><td>rupa nije dozvoljena</td></tr><tr><td>niz, redosled nije važan</td><td>O(1), <a href="swap-remove.html">swap_remove</a></td><td>poslednji uskoči u rupu</td></tr><tr><td>lista, pomeranje</td><td>O(n), čvor po čvor</td><td>duplikat se gura do kraja</td></tr><tr><td>lista, preskakanje</td><td>O(1)</td><td>rupa u listi ne postoji</td></tr></tbody></table></div></div></section>
+<section><h3>Pomeranje umesto zamene</h3><div><p>Kad se element nosi kroz niz na svoje mesto, niz uzastopnih zamena radi duplo: svaka zamena upiše i element koji će već u sledećem koraku opet da se pomeri. Bolje je element držati po strani, pomerati ostale u rupu, i na kraju ga upisati jednom. Tako radi <a href="sortiranje-umetanjem.html">sortiranje umetanjem</a>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> items = [<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">4</span>]; <span class="t-com">// poslednji treba na svoje mesto</span>
+<span class="t-kw">let</span> held = items[<span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> hole = <span class="t-num">4</span>;
+<span class="t-kw">while</span> hole &gt; <span class="t-num">0</span> &amp;&amp; items[hole - <span class="t-num">1</span>] &gt; held {
+    items[hole] = items[hole - <span class="t-num">1</span>]; <span class="t-com">// sused upada u rupu</span>
+    hole -= <span class="t-num">1</span>;
+}
+items[hole] = held;
+assert_eq!(items, [<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">9</span>]);</pre></div></section>
+<section><h3>Brisanje iz heš tabele bez oznake</h3><div><p>Najmanje poznata, a vrlo korisna primena. U <a href="hes-tabela.html">heš tabeli</a> gde se sudar rešava prelaskom na sledeće slobodno mesto, obrisano mesto ne sme samo da se isprazni: pretraga staje na prvom praznom, pa bi ključevi iza njega postali nevidljivi. Često rešenje je oznaka „ovde je nešto bilo“, ali se oznake gomilaju i usporavaju pretragu.</p>
+<p>Umesto toga, ključevi iza rupe se pomere unazad, ali samo oni kojima to sme, jer im je prirodno mesto u rupi ili pre nje:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">SIZE</span>: <span class="t-ty">usize</span> = <span class="t-num">8</span>;
+<span class="t-kw">let</span> home = |key: <span class="t-ty">usize</span>| key % <span class="t-ty">SIZE</span>;
+
+<span class="t-com">// 1, 9 i 17 svi žele mesto 1; 4 stoji na svom.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> table = [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">9</span>), <span class="t-ty">Some</span>(<span class="t-num">17</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">None</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> hole = <span class="t-num">1</span>; <span class="t-com">// briše se ključ 1</span>
+table[hole] = <span class="t-ty">None</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> at = (hole + <span class="t-num">1</span>) % <span class="t-ty">SIZE</span>;
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(key) = table[at] {
+    <span class="t-com">// Koliko je ključ daleko od svog mesta, a koliko od rupe, ukrug.</span>
+    <span class="t-kw">let</span> from_home = (at + <span class="t-ty">SIZE</span> - home(key)) % <span class="t-ty">SIZE</span>;
+    <span class="t-kw">let</span> from_hole = (at + <span class="t-ty">SIZE</span> - hole) % <span class="t-ty">SIZE</span>;
+    <span class="t-kw">if</span> from_home &gt;= from_hole {
+        table[hole] = table[at].take();
+        hole = at;
+    }
+    at = (at + <span class="t-num">1</span>) % <span class="t-ty">SIZE</span>;
+}
+<span class="t-com">// 9 i 17 su prišli, a 4 je ostao: pre svog mesta ne sme.</span>
+assert_eq!(table, [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">9</span>), <span class="t-ty">Some</span>(<span class="t-num">17</span>), <span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">None</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljen kraj.</b> Posle pomeranja poslednja vrednost stoji dvaput. Dužina mora da se smanji, ili čvor da se odseče.</li><li><b>Smer prepisivanja.</b> Pri zatvaranju rupe se ide od nje ka kraju, a pri otvaranju mesta za nov element od kraja ka njoj. U pogrešnom smeru se ista vrednost razmnoži kroz ceo ostatak. <code>copy_within</code> to sam reši.</li><li><b>Pokazivači i indeksi gledaju mesto, a ne vrednost.</b> Ko je zapamtio „element na mestu 3“, posle pomeranja tamo nalazi nešto drugo. Kad se pamte spolja, pomaže stalna oznaka (id) umesto mesta.</li><li><b>Velike vrednosti.</b> Cena je broj pomerenih puta veličina svake. Ako je struktura velika, u niz se stavlja <code>Box</code> ili indeks.</li></ul></div></section>
+<section><h3>Kada ne</h3><div><ul><li>Briše se često iz sredine dugačkog niza, a redosled nije važan: <a href="swap-remove.html">swap_remove</a>.</li><li>Briše se mnogo odjednom: <a href="retain.html">retain</a>.</li><li>Struktura je lista: promeni se jedna veza.</li><li>Briše se samo sa početka: <a href="vecdeque.html">VecDeque</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html">237. Delete Node in a Linked List</a>: Izbriši čvor iz povezane liste kad je dat samo on, bez početka liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="copy-within.html">copy_within</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="sortiranje-umetanjem.html">Insertion sort</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="preskakanje-cvora.html">Node skipping</a><a class="tag" href="retain.html">retain</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec-insert.html">Vec::insert</a><a class="tag" href="vec-remove.html">Vec::remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":113,"of":145,"prev":{"name":"Shift-And","href":"shift-and.html"},"next":{"name":"Sieve","href":"sito.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expand around center</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Expand around center</h1><p><b>Širenje iz centra.</b> Umesto da se biraju krajevi, bira se sredina, pa se deo širi na obe strane dok uslov važi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Kad se traži neprekidan deo niza, prirodno je isprobati sve početke i sve krajeve. To je oko n² / 2 delova, a svaki još treba proveriti. Ako je deo <b>simetričan</b>, postoji bolji način: simetričan deo je određen svojom sredinom. Dovoljno je isprobati sredine i od svake ići ka spolja.</p>
+<div class="strip"><div class="step"><span>sredina</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c active"><b>c</b></span><span class="c "><b>b</b></span><span class="c "><b>x</b></span></div></div><div class="step"><span>jednaki susedi, širi se</span><div class="cells"><span class="c "><b>a</b></span><span class="c compare"><b>b</b></span><span class="c active"><b>c</b></span><span class="c compare"><b>b</b></span><span class="c "><b>x</b></span></div></div><div class="step"><span>a i x se razlikuju, kraj</span><div class="cells"><span class="c found"><b>a</b><small>≠</small></span><span class="c "><b>b</b></span><span class="c "><b>c</b></span><span class="c "><b>b</b></span><span class="c found"><b>x</b><small>≠</small></span></div></div></div>
+<p>Prva razlika odmah završava posao za tu sredinu. Svaki duži deo sa istom sredinom morao bi da sadrži isti nejednak par.</p></div></section>
+<section><h3>Dve vrste sredina</h3><div><p>Deo neparne dužine ima element u sredini. Kod parne dužine sredina je <b>između</b> dva elementa:</p>
+<div class="strip"><div class="step"><span>neparna</span><div class="cells"><span class="c "><b>b</b></span><span class="c active"><b>a</b></span><span class="c "><b>b</b></span></div></div><div class="step"><span>parna</span><div class="cells"><span class="c "><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>a</b></span><span class="c "><b>b</b></span></div></div></div>
+<p>Za n elemenata postoji n sredina prve i n − 1 sredina druge vrste. Ko zaboravi drugu vrstu, nikad neće naći <code>baab</code>.</p></div></section>
+<section><h3>Kod</h3><div><p>Najlakše je da obe vrste obradi ista funkcija. Deo se pamti kao poluotvoren opseg <code>l..r</code>, pa parna sredina počinje praznim delom, <code>i..i</code>:</p>
+<pre><span class="t-com">/// Širi l..r dok su elementi sa obe strane jednaki.</span>
+<span class="t-kw">fn</span> expand(t: &amp;[<span class="t-ty">u8</span>], <span class="t-kw">mut</span> l: <span class="t-ty">usize</span>, <span class="t-kw">mut</span> r: <span class="t-ty">usize</span>) -&gt; (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">while</span> l &gt; <span class="t-num">0</span> &amp;&amp; r &lt; t.len() &amp;&amp; t[l - <span class="t-num">1</span>] == t[r] {
+        l -= <span class="t-num">1</span>;
+        r += <span class="t-num">1</span>;
+    }
+    (l, r)
+}
+
+<span class="t-kw">let</span> t = b<span class="t-num">"xbaaby"</span>;
+assert_eq!(expand(t, <span class="t-num">2</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>)); <span class="t-com">// sredina je prvo a: ništa više</span>
+assert_eq!(expand(t, <span class="t-num">3</span>, <span class="t-num">3</span>), (<span class="t-num">1</span>, <span class="t-num">5</span>)); <span class="t-com">// između dva a: "baab"</span></pre>
+<p>Redosled uslova je važan. Provere ivica moraju da budu ispred poređenja, jer se <code>t[l - 1]</code> za <code>l = 0</code> ne sme ni izračunati.</p></div></section>
+<section><h3>Zašto se ništa ne propušta</h3><div><p>Svaki palindrom ima tačno jednu sredinu, a isprobavaju se sve. Od prave sredine širenje ne može da stane pre krajeva palindroma, jer su mu svi parovi jednaki. Zato se najduži sigurno nađe.</p></div></section>
+<section><h3>Ista ideja, drugo pitanje</h3><div><p>Svako uspešno širenje je jedan palindrom više. Zato se ista petlja koristi i za prebrojavanje (LeetCode 647):</p>
+<pre><span class="t-kw">fn</span> count_palindromes(t: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..t.len() {
+        <span class="t-kw">for</span> (from, to) <span class="t-kw">in</span> [(i, i + <span class="t-num">1</span>), (i, i)] {
+            <span class="t-kw">let</span> (<span class="t-kw">mut</span> l, <span class="t-kw">mut</span> r) = (from, to);
+            count += r - l; <span class="t-com">// samo slovo je već palindrom</span>
+            <span class="t-kw">while</span> l &gt; <span class="t-num">0</span> &amp;&amp; r &lt; t.len() &amp;&amp; t[l - <span class="t-num">1</span>] == t[r] {
+                l -= <span class="t-num">1</span>;
+                r += <span class="t-num">1</span>;
+                count += <span class="t-num">1</span>;
+            }
+        }
+    }
+    count
+}
+
+assert_eq!(count_palindromes(b<span class="t-num">"abc"</span>), <span class="t-num">3</span>);
+assert_eq!(count_palindromes(b<span class="t-num">"aaa"</span>), <span class="t-num">6</span>); <span class="t-com">// a, a, a, aa, aa, aaa</span></pre></div></section>
+<section><h3>Složenost</h3><div><p>Sredina ima 2n − 1, a svaka se širi najviše n / 2 koraka, pa je vreme <b>O(n²)</b> u najgorem slučaju. On nastaje kad su svi elementi jednaki. Na običnom tekstu većina sredina stane odmah, pa je posla mnogo manje. Dodatna memorija je <b>O(1)</b>.</p>
+<p>Najgori slučaj može i da se ukloni. <a href="manacherov-algoritam.html">Manacherov algoritam</a> širi iz istih sredina, ali koristi ono što je već saznao, pa je uvek O(n).</p>
+<p>Poređenje sa drugim rešenjima, sa merenjima, nalazi se uz zadatak <a href="../problems/leetcode_0005_longest_palindrome/index.html#poredjenje">Longest Palindromic Substring</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Uslov nije simetričan. Za „najduži deo bez ponavljanja“ sredina ne znači ništa, i tu služi <a href="klizni-prozor.html">klizni prozor</a>.</li><li>Elementi smeju da se preskaču. Najduži palindromski <b>podniz</b> nema neprekidnu sredinu od koje bi se širilo, pa se rešava <a href="dinamicko-programiranje.html">dinamičkim programiranjem</a>.</li><li>Potreban je odgovor za mnogo delova istog teksta. Tada je bolje jednom popuniti tabelu.</li></ul>
+<p>Korak po korak: <a href="../problems/leetcode_0005_longest_palindrome/index.html#sirenje">rešenje sa širenjem</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0005_longest_palindrome/index.html">5. Longest Palindromic Substring</a>: Nađi najduži deo teksta koji se isto čita sa obe strane.</li><li><a href="../problems/leetcode_0132_palindrome_partitioning_2/index.html">132. Palindrome Partitioning II</a>: Najmanji broj rezova tako da je svaki deo teksta palindrom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="manacherov-algoritam.html">Manacher's algorithm</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":42,"of":145,"prev":{"name":"Dynamic programming","href":"dinamicko-programiranje.html"},"next":{"name":"Fast exponentiation","href":"brzo-stepenovanje.html"}}]);</script>
+</body>
+</html>

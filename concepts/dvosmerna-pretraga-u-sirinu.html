@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidirectional BFS</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bidirectional BFS</h1><p><b>Dvosmerna pretraga u širinu.</b> Pretraga kreće i od početka i od cilja, i staje kad se dva talasa dodirnu. Svaki ide samo do pola puta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Obična <a href="pretraga-u-sirinu.html">pretraga u širinu</a> se širi oko početka kao krug na vodi. Ako svaki čvor ima oko b suseda, a cilj je na d koraka, do kraja se obiđe oko bᵈ čvorova.</p>
+<p>Kad je cilj poznat, može se krenuti i od njega. Dva talasa se sretnu na pola puta, pa svaki ima poluprečnik oko d/2:</p>
+<div class="scroll"><table><thead><tr><th>b</th><th>d</th><th>jedan talas, bᵈ</th><th>dva talasa, 2 · b^(d/2)</th></tr></thead><tbody><tr><td>10</td><td>6</td><td>1.000.000</td><td>2.000</td></tr><tr><td>25</td><td>4</td><td>390.625</td><td>1.250</td></tr></tbody></table></div>
+<p>To je cela dobit: koren iz posla, umesto celog posla.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Postoje dva skupa: talas sa početka i talas sa cilja. U svakom krugu se jedan od njih proširi za jedan korak, ceo sloj odjednom. Za svaki nov čvor se prvo pita: da li je već u drugom talasu? Ako jeste, talasi su se dodirnuli i put je nađen.</p>
+<div class="strip"><div class="step"><span>na početku        </span><div class="cells"><span class="c active"><b>hit</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>cog</b></span></div></div><div class="step"><span>širi se početak   </span><div class="cells"><span class="c "><b>hit</b></span><span class="c active"><b>hot</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>cog</b></span></div></div><div class="step"><span>širi se cilj      </span><div class="cells"><span class="c "><b>hit</b></span><span class="c "><b>hot</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>dog</b></span><span class="c active"><b>log</b></span><span class="c "><b>cog</b></span></div></div><div class="step"><span>širi se početak   </span><div class="cells"><span class="c "><b>hit</b></span><span class="c "><b>hot</b></span><span class="c active"><b>dot</b></span><span class="word">→</span><span class="c "><b>dog</b></span><span class="c "><b>log</b></span><span class="c "><b>cog</b></span></div></div></div>
+<p>Kod <code>dot</code> se vidi kraj: jedan od njegovih suseda, <code>dog</code>, već je u talasu sa cilja.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+<span class="t-kw">use</span> std::mem;
+
+<span class="t-com">/// Najmanje koraka od `start` do `goal`; `next[i]` su susedi čvora i.</span>
+<span class="t-kw">fn</span> steps(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], start: <span class="t-ty">usize</span>, goal: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">if</span> start == goal {
+        <span class="t-kw">return</span> <span class="t-ty">Some</span>(<span class="t-num">0</span>);
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![<span class="t-kw">false</span>; next.len()];
+    seen[start] = <span class="t-kw">true</span>;
+    seen[goal] = <span class="t-kw">true</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> front = <span class="t-ty">HashSet</span>::from([start]);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> back = <span class="t-ty">HashSet</span>::from([goal]);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> steps = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> !front.is_empty() &amp;&amp; !back.is_empty() {
+        <span class="t-kw">if</span> front.len() &gt; back.len() {
+            mem::swap(&amp;<span class="t-kw">mut</span> front, &amp;<span class="t-kw">mut</span> back); <span class="t-com">// širi se manji</span>
+        }
+        steps += <span class="t-num">1</span>;
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> layer = <span class="t-ty">HashSet</span>::new();
+        <span class="t-kw">for</span> &amp;u <span class="t-kw">in</span> &amp;front {
+            <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> &amp;next[u] {
+                <span class="t-kw">if</span> back.contains(&amp;v) {
+                    <span class="t-kw">return</span> <span class="t-ty">Some</span>(steps); <span class="t-com">// talasi su se dodirnuli</span>
+                }
+                <span class="t-kw">if</span> !seen[v] {
+                    seen[v] = <span class="t-kw">true</span>;
+                    layer.insert(v);
+                }
+            }
+        }
+        front = layer;
+    }
+    <span class="t-ty">None</span>
+}
+
+<span class="t-com">// Lanac 0 - 1 - 2 - 3 - 4, i ćorsokak 1 - 5.</span>
+<span class="t-kw">let</span> g = vec![vec![<span class="t-num">1</span>], vec![<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">5</span>], vec![<span class="t-num">1</span>, <span class="t-num">3</span>], vec![<span class="t-num">2</span>, <span class="t-num">4</span>], vec![<span class="t-num">3</span>], vec![<span class="t-num">1</span>]];
+assert_eq!(steps(&amp;g, <span class="t-num">0</span>, <span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert_eq!(steps(&amp;g, <span class="t-num">5</span>, <span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+<span class="t-kw">let</span> cut = vec![vec![<span class="t-num">1</span>], vec![<span class="t-num">0</span>], vec![]];
+assert_eq!(steps(&amp;cut, <span class="t-num">0</span>, <span class="t-num">2</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Talasi rastu u celim slojevima. Posle k krugova talas sa početka sadrži tačno čvorove na udaljenosti k₁ od početka, a talas sa cilja tačno čvorove na k₂ od cilja, gde je k₁ + k₂ = k, a manje udaljeni su već viđeni.</p>
+<p>Ako u krugu k + 1 neki sused pripada drugom talasu, put ima k + 1 korak. Kraćeg nema: na putu od najviše k koraka postojao bi čvor ili grana između dela bližeg početku od k₁ i dela bližeg cilju od k₂, pa bi se talasi dodirnuli u nekom ranijem krugu.</p>
+<p>Za ovo je bitno da se širi <b>ceo sloj</b> odjednom, i da se dodir proverava prema <b>poslednjem sloju</b> drugog talasa. Čvor iz ranijih slojeva drugog talasa ne može biti sused novog sloja, jer bi tada bio otkriven ranije.</p></div></section>
+<section><h3>Zašto se širi manji talas</h3><div><p>Posao jednog kruga je srazmeran broju čvorova u talasu koji se širi. Ako je jedan kraj „gust“ (mnogo suseda), a drugi redak, širenje uvek istog talasa bi platilo baš gustu stranu. Pravilo „manji ide“ samo nađe jeftiniju stranu, a ne košta ništa: <a href="mem-swap.html">mem::swap</a> zameni dva skupa u O(1).</p></div></section>
+<section><h3>Kad puta nema</h3><div><p>Kad jedan talas ostane bez novih čvorova, sve što se sa te strane može dostići je viđeno, a drugi talas nije dodirnut. Ako je cilj usamljen, njegov talas presahne posle prvog kruga, pa dvosmerna pretraga staje gotovo odmah, dok obična obilazi sve do čega se sa početka stiže. U zadatku <a href="../problems/leetcode_0127_word_ladder/index.html#dvosmerna">Word Ladder</a> je zbog toga razlika u merenju „puta nema“ najveća.</p></div></section>
+<section><h3>Svi najkraći putevi</h3><div><p>Za <a href="../problems/leetcode_0126_word_ladder_2/index.html#dvosmerna">Word Ladder II</a> se ne staje na prvom dodiru, nego se završi ceo krug, da bi se našle sve grane između talasa. Uz to se pamte grane, uvek u smeru od početka ka cilju, pa se na kraju putevi sastave obilaskom od početka.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Cilj nije jedan čvor</b>, nego uslov („bilo koje polje na ivici“). Tada se talas sa cilja ne može ni započeti, osim ako se svi ciljevi ne stave u njega.</li><li><b>Usmeren graf</b> traži da talas sa cilja ide unazad, po obrnutim granama, koje treba imati.</li><li><b>Grane sa cenom.</b> Postoji i dvosmerni Dajkstrin algoritam, ali je uslov za kraj složeniji od prvog dodira.</li><li><b>Mali graf.</b> Dva skupa i stalno pitanje „da li je u drugom talasu“ koštaju više nego obična pretraga koja obiđe nekoliko čvorova.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Ne stati usred kruga kad se traže svi putevi.</b> Prvi dodir je dovoljan za dužinu, ali ne i za spisak.</li><li><b>Smer grana.</b> Grana pronađena iz talasa sa cilja ima obrnut smer i mora se upisati okrenuta.</li><li><b>Brojanje.</b> Dužina puta je zbir krugova oba talasa, a ne broj krugova jednog.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="dajkstrin-algoritam.html">Dijkstra's algorithm</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="kante-po-obrascu.html">Pattern buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":8,"of":145,"prev":{"name":"Backward DP","href":"dp-unazad.html"},"next":{"name":"Binary representation","href":"binarni-zapis.html"}}]);</script>
+</body>
+</html>

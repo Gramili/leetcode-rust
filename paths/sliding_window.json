@@ -1,0 +1,20 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Sliding window",
+  "serbian": "Klizni prozor",
+  "summary": "Od dva pokazivača na uređenom nizu do najvećeg broja u svakom prozoru.",
+  "intro": "Svaka stanica pita isto: kada neki deo niza sme da se odbaci, a da se odgovor ne izgubi? Prvo se odbacuje po jedan broj sa kraja, zatim početak prozora, a na kraju i brojevi unutar njega.",
+  "steps": [
+    { "page": "concepts/dva-pokazivaca", "why": "Osnova cele putanje: dva indeksa umesto dve petlje. Obrati pažnju na odeljak „Zašto se rešenje ne preskoči“, jer se isto rezonovanje vraća na svakoj stanici." },
+    { "page": 167, "scene": "dva_pokazivaca", "why": "Najčistiji primer. Niz je uređen, pa jedno poređenje odbacuje broj zajedno sa svim njegovim parovima." },
+    { "page": 11, "scene": "dva_pokazivaca", "why": "Niz više nije uređen, a odbacivanje i dalje radi. Razlog za pomeranje sada moraš da nađeš u samom zadatku: voda ne može da poraste dok je niža linija u paru." },
+    { "page": "concepts/klizni-prozor", "why": "Oba pokazivača od sada idu u istom smeru, a između njih je deo niza koji se pamti. Pogledaj razliku između prozora stalne i promenljive dužine." },
+    { "page": 219, "scene": "prozor", "why": "Prvo prozor čija je širina zadata. Nema odluke kada se skraćuje: jedan broj uđe, jedan izađe. Vežbaš samo održavanje sadržaja." },
+    { "page": 209, "scene": "prozor", "why": "Širina se sada menja. Desni kraj širi prozor dok zbir nije dovoljan, a levi ga skraćuje dok jeste. Radi samo zato što su brojevi pozitivni." },
+    { "page": 3, "scene": "prozor_skup", "why": "Obrnut cilj: traži se najduži deo, a ne najkraći, pa se prozor skraćuje tek kad postane neispravan. Posle pogledaj i izabrano rešenje, gde levi kraj skače umesto da korača." },
+    { "page": 159, "scene": "prozor_tabela", "why": "Skup više nije dovoljan. Da bi se znalo kad je znak potpuno izašao, mora da se broji koliko ga puta ima u prozoru." },
+    { "page": 76, "scene": "prozor", "why": "Sve dosadašnje zajedno: brojači, promenljiva širina i najkraći deo. Novo je što jedan broj, ukupan manjak, zamenjuje proveru cele tabele u svakom koraku." },
+    { "page": "concepts/monotoni-red", "why": "Zbir i brojači se lako isprave kad broj izađe iz prozora. Najveći broj ne može, pa treba zapamtiti ko je sledeći." },
+    { "page": 239, "scene": "monotoni", "why": "Završna stanica. Odbacuju se i brojevi unutar prozora, čim je jasno da nikad neće biti odgovor. Izabrano rešenje na stranici je drugo, blokovi dužine k; uporedi ih u tabu „Uporedo“." }
+  ]
+}

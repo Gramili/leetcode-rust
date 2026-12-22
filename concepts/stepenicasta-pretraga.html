@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staircase search</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Staircase search</h1><p><b>Stepeničasta pretraga.</b> U tabeli čiji redovi i kolone rastu, kreni iz gornjeg desnog ugla. Svako poređenje odbaci ceo red ili celu kolonu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Tabela je uređena u dva pravca: svaki red raste sleva nadesno, a svaka kolona odozgo nadole. Traži se broj.</p>
+<p>Polje u gornjem desnom uglu je posebno. Ono je <b>najveće u svom redu</b> i <b>najmanje u svojoj koloni</b>. Zato poređenje sa njim uvek nešto odluči:</p>
+<ul><li>ako je veće od traženog, veće je i sve ispod njega, pa otpada cela kolona;</li><li>ako je manje, manje je i sve levo od njega, pa otpada ceo red;</li><li>ako je jednako, pretraga je gotova.</li></ul>
+<p>Posle odbacivanja ostaje manja tabela istog oblika, sa novim gornjim desnim uglom. Put kroz tabelu liči na stepenice koje silaze ulevo, i otuda ime.</p></div></section>
+<section><h3>Primer</h3><div><p>Traži se 14:</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c active"><b>11</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span><span class="c active"><b>12</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c active"><b>9</b></span><span class="c compare"><b>16</b></span></div></div><div class="step"><span>red 3</span><div class="cells"><span class="c "><b>10</b></span><span class="c "><b>13</b></span><span class="c found"><b>14</b></span><span class="c dim"><b>17</b></span></div></div></div>
+<p>Redom: 11 je manje, dole. 12 je manje, dole. 16 je veće, levo. 9 je manje, dole. Na 14 je kraj. Pet poređenja za šesnaest polja.</p>
+<pre><span class="t-kw">fn</span> search(table: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-com">// Koliko je kolona sleva još u igri.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> width = table.first().map_or(<span class="t-num">0</span>, <span class="t-ty">Vec</span>::len);
+    <span class="t-kw">for</span> row <span class="t-kw">in</span> table {
+        <span class="t-kw">while</span> width &gt; <span class="t-num">0</span> &amp;&amp; row[width - <span class="t-num">1</span>] &gt; target {
+            width -= <span class="t-num">1</span>; <span class="t-com">// kolona otpada</span>
+        }
+        <span class="t-kw">if</span> width &gt; <span class="t-num">0</span> &amp;&amp; row[width - <span class="t-num">1</span>] == target {
+            <span class="t-kw">return</span> <span class="t-kw">true</span>;
+        }
+        <span class="t-com">// red otpada: sledeći krug silazi za jedan</span>
+    }
+    <span class="t-kw">false</span>
+}
+
+<span class="t-kw">let</span> table = [
+    vec![<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">11</span>],
+    vec![<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">12</span>],
+    vec![<span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">9</span>, <span class="t-num">16</span>],
+    vec![<span class="t-num">10</span>, <span class="t-num">13</span>, <span class="t-num">14</span>, <span class="t-num">17</span>],
+];
+assert!(search(&amp;table, <span class="t-num">14</span>));
+assert!(!search(&amp;table, <span class="t-num">15</span>));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Stalno važi: ako broj postoji, nalazi se u delu koji nije odbačen. Na početku je to cela tabela. Svaki korak odbaci samo red ili kolonu za koje je upravo dokazano da ga nemaju. Kad ne ostane nijedna kolona ili nijedan red, broja nema.</p></div></section>
+<section><h3>Zašto baš taj ugao</h3><div><div class="scroll"><table><thead><tr><th>Ugao</th><th>U redu je</th><th>U koloni je</th><th>Da li odlučuje</th></tr></thead><tbody><tr><td>gornji levi</td><td>najmanji</td><td>najmanji</td><td>ne: traženi veći broj može i desno i dole</td></tr><tr><td>gornji desni</td><td>najveći</td><td>najmanji</td><td>da</td></tr><tr><td>donji levi</td><td>najmanji</td><td>najveći</td><td>da</td></tr><tr><td>donji desni</td><td>najveći</td><td>najveći</td><td>ne: manji broj može i levo i gore</td></tr></tbody></table></div>
+<p>Potreban je ugao u kom se dva pravca <b>razilaze</b>. Donji levi je jednako dobar kao gornji desni, samo se ide u ogledalu.</p></div></section>
+<section><h3>Cena</h3><div><p>Svaki korak ukloni jedan red ili jednu kolonu, pa ih ima najviše m + n. Vreme je O(m + n), a memorija O(1).</p>
+<p>Za tabelu u kojoj redovi i kolone samo rastu, bez drugih obećanja, to je za kvadratnu tabelu i najbolje moguće. Na sporednoj dijagonali može da stoji n brojeva koji jedan o drugom ne govore ništa, pa se svaki mora pogledati.</p></div></section>
+<section><h3>Kad postoji nešto bolje</h3><div><p>Ako uz to svaki red počinje većim brojem od kraja prethodnog, cela tabela je jedan uređen niz. Tada <a href="binarna-pretraga.html">binarna pretraga</a> završi za O(log(m · n)). Zadatak <a href="../problems/leetcode_0074_search_2d_matrix/index.html#stepenice">Search a 2D Matrix</a> je takav, pa su stepenice tamo tačne, ali nisu najbrže.</p>
+<p>Ako je jedna strana mnogo duža od druge, recimo 3 reda i milion kolona, binarna pretraga u svakom redu je brža: 3 · 20 koraka umesto milion.</p>
+<p>Obe granice se vide u zadatku <a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html#stepenice">Search a 2D Matrix II</a>, u kom se redovi zaista preklapaju. Na kvadratnoj tabeli stepenice su izabrane, a na izduženoj pobeđuje <a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html#binarna">binarna pretraga po kraćoj strani</a>. Scena <a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html#zadatak">Zadatak</a> slikom pokazuje zašto gornji levi ugao ne pomaže.</p></div></section>
+<section><h3>Ista ideja na drugim mestima</h3><div><p>Red i kolona ne moraju stvarno da postoje. Kad se u uređenom nizu traži par sa zadatim zbirom, zbirovi svih parova čine baš ovakvu tabelu: rastu i po prvom i po drugom članu. <a href="dva-pokazivaca.html">Dva pokazivača</a> sa krajeva niza su stepenice kroz nju.</p>
+<pre><span class="t-kw">fn</span> pair_with_sum(nums: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> right) = (<span class="t-num">0</span>, nums.len().checked_sub(<span class="t-num">1</span>)?);
+    <span class="t-kw">while</span> left &lt; right {
+        <span class="t-kw">match</span> (nums[left] + nums[right]).cmp(&amp;target) {
+            std::cmp::<span class="t-ty">Ordering</span>::<span class="t-ty">Less</span> =&gt; left += <span class="t-num">1</span>, <span class="t-com">// otpada red</span>
+            std::cmp::<span class="t-ty">Ordering</span>::<span class="t-ty">Greater</span> =&gt; right -= <span class="t-num">1</span>, <span class="t-com">// otpada kolona</span>
+            std::cmp::<span class="t-ty">Ordering</span>::<span class="t-ty">Equal</span> =&gt; <span class="t-kw">return</span> <span class="t-ty">Some</span>((nums[left], nums[right])),
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(pair_with_sum(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">11</span>], <span class="t-num">12</span>), <span class="t-ty">Some</span>((<span class="t-num">1</span>, <span class="t-num">11</span>)));
+assert_eq!(pair_with_sum(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">11</span>], <span class="t-num">10</span>), <span class="t-ty">None</span>);</pre>
+<p>Istim hodom se broji i koliko je polja manjih od zadatog broja: kad red otpada, svih <code>width</code> preostalih polja u njemu je manje.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Indeks kolone ispod nule.</b> Posle poslednje odbačene kolone indeks bi bio −1, a <code>usize</code> to ne može. Zato se pamti širina, a čita <code>width - 1</code>, i to tek pošto se proveri da širina nije nula.</li><li><b>Samo redovi su uređeni.</b> Ako kolone ne rastu, poređenje ne odbacuje kolonu, i postupak daje pogrešan odgovor bez ikakvog upozorenja.</li><li><b>Jednaki brojevi.</b> Ne smetaju kad se traži da li broj postoji. Kad se traži prvo pojavljivanje, treba paziti na koju se stranu ide pri jednakosti.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0074_search_2d_matrix/index.html">74. Search a 2D Matrix</a>: Da li je broj u tabeli čiji redovi, nalepljeni jedan na drugi, čine uređen niz?</li><li><a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html">240. Search a 2D Matrix II</a>: Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":125,"of":145,"prev":{"name":"Stack using a queue","href":"stek-preko-reda.html"},"next":{"name":"State machine DP","href":"dp-sa-stanjima.html"}}]);</script>
+</body>
+</html>

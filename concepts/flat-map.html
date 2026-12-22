@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flat_map</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">flat_map</h1><p>Svaki element pretvara u više njih, a sve dobijene grupe nadovezuje u jedan niz.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.flat_map" target="_blank" rel="noopener">Iterator::flat_map ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.flatten" target="_blank" rel="noopener">Iterator::flatten ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>map</code> od svakog elementa napravi tačno jedan. Kad od jednog treba da nastane više, ili nijedan, koristi se <code>flat_map</code>. Funkcija za svaki element vrati nešto kroz šta može da se prođe, a <code>flat_map</code> sve te grupe spoji jednu za drugom.</p>
+<div class="strip"><div class="step"><span>ulaz</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>grupe</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>10</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>20</b></span><span class="c "><b>3</b></span><span class="c "><b>30</b></span></div></div></div>
+<pre><span class="t-kw">let</span> out: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>].into_iter().flat_map(|x| [x, x * <span class="t-num">10</span>]).collect();
+assert_eq!(out, [<span class="t-num">1</span>, <span class="t-num">10</span>, <span class="t-num">2</span>, <span class="t-num">20</span>, <span class="t-num">3</span>, <span class="t-num">30</span>]);</pre>
+<p>Sa <code>map</code> bi rezultat bio niz nizova:</p>
+<pre><span class="t-kw">let</span> nested: <span class="t-ty">Vec</span>&lt;[<span class="t-ty">i32</span>; <span class="t-num">2</span>]&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>].into_iter().map(|x| [x, x * <span class="t-num">10</span>]).collect();
+assert_eq!(nested, [[<span class="t-num">1</span>, <span class="t-num">10</span>], [<span class="t-num">2</span>, <span class="t-num">20</span>], [<span class="t-num">3</span>, <span class="t-num">30</span>]]);</pre>
+<p><code>flat_map(f)</code> je isto što i <code>map(f).flatten()</code>.</p></div></section>
+<section><h3>Svaki sa svakim</h3><div><p>Najčešća upotreba su sve kombinacije iz dva spiska. To su dve ugnežđene petlje zapisane kao lanac:</p>
+<pre><span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">char</span>)&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>]
+    .into_iter()
+    .flat_map(|n| [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>].into_iter().map(<span class="t-kw">move</span> |c| (n, c)))
+    .collect();
+
+assert_eq!(pairs, [(<span class="t-num">1</span>, <span class="t-num">'a'</span>), (<span class="t-num">1</span>, <span class="t-num">'b'</span>), (<span class="t-num">2</span>, <span class="t-num">'a'</span>), (<span class="t-num">2</span>, <span class="t-num">'b'</span>)]);</pre>
+<p>Na isti način se u zadatku <a href="../problems/leetcode_0017_letter_combinations/index.html#red_po_red">Letter Combinations</a> svaka dosadašnja reč spaja sa svakim slovom sledećeg tastera.</p></div></section>
+<section><h3>Zašto move</h3><div><p>Unutrašnji <code>map</code> se ne izvršava odmah. On je opis posla koji će <code>flat_map</code> uraditi kasnije, kad je promenljiva <code>n</code> iz spoljašnje funkcije već nestala. <code>move</code> kaže: ponesi svoju kopiju. Bez toga kompajler prijavljuje grešku:</p>
+<pre><span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">char</span>)&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>]
+    .into_iter()
+    .flat_map(|n| [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>].into_iter().map(|c| (n, c))) <span class="t-com">// n je pozajmljen</span>
+    .collect();</pre>
+<p>Za brojeve i reference kopija ne košta ništa. Kod <code>String</code> bi <code>move</code> odneo sam tekst, pa se u praksi obično ide kroz <code>iter()</code>, gde je promenljiva referenca.</p></div></section>
+<section><h3>Nijedan, jedan ili više</h3><div><p>Grupa sme da bude i prazna. Takav element prosto nestane:</p>
+<pre><span class="t-kw">let</span> lines = [<span class="t-num">"3 5"</span>, <span class="t-num">""</span>, <span class="t-num">"8"</span>];
+<span class="t-kw">let</span> numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = lines
+    .iter()
+    .flat_map(|line| line.split_whitespace())
+    .flat_map(|word| word.parse())
+    .collect();
+
+assert_eq!(numbers, [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>]);</pre>
+<p>Drugi korak radi zato što i <code>Option</code> i <code>Result</code> mogu da se obiđu: uspeh je grupa od jednog elementa, a neuspeh prazna. Za to postoji i posebna metoda, <code>filter_map</code>, čije ime jasnije kaže nameru. Pazi: ovako se neispravni delovi <b>prećutno</b> preskaču.</p></div></section>
+<section><h3>flatten</h3><div><p>Ako su grupe već tu, <code>flat_map</code> nije potreban:</p>
+<pre><span class="t-kw">let</span> rows = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![], vec![<span class="t-num">3</span>]];
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = rows.into_iter().flatten().collect();
+assert_eq!(all, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Spljošti se samo jedan nivo. Za niz nizova nizova su potrebna dva poziva.</p></div></section>
+<section><h3>Brzina</h3><div><p><code>flat_map</code> ne pravi međurezultate: elementi teku jedan po jedan. Ali ukupan broj elemenata mu nije poznat unapred, jer zavisi od grupa. Zato <code>collect</code> ne može odmah da zauzme tačno potrebnu memoriju, pa se niz usput povećava. Ako je broj poznat, niz sa <a href="with-capacity.html">with_capacity</a> i obična petlja mogu da budu brži.</p></div></section>
+<section><h3>Kada ne koristiti</h3><div><p>Kad unutrašnji korak treba da prekine spoljašnji, ili kad posao ima više od dva nivoa, lanac postaje teži za čitanje od običnih petlji. Za nepoznat broj nivoa je prirodnija rekurzija, kao kod <a href="vracanje-unazad.html">vraćanja unazad</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0017_letter_combinations/index.html">17. Letter Combinations of a Phone Number</a>: Nabroj sve reči koje mogu da se otkucaju datim ciframa.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0100_same_tree/index.html">100. Same Tree</a>: Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.</li><li><a href="../problems/leetcode_0101_symmetric_tree/index.html">101. Symmetric Tree</a>: Proveri da li je binarno stablo simetrično oko svog korena.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chain.html">chain</a><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="pokretna-linija.html">Sweep line</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":31,"of":117,"prev":{"name":"fill","href":"fill.html"},"next":{"name":"fold","href":"fold.html"}}]);</script>
+</body>
+</html>

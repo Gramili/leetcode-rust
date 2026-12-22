@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix sums</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Prefix sums</h1><p><b>Prefiksni zbirovi.</b> Zbirovi od početka niza do svakog mesta. Zbir bilo kog dela je tada razlika dva broja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Neka je <code>P[k]</code> zbir prvih k brojeva. Zbir dela od mesta a do mesta b, bez samog b, dobija se jednim oduzimanjem, jer se zajednički početak poništi:</p>
+<div class="strip"><div class="step"><span>niz </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>5</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>P   </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>14</b></span><span class="c "><b>23</b></span></div></div></div>
+<p>Zbir brojeva 4, 1, 5 (mesta 2, 3 i 4) je <code>P[5] − P[2]</code>, dakle 14 − 4 = 10.</p>
+<pre><span class="t-kw">fn</span> prefix_sums(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sums = <span class="t-ty">Vec</span>::with_capacity(nums.len() + <span class="t-num">1</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+    sums.push(<span class="t-num">0</span>); <span class="t-com">// zbir nula brojeva</span>
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        sum += <span class="t-ty">i64</span>::from(x);
+        sums.push(sum);
+    }
+    sums
+}
+
+<span class="t-kw">let</span> sums = prefix_sums(&amp;[<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">9</span>]);
+assert_eq!(sums, [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">14</span>, <span class="t-num">23</span>]);
+assert_eq!(sums[<span class="t-num">5</span>] - sums[<span class="t-num">2</span>], <span class="t-num">10</span>); <span class="t-com">// 4 + 1 + 5</span>
+assert_eq!(sums[<span class="t-num">6</span>] - sums[<span class="t-num">0</span>], <span class="t-num">23</span>); <span class="t-com">// ceo niz</span></pre>
+<p>Priprema je O(n), a posle nje svako pitanje za zbir dela košta O(1), ma koliko deo bio dug.</p></div></section>
+<section><h3>Zašto nula na početku</h3><div><p>Zbirova ima za jedan više nego brojeva. Najlakše ih je zamisliti kao da stoje <b>između</b> brojeva: pre prvog, između prvog i drugog, i tako do mesta iza poslednjeg. Deo je tada ono što je između dve granice.</p>
+<p>Bez početne nule bi deo koji počinje na mestu 0 bio poseban slučaj, a to je najčešća greška u ovoj tehnici.</p></div></section>
+<section><h3>Pitanje o delu postaje pitanje o dva broja</h3><div><p>Pravi dobitak nije samo brzo sabiranje. Uslov za deo niza se pretvara u uslov za <b>par</b> brojeva, a parove znamo da tražimo.</p>
+<p><b>Najveći zbir dela</b> postaje najveća razlika između jednog zbira i nekog ranijeg. Za svaki kraj je dovoljan najmanji raniji zbir, i on se održava usput:</p>
+<pre><span class="t-kw">fn</span> max_sub_array(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> sum, <span class="t-kw">mut</span> lowest, <span class="t-kw">mut</span> best) = (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        sum += x;
+        best = best.max(sum - lowest);
+        lowest = lowest.min(sum);
+    }
+    best
+}
+
+assert_eq!(max_sub_array(&amp;[-<span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">3</span>, <span class="t-num">4</span>, -<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">5</span>, <span class="t-num">4</span>]), <span class="t-num">6</span>);</pre>
+<p>Niz <code>P</code> se ovde i ne pravi. To je rešenje izabrano u zadatku <a href="../problems/leetcode_0053_maximum_subarray/index.html#najmanji_pre">Maximum Subarray</a>, a srodno je <a href="kadaneov-algoritam.html">Kadaneovom algoritmu</a>.</p>
+<p><b>Broj delova sa zbirom tačno k</b> postaje <a href="trazenje-dopune.html">traženje dopune</a>: koliko je ranijih zbirova jednako <code>sum − k</code>? Raniji se broje u <a href="hashmap.html">mapi</a>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> count_with_sum(nums: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashMap</span>::from([(<span class="t-num">0</span>, <span class="t-num">1</span>)]); <span class="t-com">// zbir pre prvog broja</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> sum, <span class="t-kw">mut</span> count) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        sum += x;
+        count += seen.get(&amp;(sum - k)).copied().unwrap_or(<span class="t-num">0</span>);
+        *seen.entry(sum).or_insert(<span class="t-num">0</span>) += <span class="t-num">1</span>;
+    }
+    count
+}
+
+assert_eq!(count_with_sum(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], <span class="t-num">3</span>), <span class="t-num">2</span>); <span class="t-com">// [1, 2] i [3]</span>
+assert_eq!(count_with_sum(&amp;[<span class="t-num">1</span>, -<span class="t-num">1</span>, <span class="t-num">0</span>], <span class="t-num">0</span>), <span class="t-num">3</span>);</pre>
+<p><b>Deo čiji je zbir deljiv sa k</b> postaje pitanje da li su dva zbira dala isti ostatak.</p>
+<p>Kad su svi brojevi pozitivni, zbirovi rastu, pa se najbliži dovoljan kraj može naći i <a href="binarna-pretraga.html">binarnom pretragom</a>. Tako radi jedno od rešenja zadatka <a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html#prefiksi">Minimum Size Subarray Sum</a>. Čim se pojavi negativan broj, zbirovi više nisu uređeni i pretraga ne sme da se koristi.</p></div></section>
+<section><h3>Tabela umesto niza</h3><div><p>Isto radi i u dve dimenzije. <code>P[r][c]</code> je zbir pravougaonika od gornjeg levog ugla. Zbir bilo kog pravougaonika se dobija od četiri takva broja: oduzmu se gornji i levi višak, a ugao koji je oduzet dvaput se vrati.</p>
+<pre><span class="t-kw">let</span> m = [[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], [<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> p = [[<span class="t-num">0</span>; <span class="t-num">4</span>]; <span class="t-num">4</span>];
+<span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+        p[r + <span class="t-num">1</span>][c + <span class="t-num">1</span>] = m[r][c] + p[r][c + <span class="t-num">1</span>] + p[r + <span class="t-num">1</span>][c] - p[r][c];
+    }
+}
+
+<span class="t-com">// Donji desni kvadrat 2 × 2: 5 + 6 + 8 + 9.</span>
+assert_eq!(p[<span class="t-num">3</span>][<span class="t-num">3</span>] - p[<span class="t-num">1</span>][<span class="t-num">3</span>] - p[<span class="t-num">3</span>][<span class="t-num">1</span>] + p[<span class="t-num">1</span>][<span class="t-num">1</span>], <span class="t-num">28</span>);</pre></div></section>
+<section><h3>Obrnuto: niz razlika</h3><div><p>Ako se mnogo puta nekom delu niza dodaje isti broj, a čita se tek na kraju, radi se suprotno. Na početak dela se upiše +v, odmah iza kraja −v, i na kraju se naprave prefiksni zbirovi. Svaka izmena tako košta O(1), bez obzira na dužinu dela.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> change = [<span class="t-num">0</span>; <span class="t-num">6</span>];
+<span class="t-kw">for</span> (from, to, v) <span class="t-kw">in</span> [(<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">10</span>)] {
+    change[from] += v;
+    change[to] -= v; <span class="t-com">// mesto odmah iza dela</span>
+}
+<span class="t-kw">let</span> result: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = change
+    .iter()
+    .scan(<span class="t-num">0</span>, |sum, &amp;d| {
+        *sum += d;
+        <span class="t-ty">Some</span>(*sum)
+    })
+    .collect();
+assert_eq!(result[..<span class="t-num">5</span>], [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">12</span>, <span class="t-num">10</span>, <span class="t-num">10</span>]);</pre></div></section>
+<section><h3>Za šta sve važi</h3><div><p>Potrebno je da operacija može da se poništi. Zbir može, oduzimanjem. Isključivo ili (<code>^</code>) takođe, jer poništava samo sebe. Najveći broj ne može: iz najvećeg do mesta a i najvećeg do mesta b se ne vidi najveći između njih. Zato <a href="prefiksni-maksimumi.html">prefiksni maksimumi</a> odgovaraju samo na pitanja od početka niza.</p>
+<p>Proizvod je između: poništava se deljenjem, ali samo dok nema nule. Kad ne sme da se deli, račun se vodi sa oba kraja; vidi <a href="prefiksni-proizvodi.html">prefiksni proizvodi</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Niz se menja.</b> Promena jednog broja menja sve kasnije zbirove, dakle O(n). Tada se koristi Fenvikovo ili segmentno stablo.</li><li><b>Svi brojevi su pozitivni i traži se jedan deo.</b> <a href="klizni-prozor.html">Klizni prozor</a> često radi bez dodatne memorije.</li><li><b>Pitanje je samo jedno.</b> Običan zbir je dovoljan.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prekoračenje.</b> Zbir od početka može da bude mnogo veći od zbira traženog dela. Za duge nizove uzmi <code>i64</code>.</li><li><b>Redosled u petlji.</b> Prvo se koristi ono što je zapamćeno, pa se tek onda dodaje sadašnji zbir. Obrnuto bi brojalo i prazan deo.</li><li><b>Granice.</b> Dogovori se da deo ide od a do b <b>bez</b> b. Tada je razlika <code>P[b] − P[a]</code>, i nigde nema dodavanja jedinice.</li><li><b>Decimalni brojevi.</b> Oduzimanje dva velika, bliska zbira gubi tačnost.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0053_maximum_subarray/index.html">53. Maximum Subarray</a>: Nađi neprekidan deo niza sa najvećim zbirom.</li><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html">209. Minimum Size Subarray Sum</a>: Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="trazenje-dopune.html">Complement lookup</a><a class="tag" href="fold.html">fold</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="kadaneov-algoritam.html">Kadane's algorithm</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="prefiksni-proizvodi.html">Prefix products</a><a class="tag" href="scan.html">scan</a><a class="tag" href="klizni-prozor.html">Sliding window</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":97,"of":145,"prev":{"name":"Prefix products","href":"prefiksni-proizvodi.html"},"next":{"name":"Pruning","href":"odsecanje.html"}}]);</script>
+</body>
+</html>

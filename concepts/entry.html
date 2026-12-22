@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>entry</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">entry</h1><p>Jednom pretragom nađe mesto u mapi i dozvoli da se popuni ako je prazno ili izmeni ako nije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.entry" target="_blank" rel="noopener">HashMap::entry ↗</a><a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html" target="_blank" rel="noopener">Entry ↗</a><a href="https://doc.rust-lang.org/book/ch08-03-hash-maps.html#updating-a-value-based-on-the-old-value" target="_blank" rel="noopener">Izmena na osnovu stare vrednosti (knjiga) ↗</a></p></div></section>
+<section><h3>Problem koji rešava</h3><div><p>Čest posao sa <a href="hashmap.html">mapom</a> glasi: ako ključ postoji, promeni vrednost, a ako ne postoji, upiši početnu. Bez <code>entry</code> to su dve pretrage:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> count: <span class="t-ty">HashMap</span>&lt;&amp;<span class="t-ty">str</span>, <span class="t-ty">i32</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"foo"</span>, <span class="t-num">"bar"</span>, <span class="t-num">"foo"</span>] {
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(n) = count.get_mut(word) {
+        *n += <span class="t-num">1</span>;
+    } <span class="t-kw">else</span> {
+        count.insert(word, <span class="t-num">1</span>);   <span class="t-com">// heš se računa drugi put</span>
+    }
+}
+assert_eq!(count[<span class="t-num">"foo"</span>], <span class="t-num">2</span>);</pre>
+<p>Sa <code>entry</code> je jedan red i jedna pretraga:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"foo"</span>, <span class="t-num">"bar"</span>, <span class="t-num">"foo"</span>] {
+    *count.entry(word).or_insert(<span class="t-num">0</span>) += <span class="t-num">1</span>;
+}
+assert_eq!(count[<span class="t-num">"foo"</span>], <span class="t-num">2</span>);
+assert_eq!(count[<span class="t-num">"bar"</span>], <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Kako se čita</h3><div><p>Izraz ima tri dela:</p>
+<ol><li><code>count.entry(word)</code> nađe <b>mesto</b> za ključ, popunjeno ili prazno.</li><li><code>.or_insert(0)</code> popuni mesto nulom ako je prazno, i u oba slučaja vrati <code>&amp;mut</code> na vrednost.</li><li><code>*… += 1</code> kroz tu referencu menja broj u samoj mapi.</li></ol>
+<p>Zvezdica je obavezna, jer se povećava broj, a ne referenca.</p></div></section>
+<section><h3>Ostale metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Ako je prazno</th><th>Ako je popunjeno</th></tr></thead><tbody><tr><td><code>or_insert(v)</code></td><td>upiše <code>v</code></td><td>ništa</td></tr><tr><td><code>or_insert_with(|| …)</code></td><td>izračuna i upiše</td><td>ništa, i ne računa</td></tr><tr><td><code>or_default()</code></td><td>upiše podrazumevanu vrednost</td><td>ništa</td></tr><tr><td><code>and_modify(|v| …)</code></td><td>ništa</td><td>izmeni</td></tr></tbody></table></div>
+<p><code>or_insert_with</code> je za vrednosti koje je skupo napraviti. <code>or_default</code> je zgodan za spiskove:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> by_length: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">usize</span>, <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"kos"</span>, <span class="t-num">"lav"</span>, <span class="t-num">"orao"</span>] {
+    by_length.entry(word.len()).or_default().push(word);
+}
+assert_eq!(by_length[&amp;<span class="t-num">3</span>], [<span class="t-num">"kos"</span>, <span class="t-num">"lav"</span>]);
+assert_eq!(by_length[&amp;<span class="t-num">4</span>], [<span class="t-num">"orao"</span>]);</pre>
+<p><code>and_modify</code> i <code>or_insert</code> mogu da se spoje. Tada je početna vrednost odvojena od izmene:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> best = <span class="t-ty">HashMap</span>::from([(<span class="t-num">"ana"</span>, <span class="t-num">7</span>)]);
+<span class="t-kw">for</span> (name, points) <span class="t-kw">in</span> [(<span class="t-num">"ana"</span>, <span class="t-num">9</span>), (<span class="t-num">"iva"</span>, <span class="t-num">4</span>)] {
+    best.entry(name)
+        .and_modify(|old| *old = points.max(*old))
+        .or_insert(points);
+}
+assert_eq!(best[<span class="t-num">"ana"</span>], <span class="t-num">9</span>);
+assert_eq!(best[<span class="t-num">"iva"</span>], <span class="t-num">4</span>);</pre>
+<p>Više o podrazumevanim vrednostima je na stranici <a href="or-default.html">or_default</a>.</p></div></section>
+<section><h3>Redni broj za novu reč</h3><div><p>Pošto <code>or_insert</code> vraća vrednost koja <b>sada</b> stoji u mapi, može da se iskoristi za dodelu brojeva:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ids = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> coded = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"foo"</span>, <span class="t-num">"bar"</span>, <span class="t-num">"foo"</span>, <span class="t-num">"the"</span>] {
+    <span class="t-kw">let</span> next = ids.len();
+    coded.push(*ids.entry(word).or_insert(next));
+}
+assert_eq!(coded, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]);</pre>
+<p><code>next</code> mora da se izračuna ranije. Dok traje <code>ids.entry(…)</code>, mapa je pozajmljena za izmenu, pa <code>ids.len()</code> unutar istog izraza ne prolazi:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ids = <span class="t-ty">HashMap</span>::new();
+ids.entry(<span class="t-num">"foo"</span>).or_insert(ids.len()); <span class="t-com">// greška: mapa je već pozajmljena</span></pre>
+<p>Ovako se u zadatku 30 <a href="../problems/leetcode_0030_concatenation_substring/index.html#brojevi">reči prevode u brojeve</a>, samo što je sledeći broj dužina drugog niza, pa sukoba nema.</p></div></section>
+<section><h3>Ključ se predaje</h3><div><p><code>entry</code> uzima ključ u vlasništvo, jer će možda morati da ga upiše. Za <code>HashMap&lt;String, _&gt;</code> to znači da se za svaki upit pravi <code>String</code>, i kad je ključ već unutra. Ako je većina ključeva već u mapi, <code>get_mut</code> sa <code>&amp;str</code> je jeftiniji. Kad su ključevi pogledi, kao <code>&amp;str</code> ili <code>&amp;[u8]</code>, taj problem ne postoji.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Upit koji ne treba da upiše.</b> <code>entry(x).or_insert(0)</code> za nepoznat ključ ostavlja nulu u mapi. Za samo čitanje služi <code>get</code>.</li><li><b><code>or_insert(skupo())</code></b> računa vrednost uvek, i kad nije potrebna. Tada ide <code>or_insert_with</code>.</li><li><b>Isto postoji i za druge strukture:</b> <code>BTreeMap</code> ima <code>entry</code>, a <code>Option</code> ima <a href="get-or-insert-with.html">get_or_insert_with</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0133_clone_graph/index.html">133. Clone Graph</a>: Napravi duboku kopiju povezanog neusmerenog grafa.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0167_two_sum_sorted/index.html">167. Two Sum II - Input Array Is Sorted</a>: U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="get-or-insert-with.html">get_or_insert_with</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="into-values.html">into_values</a><a class="tag" href="or-default.html">or_default</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":25,"of":117,"prev":{"name":"Drop","href":"drop.html"},"next":{"name":"enum","href":"enum.html"}}]);</script>
+</body>
+</html>

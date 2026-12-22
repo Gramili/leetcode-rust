@@ -1,0 +1,26 @@
+{
+  "half": [
+    {"n": 5, "brute_force": 412.9, "row_widths": 498.5, "column_bounds": 376.4, "row_histograms": 420.4},
+    {"n": 10, "brute_force": 1440.9, "row_widths": 1606.1, "column_bounds": 1263.3, "row_histograms": 1173.4},
+    {"n": 20, "brute_force": 5341.6, "row_widths": 5315.0, "column_bounds": 4424.9, "row_histograms": 3772.9},
+    {"n": 50, "brute_force": 32993.2, "row_widths": 30910.7, "column_bounds": 26449.8, "row_histograms": 20294.0},
+    {"n": 100, "brute_force": 130951.3, "row_widths": 118141.3, "column_bounds": 103719.8, "row_histograms": 81498.2},
+    {"n": 200, "brute_force": 521123.4, "row_widths": 459770.8, "column_bounds": 411072.9, "row_histograms": 304269.8}
+  ],
+  "dense": [
+    {"n": 5, "brute_force": 411.3, "row_widths": 398.8, "column_bounds": 278.6, "row_histograms": 311.2},
+    {"n": 10, "brute_force": 3253.8, "row_widths": 1628.4, "column_bounds": 664.2, "row_histograms": 812.2},
+    {"n": 20, "brute_force": 26480.9, "row_widths": 8697.5, "column_bounds": 1988.4, "row_histograms": 2775.0},
+    {"n": 50, "brute_force": 315394.0, "row_widths": 95474.5, "column_bounds": 11296.0, "row_histograms": 16774.2},
+    {"n": 100, "brute_force": 1739373.9, "row_widths": 556763.4, "column_bounds": 41845.1, "row_histograms": 67118.6},
+    {"n": 200, "brute_force": null, "row_widths": 2934979.4, "column_bounds": 161530.4, "row_histograms": 271840.5}
+  ],
+  "full": [
+    {"n": 5, "brute_force": 414.9, "row_widths": 396.2, "column_bounds": 273.1, "row_histograms": 321.2},
+    {"n": 10, "brute_force": 3170.1, "row_widths": 1529.1, "column_bounds": 648.3, "row_histograms": 730.8},
+    {"n": 20, "brute_force": 34475.8, "row_widths": 8461.6, "column_bounds": 2043.8, "row_histograms": 2075.9},
+    {"n": 50, "brute_force": 1120686.5, "row_widths": 117528.4, "column_bounds": 10612.2, "row_histograms": 11676.5},
+    {"n": 100, "brute_force": 16264162.9, "row_widths": 895585.4, "column_bounds": 38523.7, "row_histograms": 43423.5},
+    {"n": 200, "brute_force": null, "row_widths": 7330681.1, "column_bounds": 147590.8, "row_histograms": 167101.1}
+  ]
+}

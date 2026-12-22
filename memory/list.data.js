@@ -1,0 +1,217 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_LIST = {
+ "title": "Memory",
+ "lead": "Stack i heap uživo: kratki Rust programi, red po red, sa vlasnicima, pozajmicama i oslobađanjem. I oni koji se ne prevode, sa slikom zašto.",
+ "store": "leetcode-memory",
+ "rows": [
+  {
+   "title": "Shared and exclusive borrows",
+   "summary": "Na šta pokazuju &s i &mut s, dokle važe, i dve greške koje sprečavaju viseći pokazivač.",
+   "page": "borrowing/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Box and linked nodes",
+   "summary": "Lanac čvorova na heap-u: ko koga drži, kako se skida čvor po čvor, i zašto bez Box-a tip nema veličinu.",
+   "page": "box_list/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": ""
+  },
+  {
+   "title": "Closures",
+   "summary": "Zatvorenje je mala struktura na stack-u. Šta pamti, ko je vlasnik toga, i zašto nekad treba move.",
+   "page": "closures/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Drop order",
+   "summary": "Kojim redom vrednosti nestaju: na kraju bloka, preko drop, i kad ih je preuzeo Vec.",
+   "page": "drop_order/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Option and enum size",
+   "summary": "Gde stoji oznaka varijante: zašto je Option<u64> dvaput veći od broja, a Option<Box<T>> isti kao Box.",
+   "page": "enum_size/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "for loop: v, &v and &mut v",
+   "summary": "Tri zapisa iste petlje: jedan samo gleda niz, drugi ga menja, a treći ga potroši.",
+   "page": "for_loop/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Lifetimes",
+   "summary": "Šta znači 'a u potpisu, i zašto pogled ne sme da nadživi vlasnika. Uz crtež stoji i traka trajanja.",
+   "page": "lifetimes/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Move, clone and copy",
+   "summary": "Šta se prepiše kod let b = a, kod clone i kod broja, i zašto premeštena vrednost više ne važi.",
+   "page": "moves/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Rc, cycles and Weak",
+   "summary": "Brojač vlasnika uživo: kada pada na nulu, zašto krug nikad ne padne, i kako to rešava slaba veza.",
+   "page": "rc_counts/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Recursion and stack overflow",
+   "summary": "Svaki poziv dobija svoj okvir. Kako se okviri ređaju i nestaju, i šta se desi kad za sledeći nema mesta.",
+   "page": "recursion/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "RefCell at runtime",
+   "summary": "Brojač pozajmica koji se menja dok program radi: dva čitaoca, jedan koji menja, i panika kad se pravilo prekrši.",
+   "page": "refcell_runtime/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Shared state between threads",
+   "summary": "Više niti i jedan zajednički broj: šta neka bude svoje, šta zajedničko, i ko kada čeka na bravu.",
+   "page": "shared_state/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Static memory",
+   "summary": "Treći prostor, pored stack-a i heap-a: tekst između navodnika i promenljive static, koji postoje od početka do kraja programa.",
+   "page": "static_memory/index.html",
+   "group": "Static",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "String, &str and bytes",
+   "summary": "Isečak kao adresa i dužina, zašto š zauzima dva bajta, i šta bi bilo da se tekst isprazni ispod isečka.",
+   "page": "string_slices/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": ""
+  },
+  {
+   "title": "Struct layout and padding",
+   "summary": "Gde stoji koje polje, odakle prazni bajtovi između njih, i zašto isti podaci zauzimaju 24, 16 ili 10 bajtova.",
+   "page": "struct_layout/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Thread functions",
+   "summary": "Svaka funkcija iz std::thread u svom tabu: šta radi, ko za to vreme čeka, i tri primera gde rade zajedno.",
+   "page": "thread_functions/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 15,
+   "best": ""
+  },
+  {
+   "title": "Threads and Arc",
+   "summary": "Svaka nit ima svoj stack, a heap je jedan za sve. Kako vrednost pređe u drugu nit, i kako je dele dve.",
+   "page": "threads/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Box<dyn Trait>",
+   "summary": "Pokazivač od dva dela: adresa podatka i adresa tabele metoda. Kako se nalazi prava funkcija kad tip nije poznat.",
+   "page": "trait_objects/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Vec growth and reallocation",
+   "summary": "Kako push seli pun niz na veće mesto, i zašto pogled na element ne sme da to dočeka.",
+   "page": "vec_growth/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": ""
+  },
+  {
+   "title": "Vec of Strings",
+   "summary": "Heap u dva nivoa: niz drži String-ove, a svaki od njih svoja slova. Šta se desi kad se jedan iznese.",
+   "page": "vec_of_strings/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  }
+ ],
+ "order": [
+  ""
+ ],
+ "count": "Programi",
+ "skip": [
+  "time",
+  "space",
+  "best"
+ ]
+};

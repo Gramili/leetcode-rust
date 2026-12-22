@@ -1,0 +1,10 @@
+{
+  "niz": [
+    {"n": 10, "indices": 17.6, "windows": 18.7, "stream": 12.3},
+    {"n": 100, "indices": 170.5, "windows": 132.7, "stream": 102.4},
+    {"n": 1000, "indices": 1671.9, "windows": 1274.2, "stream": 1013.1},
+    {"n": 10000, "indices": 16681.4, "windows": 12714.3, "stream": 9954.6},
+    {"n": 100000, "indices": 168103.1, "windows": 130130.9, "stream": 101005.8},
+    {"n": 1000000, "indices": 1679077.5, "windows": 1298434.9, "stream": 1009855.9}
+  ]
+}

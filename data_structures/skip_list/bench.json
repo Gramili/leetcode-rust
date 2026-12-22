@@ -1,0 +1,23 @@
+{
+  "trazenje": [
+    { "n": 100, "sorted_list": 106.7, "skip_list": 79.4, "std": 33.2 },
+    { "n": 1000, "sorted_list": 952.4, "skip_list": 125.2, "std": 52.2 },
+    { "n": 10000, "sorted_list": 18606.8, "skip_list": 207.7, "std": 70.8 },
+    { "n": 100000, "sorted_list": null, "skip_list": 505.6, "std": 106.6 },
+    { "n": 1000000, "sorted_list": null, "skip_list": 1170.3, "std": 171.1 }
+  ],
+  "dodavanje": [
+    { "n": 100, "sorted_list": 66.1, "skip_list": 118.3, "std": 49.7 },
+    { "n": 1000, "sorted_list": 485.5, "skip_list": 139.7, "std": 67.7 },
+    { "n": 10000, "sorted_list": 7524.5, "skip_list": 205.7, "std": 84.3 },
+    { "n": 100000, "sorted_list": null, "skip_list": 418.8, "std": 112.4 },
+    { "n": 1000000, "sorted_list": null, "skip_list": 650.8, "std": 142.7 }
+  ],
+  "uzlazno": [
+    { "n": 100, "sorted_list": 92.3, "skip_list": 63.4, "std": 28.6 },
+    { "n": 1000, "sorted_list": 809.0, "skip_list": 89.1, "std": 51.1 },
+    { "n": 10000, "sorted_list": 7997.9, "skip_list": 122.4, "std": 62.5 },
+    { "n": 100000, "sorted_list": null, "skip_list": 140.3, "std": 72.2 },
+    { "n": 1000000, "sorted_list": null, "skip_list": 146.9, "std": 82.8 }
+  ]
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Ranking</h1><p><b>Rangiranje.</b> Dodeljivanje mesta po vrednosti; ključno pitanje je šta dobijaju jednake vrednosti i prva posle njih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Rang je odgovor na pitanje „koji je ovo po veličini“. Potreban je za tabele sa rezultatima, za „tri najbolja u svakoj grupi“, za drugu najveću vrednost i za listanje strana.</p>
+<p>Dok su sve vrednosti različite, posao je samo <a href="sortiranje.html">sortiranje</a> i brojanje. Teškoća počinje kad su dve vrednosti jednake, jer tada postoje tri razumna odgovora, a baza ima funkciju za svaki.</p></div></section>
+<section><h3>Tri pravila</h3><div><p>Ocene od najveće: 400, 400, 385, 365, 365, 350.</p>
+<div class="strip"><div class="step"><span>ocena</span><div class="cells"><span class="c compare"><b>400</b></span><span class="c compare"><b>400</b></span><span class="c "><b>385</b></span><span class="c compare"><b>365</b></span><span class="c compare"><b>365</b></span><span class="c "><b>350</b></span></div></div><div class="step"><span>ROW_NUMBER</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>RANK</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c active"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c active"><b>6</b></span></div></div><div class="step"><span>DENSE_RANK</span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>4</b></span></div></div></div>
+<ul><li><code>ROW_NUMBER</code> broji <b>redove</b>. Jednake ocene dobijaju različite brojeve, i nije određeno koja će dobiti manji.</li><li><code>RANK</code> je broj <b>redova sa većom ocenom</b>, plus jedan. Jednaki dele mesto, a posle njih ostaje rupa, jer su zauzeli više mesta.</li><li><code>DENSE_RANK</code> je broj <b>različitih većih ocena</b>, plus jedan. Jednaki dele mesto, a rupe nema.</li></ul>
+<p>Tabela <code>Scores</code> sa tim ocenama, i sve tri u jednom upitu:</p>
+<pre>SELECT score,
+  ROW_NUMBER() OVER (ORDER BY score DESC) AS red,
+  RANK()       OVER (ORDER BY score DESC) AS mesto,
+  DENSE_RANK() OVER (ORDER BY score DESC) AS razred
+FROM Scores
+ORDER BY score DESC, red;
+-- 400 1 1 1
+-- 400 2 1 1
+-- 385 3 3 2
+-- 365 4 4 3
+-- 365 5 4 3
+-- 350 6 6 4</pre>
+<p>Razlika se vidi korak po korak u sceni <a href="../problems/leetcode_0178_rank_scores/index.html#zadatak">Zadatak</a> zadatka 178.</p></div></section>
+<section><h3>Kako izabrati</h3><div><p>Pitaj šta znači reč „treći“:</p>
+<div class="scroll"><table><thead><tr><th>pitanje</th><th>funkcija</th></tr></thead><tbody><tr><td>treće mesto na trci, posle dva prva nema drugog</td><td><code>RANK</code></td></tr><tr><td>treća <b>različita</b> vrednost, na primer treća najveća plata</td><td><code>DENSE_RANK</code></td></tr><tr><td>tačno tri reda, ko god bio jednak</td><td><code>ROW_NUMBER</code></td></tr></tbody></table></div>
+<p><code>ROW_NUMBER</code> služi i kad jednakost uopšte nije pitanje: da se iz svake grupe uzme jedan red ili da se redovima dodele brojevi bez praznina, kao u rešenju <a href="../problems/leetcode_0180_consecutive_numbers/index.html#ostrva">Ostrva</a>.</p></div></section>
+<section><h3>Kako se računa</h3><div><p>Kad su vrednosti uređene, dovoljno je uporediti svaku sa prethodnom. Za gusti rang brojač raste samo kad se vrednost promeni:</p>
+<div class="strip"><div class="step"><span>kreće se od 1</span><div class="cells"><span class="c active"><b>400</b><small>1</small></span><span class="c "><b>400</b></span><span class="c "><b>385</b></span><span class="c "><b>365</b></span><span class="c "><b>365</b></span><span class="c "><b>350</b></span></div></div><div class="step"><span>ista, brojač stoji</span><div class="cells"><span class="c compare"><b>400</b><small>1</small></span><span class="c active"><b>400</b><small>1</small></span><span class="c "><b>385</b></span><span class="c "><b>365</b></span><span class="c "><b>365</b></span><span class="c "><b>350</b></span></div></div><div class="step"><span>promena, +1</span><div class="cells"><span class="c dim"><b>400</b><small>1</small></span><span class="c compare"><b>400</b><small>1</small></span><span class="c active"><b>385</b><small>2</small></span><span class="c "><b>365</b></span><span class="c "><b>365</b></span><span class="c "><b>350</b></span></div></div></div>
+<p>To je tačno zato što u uređenom nizu jednake vrednosti stoje jedna do druge. Svaka promena je zato vrednost koje do tada nije bilo, i broj promena je broj različitih vrednosti. Vidi <a href="../problems/leetcode_0178_rank_scores/index.html#dense_rank">DENSE_RANK na delu</a>.</p></div></section>
+<section><h3>Po grupama</h3><div><p><code>PARTITION BY</code> pokreće brojanje iz početka za svaku grupu. Tabela <code>Employee</code> ima ime, odeljenje i platu: Ana (IT, 90), Bo (IT, 90), Ceca (IT, 70), Dule (HR, 60).</p>
+<pre>SELECT name, dept,
+  DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS razred
+FROM Employee
+ORDER BY dept, razred, name;
+-- Dule HR 1
+-- Ana IT 1
+-- Bo IT 1
+-- Ceca IT 2</pre>
+<p>Tako se rešava „prve tri plate u svakom odeljenju“, u zadatku <a href="../problems/leetcode_0185_department_top_three_salaries/index.html#rang">Department Top Three Salaries</a>, i „najveća plata po odeljenju“, u zadatku <a href="../problems/leetcode_0184_department_highest_salary/index.html#rang">Department Highest Salary</a>.</p></div></section>
+<section><h3>Bez prozorske funkcije</h3><div><p>Definicija gustog ranga može da se prepiše u <a href="podupit.html">podupit</a>: koliko ima različitih ocena koje nisu manje od ove?</p>
+<pre>SELECT s.score,
+  (SELECT COUNT(DISTINCT t.score)
+   FROM Scores AS t
+   WHERE t.score &gt;= s.score) AS razred
+FROM Scores AS s
+ORDER BY s.score DESC;
+-- 400 1
+-- 400 1
+-- 385 2
+-- 365 3
+-- 365 3
+-- 350 4</pre>
+<p>Radi u svakoj bazi, ali za svaki red ponovo prebrojava druge, pa je O(n²). <a href="prozorska-funkcija.html">Prozorska funkcija</a> jednom uredi redove, O(n log n), i prođe kroz njih jednom. Kad treba rang samo jedne vrednosti, podupit je ipak bolji: tada je to jedno brojanje.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Primer bez jednakih vrednosti ne otkriva ništa.</b> Sve tri funkcije tada daju isto. Ako su jednake samo najniže, <code>RANK</code> i <code>DENSE_RANK</code> se i dalje ne razlikuju. Probaj sa jednakima na vrhu.</li><li><b>Nestalan <code>ROW_NUMBER</code>.</b> Uz <code>ORDER BY score</code> jednaki redovi mogu pri svakom pokretanju da zamene mesta. Dodaj kolonu koja ih razdvaja: <code>ORDER BY score DESC, id</code>.</li><li><b>Rang u <code>WHERE</code>.</b> Prozor se računa posle <code>WHERE</code>, pa uslov nad rangom ide u spoljni upit.</li><li><b>Ime <code>rank</code>.</b> U MySQL-u 8 je rezervisana reč. Piši ga u obrnutim navodnicima ili izaberi drugo ime.</li><li><b><code>NULL</code> u koloni.</b> I on dobija rang. U SQLite-u i MySQL-u se računa kao manji od svega, a neke druge baze ga stavljaju na suprotan kraj. Vidi <a href="null-u-sql.html">NULL u SQL-u</a>.</li></ul></div></section>
+<section><h3>Kada rang ne treba</h3><div><p>Za „najveći“ je dovoljan <code>MAX</code>, a za „deset najvećih redova“ <code>ORDER BY ... LIMIT 10</code>: baza tada ne mora da dodeli mesto svim ostalima. Isto važi i u programu, gde se umesto punog sortiranja koristi <a href="izbor-k-tog-elementa.html">izbor k-tog elementa</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0176_second_highest_salary/index.html">176. Second Highest Salary</a>: Druga najveća različita plata, ili NULL kad je nema. Drugi red nije isto što i druga plata.</li><li><a href="../problems/leetcode_0177_nth_highest_salary/index.html">177. Nth Highest Salary</a>: N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.</li><li><a href="../problems/leetcode_0178_rank_scores/index.html">178. Rank Scores</a>: Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="susedni-redovi.html">Adjacent rows</a><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="podupit.html">Subquery</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":101,"of":145,"prev":{"name":"Radix sort","href":"radiks-sortiranje.html"},"next":{"name":"Read and write pointers","href":"citanje-i-pisanje.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gray code</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Gray code</h1><p><b>Grejov kod.</b> Redosled svih n-bitnih brojeva u kom se svaka dva susedna razlikuju u tačno jednom bitu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Obično brojanje ponekad menja mnogo bitova odjednom. Od 7 do 8, to jest od <code>0111</code> do <code>1000</code>, promene se sva četiri. Grejov kod je drugačiji redosled istih brojeva, u kom se u svakom koraku promeni <b>samo jedan</b> bit:</p>
+<div class="strip"><div class="step"><span>obično     </span><div class="cells"><span class="c "><b>000</b></span><span class="c "><b>001</b></span><span class="c "><b>010</b></span><span class="c "><b>011</b></span><span class="c "><b>100</b></span><span class="c "><b>101</b></span><span class="c "><b>110</b></span><span class="c "><b>111</b></span></div></div><div class="step"><span>Grejov kod </span><div class="cells"><span class="c "><b>000</b></span><span class="c "><b>001</b></span><span class="c "><b>011</b></span><span class="c "><b>010</b></span><span class="c "><b>110</b></span><span class="c "><b>111</b></span><span class="c "><b>101</b></span><span class="c "><b>100</b></span></div></div><div class="step"><span>bit koji se menja</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>2</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Svaki broj se pojavi tačno jednom. I poslednji se od prvog razlikuje u jednom bitu, pa niz može da se vrti u krug.</p>
+<p>Ime nosi po Frenku Greju, koji ga je patentirao sredinom prošlog veka.</p></div></section>
+<section><h3>Čemu služi</h3><div><ul><li><b>Merenje položaja.</b> Zamisli točak sa trakama koje čitač vidi kao bitove. Na granici dva polja neka traka se pročita kao staro, a neka kao novo stanje. Kod običnog brojanja tako može da ispadne potpuno pogrešan broj. Kod Grejovog se menja samo jedna traka, pa je pročitano ili staro ili novo polje, i ništa treće.</li><li><b>Nabrajanje podskupova.</b> Broj je <a href="podskupovi.html">podskup</a> zapisan kao <a href="bitmaska.html">bitmaska</a>. Dva susedna podskupa se razlikuju u jednom elementu, pa se zbir ili neka druga osobina samo popravi, umesto da se računa iznova.</li><li><b>Zagonetke.</b> Hanojske kule i mehanička zagonetka sa prstenovima rešavaju se baš ovim redosledom.</li></ul></div></section>
+<section><h3>Formula</h3><div><p>Broj na mestu <code>i</code> dobija se jednom operacijom:</p>
+<pre><span class="t-kw">fn</span> gray(i: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    i ^ (i &gt;&gt; <span class="t-num">1</span>)
+}
+
+<span class="t-kw">let</span> codes: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">8</span>).map(gray).collect();
+assert_eq!(codes, [0b000, 0b001, 0b011, 0b010, 0b110, 0b111, 0b101, 0b100]);</pre>
+<p>Bit rezultata je 1 tamo gde se u broju <code>i</code> dva susedna bita razlikuju. Drugim rečima, Grejov kod pamti <b>promene</b> između bitova, a ne same bitove.</p>
+<div class="strip"><div class="step"><span>i = 5     </span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>i &gt;&gt; 1    </span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>1</b></span><span class="c active"><b>0</b></span></div></div><div class="step"><span>XOR       </span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div></div></div></section>
+<section><h3>Zašto se menja samo jedan bit</h3><div><p>Kad se na <code>i</code> doda jedan, promeni se grupa bitova na kraju: nula postane jedinica, a sve jedinice iza nje postanu nule.</p>
+<div class="strip"><div class="step"><span>i = 11      </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>i + 1 = 12  </span><div class="cells"><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>0</b></span></div></div></div>
+<p>Promenjeni su svi bitovi od nekog mesta do kraja. Formula gleda <b>parove suseda</b>. Ako su se promenila oba člana para, odnos im je ostao isti: jednaki su i dalje jednaki, a različiti i dalje različiti. Odnos se menja samo na ivici grupe, gde se jedan član promenio, a viši od njega nije. Ivica je jedna, pa se i bit rezultata menja samo jedan.</p>
+<p>Na desnom kraju druge ivice nema, jer najniži bit pripada samo jednom paru, onom sa bitom iznad sebe.</p>
+<p>Koji se bit menja, zna se unapred. Ivica je na mestu najniže jedinice broja <code>i + 1</code>, a to je broj nula na njegovom kraju:</p>
+<pre><span class="t-kw">let</span> gray = |i: <span class="t-ty">u32</span>| i ^ (i &gt;&gt; <span class="t-num">1</span>);
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">1</span>..1000_u32 {
+    <span class="t-kw">let</span> changed = gray(i - <span class="t-num">1</span>) ^ gray(i);
+    assert_eq!(changed, <span class="t-num">1</span> &lt;&lt; i.trailing_zeros());
+}</pre></div></section>
+<section><h3>Ogledalo</h3><div><p>Isti niz može da se napravi i <a href="udvostrucavanje.html">udvostručavanjem</a>. Uzmi niz za n − 1 bitova, dopiši ga još jednom <b>unazad</b>, i drugoj polovini dodaj nov bit:</p>
+<div class="strip"><div class="step"><span>jedan bit </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>unazad, uz novi bit</span><div class="cells"><span class="c "><b>00</b></span><span class="c "><b>01</b></span><span class="c found"><b>11</b></span><span class="c found"><b>10</b></span></div></div><div class="step"><span>opet </span><div class="cells"><span class="c "><b>000</b></span><span class="c "><b>001</b></span><span class="c "><b>011</b></span><span class="c "><b>010</b></span><span class="c found"><b>110</b></span><span class="c found"><b>111</b></span><span class="c found"><b>101</b></span><span class="c found"><b>100</b></span></div></div></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> codes = vec![0_u32];
+<span class="t-kw">for</span> bit <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> (<span class="t-num">0</span>..codes.len()).rev() {
+        codes.push(codes[i] | <span class="t-num">1</span> &lt;&lt; bit);
+    }
+}
+assert_eq!(codes, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">5</span>, <span class="t-num">4</span>]);</pre>
+<p>Unutar svake polovine se menja jedan bit, jer je to važilo i ranije. Na spoju stoje isti brojevi, koji se razlikuju samo u novom bitu. Zato se ovaj kod zove i <b>odraženi</b> (na engleskom <i>reflected</i>).</p></div></section>
+<section><h3>Nazad na redni broj</h3><div><p>Formula može da se obrne. Najviši bit je isti u oba zapisa, a svaki sledeći se dobija iz prethodnog:</p>
+<pre><span class="t-kw">fn</span> index_of(code: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> i = code;
+    <span class="t-com">// Svaki krug udvostruči broj bitova koji su već sabrani.</span>
+    <span class="t-kw">for</span> shift <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">16</span>] {
+        i ^= i &gt;&gt; shift;
+    }
+    i
+}
+
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..5000_u32 {
+    assert_eq!(index_of(i ^ (i &gt;&gt; <span class="t-num">1</span>)), i);
+}</pre>
+<p>Svaki bit rednog broja je XOR svih bitova koda od najvišeg do tog mesta. To su <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>, samo sa XOR umesto sabiranja.</p></div></section>
+<section><h3>Nabrajanje podskupova, primer</h3><div><p>Zbirovi svih podskupova, sa po jednim sabiranjem ili oduzimanjem za svaki:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> mask, <span class="t-kw">mut</span> sum, <span class="t-kw">mut</span> sums) = (0_u32, <span class="t-num">0</span>, vec![<span class="t-num">0</span>]);
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">1</span>..1_u32 &lt;&lt; nums.len() {
+    <span class="t-kw">let</span> bit = i.trailing_zeros();
+    mask ^= <span class="t-num">1</span> &lt;&lt; bit;
+    <span class="t-kw">let</span> x = nums[bit <span class="t-kw">as</span> <span class="t-ty">usize</span>];
+    <span class="t-com">// Element je upravo ušao ili upravo izašao.</span>
+    sum += <span class="t-kw">if</span> mask &gt;&gt; bit &amp; <span class="t-num">1</span> == <span class="t-num">1</span> { x } <span class="t-kw">else</span> { -x };
+    sums.push(sum);
+}
+assert_eq!(sums, [<span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">14</span>, <span class="t-num">9</span>, <span class="t-num">11</span>, <span class="t-num">16</span>, <span class="t-num">7</span>, <span class="t-num">2</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Ispravnih redosleda ima više.</b> Ovaj je najpoznatiji, ali nije jedini. Za dva bita je, na primer, i <code>00, 10, 11, 01</code> ispravan. Provera zato treba da ispituje pravila, a ne određen spisak.</li><li><b>Vrednosti ne rastu.</b> Dva susedna broja u Grejovom kodu ne moraju da budu blizu po veličini: u nizu iznad iza 2 dolazi 6.</li><li><b>Sa kodom se ne računa.</b> Da bi se dva položaja sabrala ili uporedila, prvo treba vratiti redni broj.</li><li><b>Prioritet operacija.</b> <code>i ^ i &gt;&gt; 1</code> u Rustu znači isto što i <code>i ^ (i &gt;&gt; 1)</code>, ali je sa zagradom jasnije.</li></ul></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>Zadatak <a href="../problems/leetcode_0089_gray_code/index.html">Gray Code</a> prikazuje četiri puta do istog niza: <a href="../problems/leetcode_0089_gray_code/index.html#pohlepno">pohlepni izbor</a>, <a href="../problems/leetcode_0089_gray_code/index.html#ogledalo">ogledalo</a>, <a href="../problems/leetcode_0089_gray_code/index.html#jedan_bit">jedan bit po koraku</a> i <a href="../problems/leetcode_0089_gray_code/index.html#formula">formulu</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="simetrija.html">Symmetry</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":21,"of":50,"prev":{"name":"Graph","href":"graf.html"},"next":{"name":"Grid traversal","href":"kretanje-po-mrezi.html"}}]);</script>
+</body>
+</html>

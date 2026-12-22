@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option::replace</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Option::replace</h1><p>Upiše novu vrednost u Option, a vrati onu koja je tu bila.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.replace" target="_blank" rel="noopener">Option::replace ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.insert" target="_blank" rel="noopener">Option::insert ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>slot.replace(x)</code> radi dve stvari u jednom potezu: u <code>slot</code> upiše <code>Some(x)</code>, a vrati ono što je u njemu bilo. Ako je bio prazan, vrati <code>None</code>.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> slot = <span class="t-ty">None</span>;
+assert_eq!(slot.replace(<span class="t-num">1</span>), <span class="t-ty">None</span>); <span class="t-com">// pre toga nije bilo ničega</span>
+assert_eq!(slot.replace(<span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// izašla je stara vrednost</span>
+assert_eq!(slot, <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// a ostala je nova</span></pre></div></section>
+<section><h3>Čemu služi</h3><div><p>Najčešće kad se elementi redom porede sa <b>prethodnim</b>. Bez ove metode postoje tri koraka, i njihov redosled je lako pobrkati: pročitaj prethodni, uporedi, upiši novi. Ovako je to jedan izraz:</p>
+<pre><span class="t-kw">fn</span> grows(values: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> previous = <span class="t-ty">None</span>;
+    values.iter().all(|&amp;x| previous.replace(x).is_none_or(|p| p &lt; x))
+}
+
+assert!(grows(&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]));
+assert!(!grows(&amp;[<span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">4</span>]));
+assert!(!grows(&amp;[<span class="t-num">3</span>, <span class="t-num">3</span>])); <span class="t-com">// strogo</span>
+assert!(grows(&amp;[<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>])); <span class="t-com">// prvi nema prethodnika, pa je uvek u redu</span></pre>
+<p>Za niz bi bio kraći <a href="windows.html">windows</a>. Kod stabla niza nema, pa prethodni mora negde da se pamti. Tako se proverava stablo pretrage u zadatku <a href="../problems/leetcode_0098_validate_bst/index.html#prethodni">98</a>, a u zadatku <a href="../problems/leetcode_0099_recover_bst/index.html#padovi">99</a> se umesto vrednosti pamti ceo čvor.</p></div></section>
+<section><h3>Zašto Option, a ne neki vrlo mali broj</h3><div><p>Uobičajena prečica je <code>let mut previous = i32::MIN</code>. Ona pogreši čim u podacima stoji baš taj broj. <code>None</code> nije nijedan broj, pa ne može da se pobrka sa podatkom.</p></div></section>
+<section><h3>Rođaci</h3><div><div class="scroll"><table><thead><tr><th>Poziv</th><th>U mestu ostaje</th><th>Vraća</th></tr></thead><tbody><tr><td><code>slot.replace(x)</code></td><td><code>Some(x)</code></td><td>staru vrednost</td></tr><tr><td><code>slot.take()</code></td><td><code>None</code></td><td>staru vrednost</td></tr><tr><td><code>slot.insert(x)</code></td><td><code>Some(x)</code></td><td>referencu na novu</td></tr><tr><td><code>std::mem::replace(&amp;mut slot, y)</code></td><td><code>y</code>, bilo koji <code>Option</code></td><td>staru vrednost</td></tr></tbody></table></div>
+<p>Vidi <a href="take.html">take</a> i <a href="mem-replace.html">mem::replace</a>. Ako stara vrednost nije potrebna, dovoljno je <code>slot = Some(x)</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Vrednost se menja i kad poređenje ne uspe.</b> Upis je već obavljen pre nego što se rezultat pogleda. Kad stara vrednost treba da ostane, prvo uporedi, pa upiši.</li><li><b>Isto ime, drugi posao.</b> <code>str::replace</code> zamenjuje delove teksta, a <code>RefCell::replace</code> sadržaj ćelije. Koji se poziva, zavisi od tipa ispred tačke.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="is-some-and-i-is-none-or.html">is_some_and and is_none_or</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="option-insert.html">Option::insert</a><a class="tag" href="take.html">take</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":64,"of":117,"prev":{"name":"Option::insert","href":"option-insert.html"},"next":{"name":"or_default","href":"or-default.html"}}]);</script>
+</body>
+</html>

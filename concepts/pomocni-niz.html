@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auxiliary array</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Auxiliary array</h1><p><b>Pomoćni niz.</b> Rezultat ili deo ulaza se prepiše u drugi niz, da se ništa ne pregazi i da svaki element može da se nađe po mestu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Pomoćni niz je dodatni <code>Vec</code> koji živi samo dok traje postupak. Uvodi se iz dva razloga, i korisno ih je razlikovati:</p>
+<ol><li><b>Da se ništa ne pregazi.</b> Ulaz se preuređuje, a mesto na koje element treba da dođe je zauzeto.</li><li><b>Da se podaci vide drugačije.</b> Ulaz je lista, tok ili stablo, a treba pristup po mestu: „treći od kraja“, „prvi i poslednji“.</li></ol>
+<p>U oba slučaja se plaća isto: O(n) memorije i bar jedno kopiranje. Zauzvrat kod bude kratak i lako se proverava. Zato je to dobro prvo rešenje, i dobar uzor za testove složenijeg.</p></div></section>
+<section><h3>Zašto ulaz ne sme da se prepisuje odmah</h3><div><p>Svaki broj treba pomeriti za dva mesta udesno, ukrug. Pogledaj šta se desi kad se piše pravo u isti niz:</p>
+<div class="strip"><div class="step"><span>pre                         </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>1 upisan na mesto 2         </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>sa mesta 2 se čita 1, a ne 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>1</b></span><span class="c "><b>4</b></span><span class="c active"><b>1</b></span></div></div></div>
+<p>Trojka je nestala pre nego što je stigla na red. Sa drugim nizom problema nema, jer se iz ulaza samo čita:</p>
+<pre><span class="t-kw">fn</span> rotate(numbers: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> n = numbers.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> numbers.iter().enumerate() {
+        <span class="t-com">// Mesto se računa iz mesta, a ulaz ostaje netaknut.</span>
+        result[(i + k) % n] = x;
+    }
+    numbers.copy_from_slice(&amp;result);
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+rotate(&amp;<span class="t-kw">mut</span> numbers, <span class="t-num">2</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Dovoljno je proveriti dve stvari, i nijedna ne zavisi od redosleda upisa:</p>
+<ul><li>svako mesto rezultata dobije vrednost <b>tačno jednom</b>, pa nema ni rupa ni dvostrukih upisa;</li><li>vrednost se uvek čita iz <b>prvobitnog</b> ulaza.</li></ul>
+<p>Kod <a href="izmena-u-mestu.html">izmene u mestu</a> drugi uslov ne važi sam od sebe. Tamo mora da se dokaže da je svaki element pročitan pre nego što je pregažen, i odatle dolazi većina grešaka.</p></div></section>
+<section><h3>Sačuvaj samo ono što smeta</h3><div><p>Ceo drugi niz često nije potreban. Pitanje glasi: <b>koje vrednosti bi bile pregažene pre čitanja?</b> Kod pomeranja za k to je samo poslednjih k:</p>
+<pre><span class="t-kw">fn</span> rotate(numbers: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> n = numbers.len();
+    <span class="t-kw">let</span> tail = numbers[n - k..].to_vec(); <span class="t-com">// jedino što bi se izgubilo</span>
+    numbers.copy_within(..n - k, k);
+    numbers[..k].copy_from_slice(&amp;tail);
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+rotate(&amp;<span class="t-kw">mut</span> numbers, <span class="t-num">2</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<div class="strip"><div class="step"><span>ulaz                </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>rep sačuvan         </span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>ostali pomereni za 2</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>rep vraćen          </span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>U zadatku <a href="../problems/leetcode_0189_rotate_array/index.html#rep">Rotate Array</a> to je prvo rešenje, i poredi se sa tri koja ne čuvaju ništa osim jednog broja.</p>
+<p>Krajnji oblik iste ideje je jedna jedina sačuvana vrednost, „u ruci“. Tako nastaje <a href="ciklicna-zamena.html">ciklična zamena</a>: <a href="../problems/leetcode_0189_rotate_array/index.html#krugovi">krugovi</a> rade isto pomeranje bez pomoćnog niza.</p>
+<p>Isti princip koristi i spajanje dva uređena dela: u stranu ide samo jedan deo, jer se drugi ne gazi. Vidi <a href="sortiranje-spajanjem.html">Sortiranje spajanjem</a>.</p></div></section>
+<section><h3>Delovi nejednake dužine</h3><div><p>Kad se premeštaju reči, a ne pojedinačni elementi, mesta se ne računaju lako: svaka reč ima drugu dužinu. U drugi niz se tada prosto dopisuje, redom kojim treba da bude:</p>
+<pre><span class="t-kw">fn</span> reverse_words(text: &amp;[<span class="t-ty">char</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">char</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::with_capacity(text.len());
+    <span class="t-kw">for</span> word <span class="t-kw">in</span> text.rsplit(|&amp;c| c == <span class="t-num">' '</span>) {
+        <span class="t-kw">if</span> !result.is_empty() {
+            result.push(<span class="t-num">' '</span>);
+        }
+        result.extend_from_slice(word);
+    }
+    result
+}
+
+<span class="t-kw">let</span> text: <span class="t-ty">Vec</span>&lt;<span class="t-ty">char</span>&gt; = <span class="t-num">"to nije kraj"</span>.chars().collect();
+assert_eq!(<span class="t-ty">String</span>::from_iter(reverse_words(&amp;text)), <span class="t-num">"kraj nije to"</span>);</pre>
+<p>Zadatak <a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html#drugi_niz">Reverse Words in a String II</a> to zabranjuje, i pokazuje kako se isto postiže <a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html#dva_obrtanja">sa dva obrtanja</a> u samom nizu.</p></div></section>
+<section><h3>Lista prepisana u niz</h3><div><p>Povezana lista nema pristup po mestu i ne može unazad. Niz ume oboje, pa se vrednosti prvo prepišu:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    value: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> is_palindrome(<span class="t-kw">mut</span> list: <span class="t-ty">Option</span>&lt;&amp;<span class="t-ty">Node</span>&gt;) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> values = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = list {
+        values.push(node.value);
+        list = node.next.as_deref();
+    }
+    <span class="t-com">// U nizu je poređenje sa oba kraja jedan red.</span>
+    values.iter().eq(values.iter().rev())
+}
+
+<span class="t-kw">let</span> tail = <span class="t-ty">Node</span> { value: <span class="t-num">1</span>, next: <span class="t-ty">None</span> };
+<span class="t-kw">let</span> middle = <span class="t-ty">Node</span> { value: <span class="t-num">2</span>, next: <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(tail)) };
+<span class="t-kw">let</span> head = <span class="t-ty">Node</span> { value: <span class="t-num">1</span>, next: <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(middle)) };
+assert!(is_palindrome(<span class="t-ty">Some</span>(&amp;head)));
+assert!(!is_palindrome(head.next.as_deref()));</pre>
+<p>Tako radi po jedno rešenje u tri zadatka sa listama:</p>
+<ul><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html#sakupi">Remove Linked List Elements</a>: zadrže se vrednosti koje ostaju, pa se napravi nova lista;</li><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html#niz">Reverse Linked List</a>: vrednosti u niz, pa se u iste čvorove upišu obrnutim redom;</li><li><a href="../problems/leetcode_0234_palindrome_linked_list/index.html#niz">Palindrome Linked List</a>: poređenje sa oba kraja.</li></ul>
+<p>Kod takvih rešenja memoriju ne troši samo niz. Ako se na kraju pravi nova lista, i svaki njen čvor se zauzima posebno, a to je obično skuplje od samog niza.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme ostaje O(n): jedan prolaz da se popuni, najviše još jedan da se vrati. Memorija je O(n), ili O(k) kad se čuva samo deo.</p>
+<p>U praksi cena zavisi od veličine. Za kratak niz glavni trošak je samo traženje memorije, a ne kopiranje. Za veoma dugačak se plaća i to što sistem nove stranice memorije daje tek pri prvom upisu. Kopiranje celih delova, sa <code>copy_from_slice</code>, brže je od upisa element po element, jer ide kao jedan blok.</p></div></section>
+<section><h3>Kada ga ne koristiti</h3><div><ul><li>Kad zadatak ili okruženje traži O(1) dodatne memorije.</li><li>Kad se isto radi u petlji mnogo puta. Tada niz zauzmi jednom, pre petlje, i svaki put ga samo isprazni sa <code>clear</code>, koji zadržava kapacitet.</li><li>Kad redosled ne mora da se menja, nego samo da se čita drugačije. Za to su dovoljni <code>rev</code>, <code>chain</code> ili računanje mesta.</li></ul>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> (front, back) = numbers.split_at(<span class="t-num">3</span>);
+<span class="t-com">// Ukrug od četvrtog, bez ijednog kopiranja.</span>
+<span class="t-kw">let</span> seen: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = back.iter().chain(front).copied().collect();
+assert_eq!(seen, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljeno prepisivanje nazad.</b> Rezultat ostane u pomoćnom nizu, a ulaz nepromenjen. Kad funkcija menja <code>&amp;mut</code>, to je lako prevideti.</li><li><b>Različite dužine.</b> <code>copy_from_slice</code> prekida program ako isečci nisu iste dužine. Kad rezultat sme da bude kraći, koristi <code>clear</code> i <code>extend_from_slice</code>.</li><li><b>Obrnuto preslikavanje.</b> <code>result[(i + k) % n] = x[i]</code> pomera udesno, a <code>result[i] = x[(i + k) % n]</code> ulevo. Oba popune sva mesta, pa greška ne prekida program, nego samo daje pogrešan redosled.</li><li><b>Kopija umesto pogleda.</b> Ako pomoćni niz samo treba da se pročita jednom, od početka do kraja, verovatno nije ni potreban: dovoljan je iterator.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html">186. Reverse Words in a String II</a>: Obrni redosled reči u nizu znakova, bez drugog niza.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html">206. Reverse Linked List</a>: Obrni povezanu listu i vrati njen novi početak.</li><li><a href="../problems/leetcode_0234_palindrome_linked_list/index.html">234. Palindrome Linked List</a>: Da li se povezana lista isto čita od početka i od kraja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="copy-from-slice.html">copy_from_slice</a><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="obrtanje-povezane-liste.html">Reversing a linked list</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":4,"of":145,"prev":{"name":"Appending to a list tail","href":"dodavanje-na-kraj-liste.html"},"next":{"name":"awk","href":"awk.html"}}]);</script>
+</body>
+</html>

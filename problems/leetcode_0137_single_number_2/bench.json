@@ -1,0 +1,20 @@
+{
+  "shuffled": [
+    {"n": 4, "hash_map": 144.4, "sorting": 27.1, "bit_count": 128.7, "two_bits": 14.0},
+    {"n": 10, "hash_map": 282.1, "sorting": 99.2, "bit_count": 179.2, "two_bits": 22.6},
+    {"n": 100, "hash_map": 2379.2, "sorting": 1018.0, "bit_count": 645.1, "two_bits": 180.3},
+    {"n": 1000, "hash_map": 22952.6, "sorting": 13430.7, "bit_count": 4881.2, "two_bits": 1803.1},
+    {"n": 3001, "hash_map": 69207.4, "sorting": 45073.4, "bit_count": 14061.2, "two_bits": 5418.7},
+    {"n": 10000, "hash_map": 235159.6, "sorting": 167645.8, "bit_count": 51778.5, "two_bits": 18014.5},
+    {"n": 30001, "hash_map": 730154.8, "sorting": 551177.8, "bit_count": 155843.1, "two_bits": 53764.2}
+  ],
+  "adjacent": [
+    {"n": 4, "hash_map": 148.8, "sorting": 23.1, "bit_count": 128.8, "two_bits": 14.1},
+    {"n": 10, "hash_map": 270.7, "sorting": 57.0, "bit_count": 179.4, "two_bits": 22.7},
+    {"n": 100, "hash_map": 2060.7, "sorting": 989.6, "bit_count": 645.6, "two_bits": 180.6},
+    {"n": 1000, "hash_map": 19934.6, "sorting": 13274.6, "bit_count": 4895.1, "two_bits": 1806.7},
+    {"n": 3001, "hash_map": 59525.1, "sorting": 44643.5, "bit_count": 14094.2, "two_bits": 5416.3},
+    {"n": 10000, "hash_map": 201156.3, "sorting": 166339.8, "bit_count": 51780.3, "two_bits": 18060.3},
+    {"n": 30001, "hash_map": 624211.0, "sorting": 548105.0, "bit_count": 156272.1, "two_bits": 53613.4}
+  ]
+}

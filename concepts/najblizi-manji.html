@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearest smaller element</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Nearest smaller element</h1><p><b>Najbliži manji.</b> Za svaki element se nađe prvi manji levo i prvi manji desno. Između njih je opseg u kom je baš taj element najmanji.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Za svaki broj u nizu pitaj: koliko daleko mogu levo i desno, a da on ostane najmanji? Opseg se prekida na prvom manjem sa svake strane. Ta dva mesta su <b>najbliži manji</b>.</p>
+<div class="strip"><div class="step"><span>niz                 </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>najbliži manji levo </span><div class="cells"><span class="c "><b>2</b></span><span class="c found"><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>najbliži manji desno</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>3</b></span><span class="c "><b>3</b></span><span class="c found"><b>2</b></span></div></div><div class="step"><span>opseg za broj 3     </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>5</b></span><span class="c active"><b>3</b></span><span class="c compare"><b>3</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Opseg između dva kraja ima četiri broja, i u njemu ništa nije manje od 3.</p></div></section>
+<section><h3>Čemu služi</h3><div><p>Mnoga pitanja o svim podnizovima zavise samo od najmanjeg broja u podnizu. Podnizova ima oko n²/2, ali je u svakom najmanji neki od n elemenata. Zato se podnizovi grupišu po tome ko je u njima najmanji, i za svaki element se cela grupa reši odjednom.</p>
+<p>U zadatku <a href="../problems/leetcode_0084_largest_rectangle/index.html#najblizi">Largest Rectangle in Histogram</a> je grupa „svi pravougaonici visine ovog stuba“. Najveći od njih ide od kraja do kraja opsega, pa je površina visina puta dužina opsega.</p></div></section>
+<section><h3>Doslovno, pa skokovima</h3><div><p>Doslovno traženje ide element po element i u najgorem slučaju je O(n²), na primer kad su svi brojevi jednaki. Ali odgovori suseda mogu da se iskoriste:</p>
+<pre><span class="t-com">/// Za svako i vraća početak opsega u kom je numbers[i] najmanji.</span>
+<span class="t-kw">fn</span> starts(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> start = vec![<span class="t-num">0</span>; numbers.len()];
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..numbers.len() {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> from = i;
+        <span class="t-com">// Sused nije manji, pa nije ni ništa što je on već prešao.</span>
+        <span class="t-kw">while</span> from &gt; <span class="t-num">0</span> &amp;&amp; numbers[from - <span class="t-num">1</span>] &gt;= numbers[i] {
+            from = start[from - <span class="t-num">1</span>];
+        }
+        start[i] = from;
+    }
+    start
+}
+
+assert_eq!(starts(&amp;[<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]), [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>]);</pre>
+<p>Broj 3 na mestu 4 prvo pogleda peticu. Nije manja, pa se skače na njen početak, mesto 3. Odatle se pogleda četvorka, pa se skače na mesto 2. Pre njega je jedinica, manja od 3, i tu se staje.</p>
+<p><b>Zašto je skok dozvoljen.</b> Sve između početka suseda i samog suseda je bar toliko veliko kao sused, a sused je bar toliko kao tekući broj. Zato ništa preskočeno ne može da bude manje.</p>
+<p><b>Zašto je ukupno O(n).</b> Preskočeno mesto više niko ne pogleda. Kasniji elementi stanu na onog ko ga je preskočio, pa skoče na njegov početak. Skokova ima manje od n.</p></div></section>
+<section><h3>Isto, pomoću steka</h3><div><p>Elementi na koje još može da se stane čine uređen niz, i mogu da se čuvaju na <a href="monotoni-stek.html">monotonom steku</a>. Tada se oba kraja saznaju u jednom prolazu: kad manji broj skine element sa steka, on mu je najbliži manji desno, a levi kraj je već zapisan.</p>
+<pre><span class="t-com">/// Za svaki element opseg from..to u kom je najmanji.</span>
+<span class="t-kw">fn</span> ranges(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = vec![(<span class="t-num">0</span>, numbers.len()); numbers.len()];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> open: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> numbers.iter().enumerate() {
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;top) = open.last() {
+            <span class="t-kw">if</span> numbers[top] &lt;= x {
+                <span class="t-kw">break</span>;
+            }
+            result[top].<span class="t-num">1</span> = i; <span class="t-com">// prvi manji desno</span>
+            open.pop();
+        }
+        <span class="t-com">// Ispod je poslednji koji nije veći od x.</span>
+        result[i].<span class="t-num">0</span> = open.last().map_or(<span class="t-num">0</span>, |&amp;p| p + <span class="t-num">1</span>);
+        open.push(i);
+    }
+    result
+}
+
+assert_eq!(ranges(&amp;[<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">3</span>]), [(<span class="t-num">0</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">0</span>, <span class="t-num">3</span>)]);</pre>
+<p>Obrati pažnju na uslov. Ovde se jednak broj ne skida, pa levi kraj staje i na <b>jednakom</b>, a ne samo na manjem. Od više jednakih pun opseg dobije samo prvi. Za „najveći“ je to dovoljno, jer ga nađe bar jedan.</p></div></section>
+<section><h3>Jednaki elementi</h3><div><p>Izbor između <code>&lt;</code> i <code>&lt;=</code> zavisi od toga šta se radi sa opsezima:</p>
+<div class="scroll"><table><thead><tr><th>Cilj</th><th>Levo staje na</th><th>Desno staje na</th></tr></thead><tbody><tr><td>najveći ili najduži opseg</td><td>manjem</td><td>manjem</td></tr><tr><td>isto, uz jednostavan stek</td><td>manjem ili jednakom</td><td>manjem</td></tr><tr><td>zbir po svim podnizovima</td><td>manjem ili jednakom</td><td>manjem</td></tr></tbody></table></div>
+<p>Kod zbira svaki podniz sme da se uračuna tačno jednom, pa strane moraju da budu različite. Ako su obe stroge, podnizovi sa dva jednaka najmanja se broje dvaput:</p>
+<pre><span class="t-com">/// Zbir najmanjih brojeva svih podnizova.</span>
+<span class="t-kw">fn</span> sum_of_minimums(a: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    (<span class="t-num">0</span>..a.len())
+        .map(|i| {
+            <span class="t-com">// Levo staje na manjem ili jednakom, a desno samo na manjem.</span>
+            <span class="t-kw">let</span> left = a[..i].iter().rev().take_while(|&amp;&amp;x| x &gt; a[i]).count();
+            <span class="t-kw">let</span> right = a[i + <span class="t-num">1</span>..].iter().take_while(|&amp;&amp;x| x &gt;= a[i]).count();
+            a[i] * ((left + <span class="t-num">1</span>) * (right + <span class="t-num">1</span>)) <span class="t-kw">as</span> <span class="t-ty">i32</span>
+        })
+        .sum()
+}
+
+<span class="t-com">// [2] [2] [2, 2]: svaki podniz ima najmanji 2, a ima ih tri.</span>
+assert_eq!(sum_of_minimums(&amp;[<span class="t-num">2</span>, <span class="t-num">2</span>]), <span class="t-num">6</span>);
+assert_eq!(sum_of_minimums(&amp;[<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]), <span class="t-num">3</span> + <span class="t-num">1</span> + <span class="t-num">2</span> + <span class="t-num">1</span> + <span class="t-num">1</span> + <span class="t-num">1</span>);</pre>
+<p>Ovaj primer radi jasnoće traži krajeve doslovno, pa je kvadratan. Skokovi ili stek ga svedu na O(n).</p></div></section>
+<section><h3>Kad ne pomaže</h3><div><ul><li><b>Traži se zbir u opsegu, a ne najmanji.</b> Za to služe <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>.</li><li><b>Opseg je zadat unapred</b>, pa se pita za najmanji u njemu. Tada treba tabela najmanjih za dužine 1, 2, 4, 8 i tako dalje.</li><li><b>Traži se najmanji ukupno do nekog mesta</b>, a ne prvi manji. Dovoljan je jedan broj koji se usput dopunjava, kao kod <a href="prefiksni-maksimumi.html">prefiksnih maksimuma</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Kad manjeg nema.</b> Levo je tada kraj 0, a desno dužina niza. Ako se umesto toga koristi −1, u Rustu je potreban tip sa znakom.</li><li><b>Desna strana ide od kraja.</b> Skokovi na desno koriste odgovore desnih suseda, pa oni moraju da budu poznati ranije.</li><li><b>Na steku su mesta, a ne vrednosti.</b> Bez mesta se ne može izračunati dužina opsega.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="histogram.html">Histogram</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="rev.html">rev</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":85,"of":145,"prev":{"name":"Myers' bit-parallel algorithm","href":"majersov-postupak.html"},"next":{"name":"Newton's method","href":"njutnova-metoda.html"}}]);</script>
+</body>
+</html>

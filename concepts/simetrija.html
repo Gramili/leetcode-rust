@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Symmetry</h1><p><b>Simetrija.</b> Kad su dva slučaja isti do na okretanje ili zamenu, dovoljno je rešiti jedan, a drugi prepisati ili prebrojati.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Pretraga često obilazi iste stvari više puta, samo drugačije okrenute. Levo i desno zamene mesta, dva jednaka igrača zamene uloge, ili se tabla okrene. Ako promena ne utiče na pravila, oba slučaja imaju isti ishod. Dovoljno je rešiti jedan.</p>
+<p>Dobitak je ceo množilac: dva puta manje posla kod ogledala, osam puta kod svih okretanja kvadrata, k! puta kod k stvari koje se ne razlikuju.</p></div></section>
+<section><h3>Šta mora da važi</h3><div><p>Promena sme da se koristi ako ispunjava dva uslova:</p>
+<ol><li><b>Čuva pravila.</b> Ispravno rešenje posle promene ostaje ispravno, a neispravno neispravno.</li><li><b>Može da se vrati nazad.</b> Ogledalo primenjeno dvaput daje početak, pa se ništa ne gubi.</li></ol>
+<p>Tada se sve mogućnosti dele u grupe u kojima se članovi pretvaraju jedan u drugi. Iz svake grupe se obradi jedan predstavnik.</p></div></section>
+<section><h3>Primer: ogledalo table</h3><div><p>U zadatku <a href="../problems/leetcode_0051_n_queens/index.html#ogledalo">N-Queens</a> dama u koloni c se u ogledalu vidi u koloni n − 1 − c. Ko se gledao pre, gleda se i posle. Zato svaka ispravna tabla ima par:</p>
+<div class="strip"><div class="step"><span>tabla   </span><div class="cells"><span class="c compare"><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>ogledalo</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Od dva člana para tačno jedan ima prvu damu u levoj polovini. Ako se prva dama pusti samo tamo, iz svakog para se nađe jedan:</p>
+<pre><span class="t-com">/// Broj rasporeda; `cols` su kolone koje sme da uzme prva dama.</span>
+<span class="t-kw">fn</span> count(n: <span class="t-ty">usize</span>, first: std::ops::<span class="t-ty">Range</span>&lt;<span class="t-ty">usize</span>&gt;, queens: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> row = queens.len();
+    <span class="t-kw">if</span> row == n {
+        <span class="t-kw">return</span> <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> cols = <span class="t-kw">if</span> row == <span class="t-num">0</span> { first.clone() } <span class="t-kw">else</span> { <span class="t-num">0</span>..n };
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> col <span class="t-kw">in</span> cols {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> above = queens.iter().enumerate();
+        <span class="t-kw">if</span> above.all(|(r, &amp;c)| c != col &amp;&amp; c.abs_diff(col) != row - r) {
+            queens.push(col);
+            total += count(n, first.clone(), queens);
+            queens.pop();
+        }
+    }
+    total
+}
+
+<span class="t-kw">let</span> all = count(<span class="t-num">8</span>, <span class="t-num">0</span>..<span class="t-num">8</span>, &amp;<span class="t-kw">mut</span> vec![]);
+<span class="t-kw">let</span> left = count(<span class="t-num">8</span>, <span class="t-num">0</span>..<span class="t-num">4</span>, &amp;<span class="t-kw">mut</span> vec![]);
+assert_eq!((all, left), (<span class="t-num">92</span>, <span class="t-num">46</span>));</pre></div></section>
+<section><h3>Slučaj koji je sam sebi par</h3><div><p>Ovo je mesto na kom se najčešće pogreši. Ako neko rešenje promena ostavi <b>istim</b>, ono nema para. Udvostručavanje bi ga brojalo dvaput.</p>
+<p>Kod dama se to desi samo za n = 1. Kod neparnog n je dodatna briga srednja kolona: prva dama u njoj ostaje i u ogledalu, pa se par prepoznaje tek po drugom redu. Zato rešenje <a href="../problems/leetcode_0052_n_queens_2/index.html#ogledalo">zadatka 52</a> ima dva poziva.</p>
+<p>Opšte pravilo glasi: ako su nađena P para i S rešenja koja su sama sebi par, ukupno ih ima 2 · P + S. Pre množenja treba pokazati da je S nula, ili ga posebno izbrojati. Primer gde S nije nula su zapisi koji se čitaju isto u oba smera:</p>
+<pre><span class="t-com">/// Svi nizovi od `len` nula i jedinica, gde su niz i njegov obrnuti isto.</span>
+<span class="t-kw">fn</span> reversal_groups(len: <span class="t-ty">u32</span>) -&gt; (<span class="t-ty">u32</span>, <span class="t-ty">u32</span>) {
+    <span class="t-kw">let</span> flip = |x: <span class="t-ty">u32</span>| x.reverse_bits() &gt;&gt; (<span class="t-num">32</span> - len);
+    <span class="t-kw">let</span> same = (<span class="t-num">0</span>..<span class="t-num">1</span> &lt;&lt; len).filter(|&amp;x| flip(x) == x).count() <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+    <span class="t-kw">let</span> groups = (<span class="t-num">0</span>..<span class="t-num">1</span> &lt;&lt; len).filter(|&amp;x| x &lt;= flip(x)).count() <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+    (same, groups)
+}
+
+<span class="t-com">// 16 nizova dužine 4. Četiri su palindromi, a ostalih 12 čini 6 parova.</span>
+assert_eq!(reversal_groups(<span class="t-num">4</span>), (<span class="t-num">4</span>, <span class="t-num">10</span>));</pre>
+<p>Uslov <code>x &lt;= flip(x)</code> bira manji od dva člana para, a one koji su sami sebi par uzima jednom. To je najčešći način da se izabere predstavnik bez posebnog slučaja.</p>
+<p>Ponekad poseban slučaj može i da se prećuti. U zadatku <a href="../problems/leetcode_0119_pascals_triangle_2/index.html#pola_reda">Pascal's Triangle II</a> se svaki broj upisuje na mesto j i na mesto k − j. Srednje mesto parnog reda je samo sebi par, pa se u njega dvaput upiše isti broj. Upis to podnosi, a brojanje ne bi.</p></div></section>
+<section><h3>Predstavnik grupe</h3><div><p>Dva su načina da se iz svake grupe uzme samo jedan član:</p>
+<ul><li><b>Ograniči izbor unapred.</b> Prva dama samo levo, ili drugi broj uvek veći od prvog. Ostali članovi se nikad i ne naprave, pa je ušteda puna.</li><li><b>Napravi sve, pa zadrži najmanji.</b> Za svaki se izračuna oblik koji je isti za celu grupu, a to je <a href="kanonski-oblik.html">kanonski oblik</a>. Radi za bilo koju simetriju, ali štedi samo posao posle pretrage.</li></ul>
+<p>Prvi način je brži, a drugi se teže pogreši.</p></div></section>
+<section><h3>Simetrija koja se i ne primećuje</h3><div><p>Najčešći oblik je uslov <code>i &lt; j</code>. Par (a, b) i par (b, a) su isti, pa unutrašnja petlja kreće od <code>i + 1</code>, a ne od nule:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> pairs = <span class="t-num">0</span>;
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+    <span class="t-kw">for</span> j <span class="t-kw">in</span> i + <span class="t-num">1</span>..nums.len() {
+        <span class="t-kw">if</span> nums[i] + nums[j] == <span class="t-num">5</span> {
+            pairs += <span class="t-num">1</span>; <span class="t-com">// svaki par jednom, a ne dvaput</span>
+        }
+    }
+}
+assert_eq!(pairs, <span class="t-num">2</span>);</pre>
+<p>Isto rade i <a href="kombinacije.html">kombinacije</a>: redosled izabranih nije bitan, pa se bira samo unapred i tako se od k! istih izbora napravi jedan.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Pravila nisu ista na obe strane.</b> Ako su neka polja zabranjena ili imaju cenu, ogledalo menja ishod. Tada simetrije nema, koliko god tabla izgledala pravilno.</li><li><b>Traže se svi rezultati, a njihov zapis je najveći deo posla.</b> Prepisani član ipak mora da se napiše. U zadatku <a href="../problems/leetcode_0051_n_queens/index.html#poredjenje">N-Queens</a> je dobitak zato manji od dva puta.</li><li><b>Broj simetrija je mali, a kod postane dug.</b> Dva puta brže retko menja odluku. Vredi kad je dodatak nekoliko redova.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljen srednji član</b>, kao kod neparnog n. Greška se vidi tek na nekim ulazima, pa vredi uporediti sa grubom silom za sve male veličine.</li><li><b>Dve simetrije odjednom.</b> Ogledalo levo-desno i gore-dole zajedno daju grupe od četiri, ali neke imaju samo dva člana. Množenje sa četiri tada nije tačno.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Red veličine se ne menja: n! / 2 je i dalje O(n!). Menja se samo množilac. Zato simetrija dolazi na kraju, kad je osnovni postupak već dobar.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0119_pascals_triangle_2/index.html">119. Pascal's Triangle II</a>: Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="n-dama.html">N-Queens</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":131,"of":145,"prev":{"name":"Sweep line","href":"pokretna-linija.html"},"next":{"name":"Table join","href":"spajanje-tabela.html"}}]);</script>
+</body>
+</html>

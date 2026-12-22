@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unsigned_abs</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">unsigned_abs</h1><p>Apsolutna vrednost celog broja kao tip bez znaka, ispravna i za najmanji mogući broj.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.unsigned_abs" target="_blank" rel="noopener">i32::unsigned_abs ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.checked_abs" target="_blank" rel="noopener">i32::checked_abs ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.wrapping_neg" target="_blank" rel="noopener">i32::wrapping_neg ↗</a></p></div></section>
+<section><h3>Problem</h3><div><p>Tip <code>i32</code> ide od −2147483648 do 2147483647. Negativnih brojeva ima jedan više, pa najmanji nema svoj pozitivan par. Apsolutna vrednost za njega ne može da stane u isti tip:</p>
+<pre>assert_eq!((-5_i32).checked_abs(), <span class="t-ty">Some</span>(<span class="t-num">5</span>));
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_abs(), <span class="t-ty">None</span>);</pre>
+<p>Obično <code>abs()</code> na tom broju u probnom režimu prekida program. U konačnom izdanju tiho vraća isti, negativan broj, što je gore: račun se nastavlja sa pogrešnom vrednošću.</p></div></section>
+<section><h3>Rešenje</h3><div><p><code>unsigned_abs</code> vraća tip bez znaka iste širine. U <code>u32</code> staje do 4294967295, pa ima mesta za svaku apsolutnu vrednost:</p>
+<pre>assert_eq!((-5_i32).unsigned_abs(), 5_u32);
+assert_eq!(5_i32.unsigned_abs(), 5_u32);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.unsigned_abs(), <span class="t-num">2_147_483_648</span>);</pre>
+<p>Nema greške, nema posebnog slučaja i nema prelaska na širi tip. Važi za sve označene tipove: <code>i64</code> daje <code>u64</code>, a <code>isize</code> daje <code>usize</code>.</p></div></section>
+<section><h3>Primena: račun bez znaka</h3><div><p>Čest obrazac je da se znak odvoji, posao uradi bez njega, pa se znak vrati. Tako rade sva rešenja zadatka <a href="../problems/leetcode_0029_divide_integers/index.html#bit_po_bit">29. Divide Two Integers</a>:</p>
+<pre><span class="t-kw">let</span> (dividend, divisor) = (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, 2_i32);
+
+<span class="t-kw">let</span> negative = (dividend &lt; <span class="t-num">0</span>) != (divisor &lt; <span class="t-num">0</span>);
+<span class="t-kw">let</span> (a, b) = (dividend.unsigned_abs(), divisor.unsigned_abs());
+
+assert!(negative);
+assert_eq!((a, b), (<span class="t-num">2_147_483_648</span>, <span class="t-num">2</span>));</pre>
+<p>Izraz <code>(x &lt; 0) != (y &lt; 0)</code> je tačan kad su znaci različiti. Nula se računa kao nenegativna, a to ovde ne smeta, jer je minus nula opet nula.</p></div></section>
+<section><h3>Povratak u označen tip</h3><div><p>Nazad je teže, jer <code>u32</code> ima brojeve koji u <code>i32</code> ne staju. <code>try_from</code> to proverava i vraća <code>Result</code>:</p>
+<pre>assert_eq!(<span class="t-ty">i32</span>::try_from(14_u32), <span class="t-ty">Ok</span>(<span class="t-num">14</span>));
+assert!(<span class="t-ty">i32</span>::try_from(2_147_483_648_u32).is_err());
+
+<span class="t-com">// Ako ne staje, uzmi najveći koji staje.</span>
+<span class="t-kw">let</span> clamped = <span class="t-ty">i32</span>::try_from(2_147_483_648_u32).unwrap_or(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);
+assert_eq!(clamped, <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);</pre>
+<p>Kad treba dodati minus, zamka je isti onaj usamljeni broj. −2147483648 postoji, ali se do njega ne može doći preko pozitivnog. Pomaže <code>wrapping_neg</code>:</p>
+<pre><span class="t-kw">let</span> restore = |magnitude: <span class="t-ty">u32</span>| (magnitude <span class="t-kw">as</span> <span class="t-ty">i32</span>).wrapping_neg();
+
+assert_eq!(restore(<span class="t-num">14</span>), -<span class="t-num">14</span>);
+assert_eq!(restore(<span class="t-num">0</span>), <span class="t-num">0</span>);
+assert_eq!(restore(<span class="t-num">2_147_483_648</span>), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);</pre>
+<p>U poslednjem redu <code>as i32</code> iste bitove pročita kao −2147483648, a <code>wrapping_neg</code> taj broj ostavlja kakav jeste. To važi samo dok je vrednost najviše 2147483648. Za veće bi <code>as</code> promenio znak, i rezultat bi bio besmislen.</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Vraća</th><th>Za <code>i32::MIN</code></th></tr></thead><tbody><tr><td><code>abs()</code></td><td><code>i32</code></td><td>prekid, ili pogrešan broj</td></tr><tr><td><code>checked_abs()</code></td><td><code>Option&lt;i32&gt;</code></td><td><code>None</code></td></tr><tr><td><code>saturating_abs()</code></td><td><code>i32</code></td><td><code>i32::MAX</code>, dakle približno</td></tr><tr><td><code>wrapping_abs()</code></td><td><code>i32</code></td><td><code>i32::MIN</code>, i dalje negativan</td></tr><tr><td><code>unsigned_abs()</code></td><td><code>u32</code></td><td>tačna vrednost</td></tr></tbody></table></div>
+<p>Za razliku dva broja postoji <a href="abs-diff.html">abs_diff</a>, koji takođe vraća tip bez znaka.</p></div></section>
+<section><h3>Na šta paziti</h3><div><p>Posle prelaska na tip bez znaka oduzimanje ne sme da ode ispod nule. <code>a - b</code> za <code>a &lt; b</code> u probnom režimu prekida program, pa se prvo poredi, a onda oduzima:</p>
+<pre><span class="t-kw">let</span> (a, b) = (3_u32, 5_u32);
+assert_eq!(a.checked_sub(b), <span class="t-ty">None</span>);</pre>
+<p>Ako se apsolutna vrednost dalje koristi sa označenim brojevima, tipovi se ne poklapaju:</p>
+<pre><span class="t-kw">let</span> x: <span class="t-ty">i32</span> = <span class="t-num">10</span> - (-5_i32).unsigned_abs();</pre>
+<p>Tada je, ako se zna da <code>i32::MIN</code> ne može da se pojavi, obično <code>abs()</code> jednostavnije. Druga mogućnost je prelazak na širi tip, opisan na stranici <a href="i64-from.html">i64::from</a>.</p>
+<p>U zadatku <a href="../problems/leetcode_0050_pow/index.html#kvadriranje">Pow(x, n)</a> izložilac sme da bude i <code>i32::MIN</code>, pa se i tamo radi sa <code>unsigned_abs</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0029_divide_integers/index.html">29. Divide Two Integers</a>: Podeli dva cela broja bez množenja, deljenja i ostatka.</li><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li><li><a href="../problems/leetcode_0050_pow/index.html">50. Pow(x, n)</a>: Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="abs-diff.html">abs_diff</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="oznaka-u-znaku.html">Sign as a marker</a><a class="tag" href="try-from.html">try_from</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":108,"of":117,"prev":{"name":"try_from","href":"try-from.html"},"next":{"name":"Vec::drain","href":"drain.html"}}]);</script>
+</body>
+</html>

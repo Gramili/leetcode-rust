@@ -1,0 +1,29 @@
+{
+  "in_order": [
+    {"n": 10, "values_in_array": 250.7, "recursive": 195.0, "reverse_half": 143.1},
+    {"n": 30, "values_in_array": 577.7, "recursive": 721.3, "reverse_half": 464.5},
+    {"n": 100, "values_in_array": 1652.1, "recursive": 2803.3, "reverse_half": 1683.0},
+    {"n": 300, "values_in_array": 5445.4, "recursive": 8560.6, "reverse_half": 4820.9},
+    {"n": 1000, "values_in_array": 19450.2, "recursive": 29782.5, "reverse_half": 16409.0},
+    {"n": 10000, "values_in_array": 225203.8, "recursive": 308062.6, "reverse_half": 164547.6},
+    {"n": 100000, "values_in_array": 2257386.5, "recursive": 3503416.0, "reverse_half": 1630351.0}
+  ],
+  "scattered": [
+    {"n": 10, "values_in_array": 257.6, "recursive": 190.2, "reverse_half": 153.0},
+    {"n": 30, "values_in_array": 627.0, "recursive": 769.6, "reverse_half": 515.7},
+    {"n": 100, "values_in_array": 1645.9, "recursive": 2845.2, "reverse_half": 1785.3},
+    {"n": 300, "values_in_array": 9067.0, "recursive": 8860.6, "reverse_half": 5468.4},
+    {"n": 1000, "values_in_array": 30891.4, "recursive": 33826.7, "reverse_half": 20120.1},
+    {"n": 10000, "values_in_array": 369707.0, "recursive": 538645.5, "reverse_half": 282126.3},
+    {"n": 100000, "values_in_array": 5684172.5, "recursive": 8352083.0, "reverse_half": 4066204.0}
+  ],
+  "early": [
+    {"n": 10, "values_in_array": 259.7, "recursive": 166.6, "reverse_half": 147.8},
+    {"n": 30, "values_in_array": 570.2, "recursive": 689.7, "reverse_half": 481.2},
+    {"n": 100, "values_in_array": 1584.7, "recursive": 2499.8, "reverse_half": 1627.4},
+    {"n": 300, "values_in_array": 6423.9, "recursive": 7819.4, "reverse_half": 5045.3},
+    {"n": 1000, "values_in_array": 14714.7, "recursive": 26847.9, "reverse_half": 16719.0},
+    {"n": 10000, "values_in_array": 219169.1, "recursive": 281823.7, "reverse_half": 159248.1},
+    {"n": 100000, "values_in_array": 2203192.0, "recursive": 2938660.3, "reverse_half": 1665674.8}
+  ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Greedy</h1><p><b>Pohlepni izbor.</b> U svakom koraku se uzme ono što trenutno izgleda najbolje, bez vraćanja. Brzo je, ali mora da se dokaže.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnogi zadaci traže niz odluka. Gruba sila isproba sve nizove. <a href="dinamicko-programiranje.html">Dinamičko programiranje</a> pamti rezultate manjih delova, pa poredi mogućnosti. Pohlepni postupak ne radi ni jedno ni drugo: u svakom koraku po jednostavnom pravilu uzme jednu mogućnost, a ostale odbaci <b>zauvek</b>.</p>
+<p>Zato je kratak i brz. Najčešće je to jedan prolaz, ponekad posle sortiranja. Cena je što pravilo mora da bude baš pravo. Ako nije, postupak završi uredno, bez ijedne greške pri radu, ali sa pogrešnim odgovorom.</p></div></section>
+<section><h3>Primer koji radi</h3><div><p>Broj treba napisati rimskim ciframa. Pravilo glasi: uzmi najveću vrednost koja još staje.</p>
+<pre><span class="t-kw">fn</span> parts(<span class="t-kw">mut</span> rest: <span class="t-ty">i32</span>, values: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> taken = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;value <span class="t-kw">in</span> values {
+        <span class="t-com">// Dok god ova vrednost staje, uzimaj je.</span>
+        <span class="t-kw">while</span> rest &gt;= value {
+            taken.push(value);
+            rest -= value;
+        }
+    }
+    taken
+}
+
+<span class="t-kw">let</span> roman = [<span class="t-num">1000</span>, <span class="t-num">900</span>, <span class="t-num">500</span>, <span class="t-num">400</span>, <span class="t-num">100</span>, <span class="t-num">90</span>, <span class="t-num">50</span>, <span class="t-num">40</span>, <span class="t-num">10</span>, <span class="t-num">9</span>, <span class="t-num">5</span>, <span class="t-num">4</span>, <span class="t-num">1</span>];
+assert_eq!(parts(<span class="t-num">58</span>, &amp;roman), [<span class="t-num">50</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]); <span class="t-com">// LVIII</span>
+assert_eq!(parts(<span class="t-num">94</span>, &amp;roman), [<span class="t-num">90</span>, <span class="t-num">4</span>]); <span class="t-com">// XCIV</span></pre>
+<p>Ceo postupak, korak po korak, je u zadatku <a href="../problems/leetcode_0012_integer_to_roman/index.html#pohlepno">Integer to Roman</a>. Obrnut smer, od zapisa ka broju, je u zadatku <a href="../problems/leetcode_0013_roman_to_integer/index.html#pocetak">Roman to Integer</a>.</p></div></section>
+<section><h3>Isti kod koji ne radi</h3><div><p>Promeni samo spisak vrednosti. Recimo da postoje kovanice od 1, 3 i 4, a treba platiti 6 sa što manje komada.</p>
+<div class="strip"><div class="step"><span>pohlepno: 3 kovanice</span><div class="cells"><span class="c active"><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>najbolje: 2 kovanice</span><div class="cells"><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> greedy_count(<span class="t-kw">mut</span> rest: <span class="t-ty">usize</span>, coins: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> &amp;coin <span class="t-kw">in</span> coins {
+        count += rest / coin;
+        rest %= coin;
+    }
+    count
+}
+
+<span class="t-com">/// Pouzdano rešenje: najmanji broj kovanica za svaki iznos do traženog.</span>
+<span class="t-kw">fn</span> best_count(amount: <span class="t-ty">usize</span>, coins: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-num">0</span>; amount + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> sum <span class="t-kw">in</span> <span class="t-num">1</span>..=amount {
+        best[sum] = coins
+            .iter()
+            .filter(|&amp;&amp;coin| coin &lt;= sum)
+            .map(|&amp;coin| best[sum - coin] + <span class="t-num">1</span>)
+            .min()
+            .unwrap();
+    }
+    best[amount]
+}
+
+assert_eq!(greedy_count(<span class="t-num">6</span>, &amp;[<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), <span class="t-num">3</span>);
+assert_eq!(best_count(<span class="t-num">6</span>, &amp;[<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), <span class="t-num">2</span>);
+
+<span class="t-com">// Za uobičajene kovanice se oba slažu, i zato greška lako promakne.</span>
+assert_eq!(greedy_count(<span class="t-num">68</span>, &amp;[<span class="t-num">50</span>, <span class="t-num">20</span>, <span class="t-num">10</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]), <span class="t-num">5</span>);
+assert_eq!(best_count(<span class="t-num">68</span>, &amp;[<span class="t-num">50</span>, <span class="t-num">20</span>, <span class="t-num">10</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]), <span class="t-num">5</span>);</pre>
+<p>Uzeta četvorka izgleda kao najbolji početak, a upravo ona kvari nastavak. Pohlepni postupak to ne može da popravi, jer se ne vraća.</p></div></section>
+<section><h3>Kako se dokazuje</h3><div><p>Nije dovoljno da primeri prolaze. Treba pokazati da odbačene mogućnosti nisu mogle da daju više. Dva načina se najčešće koriste.</p>
+<p><b>Odbačeno ne može da bude bolje.</b> Pokaže se da je ono što se odbacuje već dalo najviše što može. Tako radi rešenje zadatka <a href="../problems/leetcode_0011_container_with_most_water/index.html#dva_pokazivaca">Container With Most Water</a>. Niža od dve krajnje linije ograničava vodu. Sa svakom drugom linijom činila bi uži par, a nivo ne bi porastao. Zato sme da se odbaci.</p>
+<p><b>Zamena.</b> Uzmi bilo koje najbolje rešenje koje se od pohlepnog razlikuje. Pokaži da njegov prvi drugačiji korak može da se zameni pohlepnim, a da rezultat ne postane gori. Ponavljanjem se od najboljeg stiže do pohlepnog, pa je i ono najbolje.</p></div></section>
+<section><h3>Drugi poznat primer</h3><div><p>Dati su sastanci sa početkom i krajem. Koliko najviše može da se održi u jednoj sali? Pravilo: uvek uzmi onaj koji se <b>najranije završava</b>.</p>
+<pre><span class="t-kw">fn</span> most_meetings(<span class="t-kw">mut</span> meetings: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">u32</span>, <span class="t-ty">u32</span>)&gt;) -&gt; <span class="t-ty">usize</span> {
+    meetings.sort_unstable_by_key(|&amp;(_, end)| end);
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> count, <span class="t-kw">mut</span> free_from) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> (start, end) <span class="t-kw">in</span> meetings {
+        <span class="t-kw">if</span> start &gt;= free_from {
+            count += <span class="t-num">1</span>;
+            free_from = end;
+        }
+    }
+    count
+}
+
+<span class="t-com">// Najkraći (4, 6) preseca oba ostala, pa „najkraći prvo“ daje samo 1.</span>
+assert_eq!(most_meetings(vec![(<span class="t-num">1</span>, <span class="t-num">5</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>), (<span class="t-num">5</span>, <span class="t-num">9</span>)]), <span class="t-num">2</span>);
+<span class="t-com">// Prvi po početku traje ceo dan, pa ni „najraniji prvo“ nije dobro.</span>
+assert_eq!(most_meetings(vec![(<span class="t-num">0</span>, <span class="t-num">9</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>)]), <span class="t-num">2</span>);</pre>
+<p>Dokaz zamenom: koji god sastanak da je prvi u najboljem rasporedu, onaj koji se najranije završava oslobađa salu ne kasnije od njega. Zamena zato ne smeta nijednom sledećem.</p>
+<p>Primer pokazuje i da pohlepnih pravila može da bude više, a da je samo jedno ispravno.</p></div></section>
+<section><h3>Kako proveriti pre dokaza</h3><div><p>Napiši i <a href="gruba-sila.html">grubu silu</a>, pa oba rešenja pusti na hiljade malih slučajnih ulaza. Pogrešno pohlepno pravilo obično padne već na nizu od četiri ili pet elemenata. To nije dokaz da je pravilo dobro, ali je najbrži način da se otkrije da nije.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Izbor menja šta je kasnije moguće</b>, kao kod kovanica. Tada ide dinamičko programiranje.</li><li><b>Traže se sva rešenja</b>, a ne jedno najbolje. Pohlepni postupak ih po prirodi preskače.</li><li><b>Pravilo zavisi od budućih podataka.</b> Ako se ne može odlučiti samo iz onoga što je do sada pročitano, pravilo nije pohlepno.</li></ul>
+<p>U zadatku <a href="../problems/leetcode_0044_wildcard_matching/index.html#poslednja_zvezdica">Wildcard Matching</a> je dovoljno popravljati samo poslednju zvezdicu. U zadatku <a href="../problems/leetcode_0045_jump_game_2/index.html#slojevi">Jump Game II</a> se ne bira skok, nego se prati dokle se može stići sa celog sloja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0011_container_with_most_water/index.html">11. Container With Most Water</a>: Izaberi dve linije između kojih staje najviše vode.</li><li><a href="../problems/leetcode_0012_integer_to_roman/index.html">12. Integer to Roman</a>: Napiši ceo broj od 1 do 3999 rimskim brojevima.</li><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0045_jump_game_2/index.html">45. Jump Game II</a>: Stigni do poslednjeg mesta u nizu sa najmanje skokova.</li><li><a href="../problems/leetcode_0055_jump_game/index.html">55. Jump Game</a>: Može li se skokovima stići do poslednjeg mesta u nizu?</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0122_best_time_stock_2/index.html">122. Best Time to Buy and Sell Stock II</a>: Najveća ukupna zarada uz neograničen broj trgovina, sa najviše jednom akcijom u ruci.</li><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="prelamanje-teksta.html">Text wrapping</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a><a class="tag" href="dzokeri-u-obrascu.html">Wildcard matching</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":50,"of":145,"prev":{"name":"Greatest common divisor","href":"najveci-zajednicki-delilac.html"},"next":{"name":"GROUP BY and aggregates","href":"group-by-i-agregati.html"}}]);</script>
+</body>
+</html>

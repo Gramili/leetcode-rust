@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite automaton</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Finite automaton</h1><p><b>Konačni automat.</b> Nekoliko stanja i pravila prelaska: šta znači sledeći znak zavisi od trenutnog stanja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Isti znak može da ima različito značenje. Minus na početku broja je predznak, a posle cifre je greška. Da bi se znalo šta je dozvoljeno, mora se pamtiti šta je već pročitano. Ali ne sve, nego samo ono što utiče na nastavak.</p>
+<p>Konačni automat to uredi ovako:</p>
+<ul><li>postoji konačan broj <b>stanja</b>, i program je u osnovnom obliku uvek u tačno jednom;</li><li>za svako stanje i svaki znak postoji pravilo: u koje stanje se <b>prelazi</b>;</li><li>neka stanja su <b>završna</b>: ako se tekst u njima završi, ispravan je.</li></ul>
+<div class="strip"><div class="step"><span>tekst -42</span><div class="cells"><span class="c active"><b>Start</b></span><span class="word">→</span><span class="word">znak:</span><span class="c compare"><b>-</b></span><span class="word">→</span><span class="c active"><b>Signed</b></span><span class="word">→</span><span class="word">cifra:</span><span class="c compare"><b>4</b></span><span class="word">→</span><span class="c found"><b>Number</b></span></div></div></div></div></section>
+<section><h3>Primer: da li je tekst ceo broj</h3><div><p>Dozvoljen je jedan znak, pa bar jedna cifra. Prvo tabela prelaza:</p>
+<div class="scroll"><table><thead><tr><th>Stanje</th><th><code>+</code> ili <code>-</code></th><th>cifra</th><th>ostalo</th></tr></thead><tbody><tr><td><code>Start</code></td><td><code>Signed</code></td><td><code>Number</code></td><td>neispravno</td></tr><tr><td><code>Signed</code></td><td>neispravno</td><td><code>Number</code></td><td>neispravno</td></tr><tr><td><code>Number</code></td><td>neispravno</td><td><code>Number</code></td><td>neispravno</td></tr></tbody></table></div>
+<p>Kod je ista ta tabela:</p>
+<pre><span class="t-kw">fn</span> is_integer(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">enum</span> <span class="t-ty">State</span> {
+        <span class="t-ty">Start</span>,
+        <span class="t-ty">Signed</span>,
+        <span class="t-ty">Number</span>,
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> state = <span class="t-ty">State</span>::<span class="t-ty">Start</span>;
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> text.chars() {
+        state = <span class="t-kw">match</span> (state, c) {
+            (<span class="t-ty">State</span>::<span class="t-ty">Start</span>, <span class="t-num">'+'</span> | <span class="t-num">'-'</span>) =&gt; <span class="t-ty">State</span>::<span class="t-ty">Signed</span>,
+            (_, <span class="t-num">'0'</span>..=<span class="t-num">'9'</span>) =&gt; <span class="t-ty">State</span>::<span class="t-ty">Number</span>,
+            _ =&gt; <span class="t-kw">return</span> <span class="t-kw">false</span>, <span class="t-com">// za ovaj par nema prelaza</span>
+        };
+    }
+    <span class="t-com">// Samo Number je završno stanje: sam znak nije broj.</span>
+    matches!(state, <span class="t-ty">State</span>::<span class="t-ty">Number</span>)
+}
+
+assert!(is_integer(<span class="t-num">"-42"</span>));
+assert!(is_integer(<span class="t-num">"007"</span>));
+assert!(!is_integer(<span class="t-num">"-"</span>));
+assert!(!is_integer(<span class="t-num">"+-1"</span>));
+assert!(!is_integer(<span class="t-num">"4-2"</span>));</pre>
+<p>Nijedan od neispravnih slučajeva nije morao posebno da se navede. Dovoljno je napisati šta <b>jeste</b> dozvoljeno.</p></div></section>
+<section><h3>Zašto ne nekoliko bool promenljivih</h3><div><p>Druga mogućnost su promenljive <code>seen_sign</code>, <code>seen_digit</code> i slične. Sa dve takve postoje četiri kombinacije, sa pet ih je 32, a većina nema smisla. Za svaku bi trebalo proveriti da li može da nastupi. Stanja nabrajaju samo ono što je moguće, i svakom daju ime.</p></div></section>
+<section><h3>Automat koji nešto i računa</h3><div><p>Uz prelaz može da ide i posao, na primer sabiranje cifre ili dodavanje slova. Ovde se uklanjaju komentari u uglastim zagradama:</p>
+<pre><span class="t-kw">fn</span> without_notes(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> inside = <span class="t-kw">false</span>; <span class="t-com">// dva stanja, pa je dovoljan i bool</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">String</span>::new();
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> text.chars() {
+        <span class="t-kw">match</span> (inside, c) {
+            (<span class="t-kw">false</span>, <span class="t-num">'['</span>) =&gt; inside = <span class="t-kw">true</span>,
+            (<span class="t-kw">false</span>, _) =&gt; result.push(c),
+            (<span class="t-kw">true</span>, <span class="t-num">']'</span>) =&gt; inside = <span class="t-kw">false</span>,
+            (<span class="t-kw">true</span>, _) =&gt; {} <span class="t-com">// unutar zagrada se sve preskače</span>
+        }
+    }
+    result
+}
+
+assert_eq!(without_notes(<span class="t-num">"ab[xy]c[z]"</span>), <span class="t-num">"abc"</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0008_atoi/index.html#automat">String to Integer (atoi)</a> se na isti način usput gradi broj. U zadatku <a href="../problems/leetcode_0065_valid_number/index.html#tabela">Valid Number</a> prelazi su zapisani kao prava tabela, niz od osam redova i pet kolona.</p></div></section>
+<section><h3>Više stanja odjednom</h3><div><p>Nekad sledeće stanje nije jednoznačno. Kod obrasca <code>a*ab</code> i slova <code>a</code> ne zna se da li ono pripada zvezdici ili slovu iza nje. Umesto da se pogađa pa vraća, može da se pamti <b>skup svih mogućih stanja</b>. To je nedeterministički automat, skraćeno NFA. Svako slovo pomeri ceo skup:</p>
+<pre><span class="t-com">/// Obrazac `a*ab`: stanje je mesto u obrascu, a 2 je kraj.</span>
+<span class="t-kw">fn</span> step(states: &amp;[<span class="t-ty">usize</span>], c: <span class="t-ty">char</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;state <span class="t-kw">in</span> states {
+        <span class="t-kw">match</span> (state, c) {
+            (<span class="t-num">0</span>, <span class="t-num">'a'</span>) =&gt; next.extend([<span class="t-num">0</span>, <span class="t-num">1</span>]), <span class="t-com">// ostani, ili pređi dalje</span>
+            (<span class="t-num">1</span>, <span class="t-num">'b'</span>) =&gt; next.push(<span class="t-num">2</span>),
+            _ =&gt; {} <span class="t-com">// ta mogućnost se gasi</span>
+        }
+    }
+    next
+}
+
+<span class="t-kw">let</span> accepts = |text: &amp;<span class="t-ty">str</span>| {
+    <span class="t-kw">let</span> end = text.chars().fold(vec![<span class="t-num">0</span>], |now, c| step(&amp;now, c));
+    end.contains(&amp;<span class="t-num">2</span>)
+};
+assert!(accepts(<span class="t-num">"ab"</span>));
+assert!(accepts(<span class="t-num">"aaab"</span>));
+assert!(!accepts(<span class="t-num">"b"</span>));
+assert!(!accepts(<span class="t-num">"aba"</span>));</pre>
+<p>Koliko god načina bilo, stanja nema više nego mesta u obrascu. Zato vreme ne raste eksponencijalno, kao kod isprobavanja jednog po jednog. Pravi primer je <a href="../problems/leetcode_0010_regular_expression/index.html#automat">izabrano rešenje</a> za Regular Expression Matching.</p></div></section>
+<section><h3>Kako se pravi</h3><div><ol><li>Napiši nekoliko ispravnih i neispravnih ulaza.</li><li>Za svako mesto u tekstu zapitaj se: šta odavde sme da usledi? Mesta sa istim odgovorom su isto stanje.</li><li>Nacrtaj stanja i strelice, ili tabelu.</li><li>Odredi početno stanje i završna stanja.</li><li>Prepiši tabelu u <code>match</code> po paru (stanje, znak).</li></ol></div></section>
+<section><h3>Složenost</h3><div><p>Svaki znak se pročita jednom, i za njega se izabere jedan prelaz. Vreme je O(n), a memorija O(1), jer broj stanja ne zavisi od dužine teksta.</p></div></section>
+<section><h3>Granica</h3><div><p>Automat pamti samo stanje, pa ne ume da broji bez ograničenja. Ne može, recimo, da proveri da li svaka otvorena zagrada ima zatvorenu, jer bi za svaku dubinu trebalo novo stanje. Za to je potreban i <a href="vec.html">stek</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zaboravljen kraj teksta.</b> Kad se znakovi potroše, proveri da li je stanje završno.</li><li><b>Opšta grana <code>_</code></b> hvata i ono na šta se nije mislilo. Stavi je poslednju i neka znači „nije dozvoljeno“.</li><li><b>Previše stanja za mali zadatak.</b> Kad delovi idu strogo jedan za drugim, jednostavniji je <a href="../problems/leetcode_0008_atoi/index.html#jedan_prolaz">jedan prolaz</a> sa nekoliko uzastopnih petlji.</li></ul>
+<p>Pretraga teksta može da se posmatra kao automat čije je stanje broj poklopljenih slova: <a href="kmp.html">Knut-Moris-Pratov algoritam</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li><li><a href="../problems/leetcode_0010_regular_expression/index.html">10. Regular Expression Matching</a>: Da li obrazac sa tačkom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0193_valid_phone_numbers/index.html">193. Valid Phone Numbers</a>: Iz fajla ispiši redove koji su ceo telefonski broj u jednom od dva oblika. „Sadrži broj“ i „jeste broj“ su dva različita pitanja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enum.html">enum</a><a class="tag" href="kmp.html">Knuth-Morris-Pratt</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":44,"of":145,"prev":{"name":"Fast exponentiation","href":"brzo-stepenovanje.html"},"next":{"name":"First row and column as markers","href":"oznake-u-prvom-redu-i-koloni.html"}}]);</script>
+</body>
+</html>

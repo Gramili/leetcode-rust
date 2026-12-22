@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>take_if</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">take_if</h1><p>Uzmi vrednost iz Option samo ako ispunjava uslov, a inače je ostavi gde jeste.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.take_if" target="_blank" rel="noopener">Option::take_if ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.take" target="_blank" rel="noopener">Option::take ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><a href="take.html">take</a> uvek isprazni <code>Option</code> i vrati sadržaj. <code>take_if</code> prvo pita uslov:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> ticket = <span class="t-ty">Some</span>(<span class="t-num">7</span>);
+
+assert_eq!(ticket.take_if(|n| *n &gt; <span class="t-num">10</span>), <span class="t-ty">None</span>); <span class="t-com">// uslov ne važi</span>
+assert_eq!(ticket, <span class="t-ty">Some</span>(<span class="t-num">7</span>)); <span class="t-com">// ništa nije uzeto</span>
+
+assert_eq!(ticket.take_if(|n| *n &lt; <span class="t-num">10</span>), <span class="t-ty">Some</span>(<span class="t-num">7</span>));
+assert_eq!(ticket, <span class="t-ty">None</span>);</pre>
+<div class="scroll"><table><thead><tr><th>Pre</th><th>Uslov</th><th>Vraća</th><th>Ostaje</th></tr></thead><tbody><tr><td><code>Some(x)</code></td><td>važi</td><td><code>Some(x)</code></td><td><code>None</code></td></tr><tr><td><code>Some(x)</code></td><td>ne važi</td><td><code>None</code></td><td><code>Some(x)</code></td></tr><tr><td><code>None</code></td><td>ne ispituje se</td><td><code>None</code></td><td><code>None</code></td></tr></tbody></table></div></div></section>
+<section><h3>Čemu služi</h3><div><p>Bez ove metode su to dva koraka: pogledaj, pa uzmi. U drugom se mora ponovo tvrditi ono što je prvi već utvrdio:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> slot = <span class="t-ty">Some</span>(<span class="t-ty">String</span>::from(<span class="t-num">"višak"</span>));
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> taken = <span class="t-ty">None</span>;
+<span class="t-kw">if</span> slot.as_ref().is_some_and(|text| text.len() &gt; <span class="t-num">3</span>) {
+    taken = slot.take();
+}
+assert_eq!(taken.as_deref(), <span class="t-ty">Some</span>(<span class="t-num">"višak"</span>));
+
+<span class="t-com">// Isto, u jednom koraku.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> slot = <span class="t-ty">Some</span>(<span class="t-ty">String</span>::from(<span class="t-num">"višak"</span>));
+<span class="t-kw">let</span> taken = slot.take_if(|text| text.len() &gt; <span class="t-num">3</span>);
+assert_eq!(taken.as_deref(), <span class="t-ty">Some</span>(<span class="t-num">"višak"</span>));
+assert_eq!(slot, <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Izbacivanje čvorova iz liste</h3><div><p>Kod povezanih lista se stalno radi baš to: izvadi sledeći čvor, ali samo ako je višak. Uz <code>while let</code> nastaje kratka petlja:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{list_from, list_to_vec};
+
+<span class="t-com">// Posle svakog čvora izbaci one koji su mu jednaki.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list_from(&amp;[<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">8</span>]);
+<span class="t-kw">let</span> first = head.as_mut().unwrap();
+<span class="t-kw">let</span> val = first.val;
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(copy) = first.next.take_if(|next| next.val == val) {
+    <span class="t-com">// Na mesto izvađenog dolazi ono što je bilo iza njega.</span>
+    first.next = copy.next;
+}
+assert_eq!(list_to_vec(&amp;head), [<span class="t-num">5</span>, <span class="t-num">8</span>]);</pre>
+<div class="strip"><div class="step"><span>gleda se drugi čvor</span><div class="cells"><span class="c active"><b>5</b><small>first</small></span><span class="word">→</span><span class="c compare"><b>5</b></span><span class="word">→</span><span class="c "><b>5</b></span><span class="word">→</span><span class="c "><b>8</b></span></div></div><div class="step"><span>izbačen, gleda se sledeći</span><div class="cells"><span class="c active"><b>5</b><small>first</small></span><span class="word">→</span><span class="c compare"><b>5</b></span><span class="word">→</span><span class="c "><b>8</b></span></div></div><div class="step"><span>8 nije isto, ostaje</span><div class="cells"><span class="c active"><b>5</b><small>first</small></span><span class="word">→</span><span class="c found"><b>8</b></span></div></div></div>
+<p>Petlja staje iz dva razloga: sledećeg čvora nema, ili je drugačiji. U oba slučaja <code>take_if</code> vraća <code>None</code>, pa ih ne treba razlikovati. Ovako rade izabrana rešenja zadataka <a href="../problems/leetcode_0083_remove_duplicates_list/index.html#u_mestu">Remove Duplicates from Sorted List</a>, <a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html#u_mestu">Remove Duplicates from Sorted List II</a> i <a href="../problems/leetcode_0203_remove_linked_list_elements/index.html#mesto">Remove Linked List Elements</a>.</p></div></section>
+<section><h3>Uslov dobija promenljivu referencu</h3><div><p>Zatvorenje prima <code>&amp;mut T</code>, pa sme i da promeni vrednost dok odlučuje. To je korisno za brojače:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> lives = <span class="t-ty">Some</span>(<span class="t-num">2</span>);
+<span class="t-kw">let</span> lose = |n: &amp;<span class="t-kw">mut</span> <span class="t-ty">i32</span>| {
+    *n -= <span class="t-num">1</span>;
+    *n == <span class="t-num">0</span>
+};
+assert_eq!(lives.take_if(lose), <span class="t-ty">None</span>); <span class="t-com">// ostaje jedan</span>
+assert_eq!(lives, <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(lives.take_if(lose), <span class="t-ty">Some</span>(<span class="t-num">0</span>)); <span class="t-com">// potrošeno</span>
+assert_eq!(lives, <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Srodno</h3><div><ul><li><code>Option::filter</code> pita isto, ali preuzima ceo <code>Option</code> i vrednost koja ne prođe <b>baci</b>. <code>take_if</code> je ostavi.</li><li><a href="peekable.html">peekable</a> ima <code>next_if</code>, što je ista misao nad iteratorom: uzmi sledeći samo ako odgovara.</li><li>Za <code>Vec</code> postoji <code>pop_if</code>, koji skida poslednji element ako ispunjava uslov.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Verzija Rusta.</b> Metoda postoji od verzije 1.80. U starijem izdanju se piše sa <code>is_some_and</code> i <code>take</code>.</li><li><b>Pozajmice u uslovu.</b> Dok uslov radi, <code>Option</code> je pozajmljen. Ako uslov koristi podatak iz iste strukture, najlakše je prvo ga prepisati u promenljivu, kao <code>val</code> u primeru.</li><li><b>Promena bez uzimanja.</b> Ako uslov izmeni vrednost i vrati <code>false</code>, izmena ostaje.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0083_remove_duplicates_list/index.html">83. Remove Duplicates from Sorted List</a>: U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="is-some-and-i-is-none-or.html">is_some_and and is_none_or</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="take.html">take</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":102,"of":117,"prev":{"name":"take","href":"take.html"},"next":{"name":"take_while","href":"take-while.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>div_euclid</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">div_euclid</h1><p>Celobrojno deljenje koje sa pozitivnim deliocem uvek zaokružuje naniže, i za negativne brojeve. Par mu je rem_euclid, ostatak koji nikad nije negativan.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.div_euclid" target="_blank" rel="noopener">i32::div_euclid ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.rem_euclid" target="_blank" rel="noopener">i32::rem_euclid ↗</a><a href="https://doc.rust-lang.org/reference/expressions/operator-expr.html#arithmetic-and-logical-binary-operators" target="_blank" rel="noopener">Aritmetički operatori ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Kad se −7 podeli sa 4, tačan rezultat je −1,75. Ceo broj mora da se zaokruži, a mogućnosti su dve: −1 ili −2. Operator <code>/</code> u Rustu bira −1, jer odseca decimale, to jest ide <b>ka nuli</b>. <code>div_euclid</code> sa pozitivnim deliocem bira −2, jer ide <b>naniže</b>.</p>
+<pre>assert_eq!(-<span class="t-num">7</span> / <span class="t-num">4</span>, -<span class="t-num">1</span>);
+assert_eq!((-7_i32).div_euclid(<span class="t-num">4</span>), -<span class="t-num">2</span>);
+
+<span class="t-com">// Za brojeve koji nisu negativni razlike nema.</span>
+assert_eq!(<span class="t-num">7</span> / <span class="t-num">4</span>, <span class="t-num">1</span>);
+assert_eq!(7_i32.div_euclid(<span class="t-num">4</span>), <span class="t-num">1</span>);</pre>
+<p>Uz svako deljenje ide i njegov ostatak. <code>%</code> ide uz <code>/</code>, pa ostatak ima znak deljenika. <code>rem_euclid</code> ide uz <code>div_euclid</code> i uvek je od 0 do delioca manje jedan:</p>
+<pre>assert_eq!(-<span class="t-num">7</span> % <span class="t-num">4</span>, -<span class="t-num">3</span>);
+assert_eq!((-7_i32).rem_euclid(<span class="t-num">4</span>), <span class="t-num">1</span>);
+
+<span class="t-com">// U oba para važi isto: količnik · delilac + ostatak je polazni broj.</span>
+<span class="t-kw">let</span> x = -7_i32;
+assert_eq!(x / <span class="t-num">4</span> * <span class="t-num">4</span> + x % <span class="t-num">4</span>, x);
+assert_eq!(x.div_euclid(<span class="t-num">4</span>) * <span class="t-num">4</span> + x.rem_euclid(<span class="t-num">4</span>), x);</pre></div></section>
+<section><h3>Zašto je to važno</h3><div><p>Deljenje se često koristi da se brojevna prava podeli na jednake delove: kante po vrednosti, polja mreže, dani iz sekundi, stranice. Tu nije važan sam količnik, nego da svaki deo bude <b>jednako širok</b>. Sa <code>/</code> nije:</p>
+<div class="strip"><div class="step"><span>x</span><div class="cells"><span class="c "><b>-8</b></span><span class="c "><b>-7</b></span><span class="c "><b>-6</b></span><span class="c "><b>-5</b></span><span class="c "><b>-4</b></span><span class="c "><b>-3</b></span><span class="c "><b>-2</b></span><span class="c "><b>-1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>x / 4</span><div class="cells"><span class="c "><b>-2</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>x.div_euclid(4)</span><div class="cells"><span class="c "><b>-2</b></span><span class="c "><b>-2</b></span><span class="c "><b>-2</b></span><span class="c "><b>-2</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>0</b></span><span class="c found"><b>0</b></span><span class="c found"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Deo 0 je kod običnog deljenja dobio sedam vrednosti umesto četiri, jer se zaokružuje ka nuli sa obe strane. <code>div_euclid</code> nema to posebno mesto.</p>
+<pre><span class="t-kw">fn</span> width(part: <span class="t-ty">i32</span>, f: <span class="t-kw">fn</span>(<span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    (-<span class="t-num">100</span>..<span class="t-num">100</span>).filter(|&amp;x| f(x) == part).count()
+}
+
+assert_eq!(width(<span class="t-num">0</span>, |x| x / <span class="t-num">4</span>), <span class="t-num">7</span>);
+assert_eq!(width(<span class="t-num">1</span>, |x| x / <span class="t-num">4</span>), <span class="t-num">4</span>);
+assert_eq!(width(<span class="t-num">0</span>, |x| x.div_euclid(<span class="t-num">4</span>)), <span class="t-num">4</span>);
+assert_eq!(width(<span class="t-num">1</span>, |x| x.div_euclid(<span class="t-num">4</span>)), <span class="t-num">4</span>);</pre></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0220_contains_duplicate_3/index.html#kante">Contains Duplicate III</a> su vrednosti podeljene na <a href="kante-po-vrednosti.html">kante</a> širine t + 1, i dva broja iz iste kante se bez provere proglašavaju bliskim. Sa t = 3 bi obično deljenje stavilo −3 i 3 u istu kantu, iako se razlikuju za 6. Rešenje bi radilo na svakom primeru bez negativnih brojeva, a grešilo tek kad se pojave sa obe strane nule.</p></div></section>
+<section><h3>Drugi primeri</h3><div><ul><li><b>Dan iz vremena.</b> Sekunde pre 1. januara 1970. su negativne. Dan je <code>seconds.div_euclid(86_400)</code>, a vreme u danu <code>seconds.rem_euclid(86_400)</code>. Sa <code>/</code> bi poslednji dan 1969. i prvi dan 1970. bili isti.</li><li><b>Polje mreže.</b> Tačka (−3, 5) na mreži polja širine 10 pripada polju (−1, 0), a ne (0, 0).</li><li><b>Kretanje u krug.</b> <code>(i - 1).rem_euclid(n)</code> je prethodno mesto i kad je <code>i</code> nula.</li></ul>
+<pre><span class="t-kw">let</span> seconds = -1_i64; <span class="t-com">// sekund pre ponoći, 31. decembra 1969.</span>
+assert_eq!(seconds.div_euclid(<span class="t-num">86_400</span>), -<span class="t-num">1</span>);
+assert_eq!(seconds.rem_euclid(<span class="t-num">86_400</span>), <span class="t-num">86_399</span>);
+assert_eq!(seconds / <span class="t-num">86_400</span>, <span class="t-num">0</span>); <span class="t-com">// pogrešan dan</span></pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Negativan delilac.</b> <code>div_euclid</code> nije uvek „naniže“. Pravilo je da ostatak bude od 0 do |delilac| − 1, pa je <code>7_i32.div_euclid(-4)</code> jednako −1, a ne −2. Sa pozitivnim deliocem su ta dva pravila ista.</li><li><b>Nula i prelivanje.</b> Deljenje nulom pukne, kao i kod <code>/</code>. Isto važi za najmanji broj podeljen sa −1, jer rezultat ne staje u tip.</li><li><b>Znak ispred metode.</b> <code>-7_i32.div_euclid(4)</code> je <code>-(7.div_euclid(4))</code>, dakle −1. Negativan broj ide u zagradu.</li><li><b>Tipovi bez znaka.</b> Za <code>u32</code> i <code>usize</code> je isto što i <code>/</code>, pa nema razloga da se piše.</li></ul>
+<pre>assert_eq!(7_i32.div_euclid(-<span class="t-num">4</span>), -<span class="t-num">1</span>);
+assert_eq!(-7_i32.div_euclid(<span class="t-num">4</span>), -<span class="t-num">1</span>); <span class="t-com">// minus se primeni na kraju</span>
+assert_eq!((-7_i32).div_euclid(<span class="t-num">4</span>), -<span class="t-num">2</span>);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_div_euclid(-<span class="t-num">1</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kada ne treba</h3><div><p>Kad se zna da brojevi nisu negativni, <code>/</code> je kraće i jasnije. I kad se baš traži odsecanje, na primer prosek za prikaz ili pravilo zadatka koje kaže „zaokruži ka nuli“: tada je <code>/</code> tačan izbor, a <code>div_euclid</code> greška.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="abs-diff.html">abs_diff</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="try-from.html">try_from</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":23,"of":117,"prev":{"name":"Default","href":"default.html"},"next":{"name":"Drop","href":"drop.html"}}]);</script>
+</body>
+</html>

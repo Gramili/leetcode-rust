@@ -1,0 +1,12 @@
+[package]
+name = "methods"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# Samo za merenje: LeetCode rešenja sa kojima se praktični oblici porede.
+[dev-dependencies]
+leetcode_0044_wildcard_matching = { path = "../../problems/leetcode_0044_wildcard_matching" }
+leetcode_0064_minimum_path_sum = { path = "../../problems/leetcode_0064_minimum_path_sum" }
+leetcode_0072_edit_distance = { path = "../../problems/leetcode_0072_edit_distance" }
+leetcode_0077_combinations = { path = "../../problems/leetcode_0077_combinations" }

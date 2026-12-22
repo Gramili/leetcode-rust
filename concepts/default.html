@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Default</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Default</h1><p>Osobina tipa koji ima prirodnu „praznu“ ili početnu vrednost, dostupnu preko Default::default().</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/default/trait.Default.html" target="_blank" rel="noopener">Default ↗</a><a href="https://doc.rust-lang.org/book/appendix-03-derivable-traits.html" target="_blank" rel="noopener">Izvođenje osobina (derive) ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p>Mnogi tipovi imaju jednu vrednost koja je očigledan početak: prazan <code>Vec</code>, prazan <code>String</code>, nula za brojeve, <code>false</code> za <code>bool</code>, <code>None</code> za <code>Option</code>. Osobina (<i>trait</i>) <code>Default</code> daje tu vrednost pod jednim imenom, <code>Default::default()</code>, pa kod koji ne zna o kom je tipu reč ipak može da ga napravi.</p>
+<pre><span class="t-kw">let</span> v: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Default</span>::default();
+<span class="t-kw">let</span> s: <span class="t-ty">String</span> = <span class="t-ty">Default</span>::default();
+<span class="t-kw">let</span> n: <span class="t-ty">i64</span> = <span class="t-ty">Default</span>::default();
+<span class="t-kw">let</span> o: <span class="t-ty">Option</span>&lt;<span class="t-ty">u8</span>&gt; = <span class="t-ty">Default</span>::default();
+assert!(v.is_empty());
+assert_eq!(s, <span class="t-num">""</span>);
+assert_eq!(n, <span class="t-num">0</span>);
+assert_eq!(o, <span class="t-ty">None</span>);</pre>
+<p>Tip se zaključi iz mesta gde se vrednost koristi, kao i kod <code>parse</code> ili <code>collect</code>.</p></div></section>
+<section><h3>Gde se koristi sam od sebe</h3><div><p>Više metoda u standardnoj biblioteci traži <code>Default</code> baš zato da bi mogla da napravi početnu vrednost umesto korisnika:</p>
+<ul><li><a href="or-default.html">or_default</a>: <code>*counts.entry(word).or_default() += 1</code> ubaci nulu ako ključa nema;</li><li><a href="mem-take.html">mem::take</a> vadi vrednost i na njeno mesto ostavlja <code>Default::default()</code>;</li><li><code>unwrap_or_default</code> na <code>Option</code> i <code>Result</code>;</li><li><code>..Default::default()</code> u pravljenju strukture popuni sva polja koja nisu navedena.</li></ul>
+<pre>#[derive(<span class="t-ty">Default</span>, <span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Settings</span> {
+    width: <span class="t-ty">u32</span>,
+    title: <span class="t-ty">String</span>,
+    dark: <span class="t-ty">bool</span>,
+}
+
+<span class="t-kw">let</span> s = <span class="t-ty">Settings</span> { width: <span class="t-num">80</span>, ..<span class="t-ty">Default</span>::default() };
+assert_eq!(s, <span class="t-ty">Settings</span> { width: <span class="t-num">80</span>, title: <span class="t-ty">String</span>::new(), dark: <span class="t-kw">false</span> });</pre></div></section>
+<section><h3>derive ili ručno</h3><div><p>Kad je početna vrednost strukture ista kao početne vrednosti svih polja, dovoljno je <code>#[derive(Default)]</code>. Kad nije, ili kad tip već ima <code>new()</code> koji radi pravu stvar, <code>Default</code> se piše ručno i samo poziva <code>new</code>:</p>
+<pre><span class="t-kw">pub</span> <span class="t-kw">struct</span> <span class="t-ty">MinStack</span> {
+    diffs: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;,
+    min: <span class="t-ty">i64</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">MinStack</span> {
+    <span class="t-kw">pub</span> <span class="t-kw">fn</span> new() -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">MinStack</span> { diffs: <span class="t-ty">Vec</span>::new(), min: <span class="t-num">0</span> }
+    }
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Default</span> <span class="t-kw">for</span> <span class="t-ty">MinStack</span> {
+    <span class="t-kw">fn</span> default() -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">Self</span>::new()
+    }
+}
+
+<span class="t-kw">let</span> a = <span class="t-ty">MinStack</span>::default();
+assert!(a.diffs.is_empty() &amp;&amp; a.min == <span class="t-num">0</span>);</pre>
+<p>Tako je urađeno u <a href="../problems/leetcode_0155_min_stack/index.html#razlika">zadatku 155</a>: Clippy (<code>new_without_default</code>) upozorava kad javan tip ima <code>new()</code> bez argumenata, a nema <code>Default</code>. Razlog je da tip može da se koristi i tamo gde biblioteka traži <code>Default</code>, na primer kao vrednost u mapi sa <code>or_default</code>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Nije svaki tip prirodno prazan.</b> Za <code>File</code>, mrežnu vezu ili tip koji mora da dobije podatke pri pravljenju, <code>Default</code> bi morao da izmisli nešto besmisleno. Takvi tipovi ga i nemaju, i to je dobro.</li><li><b><code>derive</code> traži <code>Default</code> za svako polje.</b> Polje tipa bez <code>Default</code> sprečava izvođenje, pa se piše ručno.</li><li><b>Nabrajanje (<code>enum</code>)</b> može da izvede <code>Default</code> samo ako se jedna varijanta označi sa <code>#[default]</code>.</li></ul>
+<pre>#[derive(<span class="t-ty">Default</span>, <span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">enum</span> <span class="t-ty">Theme</span> {
+    #[default]
+    <span class="t-ty">Auto</span>,
+    <span class="t-ty">Light</span>,
+    <span class="t-ty">Dark</span>,
+}
+assert_eq!(<span class="t-ty">Theme</span>::default(), <span class="t-ty">Theme</span>::<span class="t-ty">Auto</span>);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html">232. Implement Queue using Stacks</a>: Red sa push, pop, peek i empty, napravljen od samo dva steka.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="impl-i-metode.html">impl and methods</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="or-default.html">or_default</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":22,"of":117,"prev":{"name":"dedup","href":"dedup.html"},"next":{"name":"div_euclid","href":"div-euclid.html"}}]);</script>
+</body>
+</html>

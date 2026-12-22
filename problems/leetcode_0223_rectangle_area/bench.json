@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "overlap": 6.35, "grid_cells": 21.18},
+    {"n": 100, "overlap": 5.52, "grid_cells": 21.57},
+    {"n": 1000, "overlap": 5.51, "grid_cells": 26.08},
+    {"n": 10000, "overlap": 5.54, "grid_cells": 32.02}
+  ],
+  "apart": [
+    {"n": 10, "overlap": 6.35, "grid_cells": 19.45},
+    {"n": 100, "overlap": 5.58, "grid_cells": 18.80},
+    {"n": 1000, "overlap": 5.47, "grid_cells": 18.73},
+    {"n": 10000, "overlap": 5.54, "grid_cells": 18.76}
+  ],
+  "inside": [
+    {"n": 10, "overlap": 6.35, "grid_cells": 19.18},
+    {"n": 100, "overlap": 5.57, "grid_cells": 18.35},
+    {"n": 1000, "overlap": 5.48, "grid_cells": 18.27},
+    {"n": 10000, "overlap": 5.54, "grid_cells": 18.33}
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign as a marker</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Sign as a marker</h1><p><b>Oznaka u znaku broja.</b> Minus na mestu v − 1 znači „broj v je viđen“. Niz tako služi kao sopstvena tabela, bez dodatne memorije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Za pitanje „koji su brojevi od 1 do n viđeni“ dovoljna je tabela od n polja sa „da“ ili „ne“. Ako su svi brojevi u nizu pozitivni, takva tabela već postoji: to su <b>znakovi</b> samih brojeva. Svi su plus, dakle svuda piše „ne“.</p>
+<p>Kad se naiđe na broj v, broj na mestu v − 1 dobije minus. Njegova vrednost se time ne gubi, jer se uvek može pročitati bez znaka.</p>
+<div class="strip"><div class="step"><span>početak, brojevi 1 do 5</span><div class="cells"><span class="c active"><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>viđen 3, mesto 2       </span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>1</b></span><span class="c found"><b>-4</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>viđen 1, mesto 0       </span><div class="cells"><span class="c found"><b>-3</b></span><span class="c "><b>1</b></span><span class="c active"><b>-4</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>viđen 4, mesto 3       </span><div class="cells"><span class="c "><b>-3</b></span><span class="c "><b>1</b></span><span class="c "><b>-4</b></span><span class="c found"><b>-4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>viđen 4 opet           </span><div class="cells"><span class="c "><b>-3</b></span><span class="c "><b>1</b></span><span class="c "><b>-4</b></span><span class="c found"><b>-4</b></span><span class="c active"><b>2</b></span></div></div><div class="step"><span>viđen 2, mesto 1       </span><div class="cells"><span class="c "><b>-3</b></span><span class="c found"><b>-1</b></span><span class="c "><b>-4</b></span><span class="c "><b>-4</b></span><span class="c compare"><b>2</b></span></div></div></div>
+<p>Na kraju je bez minusa samo mesto 4, a ono pripada broju 5. Dakle, 5 nedostaje.</p>
+<pre><span class="t-com">/// Brojevi moraju da budu između 1 i n. Vraća one kojih nema.</span>
+<span class="t-kw">fn</span> missing(<span class="t-kw">mut</span> numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..numbers.len() {
+        <span class="t-kw">let</span> place = numbers[i].unsigned_abs() <span class="t-kw">as</span> <span class="t-ty">usize</span> - <span class="t-num">1</span>;
+        numbers[place] = -numbers[place].abs();
+    }
+    (<span class="t-num">1</span>..=numbers.len()).filter(|&amp;v| numbers[v - <span class="t-num">1</span>] &gt; <span class="t-num">0</span>).collect()
+}
+
+assert_eq!(missing(vec![<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">2</span>]), [<span class="t-num">5</span>]);
+assert_eq!(missing(vec![<span class="t-num">2</span>, <span class="t-num">1</span>]), []);</pre></div></section>
+<section><h3>Dva podatka u jednom polju</h3><div><p>Na svakom mestu istovremeno stoje dve nezavisne stvari:</p>
+<ul><li><b>vrednost bez znaka</b> je broj iz ulaza, koji tek treba da se obradi ili je već obrađen;</li><li><b>znak</b> kaže da li je negde u nizu viđen broj koji pripada tom mestu.</li></ul>
+<p>Iz toga slede dva pravila. Pri čitanju se znak uvek odbacuje. Pri upisu se menja samo znak, i to na minus, bez obzira na to kakav je bio.</p>
+<p>Drugo pravilo je razlog za <code>-x.abs()</code> umesto <code>-x</code>. Kod ponovljenog broja bi <code>-x</code> minus vratilo na plus, i broj bi izgledao kao da nije viđen:</p>
+<pre><span class="t-kw">let</span> marked = -<span class="t-num">4</span>;
+assert_eq!(-marked, <span class="t-num">4</span>); <span class="t-com">// oznaka je nestala</span>
+assert_eq!(-<span class="t-ty">i32</span>::abs(marked), -<span class="t-num">4</span>); <span class="t-com">// oznaka ostaje</span></pre>
+<p>Nekad je baš to korisno. Ako se oznaka menja pri svakom pojavljivanju, plus na kraju znači „paran broj puta“.</p></div></section>
+<section><h3>Kad ulaz ima i negativne brojeve</h3><div><p>Znak je slobodan samo ako ništa ne znači. Ako u ulazu ima negativnih ili nula, prvo moraju da se uklone. Upiše se neki pozitivan broj koji ne označava ništa, na primer n + 1:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">3</span>, <span class="t-num">0</span>, -<span class="t-num">7</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> out_of_range = numbers.len() <span class="t-kw">as</span> <span class="t-ty">i32</span> + <span class="t-num">1</span>;
+<span class="t-kw">for</span> x <span class="t-kw">in</span> &amp;<span class="t-kw">mut</span> numbers {
+    <span class="t-kw">if</span> *x &lt;= <span class="t-num">0</span> {
+        *x = out_of_range;
+    }
+}
+assert_eq!(numbers, [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">1</span>]);</pre>
+<p>Posle toga je svaki minus u nizu naša oznaka. Broj n + 1 pri obradi otpada proverom granice. Ovako radi izabrano rešenje za <a href="../problems/leetcode_0041_first_missing_positive/index.html#oznake">First Missing Positive</a>.</p>
+<p>Nula nije dobra zamena, jer nema znak: <code>-0</code> je i dalje <code>0</code>, pa takvo mesto ne bi moglo da dobije oznaku.</p></div></section>
+<section><h3>Zašto ne posebna tabela</h3><div><p>Posebna tabela je jednostavnija, ne menja ulaz i u merenju je obično brža. Oznaka u znaku ima smisla samo kad je stalna dodatna memorija uslov, ili kad je niz toliko velik da za još jedan nema mesta.</p>
+<p>Isto radi i <a href="ciklicna-zamena.html">ciklična zamena</a>, koja umesto znaka menja raspored. Ona je bolja kad su brojevi bez znaka, ili kad posle treba znati i koji su brojevi suvišni.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je O(n): jedan prolaz za oznake i jedan za čitanje rezultata. Memorija je O(1).</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Čitanje bez uklanjanja znaka.</b> Broj koji je ranije dobio oznaku bi izgledao kao negativan i bio bi preskočen, ili bi kao mesto u nizu prekinuo program.</li><li><b>Najmanji <code>i32</code>.</b> Njegova apsolutna vrednost ne staje u <code>i32</code>. Zato se koristi <a href="unsigned-abs.html">unsigned_abs</a>, ili se takvi brojevi uklone pre označavanja.</li><li><b>Ulaz ostaje izmenjen.</b> Kad su u početku svi pozitivni, niz se vraća jednim prolazom sa <code>abs()</code>. Ako su negativni prepisani, povratka nema.</li><li><b>Samo jedan bit.</b> Znak može da kaže „viđen“ ili „nije viđen“. Za broj pojavljivanja treba drugi način, na primer dodavanje broja većeg od n.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="oznake-u-prvom-redu-i-koloni.html">First row and column as markers</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":115,"of":145,"prev":{"name":"Sieve","href":"sito.html"},"next":{"name":"Simulation","href":"simulacija.html"}}]);</script>
+</body>
+</html>

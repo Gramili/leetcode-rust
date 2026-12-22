@@ -1,0 +1,29 @@
+{
+  "nested": [
+    {"n": 10, "remove_pairs": 970.7, "recursive": 42.0, "stack": 111.9, "in_place": 38.5},
+    {"n": 30, "remove_pairs": 4082.2, "recursive": 91.2, "stack": 209.4, "in_place": 79.5},
+    {"n": 100, "remove_pairs": 20734.9, "recursive": 256.1, "stack": 505.2, "in_place": 214.0},
+    {"n": 300, "remove_pairs": 123218.0, "recursive": 680.6, "stack": 1113.8, "in_place": 577.9},
+    {"n": 1000, "remove_pairs": 1024442.0, "recursive": 2069.7, "stack": 2796.9, "in_place": 1823.4},
+    {"n": 3000, "remove_pairs": 8299803.9, "recursive": 6141.4, "stack": 7395.1, "in_place": 5367.3},
+    {"n": 10000, "remove_pairs": 87006739.3, "recursive": 20305.2, "stack": 22208.1, "in_place": 17623.0}
+  ],
+  "flat": [
+    {"n": 10, "remove_pairs": 231.7, "recursive": 42.0, "stack": 68.5, "in_place": 38.2},
+    {"n": 30, "remove_pairs": 321.0, "recursive": 82.8, "stack": 115.9, "in_place": 80.9},
+    {"n": 100, "remove_pairs": 628.9, "recursive": 233.0, "stack": 285.9, "in_place": 202.5},
+    {"n": 300, "remove_pairs": 1570.1, "recursive": 662.2, "stack": 779.9, "in_place": 566.1},
+    {"n": 1000, "remove_pairs": 4634.8, "recursive": 2125.6, "stack": 2461.5, "in_place": 1806.7},
+    {"n": 3000, "remove_pairs": 13680.9, "recursive": 6296.8, "stack": 7265.7, "in_place": 5355.9},
+    {"n": 10000, "remove_pairs": 44386.8, "recursive": 20748.3, "stack": 23968.1, "in_place": 17609.6}
+  ],
+  "mixed": [
+    {"n": 10, "remove_pairs": 286.2, "recursive": 43.6, "stack": 66.9, "in_place": 39.3},
+    {"n": 30, "remove_pairs": 1176.7, "recursive": 88.9, "stack": 162.9, "in_place": 80.0},
+    {"n": 100, "remove_pairs": 2688.0, "recursive": 249.8, "stack": 358.4, "in_place": 222.2},
+    {"n": 300, "remove_pairs": 6133.5, "recursive": 734.9, "stack": 822.7, "in_place": 656.1},
+    {"n": 1000, "remove_pairs": 22647.1, "recursive": 2474.6, "stack": 2533.1, "in_place": 2153.6},
+    {"n": 3000, "remove_pairs": 110927.5, "recursive": 8733.8, "stack": 10933.1, "in_place": 9950.7},
+    {"n": 10000, "remove_pairs": 425120.8, "recursive": 49922.9, "stack": 52319.3, "in_place": 54540.6}
+  ]
+}

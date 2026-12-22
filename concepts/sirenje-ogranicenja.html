@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constraint propagation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Constraint propagation</h1><p><b>Širenje ograničenja.</b> Iz svake odluke odmah izvuci sve što je njome iznuđeno, pa tek onda pogađaj.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>U mnogim zadacima postoji skup nepoznatih i skup pravila koja ih povezuju: sudoku, raspored časova, bojenje mape. Kad se jedna nepoznata odredi, pravila drugima oduzmu neke mogućnosti. Nekoj može da ostane samo jedna, i tada je i ona određena. To opet oduzme nešto trećima.</p>
+<p>Širenje ograničenja je puštanje tog lanca da ide sam, do kraja. Na engleskom se zove „constraint propagation“.</p>
+<p>Samo za sebe često ne reši zadatak, ali ga smanji. Zato se skoro uvek koristi zajedno sa <a href="vracanje-unazad.html">vraćanjem unazad</a>: širi dok ide, pretpostavi nešto, pa opet širi.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Za svaku nepoznatu se čuva <b>skup mogućih vrednosti</b>, a ne samo jedna vrednost ili ništa. Postupak je petlja:</p>
+<ol><li>Primeni svako pravilo: izbaci vrednosti koje više nisu moguće.</li><li>Ako je nekoj nepoznatoj ostala jedna vrednost, odredi je.</li><li>Ako se bilo šta promenilo, ponovi od početka.</li><li>Ako je nekoj ostalo nula vrednosti, ova grana nema rešenje.</li></ol>
+<p>Primer sa četiri ćelije u kojima moraju da budu različiti brojevi od 1 do 4. Polja sadrže moguće vrednosti:</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c "><b>1234</b></span><span class="c "><b>12</b></span><span class="c found"><b>1</b></span><span class="c "><b>123</b></span></div></div><div class="step"><span>posle 1</span><div class="cells"><span class="c compare"><b>234</b></span><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span><span class="c compare"><b>23</b></span></div></div><div class="step"><span>posle 2</span><div class="cells"><span class="c compare"><b>34</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>posle 3</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Nijednom se nije pogađalo, iako je na početku bila poznata samo jedna ćelija.</p>
+<pre><span class="t-com">/// Sve vrednosti moraju da budu različite. Svaka ćelija je maska</span>
+<span class="t-com">/// mogućnosti. Vraća false ako se naiđe na protivrečnost.</span>
+<span class="t-kw">fn</span> spread(cells: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u16</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">let</span> before = cells.to_vec();
+        <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..cells.len() {
+            <span class="t-kw">if</span> cells[i].count_ones() != <span class="t-num">1</span> {
+                <span class="t-kw">continue</span>;
+            }
+            <span class="t-kw">for</span> j <span class="t-kw">in</span> <span class="t-num">0</span>..cells.len() {
+                <span class="t-kw">if</span> j != i {
+                    cells[j] &amp;= !cells[i]; <span class="t-com">// vrednost je zauzeta</span>
+                }
+            }
+        }
+        <span class="t-kw">if</span> cells.contains(&amp;<span class="t-num">0</span>) {
+            <span class="t-kw">return</span> <span class="t-kw">false</span>;
+        }
+        <span class="t-kw">if</span> cells == before {
+            <span class="t-kw">return</span> <span class="t-kw">true</span>; <span class="t-com">// ništa novo</span>
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> cells = [0b1111, 0b0011, 0b0001, 0b0111];
+assert!(spread(&amp;<span class="t-kw">mut</span> cells));
+assert_eq!(cells, [0b1000, 0b0010, 0b0001, 0b0100]);
+
+<span class="t-com">// Tri ćelije, a samo dve vrednosti: pravilo to ne otkrije.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> stuck = [0b011, 0b011, 0b011];
+assert!(spread(&amp;<span class="t-kw">mut</span> stuck));
+assert_eq!(stuck, [0b011, 0b011, 0b011]);</pre>
+<p>Drugi primer pokazuje granicu. Rešenja nema, ali nijedna ćelija nema jednu vrednost, pa lanac ni ne počne. Jača pravila bi to otkrila. Slabija prepuste posao pretrazi.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Iz skupa se izbacuje samo vrednost koja ne može da se pojavi ni u jednom rešenju saglasnom sa dosadašnjim odlukama. Zato se nijedno rešenje ne gubi. Ako neki skup ostane prazan, rešenja u toj grani nema, pa je odustajanje opravdano.</p>
+<p>Petlja mora da se završi: u svakom krugu se bar jedan skup smanji, a ukupan broj vrednosti je konačan.</p>
+<p>Redosled primene pravila ne utiče na krajnje stanje, sve dok se ide do kraja. Utiče samo na to koliko brzo se do njega stigne.</p></div></section>
+<section><h3>Pravila sa dve strane</h3><div><p>Isto ograničenje može da se gleda iz dva ugla. U sudokuu:</p>
+<ul><li><b>Polje sa jednom cifrom.</b> Sve ostale cifre su već u redu, koloni ili kvadratu.</li><li><b>Cifra sa jednim mestom.</b> U celini je ostalo samo jedno polje na koje ona sme, iako to polje možda prima i druge cifre.</li></ul>
+<p>Nijedno ne sadrži ono drugo. Prvo polazi od nepoznatih, a drugo od vrednosti. Zajedno reše mnogo više tabli nego svako za sebe.</p></div></section>
+<section><h3>Koliko daleko ići</h3><div><p>Uvek postoji jače pravilo: parovi, trojke, pravila koja povezuju više celina. Jače pravilo znači manje pogađanja, ali skuplji krug i više koda. Granica se nalazi merenjem.</p>
+<p>Kod zadatka <a href="../problems/leetcode_0037_sudoku_solver/index.html#sirenje_ogranicenja">Sudoku Solver</a> dva najprostija pravila rade u jednom prolazu kroz prazna polja, zahvaljujući <a href="bitmaska.html">bitmaskama</a>. Pogađanja tada ostane malo, pa jača pravila teško da bi vratila ono što koštaju.</p></div></section>
+<section><h3>Zamke</h3><div><p><b>Stati prerano.</b> Ako se posle promene ne prođe ponovo kroz sva pravila, neke posledice ostanu neprimećene. Rezultat je i dalje tačan, ali se pogađa više nego što treba.</p>
+<p><b>Zastarele informacije.</b> Kad se u istom prolazu i čita i upisuje, podaci izračunati na početku prolaza više ne važe sasvim. Pre upisa treba proveriti sadašnje stanje.</p>
+<p><b>Vraćanje stanja.</b> Jedna pretpostavka može da iznudi desetine upisa. Povlačenje samo pretpostavke nije dovoljno, mora da se povuče ceo lanac. Najjednostavnije je da svaka pretpostavka radi nad kopijom. Kad je stanje veliko, vodi se spisak promena pa se one poništavaju unazad.</p>
+<p><b>Mešanje „iznuđeno“ i „pretpostavljeno“.</b> Ono što je iznuđeno pre prve pretpostavke važi uvek. Ono posle nje važi samo ako je pretpostavka tačna.</p></div></section>
+<section><h3>Složenost</h3><div><p>Samo širenje je polinomsko, i po pravilu brzo. Celo rešavanje ostaje eksponencijalno u najgorem slučaju, jer broj pretpostavki nije ograničen ničim boljim. Dobitak je u tome što je grana mnogo manje i što su kraće.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#sirenje_ogranicenja">Sudoku Solver</a> svaki kadar je jedan prolaz: prvo pravilo, drugo pravilo, pretpostavka ili protivrečnost. Primer sa LeetCode-a se reši bez ijedne pretpostavke.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="algoritam-x.html">Algorithm X</a><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="najmanje-mogucnosti-prvo.html">Minimum remaining values</a><a class="tag" href="simulacija.html">Simulation</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":24,"of":145,"prev":{"name":"Complete binary tree","href":"potpuno-binarno-stablo.html"},"next":{"name":"Coordinate compression","href":"sazimanje-koordinata.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling array</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Rolling array</h1><p><b>Jedan red tabele.</b> Kad polje zavisi samo od prethodnog i sopstvenog reda, cela tabela se zameni jednim redom koji se prepisuje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="dinamicko-programiranje.html">Dinamičko programiranje</a> često popunjava tabelu red po red, a novi red gleda samo red iznad. Svi stariji redovi su tada višak. Umesto m redova dovoljan je jedan: pre upisa u njemu stoje stari brojevi, a posle upisa novi.</p>
+<p>Primer je broj puteva kroz tabelu, gde je svako polje zbir gornjeg i levog. Prelazak sa drugog na treći red izgleda ovako:</p>
+<div class="strip"><div class="step"><span>red 1, gotov      </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>upis na mesto 1   </span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>3</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>4</b></span></div></div><div class="step"><span>upis na mesto 2   </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c active"><b>6</b></span><span class="c dim"><b>4</b></span></div></div><div class="step"><span>upis na mesto 3   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c compare"><b>6</b></span><span class="c active"><b>10</b></span></div></div></div>
+<p>Levo od mesta upisa je već red 2, a desno još uvek red 1. Baš to i treba: levi sused mora da bude nov, a gornji star.</p>
+<pre><span class="t-kw">fn</span> paths(rows: <span class="t-ty">usize</span>, cols: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> ways = vec![<span class="t-num">1</span>; cols];
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">1</span>..rows {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">1</span>..cols {
+            <span class="t-com">// ways[c] je još "gore", ways[c - 1] je već "levo"</span>
+            ways[c] += ways[c - <span class="t-num">1</span>];
+        }
+    }
+    ways[cols - <span class="t-num">1</span>]
+}
+
+assert_eq!(paths(<span class="t-num">3</span>, <span class="t-num">7</span>), <span class="t-num">28</span>);
+assert_eq!(paths(<span class="t-num">1</span>, <span class="t-num">5</span>), <span class="t-num">1</span>);</pre>
+<p>Isto rešenje korak po korak: <a href="../problems/leetcode_0062_unique_paths/index.html#jedan_red">Unique Paths</a>.</p></div></section>
+<section><h3>Pitanje pre upisa</h3><div><p>Za svako polje treba znati tri moguća izvora i da li je u trenutku čitanja u redu stara ili nova vrednost, kad se ide <b>sleva nadesno</b>:</p>
+<div class="scroll"><table><thead><tr><th>Potrebno polje</th><th>Gde je</th><th>Dostupno</th></tr></thead><tbody><tr><td>gore, (r − 1, c)</td><td><code>row[c]</code> pre upisa</td><td>da</td></tr><tr><td>levo, (r, c − 1)</td><td><code>row[c - 1]</code></td><td>da, već novo</td></tr><tr><td>gore levo, (r − 1, c − 1)</td><td>pregaženo</td><td>samo ako se sačuva</td></tr><tr><td>gore desno, (r − 1, c + 1)</td><td><code>row[c + 1]</code></td><td>da, još staro</td></tr></tbody></table></div></div></section>
+<section><h3>Dijagonala</h3><div><p>Polje gore levo se gubi jedan korak pre nego što zatreba. Rešenje je jedna pomoćna promenljiva. Primer je dužina najdužeg zajedničkog podniza dva teksta:</p>
+<pre><span class="t-kw">fn</span> common(a: &amp;[<span class="t-ty">u8</span>], b: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> row = vec![<span class="t-num">0</span>; b.len() + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> a {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> corner = <span class="t-num">0</span>; <span class="t-com">// gore levo, iz prethodnog reda</span>
+        <span class="t-kw">for</span> (c, &amp;y) <span class="t-kw">in</span> b.iter().enumerate() {
+            <span class="t-kw">let</span> above = row[c + <span class="t-num">1</span>]; <span class="t-com">// sačuvaj pre nego što se pregazi</span>
+            row[c + <span class="t-num">1</span>] = <span class="t-kw">if</span> x == y { corner + <span class="t-num">1</span> } <span class="t-kw">else</span> { above.max(row[c]) };
+            corner = above; <span class="t-com">// za sledeću kolonu je ovo gore levo</span>
+        }
+    }
+    row[b.len()]
+}
+
+assert_eq!(common(b<span class="t-num">"abcde"</span>, b<span class="t-num">"ace"</span>), <span class="t-num">3</span>);
+assert_eq!(common(b<span class="t-num">"abc"</span>, b<span class="t-num">"xyz"</span>), <span class="t-num">0</span>);</pre>
+<p>Isti postupak, sa sva tri suseda, koristi <a href="../problems/leetcode_0072_edit_distance/index.html#jedan_red">Edit Distance</a>. Koristi ga i <a href="../problems/leetcode_0221_maximal_square/index.html#jedan-red">Maximal Square</a>, gde se uz niz na slici vidi i sačuvani ugao.</p>
+<p>Druga mogućnost su dva reda, stari i nov, koji se posle svakog reda zamene pomoću <a href="mem-swap.html">mem::swap</a>. Troši dvaput više, ali nema šta da se pobrka.</p></div></section>
+<section><h3>Smer obilaska</h3><div><p>Ako novo polje sme da koristi samo stari red, a čita i mesta levo od sebe, ide se <b>zdesna nalevo</b>. Tada je sve levo još netaknuto. Najpoznatiji primer je <a href="problem-ranca.html">problem ranca</a>: smer odlučuje da li se predmet sme uzeti jednom ili više puta.</p>
+<pre><span class="t-com">/// Koliko zbirova do `most` može da se sastavi od datih brojeva.</span>
+<span class="t-kw">fn</span> reachable(numbers: &amp;[<span class="t-ty">usize</span>], most: <span class="t-ty">usize</span>, once: <span class="t-ty">bool</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> can = vec![<span class="t-kw">false</span>; most + <span class="t-num">1</span>];
+    can[<span class="t-num">0</span>] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> numbers {
+        <span class="t-kw">if</span> once {
+            <span class="t-kw">for</span> s <span class="t-kw">in</span> (x..=most).rev() {
+                can[s] |= can[s - x]; <span class="t-com">// levo je još bez ovog broja</span>
+            }
+        } <span class="t-kw">else</span> {
+            <span class="t-kw">for</span> s <span class="t-kw">in</span> x..=most {
+                can[s] |= can[s - x]; <span class="t-com">// levo ga je možda već uzelo</span>
+            }
+        }
+    }
+    can.iter().filter(|&amp;&amp;yes| yes).count()
+}
+
+assert_eq!(reachable(&amp;[<span class="t-num">3</span>], <span class="t-num">9</span>, <span class="t-kw">true</span>), <span class="t-num">2</span>); <span class="t-com">// 0 i 3</span>
+assert_eq!(reachable(&amp;[<span class="t-num">3</span>], <span class="t-num">9</span>, <span class="t-kw">false</span>), <span class="t-num">4</span>); <span class="t-com">// 0, 3, 6 i 9</span></pre>
+<p>Pogrešan smer ne prijavljuje grešku, samo reši drugi zadatak. Najmanji primer je jedan red Paskalovog trougla, gde je svaki broj zbir gornjeg i gornjeg levog: <a href="../problems/leetcode_0119_pascals_triangle_2/index.html#jedan_red">Pascal's Triangle II</a> pokazuje i šta ispadne kad se krene sa pogrešne strane. U zadatku <a href="../problems/leetcode_0115_distinct_subsequences/index.html#jedan_red">Distinct Subsequences</a> bi sleva nadesno jedno slovo poslužilo kao dva.</p>
+<p>Smer po redovima je druga odluka. Kod <a href="../problems/leetcode_0120_triangle/index.html#odozdo">trougla</a> se ide od dna ka vrhu, jer tada svako polje ima oba suseda, pa izuzeci na ivicama nestanu.</p></div></section>
+<section><h3>Zamišljen red i kolona</h3><div><p>Prvi red nema šta da čita iznad sebe. Umesto posebne petlje, red se na početku popuni vrednostima „iznad tabele“. Za prebrojavanje su to nule sa jednom jedinicom iznad starta, kao u zadatku <a href="../problems/leetcode_0063_unique_paths_2/index.html#jedan_red">Unique Paths II</a>, a za minimum beskonačno sa jednom nulom, kao u <a href="../problems/leetcode_0064_minimum_path_sum/index.html#jedan_red">Minimum Path Sum</a>.</p></div></section>
+<section><h3>Kad se ne pamte brojevi nego veze</h3><div><p>Isti potez radi i van dinamičkog programiranja: ako sledeći red zavisi samo od prethodnog, ostali se zaboravljaju. U zadatku <a href="../problems/leetcode_0200_number_of_islands/index.html#dva-reda">Number of Islands</a> se za gornji red ne pamti nikakva cena, nego koja su njegova polja već povezana. To je sve što o pročitanom delu mreže treba znati.</p></div></section>
+<section><h3>Šta se gubi</h3><div><p>Red zna samo <b>vrednost</b> odgovora. Ako treba i rešenje, na primer sam najjeftiniji put, potrebna je cela tabela, ili bar za svako polje oznaka odakle se došlo. U zadatku 64 se razlika vidi na delu: <a href="../problems/leetcode_0064_minimum_path_sum/index.html#u_mestu">tabela u ulazu</a> na kraju pokazuje put, a jedan red ne može.</p></div></section>
+<section><h3>Koliko se dobija</h3><div><p>Memorija pada sa O(m · n) na O(n), i može na O(min(m, n)) ako tabela sme da se položi na stranu. Za dva teksta od po 10.000 slova to je razlika između 400 MB i 40 KB.</p>
+<p>Vreme ostaje istog reda. U merenju je ipak često manje, jer se stalno čitaju i pišu isti bajtovi, koji su već u kešu procesora.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Prvo napiši ispravnu verziju sa celom tabelom, pa tek onda izbaci redove. Greška u redosledu se lakše nađe kad postoji sa čime da se uporedi.</li><li>Vrednosti koje važe samo za jedan red, kao levi sused prve kolone, moraju da se postave na početku <b>svakog</b> reda.</li><li>Ako polje zavisi od dva prethodna reda, trebaju dva reda, a ne jedan.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0062_unique_paths/index.html">62. Unique Paths</a>: Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0064_minimum_path_sum/index.html">64. Minimum Path Sum</a>: Najmanji zbir cena na putu udesno i nadole kroz tabelu.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0115_distinct_subsequences/index.html">115. Distinct Subsequences</a>: Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.</li><li><a href="../problems/leetcode_0119_pascals_triangle_2/index.html">119. Pascal's Triangle II</a>: Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0123_best_time_stock_3/index.html">123. Best Time to Buy and Sell Stock III</a>: Najveća ukupna zarada sa najviše dve trgovine koje se ne preklapaju.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="rastojanje-izmene.html">Edit distance</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="problem-ranca.html">Knapsack</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="memoizacija.html">Memoization</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":108,"of":145,"prev":{"name":"Reversing a linked list","href":"obrtanje-povezane-liste.html"},"next":{"name":"Rolling hash","href":"kotrljajuci-hes.html"}}]);</script>
+</body>
+</html>

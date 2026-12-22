@@ -1,0 +1,26 @@
+{
+  "nasumicno": [
+    { "n": 10, "labels": 26.65, "forest": 19.06, "union_find": 20.48, "by_size": 29.64, "shorten": 15.70 },
+    { "n": 100, "labels": 85.82, "forest": 26.99, "union_find": 21.83, "by_size": 25.91, "shorten": 19.42 },
+    { "n": 1000, "labels": 454.57, "forest": 65.73, "union_find": 15.98, "by_size": 20.30, "shorten": 17.48 },
+    { "n": 10000, "labels": 4519.42, "forest": 580.62, "union_find": 18.72, "by_size": 28.97, "shorten": 20.05 },
+    { "n": 100000, "labels": 59602.54, "forest": 20419.01, "union_find": 27.42, "by_size": 33.33, "shorten": 34.46 },
+    { "n": 1000000, "labels": null, "forest": null, "union_find": 150.65, "by_size": 149.50, "shorten": 88.60 }
+  ],
+  "zvezda": [
+    { "n": 10, "labels": 14.74, "forest": 14.73, "union_find": 13.37, "by_size": 13.32, "shorten": 13.23 },
+    { "n": 100, "labels": 55.25, "forest": 99.08, "union_find": 15.64, "by_size": 15.91, "shorten": 10.14 },
+    { "n": 1000, "labels": 454.92, "forest": 948.11, "union_find": 9.20, "by_size": 8.97, "shorten": 9.79 },
+    { "n": 10000, "labels": 4335.35, "forest": 9441.19, "union_find": 14.64, "by_size": 14.62, "shorten": 6.66 },
+    { "n": 100000, "labels": 49830.48, "forest": null, "union_find": 14.14, "by_size": 13.94, "shorten": 6.61 },
+    { "n": 1000000, "labels": null, "forest": null, "union_find": 10.00, "by_size": 11.61, "shorten": 7.36 }
+  ],
+  "pitanja": [
+    { "n": 10, "labels": 4.74, "forest": 16.39, "union_find": 14.36, "by_size": 15.57, "shorten": 14.41 },
+    { "n": 100, "labels": 4.75, "forest": 23.27, "union_find": 14.33, "by_size": 16.12, "shorten": 14.39 },
+    { "n": 1000, "labels": 4.75, "forest": 24.55, "union_find": 14.37, "by_size": 15.89, "shorten": 14.43 },
+    { "n": 10000, "labels": 4.76, "forest": 32.40, "union_find": 15.73, "by_size": 19.63, "shorten": 15.73 },
+    { "n": 100000, "labels": 8.31, "forest": 65.78, "union_find": 20.23, "by_size": 25.93, "shorten": 20.15 },
+    { "n": 1000000, "labels": null, "forest": null, "union_find": 30.53, "by_size": 37.70, "shorten": 31.82 }
+  ]
+}

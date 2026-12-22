@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window function</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Window function</h1><p><b>Prozorska funkcija.</b> Računa vrednost iz više redova, a svaki red ostaje u rezultatu; OVER kaže koji se redovi gledaju i kojim redom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Običan <code>SELECT</code> vidi jedan po jedan red. Mnoga pitanja zavise i od drugih redova: koji je ovo po redu, koliko je veći od prethodnog, koliki je zbir do sada, koliki je deo ukupnog.</p>
+<p><a href="group-by-i-agregati.html">GROUP BY</a> ume da sabere više redova, ali ih pri tome <b>spoji</b> u jedan, pa pojedinačni podaci nestanu. Prozorska funkcija računa nad više redova, a ništa ne spaja. Koliko redova uđe, toliko i izađe, svaki sa jednom kolonom više.</p>
+<p>Svi primeri na ovoj strani rade nad tabelom prodaje:</p>
+<div class="scroll"><table><thead><tr><th>dan</th><th>radnja</th><th>iznos</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>10</td></tr><tr><td>2</td><td>A</td><td>30</td></tr><tr><td>3</td><td>B</td><td>20</td></tr><tr><td>4</td><td>A</td><td>20</td></tr><tr><td>5</td><td>B</td><td>50</td></tr></tbody></table></div>
+<p>Grupisanje daje dva reda, po jedan za radnju:</p>
+<pre>SELECT radnja, SUM(iznos) AS ukupno
+FROM Prodaja
+GROUP BY radnja;
+-- A 60
+-- B 70</pre>
+<p>Prozor daje svih pet, i svaki uz sebe nosi zbir svoje radnje:</p>
+<pre>SELECT dan, radnja, iznos,
+  SUM(iznos) OVER (PARTITION BY radnja) AS ukupno
+FROM Prodaja
+ORDER BY dan;
+-- 1 A 10 60
+-- 2 A 30 60
+-- 3 B 20 70
+-- 4 A 20 60
+-- 5 B 50 70</pre>
+<p>Sada u istom redu stoje i iznos i zbir, pa se udeo dobija običnim deljenjem.</p></div></section>
+<section><h3>Tri dela u zagradi</h3><div><p>Sve što prozorsku funkciju razlikuje od obične piše u <code>OVER (...)</code>:</p>
+<ul><li><code>PARTITION BY</code> deli redove na grupe. Račun u svakoj grupi kreće iz početka, a druge grupe ne vidi. Bez njega je cela tabela jedna grupa.</li><li><code>ORDER BY</code> zadaje redosled <b>za računanje</b>. Bez njega pojmovi „prethodni“ i „do sada“ ne znače ništa.</li><li><b>Okvir</b> (<code>ROWS BETWEEN ...</code>) sužava grupu na deo oko trenutnog reda, na primer na poslednja tri.</li></ul>
+<p>Prazne zagrade, <code>OVER ()</code>, znače: gledaj sve redove, redosled nije važan.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Baza redove uredi prvo po <code>PARTITION BY</code>, a unutar grupe po <code>ORDER BY</code>. Zatim kroz njih prođe jednom i usput pamti ono što funkciji treba: brojač, poslednju vrednost ili tekući zbir. Tekući zbir je isto što i <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a> nad nizom:</p>
+<div class="strip"><div class="step"><span>iznos po danu</span><div class="cells"><span class="c active"><b>10</b></span><span class="c active"><b>30</b></span><span class="c active"><b>20</b></span><span class="c active"><b>20</b></span><span class="c active"><b>50</b></span></div></div><div class="step"><span>zbir do sada</span><div class="cells"><span class="c found"><b>10</b></span><span class="c found"><b>40</b></span><span class="c found"><b>60</b></span><span class="c found"><b>80</b></span><span class="c found"><b>130</b></span></div></div></div>
+<pre>SELECT dan, iznos,
+  SUM(iznos) OVER (ORDER BY dan) AS do_sada
+FROM Prodaja
+ORDER BY dan;
+-- 1 10 10
+-- 2 30 40
+-- 3 20 60
+-- 4 20 80
+-- 5 50 130</pre>
+<p>Bez prozora isti zbir traži <a href="podupit.html">podupit</a> koji za svaki red ponovo sabira sve pre njega. To je O(n²), a ovde je posle uređivanja dovoljan jedan prolaz.</p></div></section>
+<section><h3>Koje funkcije postoje</h3><div><div class="scroll"><table><thead><tr><th>vrsta</th><th>funkcije</th><th>gde se vidi</th></tr></thead><tbody><tr><td>redni broj i rang</td><td><code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code></td><td><a href="rangiranje.html">Rangiranje</a></td></tr><tr><td>vrednost iz drugog reda</td><td><code>LAG</code>, <code>LEAD</code>, <code>FIRST_VALUE</code></td><td><a href="susedni-redovi.html">Susedni redovi</a></td></tr><tr><td>zbir, broj, prosek</td><td><code>SUM</code>, <code>COUNT</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td><td>primeri iznad</td></tr></tbody></table></div>
+<p>Korak po korak se rad prozora vidi u zadacima <a href="../problems/leetcode_0178_rank_scores/index.html#dense_rank">Rank Scores</a> i <a href="../problems/leetcode_0180_consecutive_numbers/index.html#prozor">Consecutive Numbers</a>.</p></div></section>
+<section><h3>Zašto ne može u WHERE</h3><div><p>Delovi upita se ne izvršavaju redom kojim su napisani. Logički redosled je: <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <b>prozori</b>, <code>DISTINCT</code>, <code>ORDER BY</code>, <code>LIMIT</code>. Kad se izvršava <code>WHERE</code>, rang još ne postoji, pa ovo baza odbija:</p>
+<pre>-- GREŠKA
+SELECT dan, RANK() OVER (ORDER BY iznos DESC) AS mesto
+FROM Prodaja
+WHERE RANK() OVER (ORDER BY iznos DESC) = 1;</pre>
+<p>Rešenje je da se prozor izračuna u unutrašnjem upitu, a uslov napiše spolja:</p>
+<pre>WITH poredjano AS (
+  SELECT dan, RANK() OVER (ORDER BY iznos DESC) AS mesto
+  FROM Prodaja
+)
+SELECT dan FROM poredjano WHERE mesto = 1;
+-- 5</pre>
+<p>Iz istog razloga prozor vidi samo redove koji su <b>prošli</b> <code>WHERE</code>. Ako se unutra izbaci radnja B, rang se računa kao da ona ne postoji. To nekad jeste ono što treba, a nekad nije.</p></div></section>
+<section><h3>Složenost</h3><div><p>Glavni trošak je uređivanje, O(n log n), i mesto za uređene redove, O(n). Sam prolaz je O(n). Ako postoji indeks po istim kolonama, baza redove može da pročita već uređene i preskoči prvi deo. Da li će to uraditi, odlučuje ona, a pokazuje <code>EXPLAIN</code>.</p>
+<p>Dve funkcije sa istim <code>OVER</code> dele uređivanje. Dve sa različitim ga obično traže svaka za sebe. To je razlika između rešenja <a href="../problems/leetcode_0180_consecutive_numbers/index.html#prozor">LEAD</a> i <a href="../problems/leetcode_0180_consecutive_numbers/index.html#ostrva">ostrva</a> u zadatku 180.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>ORDER BY</code> u prozoru ne uređuje izlaz.</b> Ako je redosled rezultata važan, na kraju upita mora da stoji još jedan <code>ORDER BY</code>.</li><li><b>Dodat <code>ORDER BY</code> menja zbir.</b> <code>SUM(iznos) OVER ()</code> je ukupan zbir, a <code>SUM(iznos) OVER (ORDER BY dan)</code> zbir do tog reda.</li><li><b>Jednaki redovi ulaze zajedno.</b> Uz <code>ORDER BY</code> bez navedenog okvira, „do sada“ obuhvata i sve redove jednake trenutnom:</li></ul>
+<pre>SELECT dan, iznos,
+  SUM(iznos) OVER (ORDER BY iznos) AS zajedno,
+  SUM(iznos) OVER (
+    ORDER BY iznos, dan
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+  ) AS jedan_po_jedan
+FROM Prodaja
+ORDER BY iznos, dan;
+-- 1 10  10  10
+-- 3 20  50  30
+-- 4 20  50  50
+-- 2 30  80  80
+-- 5 50 130 130</pre>
+<ul><li><b>Stare baze.</b> MySQL ih ima od verzije 8, a SQLite od 3.25. U MySQL-u 5.7 ostaju <a href="../problems/leetcode_0178_rank_scores/index.html#podupit">podupit po redu</a> i <a href="../problems/leetcode_0178_rank_scores/index.html#spoj">spoj</a>.</li></ul></div></section>
+<section><h3>Kada nije potrebna</h3><div><p>Kad je potreban samo jedan broj za celu tabelu ili za svaku grupu, običan agregat je kraći i ne nosi sve redove sa sobom. Kad je potreban samo jedan red, na primer poslednji, <code>ORDER BY</code> sa <code>LIMIT 1</code> je jasniji.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0176_second_highest_salary/index.html">176. Second Highest Salary</a>: Druga najveća različita plata, ili NULL kad je nema. Drugi red nije isto što i druga plata.</li><li><a href="../problems/leetcode_0177_nth_highest_salary/index.html">177. Nth Highest Salary</a>: N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.</li><li><a href="../problems/leetcode_0178_rank_scores/index.html">178. Rank Scores</a>: Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.</li><li><a href="../problems/leetcode_0180_consecutive_numbers/index.html">180. Consecutive Numbers</a>: Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.</li><li><a href="../problems/leetcode_0182_duplicate_emails/index.html">182. Duplicate Emails</a>: Koje se adrese javljaju više od jednom. Duplikat nije osobina reda, nego cele grupe.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li><li><a href="../problems/leetcode_0196_delete_duplicate_emails/index.html">196. Delete Duplicate Emails</a>: Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.</li><li><a href="../problems/leetcode_0197_rising_temperature/index.html">197. Rising Temperature</a>: Koji su dani bili topliji od jučerašnjeg. Juče je datum za jedan manji, a ne prethodni red ni prethodni id.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="susedni-redovi.html">Adjacent rows</a><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="group-by-i-agregati.html">GROUP BY and aggregates</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="rangiranje.html">Ranking</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="podupit.html">Subquery</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":144,"of":145,"prev":{"name":"Wildcard matching","href":"dzokeri-u-obrascu.html"},"next":{"name":"XOR","href":"xor.html"}}]);</script>
+</body>
+</html>

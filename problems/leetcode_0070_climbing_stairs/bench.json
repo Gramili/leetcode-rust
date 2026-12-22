@@ -1,0 +1,24 @@
+{
+  "mixed": [
+    {"n": 1, "recursive": 3.4, "memo": 30.2, "two_variables": 2.6, "matrix_power": 3.5},
+    {"n": 2, "recursive": 5.0, "memo": 34.6, "two_variables": 2.9, "matrix_power": 6.0},
+    {"n": 5, "recursive": 16.0, "memo": 47.6, "two_variables": 7.6, "matrix_power": 7.6},
+    {"n": 10, "recursive": 117.8, "memo": 68.7, "two_variables": 8.8, "matrix_power": 9.7},
+    {"n": 15, "recursive": 1069.2, "memo": 98.0, "two_variables": 10.3, "matrix_power": 9.7},
+    {"n": 20, "recursive": 10564.0, "memo": 132.0, "two_variables": 9.5, "matrix_power": 11.2},
+    {"n": 30, "recursive": 741948.9, "memo": 256.8, "two_variables": 10.7, "matrix_power": 11.2},
+    {"n": 40, "recursive": null, "memo": 350.3, "two_variables": 11.9, "matrix_power": 13.6},
+    {"n": 45, "recursive": null, "memo": 386.0, "two_variables": 13.7, "matrix_power": 13.6}
+  ],
+  "same": [
+    {"n": 1, "recursive": 3.4, "memo": 30.3, "two_variables": 2.6, "matrix_power": 3.5},
+    {"n": 2, "recursive": 5.0, "memo": 34.6, "two_variables": 2.9, "matrix_power": 6.0},
+    {"n": 5, "recursive": 16.0, "memo": 50.4, "two_variables": 4.5, "matrix_power": 7.6},
+    {"n": 10, "recursive": 168.4, "memo": 78.4, "two_variables": 3.9, "matrix_power": 9.7},
+    {"n": 15, "recursive": 1956.5, "memo": 91.5, "two_variables": 7.0, "matrix_power": 9.7},
+    {"n": 20, "recursive": 21866.3, "memo": 146.7, "two_variables": 6.2, "matrix_power": 11.2},
+    {"n": 30, "recursive": 2695390.9, "memo": 280.3, "two_variables": 8.9, "matrix_power": 11.2},
+    {"n": 40, "recursive": null, "memo": 384.6, "two_variables": 12.2, "matrix_power": 13.6},
+    {"n": 45, "recursive": null, "memo": 439.0, "two_variables": 11.3, "matrix_power": 13.6}
+  ]
+}

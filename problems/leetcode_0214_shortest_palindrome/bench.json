@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 71.8, "rolling_hash": 104.5, "manacher": 149.8, "kmp": 112.9},
+    {"n": 100, "brute_force": 365.6, "rolling_hash": 661.6, "manacher": 615.9, "kmp": 477.8},
+    {"n": 1000, "brute_force": 3218.2, "rolling_hash": 6137.4, "manacher": 5201.9, "kmp": 3927.5},
+    {"n": 10000, "brute_force": 31507.8, "rolling_hash": 60688.2, "manacher": 50839.1, "kmp": 38080.7},
+    {"n": 50000, "brute_force": 156312.4, "rolling_hash": 302085.8, "manacher": 257712.1, "kmp": 189772.7}
+  ],
+  "same": [
+    {"n": 10, "brute_force": 51.6, "rolling_hash": 108.4, "manacher": 166.7, "kmp": 100.7},
+    {"n": 100, "brute_force": 118.1, "rolling_hash": 691.5, "manacher": 724.5, "kmp": 317.1},
+    {"n": 1000, "brute_force": 711.3, "rolling_hash": 6410.6, "manacher": 6280.0, "kmp": 2388.0},
+    {"n": 10000, "brute_force": 6426.7, "rolling_hash": 63467.8, "manacher": 62020.4, "kmp": 22806.5},
+    {"n": 50000, "brute_force": 30834.0, "rolling_hash": 316033.9, "manacher": 313768.2, "kmp": 114343.7}
+  ],
+  "middle": [
+    {"n": 10, "brute_force": 78.0, "rolling_hash": 116.0, "manacher": 167.8, "kmp": 117.2},
+    {"n": 100, "brute_force": 1863.8, "rolling_hash": 680.9, "manacher": 747.6, "kmp": 502.4},
+    {"n": 1000, "brute_force": 138790.5, "rolling_hash": 6289.7, "manacher": 6485.2, "kmp": 3966.7},
+    {"n": 10000, "brute_force": 13249432.0, "rolling_hash": 62309.9, "manacher": 63718.3, "kmp": 38371.2},
+    {"n": 50000, "brute_force": 330160780.0, "rolling_hash": 309188.7, "manacher": 320957.4, "kmp": 192230.0}
+  ]
+}

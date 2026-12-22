@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deleting rows</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Deleting rows</h1><p><b>Brisanje redova.</b> DELETE uklanja redove koji ispunjavaju uslov. Kad uslov gleda istu tabelu, odluka mora da bude gotova pre prvog brisanja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p><code>DELETE</code> uklanja cele redove iz tabele. Ne vraća tabelu, kao <code>SELECT</code>, nego samo menja stanje. Zato se ni greška ne vidi u rezultatu, nego tek kad neko potraži red kog više nema.</p>
+<pre>CREATE TABLE Person (id INTEGER PRIMARY KEY, email TEXT);
+INSERT INTO Person VALUES (5, 'ana'), (2, 'bob'), (1, 'ana'), (6, 'ana');
+
+DELETE FROM Person WHERE id = 2;
+SELECT id FROM Person ORDER BY id;   -- 1, 5, 6</pre>
+<p>Uslov u <code>WHERE</code> se piše isto kao kod <code>SELECT</code>. Briše se red za koji je uslov <b>tačan</b>. Ako je nepoznat, zbog <a href="null-u-sql.html">NULL-a</a>, red ostaje.</p></div></section>
+<section><h3>Kad uslov gleda istu tabelu</h3><div><p>Dok je uslov o jednom redu, nema nikakve teškoće. Ona nastaje kad odluka o jednom redu zavisi od <b>drugih redova iste tabele</b>, a ti drugi upravo nestaju.</p>
+<p>Uzmi pravilo „obriši red ako postoji drugi sa istom adresom“ i tri ista reda:</p>
+<div class="strip"><div class="step"><span>pre brisanja</span><div class="cells"><span class="c active"><b>5</b></span><span class="c active"><b>1</b></span><span class="c active"><b>6</b></span></div></div><div class="step"><span>prvo odluči, pa briši</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>6</b></span></div></div><div class="step"><span>briši usput</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c dim"><b>1</b></span><span class="c found"><b>6</b></span></div></div><div class="step"><span>treba</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>6</b></span></div></div></div>
+<p>Ako se odluči unapred, svaki red ima para, i nestanu svi. Ako se briše usput, poslednji ostane bez para i preživi. Dva ishoda iz istog uslova, i nijedan nije traženi. Korak po korak: <a href="../problems/leetcode_0196_delete_duplicate_emails/index.html#zadatak">Delete Duplicate Emails</a>.</p>
+<p>Iz ovoga slede dva pravila:</p>
+<ol><li>Uslov neka važi za red <b>bez obzira na to šta je već obrisano</b>. „Postoji isti sa manjim <code>id</code>-om“ je takav: red sa najmanjim <code>id</code>-om nikad ne nestaje, pa ga svi ostali uvek nađu.</li><li>Spisak redova neka bude <b>izračunat pre</b> prvog brisanja.</li></ol></div></section>
+<section><h3>Greška 1093 u MySQL-u</h3><div><p>MySQL drugo pravilo nameće. Ovaj upit odbija:</p>
+<pre>DELETE FROM Person
+WHERE id NOT IN (SELECT MIN(id) FROM Person GROUP BY email);
+-- MySQL: You can't specify target table 'Person' for update in FROM clause</pre>
+<p>SQLite 3.40 i MariaDB 10.11 ga izvrše ispravno, pa se greška ne vidi dok se ne pređe na MySQL. Rešenje je još jedan omotač, izvedena tabela:</p>
+<pre>DELETE FROM Person
+WHERE id NOT IN (
+  SELECT keep FROM (
+    SELECT MIN(id) AS keep FROM Person GROUP BY email
+  ) AS t
+);</pre>
+<p>Tabela <code>t</code> se izračuna i sačuva sa strane, pa brisanje više ne čita <code>Person</code>. Ceo postupak je u sceni <a href="../problems/leetcode_0196_delete_duplicate_emails/index.html#izvedena">Spisak za čuvanje</a>.</p>
+<p>Od verzije 5.7 MySQL ume izvedenu tabelu da <b>stopi</b> sa spoljnim upitom, i greška se vrati. Po dokumentaciji to sprečavaju agregat, <code>GROUP BY</code>, <code>DISTINCT</code>, <code>LIMIT</code>, <code>UNION</code> ili prozorska funkcija u njoj. Ako tvoj podupit nema nijedno od toga, dodaj <code>DISTINCT</code>. (Pravi MySQL ovde nije bio dostupan, pa je ovaj odeljak preuzet iz dokumentacije, osim ponašanja SQLite-a i MariaDB-a.)</p></div></section>
+<section><h3>Tri načina da se izabere šta nestaje</h3><div><ul><li><b>Spisak onih koji ostaju</b>, pa <code>NOT IN</code>. Po jedan <code>id</code> iz svake <a href="group-by-i-agregati.html">grupe</a>. Cena ne zavisi od broja ponavljanja.</li><li><b>Spisak onih koji nestaju</b>, pa <code>IN</code>. Dobija se <a href="samospajanje.html">samospajanjem</a>: <a href="../problems/leetcode_0196_delete_duplicate_emails/index.html#manji">postoji manji primerak</a>. Kratak je kad je viška malo, a vrlo spor kad je jedna vrednost upisana hiljadu puta.</li><li><b>Redni broj primerka.</b> <a href="prozorska-funkcija.html">Prozorska funkcija</a> numeriše redove u grupi, pa se briše sve <a href="../problems/leetcode_0196_delete_duplicate_emails/index.html#brojevi">posle prvog</a>. Jedini od tri lako prima pravilo kao „ostavi tri najnovija“.</li></ul>
+<p>MySQL i MariaDB imaju i brisanje direktno iz spoja. Ime iza <code>DELETE</code> kaže iz koje se kopije briše:</p>
+<pre>-- MySQL i MariaDB; SQLite ovaj oblik nema.
+DELETE p2
+FROM Person AS p1
+JOIN Person AS p2 ON p2.email = p1.email AND p2.id &gt; p1.id;</pre></div></section>
+<section><h3>Kako se briše bez straha</h3><div><ol><li>Isti <code>WHERE</code> prvo pusti sa <code>SELECT *</code>. Pročitaj šta bi nestalo, i koliko redova.</li><li>Otvori transakciju: <code>START TRANSACTION</code> u MySQL-u, <code>BEGIN</code> u SQLite-u.</li><li>Obriši, pa uporedi broj obrisanih redova sa onim iz prvog koraka.</li><li>Ako se slaže, <code>COMMIT</code>. Ako ne, <code>ROLLBACK</code>, i tabela je kakva je bila.</li></ol>
+<p>Posle <code>COMMIT</code>-a povratka nema, osim iz rezervne kopije.</p></div></section>
+<section><h3>Složenost</h3><div><p>Samo uklanjanje košta srazmerno broju obrisanih redova, i to za svaki indeks tabele posebno, jer red mora da nestane i iz njih. Nalaženje tih redova košta isto koliko i odgovarajući <code>SELECT</code>.</p>
+<p>Brisanje vrlo mnogo redova odjednom dugo drži zaključane redove i pravi veliki dnevnik izmena. Tada se briše u delovima, po nekoliko hiljada. Kad treba isprazniti celu tabelu, <code>TRUNCATE</code> je brži, ali u MySQL-u ne može da se poništi.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>DELETE</code> bez <code>WHERE</code></b> briše sve. Baza ne pita da li je to bila namera.</li><li><b><code>NOT IN</code> i <code>NULL</code>.</b> Jedan <code>NULL</code> na spisku, i ne obriše se ništa.</li><li><b><code>GROUP BY</code> i <code>NULL</code>.</b> Svi redovi bez vrednosti čine jednu grupu, pa od njih ostane samo jedan, iako možda nemaju veze jedan sa drugim.</li><li><b>Veze iz drugih tabela.</b> Strani ključ ili spreči brisanje, ili sa <code>ON DELETE CASCADE</code> obriše i povezane redove. Proveri koje je podešeno.</li><li><b>Duplikati se vraćaju.</b> Brisanje ne sprečava nove. To radi samo jedinstven indeks, dodat odmah posle.</li></ul></div></section>
+<section><h3>Kada ne brisati</h3><div><p>Kad podatak možda zatreba, ili mora da se zna da je postojao, redovi se samo označe, na primer kolonom <code>deleted_at</code>. Cena je što svaki upit mora da izostavi označene, i što jedinstven indeks mora da ih preskoči.</p>
+<p>Kod nizova u memoriji isto pitanje glasi drugačije: kako ukloniti elemente dok se kroz niz prolazi. Tu odluku i brisanje spaja <a href="retain.html">retain</a>, a za strukture iz kojih se teško briše iz sredine postoji <a href="lenjo-brisanje.html">lenjo brisanje</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0196_delete_duplicate_emails/index.html">196. Delete Duplicate Emails</a>: Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="group-by-i-agregati.html">GROUP BY and aggregates</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="relaciona-tabela.html">Relational table</a><a class="tag" href="samospajanje.html">Self join</a><a class="tag" href="podupit.html">Subquery</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":30,"of":145,"prev":{"name":"Cyclic sort","href":"ciklicna-zamena.html"},"next":{"name":"Depth-first search","href":"pretraga-u-dubinu.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    {"n": 10, "innermost": 58.7, "recursive": 26.2, "stack_sum": 35.5, "signs": 34.2},
+    {"n": 100, "innermost": 727.2, "recursive": 201.6, "stack_sum": 246.2, "signs": 231.2},
+    {"n": 1000, "innermost": 8536.4, "recursive": 1925.3, "stack_sum": 2025.6, "signs": 1885.1},
+    {"n": 10000, "innermost": 199669.2, "recursive": 19167.3, "stack_sum": 19634.3, "signs": 18805.8},
+    {"n": 100000, "innermost": null, "recursive": 188947.7, "stack_sum": 192860.0, "signs": 184656.4},
+    {"n": 300000, "innermost": null, "recursive": 559688.8, "stack_sum": 578110.3, "signs": 552445.7}
+  ],
+  "flat": [
+    {"n": 10, "innermost": 31.0, "recursive": 21.4, "stack_sum": 20.0, "signs": 19.8},
+    {"n": 100, "innermost": 195.6, "recursive": 133.2, "stack_sum": 125.1, "signs": 126.4},
+    {"n": 1000, "innermost": 1800.7, "recursive": 1256.6, "stack_sum": 1143.7, "signs": 1179.3},
+    {"n": 10000, "innermost": 17838.2, "recursive": 12300.1, "stack_sum": 11362.7, "signs": 11506.4},
+    {"n": 100000, "innermost": null, "recursive": 116091.2, "stack_sum": 108850.0, "signs": 110459.2},
+    {"n": 300000, "innermost": null, "recursive": 342322.1, "stack_sum": 324916.4, "signs": 328709.7}
+  ],
+  "deep": [
+    {"n": 10, "innermost": 150.7, "recursive": 42.7, "stack_sum": 60.9, "signs": 59.3},
+    {"n": 100, "innermost": 1937.0, "recursive": 217.0, "stack_sum": 353.1, "signs": 295.4},
+    {"n": 1000, "innermost": 32733.5, "recursive": 1919.0, "stack_sum": 2171.1, "signs": 1907.6},
+    {"n": 10000, "innermost": 1104603.0, "recursive": 19834.5, "stack_sum": 19965.9, "signs": 16831.2},
+    {"n": 100000, "innermost": null, "recursive": 220047.1, "stack_sum": 194753.8, "signs": 160963.4},
+    {"n": 300000, "innermost": null, "recursive": 692076.4, "stack_sum": 745499.7, "signs": 483691.1}
+  ]
+}

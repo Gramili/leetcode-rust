@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chunks_exact</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">chunks_exact</h1><p>Seče isečak na susedne delove iste dužine, bez preklapanja; ostatak se preskače.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact" target="_blank" rel="noopener">slice::chunks_exact ↗</a><a href="https://doc.rust-lang.org/std/slice/struct.ChunksExact.html#method.remainder" target="_blank" rel="noopener">ChunksExact::remainder ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>chunks_exact(k)</code> deli isečak na susedne delove od po tačno <code>k</code> elemenata. Ako na kraju ostane manje od <code>k</code>, taj ostatak se ne daje:</p>
+<div class="strip"><div class="step"><span>chunks_exact(3)</span><div class="cells"><span class="c active"><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>r</b></span><span class="c compare"><b>f</b></span><span class="c compare"><b>o</b></span><span class="c compare"><b>o</b></span><span class="c dim"><b>t</b></span><span class="c dim"><b>h</b></span></div></div></div>
+<pre><span class="t-kw">let</span> text = b<span class="t-num">"barfooth"</span>;
+<span class="t-kw">let</span> words: <span class="t-ty">Vec</span>&lt;&amp;[<span class="t-ty">u8</span>]&gt; = text.chunks_exact(<span class="t-num">3</span>).collect();
+assert_eq!(words, [b<span class="t-num">"bar"</span>, b<span class="t-num">"foo"</span>]);</pre>
+<p>Delovi su pogledi na isti niz, pa se ništa ne kopira.</p></div></section>
+<section><h3>Kada je to baš ono što treba</h3><div><p>Kad podaci imaju stalnu širinu: zapisi od po nekoliko brojeva, boje od tri bajta, reči iste dužine. U zadatku <a href="../problems/leetcode_0030_concatenation_substring/index.html#gruba_sila">Substring with Concatenation</a> je svaki prozor tačno <code>broj reči · dužina reči</code> dug, pa ostatka nema, a svaki deo je jedna reč.</p>
+<pre><span class="t-kw">let</span> colors = [<span class="t-num">255</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">128</span>, <span class="t-num">255</span>];
+<span class="t-kw">let</span> blue: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = colors.chunks_exact(<span class="t-num">3</span>).map(|c| c[<span class="t-num">2</span>]).collect();
+assert_eq!(blue, [<span class="t-num">0</span>, <span class="t-num">255</span>]);</pre></div></section>
+<section><h3>Ostatak nije izgubljen</h3><div><p>Iterator ga čuva i daje metodom <code>remainder</code>:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> parts = numbers.chunks_exact(<span class="t-num">2</span>);
+assert_eq!(parts.remainder(), [<span class="t-num">5</span>]);
+assert_eq!(parts.map(|p| p[<span class="t-num">0</span>] * p[<span class="t-num">1</span>]).sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">2</span> + <span class="t-num">12</span>);</pre></div></section>
+<section><h3>Razlika od <code>chunks</code></h3><div><p><a href="chunks.html">chunks(k)</a> daje i poslednji, kraći deo. Zato u kodu koji čita <code>c[2]</code> može da prekine program baš na kraju, i to samo za neke dužine ulaza:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> sizes: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = numbers.chunks(<span class="t-num">2</span>).map(|c| c.len()).collect();
+assert_eq!(sizes, [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<div class="scroll"><table><thead><tr><th></th><th><code>chunks</code></th><th><code>chunks_exact</code></th></tr></thead><tbody><tr><td>Poslednji kraći deo</td><td>dobija se</td><td>preskače se</td></tr><tr><td>Dužina dela</td><td>najviše k</td><td>uvek k</td></tr><tr><td>Brzina</td><td>provera dužine u svakom krugu</td><td>kompajler zna dužinu, pa lakše obrađuje više elemenata odjednom</td></tr></tbody></table></div></div></section>
+<section><h3>Od nekog drugog početka</h3><div><p>Podela uvek kreće od početka isečka. Za drugačiju se prvo iseče:</p>
+<pre><span class="t-kw">let</span> text = b<span class="t-num">"xfoobar"</span>;
+<span class="t-kw">let</span> words: <span class="t-ty">Vec</span>&lt;&amp;[<span class="t-ty">u8</span>]&gt; = text[<span class="t-num">1</span>..].chunks_exact(<span class="t-num">3</span>).collect();
+assert_eq!(words, [b<span class="t-num">"foo"</span>, b<span class="t-num">"bar"</span>]);</pre>
+<p>Kad je potreban samo <b>početak</b> svakog dela, a ne i sam deo, isto radi <code>(0..n).step_by(k)</code>, opisan na stranici <a href="step-by.html">step_by</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tiho preskače kraj.</b> Ako ostatak nešto znači, proveri <code>remainder()</code> ili koristi <code>chunks</code>.</li><li><b>Dužina 0 prekida program.</b></li><li><b>Delovi se ne preklapaju.</b> Ako treba da se preklapaju, to je <a href="windows.html">windows</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0081_search_rotated_2/index.html">81. Search in Rotated Sorted Array II</a>: Da li broj postoji u uređenom, pa zarotiranom nizu u kom brojevi smeju da se ponavljaju</li><li><a href="../problems/leetcode_0136_single_number/index.html">136. Single Number</a>: Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0154_find_min_rotated_2/index.html">154. Find Minimum in Rotated Sorted Array II</a>: Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunks.html">chunks</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="step-by.html">step_by</a><a class="tag" href="windows.html">windows</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":16,"of":117,"prev":{"name":"chunks","href":"chunks.html"},"next":{"name":"clone","href":"clone.html"}}]);</script>
+</body>
+</html>

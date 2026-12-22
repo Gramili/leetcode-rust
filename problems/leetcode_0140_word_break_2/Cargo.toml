@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0140_word_break_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

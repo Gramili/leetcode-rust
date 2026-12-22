@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>splice</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">splice</h1><p>Zamenjuje deo niza drugim elementima, čak i kad ih nije isti broj. Ostatak se pomeri samo jednom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice" target="_blank" rel="noopener">Vec::splice ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain" target="_blank" rel="noopener">Vec::drain ↗</a><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.replace_range" target="_blank" rel="noopener">String::replace_range ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>splice(opseg, novi)</code> izbaci elemente iz opsega i na isto mesto stavi nove. Broj starih i novih ne mora da bude jednak:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+nums.splice(<span class="t-num">1</span>..<span class="t-num">4</span>, [<span class="t-num">9</span>]);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">5</span>]);</pre>
+<div class="strip"><div class="step"><span>pre  </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c "><b>1</b></span><span class="c found"><b>9</b></span><span class="c "><b>5</b></span></div></div></div>
+<p>Novi elementi mogu da budu niz, <code>Vec</code> ili bilo koji iterator.</p></div></section>
+<section><h3>Tri operacije u jednoj</h3><div><p>Zavisno od toga šta je prazno, ista metoda umeće, briše ili zamenjuje:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+
+nums.splice(<span class="t-num">1</span>..<span class="t-num">1</span>, [<span class="t-num">7</span>, <span class="t-num">8</span>]); <span class="t-com">// prazan opseg: samo umetanje</span>
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+
+nums.splice(<span class="t-num">0</span>..<span class="t-num">2</span>, []); <span class="t-com">// bez novih: samo brisanje</span>
+assert_eq!(nums, [<span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+
+nums.splice(<span class="t-num">1</span>.., [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>]); <span class="t-com">// do kraja: zamena repa</span>
+assert_eq!(nums, [<span class="t-num">8</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>]);</pre>
+<p>Zato kod koji koristi <code>splice</code> često nema posebne slučajeve. U zadatku <a href="../problems/leetcode_0057_insert_interval/index.html#dve_pretrage">Insert Interval</a> nov interval nekad zamenjuje nekoliko starih, a nekad nijedan. Oba puta je to isti red:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> list = vec![(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)];
+
+list.splice(<span class="t-num">1</span>..<span class="t-num">3</span>, [(<span class="t-num">3</span>, <span class="t-num">8</span>)]); <span class="t-com">// dva postaju jedan</span>
+assert_eq!(list, [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">8</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)]);
+
+list.splice(<span class="t-num">2</span>..<span class="t-num">2</span>, [(<span class="t-num">9</span>, <span class="t-num">10</span>)]); <span class="t-com">// ništa se ne izbacuje</span>
+assert_eq!(list, [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">8</span>), (<span class="t-num">9</span>, <span class="t-num">10</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)]);</pre></div></section>
+<section><h3>Šta vraća</h3><div><p>Vraća iterator kroz <b>izbačene</b> elemente. Ako trebaju, mogu da se sakupe:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> removed: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.splice(<span class="t-num">1</span>..<span class="t-num">3</span>, [<span class="t-num">0</span>]).collect();
+assert_eq!(removed, [<span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);</pre>
+<p>Zamena se završi tek kad taj iterator nestane. Ako se rezultat odmah odbaci, kao u prvim primerima, to je na kraju istog reda. Ako ga sačuvaš u promenljivoj, niz je do tada pozajmljen i ne može da se koristi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> removed = nums.splice(<span class="t-num">0</span>..<span class="t-num">1</span>, [<span class="t-num">9</span>]);
+println!(<span class="t-num">"{nums:?}"</span>); <span class="t-com">// greška: removed još drži niz</span>
+drop(removed);</pre></div></section>
+<section><h3>Koliko košta</h3><div><p>Elementi posle opsega moraju da se pomere, osim ako je novih tačno onoliko koliko i starih. To je O(n) u najgorem slučaju, ali se pomeraju <b>jednom</b>, bez obzira na broj umetnutih.</p>
+<p>Petlja sa <a href="vec-insert.html">insert</a> bi ih pomerala za svaki element posebno. Umetanje k elemenata je tada O(k · n), a ovako O(k + n).</p>
+<div class="scroll"><table><thead><tr><th></th><th>Pomera ostatak</th></tr></thead><tbody><tr><td>k puta <code>insert</code> ili <code>remove</code></td><td>k puta</td></tr><tr><td>jedan <code>splice</code></td><td>najviše jednom</td></tr></tbody></table></div>
+<p>To važi kad metoda unapred zna koliko novih ima, kao kod niza i vektora. Kod iteratora koji ne zna svoju dužinu, kao posle <code>filter</code>, deo novih se možda prvo sakupi sa strane.</p></div></section>
+<section><h3>Srodne metode</h3><div><ul><li><code>drain(opseg)</code> samo izbacuje. Jasnije je kad nema šta da se umetne.</li><li><code>extend</code> dodaje na kraj.</li><li><code>truncate(n)</code> odseca sve posle prvih n.</li><li><code>copy_from_slice</code> prepisuje preko postojećih, kad je broj isti. Radi i na isečku, koji ne može da menja dužinu.</li><li>Za tekst postoji <code>replace_range</code>, sa istom idejom. Granice su u bajtovima:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"dobar dan"</span>);
+text.replace_range(<span class="t-num">6</span>.., <span class="t-num">"veče"</span>);
+assert_eq!(text, <span class="t-num">"dobar veče"</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Opseg van niza</b> prekida program, isto kao kod isečka. Opseg <code>n..n</code> je dozvoljen i znači kraj.</li><li><b>Početak veći od kraja</b> takođe prekida program. Kad granice dolaze iz dve pretrage, vredi proveriti da prva ne može da bude veća.</li><li><b>Postoji samo na <code>Vec</code>.</b> Isečak ima stalnu dužinu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="retain.html">retain</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="drain.html">Vec::drain</a><a class="tag" href="vec-insert.html">Vec::insert</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":87,"of":117,"prev":{"name":"sort_unstable_by_key","href":"sort-unstable-by-key.html"},"next":{"name":"split","href":"split.html"}}]);</script>
+</body>
+</html>

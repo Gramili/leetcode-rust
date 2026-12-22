@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Binary tree",
+  "serbian": "Binarno stablo",
+  "summary": "Obilasci, podaci koji putuju niz stablo i uz njega, pa stablo pretrage.",
+  "intro": "Za skoro svaki zadatak sa stablom odgovori na jedno pitanje: da li podatak ide od roditelja ka deci ili od dece ka roditelju? Kad to znaš, kod je kratak.",
+  "steps": [
+    { "page": "concepts/binarno-stablo", "why": "Šta je stablo, kako je zapisano u Rustu i zašto visina odlučuje o ceni." },
+    { "page": 104, "scene": "rekurzija", "why": "Najkraća rekurzija nad stablom: visina čvora se dobija iz visina njegove dece. Isti oblik se vraća do kraja putanje." },
+    { "page": "concepts/obilazak-stabla", "why": "Četiri redosleda kojima se čvorovi posećuju i kada koji treba." },
+    { "page": 94, "scene": "rekurzija", "why": "Redosled levo, čvor, desno. Pogledaj i tab sa stekom, da vidiš šta rekurzija pamti umesto tebe." },
+    { "page": 102, "scene": "red", "why": "Četvrti redosled, nivo po nivo. Rekurzija ovde nije prirodna, pa posao preuzima red." },
+    { "page": 112, "scene": "rekurzija", "why": "Podatak putuje naniže: svako dete dobije preostali zbir, a odgovor se vidi tek na listu." },
+    { "page": "concepts/od-dece-ka-roditelju", "why": "Suprotan smer, podatak putuje naviše. Najvažnije je odlučiti šta dete treba da vrati." },
+    { "page": 110, "scene": "od_dece", "why": "Iz visine se usput dobija i provera. Prvo rešenje na stranici iste visine računa iznova, pa se vidi šta se štedi." },
+    { "page": 124, "scene": "rekurzija", "why": "Najteži oblik istog smera: dete vraća jedno, najbolji krak naniže, a odgovor se računa iz nečeg drugog, puta preko čvora." },
+    { "page": "concepts/binarno-stablo-pretrage", "why": "Stablu se dodaje poredak: levo manje, desno veće. Od sada smeš da preskočiš celu stranu." },
+    { "page": 98, "scene": "granice", "why": "Poredak važi za celo podstablo, a ne samo za decu. Zato granice putuju naniže, kao ostatak zbira u 112." },
+    { "page": 230, "scene": "stani", "why": "Završna stanica spaja dve stvari: obilazak levo, čvor, desno i poredak. Zajedno daju brojeve od najmanjeg, pa se staje kod k-tog." }
+  ]
+}

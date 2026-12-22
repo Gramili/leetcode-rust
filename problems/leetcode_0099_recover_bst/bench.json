@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 3, "sort_values": 94.2, "two_violations": 60.6, "morris": 69.4},
+    {"n": 10, "sort_values": 382.2, "two_violations": 208.0, "morris": 293.9},
+    {"n": 30, "sort_values": 1146.5, "two_violations": 583.3, "morris": 913.1},
+    {"n": 100, "sort_values": 3581.7, "two_violations": 1924.6, "morris": 3031.2},
+    {"n": 1000, "sort_values": 39477.1, "two_violations": 18021.7, "morris": 30277.7}
+  ],
+  "neighbours": [
+    {"n": 3, "sort_values": 92.4, "two_violations": 59.1, "morris": 68.5},
+    {"n": 10, "sort_values": 395.5, "two_violations": 194.4, "morris": 282.4},
+    {"n": 30, "sort_values": 1153.5, "two_violations": 586.7, "morris": 890.3},
+    {"n": 100, "sort_values": 3624.8, "two_violations": 1935.9, "morris": 3059.4},
+    {"n": 1000, "sort_values": 39560.3, "two_violations": 18564.4, "morris": 30609.9}
+  ],
+  "chain": [
+    {"n": 3, "sort_values": 85.9, "two_violations": 54.8, "morris": 84.0},
+    {"n": 10, "sort_values": 284.3, "two_violations": 164.2, "morris": 300.0},
+    {"n": 30, "sort_values": 1076.2, "two_violations": 581.7, "morris": 919.2},
+    {"n": 100, "sort_values": 3848.9, "two_violations": 2036.7, "morris": 3033.2},
+    {"n": 1000, "sort_values": 45229.3, "two_violations": 21559.9, "morris": 29063.2}
+  ]
+}

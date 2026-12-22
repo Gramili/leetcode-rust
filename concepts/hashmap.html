@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashMap</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>HashMap</h1><p>Heš tabela iz standardne biblioteke Rusta: upis i pretraga po ključu u proseku O(1).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Osnovna upotreba</h3><div><p><code>HashMap&lt;K, V&gt;</code> čuva parove ključ → vrednost. Kako radi iznutra, opisano je na stranici <a href="hes-tabela.html">heš tabela</a>, a ovde je kako se koristi.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> index = <span class="t-ty">HashMap</span>::new();
+index.insert(<span class="t-num">11</span>, <span class="t-num">2</span>);
+index.insert(<span class="t-num">7</span>, <span class="t-num">4</span>);
+
+assert_eq!(index.get(&amp;<span class="t-num">7</span>), <span class="t-ty">Some</span>(&amp;<span class="t-num">4</span>));
+assert_eq!(index.get(&amp;<span class="t-num">99</span>), <span class="t-ty">None</span>);
+assert!(index.contains_key(&amp;<span class="t-num">11</span>));
+assert_eq!(index.len(), <span class="t-num">2</span>);</pre>
+<p><code>get</code> prima referencu na ključ i vraća <code>Option</code> sa referencom na vrednost. Zato se u kodu često vidi <code>Some(&amp;j)</code>: znak <code>&amp;</code> odmah izvlači broj iz reference.</p></div></section>
+<section><h3>Upis preko postojećeg ključa</h3><div><p>Svaki ključ postoji najviše jednom. Novi upis zamenjuje staru vrednost, a <code>insert</code> je vraća:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> index = <span class="t-ty">HashMap</span>::new();
+assert_eq!(index.insert(<span class="t-num">3</span>, <span class="t-num">0</span>), <span class="t-ty">None</span>);
+assert_eq!(index.insert(<span class="t-num">3</span>, <span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">0</span>)); <span class="t-com">// stara vrednost</span>
+assert_eq!(index[&amp;<span class="t-num">3</span>], <span class="t-num">1</span>);</pre>
+<p>To je korisno kad se traži prethodno pojavljivanje. U zadatku <a href="../problems/leetcode_0003_longest_substring/index.html#mapa">Longest Substring</a> jedan poziv upiše novi položaj znaka i vrati stari.</p>
+<p>Na zamenu vrednosti se nailazi i u zadatku Two Sum kad se broj ponavlja: <a href="../problems/leetcode_0001_two_sum/index.html#hash_dva_prolaza">rešenje sa dva prolaza</a>.</p></div></section>
+<section><h3>entry: nađi ili dodaj</h3><div><p>Kad nova vrednost zavisi od stare, najbolji alat je <code>entry</code>. Ključ se traži samo jednom, i nema posebnog slučaja za prvi put.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">// Brojanje ponavljanja.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> counts: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">usize</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">"banana"</span>.chars() {
+    *counts.entry(c).or_insert(<span class="t-num">0</span>) += <span class="t-num">1</span>;
+}
+assert_eq!(counts[&amp;<span class="t-num">'a'</span>], <span class="t-num">3</span>);
+
+<span class="t-com">// Grupisanje po dužini.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> groups: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">usize</span>, <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"rak"</span>, <span class="t-num">"som"</span>, <span class="t-num">"lopta"</span>] {
+    groups.entry(word.len()).or_default().push(word);
+}
+assert_eq!(groups[&amp;<span class="t-num">3</span>], [<span class="t-num">"rak"</span>, <span class="t-num">"som"</span>]);</pre></div></section>
+<section><h3>Ko može da bude ključ</h3><div><p>Tip mora da ume da se poredi i da se hešira, dakle da ima <code>Eq</code> i <code>Hash</code>. Celi brojevi, <code>char</code>, <code>String</code>, torke i nizovi od takvih tipova to već imaju. Za sopstvenu strukturu je dovoljno:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+#[derive(<span class="t-ty">PartialEq</span>, <span class="t-ty">Eq</span>, <span class="t-ty">Hash</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Point</span> {
+    x: <span class="t-ty">i32</span>,
+    y: <span class="t-ty">i32</span>,
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> names = <span class="t-ty">HashMap</span>::new();
+names.insert(<span class="t-ty">Point</span> { x: <span class="t-num">0</span>, y: <span class="t-num">0</span> }, <span class="t-num">"početak"</span>);
+assert_eq!(names.get(&amp;<span class="t-ty">Point</span> { x: <span class="t-num">0</span>, y: <span class="t-num">0</span> }), <span class="t-ty">Some</span>(&amp;<span class="t-num">"početak"</span>));</pre>
+<p>Decimalni brojevi (<code>f64</code>) ne mogu da budu ključevi, jer <code>NaN</code> nije jednak ni samom sebi.</p></div></section>
+<section><h3>Redosled ne postoji</h3><div><p>Prolazak kroz mapu daje elemente nasumičnim redosledom, i on može da bude drugačiji pri svakom pokretanju programa. Ako rezultat treba da bude uređen, sortiraj ga posle ili koristi <code>BTreeMap</code>, koji ključeve drži sortirane.</p></div></section>
+<section><h3>Brzina</h3><div><p>Podrazumevana heš funkcija je SipHash. Izabrana je zato što je otporna na napad u kom neko namerno šalje ključeve koji se svi sudaraju. Cena je nešto sporije računanje, i to se na malim mapama vidi.</p>
+<p>U merenju uz <a href="../problems/leetcode_0001_two_sum/index.html#poredjenje">Two Sum</a> zato sortiranje pobeđuje mapu sve do nekoliko hiljada elemenata kad je par na kraju. Postoje biblioteke sa bržim funkcijama, na primer <code>rustc-hash</code>, ali one tu zaštitu nemaju.</p>
+<p>Ako je broj elemenata poznat, <a href="with-capacity.html">with_capacity</a> izbegava povećavanje mape usput.</p>
+<p>Opširnije o brojanju i upisu u jednom potezu: <a href="entry.html">entry</a> i <a href="prebrojavanje.html">prebrojavanje</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0003_longest_substring/index.html">3. Longest Substring Without Repeating Characters</a>: Nađi dužinu najduže podniske bez ponovljenih znakova.</li><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0133_clone_graph/index.html">133. Clone Graph</a>: Napravi duboku kopiju povezanog neusmerenog grafa.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0138_copy_random_list/index.html">138. Copy List with Random Pointer</a>: Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0167_two_sum_sorted/index.html">167. Two Sum II - Input Array Is Sorted</a>: U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0192_word_frequency/index.html">192. Word Frequency</a>: Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="trazenje-dopune.html">Complement lookup</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="entry.html">entry</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="into-values.html">into_values</a><a class="tag" href="or-default.html">or_default</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":10,"of":21,"prev":{"name":"Graph","href":"graf.html"},"next":{"name":"HashSet","href":"hashset.html"}}]);</script>
+</body>
+</html>

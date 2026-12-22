@@ -1,0 +1,20 @@
+{
+  "small": [
+    {"n": 10, "node_vector": 163.7, "recursive": 59.2, "stack": 83.0, "in_place": 77.8},
+    {"n": 30, "node_vector": 299.1, "recursive": 184.3, "stack": 171.0, "in_place": 171.9},
+    {"n": 100, "node_vector": 765.2, "recursive": 746.5, "stack": 535.6, "in_place": 524.9},
+    {"n": 300, "node_vector": 2092.9, "recursive": 2591.9, "stack": 1561.5, "in_place": 1601.1},
+    {"n": 1000, "node_vector": 6504.1, "recursive": 8802.8, "stack": 4763.3, "in_place": 5253.9},
+    {"n": 3000, "node_vector": 19130.6, "recursive": 26976.0, "stack": 13879.0, "in_place": 15538.0},
+    {"n": 10000, "node_vector": 69864.6, "recursive": 94546.5, "stack": 55450.4, "in_place": 58336.9}
+  ],
+  "large": [
+    {"n": 10, "node_vector": 165.6, "recursive": 60.8, "stack": 83.8, "in_place": 62.4},
+    {"n": 30, "node_vector": 302.8, "recursive": 168.9, "stack": 189.3, "in_place": 144.2},
+    {"n": 100, "node_vector": 792.1, "recursive": 597.1, "stack": 677.7, "in_place": 563.2},
+    {"n": 300, "node_vector": 2291.9, "recursive": 2112.9, "stack": 2280.7, "in_place": 2012.1},
+    {"n": 1000, "node_vector": 7090.6, "recursive": 7648.2, "stack": 6969.5, "in_place": 6683.6},
+    {"n": 3000, "node_vector": 22112.5, "recursive": 26645.4, "stack": 22318.2, "in_place": 24214.2},
+    {"n": 10000, "node_vector": 66767.4, "recursive": 72486.8, "stack": 69241.9, "in_place": 66985.0}
+  ]
+}

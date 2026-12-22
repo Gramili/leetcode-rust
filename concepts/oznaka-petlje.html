@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop labels</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Loop labels</h1><p><b>Oznaka petlje.</b> Ime spoljne petlje, da bi break ili continue iz unutrašnje petlje delovali na nju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/reference/expressions/loop-expr.html#loop-labels" target="_blank" rel="noopener">Oznake petlji (Reference) ↗</a><a href="https://doc.rust-lang.org/rust-by-example/flow_control/loop/nested.html" target="_blank" rel="noopener">Ugnježdene petlje (Rust by Example) ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p><code>break</code> i <code>continue</code> bez ičega deluju na <b>najbližu</b> petlju. Kad je petlja u petlji, a odluka se donosi u unutrašnjoj, često treba prekinuti ili nastaviti spoljnu. Bez oznake za to treba pomoćna promenljiva i još jedna provera posle unutrašnje petlje.</p>
+<p>Oznaka je ime sa apostrofom ispred, napisano pre petlje i odvojeno dvotačkom: <code>'outer: for ...</code>. Isto ime posle <code>break</code> ili <code>continue</code> kaže na koju se petlju misli.</p></div></section>
+<section><h3>Primer: prvi red bez negativnog broja</h3><div><pre><span class="t-kw">fn</span> first_clean_row(rows: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    'row: <span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> rows.iter().enumerate() {
+        <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> row {
+            <span class="t-kw">if</span> x &lt; <span class="t-num">0</span> {
+                <span class="t-com">// Ovaj red ne valja: odmah na sledeći red.</span>
+                <span class="t-kw">continue</span> 'row;
+            }
+        }
+        <span class="t-kw">return</span> <span class="t-ty">Some</span>(r);
+    }
+    <span class="t-ty">None</span>
+}
+
+<span class="t-kw">let</span> rows = vec![vec![<span class="t-num">1</span>, -<span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>], vec![-<span class="t-num">5</span>]];
+assert_eq!(first_clean_row(&amp;rows), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(first_clean_row(&amp;[vec![-<span class="t-num">1</span>]]), <span class="t-ty">None</span>);</pre>
+<p>Isto bez oznake traži zastavicu:</p>
+<pre><span class="t-kw">fn</span> first_clean_row(rows: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> rows.iter().enumerate() {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> clean = <span class="t-kw">true</span>;
+        <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> row {
+            <span class="t-kw">if</span> x &lt; <span class="t-num">0</span> {
+                clean = <span class="t-kw">false</span>;
+                <span class="t-kw">break</span>;
+            }
+        }
+        <span class="t-kw">if</span> clean {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>(r);
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(first_clean_row(&amp;[vec![<span class="t-num">1</span>, -<span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>]]), <span class="t-ty">Some</span>(<span class="t-num">1</span>));</pre>
+<p>Ovaj primer se najkraće zapisuje sa <a href="any-i-all.html">any i all</a>: <code>rows.iter().position(|row| row.iter().all(|&amp;x| x &gt;= 0))</code>. Oznaka je korisna kad unutrašnja petlja, pored provere, i nešto računa ili menja, pa se ne svodi na jedan iterator.</p></div></section>
+<section><h3>Kako radi</h3><div><ul><li>Oznaka važi za <code>loop</code>, <code>while</code> i <code>for</code>. <code>continue 'a</code> preskače ostatak tela petlje <code>'a</code> i prelazi na njen sledeći krug; sve unutrašnje petlje se pri tome napuštaju.</li><li><code>break 'a</code> napušta petlju <code>'a</code>. Kod <code>loop</code> može da nosi i vrednost: <code>break 'a vrednost</code>.</li><li>Oznaka može da stoji i na bloku: <code>'blok: { ... break 'blok vrednost; ... }</code>. Tada je to izlaz iz bloka sa vrednošću, a <code>continue</code> tu nije dozvoljen.</li></ul></div></section>
+<section><h3>Primer na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0134_gas_station/index.html#gruba_sila">Gas Station</a> spoljna petlja bira početnu stanicu, a unutrašnja vozi krug. Čim rezervoar padne ispod nule, <code>continue 'start</code> prelazi na sledeći početak. Ako unutrašnja petlja prođe do kraja, posle nje stoji <code>return</code>, i do njega se stiže samo kad krug uspe.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Apostrof nije navodnik.</b> <code>'start</code> je oznaka, kao i imena životnih veka; prevodilac ih razlikuje po mestu gde stoje.</li><li><b>Neiskorišćena oznaka</b> daje upozorenje. Ako nijedan <code>break</code> ni <code>continue</code> ne pominje oznaku, ona nije potrebna.</li><li><b>Oznaka ne pravi novu petlju.</b> <code>continue 'a</code> u spoljnoj petlji izvršava i njen korak (<code>for</code> uzima sledeći element), isto kao običan <code>continue</code>.</li><li>Ako se oznaka koristi samo za izlaz iz cele funkcije, <code>return</code> je jasniji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="position.html">position</a><a class="tag" href="simulacija.html">Simulation</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":52,"of":117,"prev":{"name":"Lifetimes","href":"zivotni-vek.html"},"next":{"name":"match","href":"match.html"}}]);</script>
+</body>
+</html>

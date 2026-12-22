@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash table</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Hash table</h1><p><b>Heš tabela.</b> Struktura koja na pitanje „gde je ovaj ključ?“ odgovara skoro odmah, bez obzira na broj elemenata.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Koji problem rešava</h3><div><p>Niz odlično odgovara na pitanje „šta je na mestu 5?“, a loše na pitanje „na kom mestu je broj 5?“. Za drugo mora da se pregleda ceo. Heš tabela rešava baš to: čuva parove <b>ključ → vrednost</b> i vrednost nalazi po ključu, u proseku u O(1).</p>
+<p>To je isto kao razlika između listanja cele knjige i gledanja u registar na kraju. Registar treba napraviti i zauzima nekoliko strana, ali posle toga je svako traženje brzo.</p></div></section>
+<section><h3>Kako radi iznutra</h3><div><p>Tabela čuva podatke u običnom nizu sa dosta praznih mesta. Kad stigne ključ, rade se dva koraka:</p>
+<ol><li><b>Heš funkcija</b> od ključa napravi veliki broj. Isti ključ uvek daje isti broj.</li><li>Od tog broja se dobije mesto u nizu, na primer ostatkom pri deljenju sa dužinom niza.</li></ol>
+<div class="strip"><div class="step"><span>ključ 11 → heš → mesto 3</span><div class="cells"><span class="c ghost"><b>&nbsp;</b><small>0</small></span><span class="c ghost"><b>&nbsp;</b><small>1</small></span><span class="c ghost"><b>&nbsp;</b><small>2</small></span><span class="c active"><b>11:3</b></span><span class="c ghost"><b>&nbsp;</b><small>4</small></span><span class="c "><b>3</b><small>5</small></span><span class="c ghost"><b>&nbsp;</b><small>6</small></span><span class="c "><b>8</b><small>7</small></span></div></div></div>
+<p>Pri traženju se ponovi isti račun, pa se gleda pravo na mesto gde bi ključ morao da bude. Ostali elementi se ne diraju.</p>
+<p>Ovo je pojednostavljena tabela, dovoljna da se vidi ideja:</p>
+<pre><span class="t-com">/// Mapa sa odvojenim „korpama“: svako mesto čuva mali spisak parova.</span>
+<span class="t-kw">struct</span> <span class="t-ty">TinyMap</span> {
+    buckets: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">usize</span>)&gt;&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">TinyMap</span> {
+    <span class="t-kw">fn</span> new() -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">TinyMap</span> { buckets: vec![<span class="t-ty">Vec</span>::new(); <span class="t-num">8</span>] }
+    }
+
+    <span class="t-com">/// Od ključa do mesta u nizu. Prava heš funkcija bolje meša bitove.</span>
+    <span class="t-kw">fn</span> place(key: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+        key.rem_euclid(<span class="t-num">8</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span>
+    }
+
+    <span class="t-kw">fn</span> insert(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, key: <span class="t-ty">i32</span>, value: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> bucket = &amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>.buckets[<span class="t-kw">Self</span>::place(key)];
+        <span class="t-kw">match</span> bucket.iter_mut().find(|(k, _)| *k == key) {
+            <span class="t-ty">Some</span>(pair) =&gt; pair.<span class="t-num">1</span> = value, <span class="t-com">// ključ postoji: zameni vrednost</span>
+            <span class="t-ty">None</span> =&gt; bucket.push((key, value)),
+        }
+    }
+
+    <span class="t-kw">fn</span> get(&amp;<span class="t-kw">self</span>, key: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+        <span class="t-com">// Pregleda se samo jedna korpa, a ne cela tabela.</span>
+        <span class="t-kw">let</span> bucket = &amp;<span class="t-kw">self</span>.buckets[<span class="t-kw">Self</span>::place(key)];
+        bucket.iter().find(|(k, _)| *k == key).map(|&amp;(_, v)| v)
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> map = <span class="t-ty">TinyMap</span>::new();
+map.insert(<span class="t-num">11</span>, <span class="t-num">2</span>);
+map.insert(<span class="t-num">3</span>, <span class="t-num">0</span>); <span class="t-com">// 11 i 3 dele korpu 3, ali se ne mešaju</span>
+assert_eq!(map.get(<span class="t-num">11</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+assert_eq!(map.get(<span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">0</span>));
+assert_eq!(map.get(<span class="t-num">19</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kolizije i zašto piše „u proseku“</h3><div><p>Dva različita ključa mogu da dobiju isto mesto, kao 11 i 3 u primeru. To je <b>kolizija</b>. Tabela tada mora da uporedi još nekoliko ključeva. Dok je kolizija malo, pretraga je praktično trenutna.</p>
+<p>U najgorem slučaju bi svi ključevi završili na istom mestu i tabela bi postala običan spisak, pa bi pretraga bila O(n). Dobra heš funkcija i povećavanje tabele na vreme čine to izuzetno retkim. Zato se kaže da je cena O(1) <b>u proseku</b>.</p></div></section>
+<section><h3>Kada je koristiti</h3><div><ul><li>Kad u petlji stalno tražiš određenu vrednost: <a href="trazenje-dopune.html">traženje dopune</a>.</li><li>Kad brojiš ponavljanja: ključ je element, a vrednost broj pojavljivanja.</li><li>Kad grupišeš: ključ je zajednička osobina, a vrednost spisak elemenata.</li><li>Kad proveravaš da li je nešto već viđeno. Tada vrednost nije potrebna, pa je dovoljan skup, <a href="hashset.html">HashSet</a>.</li></ul></div></section>
+<section><h3>Kada ima boljeg izbora</h3><div><ul><li><b>Ključevi su mali celi brojevi ili slova.</b> Običan niz od 26 ili 256 mesta je brži: indeks je sam ključ, pa heš nije ni potreban. To je <a href="direktno-adresiranje.html">direktno adresiranje</a>.</li><li><b>Treba redosled.</b> Heš tabela ne čuva ni redosled upisa ni sortiran redosled. Za to služi <code>BTreeMap</code>.</li><li><b>Podataka je sasvim malo.</b> Za desetak elemenata je običan prolaz kroz niz brži. To se vidi i u merenju uz <a href="../problems/leetcode_0001_two_sum/index.html#poredjenje">Two Sum</a>.</li></ul>
+<p>Kako se koristi gotova tabela iz standardne biblioteke, opisano je na stranici <a href="hashmap.html">HashMap</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0003_longest_substring/index.html">3. Longest Substring Without Repeating Characters</a>: Nađi dužinu najduže podniske bez ponovljenih znakova.</li><li><a href="../problems/leetcode_0015_three_sum/index.html">15. 3Sum</a>: Nađi sve različite trojke brojeva čiji je zbir nula.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0076_minimum_window/index.html">76. Minimum Window Substring</a>: Nađi najkraći deo teksta koji sadrži sva slova drugog teksta, sa ponavljanjima.</li><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0217_contains_duplicate/index.html">217. Contains Duplicate</a>: Da li se neka vrednost u nizu javlja bar dva puta.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="trazenje-dopune.html">Complement lookup</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="kotrljajuci-hes.html">Rolling hash</a><a class="tag" href="trie.html">Trie</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/tehnike.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":23,"of":50,"prev":{"name":"Grid traversal","href":"kretanje-po-mrezi.html"},"next":{"name":"Histogram","href":"histogram.html"}},{"label":"Tehnike","href":"tehnike.html","at":53,"of":145,"prev":{"name":"Grouping consecutive runs","href":"grupisanje-uzastopnih.html"},"next":{"name":"Heap's algorithm","href":"hipov-algoritam.html"}}]);</script>
+</body>
+</html>

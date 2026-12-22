@@ -1,0 +1,20 @@
+{
+  "in_order": [
+    {"n": 10, "node_vector": 152.6, "recursive": 54.2, "in_place": 52.3},
+    {"n": 30, "node_vector": 274.9, "recursive": 157.8, "in_place": 140.1},
+    {"n": 100, "node_vector": 732.2, "recursive": 754.9, "in_place": 457.8},
+    {"n": 300, "node_vector": 2040.8, "recursive": 2634.1, "in_place": 1559.7},
+    {"n": 1000, "node_vector": 6380.9, "recursive": 9089.1, "in_place": 4890.4},
+    {"n": 3000, "node_vector": 19739.8, "recursive": 28463.9, "in_place": 14459.9},
+    {"n": 10000, "node_vector": 64267.5, "recursive": 95405.2, "in_place": 46219.0}
+  ],
+  "scattered": [
+    {"n": 10, "node_vector": 238.1, "recursive": 53.3, "in_place": 52.3},
+    {"n": 30, "node_vector": 267.0, "recursive": 153.5, "in_place": 135.0},
+    {"n": 100, "node_vector": 705.5, "recursive": 793.5, "in_place": 462.2},
+    {"n": 300, "node_vector": 2355.8, "recursive": 2776.8, "in_place": 1564.6},
+    {"n": 1000, "node_vector": 7839.4, "recursive": 10325.0, "in_place": 5325.0},
+    {"n": 3000, "node_vector": 29184.3, "recursive": 37311.5, "in_place": 19735.6},
+    {"n": 10000, "node_vector": 164351.7, "recursive": 180199.2, "in_place": 104112.2}
+  ]
+}

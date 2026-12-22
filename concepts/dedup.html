@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dedup</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">dedup</h1><p>Metoda na Vec koja od uzastopnih jednakih elemenata ostavlja samo prvi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.dedup" target="_blank" rel="noopener">Vec::dedup ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.dedup_by_key" target="_blank" rel="noopener">Vec::dedup_by_key ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>dedup</code> prolazi kroz <code>Vec</code> i uklanja svaki element koji je jednak onom neposredno pre njega. Od svake grupe ostaje prvi.</p>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c found"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>];
+nums.dedup();
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Niz se menja u mestu i skraćuje. Metoda ne vraća ništa, pa <code>let nums = nums.dedup();</code> daje praznu vrednost <code>()</code>, a ne niz.</p></div></section>
+<section><h3>Samo uzastopni</h3><div><p>Ime navodi na pomisao da uklanja <b>sve</b> duplikate. Ne uklanja: jednaki elementi koji nisu jedan do drugog ostaju.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">1</span>];
+nums.dedup();
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<p>Zato ide u paru sa sortiranjem. Posle njega su svi jednaki jedan do drugog:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+nums.sort_unstable();
+nums.dedup();
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Kako radi</h3><div><p>Unutra je postupak <a href="citanje-i-pisanje.html">čitanje i pisanje</a>: jedan indeks čita, a drugi upisuje ono što ostaje. Prolaz je jedan, a nova memorija se ne zauzima. Vreme je O(n).</p>
+<p>To je zadatak <a href="../problems/leetcode_0026_remove_duplicates/index.html#citanje_i_pisanje">26. Remove Duplicates from Sorted Array</a>, napisan u biblioteci:</p>
+<pre><span class="t-kw">fn</span> remove_duplicates(nums: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">i32</span> {
+    nums.dedup();
+    nums.len() <span class="t-kw">as</span> <span class="t-ty">i32</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+assert_eq!(remove_duplicates(&amp;<span class="t-kw">mut</span> nums), <span class="t-num">5</span>);</pre>
+<p>Pošto uklonjene elemente zaista briše, radi i sa tekstovima i drugim tipovima koji poseduju memoriju. Ručna petlja sa <code>nums[write] = nums[read]</code> za njih ne bi mogla da se prevede.</p></div></section>
+<section><h3>Kad je jednakost drugačija</h3><div><p><code>dedup_by_key</code> poredi ono što funkcija izvuče iz elementa, a <code>dedup_by</code> dobija oba elementa:</p>
+<pre><span class="t-com">// Iz svake desetine ostaje prvi broj.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">10</span>, <span class="t-num">12</span>, <span class="t-num">19</span>, <span class="t-num">25</span>, <span class="t-num">31</span>, <span class="t-num">38</span>];
+nums.dedup_by_key(|x| *x / <span class="t-num">10</span>);
+assert_eq!(nums, [<span class="t-num">10</span>, <span class="t-num">25</span>, <span class="t-num">31</span>]);
+
+<span class="t-com">// Razlika do 2 se računa kao isto.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">10</span>];
+nums.dedup_by(|a, b| *a - *b &lt;= <span class="t-num">2</span>);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">9</span>]);</pre>
+<p>Kod <code>dedup_by</code> pazi na redosled. Prvi argument, <code>a</code>, jeste <b>kasniji</b> element, onaj koji će možda biti uklonjen. Drugi, <code>b</code>, jeste poslednji koji je ostao, a ne nužno susedni. U primeru se zato i 3 poredi sa 1, jer je 2 već uklonjeno.</p></div></section>
+<section><h3>Sa čime se meša</h3><div><div class="scroll"><table><thead><tr><th>Cilj</th><th>Alat</th></tr></thead><tbody><tr><td>uzastopni jednaki</td><td><code>dedup</code></td></tr><tr><td>svi jednaki, redosled nije bitan</td><td><code>sort_unstable</code>, pa <code>dedup</code></td></tr><tr><td>svi jednaki, redosled ostaje</td><td><code>retain</code> uz <a href="hashset.html">HashSet</a> viđenih</td></tr><tr><td>elementi po uslovu</td><td><a href="retain.html">retain</a></td></tr></tbody></table></div>
+<p>Treći red izgleda ovako:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-num">"b"</span>, <span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"a"</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashSet</span>::new();
+<span class="t-com">// insert vraća true samo prvi put.</span>
+words.retain(|word| seen.insert(*word));
+assert_eq!(words, [<span class="t-num">"b"</span>, <span class="t-num">"a"</span>, <span class="t-num">"c"</span>]);</pre></div></section>
+<section><h3>Ograničenja</h3><div><ul><li><b>Radi samo na <code>Vec</code>.</b> Isečak <code>&amp;mut [T]</code> ne može da promeni dužinu, pa ovu metodu nema. Tada se piše petlja koja vraća novu dužinu.</li><li><b>Decimalni brojevi.</b> <code>f64</code> ume da se poredi na jednakost, pa <code>dedup</code> radi, ali <code>NaN</code> nije jednak ni samom sebi i nikad ne biva uklonjen.</li><li><b>Kapacitet ostaje.</b> Posle uklanjanja niz i dalje drži istu memoriju. Ako je to bitno, vraća je <code>shrink_to_fit</code>.</li><li><b>Nije rešenje kad se broje primerci.</b> U zadacima gde se ista vrednost sme upotrebiti onoliko puta koliko je ima, <code>dedup</code> gubi podatak. Vidi <a href="preskakanje-duplikata.html">Preskakanje duplikata</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0026_remove_duplicates/index.html">26. Remove Duplicates from Sorted Array</a>: U sortiranom nizu ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0083_remove_duplicates_list/index.html">83. Remove Duplicates from Sorted List</a>: U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="retain.html">retain</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a><a class="tag" href="sort-unstable-by-key.html">sort_unstable_by_key</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":21,"of":117,"prev":{"name":"copy_within","href":"copy-within.html"},"next":{"name":"Default","href":"default.html"}}]);</script>
+</body>
+</html>

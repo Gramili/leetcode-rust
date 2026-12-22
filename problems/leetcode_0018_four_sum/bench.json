@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 681.7, "pair_sums": 6307.8, "two_pointers": 194.7},
+    {"n": 30, "brute_force": 60780.2, "pair_sums": 59454.4, "two_pointers": 5559.5},
+    {"n": 100, "brute_force": 8736999.0, "pair_sums": 832914.4, "two_pointers": 371220.4},
+    {"n": 200, "brute_force": 139405080.0, "pair_sums": 3279622.5, "two_pointers": 3358364.0},
+    {"n": 500, "brute_force": null, "pair_sums": 31351065.0, "two_pointers": 54570905.0},
+    {"n": 1000, "brute_force": null, "pair_sums": 142638784.0, "two_pointers": 441849010.0}
+  ],
+  "repeat": [
+    {"n": 10, "brute_force": 962.7, "pair_sums": 4251.3, "two_pointers": 376.7},
+    {"n": 30, "brute_force": 99942.1, "pair_sums": 45758.1, "two_pointers": 5505.1},
+    {"n": 100, "brute_force": 12802961.0, "pair_sums": 457352.8, "two_pointers": 21805.2},
+    {"n": 200, "brute_force": 208664569.0, "pair_sums": 1758797.3, "two_pointers": 33930.6},
+    {"n": 500, "brute_force": null, "pair_sums": 11055686.0, "two_pointers": 68733.0},
+    {"n": 1000, "brute_force": null, "pair_sums": 45988388.0, "two_pointers": 122984.0}
+  ]
+}

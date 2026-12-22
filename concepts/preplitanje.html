@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleaving</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Interleaving</h1><p><b>Preplitanje.</b> Dva niza se pomešaju u jedan, a svaki zadrži svoj redosled. Broj načina je binomni koeficijent, a svaki način je put kroz mrežu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>O čemu je reč</h3><div><p>Dva špila karata se promešaju jednim potezom: karte se izmešaju, ali su karte iz istog špila i dalje u starom redosledu. To je <b>preplitanje</b>. U njemu važe dva pravila:</p>
+<ul><li>svaki član oba niza se upotrebi tačno jednom;</li><li>članovi istog niza ostaju u redosledu u kom su bili.</li></ul>
+<p>Koliko se članova uzme zaredom iz istog niza nije ograničeno. Uzimanje naizmenično, jedan pa jedan, samo je jedan od mnogih načina.</p>
+<div class="strip"><div class="step"><span>prvi niz</span><div class="cells"><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span></div></div><div class="step"><span>drugi niz</span><div class="cells"><span class="c compare"><b>x</b></span><span class="c compare"><b>y</b></span><span class="c compare"><b>z</b></span></div></div><div class="step"><span>jedno preplitanje</span><div class="cells"><span class="c compare"><b>x</b></span><span class="c active"><b>a</b></span><span class="c compare"><b>y</b></span><span class="c compare"><b>z</b></span><span class="c active"><b>b</b></span></div></div><div class="step"><span>nije preplitanje</span><div class="cells"><span class="c compare"><b>x</b></span><span class="c active"><b>b</b></span><span class="c compare"><b>y</b></span><span class="c compare"><b>z</b></span><span class="c active"><b>a</b></span></div></div></div>
+<p>U poslednjem redu je b ispred a, a u prvom nizu je bilo obrnuto.</p></div></section>
+<section><h3>Preplitanje je put kroz mrežu</h3><div><p>Stanje u toku preplitanja opisuju dva broja: koliko je uzeto iz prvog niza i koliko iz drugog. Uzeti iz prvog je korak nadole, a iz drugog korak udesno. Celo preplitanje je onda put od gornjeg levog do donjeg desnog ugla tabele, i svakom putu odgovara tačno jedan redosled uzimanja.</p>
+<p>Zbog toga se zadaci o preplitanju rešavaju kao <a href="kretanje-po-mrezi.html">kretanje po mreži</a>. Dužina složenog dela nije treći podatak: ona je zbir prva dva broja. Ko to previdi, napravi tabelu sa jednom dimenzijom viška.</p></div></section>
+<section><h3>Koliko ih ima</h3><div><p>Od m + n mesta treba izabrati m za članove prvog niza. Ostalo je određeno, pa je broj načina <a href="binomni-koeficijenti.html">binomni koeficijent</a>:</p>
+<pre><span class="t-kw">fn</span> interleavings(m: u128, n: u128) -&gt; u128 {
+    <span class="t-com">// Posle svakog koraka je all binomni koeficijent, pa je deljenje tačno.</span>
+    (<span class="t-num">1</span>..=m).fold(<span class="t-num">1</span>, |all, k| all * (n + k) / k)
+}
+
+assert_eq!(interleavings(<span class="t-num">2</span>, <span class="t-num">3</span>), <span class="t-num">10</span>);
+assert_eq!(interleavings(<span class="t-num">10</span>, <span class="t-num">10</span>), <span class="t-num">184_756</span>);
+assert_eq!(interleavings(<span class="t-num">30</span>, <span class="t-num">30</span>), <span class="t-num">118_264_581_564_861_424</span>);</pre>
+<p>Ovo broji redoslede uzimanja. Kad u nizovima ima istih članova, različiti redosledi daju isti rezultat, pa različitih reči ima manje. Od <code>aa</code> i <code>a</code> se na tri načina dobije ista reč <code>aaa</code>.</p></div></section>
+<section><h3>Sva preplitanja</h3><div><p>Kad ih treba ispisati, dovoljna je <a href="rekurzija.html">rekurzija</a>: prvi član rezultata je ili prvi član jednog, ili prvi član drugog niza.</p>
+<pre><span class="t-kw">fn</span> all(a: &amp;[<span class="t-ty">u8</span>], b: &amp;[<span class="t-ty">u8</span>], done: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;) {
+    <span class="t-kw">if</span> a.is_empty() &amp;&amp; b.is_empty() {
+        out.push(<span class="t-ty">String</span>::from_utf8(done.clone()).unwrap());
+    }
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((&amp;first, rest)) = a.split_first() {
+        done.push(first);
+        all(rest, b, done, out);
+        done.pop(); <span class="t-com">// vrati stanje pre druge mogućnosti</span>
+    }
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((&amp;first, rest)) = b.split_first() {
+        done.push(first);
+        all(a, rest, done, out);
+        done.pop();
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+all(b<span class="t-num">"ab"</span>, b<span class="t-num">"xy"</span>, &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>::new(), &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out, [<span class="t-num">"abxy"</span>, <span class="t-num">"axby"</span>, <span class="t-num">"axyb"</span>, <span class="t-num">"xaby"</span>, <span class="t-num">"xayb"</span>, <span class="t-num">"xyab"</span>]);</pre>
+<p>Za proveru da li je nešto preplitanje ovo je preskupo. Dva niza od po 30 članova imaju više od sto miliona milijardi redosleda.</p></div></section>
+<section><h3>Provera: da li je reč preplitanje druge dve</h3><div><p>To je zadatak <a href="../problems/leetcode_0097_interleaving_string/index.html">Interleaving String</a>. Kad obe reči nude isto slovo, unapred se ne zna iz koje ga treba uzeti, pa pohlepan izbor ume da promaši:</p>
+<pre><span class="t-com">/// Uzima iz prve reči kad god može. Deluje razumno, a nije tačno.</span>
+<span class="t-kw">fn</span> greedy(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>, c: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = (a.chars().peekable(), b.chars().peekable());
+    c.chars().all(|letter| {
+        a.next_if_eq(&amp;letter).is_some() || b.next_if_eq(&amp;letter).is_some()
+    })
+}
+
+assert!(greedy(<span class="t-num">"ab"</span>, <span class="t-num">"cd"</span>, <span class="t-num">"acbd"</span>));
+<span class="t-com">// a a (a a c) b jeste preplitanje, ali pohlepan izbor potroši</span>
+<span class="t-com">// oba slova a iz prve reči, i c ostane zarobljeno.</span>
+assert!(!greedy(<span class="t-num">"aab"</span>, <span class="t-num">"aac"</span>, <span class="t-num">"aaacab"</span>));</pre>
+<p>Ispravno rešenje prati sva moguća stanja. Posle k pročitanih slova to je skup brojeva i, gde je i broj slova uzetih iz prve reči. Jedan bit po stanju je dovoljan, pa cela provera ima nekoliko operacija po slovu: <a href="../problems/leetcode_0097_interleaving_string/index.html#bitovi">dijagonale kao bitovi</a>. Uobičajeno rešenje je tabela, svedena na <a href="../problems/leetcode_0097_interleaving_string/index.html#jedan_red">jedan red</a>.</p></div></section>
+<section><h3>Kad je izbor očigledan</h3><div><p>Nije svako preplitanje težak zadatak. Pri <a href="spajanje-sortiranih-nizova.html">spajanju sortiranih nizova</a> se traži samo jedno, i to sortirano. Tu pohlepan izbor jeste ispravan: uvek se uzme manji od dva prva člana. Kad su jednaki, oba izbora daju isti niz vrednosti. Tako rade <a href="../problems/leetcode_0021_merge_two_lists/index.html">Merge Two Sorted Lists</a> i <a href="../problems/leetcode_0088_merge_sorted_array/index.html">Merge Sorted Array</a>.</p>
+<p>Razlika je u tome ko određuje redosled. Pri spajanju ga određuju same vrednosti, pa je sledeći član uvek poznat. Pri proveri ga zadaje treća reč, a ona ne kaže iz kog je niza koje slovo.</p></div></section>
+<section><h3>Gde se još sreće</h3><div><ul><li><b>Uporedan rad dve niti.</b> Svaka izvršava svoje naredbe redom, a računar ih prepliće kako stigne. Greška koja se javlja „ponekad“ je obično greška u jednom od ogromnog broja preplitanja.</li><li><b>Spajanje dnevnika</b> sa dva servera, gde je redosled unutar svakog pouzdan.</li><li><b>Mešanje karata</b> i verovatnoća da se posle nekoliko mešanja dobije zadati redosled.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prvo dužine.</b> Ako zbir nije jednak dužini trećeg niza, odgovor je odmah ne. Bez te provere indeks i + j izlazi iz reči.</li><li><b>Podniz nije dovoljan.</b> To što se oba niza mogu naći u trećem, svaki za sebe, ne znači da se mogu naći <b>istovremeno</b>, bez zajedničkih slova.</li><li><b>Ista slova nisu dovoljna.</b> Prebrojavanje otkriva samo neke pogrešne reči, jer ne vidi redosled.</li><li><b>Prazan niz je dozvoljen.</b> Preplitanje sa praznim nizom je sam onaj drugi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":25,"of":50,"prev":{"name":"Histogram","href":"histogram.html"},"next":{"name":"Intervals","href":"intervali.html"}}]);</script>
+</body>
+</html>

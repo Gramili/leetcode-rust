@@ -1,0 +1,16 @@
+{
+  "miss": [
+    {"n": 10, "brute_force": 308.0, "binary_search": 484.5, "two_pointers": 173.4},
+    {"n": 30, "brute_force": 8276.3, "binary_search": 6649.1, "two_pointers": 1652.5},
+    {"n": 100, "brute_force": 310005.0, "binary_search": 95709.6, "two_pointers": 18721.2},
+    {"n": 300, "brute_force": 8449546.0, "binary_search": 1026075.5, "two_pointers": 216111.6},
+    {"n": 1000, "brute_force": 308399076.0, "binary_search": 13724331.0, "two_pointers": 1981580.3}
+  ],
+  "random": [
+    {"n": 10, "brute_force": 306.7, "binary_search": 484.3, "two_pointers": 183.6},
+    {"n": 30, "brute_force": 8245.0, "binary_search": 6293.1, "two_pointers": 397.8},
+    {"n": 100, "brute_force": 309747.1, "binary_search": 95037.9, "two_pointers": 1371.1},
+    {"n": 300, "brute_force": 8437255.0, "binary_search": 1031435.5, "two_pointers": 3425.1},
+    {"n": 1000, "brute_force": 308051981.0, "binary_search": 13809185.0, "two_pointers": 13135.8}
+  ]
+}

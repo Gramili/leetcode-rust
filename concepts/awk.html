@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>awk</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>awk</h1><p>Mali jezik čiji se program izvrši jednom za svaki red. Red je već isečen na polja, a nizovi su mape.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Većina programa nad tekstom ima isti okvir: otvori fajl, čitaj red, iseci ga na delove, uradi nešto, ponovi. <code>awk</code> taj okvir već ima u sebi. Piše se samo ono „uradi nešto“.</p>
+<p>Program je spisak pravila oblika <code>uslov { radnja }</code>. Za svaki red awk redom proveri sva pravila i izvrši radnje onih čiji je uslov tačan.</p>
+<pre># Iz fajla sa redovima &quot;ana 12&quot;, &quot;bob 7&quot;, &quot;eva 12&quot;: imena sa brojem većim od 9.
+awk '$2 &gt; 9 { print $1 }' tab.txt      # ana, eva
+awk 'NR == 2' tab.txt                  # bob 7       bez radnje se ispiše ceo red
+awk '{ s += $2 } END { print s }' tab.txt   # 31     bez uslova važi za svaki red</pre></div></section>
+<section><h3>Šta je već pripremljeno</h3><div><div class="scroll"><table><thead><tr><th>Ime</th><th>Šta je</th></tr></thead><tbody><tr><td><code>$0</code></td><td>ceo red</td></tr><tr><td><code>$1</code>, <code>$2</code>, ...</td><td>polja, od jedan</td></tr><tr><td><code>NF</code></td><td>broj polja u ovom redu, pa je <code>$NF</code> poslednje polje</td></tr><tr><td><code>NR</code></td><td>redni broj ovog reda; u <code>END</code> je to broj svih redova</td></tr><tr><td><code>BEGIN { }</code></td><td>izvrši se pre prvog reda</td></tr><tr><td><code>END { }</code></td><td>izvrši se posle poslednjeg reda</td></tr></tbody></table></div>
+<p><code>$</code> nije oznaka promenljive nego znači „polje broj“. Zato je <code>$i</code> polje čiji je broj u <code>i</code>, a samo <code>i</code> je taj broj.</p></div></section>
+<section><h3>Kako se red seče</h3><div><p>Bez posebnog zahteva razdvajač je <b>niz</b> razmaka i tabova, a oni na krajevima reda se preskaču. Red <code>&quot;  the   day &quot;</code> ima tačno dva polja. Prazno polje tako ne može da nastane.</p>
+<div class="strip"><div class="step"><span>red (· je razmak)</span><div class="cells"><span class="c "><b>·</b></span><span class="c "><b>·</b></span><span class="c "><b>t</b></span><span class="c "><b>h</b></span><span class="c "><b>e</b></span><span class="c "><b>·</b></span><span class="c "><b>·</b></span><span class="c "><b>·</b></span><span class="c "><b>d</b></span><span class="c "><b>a</b></span><span class="c "><b>y</b></span><span class="c "><b>·</b></span></div></div><div class="step"><span>polja</span><div class="cells"><span class="c active"><b>the</b><small>$1</small></span><span class="c active"><b>day</b><small>$2</small></span></div></div></div>
+<p>Sa <code>-F,</code> razdvajač je jedan zarez, i dva zareza zaredom prave prazno polje: <code>a,b,,d</code> ima četiri polja. To je za kolone i potrebno, jer prazno mesto tada nešto znači. Razmaci se na isti način broje jedan po jedan ako se napiše <code>-F'[ ]'</code>.</p></div></section>
+<section><h3>Niz je mapa</h3><div><p><code>count[&quot;the&quot;]</code> je ispravan element niza: ključ je bilo koji tekst. awk niz je dakle <a href="hashmap.html">heš mapa</a>, a ne niz u smislu Rusta. Element se ne priprema; onaj koji ne postoji se čita kao 0 ili kao prazan tekst, zavisno od toga gde se koristi. Odatle najpoznatiji awk redovi:</p>
+<pre>awk '{ count[$1]++ } END { for (k in count) print k, count[k] }' tab.txt
+awk '!seen[$2]++' tab.txt     # samo prvi red za svaku vrednost druge kolone</pre>
+<p>Drugi red radi ovako: dok vrednost nije viđena, <code>seen[$2]</code> je 0, a <code>!0</code> je tačno, pa se red ispiše. <code>++</code> je usput zabeleži, i sledeći put uslov nije ispunjen.</p>
+<p>Korak po korak se punjenje niza vidi u zadatku <a href="../problems/leetcode_0192_word_frequency/index.html#awk">Word Frequency</a>. Kad su ključevi uzastopni brojevi, isti niz može da glumi i običan, što koristi <a href="../problems/leetcode_0194_transpose_file/index.html#niz">Transpose File</a>.</p></div></section>
+<section><h3>Redosled ključeva nije obećan</h3><div><p><code>for (k in niz)</code> obiđe svaki ključ jednom, ali redom koji zavisi od verzije. Niz sa ključevima od 1 do 12 mawk je ovde obišao redom 3, 10, 8, 6..., a BusyBox 10, 11, 12, 1... Dva su izlaza iz toga:</p>
+<ul><li>ključevi su brojevi 1 do n: <code>for (i = 1; i &lt;= n; i++)</code>;</li><li>ključevi su tekst: izlaz pošalji u <code>sort</code>.</li></ul>
+<p>Dobar redosled na malom primeru ne dokazuje ništa.</p></div></section>
+<section><h3>Broj ili tekst</h3><div><p>Vrednost nema tip koji se zapisuje. Polje koje liči na broj poredi se kao broj, pa je <code>$2 &gt; 9</code> za 12 tačno. Ali dva teksta se porede znak po znak, i <code>&quot;10&quot; &lt; &quot;9&quot;</code> je tačno. Kad nije jasno šta je vrednost, dodaj <code>+ 0</code> za broj, ili <code>&quot;&quot;</code> za tekst.</p>
+<p>Pri ispisivanju se decimalan broj skrati na šest značajnih cifara: zbir 1234567.89 se sa <code>print</code> ispiše kao <code>1.23457e+06</code>. Za iznose zato uvek ide <code>printf &quot;%.2f\n&quot;, s</code>. mawk 1.3.4 tako ispiše i ceo broj 100000000000, kao <code>1e+11</code>.</p></div></section>
+<section><h3>Ispisivanje</h3><div><ul><li><code>print a, b</code> stavi razmak između, a <code>print a b</code> ih spoji bez ičega.</li><li><code>print</code> dodaje novi red, <code>printf</code> ne. Kad se red izlaza gradi polje po polje, koristi se <code>printf</code>, a razmak ide između polja, nikad ispred prvog.</li><li>Promena polja, na primer <code>$2 = &quot;x&quot;</code>, ponovo sastavi ceo red, i svi razmaci u njemu postanu po jedan.</li></ul></div></section>
+<section><h3>Dva fajla u jednom programu</h3><div><pre># Prvi fajl daje spisak dozvoljenih, a iz drugog prolaze samo njegovi redovi.
+awk 'NR == FNR { ok[$1]; next } $1 in ok' spisak.txt tab.txt</pre>
+<p><code>FNR</code> u svakom fajlu kreće od 1, a <code>NR</code> ne. Jednaki su zato samo dok se čita prvi. <code>next</code> preskače ostala pravila. Ako je prvi fajl prazan, uslov važi za drugi, i izlaz je prazan; to je poznata slabost ovog zapisa.</p></div></section>
+<section><h3>Složenost</h3><div><p>Program obiđe svako polje jednom, pa je vreme srazmerno veličini ulaza, uz stalnu cenu po redu. Memorija je samo ono što se upiše u nizove. Program bez nizova radi i nad fajlom koji je veći od memorije, a onaj koji pamti sve redove ne radi.</p>
+<p>Pažnja kod dopisivanja: <code>s = s &quot; &quot; $1</code> pravi nov tekst svaki put. Za dugačak rezultat to može da bude kvadratno. Brojke iz jedne probe su na stranici zadatka <a href="../problems/leetcode_0194_transpose_file/index.html#poredjenje">Transpose File</a>, među izostavljenim rešenjima.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Dvostruki navodnici oko programa.</b> Tada <code>$1</code> zameni shell pre nego što awk išta vidi. Program ide u jednostruke, a vrednost spolja preko <code>-v</code>: <code>awk -v n=12 '$2 == n' tab.txt</code>.</li><li><b>Sam pristup pravi element.</b> Posle <code>if (c[&quot;x&quot;] == &quot;&quot;)</code> ključ <code>x</code> postoji. Za pitanje da li ga ima služi <code>&quot;x&quot; in c</code>.</li><li><b><code>s / NR</code> u <code>END</code></b> za prazan ulaz deli nulom.</li><li><b>Razlike među verzijama.</b> mawk 1.3.4 iz Debian-a 12 ne razume <code>{2}</code> u <a href="regularni-izrazi.html">regularnom izrazu</a>: <code>/^a{2}$/</code> ne nađe <code>aa</code>, i to bez ikakve poruke. BusyBox ga razume. Funkcije kao <code>asort</code> ima samo gawk.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Za jedno jedino pitanje tipa „koji redovi sadrže ovo“ <code>grep</code> je kraći. Za CSV sa navodnicima, gde polje sme da sadrži zarez, <code>-F,</code> nije ispravno sečenje. A kad program dobije funkcije i više nizova koji zavise jedni od drugih, čitljiviji je u pravom jeziku.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0192_word_frequency/index.html">192. Word Frequency</a>: Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.</li><li><a href="../problems/leetcode_0193_valid_phone_numbers/index.html">193. Valid Phone Numbers</a>: Iz fajla ispiši redove koji su ceo telefonski broj u jednom od dva oblika. „Sadrži broj“ i „jeste broj“ su dva različita pitanja.</li><li><a href="../problems/leetcode_0194_transpose_file/index.html">194. Transpose File</a>: Okreni tabelu iz tekstualnog fajla. Prvi red izlaza čeka poslednji red ulaza, pa se nešto mora pamtiti ili čitati ponovo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="cevovod.html">Pipeline</a><a class="tag" href="regularni-izrazi.html">Regular expressions</a><a class="tag" href="shell-skripte.html">Shell scripting</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":5,"of":145,"prev":{"name":"Auxiliary array","href":"pomocni-niz.html"},"next":{"name":"Backtracking","href":"vracanje-unazad.html"}}]);</script>
+</body>
+</html>

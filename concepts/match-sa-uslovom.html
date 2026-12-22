@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>match guards</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">match guards</h1><p><b>match sa uslovom.</b> Grana u match koja važi samo ako je, pored oblika, ispunjen i dodatni uslov.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#adding-conditionals-with-match-guards" target="_blank" rel="noopener">Uslovi u match (knjiga) ↗</a><a href="https://doc.rust-lang.org/reference/expressions/match-expr.html#match-guards" target="_blank" rel="noopener">Match guards (referenca jezika) ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>match</code> poredi vrednost sa spiskom oblika i izvršava prvu granu koja odgovara. Ponekad oblik nije dovoljan. Tada se iza njega doda <code>if</code> sa uslovom, koji može da koristi i promenljive upravo izvučene iz oblika.</p>
+<pre><span class="t-kw">fn</span> describe(digit: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; &amp;'static <span class="t-ty">str</span> {
+    <span class="t-kw">match</span> digit {
+        <span class="t-ty">Some</span>(d) <span class="t-kw">if</span> d &gt;= <span class="t-num">10</span> =&gt; <span class="t-num">"nije cifra"</span>,
+        <span class="t-ty">Some</span>(<span class="t-num">0</span>) =&gt; <span class="t-num">"nula"</span>,
+        <span class="t-ty">Some</span>(_) =&gt; <span class="t-num">"cifra"</span>,
+        <span class="t-ty">None</span> =&gt; <span class="t-num">"nema ničega"</span>,
+    }
+}
+
+assert_eq!(describe(<span class="t-ty">Some</span>(<span class="t-num">14</span>)), <span class="t-num">"nije cifra"</span>);
+assert_eq!(describe(<span class="t-ty">Some</span>(<span class="t-num">0</span>)), <span class="t-num">"nula"</span>);
+assert_eq!(describe(<span class="t-ty">Some</span>(<span class="t-num">7</span>)), <span class="t-num">"cifra"</span>);
+assert_eq!(describe(<span class="t-ty">None</span>), <span class="t-num">"nema ničega"</span>);</pre>
+<p>Engleski naziv za taj uslov je <i>match guard</i>, „čuvar grane“.</p></div></section>
+<section><h3>Kad uslov nije ispunjen</h3><div><p>Tada se ne izlazi iz <code>match</code>, nego se proveravaju <b>sledeće</b> grane. To se lepo vidi u zadatku Two Sum. Broj se traži u mapi, ali pogodak ne važi ako je to isti element:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> partner(index: &amp;<span class="t-ty">HashMap</span>&lt;<span class="t-ty">i32</span>, <span class="t-ty">usize</span>&gt;, need: <span class="t-ty">i32</span>, i: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">match</span> index.get(&amp;need) {
+        <span class="t-ty">Some</span>(&amp;j) <span class="t-kw">if</span> j != i =&gt; <span class="t-ty">Some</span>(j),
+        _ =&gt; <span class="t-ty">None</span>, <span class="t-com">// ili ga nema, ili je to isti element</span>
+    }
+}
+
+<span class="t-kw">let</span> index = <span class="t-ty">HashMap</span>::from([(<span class="t-num">11</span>, <span class="t-num">2</span>), (<span class="t-num">7</span>, <span class="t-num">4</span>)]);
+assert_eq!(partner(&amp;index, <span class="t-num">7</span>, <span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert_eq!(partner(&amp;index, <span class="t-num">11</span>, <span class="t-num">2</span>), <span class="t-ty">None</span>); <span class="t-com">// našao bi samog sebe</span>
+assert_eq!(partner(&amp;index, <span class="t-num">99</span>, <span class="t-num">0</span>), <span class="t-ty">None</span>);</pre>
+<p>Grana <code>_</code> ovde hvata dva različita razloga odjednom, što bi sa ugnežđenim <code>if</code> tražilo dva mesta u kodu.</p></div></section>
+<section><h3>Redosled grana</h3><div><p>Grane se proveravaju odozgo nadole. Uža mora da stoji pre šire, inače nikad neće doći na red. Da je u prvom primeru <code>Some(_)</code> bio na vrhu, <code>Some(0)</code> nikad ne bi bio dosegnut, i kompajler bi na to upozorio.</p>
+<p>Kod grana sa uslovom upozorenja nema, jer kompajler ne ume da zaključi kada je uslov ispunjen. Iz istog razloga ne priznaje da su slučajevi pokriveni samo uslovima:</p>
+<pre><span class="t-kw">fn</span> sign(n: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">match</span> n {
+        n <span class="t-kw">if</span> n &gt; <span class="t-num">0</span> =&gt; <span class="t-num">1</span>,
+        n <span class="t-kw">if</span> n &lt; <span class="t-num">0</span> =&gt; -<span class="t-num">1</span>,
+        _ =&gt; <span class="t-num">0</span>, <span class="t-com">// obavezna grana: „n == 0“ se ne podrazumeva</span>
+    }
+}
+
+assert_eq!([sign(<span class="t-num">5</span>), sign(-<span class="t-num">5</span>), sign(<span class="t-num">0</span>)], [<span class="t-num">1</span>, -<span class="t-num">1</span>, <span class="t-num">0</span>]);</pre></div></section>
+<section><h3>Kada postoji bolji zapis</h3><div><ul><li>Za poređenje dva broja je čistiji <code>cmp</code>: <a href="ordering.html">Ordering</a>.</li><li>Za opsege uslov nije potreban, jer oblik može da bude opseg: <code>0..=9 =&gt; ...</code>.</li><li>Za nekoliko vrednosti služi uspravna crta: <code>'a' | 'e' | 'i' =&gt; ...</code>.</li></ul>
+<pre><span class="t-kw">fn</span> kind(c: <span class="t-ty">char</span>) -&gt; &amp;'static <span class="t-ty">str</span> {
+    <span class="t-kw">match</span> c {
+        <span class="t-num">'0'</span>..=<span class="t-num">'9'</span> =&gt; <span class="t-num">"cifra"</span>,
+        <span class="t-num">'a'</span> | <span class="t-num">'e'</span> | <span class="t-num">'i'</span> | <span class="t-num">'o'</span> | <span class="t-num">'u'</span> =&gt; <span class="t-num">"samoglasnik"</span>,
+        _ =&gt; <span class="t-num">"ostalo"</span>,
+    }
+}
+
+assert_eq!(kind(<span class="t-num">'7'</span>), <span class="t-num">"cifra"</span>);
+assert_eq!(kind(<span class="t-num">'e'</span>), <span class="t-num">"samoglasnik"</span>);
+assert_eq!(kind(<span class="t-num">'k'</span>), <span class="t-num">"ostalo"</span>);</pre>
+<p>Primena u zadatku: <a href="../problems/leetcode_0001_two_sum/index.html#hash_dva_prolaza">Two Sum, rešenje sa dva prolaza</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0007_reverse_integer/index.html">7. Reverse Integer</a>: Obrni cifre celog broja, a vrati 0 ako rezultat ne staje u 32 bita.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0094_inorder_traversal/index.html">94. Binary Tree Inorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0141_linked_list_cycle/index.html">141. Linked List Cycle</a>: Da li povezana lista ima krug, bez dodatne memorije.</li><li><a href="../problems/leetcode_0144_preorder_traversal/index.html">144. Binary Tree Preorder Traversal</a>: Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.</li><li><a href="../problems/leetcode_0145_postorder_traversal/index.html">145. Binary Tree Postorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.</li><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="last-mut.html">last_mut</a><a class="tag" href="match.html">match</a><a class="tag" href="ordering.html">Ordering</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":55,"of":117,"prev":{"name":"matches!","href":"matches.html"},"next":{"name":"max_by_key","href":"max-by-key.html"}}]);</script>
+</body>
+</html>

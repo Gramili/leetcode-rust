@@ -1,0 +1,26 @@
+{
+  "stalno": [
+    { "n": 10, "unsorted": 28.58, "sorted": 25.16, "heap": 20.24, "four": 28.40, "one_by_one": null, "std": 19.16 },
+    { "n": 100, "unsorted": 161.15, "sorted": 48.08, "heap": 37.05, "four": 54.14, "one_by_one": null, "std": 30.49 },
+    { "n": 1000, "unsorted": 1294.94, "sorted": 202.23, "heap": 55.48, "four": 77.67, "one_by_one": null, "std": 36.14 },
+    { "n": 10000, "unsorted": 12734.45, "sorted": 2055.56, "heap": 74.17, "four": 106.46, "one_by_one": null, "std": 56.36 },
+    { "n": 100000, "unsorted": 125907.28, "sorted": 26627.78, "heap": 101.62, "four": 141.67, "one_by_one": null, "std": 108.97 },
+    { "n": 1000000, "unsorted": 1333690.38, "sorted": 236980.86, "heap": 147.00, "four": 190.37, "one_by_one": null, "std": 251.99 }
+  ],
+  "deset": [
+    { "n": 10, "unsorted": 178.72, "sorted": 101.50, "heap": 136.43, "four": 190.84, "one_by_one": 333.51, "std": 125.91 },
+    { "n": 100, "unsorted": 1667.38, "sorted": 1055.97, "heap": 1131.99, "four": 1118.09, "one_by_one": 2340.95, "std": 700.08 },
+    { "n": 1000, "unsorted": 13261.15, "sorted": 14303.46, "heap": 8183.03, "four": 7840.77, "one_by_one": 15927.81, "std": 5166.02 },
+    { "n": 10000, "unsorted": 126381.45, "sorted": 169206.25, "heap": 79433.48, "four": 64756.89, "one_by_one": 175992.53, "std": 50303.73 },
+    { "n": 100000, "unsorted": 1262232.25, "sorted": 2038619.75, "heap": 822375.88, "four": 647344.75, "one_by_one": 1480082.75, "std": 565180.44 },
+    { "n": 1000000, "unsorted": 13672091.00, "sorted": 25105459.00, "heap": 8138312.00, "four": 6609386.50, "one_by_one": 14584662.00, "std": 5622437.50 }
+  ],
+  "talas": [
+    { "n": 10, "unsorted": 31.24, "sorted": 27.94, "heap": 29.39, "four": 31.50, "one_by_one": null, "std": 29.92 },
+    { "n": 100, "unsorted": 96.81, "sorted": 38.55, "heap": 43.39, "four": 48.16, "one_by_one": null, "std": 32.15 },
+    { "n": 1000, "unsorted": 667.36, "sorted": 98.81, "heap": 58.31, "four": 70.34, "one_by_one": null, "std": 40.03 },
+    { "n": 10000, "unsorted": 6419.47, "sorted": 719.24, "heap": 76.46, "four": 95.88, "one_by_one": null, "std": 52.24 },
+    { "n": 100000, "unsorted": null, "sorted": 9519.76, "heap": 102.45, "four": 128.55, "one_by_one": null, "std": 90.38 },
+    { "n": 1000000, "unsorted": null, "sorted": null, "heap": 141.80, "four": 179.66, "one_by_one": null, "std": 178.15 }
+  ]
+}

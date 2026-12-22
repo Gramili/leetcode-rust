@@ -1,0 +1,29 @@
+{
+  "small": [
+    {"n": 4, "brute_force": 202.8, "part_by_part": 563.6, "backtracking": 181.9, "three_lengths": 97.8},
+    {"n": 6, "brute_force": 997.8, "part_by_part": 3601.5, "backtracking": 1166.6, "three_lengths": 778.6},
+    {"n": 8, "brute_force": 2373.5, "part_by_part": 6737.9, "backtracking": 2195.3, "three_lengths": 1543.1},
+    {"n": 10, "brute_force": 2222.5, "part_by_part": 4773.2, "backtracking": 1269.8, "three_lengths": 853.8},
+    {"n": 12, "brute_force": 2539.9, "part_by_part": 632.6, "backtracking": 208.1, "three_lengths": 114.8},
+    {"n": 16, "brute_force": 6178.6, "part_by_part": 68.4, "backtracking": 41.9, "three_lengths": 26.8},
+    {"n": 20, "brute_force": 12174.4, "part_by_part": 68.2, "backtracking": 41.7, "three_lengths": 25.8}
+  ],
+  "random": [
+    {"n": 4, "brute_force": 121.1, "part_by_part": 563.5, "backtracking": 178.9, "three_lengths": 99.6},
+    {"n": 6, "brute_force": 599.9, "part_by_part": 3167.0, "backtracking": 638.6, "three_lengths": 412.4},
+    {"n": 8, "brute_force": 705.7, "part_by_part": 1853.0, "backtracking": 463.4, "three_lengths": 300.3},
+    {"n": 10, "brute_force": 1049.9, "part_by_part": 563.4, "backtracking": 163.2, "three_lengths": 91.3},
+    {"n": 12, "brute_force": 1851.3, "part_by_part": 93.0, "backtracking": 68.0, "three_lengths": 36.0},
+    {"n": 16, "brute_force": 4647.8, "part_by_part": 69.9, "backtracking": 41.7, "three_lengths": 26.8},
+    {"n": 20, "brute_force": 9410.4, "part_by_part": 69.4, "backtracking": 41.8, "three_lengths": 26.0}
+  ],
+  "zeros": [
+    {"n": 4, "brute_force": 120.8, "part_by_part": 570.9, "backtracking": 181.1, "three_lengths": 99.2},
+    {"n": 6, "brute_force": 311.3, "part_by_part": 1253.8, "backtracking": 329.6, "three_lengths": 224.6},
+    {"n": 8, "brute_force": 422.4, "part_by_part": 828.3, "backtracking": 210.5, "three_lengths": 129.1},
+    {"n": 10, "brute_force": 769.1, "part_by_part": 346.1, "backtracking": 111.1, "three_lengths": 66.8},
+    {"n": 12, "brute_force": 1375.1, "part_by_part": 83.5, "backtracking": 64.9, "three_lengths": 37.3},
+    {"n": 16, "brute_force": 3438.1, "part_by_part": 71.2, "backtracking": 42.2, "three_lengths": 26.3},
+    {"n": 20, "brute_force": 6944.4, "part_by_part": 69.3, "backtracking": 55.6, "three_lengths": 25.6}
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood fill</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Flood fill</h1><p><b>Popunjavanje oblasti.</b> Od jednog polja se šire na sva susedna iste vrste, dok se ne obuhvati cela povezana oblast. Kao kofa sa bojom u programu za crtanje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>U programu za crtanje alat „kofa“ oboji polje na koje se klikne, i sva polja iste boje koja su sa njim povezana. Isto pitanje se javlja svuda gde postoji tabela: koja polja čine jedno ostrvo na mapi, koliko ima odvojenih mrlja na slici, do kojih soba u lavirintu se stiže sa ulaza, koje ćelije u tabeli su spojene u jednu oblast.</p>
+<p>Postupak se na engleskom zove <i>flood fill</i>: voda se izlije na jedno mesto i razlije dokle može. Ne pita se ništa o udaljenosti ni o putu, samo <b>šta sve pripada oblasti</b>.</p></div></section>
+<section><h3>Kako radi</h3><div><ol><li>Početno polje se označi i stavi na spisak polja koja čekaju.</li><li>Dok spisak nije prazan, skine se jedno polje i pogledaju njegovi susedi.</li><li>Svaki sused koji je iste vrste i još nije označen se označi i stavi na spisak.</li></ol>
+<p>Kad spisak ostane prazan, označena polja su tačno oblast. Ovo je <a href="pretraga-u-dubinu.html">pretraga u dubinu</a> ili <a href="pretraga-u-sirinu.html">pretraga u širinu</a>, zavisno od toga da li se sa spiska uzima poslednje ili najstarije polje. Za samu oblast redosled ne znači ništa: i stek i red daju isti skup polja.</p>
+<div class="strip"><div class="step"><span>početak: ugao</span><div class="cells"><span class="c active"><b>O</b></span><span class="c "><b>O</b></span><span class="c "><b>X</b></span><span class="c "><b>X</b></span></div></div><div class="step"><span>prvi sused</span><div class="cells"><span class="c found"><b>O</b></span><span class="c active"><b>O</b></span><span class="c "><b>X</b></span><span class="c "><b>X</b></span></div></div><div class="step"><span>dalje nema O</span><div class="cells"><span class="c found"><b>O</b></span><span class="c found"><b>O</b></span><span class="c dim"><b>X</b></span><span class="c dim"><b>X</b></span></div></div></div>
+<pre><span class="t-com">/// Oboji oblast polja jednakih polju (r, c) novom vrednošću; vrati veličinu.</span>
+<span class="t-kw">fn</span> fill(grid: &amp;<span class="t-kw">mut</span> [<span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;], r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>, paint: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> old = grid[r][c];
+    <span class="t-kw">if</span> old == paint {
+        <span class="t-kw">return</span> <span class="t-num">0</span>; <span class="t-com">// bez ovoga bi se ista polja bojila zauvek</span>
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> stack = vec![(r, c)];
+    grid[r][c] = paint; <span class="t-com">// označava se pri ulasku na stek</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> size = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((r, c)) = stack.pop() {
+        size += <span class="t-num">1</span>;
+        <span class="t-kw">let</span> (up, left) = (r.wrapping_sub(<span class="t-num">1</span>), c.wrapping_sub(<span class="t-num">1</span>));
+        <span class="t-kw">let</span> around = [(up, c), (r + <span class="t-num">1</span>, c), (r, left), (r, c + <span class="t-num">1</span>)];
+        <span class="t-kw">for</span> (a, b) <span class="t-kw">in</span> around {
+            <span class="t-kw">if</span> grid.get(a).and_then(|row| row.get(b)) == <span class="t-ty">Some</span>(&amp;old) {
+                grid[a][b] = paint;
+                stack.push((a, b));
+            }
+        }
+    }
+    size
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> grid = vec![b<span class="t-num">"..#."</span>.to_vec(), b<span class="t-num">".##."</span>.to_vec(), b<span class="t-num">"...#"</span>.to_vec()];
+assert_eq!(fill(&amp;<span class="t-kw">mut</span> grid, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">b'*'</span>), <span class="t-num">6</span>);
+assert_eq!(grid[<span class="t-num">2</span>], b<span class="t-num">"***#"</span>.to_vec());
+assert_eq!(grid[<span class="t-num">0</span>][<span class="t-num">3</span>], <span class="t-num">b'.'</span>); <span class="t-com">// odvojeno zidom, ostaje</span></pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Svako polje koje uđe na spisak je povezano sa početkom, jer je ušlo kao sused nekog već povezanog. Obrnuto, ako je polje povezano sa početkom nekim putem kroz istu vrstu, svako polje na tom putu će u nekom trenutku biti skinuto sa spiska i pogledati sledeće. Zato se stigne do svih, i ni do jednog viška.</p>
+<p>Oznaka sprečava beskonačnu petlju: polje se na spisak stavlja samo jednom, pa ukupan posao ne može biti veći od broja polja puta četiri suseda.</p></div></section>
+<section><h3>Koliko ima oblasti</h3><div><p>Mreža se čita redom. Svako neoznačeno polje na koje se naiđe je početak nove oblasti: broj se poveća za jedan, i popunjavanje odmah označi celu oblast. Ostala njena polja se kasnije preskoče, pa se nijedna oblast ne broji dvaput. Na delu je u zadatku <a href="../problems/leetcode_0200_number_of_islands/index.html#poplava">Number of Islands</a>. Iako popunjavanja ima koliko i oblasti, ukupan posao je i dalje srazmeran broju polja.</p></div></section>
+<section><h3>Okretanje pitanja: od ivice ka unutra</h3><div><p>Često se ne traži jedna oblast, nego sve oblasti sa nekim svojstvom, na primer one koje <b>ne</b> dodiruju ivicu. Prirodno je za svaku oblast posebno ispitati da li negde dodiruje ivicu, ali tada se mora pamtiti cela oblast dok se odgovor ne zna.</p>
+<p>Lakše je okrenuti pitanje: popunjavanje kreće <b>sa ivice</b>, od svih ivičnih polja odjednom, i označi sve što je sa ivicom povezano. Sve što ostane neoznačeno je opkoljeno. Tako radi zadatak <a href="../problems/leetcode_0130_surrounded_regions/index.html#dubina">Surrounded Regions</a>: jedno popunjavanje sa mnogo početaka umesto po jednog za svaku oblast.</p>
+<p>Isti trik važi i za pitanja tipa „do čega se može stići sa bilo kog izlaza“: svi izlazi idu na spisak na početku.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Traži se najkraći put</b>, a ne cela oblast. Tada je potrebna baš pretraga u širinu, i redosled postaje važan.</li><li><b>Polja se menjaju tokom rada</b>, pa se oblasti spajaju i dele. Popunjavanje bi se ponavljalo posle svake izmene. Kad se oblasti samo spajaju, bolji su <a href="disjunktni-skupovi.html">disjunktni skupovi</a>.</li><li><b>Veze nisu susedstvo u tabeli</b>, nego proizvoljne. Postupak je isti, samo se susedi čitaju iz spiska veza; to je obilazak grafa.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Dijagonala.</b> U većini zadataka susedi su samo gore, dole, levo i desno. Dva polja koja se dodiruju uglom nisu povezana.</li><li><b>Rekurzija.</b> Popunjavanje se lako piše rekurzivno, ali dubina poziva ume da bude jednaka broju polja. Kad je cela mreža 300 × 300 jedna oblast, rekurzija otvori 90.000 poziva jedan u drugom. U probi je to prepunilo stack niti i od 2 MB i od 4 MB. Sopstveni stek u <a href="vec.html">Vec</a> nema to ograničenje.</li><li><b>Oznaka pri ulasku, ne pri izlasku.</b> Ako se polje označi tek kad se skine sa spiska, isto polje može da uđe na spisak i četiri puta.</li><li><b>Boja jednaka staroj.</b> Kad se oblast boji vrednošću koju već ima, nijedno polje ne izgleda označeno, i petlja se nikad ne završava.</li><li><b>Izlaz preko ivice.</b> U Rustu je mesto <code>usize</code>, pa <code>r - 1</code> za nulti red prekida program. <code>wrapping_sub(1)</code> daje ogroman broj, koji odbaci ista provera kao i red ispod poslednjeg.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za tabelu m × n vreme je O(m · n): svako polje uđe na spisak najviše jednom i pogleda četiri suseda. Memorija za spisak je u najgorem slučaju O(m · n), kada je cela tabela jedna oblast. Oznaka često ne traži dodatnu memoriju, jer se upiše u samu tabelu, kao u zadatku 130, gde privremena oznaka <code>S</code> posle postaje ono što treba.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="disjunktni-skupovi.html">Union-Find</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":46,"of":145,"prev":{"name":"First row and column as markers","href":"oznake-u-prvom-redu-i-koloni.html"},"next":{"name":"Forward and backward passes","href":"dva-prolaza-u-suprotnim-smerovima.html"}}]);</script>
+</body>
+</html>

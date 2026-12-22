@@ -1,0 +1,29 @@
+{
+  "mixed": [
+    {"n": 10, "append_and_sort": 96.3, "insert_each": 183.3, "copy_first": 120.6, "from_end": 86.0},
+    {"n": 30, "append_and_sort": 415.0, "insert_each": 648.4, "copy_first": 315.1, "from_end": 243.5},
+    {"n": 100, "append_and_sort": 1909.2, "insert_each": 2846.0, "copy_first": 1001.7, "from_end": 792.9},
+    {"n": 200, "append_and_sort": 4396.9, "insert_each": 7138.4, "copy_first": 1975.4, "from_end": 1578.3},
+    {"n": 1000, "append_and_sort": 27023.8, "insert_each": 82752.7, "copy_first": 9742.4, "from_end": 7832.9},
+    {"n": 3000, "append_and_sort": 91256.8, "insert_each": 558097.8, "copy_first": 29561.9, "from_end": 23566.6},
+    {"n": 10000, "append_and_sort": 342997.2, "insert_each": 5750312.2, "copy_first": 97393.3, "from_end": 78143.4}
+  ],
+  "apart": [
+    {"n": 10, "append_and_sort": 97.5, "insert_each": 171.1, "copy_first": 49.5, "from_end": 23.4},
+    {"n": 30, "append_and_sort": 316.9, "insert_each": 633.1, "copy_first": 103.8, "from_end": 64.5},
+    {"n": 100, "append_and_sort": 1427.5, "insert_each": 3362.1, "copy_first": 295.3, "from_end": 190.1},
+    {"n": 200, "append_and_sort": 3328.4, "insert_each": 9369.6, "copy_first": 556.2, "from_end": 355.4},
+    {"n": 1000, "append_and_sort": 20632.7, "insert_each": 134252.9, "copy_first": 2624.8, "from_end": 1674.5},
+    {"n": 3000, "append_and_sort": 72205.7, "insert_each": 1004839.2, "copy_first": 7815.5, "from_end": 4980.4},
+    {"n": 10000, "append_and_sort": 273578.2, "insert_each": 12970293.5, "copy_first": 26162.1, "from_end": 16318.5}
+  ],
+  "short": [
+    {"n": 10, "append_and_sort": 25.5, "insert_each": 26.1, "copy_first": 43.0, "from_end": 18.4},
+    {"n": 30, "append_and_sort": 183.0, "insert_each": 77.3, "copy_first": 93.2, "from_end": 53.0},
+    {"n": 100, "append_and_sort": 869.3, "insert_each": 317.8, "copy_first": 252.2, "from_end": 167.2},
+    {"n": 200, "append_and_sort": 2194.4, "insert_each": 762.9, "copy_first": 479.3, "from_end": 326.3},
+    {"n": 1000, "append_and_sort": 13107.7, "insert_each": 8521.0, "copy_first": 2292.9, "from_end": 1604.7},
+    {"n": 3000, "append_and_sort": 43732.1, "insert_each": 55496.7, "copy_first": 6814.9, "from_end": 4807.0},
+    {"n": 10000, "append_and_sort": 163689.5, "insert_each": 572993.6, "copy_first": 22791.5, "from_end": 15747.8}
+  ]
+}

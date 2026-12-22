@@ -1,0 +1,29 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 99.0, "divide_conquer": 127.9, "nearest_smaller": 194.7, "one_pass": 116.7},
+    {"n": 30, "brute_force": 683.2, "divide_conquer": 521.4, "nearest_smaller": 503.5, "one_pass": 277.0},
+    {"n": 100, "brute_force": 7563.4, "divide_conquer": 2226.1, "nearest_smaller": 1577.0, "one_pass": 872.4},
+    {"n": 300, "brute_force": 66679.6, "divide_conquer": 7824.5, "nearest_smaller": 4510.0, "one_pass": 2433.6},
+    {"n": 1000, "brute_force": 735742.3, "divide_conquer": 29861.5, "nearest_smaller": 14575.4, "one_pass": 7886.3},
+    {"n": 10000, "brute_force": 73583532.3, "divide_conquer": 377525.0, "nearest_smaller": 148070.3, "one_pass": 78031.1},
+    {"n": 100000, "brute_force": null, "divide_conquer": 4540697.0, "nearest_smaller": 1876730.7, "one_pass": 779681.7}
+  ],
+  "hill": [
+    {"n": 10, "brute_force": 99.4, "divide_conquer": 120.2, "nearest_smaller": 125.1, "one_pass": 86.0},
+    {"n": 30, "brute_force": 680.0, "divide_conquer": 469.8, "nearest_smaller": 492.9, "one_pass": 264.3},
+    {"n": 100, "brute_force": 7537.7, "divide_conquer": 2146.2, "nearest_smaller": 1582.9, "one_pass": 902.2},
+    {"n": 300, "brute_force": 66678.4, "divide_conquer": 7848.7, "nearest_smaller": 4499.4, "one_pass": 2455.1},
+    {"n": 1000, "brute_force": 735800.5, "divide_conquer": 29981.9, "nearest_smaller": 14479.0, "one_pass": 7899.8},
+    {"n": 10000, "brute_force": 73522400.7, "divide_conquer": 377594.9, "nearest_smaller": 145309.4, "one_pass": 78301.1},
+    {"n": 100000, "brute_force": null, "divide_conquer": 4538671.3, "nearest_smaller": 1467364.0, "one_pass": 780089.3}
+  ],
+  "low": [
+    {"n": 10, "brute_force": 99.5, "divide_conquer": 121.8, "nearest_smaller": 182.3, "one_pass": 110.1},
+    {"n": 30, "brute_force": 679.8, "divide_conquer": 468.9, "nearest_smaller": 489.2, "one_pass": 251.0},
+    {"n": 100, "brute_force": 7540.3, "divide_conquer": 1994.2, "nearest_smaller": 1419.4, "one_pass": 780.8},
+    {"n": 300, "brute_force": 66688.5, "divide_conquer": 7096.3, "nearest_smaller": 4125.8, "one_pass": 2164.5},
+    {"n": 1000, "brute_force": 735858.7, "divide_conquer": 27366.0, "nearest_smaller": 13459.6, "one_pass": 6903.8},
+    {"n": 10000, "brute_force": 73568377.7, "divide_conquer": 347648.4, "nearest_smaller": 134370.4, "one_pass": 68076.8},
+    {"n": 100000, "brute_force": null, "divide_conquer": 4234341.3, "nearest_smaller": 1363305.7, "one_pass": 681233.7}
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scan</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">scan</h1><p>Kao map, ali nosi stanje kroz prolaz. Daje sve međurezultate, a ne samo poslednji.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.scan" target="_blank" rel="noopener">Iterator::scan ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>scan</code> prima početno stanje i funkciju. Za svaki element funkcija dobije stanje, koje sme da menja, i element. Ono što vrati ide dalje kao sledeći element.</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> running: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = numbers
+    .iter()
+    .scan(<span class="t-num">0</span>, |sum, &amp;x| {
+        *sum += x;
+        <span class="t-ty">Some</span>(*sum)
+    })
+    .collect();
+
+assert_eq!(running, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">14</span>]);</pre>
+<p>Stanje stiže kao promenljiva referenca, i zato se piše <code>*sum</code>. Rezultat je umotan u <code>Some</code> iz razloga koji je opisan malo niže.</p></div></section>
+<section><h3>Razlika prema fold i map</h3><div><div class="scroll"><table><thead><tr><th></th><th>Pamti nešto između koraka</th><th>Šta daje</th></tr></thead><tbody><tr><td><code>map</code></td><td>ne</td><td>po jedan rezultat za svaki element</td></tr><tr><td><code>fold</code></td><td>da</td><td>samo poslednje stanje</td></tr><tr><td><code>scan</code></td><td>da</td><td>rezultat posle <b>svakog</b> koraka</td></tr></tbody></table></div>
+<p>Ako je potreban samo konačan zbir ili maksimum, <code>fold</code>, <code>sum</code> i <code>max</code> su kraći. <code>scan</code> ima smisla kad su potrebne sve vrednosti usput:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> last = numbers.iter().fold(<span class="t-num">0</span>, |sum, &amp;x| sum + x);
+assert_eq!(last, <span class="t-num">14</span>);</pre></div></section>
+<section><h3>Najveći do sada</h3><div><p>Tako se u jednom izrazu prave <a href="prefiksni-maksimumi.html">prefiksni maksimumi</a>:</p>
+<pre><span class="t-kw">let</span> height = [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> left: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = height
+    .iter()
+    .scan(<span class="t-num">0</span>, |top, &amp;h| {
+        *top = (*top).max(h);
+        <span class="t-ty">Some</span>(*top)
+    })
+    .collect();
+
+assert_eq!(left, [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]);</pre>
+<p>Ovo je prvi korak jednog od rešenja za <a href="../problems/leetcode_0042_trapping_rain_water/index.html#maksimumi">Trapping Rain Water</a>. Zagrade u <code>(*top).max(h)</code> su potrebne jer tačka ima prednost nad zvezdicom.</p></div></section>
+<section><h3>None prekida prolaz</h3><div><p>Funkcija vraća <code>Option</code>. Kad vrati <code>None</code>, iterator je završen, i ostali elementi se ne obrađuju. Tako se može stati čim stanje pređe neku granicu:</p>
+<pre><span class="t-kw">let</span> prices = [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> affordable: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = prices
+    .iter()
+    .scan(<span class="t-num">12</span>, |money, &amp;price| {
+        *money -= price;
+        (*money &gt;= <span class="t-num">0</span>).then_some(price)
+    })
+    .collect();
+
+<span class="t-com">// 4 + 3 + 5 = 12, a za sledeći nema više novca.</span>
+assert_eq!(affordable, [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre>
+<p><a href="take-while.html">take_while</a> radi slično, ali odluku donosi samo na osnovu elementa, bez stanja.</p></div></section>
+<section><h3>Stanje sme da bude bilo šta</h3><div><p>Može da bude i par. Ovde se pamte dva poslednja člana niza:</p>
+<pre><span class="t-kw">let</span> fibonacci: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">8</span>)
+    .scan((<span class="t-num">0</span>, <span class="t-num">1</span>), |state, _| {
+        <span class="t-kw">let</span> (a, b) = *state;
+        *state = (b, a + b);
+        <span class="t-ty">Some</span>(a)
+    })
+    .collect();
+
+assert_eq!(fibonacci, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">13</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b><code>scan</code> je lenj.</b> Kao i ostali iteratori, ne radi ništa dok neko ne zatraži elemente, na primer <code>collect</code> ili petlja.</li><li><b>Ne može unazad.</b> Rezultat nema <code>rev()</code>, jer stanje postoji samo u jednom smeru. Može se obrnuti ulaz, <code>numbers.iter().rev().scan(…)</code>, ali tada i rezultat izlazi od kraja.</li><li><b>Početna vrednost je stanje, a ne prvi rezultat.</b> Ona se u izlazu ne pojavljuje. Za prefiksne zbirove koji počinju nulom nulu treba posebno dodati.</li><li><b>Obična petlja je često čitljivija.</b> Kad se u istom prolazu računa još nešto, <code>for</code> sa promenljivom je bolji izbor.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="fold.html">fold</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="rev.html">rev</a><a class="tag" href="take-while.html">take_while</a><a class="tag" href="windows.html">windows</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":82,"of":117,"prev":{"name":"saturating_mul","href":"saturating-mul.html"},"next":{"name":"Slice","href":"isecak.html"}}]);</script>
+</body>
+</html>

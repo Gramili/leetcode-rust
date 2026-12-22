@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0034_first_last_position"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

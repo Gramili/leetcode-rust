@@ -1,0 +1,38 @@
+//! Praktični oblici metoda iz zbirke, za druge projekte.
+//!
+//! LeetCode potpisi (`Vec<Vec<i32>>`, vlasništvo nad ulazom) nisu zgodni u
+//! stvarnom programu. Ovde je ista metoda nad opštim tipovima i isečcima.
+//! Svaki modul pripada jednoj kartici u `cards/` i ne zavisi od ostalih, pa
+//! može da se prekopira sam.
+
+pub mod biggest_rise;
+pub mod bounded_cache;
+pub mod cheapest_path;
+pub mod chunked_read;
+pub mod combinations;
+pub mod compare_versions;
+pub mod connected_areas;
+pub mod copy_with_links;
+pub mod cycle_in_chain;
+pub mod dependency_order;
+pub mod expression;
+pub mod fewest_steps;
+pub mod find_text;
+pub mod glob;
+pub mod group_by_key;
+pub mod join_by_key;
+pub mod longest_window;
+pub mod lowest_balance;
+pub mod merge_sorted;
+pub mod nesting;
+pub mod overlap_peak;
+pub mod overlapping_ranges;
+pub mod prefix_search;
+pub mod range_in_sorted;
+pub mod similar_text;
+pub mod top_k;
+pub mod top_per_group;
+pub mod tree_walk;
+pub mod unique;
+pub mod window_max;
+pub mod word_split;

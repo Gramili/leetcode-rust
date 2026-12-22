@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    {"n": 10, "split_last": 50.1, "two_stacks": 99.1, "last_term": 28.1},
+    {"n": 100, "split_last": 738.8, "two_stacks": 375.3, "last_term": 246.9},
+    {"n": 1000, "split_last": 8011.7, "two_stacks": 3133.4, "last_term": 2448.8},
+    {"n": 10000, "split_last": 80826.1, "two_stacks": 30734.6, "last_term": 24448.7},
+    {"n": 100000, "split_last": null, "two_stacks": 306539.1, "last_term": 240475.2},
+    {"n": 300000, "split_last": null, "two_stacks": 905657.8, "last_term": 718292.7}
+  ],
+  "sums": [
+    {"n": 10, "split_last": 47.1, "two_stacks": 95.0, "last_term": 25.0},
+    {"n": 100, "split_last": 502.6, "two_stacks": 287.3, "last_term": 176.2},
+    {"n": 1000, "split_last": 5913.3, "two_stacks": 2230.4, "last_term": 1693.9},
+    {"n": 10000, "split_last": 59963.3, "two_stacks": 21682.6, "last_term": 16883.6},
+    {"n": 100000, "split_last": null, "two_stacks": 212115.3, "last_term": 164335.5},
+    {"n": 300000, "split_last": null, "two_stacks": 633971.0, "last_term": 491106.6}
+  ],
+  "products": [
+    {"n": 10, "split_last": 48.0, "two_stacks": 95.0, "last_term": 25.7},
+    {"n": 100, "split_last": 1453.6, "two_stacks": 384.6, "last_term": 216.0},
+    {"n": 1000, "split_last": 88131.9, "two_stacks": 3293.2, "last_term": 2129.7},
+    {"n": 10000, "split_last": 8116526.0, "two_stacks": 32400.8, "last_term": 21344.0},
+    {"n": 100000, "split_last": null, "two_stacks": 319674.3, "last_term": 210488.5},
+    {"n": 300000, "split_last": null, "two_stacks": 957617.0, "last_term": 625695.2}
+  ]
+}

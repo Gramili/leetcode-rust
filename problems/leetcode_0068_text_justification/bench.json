@@ -1,0 +1,26 @@
+{
+  "text": [
+    {"n": 3, "space_by_space": 386.9, "word_positions": 202.9, "divide_spaces": 219.5},
+    {"n": 10, "space_by_space": 1071.2, "word_positions": 476.4, "divide_spaces": 495.9},
+    {"n": 30, "space_by_space": 3279.1, "word_positions": 1217.8, "divide_spaces": 1263.1},
+    {"n": 100, "space_by_space": 10680.0, "word_positions": 3813.6, "divide_spaces": 3842.0},
+    {"n": 300, "space_by_space": 32959.0, "word_positions": 13392.1, "divide_spaces": 12475.5},
+    {"n": 1000, "space_by_space": 111377.9, "word_positions": 44147.0, "divide_spaces": 43515.5}
+  ],
+  "letters": [
+    {"n": 3, "space_by_space": 398.5, "word_positions": 239.4, "divide_spaces": 252.9},
+    {"n": 10, "space_by_space": 777.1, "word_positions": 373.4, "divide_spaces": 406.4},
+    {"n": 30, "space_by_space": 1782.2, "word_positions": 800.4, "divide_spaces": 880.2},
+    {"n": 100, "space_by_space": 9939.4, "word_positions": 2330.3, "divide_spaces": 2511.5},
+    {"n": 300, "space_by_space": 32828.3, "word_positions": 9099.7, "divide_spaces": 7206.4},
+    {"n": 1000, "space_by_space": 112355.6, "word_positions": 30456.2, "divide_spaces": 23870.4}
+  ],
+  "narrow": [
+    {"n": 3, "space_by_space": 613.5, "word_positions": 238.8, "divide_spaces": 247.7},
+    {"n": 10, "space_by_space": 1887.6, "word_positions": 745.6, "divide_spaces": 692.4},
+    {"n": 30, "space_by_space": 5755.3, "word_positions": 2188.2, "divide_spaces": 1853.3},
+    {"n": 100, "space_by_space": 18936.0, "word_positions": 8186.0, "divide_spaces": 6695.9},
+    {"n": 300, "space_by_space": 56448.2, "word_positions": 27152.5, "divide_spaces": 19741.3},
+    {"n": 1000, "space_by_space": 184828.8, "word_positions": 87754.2, "divide_spaces": 63557.8}
+  ]
+}

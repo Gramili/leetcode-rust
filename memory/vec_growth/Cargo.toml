@@ -1,0 +1,5 @@
+[package]
+name = "mem_vec_growth"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

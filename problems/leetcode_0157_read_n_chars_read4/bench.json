@@ -1,0 +1,20 @@
+{
+  "same": [
+    {"n": 4, "read_all_then_copy": 49.1, "buffer_and_copy": 17.1, "direct_into_buf": 17.1},
+    {"n": 10, "read_all_then_copy": 73.3, "buffer_and_copy": 31.8, "direct_into_buf": 26.6},
+    {"n": 30, "read_all_then_copy": 166.3, "buffer_and_copy": 70.9, "direct_into_buf": 54.7},
+    {"n": 100, "read_all_then_copy": 438.7, "buffer_and_copy": 208.7, "direct_into_buf": 156.6},
+    {"n": 300, "read_all_then_copy": 863.0, "buffer_and_copy": 593.7, "direct_into_buf": 432.4},
+    {"n": 500, "read_all_then_copy": 1289.8, "buffer_and_copy": 977.2, "direct_into_buf": 708.1},
+    {"n": 1000, "read_all_then_copy": 2298.6, "buffer_and_copy": 1940.5, "direct_into_buf": 1398.6}
+  ],
+  "max_file": [
+    {"n": 4, "read_all_then_copy": 1335.9, "buffer_and_copy": 17.4, "direct_into_buf": 16.2},
+    {"n": 10, "read_all_then_copy": 1325.6, "buffer_and_copy": 31.6, "direct_into_buf": 26.0},
+    {"n": 30, "read_all_then_copy": 1331.9, "buffer_and_copy": 70.7, "direct_into_buf": 54.9},
+    {"n": 100, "read_all_then_copy": 1328.1, "buffer_and_copy": 208.2, "direct_into_buf": 157.1},
+    {"n": 300, "read_all_then_copy": 1330.5, "buffer_and_copy": 593.9, "direct_into_buf": 432.1},
+    {"n": 500, "read_all_then_copy": 1334.6, "buffer_and_copy": 980.6, "direct_into_buf": 707.3},
+    {"n": 1000, "read_all_then_copy": 1371.0, "buffer_and_copy": 996.9, "direct_into_buf": 715.7}
+  ]
+}

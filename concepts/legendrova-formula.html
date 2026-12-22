@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legendre's formula</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Legendre's formula</h1><p><b>Ležandrova formula.</b> Koliko puta prost broj p deli n!, kao zbir n/p + n/p² + n/p³ + ..., bez računanja samog n!.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Faktorijel raste toliko brzo da se skoro nikad ne isplati izračunati ga. Ali mnoga pitanja o njemu ne traže sam broj, nego samo <b>koliko puta se deli</b> nekim prostim brojem. Koliko nula ima na kraju? Da li je binomni koeficijent paran? Na to odgovara zbir od nekoliko deljenja:</p>
+<p><code>broj činilaca p u n! = n/p + n/p² + n/p³ + ...</code></p>
+<p>Svako deljenje je celobrojno, sa odbacivanjem ostatka. Zbir se završava sam, čim stepen broja p pređe n.</p>
+<div class="strip"><div class="step"><span>n = 25, p = 5       </span><div class="cells"><span class="c "><b>25/5={5}</b></span><span class="c "><b>25/25={1}</b></span><span class="c "><b>25/125=0</b></span></div></div><div class="step"><span>n = 100, p = 5      </span><div class="cells"><span class="c "><b>100/5={20}</b></span><span class="c "><b>100/25={4}</b></span><span class="c "><b>100/125=0</b></span></div></div></div>
+<p>U 25! ima dakle 6 petica, a u 100! ih ima 24.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>n! je proizvod 1 · 2 · ... · n, pa se petice iz činilaca sabiraju. Evo koliko ih krije svaki umnožak broja 5 do 50:</p>
+<div class="strip"><div class="step"><span>umnožak</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>10</b></span><span class="c "><b>15</b></span><span class="c "><b>20</b></span><span class="c active"><b>25</b></span><span class="c "><b>30</b></span><span class="c "><b>35</b></span><span class="c "><b>40</b></span><span class="c "><b>45</b></span><span class="c active"><b>50</b></span></div></div><div class="step"><span>petica </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c found"><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c found"><b>2</b></span></div></div></div>
+<p>Donji red može da se sabere na dva načina. Prvi je broj po broj: 1 + 1 + 1 + 1 + 2 + ... Drugi je <b>po slojevima</b>:</p>
+<ul><li>bar jednu peticu imaju svi umnošci broja 5, a njih je 50/5 = 10;</li><li>bar dve imaju samo umnošci broja 25, a njih je 50/25 = 2;</li><li>bar tri imaju umnošci broja 125, a njih do 50 nema.</li></ul>
+<p>Broj koji krije tačno k petica nalazi se u prvih k slojeva i ni u jednom više, pa je izbrojan tačno k puta. Zato je 10 + 2 = 12 isto što i zbir donjeg reda.</p>
+<p>Umnožaka broja d među brojevima od 1 do n ima tačno ⌊n/d⌋, jer su to d, 2d, 3d... Zbog toga ceo sloj staje u jedno deljenje.</p>
+<p>Da je p prost broj, bitno je: prost činilac proizvoda mora da potiče iz nekog od činilaca. Za složen broj to ne važi. Proizvod 4 · 25 = 100 je dvaput deljiv sa 10, a ni 4 ni 25 nisu nijednom.</p></div></section>
+<section><h3>U kodu</h3><div><p>Umesto da se računaju sve veći stepeni, deli se prethodni rezultat:</p>
+<pre><span class="t-com">/// Koliko puta prost broj `p` deli n!.</span>
+<span class="t-kw">fn</span> factor_count(<span class="t-kw">mut</span> n: <span class="t-ty">u64</span>, p: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        n /= p;
+        count += n;
+    }
+    count
+}
+
+assert_eq!(factor_count(<span class="t-num">25</span>, <span class="t-num">5</span>), <span class="t-num">6</span>);
+assert_eq!(factor_count(<span class="t-num">100</span>, <span class="t-num">5</span>), <span class="t-num">24</span>);
+assert_eq!(factor_count(<span class="t-num">100</span>, <span class="t-num">2</span>), <span class="t-num">97</span>);
+assert_eq!(factor_count(<span class="t-num">0</span>, <span class="t-num">5</span>), <span class="t-num">0</span>); <span class="t-com">// 0! je 1</span></pre>
+<p>To je dozvoljeno jer je ⌊⌊n/5⌋/5⌋ = ⌊n/25⌋, iako se usput odbacuje ostatak. Drugi sloj je svaki peti član prvog, pa je dovoljno prebrojati svaki peti. Isti način rada, deli i gledaj šta ostaje, je i <a href="cifra-po-cifra.html">cifra po cifra</a>.</p></div></section>
+<section><h3>Nule na kraju</h3><div><p>Nula na kraju dekadnog zapisa traži činilac 10 = 2 · 5. Nula zato ima koliko i parova dvojke i petice, dakle manji od dva zbira. Svaki sloj dvojki je bar dugačak koliko i isti sloj petica, jer je n/2ᵏ ≥ n/5ᵏ, pa petice uvek odlučuju.</p>
+<pre><span class="t-kw">fn</span> factor_count(n: <span class="t-ty">u64</span>, p: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">0</span> { <span class="t-num">0</span> } <span class="t-kw">else</span> { n / p + factor_count(n / p, p) }
+}
+
+<span class="t-com">// 20! staje u u64, pa formula može da se uporedi sa pravim brojem</span>
+<span class="t-kw">let</span> product: <span class="t-ty">u64</span> = (<span class="t-num">1</span>..=<span class="t-num">20</span>).product();
+<span class="t-kw">let</span> text = product.to_string();
+<span class="t-kw">let</span> zeros = text.len() - text.trim_end_matches(<span class="t-num">'0'</span>).len();
+assert_eq!(product, <span class="t-num">2_432_902_008_176_640_000</span>);
+assert_eq!(zeros <span class="t-kw">as</span> <span class="t-ty">u64</span>, factor_count(<span class="t-num">20</span>, <span class="t-num">5</span>));</pre>
+<p>Na delu, sloj po sloj: <a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html#deljenje">Factorial Trailing Zeroes</a>. Ista slika sabrana kolonu po kolonu je u <a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html#broj_po_broj">drugom rešenju</a>, a <a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html#proizvod">prvo</a> stvarno izračuna ceo broj.</p></div></section>
+<section><h3>Složena osnova</h3><div><p>U osnovi 12 nula na kraju traži 12 = 2 · 2 · 3, dakle dve dvojke i jednu trojku. Tada se za svaki prost činilac pita koliko celih kompleta ima, pa se uzme najmanje:</p>
+<pre><span class="t-kw">fn</span> factor_count(n: <span class="t-ty">u64</span>, p: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">0</span> { <span class="t-num">0</span> } <span class="t-kw">else</span> { n / p + factor_count(n / p, p) }
+}
+
+<span class="t-com">// 10! = 3.628.800, što je u osnovi 12 zapis 1270000</span>
+<span class="t-kw">let</span> zeros = (factor_count(<span class="t-num">10</span>, <span class="t-num">2</span>) / <span class="t-num">2</span>).min(factor_count(<span class="t-num">10</span>, <span class="t-num">3</span>));
+assert_eq!(zeros, <span class="t-num">4</span>);
+assert_eq!(<span class="t-num">3_628_800</span> % 12_u32.pow(<span class="t-num">4</span>), <span class="t-num">0</span>);
+assert_ne!(<span class="t-num">3_628_800</span> % 12_u32.pow(<span class="t-num">5</span>), <span class="t-num">0</span>);</pre>
+<p>Ovde nije unapred jasno ko odlučuje: za 10! dvojki ima 8, pa daju 4 para, a trojki ima isto 4.</p></div></section>
+<section><h3>Gde se još koristi</h3><div><ul><li><b>Deljivost binomnih koeficijenata.</b> <a href="binomni-koeficijenti.html">Binomni koeficijent</a> je n! / (k! · (n − k)!), pa se broj činilaca p dobija oduzimanjem tri takva zbira, a nijedan faktorijel se ne računa.</li><li><b>Rastavljanje n! na proste činioce.</b> <a href="sito.html">Sito</a> da sve proste brojeve do n, a formula stepen svakog od njih.</li><li><b>Računanje ostatka.</b> Kad n! treba podeliti sa p i tek onda gledati ostatak, mora se znati koliko p treba izvaditi.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Svaki krug smanji n bar p puta, pa je vreme O(log n), a memorija O(1). Za n = 10.000 i p = 5 to je šest deljenja. Brojanje broj po broj bi obišlo 2.000 umnožaka.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Proizvod nije faktorijel.</b> Za 15 · 40 · 250 nema slojeva pravilne dužine. Tada se iz svakog broja posebno vade činioci.</li><li><b>Traže se same cifre</b>, na primer poslednja cifra različita od nule. Formula kaže samo koliko nula je iza nje.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Jedan sloj nije dovoljan.</b> <code>n / 5</code> je tačno za nule do n = 24, pa greška prođe male testove. Već 25! ima šest nula, a ne pet.</li><li><b>Razlomci.</b> Zbir bez zaokruživanja naniže je veći od tačnog: za 25 bi dao više od 6.</li><li><b>Stepen koji se množi.</b> Oblik sa <code>power *= 5</code> je isti račun, ali za veliko n <code>power</code> može da se prelije. Petlja koja deli <code>n</code> nema tu brigu.</li><li><b>Složen p.</b> <code>factor_count(n, 10)</code> se prevede i vrati broj, samo pogrešan: za 25 daje 2 umesto 6.</li></ul>
+<pre><span class="t-kw">fn</span> factor_count(n: <span class="t-ty">u64</span>, p: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">0</span> { <span class="t-num">0</span> } <span class="t-kw">else</span> { n / p + factor_count(n / p, p) }
+}
+
+assert_eq!(factor_count(<span class="t-num">25</span>, <span class="t-num">10</span>), <span class="t-num">2</span>); <span class="t-com">// besmisleno: 10 nije prost</span>
+assert_eq!(factor_count(<span class="t-num">25</span>, <span class="t-num">5</span>), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="sito.html">Sieve</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":69,"of":145,"prev":{"name":"Lazy deletion","href":"lenjo-brisanje.html"},"next":{"name":"Length alignment","href":"izjednacavanje-duzina.html"}}]);</script>
+</body>
+</html>

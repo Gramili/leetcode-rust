@@ -1,0 +1,32 @@
+{
+  "usual": [
+    {"n": 10, "recursive": 77.8, "dp_row": 222.5, "last_star": 66.1, "star_pieces": 66.6},
+    {"n": 20, "recursive": 90.8, "dp_row": 778.5, "last_star": 93.9, "star_pieces": 93.1},
+    {"n": 30, "recursive": 122.6, "dp_row": 1563.8, "last_star": 98.4, "star_pieces": 93.5},
+    {"n": 100, "recursive": 393.2, "dp_row": 14002.9, "last_star": 319.7, "star_pieces": 356.8},
+    {"n": 200, "recursive": 968.2, "dp_row": 51161.2, "last_star": 768.9, "star_pieces": 870.6},
+    {"n": 500, "recursive": 2574.8, "dp_row": 303199.0, "last_star": 2051.6, "star_pieces": 2229.6},
+    {"n": 1000, "recursive": 5265.1, "dp_row": 1213367.8, "last_star": 4082.9, "star_pieces": 4501.8},
+    {"n": 2000, "recursive": 10844.7, "dp_row": 4934664.2, "last_star": 8456.0, "star_pieces": 9357.5}
+  ],
+  "repeat": [
+    {"n": 10, "recursive": 125.9, "dp_row": 167.7, "last_star": 87.8, "star_pieces": 81.2},
+    {"n": 20, "recursive": 312.6, "dp_row": 386.9, "last_star": 214.3, "star_pieces": 160.5},
+    {"n": 30, "recursive": 588.1, "dp_row": 752.0, "last_star": 404.4, "star_pieces": 274.3},
+    {"n": 100, "recursive": 5713.7, "dp_row": 7311.9, "last_star": 3790.4, "star_pieces": 816.9},
+    {"n": 200, "recursive": 21422.4, "dp_row": 26638.1, "last_star": 14102.9, "star_pieces": 1434.0},
+    {"n": 500, "recursive": 128298.7, "dp_row": 148983.8, "last_star": 84557.3, "star_pieces": 3922.1},
+    {"n": 1000, "recursive": 502951.7, "dp_row": 576937.3, "last_star": 334087.0, "star_pieces": 9543.3},
+    {"n": 2000, "recursive": 1996180.6, "dp_row": 2267950.4, "last_star": 1328348.2, "star_pieces": 26199.0}
+  ],
+  "stars": [
+    {"n": 10, "recursive": 412.7, "dp_row": 170.5, "last_star": 67.4, "star_pieces": 79.9},
+    {"n": 20, "recursive": 17269.1, "dp_row": 420.9, "last_star": 90.1, "star_pieces": 108.7},
+    {"n": 30, "recursive": null, "dp_row": 733.3, "last_star": 115.6, "star_pieces": 142.3},
+    {"n": 100, "recursive": null, "dp_row": 6572.8, "last_star": 361.2, "star_pieces": 432.8},
+    {"n": 200, "recursive": null, "dp_row": 22816.6, "last_star": 739.9, "star_pieces": 835.9},
+    {"n": 500, "recursive": null, "dp_row": 126499.3, "last_star": 1847.7, "star_pieces": 2075.9},
+    {"n": 1000, "recursive": null, "dp_row": 472925.8, "last_star": 3726.9, "star_pieces": 4133.3},
+    {"n": 2000, "recursive": null, "dp_row": 1851366.3, "last_star": 7499.2, "star_pieces": 8229.7}
+  ]
+}

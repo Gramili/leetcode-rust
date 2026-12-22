@@ -1,0 +1,22 @@
+{
+  "in_order": [
+    {"n": 10, "shift_values": 38.11, "copy_next": 20.85},
+    {"n": 30, "shift_values": 75.77, "copy_next": 22.11},
+    {"n": 100, "shift_values": 212.85, "copy_next": 20.15},
+    {"n": 300, "shift_values": 574.82, "copy_next": 18.77},
+    {"n": 1000, "shift_values": 1864.57, "copy_next": 17.71}
+  ],
+  "scattered": [
+    {"n": 10, "shift_values": 51.75, "copy_next": 26.00},
+    {"n": 30, "shift_values": 92.65, "copy_next": 24.73},
+    {"n": 100, "shift_values": 239.46, "copy_next": 23.56},
+    {"n": 300, "shift_values": 626.35, "copy_next": 22.17},
+    {"n": 1000, "shift_values": 2098.14, "copy_next": 21.90}
+  ],
+  "value": [
+    {"n": 4, "copy_next": 15.28, "unlink": 17.03},
+    {"n": 64, "copy_next": 19.44, "unlink": 19.16},
+    {"n": 1024, "copy_next": 320.57, "unlink": 98.75},
+    {"n": 16384, "copy_next": 2916.88, "unlink": 148.62}
+  ]
+}

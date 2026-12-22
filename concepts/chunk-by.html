@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chunk_by</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">chunk_by</h1><p>Deli isečak na grupe suseda koji zajedno ispunjavaju uslov.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunk_by" target="_blank" rel="noopener">slice::chunk_by ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunk_by_mut" target="_blank" rel="noopener">slice::chunk_by_mut ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>chunk_by</code> dobija pitanje za dva susedna elementa: da li su u istoj grupi? Dok je odgovor da, grupa traje. Gde je odgovor ne, tu se seče.</p>
+<pre><span class="t-kw">let</span> items = [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> runs = items.chunk_by(|a, b| a == b);
+assert_eq!(runs.next(), <span class="t-ty">Some</span>(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>][..]));
+assert_eq!(runs.next(), <span class="t-ty">Some</span>(&amp;[<span class="t-num">2</span>, <span class="t-num">2</span>][..]));
+assert_eq!(runs.next(), <span class="t-ty">Some</span>(&amp;[<span class="t-num">1</span>][..]));
+assert_eq!(runs.next(), <span class="t-ty">None</span>);</pre>
+<div class="strip"><div class="step"><span>grupe</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>2</b></span><span class="c active"><b>1</b></span></div></div></div>
+<p>Svaka grupa je <a href="isecak.html">isečak</a> polaznog niza. Ništa se ne prepisuje i ne traži se memorija. Svi elementi se pojave tačno jednom, istim redom.</p></div></section>
+<section><h3>Grupa nikad nije prazna</h3><div><p>Zato je <code>run[0]</code> unutar petlje uvek bezbedno. Prazan niz daje nula grupa, a ne jednu praznu:</p>
+<pre><span class="t-kw">let</span> empty: [<span class="t-ty">i32</span>; <span class="t-num">0</span>] = [];
+assert_eq!(empty.chunk_by(|a, b| a == b).count(), <span class="t-num">0</span>);
+assert_eq!([<span class="t-num">7</span>].chunk_by(|a, b| a == b).count(), <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Vrednost i broj primeraka</h3><div><p>Prvi element grupe je njena vrednost, a dužina kaže koliko ih ima. Tako se od sortiranog niza u jednom redu dobije prebrojavanje:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+nums.sort_unstable();
+
+<span class="t-kw">let</span> counted: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">usize</span>)&gt; = nums
+    .chunk_by(|a, b| a == b)
+    .map(|group| (group[<span class="t-num">0</span>], group.len()))
+    .collect();
+
+assert_eq!(counted, [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">5</span>, <span class="t-num">3</span>)]);</pre>
+<p>Isti oblik, sa uslovom „grupa duža od jedan“, nalazi ponovljene vrednosti u zadatku <a href="../problems/leetcode_0187_repeated_dna_sequences/index.html#sortiranje">Repeated DNA Sequences</a>.</p>
+<p>Čitanje <code>group[0]</code> je bezbedno: grupa uvek ima bar jedan element. Za prazan niz grupa nema uopšte, pa se funkcija iz <code>map</code> ne poziva nijednom.</p>
+<p>U zadatku <a href="../problems/leetcode_0040_combination_sum_2/index.html#tabela">Combination Sum II</a> se tako jednaki brojevi uvode zajedno. Umesto da se bira <b>koji</b> primerak uzeti, bira se <b>koliko</b> njih, i ponovljene kombinacije ne mogu ni da nastanu.</p></div></section>
+<section><h3>Uslov ne mora da bude jednakost</h3><div><p>Sa <code>&lt;=</code> se dobijaju delovi koji ne opadaju, a sa razlikom jedan nizovi uzastopnih brojeva:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">0</span>];
+<span class="t-kw">let</span> rising: <span class="t-ty">Vec</span>&lt;&amp;[<span class="t-ty">i32</span>]&gt; = nums.chunk_by(|a, b| a &lt;= b).collect();
+assert_eq!(rising, [&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>][..], &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>], &amp;[<span class="t-num">0</span>]]);
+
+<span class="t-kw">let</span> days = [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">10</span>, <span class="t-num">12</span>];
+<span class="t-kw">let</span> ranges: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; = days
+    .chunk_by(|a, b| a + <span class="t-num">1</span> == *b)
+    .map(|run| (run[<span class="t-num">0</span>], run[run.len() - <span class="t-num">1</span>]))
+    .collect();
+assert_eq!(ranges, [(<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">9</span>, <span class="t-num">10</span>), (<span class="t-num">12</span>, <span class="t-num">12</span>)]);</pre>
+<p>Porede se uvek <b>susedi</b>, a ne prvi element grupe sa sadašnjim. U grupi <code>[1, 4, 4]</code> niko nije pitao za 1 i poslednju četvorku.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0038_count_and_say/index.html#rekurzija">Count and Say</a> je svaki član niza cifara opis grupa prethodnog. Posle <code>chunk_by</code> ostaje samo da se svaka grupa ispiše:</p>
+<pre><span class="t-kw">let</span> term = <span class="t-num">"111221"</span>;
+<span class="t-kw">let</span> next: <span class="t-ty">String</span> = term
+    .as_bytes()
+    .chunk_by(|a, b| a == b)
+    .map(|run| format!(<span class="t-num">"{}{}"</span>, run.len(), <span class="t-ty">char</span>::from(run[<span class="t-num">0</span>])))
+    .collect();
+assert_eq!(next, <span class="t-num">"312211"</span>);</pre>
+<p><code>chunk_by</code> je metoda isečka, a ne teksta. Zato prvo ide <a href="as-bytes.html">as_bytes</a>, a bajt se nazad pretvara sa <code>char::from</code>. Za tekst sa našim slovima bi trebalo prvo napraviti niz znakova: <code>text.chars().collect::&lt;Vec&lt;_&gt;&gt;()</code>.</p></div></section>
+<section><h3>Slične metode</h3><div><ul><li><a href="chunks.html">chunks</a> seče na komade unapred zadate dužine, bez obzira na sadržaj.</li><li><a href="windows.html">windows</a> daje delove koji se preklapaju.</li><li><code>split</code> seče na elementima koji ispunjavaju uslov, i te elemente izbacuje. <code>chunk_by</code> seče <b>između</b> elemenata.</li><li><a href="dedup.html">dedup</a> od svake grupe ostavi samo prvi element, i menja sam <code>Vec</code>.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> items = vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = items.chunk_by(|a, b| a == b).map(|run| run[<span class="t-num">0</span>]).collect();
+items.dedup();
+assert_eq!(first, items);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Ne skuplja jednake iz celog niza.</b> Jedinice razdvojene dvojkama su u dve grupe. Ako treba po jedna grupa za vrednost, niz prvo sortiraj.</li><li><b>Ne postoji na iteratoru.</b> Potreban je isečak, jer grupa mora da stoji zajedno u memoriji.</li><li><b>Novija je metoda.</b> Postoji od Rusta 1.77. Starije verzije zahtevaju petlju sa dve granice, kao na stranici <a href="grupisanje-uzastopnih.html">Grupisanje uzastopnih</a>.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(n) za ceo prolaz, po jedno pitanje za svaki par suseda. Grupe nastaju tek kad se zatraže, pa rani prekid petlje prekida i traženje.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0038_count_and_say/index.html">38. Count and Say</a>: Svaki član niza opisuje prethodni: koliko istih cifara zaredom, pa koja cifra.</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunks.html">chunks</a><a class="tag" href="dedup.html">dedup</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="split.html">split</a><a class="tag" href="windows.html">windows</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":14,"of":117,"prev":{"name":"checked_mul","href":"checked-mul.html"},"next":{"name":"chunks","href":"chunks.html"}}]);</script>
+</body>
+</html>

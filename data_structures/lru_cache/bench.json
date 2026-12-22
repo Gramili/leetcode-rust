@@ -1,0 +1,42 @@
+{
+  "tok": [
+    {"n": 8, "recency_vec": 32315.3, "stamps": 98059.5, "linked": 77093.9},
+    {"n": 32, "recency_vec": 77127.2, "stamps": 148166.5, "linked": 80649.6},
+    {"n": 100, "recency_vec": 170013.8, "stamps": 280106.6, "linked": 87676.5},
+    {"n": 1000, "recency_vec": 1376338.6, "stamps": 2045097.4, "linked": 82976.1},
+    {"n": 10000, "recency_vec": 15391568.8, "stamps": 19697598.8, "linked": 101640.7},
+    {"n": 100000, "recency_vec": 194103200.0, "stamps": 158564100.0, "linked": 141047.9}
+  ],
+  "pogodak": [
+    {"n": 8, "recency_vec": 31400.0, "stamps": 27397.0, "linked": 30938.9},
+    {"n": 32, "recency_vec": 48203.4, "stamps": 27736.4, "linked": 31719.5},
+    {"n": 100, "recency_vec": 88875.2, "stamps": 28135.7, "linked": 32492.1},
+    {"n": 1000, "recency_vec": 589636.8, "stamps": 27866.8, "linked": 34446.7},
+    {"n": 10000, "recency_vec": 6429013.1, "stamps": 30812.4, "linked": 49728.1},
+    {"n": 100000, "recency_vec": 85411025.0, "stamps": 42398.2, "linked": 76300.6}
+  ],
+  "promasaj": [
+    {"n": 8, "recency_vec": 14956.4, "stamps": 28336.3, "linked": 26587.9},
+    {"n": 32, "recency_vec": 37422.7, "stamps": 28593.4, "linked": 27259.0},
+    {"n": 100, "recency_vec": 96366.4, "stamps": 30877.8, "linked": 29283.5},
+    {"n": 1000, "recency_vec": 814012.8, "stamps": 27305.9, "linked": 27579.3},
+    {"n": 10000, "recency_vec": 8759764.4, "stamps": 28591.8, "linked": 27927.5},
+    {"n": 100000, "recency_vec": 94072310.0, "stamps": 32042.0, "linked": 32436.1}
+  ],
+  "izbacivanje": [
+    {"n": 8, "recency_vec": 19204.3, "stamps": 97711.4, "linked": 74058.7},
+    {"n": 32, "recency_vec": 54099.5, "stamps": 185501.4, "linked": 73982.9},
+    {"n": 100, "recency_vec": 128059.7, "stamps": 387814.1, "linked": 86259.6},
+    {"n": 1000, "recency_vec": 1130683.9, "stamps": 3211197.8, "linked": 91040.8},
+    {"n": 10000, "recency_vec": 13284910.0, "stamps": 29965337.5, "linked": 103891.3},
+    {"n": 100000, "recency_vec": 170278700.0, "stamps": 294235340.0, "linked": 120735.0}
+  ],
+  "memorija": [
+    {"n": 8, "recency_vec": 16.0, "stamps": 52.0, "linked": 63.0},
+    {"n": 32, "recency_vec": 16.0, "stamps": 50.5, "linked": 59.2},
+    {"n": 100, "recency_vec": 16.0, "stamps": 32.2, "linked": 46.2},
+    {"n": 1000, "recency_vec": 16.0, "stamps": 51.2, "linked": 58.9},
+    {"n": 10000, "recency_vec": 16.0, "stamps": 41.0, "linked": 51.9},
+    {"n": 100000, "recency_vec": 16.0, "stamps": 32.8, "linked": 46.3}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "three": [
+    {"n": 1, "row_by_row": 311.3, "counting": 170.7, "backtracking": 189.3},
+    {"n": 2, "row_by_row": 1225.2, "counting": 542.0, "backtracking": 625.3},
+    {"n": 3, "row_by_row": 3887.7, "counting": 1877.9, "backtracking": 1627.3},
+    {"n": 4, "row_by_row": 11710.1, "counting": 6870.1, "backtracking": 4534.3},
+    {"n": 6, "row_by_row": 100802.2, "counting": 80013.2, "backtracking": 38130.2},
+    {"n": 8, "row_by_row": 1026861.2, "counting": 887513.8, "backtracking": 347571.7},
+    {"n": 10, "row_by_row": 12084747.0, "counting": 10848058.0, "backtracking": 3712686.5}
+  ],
+  "four": [
+    {"n": 1, "row_by_row": 406.6, "counting": 225.1, "backtracking": 244.2},
+    {"n": 2, "row_by_row": 1994.0, "counting": 946.8, "backtracking": 967.4},
+    {"n": 3, "row_by_row": 6758.6, "counting": 5145.8, "backtracking": 2484.4},
+    {"n": 4, "row_by_row": 30832.6, "counting": 21543.3, "backtracking": 12493.2},
+    {"n": 6, "row_by_row": 474245.7, "counting": 448103.1, "backtracking": 183680.1},
+    {"n": 8, "row_by_row": 9422667.0, "counting": 10082355.0, "backtracking": 4110937.0},
+    {"n": 10, "row_by_row": 185603816.0, "counting": 197356555.0, "backtracking": 65313367.0}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "two": [
+    {"n": 10, "hash_count": 314.8, "sorted_spots": 107.9, "two_votes": 97.7},
+    {"n": 30, "hash_count": 901.7, "sorted_spots": 222.2, "two_votes": 204.3},
+    {"n": 100, "hash_count": 3087.3, "sorted_spots": 595.7, "two_votes": 569.6},
+    {"n": 1000, "hash_count": 27599.2, "sorted_spots": 5570.4, "two_votes": 5218.1},
+    {"n": 10000, "hash_count": 263973.2, "sorted_spots": 62946.7, "two_votes": 51573.9},
+    {"n": 50000, "hash_count": 1767434.3, "sorted_spots": 346936.1, "two_votes": 258903.1}
+  ],
+  "one": [
+    {"n": 10, "hash_count": 252.4, "sorted_spots": 77.3, "two_votes": 76.8},
+    {"n": 30, "hash_count": 696.5, "sorted_spots": 199.0, "two_votes": 125.2},
+    {"n": 100, "hash_count": 2367.4, "sorted_spots": 402.8, "two_votes": 293.7},
+    {"n": 1000, "hash_count": 22046.4, "sorted_spots": 3654.2, "two_votes": 2378.8},
+    {"n": 10000, "hash_count": 236230.8, "sorted_spots": 40912.7, "two_votes": 23045.2},
+    {"n": 50000, "hash_count": 1131904.6, "sorted_spots": 223068.5, "two_votes": 115908.7}
+  ],
+  "none": [
+    {"n": 10, "hash_count": 453.0, "sorted_spots": 103.1, "two_votes": 45.7},
+    {"n": 30, "hash_count": 1822.6, "sorted_spots": 200.3, "two_votes": 70.1},
+    {"n": 100, "hash_count": 4018.5, "sorted_spots": 864.2, "two_votes": 226.7},
+    {"n": 1000, "hash_count": 48595.1, "sorted_spots": 11310.5, "two_votes": 1966.8},
+    {"n": 10000, "hash_count": 425140.6, "sorted_spots": 140768.8, "two_votes": 19590.9},
+    {"n": 50000, "hash_count": 2615185.0, "sorted_spots": 801709.6, "two_votes": 106461.1}
+  ]
+}

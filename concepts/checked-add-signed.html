@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checked_add_signed</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">checked_add_signed</h1><p>Sabira neoznačen broj sa označenim pomerajem i vraća None kad rezultat ne može da postoji, na primer ispod nule.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.usize.html#method.checked_add_signed" target="_blank" rel="noopener">usize::checked_add_signed ↗</a><a href="https://doc.rust-lang.org/std/primitive.usize.html#method.wrapping_add_signed" target="_blank" rel="noopener">usize::wrapping_add_signed ↗</a><a href="https://doc.rust-lang.org/std/primitive.usize.html#method.saturating_add_signed" target="_blank" rel="noopener">usize::saturating_add_signed ↗</a></p></div></section>
+<section><h3>Problem koji rešava</h3><div><p>Mesto u nizu je <code>usize</code>, a taj tip nema negativnih brojeva. Pomeraj levo ili gore je −1, dakle označen broj. Ta dva tipa se ne mogu sabrati direktno:</p>
+<pre><span class="t-kw">let</span> col: <span class="t-ty">usize</span> = <span class="t-num">3</span>;
+<span class="t-kw">let</span> step: <span class="t-ty">isize</span> = -<span class="t-num">1</span>;
+<span class="t-kw">let</span> next = col + step; <span class="t-com">// različiti tipovi</span></pre>
+<p>A ni pretvaranje samo po sebi nije rešenje. Ako je <code>col</code> nula, sused levo ne postoji, i to mora negde da se primeti.</p>
+<p><code>checked_add_signed</code> radi oba posla: sabere, i kaže <code>None</code> ako rezultat nije moguć.</p>
+<pre><span class="t-kw">let</span> col: <span class="t-ty">usize</span> = <span class="t-num">3</span>;
+assert_eq!(col.checked_add_signed(-<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+assert_eq!(col.checked_add_signed(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+
+<span class="t-kw">let</span> first: <span class="t-ty">usize</span> = <span class="t-num">0</span>;
+assert_eq!(first.checked_add_signed(-<span class="t-num">1</span>), <span class="t-ty">None</span>); <span class="t-com">// levo od početka</span></pre></div></section>
+<section><h3>Na delu: susedno polje u tabeli</h3><div><p>Ovako izgleda ceo korak kroz tabelu, sa sve četiri ivice:</p>
+<pre><span class="t-kw">fn</span> neighbour(
+    grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;],
+    (row, col): (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>),
+    (down, right): (<span class="t-ty">isize</span>, <span class="t-ty">isize</span>),
+) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> r = row.checked_add_signed(down)?; <span class="t-com">// preko gornje ivice</span>
+    <span class="t-kw">let</span> c = col.checked_add_signed(right)?; <span class="t-com">// preko leve ivice</span>
+    grid.get(r)?.get(c).copied() <span class="t-com">// preko donje i desne</span>
+}
+
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]];
+assert_eq!(neighbour(&amp;grid, (<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>)), <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// desno</span>
+assert_eq!(neighbour(&amp;grid, (<span class="t-num">1</span>, <span class="t-num">1</span>), (-<span class="t-num">1</span>, <span class="t-num">0</span>)), <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// gore</span>
+assert_eq!(neighbour(&amp;grid, (<span class="t-num">0</span>, <span class="t-num">0</span>), (-<span class="t-num">1</span>, <span class="t-num">0</span>)), <span class="t-ty">None</span>); <span class="t-com">// iznad tabele</span>
+assert_eq!(neighbour(&amp;grid, (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)), <span class="t-ty">None</span>); <span class="t-com">// ispod tabele</span></pre>
+<p>Posao je podeljen. Ispod nule hvata <code>checked_add_signed</code>, a preko kraja <code>get</code>. Oba vraćaju <code>Option</code>, pa ih <a href="operator-upitnik.html">operator ?</a> spaja bez ijednog <code>if</code>.</p>
+<p>Isti oblik koriste <a href="../problems/leetcode_0054_spiral_matrix/index.html#oznake">Spiral Matrix</a> i <a href="../problems/leetcode_0059_spiral_matrix_2/index.html#hodanje">Spiral Matrix II</a>. Tamo se uz ivicu pita još i da li je polje slobodno.</p></div></section>
+<section><h3>Spisak smerova</h3><div><p>Kad su pomeraji u nizu, četiri smera se ne pišu četiri puta:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">AROUND</span>: [(<span class="t-ty">isize</span>, <span class="t-ty">isize</span>); <span class="t-num">4</span>] = [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, -<span class="t-num">1</span>), (-<span class="t-num">1</span>, <span class="t-num">0</span>)];
+
+<span class="t-com">/// Koliko suseda ima polje u tabeli date veličine.</span>
+<span class="t-kw">fn</span> count(rows: <span class="t-ty">usize</span>, cols: <span class="t-ty">usize</span>, row: <span class="t-ty">usize</span>, col: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-ty">AROUND</span>
+        .iter()
+        .filter_map(|&amp;(down, right)| {
+            <span class="t-kw">let</span> r = row.checked_add_signed(down).filter(|&amp;r| r &lt; rows)?;
+            <span class="t-kw">let</span> c = col.checked_add_signed(right).filter(|&amp;c| c &lt; cols)?;
+            <span class="t-ty">Some</span>((r, c))
+        })
+        .count()
+}
+
+assert_eq!(count(<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">0</span>), <span class="t-num">2</span>); <span class="t-com">// ugao</span>
+assert_eq!(count(<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">1</span>), <span class="t-num">3</span>); <span class="t-com">// ivica</span>
+assert_eq!(count(<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">1</span>), <span class="t-num">4</span>); <span class="t-com">// sredina</span></pre>
+<p>Ako su smerovi poređani u krug, kao ovde (desno, dole, levo, gore), skretanje udesno je samo sledeće mesto u nizu: <code>(turn + 1) % 4</code>.</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Kad rezultat nije moguć</th></tr></thead><tbody><tr><td><code>checked_add_signed</code></td><td>vraća <code>None</code></td></tr><tr><td><code>saturating_add_signed</code></td><td>staje na nuli ili na najvećem broju</td></tr><tr><td><code>wrapping_add_signed</code></td><td>okrene se u krug, pa 0 − 1 postane najveći broj</td></tr></tbody></table></div>
+<pre>assert_eq!(0_usize.saturating_add_signed(-<span class="t-num">1</span>), <span class="t-num">0</span>);
+assert_eq!(0_usize.wrapping_add_signed(-<span class="t-num">1</span>), <span class="t-ty">usize</span>::<span class="t-ty">MAX</span>);</pre>
+<p><code>wrapping_add_signed</code> je čest trik: pošto je <code>usize::MAX</code> sigurno van tabele, dovoljno je posle toga pitati <code>r &lt; rows</code>, i pokrivene su obe ivice. Kraće je, ali onaj ko čita mora da zna zašto radi.</p></div></section>
+<section><h3>Drugi načini</h3><div><ul><li><b>Računanje u <code>isize</code> ili <code>i32</code>.</b> Mesto se čuva kao označen broj, pa je korak običan <code>+</code>. Pre čitanja treba proveriti <code>&gt;= 0</code> i pretvoriti u <code>usize</code>. To radi treće rešenje <a href="../problems/leetcode_0054_spiral_matrix/index.html#duzine">zadatka 54</a>, jer tamo mesto nikad ne izađe iz tabele, osim jednog koraka pre početka.</li><li><b>Okvir oko tabele.</b> Doda se po jedan prazan red i kolona sa svake strane, pa sused uvek postoji. Zgodno kad se kroz istu tabelu prolazi mnogo puta.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Tip pomeraja</b> mora da odgovara: za <code>usize</code> je to <code>isize</code>, za <code>u32</code> je <code>i32</code>.</li><li><b>Samo donja ivica.</b> <code>None</code> znači da je rezultat ispod nule ili preveliki za tip. Da li je mesto <b>u tabeli</b>, i dalje mora neko da proveri.</li><li><b>Starije verzije.</b> Metoda postoji od Rusta 1.66.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0054_spiral_matrix/index.html">54. Spiral Matrix</a>: Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.</li><li><a href="../problems/leetcode_0059_spiral_matrix_2/index.html">59. Spiral Matrix II</a>: Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="get.html">get</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="operator-upitnik.html">? operator</a><a class="tag" href="try-from.html">try_from</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":12,"of":117,"prev":{"name":"char::from","href":"char-from.html"},"next":{"name":"checked_mul","href":"checked-mul.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vec::drain</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Vec::drain</h1><p>Vadi ceo raspon elemenata iz vektora i daje ih redom, a ostatak se pomeri i zatvori prazninu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain" target="_blank" rel="noopener">Vec::drain ↗</a><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.drain" target="_blank" rel="noopener">String::drain ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>drain(raspon)</code> izvadi elemente iz raspona i da ih redom, u vlasništvo. Kad završi, vektor sadrži samo ono što je ostalo.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> taken: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.drain(<span class="t-num">1</span>..<span class="t-num">3</span>).collect();
+
+assert_eq!(taken, [<span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);</pre>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>5</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div></div></section>
+<section><h3>Samo brisanje</h3><div><p>Izvađeni elementi ne moraju da se pogledaju. Dovoljan je sam poziv, pa je <code>drain</code> i način da se obriše raspon:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> parts = vec![<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">".."</span>, <span class="t-num">"c"</span>];
+<span class="t-kw">let</span> at = parts.iter().position(|&amp;p| p == <span class="t-num">".."</span>).unwrap();
+parts.drain(at - <span class="t-num">1</span>..=at);
+assert_eq!(parts, [<span class="t-num">"a"</span>, <span class="t-num">"c"</span>]);</pre>
+<p>Ovo je korak iz zadatka <a href="../problems/leetcode_0071_simplify_path/index.html#parovi">Simplify Path</a>: ime i dve tačke iza njega nestaju zajedno. Dva poziva <a href="vec-remove.html">remove</a> bi ostatak pomerila dvaput, a <code>drain</code> ga pomera jednom.</p></div></section>
+<section><h3>Pražnjenje bez gubitka memorije</h3><div><p><code>drain(..)</code> izvadi sve, ali vektor zadrži zauzetu memoriju. Zgodno je za spisak koji se puni i prazni u krug:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> waiting = <span class="t-ty">Vec</span>::with_capacity(<span class="t-num">100</span>);
+waiting.extend([<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);
+<span class="t-kw">let</span> total: <span class="t-ty">i32</span> = waiting.drain(..).sum();
+
+assert_eq!(total, <span class="t-num">6</span>);
+assert!(waiting.is_empty());
+assert!(waiting.capacity() &gt;= <span class="t-num">100</span>);</pre>
+<p><code>into_iter</code> bi potrošio ceo vektor, pa bi za sledeći krug trebao nov.</p></div></section>
+<section><h3>Razlika od srodnih metoda</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta vadi</th></tr></thead><tbody><tr><td><a href="vec-remove.html">remove</a></td><td>jedan element, i vrati ga</td></tr><tr><td><code>truncate</code></td><td>sve od nekog mesta do kraja, bez vraćanja</td></tr><tr><td><code>drain</code></td><td>bilo koji raspon, i daje elemente redom</td></tr><tr><td><a href="retain.html">retain</a></td><td>sve što ne ispunjava uslov, ma gde bilo</td></tr><tr><td><a href="splice.html">splice</a></td><td>raspon, i odmah na njegovo mesto stavi nove</td></tr></tbody></table></div></div></section>
+<section><h3>Kada se ostatak pomera</h3><div><p>Tek kad se završi sa vrednošću koju <code>drain</code> vrati. Dok ona postoji, vektor je pozajmljen za menjanje i ne može da se koristi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> taken = nums.drain(..<span class="t-num">1</span>);
+nums.push(<span class="t-num">4</span>); <span class="t-com">// vektor je još pozajmljen</span>
+drop(taken);</pre></div></section>
+<section><h3>Složenost</h3><div><p>O(n): izvađeni elementi se predaju ili oslobode, a svi iza raspona se jednom pomere ulevo. Brisanje sa kraja je zato jeftino, a sa početka skupo. Poziv u petlji, kao u zadatku iznad, ume da da O(n²).</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Raspon van granica prekida program, a prazan raspon ne radi ništa.</li><li><code>at - 1</code> za <code>at = 0</code> pada ispod nule. Pomaže <code>saturating_sub</code>.</li><li>Za <code>String</code> postoji ista metoda, ali se granice broje u bajtovima i moraju da padnu između znakova.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0199_binary_tree_right_side_view/index.html">199. Binary Tree Right Side View</a>: Vrednosti čvorova koji se vide sa desne strane binarnog stabla: najdesniji na svakom nivou.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="extend.html">extend</a><a class="tag" href="retain.html">retain</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="splice.html">splice</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="vec-remove.html">Vec::remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":109,"of":117,"prev":{"name":"unsigned_abs","href":"unsigned-abs.html"},"next":{"name":"Vec::insert","href":"vec-insert.html"}}]);</script>
+</body>
+</html>

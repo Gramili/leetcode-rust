@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chain</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">chain</h1><p>Nadoveže jedan prolaz na drugi, bez pravljenja novog niza. Zgodan i da se na kraj doda jedan zamišljen element.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.chain" target="_blank" rel="noopener">Iterator::chain ↗</a><a href="https://doc.rust-lang.org/std/iter/fn.once.html" target="_blank" rel="noopener">std::iter::once ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>a.chain(b)</code> daje prvo sve elemente iz <code>a</code>, pa sve iz <code>b</code>. Ništa se ne kopira i ne zauzima se memorija: prolaz samo pamti u kom je delu.</p>
+<pre><span class="t-kw">let</span> first = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> second = [<span class="t-num">10</span>, <span class="t-num">20</span>];
+
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = first.iter().chain(&amp;second).copied().collect();
+assert_eq!(all, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">10</span>, <span class="t-num">20</span>]);
+
+<span class="t-com">// I zbir dva niza odjednom, bez novog niza.</span>
+assert_eq!(first.iter().chain(&amp;second).sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">36</span>);</pre>
+<div class="strip"><div class="step"><span>first         </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>second        </span><div class="cells"><span class="c "><b>10</b></span><span class="c "><b>20</b></span></div></div><div class="step"><span>chain         </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>10</b></span><span class="c active"><b>20</b></span></div></div></div>
+<p>Drugi deo ne mora da bude prolaz. Dovoljno je sve po čemu petlja <code>for</code> može da ide: niz, <code>Vec</code>, raspon, pa i <code>Option</code>, koji daje jedan element ili nijedan.</p>
+<pre><span class="t-kw">let</span> last = <span class="t-ty">Some</span>(<span class="t-num">9</span>);
+<span class="t-kw">let</span> v: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..<span class="t-num">4</span>).chain(last).collect();
+assert_eq!(v, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]);
+
+<span class="t-kw">let</span> v: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..<span class="t-num">4</span>).chain(<span class="t-ty">None</span>).collect();
+assert_eq!(v, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Čuvar na kraju</h3><div><p>Mnoge petlje nešto završe tek kad naiđe element druge vrste: kraj grupe, niži stub, razmak posle reči. Poslednja grupa tada ostane nezavršena, jer iza nje nema ničega. Uobičajeno je da se posle petlje ponovi isti kod. Lepše je da se na kraj doda <b>čuvar</b>, zamišljen element koji sigurno završi sve:</p>
+<pre><span class="t-com">/// Dužina najdužeg niza jedinica.</span>
+<span class="t-kw">fn</span> longest_run(bits: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> best, <span class="t-kw">mut</span> run) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-com">// Nula na kraju završi i poslednji niz.</span>
+    <span class="t-kw">for</span> &amp;bit <span class="t-kw">in</span> bits.iter().chain(&amp;[<span class="t-num">0</span>]) {
+        <span class="t-kw">if</span> bit == <span class="t-num">1</span> {
+            run += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            best = best.max(run);
+            run = <span class="t-num">0</span>;
+        }
+    }
+    best
+}
+
+assert_eq!(longest_run(&amp;[<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]), <span class="t-num">3</span>);
+assert_eq!(longest_run(&amp;[]), <span class="t-num">0</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0084_largest_rectangle/index.html#stek">Largest Rectangle in Histogram</a> se tako na kraj dodaje stub visine 0. Niži je od svakog pravog, pa sa <a href="monotoni-stek.html">steka</a> skine sve što je ostalo. Ulazni niz se pri tome ne menja.</p></div></section>
+<section><h3>Oba dela moraju da daju isti tip</h3><div><p>Ovo je najčešća greška. <code>iter()</code> daje reference, a raspon ili niz po vrednosti daju brojeve:</p>
+<pre><span class="t-kw">let</span> heights = vec![<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+<span class="t-com">// iter() daje &amp;i32, a [0] daje i32.</span>
+<span class="t-kw">for</span> h <span class="t-kw">in</span> heights.iter().chain([<span class="t-num">0</span>]) {
+    println!(<span class="t-num">"{h}"</span>);
+}</pre>
+<p>Popravka je da se obe strane dovedu na isto:</p>
+<pre><span class="t-kw">let</span> heights = vec![<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+
+<span class="t-com">// Kopije na obe strane.</span>
+<span class="t-kw">let</span> a: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = heights.iter().copied().chain([<span class="t-num">0</span>]).collect();
+<span class="t-com">// Ili reference na obe strane.</span>
+<span class="t-kw">let</span> b: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">i32</span>&gt; = heights.iter().chain(&amp;[<span class="t-num">0</span>]).collect();
+assert_eq!(a, [<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">0</span>]);
+assert_eq!(b, [&amp;<span class="t-num">2</span>, &amp;<span class="t-num">1</span>, &amp;<span class="t-num">5</span>, &amp;<span class="t-num">0</span>]);
+
+<span class="t-com">// Ili vrednosti, ako niz više ne treba.</span>
+<span class="t-kw">let</span> c: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = heights.into_iter().chain([<span class="t-num">0</span>]).collect();
+assert_eq!(c, a);</pre></div></section>
+<section><h3>Redosled u lancu je bitan</h3><div><p><code>enumerate</code> posle <code>chain</code> broji kroz oba dela, a pre njega samo kroz prvi, i tada tipovi više nisu isti. Zato se prvo nadovezuje, pa broji:</p>
+<pre><span class="t-kw">let</span> h = [<span class="t-num">4</span>, <span class="t-num">7</span>];
+<span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)&gt; = h.into_iter().chain([<span class="t-num">0</span>]).enumerate().collect();
+assert_eq!(pairs, [(<span class="t-num">0</span>, <span class="t-num">4</span>), (<span class="t-num">1</span>, <span class="t-num">7</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>)]);</pre>
+<p><code>rev</code> radi i na nadovezanom prolazu, ako rade oba dela: prvo ide drugi deo od kraja, pa prvi.</p>
+<pre><span class="t-kw">let</span> v: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..<span class="t-num">3</span>).chain(<span class="t-num">8</span>..<span class="t-num">10</span>).rev().collect();
+assert_eq!(v, [<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Koliko košta</h3><div><p>Pri svakom koraku se proverava da li prvi deo još traje. To je obično neprimetno. U vrlo tesnoj petlji nad brojevima dve odvojene petlje umeju da budu brže, jer ih prevodilac lakše ubrza. Metode koje same idu do kraja, kao <code>sum</code> i <code>for_each</code>, prođu prvo ceo jedan, pa ceo drugi deo, i tu te cene nema.</p></div></section>
+<section><h3>Srodni alati</h3><div><ul><li><b><code>extend</code></b> kad drugi deo zaista treba dodati u postojeći <code>Vec</code>.</li><li><b><code>[a, b].concat()</code></b> kad treba nov niz. O tome je stranica <a href="join-i-concat.html">join i concat</a>.</li><li><b><code>flatten</code> i <a href="flat-map.html">flat_map</a></b> kad delova ima više od dva, ili im se broj ne zna unapred.</li><li><b><a href="zip.html">zip</a></b> kad dva prolaza treba da idu uporedo, a ne jedan za drugim.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li><li><a href="../problems/leetcode_0163_missing_ranges/index.html">163. Missing Ranges</a>: Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="extend.html">extend</a><a class="tag" href="flat-map.html">flat_map</a><a class="tag" href="join-i-concat.html">join and concat</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="rev.html">rev</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":10,"of":117,"prev":{"name":"borrow and borrow_mut","href":"borrow-i-borrow-mut.html"},"next":{"name":"char::from","href":"char-from.html"}}]);</script>
+</body>
+</html>

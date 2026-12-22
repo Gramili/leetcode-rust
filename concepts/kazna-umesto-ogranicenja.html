@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrangian relaxation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Lagrangian relaxation</h1><p><b>Kazna umesto ograničenja.</b> Uslov „najviše k komada“ se skine, a svaki komad se naplati; polovljenjem se nađe cena pri kojoj ih ostane baš toliko.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnogi zadaci traže najbolji izbor od <b>najviše k</b> delova: k trgovina, k rezova, k grupa. Bez tog uslova su često laki. Uslov ih otežava jer se uz svaki međurezultat mora pamtiti i koliko je delova potrošeno, pa tabela poraste k puta.</p>
+<p>Umesto da se broji, može da se naplati. Svaki uzet deo košta <code>fee</code>. Ko ima previše delova, plaća previše, pa se sam od sebe odluči za manje. Što je kazna veća, to je delova manje, i prava kazna se nađe <a href="binarna-pretraga.html">polovljenjem</a>. Na kraju se naplaćeno vrati.</p>
+<p>U literaturi se sreće kao <i>Lagrangian relaxation</i>, a među takmičarima kao <i>aliens trick</i> ili <i>λ-optimization</i>.</p></div></section>
+<section><h3>Na najjednostavnijem primeru</h3><div><p>Iz spiska dobitaka treba uzeti najviše k. Ovde bi naravno bilo dovoljno sortirati, ali se lepo vidi šta kazna radi: ostaju samo dobici veći od nje.</p>
+<div class="strip"><div class="step"><span>dobici            </span><div class="cells"><span class="c "><b>8</b></span><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>posle kazne 2     </span><div class="cells"><span class="c active"><b>6</b></span><span class="c active"><b>3</b></span><span class="c active"><b>2</b></span><span class="c dim"><b>-1</b></span></div></div><div class="step"><span>posle kazne 4     </span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>-3</b></span></div></div></div>
+<p>Za k = 2 je dovoljna kazna 4. Ostane 4 + 1 = 5, a vrati se 2 · 4 = 8. Ukupno je 13, isto što i 8 + 5.</p>
+<pre><span class="t-kw">fn</span> best_with_at_most(gains: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-com">// Šta se isplati kad svaki komad košta `fee`: zbir i broj komada.</span>
+    <span class="t-kw">let</span> with_fee = |fee: <span class="t-ty">i32</span>| {
+        <span class="t-kw">let</span> worth = gains.iter().filter(|&amp;&amp;g| g &gt; fee);
+        worth.fold((<span class="t-num">0</span>, <span class="t-num">0</span>), |(sum, count), g| (sum + g - fee, count + <span class="t-num">1</span>))
+    };
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> high) = (<span class="t-num">0</span>, gains.iter().copied().max().unwrap_or(<span class="t-num">0</span>).max(<span class="t-num">0</span>));
+    <span class="t-kw">while</span> low &lt; high {
+        <span class="t-kw">let</span> fee = low + (high - low) / <span class="t-num">2</span>;
+        <span class="t-kw">if</span> with_fee(fee).<span class="t-num">1</span> &lt;= k {
+            high = fee;
+        } <span class="t-kw">else</span> {
+            low = fee + <span class="t-num">1</span>;
+        }
+    }
+    with_fee(low).<span class="t-num">0</span> + low * k
+}
+
+assert_eq!(best_with_at_most(&amp;[<span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">1</span>, <span class="t-num">5</span>], <span class="t-num">2</span>), <span class="t-num">13</span>);
+assert_eq!(best_with_at_most(&amp;[<span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">1</span>, <span class="t-num">5</span>], <span class="t-num">9</span>), <span class="t-num">18</span>); <span class="t-com">// ograničenje ne smeta</span>
+assert_eq!(best_with_at_most(&amp;[<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>], <span class="t-num">2</span>), <span class="t-num">6</span>); <span class="t-com">// svi su jednaki</span></pre>
+<p>Prava korist dolazi kad spisak dobitaka <b>nije poznat</b>, a problem bez ograničenja ume da se reši jednim prolazom. Tada <code>with_fee</code> postaje taj prolaz.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html#kazna">Best Time to Buy and Sell Stock IV</a> se trguje najviše k puta. Sa kaznom su dovoljna dva <a href="dp-sa-stanjima.html">stanja</a>, „drži“ i „ne drži“, umesto 2k njih. Jedan prolaz je O(n), a prolaza ima oko log C, gde je C najveća cena. Broj k se u složenosti ne pojavljuje.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka <code>best(j)</code> bude najbolji rezultat sa najviše j delova, a <code>left(fee)</code> najveća vrednost izraza <code>best(j) − fee · j</code> po svim j.</p>
+<p><b>Nikad premalo.</b> Najbolji izbor sa najviše k delova plati najviše <code>fee · k</code>. Zato je <code>left(fee) + fee · k ≥ best(k)</code> za svaku kaznu koja nije negativna.</p>
+<p><b>Za pravu kaznu tačno.</b> Jednakost važi kad je izbor sa k delova među najboljima baš za tu kaznu. Da bi takva kazna postojala, svaki sledeći deo mora da doprinosi <b>najviše koliko prethodni</b>:</p>
+<div class="strip"><div class="step"><span>delova j      </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>best(j)       </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>8</b></span><span class="c "><b>13</b></span><span class="c "><b>17</b></span><span class="c "><b>18</b></span></div></div><div class="step"><span>doprinos      </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>8</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>1</b></span></div></div></div>
+<p>Tada se kaže da je <code>best</code> konkavna funkcija. Kazna između dva susedna doprinosa odvaja delove koji se isplate od onih koji se ne isplate.</p></div></section>
+<section><h3>Kad uslov ne važi</h3><div><p>Neka jedan deo donosi 1, a dva zajedno 10. Doprinosi su 1 i 9, dakle rastu. Nijedna kazna neće dati rešenje sa jednim delom: ili se isplate oba, ili nijedan.</p>
+<pre><span class="t-kw">let</span> best = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">10</span>]; <span class="t-com">// best[j] za najviše j delova</span>
+<span class="t-kw">let</span> left = |fee: <span class="t-ty">i32</span>| (<span class="t-num">0</span>..<span class="t-num">3</span>).map(|j| best[j <span class="t-kw">as</span> <span class="t-ty">usize</span>] - fee * j).max().unwrap();
+<span class="t-com">// Za k = 1 tačan odgovor je 1, a najmanje što kazna može da da je 5.</span>
+<span class="t-kw">let</span> found = (<span class="t-num">0</span>..=<span class="t-num">10</span>).map(|fee| left(fee) + fee).min().unwrap();
+assert_eq!(found, <span class="t-num">5</span>);</pre>
+<p>Program ne javlja grešku, nego vrati broj koji je prevelik. Zato se postupak ne koristi dok se opadanje doprinosa ne dokaže, ili bar ne proveri grubom silom na mnogo malih ulaza.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je cena jednog rešavanja bez ograničenja, puta logaritam raspona kazni. Memorija je ona koju traži rešavanje bez ograničenja. Isplati se kad je k veliko. Za malo k je obično brže i jednostavnije da se broj delova prati direktno.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Vraća se <code>fee · k</code>, a ne <code>fee</code> puta nađeni broj.</b> Kad ima jednakih doprinosa, nađeni broj može da bude manji od k iako bi k jednako vredelo. Primer sa tri trojke gore to pokazuje: nađeno je 0 komada, a vraća se 2 · 3.</li><li><b>Pravilo za nerešeno.</b> Kod iste vrednosti uvek uzmi manji broj delova, ili uvek veći. Ako se bira čas ovako, čas onako, polovljenje može da skrene na pogrešnu stranu.</li><li><b>Cele kazne.</b> Ako su svi rezultati celi brojevi, i doprinosi su celi, pa je dovoljno probati cele kazne. Za razlomljene vrednosti se polovi zadati broj puta.</li><li><b>„Tačno k“ umesto „najviše k“.</b> Tada kazna sme da bude i negativna, dakle nagrada, i raspon mora da krene ispod nule.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="dp-sa-stanjima.html">State machine DP</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":67,"of":145,"prev":{"name":"Knuth-Morris-Pratt","href":"kmp.html"},"next":{"name":"Lazy deletion","href":"lenjo-brisanje.html"}}]);</script>
+</body>
+</html>

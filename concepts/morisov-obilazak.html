@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morris traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Morris traversal</h1><p><b>Morisov obilazak.</b> Obilazak stabla bez rekurzije i bez steka. Put nazad se privremeno upiše u prazne desne veze.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Kad se iz čvora siđe u levo podstablo, mora da postoji način da se kasnije vrati. Veze u stablu vode samo naniže, pa put nazad pamti ili stack programa ili naš <a href="stek.html">stek</a>. Oba troše memoriju O(h).</p>
+<p>Džozef Moris je 1979. primetio da stablo već ima neiskorišćenog mesta: svaki list ima dve prazne veze. U njih može da se upiše put nazad, pod uslovom da se posle obriše.</p></div></section>
+<section><h3>Gde ide put nazad</h3><div><p>Pri obilasku levo, čvor, desno, čvor dolazi na red odmah iza <b>poslednjeg</b> čvora svog levog podstabla. Taj poslednji je najdesniji: od levog deteta se ide udesno dok god može. Njegova desna veza je sigurno prazna, inače ne bi bio najdesniji.</p>
+<p>Baš u nju se upiše veza ka čvoru. Zove se <b>nit</b> (engleski: <i>thread</i>).</p>
+<div class="strip"><div class="step"><span>po redu obilaska          </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c found"><b>3</b><small>prethodnik</small></span><span class="c compare"><b>4</b><small>čvor</small></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>desna veza prethodnika    </span><div class="cells"><span class="c "><b>3</b></span><span class="word">→</span><span class="c "><b>4</b></span></div></div></div></div></section>
+<section><h3>Pravila</h3><div><p>Prethodnik se traži samo kad levo podstablo postoji. Za tekući čvor:</p>
+<ol><li><b>Levo nema ničega:</b> zapiši čvor i idi desno. Desna veza je ili obično dete ili nit.</li><li><b>Levo ima nešto, a desna veza prethodnika je prazna:</b> ovo je prvi dolazak. Ostavi nit i idi levo.</li><li><b>Levo ima nešto, a desna veza prethodnika vodi u tekući čvor:</b> levo podstablo je završeno. Obriši nit, zapiši čvor i idi desno.</li></ol>
+<p>Kroz čvor sa levim detetom se, dakle, prođe dvaput, a prazna ili popunjena veza kaže koji je put po redu. Ništa drugo se ne pamti.</p></div></section>
+<section><h3>Kod</h3><div><p>Primer drži čvorove u nizu, a veze su indeksi, da bi se videla samo ideja:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt;,
+}
+
+<span class="t-kw">fn</span> inorder(nodes: &amp;<span class="t-kw">mut</span> [<span class="t-ty">Node</span>], root: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> current = <span class="t-ty">Some</span>(root);
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(i) = current {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(left) = nodes[i].left {
+            <span class="t-kw">let</span> <span class="t-kw">mut</span> last = left;
+            <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(next) = nodes[last].right.filter(|&amp;next| next != i) {
+                last = next;
+            }
+            <span class="t-kw">if</span> nodes[last].right.is_none() {
+                nodes[last].right = <span class="t-ty">Some</span>(i); <span class="t-com">// nit</span>
+                current = <span class="t-ty">Some</span>(left);
+                <span class="t-kw">continue</span>;
+            }
+            nodes[last].right = <span class="t-ty">None</span>; <span class="t-com">// nit je odradila svoje</span>
+        }
+        out.push(nodes[i].val);
+        current = nodes[i].right;
+    }
+    out
+}
+
+<span class="t-com">//     2</span>
+<span class="t-com">//    / \</span>
+<span class="t-com">//   1   3</span>
+<span class="t-kw">let</span> node = |val, left, right| <span class="t-ty">Node</span> { val, left, right };
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nodes = [node(<span class="t-num">2</span>, <span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>)), node(<span class="t-num">1</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>), node(<span class="t-num">3</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>)];
+assert_eq!(inorder(&amp;<span class="t-kw">mut</span> nodes, <span class="t-num">0</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(nodes[<span class="t-num">1</span>].right, <span class="t-ty">None</span>); <span class="t-com">// stablo je opet kakvo je bilo</span></pre>
+<p>Verzija sa <code>Rc</code> i <code>RefCell</code>, korak po korak, je u zadatku <a href="../problems/leetcode_0094_inorder_traversal/index.html#moris">94</a>.</p></div></section>
+<section><h3>Zašto je i dalje O(n)</h3><div><p>Traženje prethodnika ima petlju u petlji, pa liči na O(n · h). Ipak, svaka desna veza se pri tom traženju pređe najviše dvaput: jednom kad se nit pravi i jednom kad se briše. Razlog je što svaki čvor pripada tačno jednom takvom desnom nizu. Veza ima n − 1, pa je ukupno najviše oko 2n dodatnih koraka.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Bez prevremenog izlaza.</b> Ako se petlja prekine čim se nađe odgovor, u stablu ostanu niti. Tada ono ima krug, i sledeći ko ga obilazi nikad ne stane. Zato se u zadatku <a href="../problems/leetcode_0099_recover_bst/index.html#moris">99</a> nastavlja do kraja i kad je odgovor već poznat. Ako obilazak mora da staje, kao iterator u zadatku <a href="../problems/leetcode_0173_bst_iterator/index.html#moris">173</a>, zaostale niti briše njegov <a href="drop.html">Drop</a>.</li><li><b>Krug od Rc se ne oslobađa.</b> Zaostala nit znači da dva čvora drže jedan drugog, pa brojač nikad ne padne na nulu i memorija iscuri.</li><li><b>Poredi adrese, ne vrednosti.</b> Vrednosti mogu da se ponavljaju. Za <code>Rc</code> služi <code>Rc::ptr_eq</code>.</li><li><b>Stablo se tokom obilaska menja.</b> Niko drugi ne sme istovremeno da ga čita.</li></ul></div></section>
+<section><h3>Kada ga koristiti</h3><div><p>Kad je memorija stvarno ograničena, ili kad stablo može da bude lanac od miliona čvorova. Kao opšti izbor nije dobar: svaki čvor sa levim detetom obrađuje dvaput i usput piše po stablu, pa je obično sporiji od rekurzije, a teže se čita.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0094_inorder_traversal/index.html">94. Binary Tree Inorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0144_preorder_traversal/index.html">144. Binary Tree Preorder Traversal</a>: Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.</li><li><a href="../problems/leetcode_0145_postorder_traversal/index.html">145. Binary Tree Postorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="drop.html">Drop</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":83,"of":145,"prev":{"name":"Monotonic stack","href":"monotoni-stek.html"},"next":{"name":"Myers' bit-parallel algorithm","href":"majersov-postupak.html"}}]);</script>
+</body>
+</html>

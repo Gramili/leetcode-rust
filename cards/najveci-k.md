@@ -1,0 +1,26 @@
+---
+title: Najboljih k od svega, jedan k-ti, ili percentil
+when: Iz velikog spiska ili toka treba samo nekoliko najvećih ili najmanjih (deset najsporijih zahteva, sto najskupljih porudžbina), ili jedna granica (medijana, p95, prag za najboljih 5 %), a ostatak ne mora da bude uređen.
+signals: top k, top-k, top 10, najvećih k, k-ti najveći, najboljih n, najviših n ocena, n najskupljih, najsporiji zahtevi, najveće latencije, najveći fajlovi, najnovijih n iz celog dnevnika, medijana, percentil, p95, p99, prag za najboljih, rang lista, sort pa limit, sort pa prvih n, slice posle sortiranja, kth largest, kth smallest, nth element, largest n, smallest n, slowest requests, biggest files, leaderboard, median, percentile, quantile, latency percentile, quickselect, select_nth_unstable, nlargest, priority queue, sort then take, order by limit
+code: top_k
+problems: 0177, 0215
+---
+**Prvo proveri**
+- Jesu li podaci u bazi? Onda `ORDER BY ... DESC LIMIT k`, uz indeks na toj koloni, a za percentil `percentile_disc` gde postoji. Ne povlači tabelu u program zbog deset redova.
+- Je li spisak kratak, ili ga ionako treba celog uređenog? Uredi ga i uzmi početak. Za nekoliko desetina zapisa razlika se ne primeti, a kod je jedan red.
+- Ima li jezik gotovo? Rust ima `select_nth_unstable` u standardnoj biblioteci: linearno i u najgorem slučaju, pa svoj quickselect ne piši. Kad treba samo granica nad nizom brojeva, dovoljan je baš taj jedan poziv, bez ovog modula. Python ima `heapq.nlargest` (nije meren ovde).
+- Treba li k iz **svake** grupe (po kupcu, po servisu)? To je kartica `prvih-k-po-grupi`.
+
+**Uzmi**
+- sve je u memoriji i sme da se preuredi: `top_k_in_place`. Podeli oko k-tog mesta, pa uredi samo tih k. Za malo k je na dugom spisku sledeće nešto brže, a za veliko k je ovo mnogo brže i ne zauzima memoriju.
+- ulaz je tok, čita se iz datoteke, ili se ne sme menjati: `top_k`. Gomila od k zapisa, pa memorija zavisi od k, a ne od ulaza. Kod jednakih prednost ima raniji zapis.
+
+**Drugačije ako**
+- treba samo jedan zapis na k-tom mestu: `kth_best`, bez uređivanja ičega.
+- treba medijana, p95 ili p99,9: `percentile`, u hiljaditim delovima (950, 999). Za više percentila istog niza uredi jednom, pa čitaj po mestu.
+- traže se najmanji ili najstariji: isti pozivi, a rang je `std::cmp::Reverse(vrednost)`.
+- k je veliki deo toka i ne staje u memoriju, ili je dovoljan približan percentil za stalno praćenje: histogram sa unapred zadatim granicama. Za cele brojeve iz malog opsega brojač po vrednosti je i tačan (rešenje `counting` u zadatku 215).
+- zapisi se i dodaju i **brišu**, a lista najboljih mora stalno da važi: gomila od k ne pomaže, jer se ne zna ko je sledeći kad neko ispadne. Treba uređen skup svih (`BTreeSet`).
+- traži se k-ta **različita** vrednost (druga najveća plata, ma koliko ljudi je primalo): prvo izbaci ponovljene vrednosti. U SQL-u `SELECT DISTINCT ... ORDER BY ... DESC LIMIT 1 OFFSET k-1`, zadatak 177.
+
+**Zamka:** gomila za k **najvećih** mora na vrhu da ima **najmanji**, jer se izbacuje najslabiji. Rustov `BinaryHeap` na vrhu drži najveći, pa treba `Reverse`; u Pythonu je obrnuto. Posle `select_nth_unstable` delovi sa strane nisu uređeni, iako na kratkom nizu u testu tako izgledaju, a za mesto jednako dužini niza program se prekida. k-ti najveći je u rastućem nizu na mestu n − k, a ne k − 1. Percentil ima više definicija: ovaj uvek vraća postojeći zapis, a neki alati računaju sredinu između dva suseda, pa se brojke malo razlikuju. Percentile po satima ili serverima ne smeš da usrednjiš u ukupan. `f64` nije `Ord`: uzmi ceo broj (mikrosekunde, pare) ili omotač sa `total_cmp`.

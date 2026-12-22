@@ -1,0 +1,22 @@
+{
+  "random": [
+    {"n": 10, "scan_min": 32.5, "btree_counts": 39.7, "pair_stack": 30.5, "min_diff": 30.0},
+    {"n": 30, "scan_min": 18.4, "btree_counts": 23.9, "pair_stack": 13.1, "min_diff": 13.0},
+    {"n": 100, "scan_min": 24.1, "btree_counts": 20.3, "pair_stack": 6.1, "min_diff": 6.4},
+    {"n": 300, "scan_min": 60.6, "btree_counts": 26.7, "pair_stack": 4.1, "min_diff": 4.1},
+    {"n": 1000, "scan_min": 191.4, "btree_counts": 36.1, "pair_stack": 3.2, "min_diff": 3.3},
+    {"n": 3000, "scan_min": 564.1, "btree_counts": 42.0, "pair_stack": 4.1, "min_diff": 4.2},
+    {"n": 10000, "scan_min": 1867.2, "btree_counts": 47.6, "pair_stack": 4.4, "min_diff": 4.3},
+    {"n": 30000, "scan_min": null, "btree_counts": 52.2, "pair_stack": 4.7, "min_diff": 4.7}
+  ],
+  "falling": [
+    {"n": 10, "scan_min": 33.4, "btree_counts": 37.7, "pair_stack": 30.3, "min_diff": 30.2},
+    {"n": 30, "scan_min": 18.2, "btree_counts": 22.7, "pair_stack": 13.2, "min_diff": 13.4},
+    {"n": 100, "scan_min": 24.2, "btree_counts": 17.4, "pair_stack": 6.2, "min_diff": 6.1},
+    {"n": 300, "scan_min": 60.9, "btree_counts": 16.6, "pair_stack": 4.2, "min_diff": 4.1},
+    {"n": 1000, "scan_min": 191.8, "btree_counts": 16.7, "pair_stack": 3.2, "min_diff": 3.3},
+    {"n": 3000, "scan_min": 566.3, "btree_counts": 16.8, "pair_stack": 3.0, "min_diff": 3.1},
+    {"n": 10000, "scan_min": 1865.3, "btree_counts": 18.4, "pair_stack": 3.0, "min_diff": 3.0},
+    {"n": 30000, "scan_min": null, "btree_counts": 18.2, "pair_stack": 3.0, "min_diff": 3.0}
+  ]
+}

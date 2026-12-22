@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>impl and methods</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">impl and methods</h1><p><b>impl i metode.</b> Struktura dobija svoje funkcije: konstruktor new i metode koje rade nad self.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/book/ch05-03-method-syntax.html" target="_blank" rel="noopener">Knjiga: metode ↗</a><a href="https://doc.rust-lang.org/std/keyword.impl.html" target="_blank" rel="noopener">Ključna reč impl ↗</a><a href="https://doc.rust-lang.org/std/keyword.SelfTy.html" target="_blank" rel="noopener">Ključna reč Self ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>struct</code> opisuje podatke, a <code>impl</code> blok daje funkcije koje im pripadaju. Funkcija u <code>impl</code> čiji je prvi parametar <code>self</code> je <b>metoda</b> i poziva se tačkom: <code>cache.get(1)</code>. Funkcija bez <code>self</code>, kao <code>new</code>, je pridružena funkcija i poziva se sa <code>::</code>.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Counter</span> {
+    count: <span class="t-ty">u32</span>,
+    limit: <span class="t-ty">u32</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Counter</span> {
+    <span class="t-kw">fn</span> new(limit: <span class="t-ty">u32</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">Counter</span> { count: <span class="t-num">0</span>, limit }
+    }
+    <span class="t-kw">fn</span> is_full(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">bool</span> {
+        <span class="t-kw">self</span>.count == <span class="t-kw">self</span>.limit
+    }
+    <span class="t-kw">fn</span> add(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">bool</span> {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.is_full() {
+            <span class="t-kw">return</span> <span class="t-kw">false</span>;
+        }
+        <span class="t-kw">self</span>.count += <span class="t-num">1</span>;
+        <span class="t-kw">true</span>
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> c = <span class="t-ty">Counter</span>::new(<span class="t-num">2</span>);
+assert!(c.add() &amp;&amp; c.add());
+assert!(!c.add());
+assert!(c.is_full());</pre>
+<p><code>Self</code> u <code>impl</code> bloku je ime same strukture. <code>new</code> nije posebna reč u Rustu, nego običaj za konstruktor.</p></div></section>
+<section><h3>&amp;self, &amp;mut self i self</h3><div><div class="scroll"><table><thead><tr><th>prvi parametar</th><th>znači</th><th>primer</th></tr></thead><tbody><tr><td><code>&amp;self</code></td><td>metoda samo čita</td><td><code>is_full</code></td></tr><tr><td><code>&amp;mut self</code></td><td>metoda menja polja</td><td><code>add</code></td></tr><tr><td><code>self</code></td><td>metoda uzima strukturu i troši je</td><td><code>into_iter</code></td></tr></tbody></table></div>
+<p>Kompajler traži najblaže što je dovoljno: metoda koja menja polje mora da ima <code>&amp;mut self</code>, a pozivalac zato mora da ima promenljivu <code>let mut</code>.</p></div></section>
+<section><h3>Na LeetCode-u: zadaci sa klasom</h3><div><p>Većina zadataka je jedna funkcija u <code>impl Solution</code>. Zadaci sa klasom (LRU Cache, Min Stack, Trie) daju kostur strukture, a LeetCode sam poziva njene metode, redom iz ulaza. Kostur u Rustu ponekad piše <code>&amp;self</code> i za metodu koja mora da menja stanje, uz napomenu da sme da se promeni u <code>&amp;mut self</code>. To se i radi: inače bi stanje moralo u <code>RefCell</code>.</p>
+<p>Pomoćne metode bez <code>pub</code> smeju da stoje u istom <code>impl</code>. Pravilo „pomoćna funkcija ide unutar glavne“ važi samo za <code>impl Solution</code>, gde bi ona postala metoda i tražila <code>Self::</code>.</p></div></section>
+<section><h3>Pozajmice među poljima</h3><div><p>U metodi sa <code>&amp;mut self</code> mogu se istovremeno pozajmiti <b>različita polja</b>: jedno za čitanje, drugo za pisanje. Kroz pomoćnu metodu to ne ide, jer ona pozajmljuje ceo <code>self</code>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Cache</span> {
+    values: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">i32</span>, <span class="t-ty">u32</span>&gt;,
+    log: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Cache</span> {
+    <span class="t-kw">fn</span> clean(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">let</span> values = &amp;<span class="t-kw">self</span>.values; <span class="t-com">// čita jedno polje</span>
+        <span class="t-kw">self</span>.log.retain(|k| values.contains_key(k)); <span class="t-com">// a menja drugo</span>
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> c = <span class="t-ty">Cache</span> { values: <span class="t-ty">HashMap</span>::from([(<span class="t-num">1</span>, <span class="t-num">0</span>)]), log: vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>] };
+c.clean();
+assert_eq!(c.log, [<span class="t-num">1</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li>Polje se iz metode čita kao <code>self.count</code>, a ne samo <code>count</code>. Bez <code>self.</code> je to druga, lokalna promenljiva.</li><li>Metoda sa <code>&amp;mut self</code> se ne može pozvati dok postoji druga pozajmica iste strukture, npr. referenca dobijena iz <code>self.values.get</code>. Pre poziva vrednost treba kopirati: <code>let Some(&amp;v) = self.values.get(&amp;k) else ...</code>.</li></ul>
+<p>Na delu, sa četiri različite strukture iza istog <code>impl LRUCache</code>: <a href="../problems/leetcode_0146_lru_cache/index.html#lista">LRU Cache</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html">232. Implement Queue using Stacks</a>: Red sa push, pop, peek i empty, napravljen od samo dva steka.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="impl-fn.html">impl Fn</a><a class="tag" href="zivotni-vek.html">Lifetimes</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":41,"of":117,"prev":{"name":"if let","href":"if-let.html"},"next":{"name":"impl Fn","href":"impl-fn.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "any": [
+    {"n": 1, "right_edge": 77.1, "range_queue": 96.0, "heap_shape": 54.9, "recursive": 53.0},
+    {"n": 3, "right_edge": 159.2, "range_queue": 242.4, "heap_shape": 116.5, "recursive": 117.5},
+    {"n": 10, "right_edge": 683.8, "range_queue": 661.3, "heap_shape": 399.5, "recursive": 407.8},
+    {"n": 30, "right_edge": 2182.3, "range_queue": 2486.7, "heap_shape": 1465.4, "recursive": 1517.4},
+    {"n": 100, "right_edge": 7417.2, "range_queue": 7821.8, "heap_shape": 5105.6, "recursive": 5223.5},
+    {"n": 1000, "right_edge": 67044.4, "range_queue": 68918.6, "heap_shape": 50052.1, "recursive": 52366.6},
+    {"n": 10000, "right_edge": 742708.5, "range_queue": 624818.6, "heap_shape": 498543.6, "recursive": 509516.3},
+    {"n": 100000, "right_edge": 7252595.0, "range_queue": 5690112.0, "heap_shape": 5536259.0, "recursive": 5556652.0}
+  ]
+}

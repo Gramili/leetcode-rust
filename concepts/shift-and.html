@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift-And</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Shift-And</h1><p>Traži reč u tekstu tako što svi započeti pokušaji napreduju odjednom, kao bitovi jednog broja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Obična pretraga proba da složi reč od jednog mesta, pa od sledećeg, i tako redom. Ako pokušaji dugo uspevaju, ista slova se čitaju mnogo puta.</p>
+<p>Umesto toga, pokušaji mogu da idu <b>uporedo</b>. Tekst se čita jednom, a posle svakog slova se zna za koje dužine važi: toliko prvih slova reči se završava baš ovde. Odgovor za svaku dužinu je „da“ ili „ne“, dakle jedan bit. Za reč do 64 slova svi staju u jedan <code>u64</code>.</p>
+<div class="strip"><div class="step"><span>reč         </span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>b</b></span></div></div><div class="step"><span>posle „a“   </span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>posle „aa“  </span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>posle „aaa“ </span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>posle „aaab“</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span></div></div></div>
+<p>Jedinica pod poslednjim slovom znači da je cela reč nađena.</p></div></section>
+<section><h3>Jedan korak</h3><div><p>Pre čitanja teksta se za svako slovo pripremi <a href="bitmaska.html">maska</a>: bit k je jedan ako je k-to slovo reči baš to. Zatim je za svako slovo teksta dovoljno ovo:</p>
+<ol><li>pomeri sve pokušaje za jedno mesto, jer svi napreduju;</li><li>ubaci jedinicu na početak, jer i odavde može da počne reč;</li><li>zadrži samo one kojima slovo odgovara.</li></ol>
+<pre><span class="t-com">/// Mesto prvog pojavljivanja; reč ima od 1 do 64 mala slova.</span>
+<span class="t-kw">fn</span> find(text: &amp;[<span class="t-ty">u8</span>], word: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> accepts = [0_u64; <span class="t-num">26</span>];
+    <span class="t-kw">for</span> (k, &amp;x) <span class="t-kw">in</span> word.iter().enumerate() {
+        accepts[<span class="t-ty">usize</span>::from(x - <span class="t-num">b'a'</span>)] |= <span class="t-num">1</span> &lt;&lt; k;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tries = 0_u64;
+    <span class="t-kw">for</span> (i, &amp;c) <span class="t-kw">in</span> text.iter().enumerate() {
+        tries = (tries &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>) &amp; accepts[<span class="t-ty">usize</span>::from(c - <span class="t-num">b'a'</span>)];
+        <span class="t-kw">if</span> tries &gt;&gt; (word.len() - <span class="t-num">1</span>) &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>(i + <span class="t-num">1</span> - word.len());
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(find(b<span class="t-num">"aaab"</span>, b<span class="t-num">"aab"</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(find(b<span class="t-num">"abababc"</span>, b<span class="t-num">"ababc"</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+assert_eq!(find(b<span class="t-num">"aaaa"</span>, b<span class="t-num">"b"</span>), <span class="t-ty">None</span>);</pre>
+<p>Ime dolazi od dve naredbe u sredini: pomeranje (<i>shift</i>) i bitovsko „i“ (<i>and</i>).</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Tvrdnja: posle i slova, bit k je jedan tačno onda kad se prvih k + 1 slova reči poklapa sa poslednjih k + 1 pročitanih slova.</p>
+<p>Poklapanje dužine k + 1 se sastoji iz dva dela: poklapanje dužine k jedno slovo ranije, i jednakost novog slova. Prvo daje pomeranje, drugo maska. Za k = 0 ranijeg dela nema, pa je uvek ispunjen, i zato se ubacuje jedinica.</p></div></section>
+<section><h3>Obrazac umesto reči</h3><div><p>Ovde je prava prednost. Maska ne pita „da li je slovo isto“, nego „da li ga ovo mesto <b>prima</b>“. Upitnik prima svako slovo, pa je jedinica u svim maskama. Isto tako mesto može da prima samo samoglasnike. Petlja se ne menja:</p>
+<pre><span class="t-kw">fn</span> accepts(pattern: &amp;[<span class="t-ty">u8</span>]) -&gt; [<span class="t-ty">u64</span>; <span class="t-num">26</span>] {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> rows = [<span class="t-num">0</span>; <span class="t-num">26</span>];
+    <span class="t-kw">for</span> (k, &amp;x) <span class="t-kw">in</span> pattern.iter().enumerate() {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">26</span> {
+            <span class="t-kw">if</span> x == <span class="t-num">b'?'</span> || x == <span class="t-num">b'a'</span> + c {
+                rows[<span class="t-ty">usize</span>::from(c)] |= <span class="t-num">1</span> &lt;&lt; k;
+            }
+        }
+    }
+    rows
+}
+
+<span class="t-kw">let</span> rows = accepts(b<span class="t-num">"a?b"</span>);
+assert_eq!(rows[<span class="t-num">0</span>], 0b011); <span class="t-com">// slovo a primaju mesta 0 i 1</span>
+assert_eq!(rows[<span class="t-num">1</span>], 0b110); <span class="t-com">// slovo b primaju mesta 1 i 2</span>
+assert_eq!(rows[<span class="t-num">2</span>], 0b010); <span class="t-com">// slovo c prima samo upitnik</span></pre>
+<p><a href="kmp.html">Knut-Moris-Pratov algoritam</a> to ne može. On iz pročitanog zaključuje kako se reč preklapa sama sa sobom, a taj zaključak važi samo dok „odgovara“ znači „jednako je“.</p></div></section>
+<section><h3>Reč duža od 64 slova</h3><div><p>Tada treba više brojeva zaredom. Bit koji pomeranjem izađe sa vrha jednog ulazi na dno sledećeg, kao prenos kod sabiranja:</p>
+<pre><span class="t-kw">fn</span> shift(words: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u64</span>]) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = <span class="t-num">1</span>; <span class="t-com">// nov pokušaj ulazi u prvi broj</span>
+    <span class="t-kw">for</span> word <span class="t-kw">in</span> words {
+        <span class="t-kw">let</span> top = *word &gt;&gt; <span class="t-num">63</span>;
+        *word = *word &lt;&lt; <span class="t-num">1</span> | carry;
+        carry = top;
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> words = [<span class="t-num">1</span> &lt;&lt; <span class="t-num">63</span>, <span class="t-num">0</span>];
+shift(&amp;<span class="t-kw">mut</span> words);
+assert_eq!(words, [<span class="t-num">1</span>, <span class="t-num">1</span>]);</pre>
+<p>Tako radi rešenje <a href="../problems/leetcode_0044_wildcard_matching/index.html#komadi">Komadi i bitovi</a> u zadatku Wildcard Matching.</p></div></section>
+<section><h3>Složenost</h3><div><p>Priprema je O(n) i tabela maski. Pretraga je O(m) za reč do 64 slova, a inače O(m · n / 64), gde je m dužina teksta, a n dužina reči. Vreme ne zavisi od sadržaja: nema loših tekstova.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Običan tekst i obična reč.</b> Pokušaj najčešće propadne na prvom slovu, pa je i <a href="gruba-sila.html">gruba sila</a> brza, a <a href="str-find.html"><code>str::find</code></a> još brži. Shift-And plaća pripremu i obrađuje svako slovo.</li><li><b>Velika azbuka.</b> Maska postoji za svako moguće slovo. Za bajtove ih je 256, a za sve znakove previše za običan niz.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled bitova.</b> Prvo slovo reči je najniži bit, pa je u binarnom zapisu krajnje desno, obrnuto od toga kako se reč čita.</li><li><b><code>1 &lt;&lt; 64</code></b> je prekoračenje. Za reč od tačno 64 slova poslednji bit je 63.</li><li><b>Stara vrednost.</b> Kod više brojeva se bit za prenos čita pre nego što se broj izmeni.</li></ul>
+<p>Isti postupak može i da se posmatra kao <a href="konacni-automat.html">automat</a> koji je istovremeno u više stanja: svaki bit je jedno stanje. U zadatku <a href="../problems/leetcode_0097_interleaving_string/index.html#bitovi">Interleaving String</a> bit sme i da ostane na mestu, ako slovo preuzme druga reč.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="kmp.html">Knuth-Morris-Pratt</a><a class="tag" href="majersov-postupak.html">Myers' bit-parallel algorithm</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="dzokeri-u-obrascu.html">Wildcard matching</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":112,"of":145,"prev":{"name":"Self join","href":"samospajanje.html"},"next":{"name":"Shifting values","href":"pomeranje-vrednosti.html"}}]);</script>
+</body>
+</html>

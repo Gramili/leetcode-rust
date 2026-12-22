@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalan numbers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Catalan numbers</h1><p><b>Katalanovi brojevi.</b> Niz 1, 1, 2, 5, 14, 42… broji ispravne rasporede zagrada, binarna stabla i mnoge druge strukture koje se dele na dva dela.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta broje</h3><div><p>Katalanovi brojevi počinju ovako:</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Cₙ</td><td>1</td><td>1</td><td>2</td><td>5</td><td>14</td><td>42</td><td>132</td><td>429</td><td>1430</td></tr></tbody></table></div>
+<p>Isti broj je odgovor na niz naizgled različitih pitanja:</p>
+<ul><li>na koliko načina n parova zagrada može ispravno da se rasporedi (<a href="../problems/leetcode_0022_generate_parentheses/index.html">Generate Parentheses</a>);</li><li>koliko ima različitih binarnih stabala pretrage sa n čvorova (<a href="../problems/leetcode_0096_unique_bst/index.html">Unique Binary Search Trees</a>);</li><li>na koliko načina može da se postavi zagrada u proizvod od n + 1 činilaca;</li><li>na koliko načina se mnogougao sa n + 2 temena deli na trouglove;</li><li>na koliko načina n elemenata može da se stavi na stek i skine sa njega.</li></ul>
+<p>Ime su dobili po belgijskom matematičaru Eženu Katalanu iz 19. veka.</p></div></section>
+<section><h3>Zašto uvek isti broj</h3><div><p>Svaka od ovih struktura se raspada na <b>dva manja dela iste vrste</b>. Kod zagrada se to vidi ovako: prva zagrada ima svoj par, a on deli zapis na ono unutra i ono iza.</p>
+<div class="scroll"><table><thead><tr><th>Zapis</th><th>A, unutar prvog para</th><th>B, iza njega</th></tr></thead><tbody><tr><td><code>(())()(())</code></td><td><code>()</code></td><td><code>()(())</code></td></tr><tr><td><code>()()()</code></td><td>prazno</td><td><code>()()</code></td></tr><tr><td><code>((()))</code></td><td><code>(())</code></td><td>prazno</td></tr></tbody></table></div>
+<p>Ako je unutra i parova, iza ih je n − 1 − i. Svaki sadržaj ide sa svakim nastavkom, pa se brojevi množe, a po svim podelama se sabiraju:</p>
+<p><code>C(n) = C(0)·C(n−1) + C(1)·C(n−2) + … + C(n−1)·C(0)</code>, a na početku je <code>C(0) = 1</code>.</p>
+<p>Kod binarnog stabla je koren ono što deli: levo podstablo ima i čvorova, a desno n − 1 − i. Formula je ista, pa je i niz isti.</p></div></section>
+<section><h3>Računanje po formuli</h3><div><p>Svaki broj zavisi samo od manjih, pa se računaju redom, kao u <a href="dinamicko-programiranje.html">dinamičkom programiranju</a>:</p>
+<pre><span class="t-com">/// Katalanovi brojevi od C(0) do C(n).</span>
+<span class="t-kw">fn</span> catalan(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> c = vec![<span class="t-num">1</span>];
+    <span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">1</span>..=n {
+        <span class="t-com">// Svaka podela na i unutra i k - 1 - i iza.</span>
+        c.push((<span class="t-num">0</span>..k).map(|i| c[i] * c[k - <span class="t-num">1</span> - i]).sum());
+    }
+    c
+}
+
+assert_eq!(catalan(<span class="t-num">8</span>), [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">14</span>, <span class="t-num">42</span>, <span class="t-num">132</span>, <span class="t-num">429</span>, <span class="t-num">1430</span>]);</pre>
+<p>To je <a href="../problems/leetcode_0096_unique_bst/index.html#tabela">tabela</a> iz zadatka Unique Binary Search Trees. Za sam broj postoji i <a href="../problems/leetcode_0096_unique_bst/index.html#formula">kraći put</a>, gde se svaki dobija iz prethodnog:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> c: <span class="t-ty">u64</span> = <span class="t-num">1</span>;
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=<span class="t-num">8</span> {
+    <span class="t-com">// Prvo množenje, pa deljenje: tako je deljenje uvek bez ostatka.</span>
+    c = c * <span class="t-num">2</span> * (<span class="t-num">2</span> * n - <span class="t-num">1</span>) / (n + <span class="t-num">1</span>);
+}
+assert_eq!(c, <span class="t-num">1430</span>);</pre></div></section>
+<section><h3>Veza sa dubinom</h3><div><p>Zapis od zagrada može da se nacrta kao put: <code>(</code> je korak gore, a <code>)</code> korak dole. Ispravan je ako put nikad ne siđe ispod osnove i na kraju se na nju vrati. Svih puteva sa n koraka gore i n dole ima „2n nad n“, a Katalanov broj kaže koliki deo njih je ispravan:</p>
+<p><code>C(n) = (2n nad n) / (n + 1)</code></p>
+<p>Isti put se dobija i od binarnog stabla, kad se redom obilaska beleži ima li na nekom mestu čvora ili nema. Prevod je prikazan <a href="../problems/leetcode_0096_unique_bst/index.html#putevi">na sceni</a>, zajedno sa brojanjem takvih puteva bez množenja.</p>
+<p>Za n = 3 je takvih puteva 20, a ispravnih 20 / 4 = 5. Što je n veće, to je manja verovatnoća da je nasumičan raspored ispravan, čak i kad je broj zagrada dobar.</p>
+<pre><span class="t-com">/// Broj rasporeda n otvorenih i n zatvorenih, bez obzira na ispravnost.</span>
+<span class="t-kw">fn</span> all_paths(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=n).fold(<span class="t-num">1</span>, |acc, i| acc * (n + i) / i)
+}
+
+assert_eq!(all_paths(<span class="t-num">3</span>), <span class="t-num">20</span>);
+assert_eq!(all_paths(<span class="t-num">3</span>) / <span class="t-num">4</span>, <span class="t-num">5</span>);
+assert_eq!(all_paths(<span class="t-num">8</span>) / <span class="t-num">9</span>, <span class="t-num">1430</span>);</pre></div></section>
+<section><h3>Koliko brzo rastu</h3><div><p>Svaki sledeći je skoro četiri puta veći od prethodnog: 1430 / 429 je oko 3,3, a kasnije se odnos sve više približava broju 4. Rast je dakle eksponencijalan, nešto sporiji od 4ⁿ, tačnije oko 4ⁿ / (n · √n).</p>
+<p>U tabeli složenosti se zato piše Cₙ umesto 4ⁿ kad algoritam radi samo onoliko koliko ima rešenja. Za n = 8 je razlika 1430 prema 65.536. Vidi se u zadatku <a href="../problems/leetcode_0022_generate_parentheses/index.html">Generate Parentheses</a>: <a href="../problems/leetcode_0022_generate_parentheses/index.html#gruba_sila">gruba sila</a> pravi sve tekstove, a <a href="../problems/leetcode_0022_generate_parentheses/index.html#vracanje">vraćanje unazad</a> samo ispravne.</p></div></section>
+<section><h3>Kako ih prepoznati</h3><div><p>Kad ručno prebrojiš male slučajeve i dobiješ 1, 2, 5, 14, gotovo sigurno je u pitanju ovaj niz. Sledeći korak je da nađeš šta strukturu deli na dva nezavisna dela: prvi par zagrada, koren stabla, poslednje množenje. Kad se to nađe, formula i program slede sami.</p>
+<p>Isto rastavljanje može i da <b>nabroji</b> strukture, a ne samo da ih prebroji. Umesto da se množe brojevi, spaja se svaki levi deo sa svakim desnim, kao u rešenju <a href="../problems/leetcode_0022_generate_parentheses/index.html#prvi_par">Rastavljanje po prvom paru</a>, ili kod nabrajanja svih stabala u zadatku <a href="../problems/leetcode_0095_unique_bst_2/index.html">Unique Binary Search Trees II</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>C(0) je 1, a ne 0.</b> Prazan raspored je takođe raspored. Sa nulom na početku bi svi ostali bili nula.</li><li><b>Brzo prekoračenje.</b> U <code>i32</code> staje sve do C(19), a u <code>u64</code> do C(36). U zadacima se zato često traži ostatak pri deljenju nekim brojem.</li><li><b>Traži se broj ili spisak?</b> Za broj je dovoljno O(n²) ili O(n) računanja. Spisak ne može brže od broja rešenja, ma kako se pravio.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0022_generate_parentheses/index.html">22. Generate Parentheses</a>: Napiši sve ispravne rasporede od n parova zagrada.</li><li><a href="../problems/leetcode_0095_unique_bst_2/index.html">95. Unique Binary Search Trees II</a>: Sva različita stabla pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":10,"of":50,"prev":{"name":"Bit manipulation","href":"operacije-nad-bitovima.html"},"next":{"name":"Chunked reading","href":"citanje-u-delovima.html"}}]);</script>
+</body>
+</html>

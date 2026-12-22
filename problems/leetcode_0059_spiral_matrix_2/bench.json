@@ -1,0 +1,12 @@
+{
+  "all": [
+    {"n": 1, "inside_out": 84.7, "turn_on_filled": 88.6, "shrinking_bounds": 79.0, "ring_formula": 72.0},
+    {"n": 2, "inside_out": 295.1, "turn_on_filled": 133.5, "shrinking_bounds": 103.4, "ring_formula": 120.3},
+    {"n": 5, "inside_out": 1379.1, "turn_on_filled": 351.0, "shrinking_bounds": 202.6, "ring_formula": 273.5},
+    {"n": 10, "inside_out": 4744.1, "turn_on_filled": 936.3, "shrinking_bounds": 397.8, "ring_formula": 697.6},
+    {"n": 20, "inside_out": 19489.9, "turn_on_filled": 3568.8, "shrinking_bounds": 842.1, "ring_formula": 2120.5},
+    {"n": 50, "inside_out": 185167.5, "turn_on_filled": 22047.6, "shrinking_bounds": 5601.3, "ring_formula": 12585.1},
+    {"n": 100, "inside_out": 975457.4, "turn_on_filled": 87599.5, "shrinking_bounds": 20876.9, "ring_formula": 47445.3},
+    {"n": 300, "inside_out": 19112496.0, "turn_on_filled": 743284.5, "shrinking_bounds": 203008.1, "ring_formula": 441096.0}
+  ]
+}

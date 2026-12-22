@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VecDeque</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>VecDeque</h1><p>Niz kome se brzo dodaje i oduzima sa oba kraja. Uobičajen izbor za red: prvi ušao, prvi izlazi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/collections/struct.VecDeque.html" target="_blank" rel="noopener">std::collections::VecDeque ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.pop_front" target="_blank" rel="noopener">VecDeque::pop_front ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p>Red (engleski: <i>queue</i>) je zbirka iz koje prvo izlazi ono što je prvo ušlo, kao red pred šalterom. <a href="vec.html">Vec</a> za to nije dobar. Dodavanje na kraj je brzo, ali uzimanje sa početka pomera sve ostale za jedno mesto, i to je O(n).</p>
+<p><code>VecDeque</code> radi brzo na <b>oba</b> kraja. Ime je skraćeno od <i>vector double-ended queue</i>, niz sa dva kraja.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">VecDeque</span>::new();
+queue.push_back(<span class="t-num">"Ana"</span>);
+queue.push_back(<span class="t-num">"Bora"</span>);
+queue.push_back(<span class="t-num">"Ceca"</span>);
+
+assert_eq!(queue.pop_front(), <span class="t-ty">Some</span>(<span class="t-num">"Ana"</span>));
+assert_eq!(queue.pop_front(), <span class="t-ty">Some</span>(<span class="t-num">"Bora"</span>));
+assert_eq!(queue.len(), <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Osnovne metode</h3><div><div class="scroll"><table><thead><tr><th></th><th>Početak</th><th>Kraj</th></tr></thead><tbody><tr><td>Dodaj</td><td><code>push_front(x)</code></td><td><code>push_back(x)</code></td></tr><tr><td>Skini</td><td><code>pop_front()</code></td><td><code>pop_back()</code></td></tr><tr><td>Pogledaj</td><td><code>front()</code></td><td><code>back()</code></td></tr></tbody></table></div>
+<p>Skidanje i gledanje vraćaju <code>Option</code>, jer zbirka može da bude prazna. Zato se obrada dok ima elemenata prirodno piše sa <a href="while-let.html">while let</a>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-com">// Svaki broj veći od 1 se deli na dva manja, dok ne ostanu jedinice.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">VecDeque</span>::from([<span class="t-num">5</span>]);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ones = <span class="t-num">0</span>;
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = queue.pop_front() {
+    <span class="t-kw">if</span> x == <span class="t-num">1</span> {
+        ones += <span class="t-num">1</span>;
+    } <span class="t-kw">else</span> {
+        queue.push_back(x / <span class="t-num">2</span>);
+        queue.push_back(x - x / <span class="t-num">2</span>);
+    }
+}
+assert_eq!(ones, <span class="t-num">5</span>);</pre>
+<p>Ovakva petlja, u kojoj obrada jednog elementa dodaje nove, je srž <a href="pretraga-u-sirinu.html">pretrage u širinu</a>. Na delu se vidi u zadatku <a href="../problems/leetcode_0045_jump_game_2/index.html#red">Jump Game II</a>.</p></div></section>
+<section><h3>Kako radi iznutra</h3><div><p>Elementi su u jednom komadu memorije, ali početak ne mora da bude na mestu 0. Pamti se gde je prvi element i koliko ih ima. Kad se skine prvi, ništa se ne pomera, samo se početak pomeri za jedan. Kad se dođe do kraja memorije, sledeći element ide na njen početak, gde se u međuvremenu oslobodilo mesto:</p>
+<div class="strip"><div class="step"><span>tri u redu              </span><div class="cells"><span class="c active"><b>A</b><small>prvi</small></span><span class="c "><b>B</b></span><span class="c "><b>C</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>skinuti A i B           </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>C</b><small>prvi</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>dodati D, E i F         </span><div class="cells"><span class="c "><b>F</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>C</b><small>prvi</small></span><span class="c "><b>D</b></span><span class="c "><b>E</b></span></div></div></div>
+<p>Takav raspored se zove kružni niz. Kad ponestane mesta, zauzme se veći komad i sve se prepiše, kao i kod <code>Vec</code>. Zato je dodavanje O(1) u proseku.</p></div></section>
+<section><h3>Pristup po mestu</h3><div><p>Za razliku od povezane liste, svaki element se čita direktno, u O(1). Mesta se broje od prednjeg kraja, ma gde on bio u memoriji:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> window: <span class="t-ty">VecDeque</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">4</span>).collect();
+window.pop_front();
+window.push_back(<span class="t-num">5</span>);
+
+assert_eq!(window[<span class="t-num">0</span>], <span class="t-num">2</span>);
+assert_eq!(window, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);
+assert_eq!(window.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">14</span>);</pre>
+<p>Ovo je koristan oblik za <a href="klizni-prozor.html">klizni prozor</a>, kad treba pamtiti poslednjih k elemenata.</p></div></section>
+<section><h3>Kada šta izabrati</h3><div><ul><li><b>Samo jedan kraj</b> je potreban, kao kod <a href="stek.html">steka</a>: <code>Vec</code>. Jednostavniji je i malo brži.</li><li><b>Dodaje se na kraj, uzima sa početka:</b> <code>VecDeque</code>.</li><li><b>Uzima se uvek najmanji ili najveći</b>, bez obzira na redosled dolaska: <a href="binaryheap.html">BinaryHeap</a>.</li><li><b>Sve se doda, pa se tek onda čita redom:</b> <code>Vec</code> i jedan indeks koji se pomera. Pročitani elementi ostaju u memoriji, ali je kod najbrži.</li></ul>
+<p><code>std</code> ima i <code>LinkedList</code>, ali ona skoro nikad nije bolji izbor: svaki čvor je posebno zauzeta memorija.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Nije isečak.</b> Pošto sadržaj može da bude prelomljen, <code>VecDeque</code> ne može da se da funkciji koja traži <code>&amp;[T]</code>. Metoda <code>make_contiguous()</code> ga složi u jedan komad i vrati isečak, uz pomeranje elemenata.</li><li><b><code>remove(i)</code> iz sredine</b> pomera elemente do bližeg kraja, pa je O(n).</li><li><b>Pomešani krajevi.</b> <code>push_back</code> i <code>pop_back</code> zajedno daju stek. Program i tada radi, samo drugim redom, pa se greška teško primeti.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0045_jump_game_2/index.html">45. Jump Game II</a>: Stigni do poslednjeg mesta u nizu sa najmanje skokova.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0116_next_right_pointers/index.html">116. Populating Next Right Pointers in Each Node</a>: U savršenom binarnom stablu upiši svakom čvoru vezu ka desnom susedu na istom nivou.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0132_palindrome_partitioning_2/index.html">132. Palindrome Partitioning II</a>: Najmanji broj rezova tako da je svaki deo teksta palindrom.</li><li><a href="../problems/leetcode_0133_clone_graph/index.html">133. Clone Graph</a>: Napravi duboku kopiju povezanog neusmerenog grafa.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":21,"of":21,"prev":{"name":"Vec","href":"vec.html"}}]);</script>
+</body>
+</html>

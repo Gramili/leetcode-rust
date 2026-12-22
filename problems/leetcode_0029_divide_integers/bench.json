@@ -1,0 +1,24 @@
+{
+  "random": [
+    {"n": 10, "repeated_subtraction": 11.2, "doubling": 10.9, "recursive": 15.4, "bit_by_bit": 13.7},
+    {"n": 100, "repeated_subtraction": 38.8, "doubling": 20.5, "recursive": 30.2, "bit_by_bit": 19.6},
+    {"n": 1000, "repeated_subtraction": 239.3, "doubling": 34.1, "recursive": 45.8, "bit_by_bit": 27.6},
+    {"n": 10000, "repeated_subtraction": 2250.1, "doubling": 49.3, "recursive": 57.6, "bit_by_bit": 34.0},
+    {"n": 100000, "repeated_subtraction": 20334.1, "doubling": 67.0, "recursive": 88.5, "bit_by_bit": 40.1},
+    {"n": 1000000, "repeated_subtraction": null, "doubling": 93.4, "recursive": 104.4, "bit_by_bit": 47.4},
+    {"n": 10000000, "repeated_subtraction": null, "doubling": 119.6, "recursive": 118.5, "bit_by_bit": 54.0},
+    {"n": 100000000, "repeated_subtraction": null, "doubling": 148.3, "recursive": 133.2, "bit_by_bit": 60.0},
+    {"n": 1000000000, "repeated_subtraction": null, "doubling": 179.6, "recursive": 147.9, "bit_by_bit": 65.1}
+  ],
+  "ones": [
+    {"n": 10, "repeated_subtraction": 6.3, "doubling": 8.3, "recursive": 10.9, "bit_by_bit": 13.9},
+    {"n": 100, "repeated_subtraction": 35.0, "doubling": 16.2, "recursive": 18.3, "bit_by_bit": 18.7},
+    {"n": 1000, "repeated_subtraction": 170.6, "doubling": 28.0, "recursive": 25.4, "bit_by_bit": 25.2},
+    {"n": 10000, "repeated_subtraction": 2475.0, "doubling": 49.7, "recursive": 35.7, "bit_by_bit": 33.1},
+    {"n": 100000, "repeated_subtraction": 17843.8, "doubling": 72.4, "recursive": 51.2, "bit_by_bit": 38.4},
+    {"n": 1000000, "repeated_subtraction": null, "doubling": 100.0, "recursive": 62.4, "bit_by_bit": 45.2},
+    {"n": 10000000, "repeated_subtraction": null, "doubling": 144.3, "recursive": 72.8, "bit_by_bit": 53.2},
+    {"n": 100000000, "repeated_subtraction": null, "doubling": 195.5, "recursive": 80.6, "bit_by_bit": 58.9},
+    {"n": 1000000000, "repeated_subtraction": null, "doubling": 236.9, "recursive": 89.8, "bit_by_bit": 64.2}
+  ]
+}

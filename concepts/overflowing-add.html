@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>overflowing_add</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">overflowing_add</h1><p>Sabira i usput kaže da li je zbir izašao iz opsega tipa. Tako se prenosi između mašinskih reči.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.overflowing_add" target="_blank" rel="noopener">u64::overflowing_add ↗</a><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.checked_add" target="_blank" rel="noopener">u64::checked_add ↗</a><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.wrapping_add" target="_blank" rel="noopener">u64::wrapping_add ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Kad zbir ne staje u tip, višak se odseče, a ostatak kreće ispočetka, od nule. <code>overflowing_add</code> vraća oba podatka: odsečen zbir i <code>bool</code> koji kaže da li se to desilo.</p>
+<pre>assert_eq!(200_u8.overflowing_add(<span class="t-num">50</span>), (<span class="t-num">250</span>, <span class="t-kw">false</span>));
+assert_eq!(200_u8.overflowing_add(<span class="t-num">100</span>), (<span class="t-num">44</span>, <span class="t-kw">true</span>)); <span class="t-com">// 300 - 256</span>
+assert_eq!(255_u8.overflowing_add(<span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-kw">true</span>));</pre>
+<p>Iz para se uvek može dobiti pravi zbir: 44 + 256 = 300. Kod tipova bez znaka drugi podatak je zato tačno ono što se na papiru zove <b>prenos</b>.</p></div></section>
+<section><h3>Sabiranje brojeva dužih od 64 bita</h3><div><p>Dugačak broj se čuva kao niz <code>u64</code>, najniži deo prvi. Svaki deo je jedna „cifra“ u osnovi 2⁶⁴, a prelivanje je prenos u sledeću:</p>
+<pre><span class="t-kw">fn</span> add(a: &amp;[<span class="t-ty">u64</span>; <span class="t-num">2</span>], b: &amp;[<span class="t-ty">u64</span>; <span class="t-num">2</span>]) -&gt; ([<span class="t-ty">u64</span>; <span class="t-num">2</span>], <span class="t-ty">bool</span>) {
+    <span class="t-kw">let</span> (low, carry) = a[<span class="t-num">0</span>].overflowing_add(b[<span class="t-num">0</span>]);
+    <span class="t-com">// Na viši deo se dodaje i prenos, pa su moguća dva prelivanja.</span>
+    <span class="t-kw">let</span> (high, first) = a[<span class="t-num">1</span>].overflowing_add(b[<span class="t-num">1</span>]);
+    <span class="t-kw">let</span> (high, second) = high.overflowing_add(<span class="t-ty">u64</span>::from(carry));
+    ([low, high], first || second)
+}
+
+<span class="t-com">// (2⁶⁴ - 1) + 1 = 2⁶⁴</span>
+assert_eq!(add(&amp;[<span class="t-ty">u64</span>::<span class="t-ty">MAX</span>, <span class="t-num">0</span>], &amp;[<span class="t-num">1</span>, <span class="t-num">0</span>]), ([<span class="t-num">0</span>, <span class="t-num">1</span>], <span class="t-kw">false</span>));
+assert_eq!(add(&amp;[<span class="t-ty">u64</span>::<span class="t-ty">MAX</span>, <span class="t-ty">u64</span>::<span class="t-ty">MAX</span>], &amp;[<span class="t-num">1</span>, <span class="t-num">0</span>]), ([<span class="t-num">0</span>, <span class="t-num">0</span>], <span class="t-kw">true</span>));</pre>
+<p>Oba prelivanja odjednom ne mogu da se dese: posle prvog je zbir najviše 2⁶⁴ − 2, pa još jedna jedinica staje.</p></div></section>
+<section><h3>Primer iz zadatka</h3><div><p>U zadatku <a href="../problems/leetcode_0067_add_binary/index.html#blokovi">Add Binary</a> u jedan <code>u64</code> staje osam cifara. Prenos iz najviše od njih nema kud, i javlja se baš kao prelivanje:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">FILL</span>: <span class="t-ty">u64</span> = 0xFEFE_FEFE_FEFE_FEFE;
+<span class="t-kw">let</span> (left, right) = (0x0101_0101_0101_0101_u64, <span class="t-num">1</span>);
+<span class="t-kw">let</span> (sum, overflow) = left.overflowing_add(right + <span class="t-ty">FILL</span>);
+assert_eq!(sum &amp; 0x0101_0101_0101_0101, <span class="t-num">0</span>); <span class="t-com">// osam nula</span>
+assert!(overflow); <span class="t-com">// i jedan prenos: 11111111 + 1</span></pre>
+<p>Zašto se dodaje <code>FILL</code>, piše na stranici <a href="sabiranje-po-blokovima.html">Sabiranje po blokovima</a>.</p></div></section>
+<section><h3>Četiri načina da se sabere</h3><div><p>Običan <code>+</code> u probnoj verziji programa prekida rad kad se zbir prelije, a u brzoj (<code>--release</code>) tiho odseče višak. Kad je prelivanje moguće, bolje je izričito reći šta treba da se desi:</p>
+<div class="scroll"><table><thead><tr><th>metoda</th><th>200 + 100 u <code>u8</code></th><th>kad je prava</th></tr></thead><tbody><tr><td><code>checked_add</code></td><td><code>None</code></td><td>prelivanje je greška i treba je obraditi</td></tr><tr><td><code>saturating_add</code></td><td>255</td><td>dovoljno je stati na granici</td></tr><tr><td><code>wrapping_add</code></td><td>44</td><td>računa se ukrug, na primer za heš</td></tr><tr><td><code>overflowing_add</code></td><td><code>(44, true)</code></td><td>potreban je i ostatak i podatak o prenosu</td></tr></tbody></table></div>
+<pre>assert_eq!(200_u8.checked_add(<span class="t-num">100</span>), <span class="t-ty">None</span>);
+assert_eq!(200_u8.saturating_add(<span class="t-num">100</span>), <span class="t-num">255</span>);
+assert_eq!(200_u8.wrapping_add(<span class="t-num">100</span>), <span class="t-num">44</span>);
+assert_eq!(200_u8.overflowing_add(<span class="t-num">100</span>), (<span class="t-num">44</span>, <span class="t-kw">true</span>));</pre>
+<p>Za množenje postoje iste četiri varijante. Vidi <a href="checked-mul.html">checked_mul</a> i <a href="saturating-mul.html">saturating_mul</a>.</p></div></section>
+<section><h3>Oduzimanje</h3><div><p><code>overflowing_sub</code> radi isto u drugom smeru. Podatak tada znači <b>pozajmicu</b> od sledećeg mesta:</p>
+<pre>assert_eq!(3_u8.overflowing_sub(<span class="t-num">5</span>), (<span class="t-num">254</span>, <span class="t-kw">true</span>)); <span class="t-com">// 3 + 256 - 5</span></pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tipovi sa znakom.</b> Kod <code>i32</code> se prelivanje dešava na 2³¹, i rezultat skoči na negativan broj. Podatak i dalje kaže da se prelilo, ali to nije prenos kao na papiru:</li></ul>
+<pre>assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>.overflowing_add(<span class="t-num">1</span>), (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-kw">true</span>));</pre>
+<ul><li><b>Tri sabirka.</b> Zbir i prenos traže dva sabiranja, pa mogu da se preliju na dva mesta. Ili se proveravaju oba, kao u primeru sa dve reči, ili se dokaže da jedno od njih uvek staje.</li><li><b>Zaboravljen drugi podatak.</b> Ako se <code>bool</code> ne koristi, jasnije je napisati <code>wrapping_add</code>.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Procesor pri svakom sabiranju ionako zabeleži da li se prelilo. Metoda samo pročita tu belešku, pa je cena praktično ista kao za običan plus.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="saturating-mul.html">saturating_mul</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":67,"of":117,"prev":{"name":"Ordering","href":"ordering.html"},"next":{"name":"parse","href":"parse.html"}}]);</script>
+</body>
+</html>

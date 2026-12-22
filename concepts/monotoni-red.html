@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monotonic queue</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Monotonic queue</h1><p><b>Monotoni red.</b> Red u kom vrednosti stalno opadaju, pa je najveća uvek na čelu. Pre dodavanja novog skinu se sa kraja svi koji nisu veći od njega.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Nešto se stalno dodaje na jedan kraj i odlazi sa drugog, a u svakom trenutku treba najveće od onoga što je unutra. Najveće opterećenje u poslednjih pet minuta, najviša cena u poslednjih 30 dana.</p>
+<p>Zbir bi bilo lako održavati: dodaj ko uđe, oduzmi ko izađe. Kod najvećeg to ne radi, jer kad izađe baš on, iz njega se ne vidi ko je bio drugi.</p></div></section>
+<section><h3>Ideja</h3><div><p>Uzmi dva broja iz prozora, stariji i noviji, i neka noviji nije manji. Stariji će izaći ranije. Dok ne izađe, tu je i noviji, koji je bar toliko veliki. Stariji dakle <b>više nikad ne može da bude potreban</b>, i može se zaboraviti čim noviji stigne.</p>
+<p>Zato pre dodavanja novog broja skini sa kraja sve koji nisu veći od njega. Oni koji ostanu strogo opadaju od čela ka kraju. Najveći je uvek na čelu.</p>
+<p>Prozor od četiri broja, kroz niz 6 3 5 2 1 4:</p>
+<div class="strip"><div class="step"><span>stiže 6                         </span><div class="cells"><span class="c found"><b>6</b></span></div></div><div class="step"><span>stiže 3, manji je, staje iza    </span><div class="cells"><span class="c found"><b>6</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>stiže 5, skida 3                </span><div class="cells"><span class="c found"><b>6</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>stiže 2                         </span><div class="cells"><span class="c found"><b>6</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>6 izlazi iz prozora, stiže 1    </span><div class="cells"><span class="c found"><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>stiže 4, skida 1 pa 2           </span><div class="cells"><span class="c found"><b>5</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Niko se ne skida iz sredine. Sa čela odlaze oni kojima je isteklo vreme, a sa kraja oni koje je noviji nadmašio. Zato treba struktura sa dva kraja, <a href="vecdeque.html">VecDeque</a>.</p></div></section>
+<section><h3>Kod</h3><div><p>U redu su <b>mesta</b>, a ne vrednosti. Vrednost se iz mesta pročita, a samo iz mesta se vidi da li je broj još u prozoru.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">fn</span> window_max(nums: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> queue: <span class="t-ty">VecDeque</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">VecDeque</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> nums.iter().enumerate() {
+        <span class="t-com">// Kome je isteklo vreme, stoji na čelu.</span>
+        <span class="t-kw">if</span> queue.front().is_some_and(|&amp;at| at + k == i) {
+            queue.pop_front();
+        }
+        <span class="t-com">// Koga je novi nadmašio, stoji na kraju.</span>
+        <span class="t-kw">while</span> queue.back().is_some_and(|&amp;at| nums[at] &lt;= x) {
+            queue.pop_back();
+        }
+        queue.push_back(i);
+        <span class="t-kw">if</span> i + <span class="t-num">1</span> &gt;= k {
+            result.push(nums[queue[<span class="t-num">0</span>]]);
+        }
+    }
+    result
+}
+
+assert_eq!(window_max(&amp;[<span class="t-num">6</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">4</span>], <span class="t-num">4</span>), [<span class="t-num">6</span>, <span class="t-num">5</span>, <span class="t-num">5</span>]);
+assert_eq!(window_max(&amp;[<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">7</span>], <span class="t-num">1</span>), [<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">7</span>]);
+assert_eq!(window_max(&amp;[<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">7</span>], <span class="t-num">3</span>), [<span class="t-num">9</span>]);</pre>
+<p>Korak po korak, sa stubovima, isto se vidi u zadatku <a href="../problems/leetcode_0239_sliding_window_maximum/index.html#monotoni">Sliding Window Maximum</a>. Zašto stariji i manji ispada, tamo je nacrtano u sceni <a href="../problems/leetcode_0239_sliding_window_maximum/index.html#zadatak">Zadatak</a>.</p>
+<p>Za <b>najmanji</b> se samo okrene poređenje: skidaju se oni koji nisu manji od novog, i vrednosti u redu rastu.</p></div></section>
+<section><h3>Zašto je O(n)</h3><div><p>Jedan broj može da skine mnogo njih odjednom, ali svaki uđe jednom i izađe najviše jednom. Za n brojeva to je najviše 2n promena reda, bez obzira na širinu prozora.</p>
+<p>Memorija je najviše k, kad brojevi opadaju. Kod nasumičnih brojeva je mnogo manja. Broj je u redu samo ako je veći od svih koji su stigli posle njega, a to se za m-ti od kraja desi sa verovatnoćom oko 1/m. Zbir tih verovatnoća je oko ln k: za prozor od milion brojeva, oko 14 mesta.</p></div></section>
+<section><h3>Prozor po vremenu</h3><div><p>Red ne zahteva da prozor ima uvek isti broj elemenata. Dovoljno je da onaj ko je pre ušao pre i izađe. Zato isti postupak radi kad merenja stižu u nejednakim razmacima, a prozor je „poslednjih pet minuta“. Samo se umesto mesta čuva vreme, a sa čela se skida <code>while</code>, jer odjednom može da istekne više njih:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-com">/// Najveća vrednost posle svakog merenja, u prozoru od `span` sekundi.</span>
+<span class="t-kw">fn</span> recent_max(samples: &amp;[(<span class="t-ty">u64</span>, <span class="t-ty">i32</span>)], span: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> queue: <span class="t-ty">VecDeque</span>&lt;(<span class="t-ty">u64</span>, <span class="t-ty">i32</span>)&gt; = <span class="t-ty">VecDeque</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;(now, x) <span class="t-kw">in</span> samples {
+        <span class="t-kw">while</span> queue.back().is_some_and(|&amp;(_, old)| old &lt;= x) {
+            queue.pop_back();
+        }
+        queue.push_back((now, x));
+        <span class="t-kw">while</span> queue.front().is_some_and(|&amp;(at, _)| at + span &lt; now) {
+            queue.pop_front();
+        }
+        result.push(queue[<span class="t-num">0</span>].<span class="t-num">1</span>);
+    }
+    result
+}
+
+<span class="t-com">// Posle 200 sekundi tišine istekla su oba ranija merenja.</span>
+<span class="t-kw">let</span> samples = [(<span class="t-num">0</span>, <span class="t-num">90</span>), (<span class="t-num">10</span>, <span class="t-num">40</span>), (<span class="t-num">210</span>, <span class="t-num">30</span>), (<span class="t-num">220</span>, <span class="t-num">50</span>)];
+assert_eq!(recent_max(&amp;samples, <span class="t-num">100</span>), [<span class="t-num">90</span>, <span class="t-num">90</span>, <span class="t-num">30</span>, <span class="t-num">50</span>]);</pre></div></section>
+<section><h3>Kad prozor nije zadat</h3><div><p>Red pomaže i kad se dužina tek traži. Primer: najkraći neprekidan deo čiji je zbir bar <code>target</code>, a u nizu ima i negativnih brojeva. Običan <a href="klizni-prozor.html">klizni prozor</a> tada nije tačan, jer zbir skidanjem broja može da poraste.</p>
+<p>Zbir dela je razlika dva <a href="prefiksni-zbirovi.html">prefiksna zbira</a>, kasnijeg i ranijeg. Za svaki kasniji traži se što bliži raniji koji je dovoljno mali. Zapažanje je isto kao gore: raniji zbir koji nije manji od nekog novijeg nikad nije bolji izbor, jer je dalje, a ne daje veću razliku. Zato u redu ostaju samo rastući zbirovi.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">fn</span> shortest_at_least(nums: &amp;[<span class="t-ty">i64</span>], target: <span class="t-ty">i64</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sums = vec![<span class="t-num">0</span>];
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> nums {
+        sums.push(sums[sums.len() - <span class="t-num">1</span>] + x);
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> starts: <span class="t-ty">VecDeque</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">VecDeque</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">None</span>;
+    <span class="t-kw">for</span> end <span class="t-kw">in</span> <span class="t-num">0</span>..sums.len() {
+        <span class="t-com">// Sa čela: od ovog početka se stiglo do cilja, a kasniji krajevi</span>
+        <span class="t-com">// bi dali samo duži deo.</span>
+        <span class="t-kw">while</span> starts.front().is_some_and(|&amp;s| sums[end] - sums[s] &gt;= target) {
+            <span class="t-kw">let</span> length = end - starts.pop_front().unwrap();
+            best = <span class="t-ty">Some</span>(best.map_or(length, |b| b.min(length)));
+        }
+        <span class="t-com">// Sa kraja: raniji početak sa zbirom koji nije manji.</span>
+        <span class="t-kw">while</span> starts.back().is_some_and(|&amp;s| sums[s] &gt;= sums[end]) {
+            starts.pop_back();
+        }
+        starts.push_back(end);
+    }
+    best
+}
+
+assert_eq!(shortest_at_least(&amp;[<span class="t-num">3</span>, -<span class="t-num">2</span>, <span class="t-num">5</span>], <span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(shortest_at_least(&amp;[<span class="t-num">2</span>, -<span class="t-num">1</span>, <span class="t-num">2</span>], <span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(shortest_at_least(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>], <span class="t-num">4</span>), <span class="t-ty">None</span>);</pre>
+<p>Kad su svi brojevi pozitivni, red nije potreban i dovoljan je prozor iz zadatka <a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html#prozor">Minimum Size Subarray Sum</a>.</p></div></section>
+<section><h3>Red ili stek</h3><div><p><a href="monotoni-stek.html">Monotoni stek</a> radi isto na jednom kraju: novi skida one koje je nadmašio. Razlika je u pitanju koje se postavlja.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Monotoni stek</th><th>Monotoni red</th></tr></thead><tbody><tr><td>Pitanje</td><td>ko je prvi veći od mene</td><td>ko je najveći u prozoru</td></tr><tr><td>Odgovor se čita</td><td>u trenutku skidanja sa kraja</td><td>sa čela, u svakom koraku</td></tr><tr><td>Stari elementi</td><td>ne odlaze sami</td><td>odlaze sa čela kad im istekne vreme</td></tr></tbody></table></div></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ceo niz je poznat i prozor ima stalan broj elemenata.</b> Red je tačan i O(n), ali nije najbrži. Kod nasumičnih brojeva procesor ne može da pogodi koliko će ih biti skinuto. Kod podele na <a href="../problems/leetcode_0239_sliding_window_maximum/index.html#blokovi">blokove</a> broj koraka ne zavisi od brojeva, i ona je u merenju višestruko brža.</li><li><b>Elementi ne odlaze redom kojim su došli.</b> Zgrade, sastanci i poslovi traju različito, pa noviji može da ode pre starijeg i zaključak iz ideje više ne važi. Tada služi <a href="../problems/leetcode_0218_the_skyline_problem/index.html#gomila">gomila sa lenjim brisanjem</a>.</li><li><b>Opsezi su proizvoljni</b>, napred i nazad, a ne prozor koji ide samo napred. Za to treba tabela ili stablo nad opsezima.</li><li><b>Prozor je vrlo kratak.</b> Za nekoliko brojeva je dovoljno pregledati ih sve.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Čuvanje samih vrednosti.</b> Pri izlasku se tada proverava „da li je na čelu broj koji izlazi“. Uz skidanje jednakih to ne radi: od dve iste vrednosti je ostala novija, a izbaci se kad izađe starija.</li><li><b><code>&lt;=</code> ili <code>&lt;</code> pri skidanju.</b> Uz mesta su oba tačna. Sa <code>&lt;</code> jednaki ostaju, pa niz istih brojeva napuni red do k. Sa <code>&lt;=</code> je na čelu uvek najnoviji od jednakih. To je važno ako se prijavljuje i <b>kada</b> je najveći izmeren.</li><li><b>Čitanje posle tišine.</b> Kad merenja stanu, niko ne skida zastarele sa čela. Pre čitanja najvećeg ih treba skinuti prema trenutnom vremenu, a ne prema poslednjem merenju.</li><li><b>Merenje koje zakasni.</b> Red se oslanja na to da vremena stižu po redu. Zakasnelo se ne sme samo dodati na kraj.</li><li><b>NaN.</b> Svako poređenje sa njim je netačno. Nikoga ne skida i njega niko ne skida, pa može da zakloni sve ispred sebe. Preskoči ga pre dodavanja.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="lenjo-brisanje.html">Lazy deletion</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":81,"of":145,"prev":{"name":"Minimum remaining values","href":"najmanje-mogucnosti-prvo.html"},"next":{"name":"Monotonic stack","href":"monotoni-stek.html"}}]);</script>
+</body>
+</html>

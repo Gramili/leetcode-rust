@@ -1,0 +1,35 @@
+{
+  "none": [
+    {"n": 3, "brute_force": 28.1, "hash_set": 113.6, "equal_lengths": 34.5, "switch_lists": 36.8, "floyd_cycle": 35.4},
+    {"n": 10, "brute_force": 235.2, "hash_set": 553.7, "equal_lengths": 114.6, "switch_lists": 105.8, "floyd_cycle": 112.3},
+    {"n": 30, "brute_force": 1802.5, "hash_set": 2012.1, "equal_lengths": 344.5, "switch_lists": 296.9, "floyd_cycle": 332.6},
+    {"n": 100, "brute_force": 19388.7, "hash_set": 5244.8, "equal_lengths": 1109.2, "switch_lists": 938.0, "floyd_cycle": 1068.3},
+    {"n": 300, "brute_force": 168314.5, "hash_set": 17409.7, "equal_lengths": 3288.0, "switch_lists": 2719.8, "floyd_cycle": 3178.0},
+    {"n": 1000, "brute_force": 1852878.9, "hash_set": 61911.3, "equal_lengths": 10971.8, "switch_lists": 8984.6, "floyd_cycle": 10535.0},
+    {"n": 3000, "brute_force": 16659408.1, "hash_set": 160028.6, "equal_lengths": 33505.0, "switch_lists": 27180.1, "floyd_cycle": 31733.7},
+    {"n": 10000, "brute_force": null, "hash_set": 627602.0, "equal_lengths": 115653.5, "switch_lists": 94319.9, "floyd_cycle": 113216.9},
+    {"n": 30000, "brute_force": null, "hash_set": 2258871.5, "equal_lengths": 348700.7, "switch_lists": 285641.6, "floyd_cycle": 341344.3}
+  ],
+  "random": [
+    {"n": 3, "brute_force": 43.4, "hash_set": 145.9, "equal_lengths": 48.6, "switch_lists": 45.4, "floyd_cycle": 70.4},
+    {"n": 10, "brute_force": 224.3, "hash_set": 593.5, "equal_lengths": 125.9, "switch_lists": 115.2, "floyd_cycle": 185.4},
+    {"n": 30, "brute_force": 1633.5, "hash_set": 2153.1, "equal_lengths": 358.9, "switch_lists": 303.3, "floyd_cycle": 532.3},
+    {"n": 100, "brute_force": 16443.0, "hash_set": 5224.6, "equal_lengths": 1103.7, "switch_lists": 929.8, "floyd_cycle": 1728.7},
+    {"n": 300, "brute_force": 143387.6, "hash_set": 17405.8, "equal_lengths": 3256.8, "switch_lists": 2729.4, "floyd_cycle": 5111.8},
+    {"n": 1000, "brute_force": 1623764.0, "hash_set": 62362.7, "equal_lengths": 10969.2, "switch_lists": 9073.7, "floyd_cycle": 17114.4},
+    {"n": 3000, "brute_force": 14741599.9, "hash_set": 160881.6, "equal_lengths": 33673.0, "switch_lists": 27440.1, "floyd_cycle": 52121.7},
+    {"n": 10000, "brute_force": null, "hash_set": 620090.4, "equal_lengths": 118571.1, "switch_lists": 95920.7, "floyd_cycle": 185553.4},
+    {"n": 30000, "brute_force": null, "hash_set": 2284781.0, "equal_lengths": 367829.8, "switch_lists": 292386.2, "floyd_cycle": 583026.6}
+  ],
+  "last": [
+    {"n": 3, "brute_force": 38.9, "hash_set": 127.6, "equal_lengths": 36.9, "switch_lists": 38.5, "floyd_cycle": 53.6},
+    {"n": 10, "brute_force": 272.3, "hash_set": 566.8, "equal_lengths": 116.6, "switch_lists": 108.3, "floyd_cycle": 208.4},
+    {"n": 30, "brute_force": 1915.5, "hash_set": 1913.4, "equal_lengths": 348.8, "switch_lists": 297.6, "floyd_cycle": 589.7},
+    {"n": 100, "brute_force": 20625.5, "hash_set": 5559.4, "equal_lengths": 1109.7, "switch_lists": 930.2, "floyd_cycle": 1899.0},
+    {"n": 300, "brute_force": 170503.5, "hash_set": 16908.8, "equal_lengths": 3337.6, "switch_lists": 2720.3, "floyd_cycle": 5630.1},
+    {"n": 1000, "brute_force": 1856600.2, "hash_set": 61846.4, "equal_lengths": 11069.3, "switch_lists": 9047.3, "floyd_cycle": 18744.1},
+    {"n": 3000, "brute_force": 16675440.9, "hash_set": 161088.5, "equal_lengths": 33291.0, "switch_lists": 27402.6, "floyd_cycle": 56467.1},
+    {"n": 10000, "brute_force": null, "hash_set": 626818.2, "equal_lengths": 116716.6, "switch_lists": 94531.0, "floyd_cycle": 204970.9},
+    {"n": 30000, "brute_force": null, "hash_set": 2258662.0, "equal_lengths": 352669.5, "switch_lists": 286774.4, "floyd_cycle": 617895.7}
+  ]
+}

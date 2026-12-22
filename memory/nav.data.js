@@ -1,0 +1,106 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_NAV = {
+ "title": "Memory",
+ "items": [
+  {
+   "title": "Closures",
+   "group": "Ownership",
+   "page": "closures/index.html"
+  },
+  {
+   "title": "Drop order",
+   "group": "Ownership",
+   "page": "drop_order/index.html"
+  },
+  {
+   "title": "for loop: v, &v and &mut v",
+   "group": "Ownership",
+   "page": "for_loop/index.html"
+  },
+  {
+   "title": "Move, clone and copy",
+   "group": "Ownership",
+   "page": "moves/index.html"
+  },
+  {
+   "title": "Lifetimes",
+   "group": "Borrowing",
+   "page": "lifetimes/index.html"
+  },
+  {
+   "title": "RefCell at runtime",
+   "group": "Borrowing",
+   "page": "refcell_runtime/index.html"
+  },
+  {
+   "title": "Shared and exclusive borrows",
+   "group": "Borrowing",
+   "page": "borrowing/index.html"
+  },
+  {
+   "title": "Recursion and stack overflow",
+   "group": "Stack",
+   "page": "recursion/index.html"
+  },
+  {
+   "title": "String, &str and bytes",
+   "group": "Heap",
+   "page": "string_slices/index.html"
+  },
+  {
+   "title": "Vec growth and reallocation",
+   "group": "Heap",
+   "page": "vec_growth/index.html"
+  },
+  {
+   "title": "Vec of Strings",
+   "group": "Heap",
+   "page": "vec_of_strings/index.html"
+  },
+  {
+   "title": "Box and linked nodes",
+   "group": "Smart pointers",
+   "page": "box_list/index.html"
+  },
+  {
+   "title": "Box<dyn Trait>",
+   "group": "Smart pointers",
+   "page": "trait_objects/index.html"
+  },
+  {
+   "title": "Rc, cycles and Weak",
+   "group": "Smart pointers",
+   "page": "rc_counts/index.html"
+  },
+  {
+   "title": "Static memory",
+   "group": "Static",
+   "page": "static_memory/index.html"
+  },
+  {
+   "title": "Option and enum size",
+   "group": "Layout",
+   "page": "enum_size/index.html"
+  },
+  {
+   "title": "Struct layout and padding",
+   "group": "Layout",
+   "page": "struct_layout/index.html"
+  },
+  {
+   "title": "Shared state between threads",
+   "group": "Concurrency",
+   "page": "shared_state/index.html"
+  },
+  {
+   "title": "Thread functions",
+   "group": "Concurrency",
+   "page": "thread_functions/index.html"
+  },
+  {
+   "title": "Threads and Arc",
+   "group": "Concurrency",
+   "page": "threads/index.html"
+  }
+ ]
+};

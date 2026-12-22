@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiral traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Spiral traversal</h1><p><b>Obilazak po spirali.</b> Prođi kroz tabelu prsten po prsten, od spoljne ivice ka sredini, bez oznaka o tome gde si bio.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Kreće se iz gornjeg levog ugla: desno dok ima mesta, pa dole, levo i gore. Kad se krug zatvori, isto se ponovi za jedno polje dublje.</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c active"><b>10</b></span><span class="c compare"><b>11</b></span><span class="c compare"><b>12</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c active"><b>9</b></span><span class="c active"><b>8</b></span><span class="c active"><b>7</b></span><span class="c active"><b>6</b></span></div></div></div>
+<p>Označen je spoljni prsten. Unutrašnji su ovde samo dva polja u jednom redu, i baš takav kraj pravi najviše grešaka.</p></div></section>
+<section><h3>Glavna činjenica</h3><div><p><b>Neobiđeni deo je uvek pravougaonik.</b> Svaki pravi deo spirale uzme mu celu jednu stranicu, dakle jedan red ili jednu kolonu, a ono što ostane je opet pravougaonik.</p>
+<p>Iz toga sledi da oznake po poljima nisu potrebne. Pravougaonik opisuju četiri broja, ili samo širina i visina ako se mesto pamti posebno.</p></div></section>
+<section><h3>Četiri granice</h3><div><p>Svaka stranica se pročita, pa se njena granica odmah pomeri:</p>
+<pre><span class="t-kw">fn</span> spiral(grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-com">// Neobiđeni su redovi top..bottom i kolone left..right.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> top, <span class="t-kw">mut</span> bottom) = (<span class="t-num">0</span>, grid.len());
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> right) = (<span class="t-num">0</span>, grid[<span class="t-num">0</span>].len());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> order = <span class="t-ty">Vec</span>::new();
+
+    <span class="t-kw">while</span> top &lt; bottom &amp;&amp; left &lt; right {
+        order.extend(&amp;grid[top][left..right]);
+        top += <span class="t-num">1</span>;
+
+        right -= <span class="t-num">1</span>;
+        order.extend(grid[top..bottom].iter().map(|row| row[right]));
+
+        <span class="t-kw">if</span> top &lt; bottom {
+            bottom -= <span class="t-num">1</span>;
+            order.extend(grid[bottom][left..right].iter().rev());
+        }
+        <span class="t-kw">if</span> left &lt; right {
+            <span class="t-kw">let</span> side = grid[top..bottom].iter().rev();
+            order.extend(side.map(|row| row[left]));
+            left += <span class="t-num">1</span>;
+        }
+    }
+    order
+}
+
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>], vec![<span class="t-num">10</span>, <span class="t-num">11</span>, <span class="t-num">12</span>, <span class="t-num">5</span>], vec![<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">7</span>, <span class="t-num">6</span>]];
+assert_eq!(spiral(&amp;grid), (<span class="t-num">1</span>..=<span class="t-num">12</span>).collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;());</pre>
+<p>Dve provere u sredini su srce postupka. Kad je ostao samo jedan red, gornji i donji su <b>isti</b> red. Bez prve provere bi se pročitao dvaput, jednom u svakom smeru. Druga provera štiti isto tako jednu kolonu.</p>
+<p>Koraci su nacrtani u zadatku <a href="../problems/leetcode_0054_spiral_matrix/index.html#granice">Spiral Matrix</a>.</p></div></section>
+<section><h3>Dužine pravih delova</h3><div><p>Vodoravni delovi imaju redom n, n − 1, n − 2... polja, a uspravni m − 1, m − 2... Kad se to zna, dovoljno je brojati korake:</p>
+<pre><span class="t-com">/// Dužine pravih delova spirale za tabelu sa rows redova i cols kolona.</span>
+<span class="t-kw">fn</span> runs(rows: <span class="t-ty">usize</span>, cols: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left = [cols, rows - <span class="t-num">1</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> turn <span class="t-kw">in</span> <span class="t-num">0</span>.. {
+        <span class="t-kw">let</span> steps = left[turn % <span class="t-num">2</span>];
+        <span class="t-kw">if</span> steps == <span class="t-num">0</span> {
+            <span class="t-kw">break</span>;
+        }
+        left[turn % <span class="t-num">2</span>] -= <span class="t-num">1</span>;
+        all.push(steps);
+    }
+    all
+}
+
+assert_eq!(runs(<span class="t-num">3</span>, <span class="t-num">5</span>), [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>]);
+assert_eq!(runs(<span class="t-num">4</span>, <span class="t-num">4</span>), [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);
+assert_eq!(runs(<span class="t-num">3</span>, <span class="t-num">5</span>).iter().sum::&lt;<span class="t-ty">usize</span>&gt;(), <span class="t-num">15</span>);</pre>
+<p>Ovde nema posebnog slučaja za jedan red ili kolonu: dužina jednostavno padne na nulu. Vidi <a href="../problems/leetcode_0054_spiral_matrix/index.html#duzine">treće rešenje zadatka 54</a>. Spirala od sredine ka spolja ima iste dužine obrnutim redom, za kvadrat 1, 1, 2, 2, 3, 3...</p></div></section>
+<section><h3>Kvadratna tabela</h3><div><p>Kad su redovi i kolone jednako dugi, gornja i leva granica su uvek jednake, kao i donja i desna. Dovoljna su dva broja, a jedan red ili jedna kolona nikad ne ostanu. Jedini ostatak je srednje polje za neparno n. Tako radi izabrano rešenje za <a href="../problems/leetcode_0059_spiral_matrix_2/index.html#granice">Spiral Matrix II</a>.</p>
+<p>Uglove tada treba podeliti tako da svaki pripadne tačno jednoj stranici. Jedna ispravna podela:</p>
+<div class="scroll"><table><thead><tr><th>Stranica</th><th>Opseg</th><th>Uglovi</th></tr></thead><tbody><tr><td>gornji red</td><td><code>first..=last</code></td><td>oba gornja</td></tr><tr><td>desna kolona</td><td><code>first + 1..=last</code></td><td>donji desni</td></tr><tr><td>donji red</td><td><code>first..last</code>, unazad</td><td>donji levi</td></tr><tr><td>leva kolona</td><td><code>first + 1..last</code>, unazad</td><td>nijedan</td></tr></tbody></table></div></div></section>
+<section><h3>Broj polja bez hodanja</h3><div><p>Za svako polje se može izračunati koje je po redu. Prsten je udaljenost od najbliže ivice. Pre prstena r je u kvadratu n × n potrošeno 4 · r · (n − r) polja:</p>
+<pre><span class="t-kw">fn</span> before_ring(n: <span class="t-ty">usize</span>, ring: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-num">4</span> * ring * (n - ring)
+}
+
+<span class="t-com">// Razlika celog kvadrata i onoga što je ostalo unutra.</span>
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">10</span> {
+    <span class="t-kw">for</span> ring <span class="t-kw">in</span> <span class="t-num">0</span>..=n / <span class="t-num">2</span> {
+        <span class="t-kw">let</span> inner = n - <span class="t-num">2</span> * ring;
+        assert_eq!(before_ring(n, ring), n * n - inner * inner);
+    }
+}</pre>
+<p>Uz to ide i udaljenost po prstenu, što je objašnjeno u <a href="../problems/leetcode_0059_spiral_matrix_2/index.html#formula">trećem rešenju zadatka 59</a>. Takav račun vredi kad je potrebno samo jedno polje velike tabele.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Prepreke ili nepravilan oblik.</b> Ostatak tada nije pravougaonik. Treba hodati i pamtiti obiđena polja, kao u <a href="../problems/leetcode_0054_spiral_matrix/index.html#oznake">drugom rešenju zadatka 54</a>.</li><li><b>Kad redosled nije bitan.</b> Običan prolaz red po red čita memoriju redom i brži je od svake spirale.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Dvaput pročitan poslednji red ili kolona.</b> Najčešća greška. Kvadratne tabele je ne otkriju, pa probaj 1 × n, n × 1 i 3 × 5.</li><li><b>Granica ispod nule.</b> Ako je desna granica poslednja važeća kolona, kod jedne kolone bi pala na −1, a <code>usize</code> to ne može. Opseg čiji kraj <b>ne pripada</b> delu nema taj problem.</li><li><b>Smer.</b> Za suprotan smer kretanja nije dovoljno obrnuti rezultat: to je spirala od sredine. Treba zameniti uloge redova i kolona.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(m · n) vremena, jer se svako polje dodirne jednom. Dodatna memorija je O(1) za granice ili dužine, a O(m · n) ako se pamte oznake.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0054_spiral_matrix/index.html">54. Spiral Matrix</a>: Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.</li><li><a href="../problems/leetcode_0059_spiral_matrix_2/index.html">59. Spiral Matrix II</a>: Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="extend.html">extend</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="transponovanje.html">Matrix transpose</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":122,"of":145,"prev":{"name":"Sorting by concatenation","href":"sortiranje-po-spoju.html"},"next":{"name":"Stable partition","href":"stabilna-podela.html"}}]);</script>
+</body>
+</html>

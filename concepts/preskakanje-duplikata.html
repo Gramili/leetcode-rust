@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skipping duplicates</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Skipping duplicates</h1><p><b>Preskakanje duplikata.</b> Kad su jednake vrednosti u sortiranom nizu jedna do druge, ponovljeno rešenje se izbegava jednim poređenjem sa prethodnim brojem.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Zadatak često traži sve <b>različite</b> kombinacije, a u ulazu se iste vrednosti ponavljaju. Tada se ista kombinacija može sastaviti na više načina, od različitih primeraka istog broja.</p>
+<p>Jedan izlaz je da se nađe sve, pa da se ponovljeno odbaci. Drugi je da se ponovljeno nikad ni ne napravi. Za to je potreban sortiran niz i jedno poređenje na pravom mestu.</p></div></section>
+<section><h3>Osnovni oblik</h3><div><p>U sortiranom nizu jednaki brojevi čine grupu. Iz svake grupe se uzme prvi, a ostali se prepoznaju po tome što su jednaki svom prethodniku:</p>
+<div class="strip"><div class="step"><span>pre    </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>posle  </span><div class="cells"><span class="c found"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>3</b></span></div></div></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">3</span>];
+nums.sort_unstable();
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> different = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+    <span class="t-com">// Prvi element nema prethodnika, zato se prvo proverava i &gt; 0.</span>
+    <span class="t-kw">if</span> i &gt; <span class="t-num">0</span> &amp;&amp; nums[i] == nums[i - <span class="t-num">1</span>] {
+        <span class="t-kw">continue</span>;
+    }
+    different.push(nums[i]);
+}
+assert_eq!(different, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Redosled uslova je bitan. Operator <code>&amp;&amp;</code> ne računa desnu stranu ako je leva netačna, pa se <code>nums[i - 1]</code> nikad ne čita za <code>i = 0</code>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka petlja bira prvi broj kombinacije, a ostatak se traži desno od njega. Pretpostavi da na mestima <code>i - 1</code> i <code>i</code> stoji ista vrednost. Sve što se može sastaviti sa brojem na mestu <code>i</code> i brojevima desno od njega, moglo je i sa onim na mestu <code>i - 1</code>, jer su isti brojevi i njemu desno. Drugi prolaz zato ne može da donese ništa novo.</p>
+<p>Obrnuto ne važi. Prvi u grupi ima jednu mogućnost više: može da se upari sa ostalima <b>iz svoje grupe</b>. Otuda najvažnije pravilo:</p>
+<p><b>Poredi se sa prethodnim, a ne sa sledećim.</b></p>
+<div class="strip"><div class="step"><span>nums[i] == nums[i - 1]</span><div class="cells"><span class="c found"><b>-1</b></span><span class="c dim"><b>-1</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>nums[i] == nums[i + 1]</span><div class="cells"><span class="c dim"><b>-1</b></span><span class="c compare"><b>-1</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>U prvom redu se uzima prvo −1, i ono može da se upari sa drugim, pa se nalazi <code>[-1, -1, 2]</code>. U drugom redu se prvo −1 preskoči, a drugo desno od sebe ima samo 2. Trojka je izgubljena.</p></div></section>
+<section><h3>Isto mesto u kombinaciji, a ne ista vrednost</h3><div><p>Jednake vrednosti smeju da stoje u istoj kombinaciji. Ne sme se samo <b>na istom mestu</b> dvaput probati ista vrednost, dok je sve pre njega nepromenjeno. Zato svaki nivo petlje ima svoju granicu:</p>
+<pre><span class="t-com">/// Različiti parovi vrednosti sa dva različita mesta.</span>
+<span class="t-kw">fn</span> pairs(<span class="t-kw">mut</span> nums: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    nums.sort_unstable();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+        <span class="t-kw">if</span> i &gt; <span class="t-num">0</span> &amp;&amp; nums[i] == nums[i - <span class="t-num">1</span>] {
+            <span class="t-kw">continue</span>;
+        }
+        <span class="t-kw">for</span> j <span class="t-kw">in</span> i + <span class="t-num">1</span>..nums.len() {
+            <span class="t-com">// Granica je početak OVE petlje, dakle i + 1, a ne 0.</span>
+            <span class="t-kw">if</span> j &gt; i + <span class="t-num">1</span> &amp;&amp; nums[j] == nums[j - <span class="t-num">1</span>] {
+                <span class="t-kw">continue</span>;
+            }
+            result.push((nums[i], nums[j]));
+        }
+    }
+    result
+}
+
+assert_eq!(pairs(vec![<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>]), [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>)]);</pre>
+<p>Kad bi u drugoj petlji pisalo <code>j &gt; 0</code>, par (2, 2) bi bio izgubljen: prvi kandidat za drugi broj jednak je broju na mestu <code>i</code>, a to nije ponavljanje, nego drugi primerak. Isti uslov u rekurziji, gde se ponuda prosleđuje kao isečak, crta korak po korak zadatak <a href="../problems/leetcode_0090_subsets_2/index.html#vracanje">Subsets II</a>.</p></div></section>
+<section><h3>Uz dva pokazivača</h3><div><p>Kad poslednja dva broja biraju <a href="dva-pokazivaca.html">dva pokazivača</a>, ponavljanje se preskače posle pogotka:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> l, <span class="t-kw">mut</span> r) = (<span class="t-num">0</span>, nums.len() - <span class="t-num">1</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+
+<span class="t-kw">while</span> l &lt; r {
+    <span class="t-kw">let</span> sum: <span class="t-ty">i32</span> = nums[l] + nums[r];
+    <span class="t-kw">if</span> sum &lt; <span class="t-num">4</span> {
+        l += <span class="t-num">1</span>;
+    } <span class="t-kw">else</span> <span class="t-kw">if</span> sum &gt; <span class="t-num">4</span> {
+        r -= <span class="t-num">1</span>;
+    } <span class="t-kw">else</span> {
+        found.push((nums[l], nums[r]));
+        l += <span class="t-num">1</span>;
+        <span class="t-com">// Isti levi broj bi tražio isti desni, dakle isti par.</span>
+        <span class="t-kw">while</span> l &lt; r &amp;&amp; nums[l] == nums[l - <span class="t-num">1</span>] {
+            l += <span class="t-num">1</span>;
+        }
+    }
+}
+assert_eq!(found, [(<span class="t-num">1</span>, <span class="t-num">3</span>)]);</pre>
+<p>Dovoljno je pomeriti jednu stranu. Posle toga je levi broj veći, pa je uz stari desni zbir prevelik, i desni se pomera po uobičajenom pravilu. Uslov <code>l &lt; r</code> u unutrašnjoj petlji ne sme da se izostavi, jer bi u nizu jednakih brojeva pokazivač izašao van niza.</p>
+<p>Ceo postupak se vidi u zadatku <a href="../problems/leetcode_0015_three_sum/index.html#dva_pokazivaca">15. 3Sum</a>, a sa još jednim nivoom u zadatku <a href="../problems/leetcode_0018_four_sum/index.html#dva_pokazivaca">18. 4Sum</a>.</p></div></section>
+<section><h3>Preskakanje ili skup</h3><div><p>Druga mogućnost je da se sve nađe, a da <a href="hashset.html">HashSet</a> odbaci ponovljeno.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Preskakanje</th><th>Skup rezultata</th></tr></thead><tbody><tr><td>Uslov</td><td>niz mora da bude sortiran</td><td>radi i bez toga</td></tr><tr><td>Dodatna memorija</td><td>nikakva</td><td>čuva rezultat i heš tabelu</td></tr><tr><td>Ponovljen posao</td><td>ne radi se</td><td>radi se, pa se odbacuje</td></tr><tr><td>Opasnost</td><td>lako se preskoči previše</td><td>kombinacija mora da se uredi pre upisa</td></tr></tbody></table></div>
+<p>Kad ponavljanja ima mnogo, razlika je velika. Skup rešava posledicu, a preskakanje uklanja uzrok.</p></div></section>
+<section><h3>Zašto ne izbaciti duplikate unapred</h3><div><p>Metoda <a href="dedup.html">dedup</a> uklanja uzastopne jednake elemente, pa posle sortiranja ostaju samo različiti:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![-<span class="t-num">1</span>, <span class="t-num">2</span>, -<span class="t-num">1</span>, <span class="t-num">0</span>];
+nums.sort_unstable();
+nums.dedup();
+
+assert_eq!(nums, [-<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]);</pre>
+<p>Za kombinacije je to previše. Trojka <code>[-1, -1, 2]</code> je ispravna jer −1 postoji dvaput, a posle <code>dedup</code> postoji samo jednom. Metoda je na mestu kad se svaka vrednost sme upotrebiti najviše jednom, ili kad se broj pojavljivanja čuva posebno.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad se traže indeksi.</b> Iste vrednosti sa različitih mesta tada jesu različita rešenja.</li><li><b>Kad se broje načini.</b> I tada se svaki primerak računa, pa se broj pojavljivanja množi umesto da se preskače.</li><li><b>Kad redosled niza mora da ostane.</b> Bez sortiranja jednaki brojevi nisu jedan do drugog, i poređenje sa prethodnim ne govori ništa.</li><li><b>Kad se traži samo najbolji zbir.</b> Ponovljen zbir ne kvari rezultat, kao u zadatku <a href="../problems/leetcode_0016_three_sum_closest/index.html#dva_pokazivaca">16. 3Sum Closest</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li>Poređenje sa sledećim umesto sa prethodnim.</li><li>Granica <code>j &gt; 0</code> umesto <code>j &gt; i + 1</code> u unutrašnjoj petlji.</li><li>Niz nije sortiran, pa kod radi na nekim primerima, a na drugim ne.</li><li>Preskakanje pre nego što je pogodak upisan.</li></ul>
+<p>Najbolja provera su nizovi sa samo jednom vrednošću, kao <code>[0, 0, 0]</code>. Na njima svaka od ovih grešaka izađe na videlo.</p>
+<p>U zadatku <a href="../problems/leetcode_0040_combination_sum_2/index.html#vracanje">Combination Sum II</a> isto pravilo važi na svakom nivou rekurzije.</p>
+<p>U zadatku <a href="../problems/leetcode_0047_permutations_2/index.html#oznake">Permutations II</a> uslov ima i treći deo: levi jednak broj mora još da bude slobodan.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0015_three_sum/index.html">15. 3Sum</a>: Nađi sve različite trojke brojeva čiji je zbir nula.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="dedup.html">dedup</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":117,"of":145,"prev":{"name":"Simulation","href":"simulacija.html"},"next":{"name":"Sliding window","href":"klizni-prozor.html"}}]);</script>
+</body>
+</html>

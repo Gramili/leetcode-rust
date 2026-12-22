@@ -1,0 +1,23 @@
+{
+  "every_third": [
+    {"n": 10, "value_by_value": 575.7, "one_pass": 391.5, "divide_conquer": 409.6},
+    {"n": 30, "value_by_value": 1567.1, "one_pass": 887.5, "divide_conquer": 1027.3},
+    {"n": 100, "value_by_value": 7670.1, "one_pass": 4709.9, "divide_conquer": 5095.0},
+    {"n": 1000, "value_by_value": 86822.4, "one_pass": 42280.6, "divide_conquer": 46331.2},
+    {"n": 10000, "value_by_value": 1139152.1, "one_pass": 452094.9, "divide_conquer": 499179.5}
+  ],
+  "few_gaps": [
+    {"n": 10, "value_by_value": 160.6, "one_pass": 98.0, "divide_conquer": 110.8},
+    {"n": 30, "value_by_value": 337.5, "one_pass": 113.8, "divide_conquer": 123.5},
+    {"n": 100, "value_by_value": 1144.3, "one_pass": 199.3, "divide_conquer": 145.8},
+    {"n": 1000, "value_by_value": 15776.8, "one_pass": 926.5, "divide_conquer": 178.4},
+    {"n": 10000, "value_by_value": 231916.3, "one_pass": 9557.0, "divide_conquer": 1685.7}
+  ],
+  "wide": [
+    {"n": 10, "value_by_value": 2514.2, "one_pass": 433.9, "divide_conquer": 423.4},
+    {"n": 30, "value_by_value": 8346.8, "one_pass": 957.4, "divide_conquer": 1027.7},
+    {"n": 100, "value_by_value": 36355.1, "one_pass": 3837.9, "divide_conquer": 4321.7},
+    {"n": 1000, "value_by_value": 529581.7, "one_pass": 39160.2, "divide_conquer": 44714.1},
+    {"n": 10000, "value_by_value": 7404374.2, "one_pass": 419176.9, "divide_conquer": 470544.3}
+  ]
+}

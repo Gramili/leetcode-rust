@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>into_values</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">into_values</h1><p>Potroši mapu i preda njene vrednosti u vlasništvo, bez kopiranja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.into_values" target="_blank" rel="noopener">HashMap::into_values ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.into_keys" target="_blank" rel="noopener">HashMap::into_keys ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.BTreeMap.html#method.into_values" target="_blank" rel="noopener">BTreeMap::into_values ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Često <a href="hashmap.html">mapa</a> služi samo usput: dok se nešto skuplja, ključ govori gde pripada. Kad je skupljanje gotovo, ključevi više nisu potrebni. <code>into_values</code> rastavi mapu, ključeve odbaci, a vrednosti preda:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> groups: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">usize</span>, <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"kos"</span>, <span class="t-num">"orao"</span>, <span class="t-num">"lav"</span>] {
+    groups.entry(word.len()).or_default().push(word.to_string());
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> lists: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;&gt; = groups.into_values().collect();
+lists.sort();
+assert_eq!(lists, [vec![<span class="t-num">"kos"</span>, <span class="t-num">"lav"</span>], vec![<span class="t-num">"orao"</span>]]);</pre>
+<p>Sele se samo spiskovi, dakle po tri broja za svaki. Slova reči ostaju gde su bila.</p></div></section>
+<section><h3>Tri načina da se prođe kroz vrednosti</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Daje</th><th>Mapa posle toga</th></tr></thead><tbody><tr><td><code>values()</code></td><td><code>&amp;V</code></td><td>ostaje ista</td></tr><tr><td><code>values_mut()</code></td><td><code>&amp;mut V</code></td><td>ostaje, izmenjena</td></tr><tr><td><code>into_values()</code></td><td><code>V</code></td><td>ne postoji</td></tr></tbody></table></div>
+<p>Reč <code>into</code> u imenu u celom Rustu znači isto: metoda uzima vrednost u vlasništvo i od nje pravi drugu. Posle poziva mapa ne može više da se koristi, i to prevodilac proverava:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> map = <span class="t-ty">HashMap</span>::from([(<span class="t-num">1</span>, <span class="t-num">"a"</span>)]);
+<span class="t-kw">let</span> values: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = map.into_values().collect();
+println!(<span class="t-num">"{}"</span>, map.len()); <span class="t-com">// greška: mapa je potrošena</span></pre></div></section>
+<section><h3>Zašto ne values</h3><div><p>Sa <code>values()</code> se dobijaju reference. Za rezultat koji se vraća iz funkcije bi svaka vrednost morala da se <a href="clone.html">kopira</a>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> map = <span class="t-ty">HashMap</span>::from([(<span class="t-num">1</span>, vec![<span class="t-num">10</span>, <span class="t-num">20</span>]), (<span class="t-num">2</span>, vec![<span class="t-num">30</span>])]);
+<span class="t-kw">let</span> copied: <span class="t-ty">usize</span> = map.values().cloned().map(|list| list.len()).sum();
+<span class="t-kw">let</span> moved: <span class="t-ty">usize</span> = map.into_values().map(|list| list.len()).sum();
+assert_eq!(copied, moved); <span class="t-com">// isti rezultat, ali prvi red je kopirao sve spiskove</span></pre></div></section>
+<section><h3>Redosled</h3><div><p><code>HashMap</code> ne garantuje redosled, i on se menja od pokretanja do pokretanja. Ako je važan, postoje dva rešenja: rezultat se posle sortira, ili se od početka koristi <code>BTreeMap</code>, koji vrednosti daje po redosledu ključeva:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeMap</span>;
+
+<span class="t-kw">let</span> map = <span class="t-ty">BTreeMap</span>::from([(<span class="t-num">3</span>, <span class="t-num">'c'</span>), (<span class="t-num">1</span>, <span class="t-num">'a'</span>), (<span class="t-num">2</span>, <span class="t-num">'b'</span>)]);
+<span class="t-kw">let</span> values: <span class="t-ty">Vec</span>&lt;<span class="t-ty">char</span>&gt; = map.into_values().collect();
+assert_eq!(values, [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>]);</pre></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0049_group_anagrams/index.html#broj_slova">Group Anagrams</a> je ključ broj slova u reči, a rezultat samo spiskovi reči. Poslednji red je <code>groups.into_values().collect()</code>.</p></div></section>
+<section><h3>Srodno</h3><div><ul><li><code>into_keys()</code> radi isto za ključeve, a vrednosti odbaci.</li><li><code>for (key, value) in map</code> troši mapu i daje i jedno i drugo.</li><li><code>drain()</code> isprazni mapu, ali je ostavi, zajedno sa zauzetom memorijom, za sledeću upotrebu.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Test koji nekad prolazi.</b> Poređenje rezultata sa očekivanim spiskom zavisi od redosleda. Pre poređenja sortiraj oba.</li><li><b>Prolaz po praznim mestima.</b> Iterator obilazi ceo prostor mape, i prazna mesta. Za mapu kojoj je unapred rezervisano mnogo više nego što sadrži, to se oseti.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="clone.html">clone</a><a class="tag" href="entry.html">entry</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="or-default.html">or_default</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":44,"of":117,"prev":{"name":"impl Iterator","href":"impl-iterator.html"},"next":{"name":"is_ascii_alphanumeric","href":"is-ascii-alphanumeric.html"}}]);</script>
+</body>
+</html>

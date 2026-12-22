@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy head node</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Dummy head node</h1><p><b>Čuvar na početku liste.</b> Lažni čvor ispred prvog, zbog kog početak liste prestaje da bude poseban slučaj.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p>Da bi se iz povezane liste izbacio čvor, menja se veza <b>ispred</b> njega. Za svaki čvor u sredini to je polje <code>next</code> prethodnog. Prvi čvor prethodnog nema, pa bi za njega trebao poseban kod:</p>
+<ul><li>ako je višak prvi čvor, menja se sama promenljiva <code>head</code>;</li><li>ako je višak bilo koji drugi, menja se <code>next</code> njegovog prethodnika.</li></ul>
+<p>Isto je i kod dodavanja na kraj. Dok je lista prazna, poslednjeg čvora nema, pa prvo dodavanje mora da se piše drugačije. Takve grane se lako zaborave, a greška se vidi samo na određenim ulazima.</p></div></section>
+<section><h3>Ideja</h3><div><p>Ispred liste se stavi jedan izmišljen čvor. Zovu ga čuvar, stražar ili lažni čvor (engleski: <i>sentinel</i>, <i>dummy node</i>). Njegova vrednost se nikad ne čita. Važno je samo da postoji:</p>
+<div class="strip"><div class="step"><span>bez čuvara</span><div class="cells"><span class="c active"><b>1</b><small>prvi</small></span><span class="word">→</span><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>3</b></span></div></div><div class="step"><span>sa čuvarem</span><div class="cells"><span class="c dim"><b>0</b><small>čuvar</small></span><span class="word">→</span><span class="c active"><b>1</b></span><span class="word">→</span><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>3</b></span></div></div></div>
+<p>Sada <b>svaki</b> pravi čvor ima prethodnog, a lista uvek ima poslednji čvor, makar to bio sam čuvar. Posebnih slučajeva nema. Na kraju se vrati ono što je iza čuvara.</p></div></section>
+<section><h3>Građenje liste</h3><div><pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+type <span class="t-ty">List</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;;
+
+<span class="t-com">/// Ostavlja samo parne vrednosti, istim redom.</span>
+<span class="t-kw">fn</span> keep_even(<span class="t-kw">mut</span> head: <span class="t-ty">List</span>) -&gt; <span class="t-ty">List</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> guard = <span class="t-ty">ListNode</span>::new(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> last = &amp;<span class="t-kw">mut</span> guard;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> node) = head {
+        head = node.next.take();
+        <span class="t-kw">if</span> node.val % <span class="t-num">2</span> == <span class="t-num">0</span> {
+            <span class="t-com">// Uvek isti red, i za prvi i za svaki sledeći čvor.</span>
+            last = last.next.insert(node);
+        }
+    }
+    guard.next
+}
+
+assert_eq!(list_to_vec(&amp;keep_even(list_from(&amp;[<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">8</span>]))), [<span class="t-num">4</span>, <span class="t-num">8</span>]);
+assert_eq!(keep_even(list_from(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>])), <span class="t-ty">None</span>); <span class="t-com">// ništa iza čuvara</span></pre>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c dim"><b>0</b><small>last</small></span></div></div><div class="step"><span>posle 4</span><div class="cells"><span class="c dim"><b>0</b></span><span class="word">→</span><span class="c found"><b>4</b><small>last</small></span></div></div><div class="step"><span>posle 8</span><div class="cells"><span class="c dim"><b>0</b></span><span class="word">→</span><span class="c "><b>4</b></span><span class="word">→</span><span class="c found"><b>8</b><small>last</small></span></div></div></div>
+<p>Tako radi treće rešenje zadatka <a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html#cuvar">Remove Duplicates from Sorted List II</a>, gde u rezultat ulaze samo vrednosti koje se ne ponavljaju, i treće rešenje zadatka <a href="../problems/leetcode_0203_remove_linked_list_elements/index.html#cuvar">Remove Linked List Elements</a>.</p></div></section>
+<section><h3>Izbacivanje iz postojeće liste</h3><div><p>Čuvar može da se zakači i ispred liste koja već postoji. Tada se uvek gleda <b>sledeći</b> čvor, a stoji se na njegovom prethodniku:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+type <span class="t-ty">List</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;;
+
+<span class="t-kw">fn</span> remove_all(head: <span class="t-ty">List</span>, value: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">List</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> guard = <span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span> { val: <span class="t-num">0</span>, next: head });
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> previous = &amp;<span class="t-kw">mut</span> guard;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = previous.next.take() {
+        <span class="t-kw">if</span> node.val == value {
+            <span class="t-com">// Preskoči čvor. previous ostaje gde je.</span>
+            previous.next = node.next;
+        } <span class="t-kw">else</span> {
+            <span class="t-com">// Vrati čvor na mesto i pređi na njega.</span>
+            previous = previous.next.insert(node);
+        }
+    }
+    guard.next
+}
+
+assert_eq!(list_to_vec(&amp;remove_all(list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]), <span class="t-num">4</span>)), [<span class="t-num">2</span>]);
+assert_eq!(remove_all(list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">4</span>]), <span class="t-num">4</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Ima li u Rustu bolji način</h3><div><p>Često ima. Uloga čuvara je da početak liste pretvori u „nečije polje <code>next</code>“. U Rustu se isto postiže ako se pamti referenca na <b>mesto</b> u kom čvor stoji, a ne na čvor. Promenljiva <code>head</code> i polje <code>next</code> su istog tipa, <code>Option&lt;Box&lt;ListNode&gt;&gt;</code>, pa ista referenca može da pokazuje i na jedno i na drugo:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Čuvar</th><th>Referenca na mesto</th></tr></thead><tbody><tr><td>Šta se pamti</td><td>prethodni čvor</td><td>mesto u kom stoji tekući</td></tr><tr><td>Dodatni čvor</td><td>jedan</td><td>nijedan</td></tr><tr><td>Početak liste</td><td><code>guard.next</code></td><td>sama promenljiva <code>head</code></td></tr><tr><td>Gde se sreće</td><td>u svim jezicima</td><td>pre svega u Rustu i jeziku C</td></tr></tbody></table></div>
+<p>Druga mogućnost je opisana na stranici <a href="mut-option.html">&amp;mut Option</a>, a obe se porede u zadatku <a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html#poredjenje">82</a>. Čuvar ipak vredi znati: svi ga prepoznaju, i ponekad je kod sa njim kraći.</p></div></section>
+<section><h3>Van povezanih lista</h3><div><p>Isti trik postoji svuda gde ivica pravi poseban slučaj:</p>
+<ul><li><b>Niz sa nulom na početku.</b> <a href="prefiksni-zbirovi.html">Prefiksni zbirovi</a> imaju jedno mesto više, pa deo od samog početka nije izuzetak.</li><li><b>Zamišljen red iznad tabele.</b> Kod <a href="kretanje-po-mrezi.html">kretanja po mreži</a> prvi red tabele onda nije poseban.</li><li><b>Visina nula na kraju</b> kod <a href="monotoni-stek.html">monotonog steka</a> natera stek da se isprazni bez dodatne petlje.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Vraćanje samog čuvara.</b> Rezultat je <code>guard.next</code>. Ko vrati čuvara, dobije listu sa suvišnom nulom na početku.</li><li><b>Čitanje njegove vrednosti.</b> Nula u čuvaru nije podatak. Ako se <code>previous.val</code> poredi sa sledećim čvorom, lista koja stvarno počinje nulom daje pogrešan rezultat.</li><li><b>Zaboravljeno „ostani gde si“.</b> Posle izbacivanja se <code>previous</code> ne pomera, jer je iza njega sada nov, neproveren čvor.</li></ul></div></section>
+<section><h3>Kada ne treba</h3><div><p>Ako prvi čvor sigurno ostaje, čuvar je suvišan. U zadatku <a href="../problems/leetcode_0083_remove_duplicates_list/index.html#u_mestu">Remove Duplicates from Sorted List</a> iz svake grupe ostaje baš prvi čvor, pa se početak liste nikad ne menja. Ne treba ni kod <a href="rekurzija.html">rekurzije</a>, jer funkcija vraća nov početak, a pozivalac ga upiše gde treba.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-insert.html">Option::insert</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":39,"of":145,"prev":{"name":"DP over prefixes","href":"dp-nad-prefiksima.html"},"next":{"name":"Dutch national flag","href":"holandska-zastava.html"}}]);</script>
+</body>
+</html>

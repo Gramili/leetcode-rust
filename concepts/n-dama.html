@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-Queens</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>N-Queens</h1><p><b>N dama.</b> Rasporedi n dama na tablu n × n da se nijedne dve ne gledaju. Poznat primer pretrage u kojoj pravila rano odbacuju loše puteve.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zadatak</h3><div><p>Šahovska dama se kreće vodoravno, uspravno i dijagonalno, koliko god polja hoće. Pitanje iz 1848. glasi: može li osam dama da stane na običnu tablu, a da nijedna ne može da uzme drugu? Može, i to na 92 načina. Danas se pita isto za bilo koju veličinu table.</p>
+<p>Zadatak je važan jer se na njemu lepo vidi kako se pretraga ubrzava. Pravila su kratka, pokušaja je ogroman broj, a skoro svi mogu da se odbace rano.</p></div></section>
+<section><h3>Red i kolona</h3><div><p>Dama je n, i redova je n. Dve u istom redu bi se gledale, pa svaki red ima <b>tačno jednu</b>. Isto važi za kolone. Zato se raspored ne pamti kao tabla, nego kao n brojeva: za svaki red kolona u kojoj je dama.</p>
+<div class="strip"><div class="step"><span>kolona dame po redu</span><div class="cells"><span class="c "><b>1</b><small>r0</small></span><span class="c "><b>3</b><small>r1</small></span><span class="c "><b>0</b><small>r2</small></span><span class="c "><b>2</b><small>r3</small></span></div></div></div>
+<p>Svi brojevi u tom nizu su različiti, dakle to je <a href="permutacije.html">permutacija</a> brojeva od 0 do n − 1. Pravila o redu i koloni su time ispunjena bez ijedne provere. Ostaju dijagonale.</p></div></section>
+<section><h3>Dijagonale</h3><div><p>Svaki korak po dijagonali menja i red i kolonu za po jedan. Zato duž jedne vrste dijagonala razlika <code>red − kolona</code> ostaje ista, a duž druge zbir <code>red + kolona</code>:</p>
+<div class="strip"><div class="step"><span>red − kolona, red 0</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>-1</b></span><span class="c "><b>-2</b></span><span class="c "><b>-3</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>-1</b></span><span class="c "><b>-2</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>-1</b></span></div></div><div class="step"><span>red 3</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div></div>
+<div class="strip"><div class="step"><span>red + kolona, red 0</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>red 3</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div></div>
+<p>Iz toga slede dve korisne provere:</p>
+<ul><li>dve dame su na istoj dijagonali tačno kad je razmak redova <b>jednak razmaku kolona</b>;</li><li>svaka dijagonala ima svoj broj, pa može da se označi kao zauzeta u običnom nizu.</li></ul>
+<pre><span class="t-kw">fn</span> see_each_other((r1, c1): (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>), (r2, c2): (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)) -&gt; <span class="t-ty">bool</span> {
+    r1 == r2 || c1 == c2 || r1.abs_diff(r2) == c1.abs_diff(c2)
+}
+
+assert!(see_each_other((<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>))); <span class="t-com">// dijagonala koja se spušta ulevo</span>
+assert!(see_each_other((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>))); <span class="t-com">// i ona koja se spušta udesno</span>
+assert!(!see_each_other((<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>))); <span class="t-com">// kao skok konja: ne gledaju se</span></pre>
+<p>Razlika ume da bude negativna, a indeks ne sme. Zato se na nju doda n. Dijagonala jedne vrste ima 2n − 1.</p></div></section>
+<section><h3>Pretraga red po red</h3><div><p>Dame se postavljaju odozgo nadole. Za svaki red se probaju sve kolone koje nisu zauzete, pa se rešava red ispod. Kad se red zaglavi, poslednja dama se skloni. To je <a href="vracanje-unazad.html">vraćanje unazad</a>:</p>
+<pre><span class="t-com">/// Koliko ispravnih rasporeda nastavlja dame koje su već postavljene?</span>
+<span class="t-kw">fn</span> count(n: <span class="t-ty">usize</span>, queens: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> row = queens.len();
+    <span class="t-kw">if</span> row == n {
+        <span class="t-kw">return</span> <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> col <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">let</span> free = queens
+            .iter()
+            .enumerate()
+            .all(|(r, &amp;c)| c != col &amp;&amp; c.abs_diff(col) != row - r);
+        <span class="t-kw">if</span> free {
+            queens.push(col);
+            total += count(n, queens);
+            queens.pop();
+        }
+    }
+    total
+}
+
+assert_eq!(count(<span class="t-num">4</span>, &amp;<span class="t-kw">mut</span> vec![]), <span class="t-num">2</span>);
+assert_eq!(count(<span class="t-num">6</span>, &amp;<span class="t-kw">mut</span> vec![]), <span class="t-num">4</span>);
+assert_eq!(count(<span class="t-num">8</span>, &amp;<span class="t-kw">mut</span> vec![]), <span class="t-num">92</span>);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Svaki ispravan raspored je jedan niz kolona, a pretraga do svakog niza dolazi samo jednim putem. Zato nijedan ne može da se pojavi dvaput. Put se prekida samo kad se neke dve dame već gledaju. Nove dame to ne mogu da poprave, pa se ništa ne gubi.</p></div></section>
+<section><h3>Koliko odsecanje znači</h3><div><div class="scroll"><table><thead><tr><th>način</th><th>pokušaja za n = 9</th></tr></thead><tbody><tr><td>9 dama na bilo kojih 9 od 81 polja</td><td>oko 260 milijardi</td></tr><tr><td>jedna dama po redu</td><td>387.420.489</td></tr><tr><td>i kolone različite</td><td>362.880</td></tr><tr><td>pretraga koja staje čim se dame vide</td><td>8.393 postavljanja</td></tr><tr><td>isto, uz ogledalo</td><td>4.197 postavljanja</td></tr></tbody></table></div>
+<p>Svaki red tabele je jedna primedba o zadatku, a ne brži računar. Više o tome je na stranici <a href="odsecanje.html">Odsecanje</a>.</p></div></section>
+<section><h3>Sve brže provere</h3><div><p>Broj postavljanja je isti, a razlikuje se samo cena pitanja „da li je polje slobodno“. Zadatak <a href="../problems/leetcode_0051_n_queens/index.html">N-Queens</a> pokazuje tri stepenika:</p>
+<ol><li><a href="../problems/leetcode_0051_n_queens/index.html#pregled_table">pregled table</a> u tri pravca, do 3n čitanja;</li><li><a href="../problems/leetcode_0051_n_queens/index.html#oznake">oznake</a> za kolone i dijagonale, tri čitanja;</li><li><a href="../problems/leetcode_0051_n_queens/index.html#bitmaske">bitmaske</a>, gde se slobodna polja celog reda dobiju odjednom.</li></ol>
+<p>U trećem obliku se dijagonale zauzete u jednom redu za sledeći red samo pomere za jedan bit, jedna vrsta ulevo, a druga udesno. Kako se skup zapisuje u broj, piše na stranici <a href="bitmaska.html">Bitmaska</a>.</p></div></section>
+<section><h3>Pola posla iz ogledala</h3><div><p>Slika ispravne table u ogledalu je ispravna tabla. Zato je dovoljno da prva dama stoji u levoj polovini. Kod neparnog n postoji i srednja kolona, koju ogledalo ne pomera, pa se tada deli drugi red. Ceo postupak je u <a href="../problems/leetcode_0052_n_queens_2/index.html#ogledalo">zadatku 52</a>, a opšta ideja na stranici <a href="simetrija.html">Simetrija</a>.</p></div></section>
+<section><h3>Koliko rešenja ima</h3><div><div class="scroll"><table><thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>rešenja</td><td>1</td><td>0</td><td>0</td><td>2</td><td>10</td><td>4</td><td>40</td><td>92</td><td>352</td><td>724</td></tr></tbody></table></div>
+<p>Niz ne raste uredno, i za njega nije poznata formula. Svi poznati članovi su dobijeni brojanjem.</p>
+<p>Jedan raspored je, naprotiv, lako naći za svako n osim 2 i 3. Za parno n koje pri deljenju sa 6 ne daje ostatak 2 dovoljno je ređati dame kao skok konja:</p>
+<pre><span class="t-com">/// Kolone za parno n, n % 6 != 2: 1, 3, 5, ... pa 0, 2, 4, ...</span>
+<span class="t-kw">fn</span> one_solution(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    (<span class="t-num">1</span>..n).step_by(<span class="t-num">2</span>).chain((<span class="t-num">0</span>..n).step_by(<span class="t-num">2</span>)).collect()
+}
+
+<span class="t-kw">let</span> queens = one_solution(<span class="t-num">10</span>);
+assert_eq!(queens, [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">8</span>]);
+<span class="t-kw">let</span> gap = |a: <span class="t-ty">usize</span>, b: <span class="t-ty">usize</span>| queens[a].abs_diff(queens[b]);
+<span class="t-kw">let</span> peaceful = (<span class="t-num">0</span>..<span class="t-num">10</span>).all(|b| (<span class="t-num">0</span>..b).all(|a| gap(a, b) != b - a));
+assert!(peaceful);</pre>
+<p>Zato „nađi jedan“ i „nađi sve“ nisu isti zadatak. Za prvi za ogromno n pretraga nije ni potrebna.</p></div></section>
+<section><h3>Gde se ista ideja javlja</h3><div><ul><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">Sudoku</a>: i tamo svaka cifra zauzima red, kolonu i još jednu celinu, samo što je to kvadrat, a ne dijagonala.</li><li><a href="algoritam-x.html">Tačno pokrivanje</a>: redovi i kolone moraju da budu pokriveni tačno jednom, a dijagonale najviše jednom.</li><li>Raspored časova ili smena: neko ne sme na dva mesta u isto vreme, pa izbor za jedan termin zauzima druge.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljeno sklanjanje.</b> Ako se posle povratka ne obrišu dama i njene oznake, kasniji pokušaji vide dame kojih više nema, i rešenja nedostaju.</li><li><b>Negativan indeks.</b> <code>red − kolona</code> u tipu <code>usize</code> prekine program. Treba pisati <code>red + n − kolona</code>, tim redom.</li><li><b>Ogledalo kad tabla nije simetrična.</b> Ako su neka polja zabranjena, levi i desni deo više nisu isti, i udvostručavanje daje pogrešan broj.</li><li><b>n = 1.</b> Jedina tabla koja je jednaka svom ogledalu. Bez posebnog slučaja odgovor bi bio 0 ili 2.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za prvi red ima n mogućnosti, za drugi najviše n − 1, i tako dalje, pa je broj postavljanja ograničen sa nekoliko puta n!. Cena jednog postavljanja zavisi od provere. Dijagonale u stvarnosti odbace mnogo više, ali za to nema jednostavne formule.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="algoritam-x.html">Algorithm X</a><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="najmanje-mogucnosti-prvo.html">Minimum remaining values</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="simetrija.html">Symmetry</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":32,"of":50,"prev":{"name":"Matrix","href":"matrica.html"},"next":{"name":"Palindrome","href":"palindrom.html"}}]);</script>
+</body>
+</html>

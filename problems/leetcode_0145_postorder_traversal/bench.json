@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 3, "recursive": 73.4, "reversed_preorder": 108.2, "flagged_stack": 124.8, "morris": 160.1},
+    {"n": 10, "recursive": 253.2, "reversed_preorder": 301.9, "flagged_stack": 455.8, "morris": 461.4},
+    {"n": 30, "recursive": 673.4, "reversed_preorder": 714.3, "flagged_stack": 1078.2, "morris": 1223.7},
+    {"n": 100, "recursive": 1878.3, "reversed_preorder": 1866.6, "flagged_stack": 2929.7, "morris": 3713.1},
+    {"n": 1000, "recursive": 16481.0, "reversed_preorder": 14656.6, "flagged_stack": 22816.8, "morris": 34384.6}
+  ],
+  "right": [
+    {"n": 3, "recursive": 65.8, "reversed_preorder": 83.7, "flagged_stack": 114.0, "morris": 142.8},
+    {"n": 10, "recursive": 185.4, "reversed_preorder": 202.0, "flagged_stack": 430.2, "morris": 364.8},
+    {"n": 30, "recursive": 549.6, "reversed_preorder": 419.9, "flagged_stack": 751.0, "morris": 800.7},
+    {"n": 100, "recursive": 1716.5, "reversed_preorder": 1050.7, "flagged_stack": 2137.4, "morris": 2326.5},
+    {"n": 1000, "recursive": 15085.0, "reversed_preorder": 8747.2, "flagged_stack": 14608.8, "morris": 23596.2}
+  ],
+  "left": [
+    {"n": 3, "recursive": 67.8, "reversed_preorder": 86.9, "flagged_stack": 114.0, "morris": 164.5},
+    {"n": 10, "recursive": 226.0, "reversed_preorder": 238.1, "flagged_stack": 419.6, "morris": 429.2},
+    {"n": 30, "recursive": 632.0, "reversed_preorder": 425.0, "flagged_stack": 822.6, "morris": 1122.9},
+    {"n": 100, "recursive": 2023.3, "reversed_preorder": 1140.4, "flagged_stack": 2087.1, "morris": 3108.5},
+    {"n": 1000, "recursive": 19422.0, "reversed_preorder": 9264.7, "flagged_stack": 15247.4, "morris": 27393.1}
+  ]
+}

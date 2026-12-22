@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monotonic stack</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Monotonic stack</h1><p><b>Monotoni stek.</b> Stek u kom su vrednosti uvek poređane. Za svaki element u jednom prolazu nalazi prvi veći, ili prvi manji, sa strane.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Pitanje glasi: za svaki broj u nizu, koji je <b>prvi veći desno</b> od njega? Doslovno rešenje za svaki broj čita udesno, i u najgorem slučaju je O(n²).</p>
+<p>Zamisli red ljudi koji gledaju udesno i čekaju da ugledaju nekog višeg. Kad viši naiđe, on je odgovor za sve niže koji čekaju, i oni odlaze iz reda. Ostaju samo viši od njega, a oni i dalje čekaju.</p>
+<p>Ko čeka, pamti se na <a href="stek.html">steku</a>. Pre nego što se novi stavi, skidaju se svi manji od njega. Zato su vrednosti na steku uvek poređane, od najveće na dnu ka najmanjoj na vrhu, i otuda reč „monotoni“.</p>
+<div class="strip"><div class="step"><span>stiže 5                </span><div class="cells"><span class="c active"><b>5</b></span></div></div><div class="step"><span>stiže 3, 5 i dalje čeka</span><div class="cells"><span class="c "><b>5</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>stiže 1, svi čekaju    </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>stiže 4, skida 1 pa 3  </span><div class="cells"><span class="c "><b>5</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>stiže 6, skida 4 pa 5  </span><div class="cells"><span class="c active"><b>6</b></span></div></div></div>
+<pre><span class="t-com">/// Za svaki broj vraća prvi veći desno od njega, ako postoji.</span>
+<span class="t-kw">fn</span> next_greater(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = vec![<span class="t-ty">None</span>; numbers.len()];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">Vec</span>::new(); <span class="t-com">// mesta onih koji čekaju</span>
+
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> numbers.iter().enumerate() {
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;top) = waiting.last() {
+            <span class="t-kw">if</span> numbers[top] &gt;= x {
+                <span class="t-kw">break</span>;
+            }
+            result[top] = <span class="t-ty">Some</span>(x);
+            waiting.pop();
+        }
+        waiting.push(i);
+    }
+    result
+}
+
+assert_eq!(
+    next_greater(&amp;[<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>]),
+    [<span class="t-ty">Some</span>(<span class="t-num">6</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">6</span>), <span class="t-ty">None</span>]
+);</pre>
+<p>Na steku su mesta, a ne vrednosti. Vrednost se iz mesta uvek može pročitati, a obrnuto ne može, i mesto je potrebno da bi se odgovor upisao ili da bi se izračunala širina.</p></div></section>
+<section><h3>Zašto je dovoljno gledati vrh</h3><div><p>Na vrhu je najmanji od svih koji čekaju. Ako ni on nije manji od novog broja, nije nijedan ispod njega, pa se može odmah stati. Ako jeste, skida se, i isto pitanje se postavi za sledećeg. Tako se nikad ne pregledaju oni kojima novi broj ništa ne znači.</p></div></section>
+<section><h3>Zašto je O(n)</h3><div><p>Petlja u petlji podseća na O(n²), ali broj skidanja ne može da bude veći od broja stavljanja. Svaki element se stavi jednom i skine najviše jednom, pa je ukupno najviše 2n koraka. Jedan element ume da skine mnogo njih, ali onda za sledeće ostaje malo.</p></div></section>
+<section><h3>Dva odgovora odjednom</h3><div><p>U trenutku skidanja se o skinutom elementu zna više od jedne stvari:</p>
+<ul><li>element zbog kog se skida je <b>prvi veći desno</b>;</li><li>element ispod njega na steku je <b>prvi levo koji nije manji</b>.</li></ul>
+<p>Na tome počivaju teži zadaci. U zadatku <a href="../problems/leetcode_0042_trapping_rain_water/index.html#stek">Trapping Rain Water</a> je skinuti stub dno udubine, a ta dva su njene ivice. Iz njih se odmah dobija sloj vode:</p>
+<pre><span class="t-kw">fn</span> trapped(height: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> stack, <span class="t-kw">mut</span> water) = (<span class="t-ty">Vec</span>::new(), <span class="t-num">0</span>);
+    <span class="t-kw">for</span> (i, &amp;h) <span class="t-kw">in</span> height.iter().enumerate() {
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(bottom) = stack.pop_if(|top| height[*top] &lt; h) {
+            <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;left) = stack.last() {
+                <span class="t-kw">let</span> level = h.min(height[left]) - height[bottom];
+                water += level * (i - left - <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+            }
+        }
+        stack.push(i);
+    }
+    water
+}
+
+assert_eq!(trapped(&amp;[<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]), <span class="t-num">5</span>);</pre>
+<p>Zadatak <a href="../problems/leetcode_0084_largest_rectangle/index.html#stek">Largest Rectangle in Histogram</a> je isti obrazac sa obrnutim poređenjem: traži se prvi <b>niži</b>, a u trenutku skidanja se znaju oba kraja najvećeg pravougaonika te visine. <a href="../problems/leetcode_0085_maximal_rectangle/index.html#histogrami">Maximal Rectangle</a> taj postupak ponavlja za svaki red tabele.</p>
+<p>Na steku ne moraju da budu pojedinačni brojevi. U zadatku <a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html#doline">Best Time to Buy and Sell Stock IV</a> su parovi dolina i vrh: doline odozdo naviše rastu, vrhovi opadaju, pa je svaka trgovina unutar one ispod sebe.</p>
+<p>Metoda <code>pop_if</code> skida vrh samo ako ispunjava uslov. Postoji od Rusta 1.86, pa se u starijem kodu viđa duži oblik, sa <code>last</code> i <code>pop</code>.</p></div></section>
+<section><h3>Četiri varijante</h3><div><p>Koji se odgovor dobija zavisi samo od znaka u uslovu za skidanje:</p>
+<div class="scroll"><table><thead><tr><th>Traži se</th><th>Skida se dok je vrh</th><th>Na steku od dna ka vrhu</th></tr></thead><tbody><tr><td>prvi veći desno</td><td>manji od novog</td><td>ne raste</td></tr><tr><td>prvi veći ili jednak desno</td><td>manji ili jednak novom</td><td>opada</td></tr><tr><td>prvi manji desno</td><td>veći od novog</td><td>ne opada</td></tr><tr><td>prvi manji ili jednak desno</td><td>veći ili jednak novom</td><td>raste</td></tr></tbody></table></div>
+<p>Za stranu levo se niz prelazi od kraja, ili se odgovor pročita sa vrha steka neposredno pre stavljanja.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Stek nalazi <b>prvi</b> veći, a ne najveći. Za najveći do određenog mesta dovoljni su <a href="prefiksni-maksimumi.html">prefiksni maksimumi</a>, jednostavniji i brži.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Jednake vrednosti.</b> Da li se skidaju zavisi od toga traži li se strogo veći. Pogrešan znak menja odgovor samo kad u nizu ima istih, pa primer bez ponavljanja to ne otkrije.</li><li><b>Ostatak na steku.</b> Ko je na kraju i dalje na steku, nije dočekao odgovor. Potrebna je podrazumevana vrednost, kao <code>None</code> gore.</li><li><b>Prazan stek ispod skinutog.</b> Znači da leve ivice nema. Kod vode to znači da ističe, a kod površina da se širina meri od početka niza.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chain.html">chain</a><a class="tag" href="histogram.html">Histogram</a><a class="tag" href="najblizi-manji.html">Nearest smaller element</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":82,"of":145,"prev":{"name":"Monotonic queue","href":"monotoni-red.html"},"next":{"name":"Morris traversal","href":"morisov-obilazak.html"}}]);</script>
+</body>
+</html>

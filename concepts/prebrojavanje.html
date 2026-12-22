@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Counting</h1><p><b>Prebrojavanje.</b> Za svaki element se pamti koliko puta se pojavljuje, pa redosled prestaje da bude bitan.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnoga pitanja ne zavise od toga gde su elementi, nego samo <b>koliko ih ima</b>. Da li dve reči imaju ista slova? Koji broj se ponavlja? Da li ima dovoljno kartica? Tada se podaci jednom pročitaju i zamene tabelom: element → broj pojavljivanja.</p>
+<div class="strip"><div class="step"><span>banana</span><div class="cells"><span class="c "><b>b</b></span><span class="c "><b>a</b></span><span class="c "><b>n</b></span><span class="c "><b>a</b></span><span class="c "><b>n</b></span><span class="c "><b>a</b></span></div></div><div class="step"><span>slovo</span><div class="cells"><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span><span class="c active"><b>n</b></span></div></div><div class="step"><span>broj</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Tabela je kraća od podataka, a pitanja nad njom su brza.</p></div></section>
+<section><h3>U Rustu</h3><div><p>Opšti oblik je <a href="hashmap.html">HashMap</a> i metoda <a href="entry.html">entry</a>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> count: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">usize</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> letter <span class="t-kw">in</span> <span class="t-num">"banana"</span>.chars() {
+    *count.entry(letter).or_insert(<span class="t-num">0</span>) += <span class="t-num">1</span>;
+}
+
+assert_eq!(count[&amp;<span class="t-num">'a'</span>], <span class="t-num">3</span>);
+assert_eq!(count.get(&amp;<span class="t-num">'x'</span>), <span class="t-ty">None</span>);   <span class="t-com">// nije 0, nego ga nema</span></pre>
+<p>Kad mogućih vrednosti ima malo i poznate su unapred, umesto mape služi običan niz. To je <a href="direktno-adresiranje.html">direktno adresiranje</a>, i mnogo je brže:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> count = [<span class="t-num">0</span>; <span class="t-num">26</span>];
+<span class="t-kw">for</span> byte <span class="t-kw">in</span> <span class="t-num">"banana"</span>.bytes() {
+    count[<span class="t-ty">usize</span>::from(byte - <span class="t-num">b'a'</span>)] += <span class="t-num">1</span>;
+}
+assert_eq!(count[<span class="t-num">0</span>], <span class="t-num">3</span>);   <span class="t-com">// slovo a</span></pre></div></section>
+<section><h3>Isti elementi u drugom redu</h3><div><p>Dva niza imaju iste elemente, samo drugačije poređane, tačno kad su im tabele iste:</p>
+<pre><span class="t-kw">fn</span> same_letters(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> count = |word: &amp;<span class="t-ty">str</span>| {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> count = [<span class="t-num">0</span>; <span class="t-num">256</span>];
+        <span class="t-kw">for</span> byte <span class="t-kw">in</span> word.bytes() {
+            count[<span class="t-ty">usize</span>::from(byte)] += <span class="t-num">1</span>;
+        }
+        count
+    };
+    count(a) == count(b)
+}
+
+assert!(same_letters(<span class="t-num">"rast"</span>, <span class="t-num">"star"</span>));
+assert!(!same_letters(<span class="t-num">"rast"</span>, <span class="t-num">"srast"</span>));
+assert!(!same_letters(<span class="t-num">"aab"</span>, <span class="t-num">"abb"</span>));</pre>
+<p>Isto može i <a href="sortiranje.html">sortiranjem</a> oba teksta, u O(n log n) umesto O(n). Sortiranje je kraće za pisanje, a prebrojavanje može da se <b>popravlja</b> kad se podaci malo promene, što sortiran spisak ne dozvoljava lako.</p>
+<p><a href="hashset.html">Skup</a> za ovo nije dovoljan. On zna da li nešto postoji, ali ne i koliko puta, pa bi <code>aab</code> i <code>abb</code> bili isti.</p></div></section>
+<section><h3>Ništa suvišno znači da ništa ne nedostaje</h3><div><p>Korisna prečica. Traži se da grupa ima tačno zadate elemente. Ako se zna da ih <b>ukupno</b> ima koliko treba, dovoljno je proveriti da nijednog nema previše. Da neki nedostaje, zbir bi bio manji.</p>
+<p>Zato provera može da stane na prvom suvišnom, i ne mora na kraju da prolazi kroz celu tabelu. Tako radi <a href="../problems/leetcode_0030_concatenation_substring/index.html#gruba_sila">gruba sila u zadatku 30</a>.</p>
+<p>Kad su moguće samo tri vrednosti, brojevi su i rezultat: u zadatku <a href="../problems/leetcode_0075_sort_colors/index.html#brojanje">Sort Colors</a> se niz prebroji, pa ispiše iz početka.</p></div></section>
+<section><h3>Uz klizni prozor</h3><div><p>Tabela za susedni <a href="klizni-prozor.html">prozor</a> se dobija popravkom dva broja: onaj koji uđe se poveća, onaj koji izađe smanji.</p>
+<div class="strip"><div class="step"><span>prozor 1</span><div class="cells"><span class="c active"><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>n</b></span><span class="c "><b>a</b></span><span class="c "><b>n</b></span><span class="c "><b>a</b></span></div></div><div class="step"><span>prozor 2</span><div class="cells"><span class="c dim"><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>n</b></span><span class="c active"><b>a</b></span><span class="c "><b>n</b></span><span class="c "><b>a</b></span></div></div></div>
+<p>Primer: gde sve u tekstu počinje premeštaj date reči?</p>
+<pre><span class="t-kw">fn</span> anagram_starts(text: &amp;<span class="t-ty">str</span>, word: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> (text, m) = (text.as_bytes(), word.len());
+    <span class="t-com">// Koliko još takvih slova može da uđe u prozor.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> spare = [0_usize; <span class="t-num">256</span>];
+    <span class="t-kw">for</span> byte <span class="t-kw">in</span> word.bytes() {
+        spare[<span class="t-ty">usize</span>::from(byte)] += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> found) = (<span class="t-num">0</span>, <span class="t-ty">Vec</span>::new());
+    <span class="t-kw">for</span> (right, &amp;byte) <span class="t-kw">in</span> text.iter().enumerate() {
+        <span class="t-com">// Oslobodi mesto, a slovo koje se ne traži isprazni ceo prozor.</span>
+        <span class="t-kw">while</span> left &lt; right &amp;&amp; spare[<span class="t-ty">usize</span>::from(byte)] == <span class="t-num">0</span> {
+            spare[<span class="t-ty">usize</span>::from(text[left])] += <span class="t-num">1</span>;
+            left += <span class="t-num">1</span>;
+        }
+        <span class="t-kw">if</span> spare[<span class="t-ty">usize</span>::from(byte)] == <span class="t-num">0</span> {
+            left = right + <span class="t-num">1</span>;
+            <span class="t-kw">continue</span>;
+        }
+        spare[<span class="t-ty">usize</span>::from(byte)] -= <span class="t-num">1</span>;
+        <span class="t-kw">if</span> right + <span class="t-num">1</span> - left == m {
+            found.push(left);
+        }
+    }
+    found
+}
+
+assert_eq!(anagram_starts(<span class="t-num">"cbaebabacd"</span>, <span class="t-num">"abc"</span>), [<span class="t-num">0</span>, <span class="t-num">6</span>]);
+assert_eq!(anagram_starts(<span class="t-num">"abab"</span>, <span class="t-num">"ab"</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p>Umesto dve tabele, koliko treba i koliko ima, dovoljna je jedna sa razlikom. Isti postupak, samo sa celim rečima umesto slova, je <a href="../problems/leetcode_0030_concatenation_substring/index.html#brojevi">rešenje zadatka 30</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>Jedan prolaz, O(n). Memorija je O(k), gde je k broj <b>različitih</b> elemenata, a ne ukupan broj. Za tekst od milion malih engleskih slova to je i dalje 26 brojeva.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Nula i nepostojanje.</b> Mapa razlikuje ključ sa brojem 0 i ključ kog nema. Kad se dve mape porede, ta razlika smeta: ili obriši ključ kad padne na nulu, ili ne poredi cele mape.</li><li><b>Odlazak ispod nule.</b> Kod tipa <code>usize</code> smanjivanje nule prekida program. Zato se prvo proverava, pa tek onda oduzima.</li><li><b>Kad je redosled bitan, broj nije dovoljan.</b> Reči <code>ab</code> i <code>ba</code> imaju istu tabelu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0032_longest_valid_parentheses/index.html">32. Longest Valid Parentheses</a>: Nađi dužinu najdužeg dela teksta sa ispravno zatvorenim zagradama.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0075_sort_colors/index.html">75. Sort Colors</a>: Uredi niz koji sadrži samo 0, 1 i 2, u mestu i bez ugrađenog sortiranja.</li><li><a href="../problems/leetcode_0076_minimum_window/index.html">76. Minimum Window Substring</a>: Nađi najkraći deo teksta koji sadrži sva slova drugog teksta, sa ponavljanjima.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0177_nth_highest_salary/index.html">177. Nth Highest Salary</a>: N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.</li><li><a href="../problems/leetcode_0182_duplicate_emails/index.html">182. Duplicate Emails</a>: Koje se adrese javljaju više od jednom. Duplikat nije osobina reda, nego cele grupe.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li><li><a href="../problems/leetcode_0192_word_frequency/index.html">192. Word Frequency</a>: Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="holandska-zastava.html">Dutch national flag</a><a class="tag" href="entry.html">entry</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="pokretna-linija.html">Sweep line</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":26,"of":145,"prev":{"name":"Coordinate compression","href":"sazimanje-koordinata.html"},"next":{"name":"Counting bits by position","href":"brojanje-bitova-po-mestu.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval DP</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Interval DP</h1><p><b>Dinamičko programiranje po intervalima.</b> Odgovor za ceo niz se sastavlja iz odgovora za njegove uzastopne delove, od najkraćih ka najdužim.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kod mnogih zadataka sa nizom ili tekstom dovoljno je ići sleva nadesno: odgovor za prvih i članova zavisi od odgovora za prvih i − 1. To je najobičnije <a href="dinamicko-programiranje.html">dinamičko programiranje</a>.</p>
+<p>Nekad to ne uspeva, jer poslednji korak ne skida član sa kraja, nego deli niz <b>negde u sredini</b>. Posle toga su oba dela opet isti zadatak, ali desni više ne počinje od početka niza. Zato nije dovoljno znati odgovor za svaki početak niza, nego za <b>svaki uzastopni deo</b>. Takav deo se zove interval, a određuju ga dva broja: gde počinje i koliko je dug.</p>
+<p>Po tome se postupak i prepoznaje. Ako se u opisu zadatka deli, spaja, uklanja iz sredine ili skida sa oba kraja, odgovor se verovatno računa po intervalima.</p></div></section>
+<section><h3>Popunjavanje po dužini</h3><div><p>Delova dužine jedan ima n, i za njih se odgovor obično zna odmah. Deo dužine dva se sastavlja od dva dela dužine jedan, deo dužine tri od kraćih, i tako do celog niza.</p>
+<div class="strip"><div class="step"><span>dužina 1</span><div class="cells"><span class="c compare"><b>a</b></span><span class="c "><b>b</b></span><span class="c "><b>c</b></span><span class="c found"><b>d</b></span></div></div><div class="step"><span>dužina 2</span><div class="cells"><span class="c "><b>ab</b></span><span class="c compare"><b>bc</b></span><span class="c found"><b>cd</b></span></div></div><div class="step"><span>dužina 3</span><div class="cells"><span class="c found"><b>abc</b></span><span class="c compare"><b>bcd</b></span></div></div><div class="step"><span>dužina 4</span><div class="cells"><span class="c active"><b>abcd</b></span></div></div></div>
+<p>Za deo <code>abcd</code> postoje tri podele, i svaka čita dva već popunjena polja:</p>
+<ul><li><code>a</code> i <code>bcd</code></li><li><code>ab</code> i <code>cd</code></li><li><code>abc</code> i <code>d</code></li></ul>
+<p>Tabela ima oko n² / 2 polja, jer deo dužine len može da počne samo na prvih n − len + 1 mesta. Zato je popunjena samo polovina, i ona se sužava ka vrhu.</p></div></section>
+<section><h3>Osnovni oblik</h3><div><p>Primer: nekoliko gomila kamenja stoji u redu. U jednom koraku se spoje dve <b>susedne</b>, a to košta koliko i nova gomila ima kamenja. Koliko najmanje košta da ostane samo jedna?</p>
+<p>Poslednji korak uvek spaja nešto levo i nešto desno od neke granice. Njegova cena je zbir celog dela, ma gde granica bila, pa se bira samo granica sa najjeftinijim delovima.</p>
+<pre><span class="t-kw">fn</span> cheapest_merge(piles: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> n = piles.len();
+    <span class="t-com">// cost[len][i]: cena za deo koji počinje na i i ima len gomila.</span>
+    <span class="t-com">// Jedna gomila je već spojena, pa prvi red ostaje nula.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> cost = vec![vec![<span class="t-num">0</span>; n]; n + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> len <span class="t-kw">in</span> <span class="t-num">2</span>..=n {
+        <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..=n - len {
+            <span class="t-kw">let</span> last_step: <span class="t-ty">u32</span> = piles[i..i + len].iter().sum();
+            <span class="t-kw">let</span> parts = (<span class="t-num">1</span>..len)
+                .map(|k| cost[k][i] + cost[len - k][i + k])
+                .min()
+                .expect(<span class="t-num">"deo od bar dve gomile ima bar jednu podelu"</span>);
+            cost[len][i] = parts + last_step;
+        }
+    }
+    cost[n][<span class="t-num">0</span>]
+}
+
+assert_eq!(cheapest_merge(&amp;[<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]), <span class="t-num">19</span>);
+assert_eq!(cheapest_merge(&amp;[<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">4</span>]), <span class="t-num">18</span>);
+assert_eq!(cheapest_merge(&amp;[<span class="t-num">7</span>]), <span class="t-num">0</span>);</pre>
+<p>Za <code>3, 4, 5</code> je jeftinije prvo spojiti 3 i 4, što košta 7, pa dodati 5 za još 12. Obrnutim redom bi bilo 9 + 12 = 21.</p>
+<p>Tri petlje su uvek u istom redosledu: dužina, početak, mesto podele. U ovom kodu se zbir dela računa iznova. To ne kvari složenost, jer je isto toliko i podela, a kad se zbirovi početaka niza izračunaju unapred, svodi se na jedno oduzimanje.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Potrebne su dve stvari.</p>
+<ol><li><b>Svaki način rešavanja ima poslednji (ili prvi) korak</b>, i taj korak deli interval na jednom od isprobanih mesta. Zato nijedna mogućnost nije preskočena.</li><li><b>Delovi su posle toga nezavisni.</b> Šta se radi u levom ne utiče na to šta je moguće u desnom. Zato je dovoljno uzeti najbolji odgovor za svaki, bez pamćenja kako je nastao.</li></ol>
+<p>Kad druga tačka ne važi, postupak daje pogrešan rezultat. Tada se obično menja pitanje. Poznat primer je uklanjanje iz sredine niza, gde se posle uklanjanja delovi spoje. Ako se umesto prvog uklonjenog člana bira <b>poslednji</b>, delovi ponovo postaju nezavisni.</p></div></section>
+<section><h3>Zamka: redosled petlji</h3><div><p>Petlja po početku spolja deluje prirodno, ali ne radi: za deo koji kreće od 0 trebaju i delovi koji kreću od 1, a oni tada još nisu popunjeni. Greška je tiha. U tabeli stoji nula, i program računa sa njom.</p>
+<pre><span class="t-kw">fn</span> wrong(piles: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> n = piles.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> cost = vec![vec![<span class="t-num">0</span>; n]; n + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">for</span> len <span class="t-kw">in</span> <span class="t-num">2</span>..=n - i {
+            <span class="t-kw">let</span> last_step: <span class="t-ty">u32</span> = piles[i..i + len].iter().sum();
+            <span class="t-kw">let</span> parts = (<span class="t-num">1</span>..len).map(|k| cost[k][i] + cost[len - k][i + k]);
+            cost[len][i] = parts.min().unwrap() + last_step;
+        }
+    }
+    cost[n][<span class="t-num">0</span>]
+}
+
+<span class="t-com">// Prava cena je 18, a ovde je deo „1, 1, 4“ ostao na nuli.</span>
+assert_eq!(wrong(&amp;[<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">4</span>]), <span class="t-num">10</span>);</pre>
+<p>Ispravna su dva redosleda: po dužini od kraće ka dužoj, ili po početku <b>od kraja ka početku</b>. Ako je teško odlučiti, pomaže <a href="memoizacija.html">memoizacija</a>: rekurzija sama pozove ono što joj treba, pa redosled ne mora da se smišlja.</p></div></section>
+<section><h3>Kad se ne deli, nego skida sa krajeva</h3><div><p>Nije uvek potrebna petlja po mestu podele. Deo teksta je <a href="palindrom.html">palindrom</a> ako su mu krajnja slova ista, a sredina palindrom. Polje tada zavisi samo od jednog kraćeg, sa dužinom manjom za dva, pa se ukupno vreme smanjuje sa O(n³) na O(n²). Tako radi <a href="../problems/leetcode_0005_longest_palindrome/index.html#tabela">tabela u zadatku Longest Palindromic Substring</a>.</p>
+<pre><span class="t-com">/// Koliko delova teksta su palindromi, računajući i pojedinačna slova.</span>
+<span class="t-kw">fn</span> palindromes(text: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> n = text.len();
+    <span class="t-com">// Delovi dužine 0 i 1 su uvek palindromi.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> good = vec![vec![<span class="t-kw">true</span>; n + <span class="t-num">1</span>]; n + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> len <span class="t-kw">in</span> <span class="t-num">2</span>..=n {
+        <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..=n - len {
+            <span class="t-kw">let</span> ends = text[i] == text[i + len - <span class="t-num">1</span>];
+            good[len][i] = ends &amp;&amp; good[len - <span class="t-num">2</span>][i + <span class="t-num">1</span>];
+        }
+    }
+    (<span class="t-num">1</span>..=n).map(|len| (<span class="t-num">0</span>..=n - len).filter(|&amp;i| good[len][i]).count()).sum()
+}
+
+assert_eq!(palindromes(b<span class="t-num">"abc"</span>), <span class="t-num">3</span>);
+<span class="t-com">// Tri puta „a“, dvaput „aa“ i jednom „aaa“.</span>
+assert_eq!(palindromes(b<span class="t-num">"aaa"</span>), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Par intervala, i skup umesto jednog odgovora</h3><div><p>U zadatku <a href="../problems/leetcode_0087_scramble_string/index.html#zadatak">Scramble String</a> se porede <b>dve</b> reči: može li deo prve, mešanjem, da postane deo druge. Pitanje ima dva početka i jednu zajedničku dužinu, pa bi tabela imala tri dimenzije, a sa petljom po podeli i četiri petlje.</p>
+<p>Odgovor je samo „da“ ili „ne“. Zato svi počeci u drugoj reči mogu da stanu u bitove jednog broja, kao <a href="bitmaska.html">bitmaska</a>. Polje tada ne kaže „može“, nego „može na ovim mestima“, a jedna naredba obrađuje sva mesta odjednom. To je <a href="../problems/leetcode_0087_scramble_string/index.html#bitovi">izabrano rešenje</a> tog zadatka.</p>
+<pre><span class="t-com">// Deo „ab“ staje na mesta 0 i 3, a deo „c“ na mesta 2 i 4.</span>
+<span class="t-kw">let</span> left = 0b01001_u32;
+<span class="t-kw">let</span> right = 0b10100_u32;
+<span class="t-com">// Desni počinje dva mesta iza levog. Pomeranjem se oba bita poravnaju.</span>
+<span class="t-kw">let</span> both = left &amp; (right &gt;&gt; <span class="t-num">2</span>);
+<span class="t-com">// Ostalo je samo mesto 0: tamo stoji „abc“.</span>
+assert_eq!(both, 0b00001);</pre></div></section>
+<section><h3>Složenost</h3><div><div class="scroll"><table><thead><tr><th>oblik</th><th>polja</th><th>posao po polju</th><th>ukupno</th></tr></thead><tbody><tr><td>skidanje sa krajeva</td><td>O(n²)</td><td>O(1)</td><td>O(n²)</td></tr><tr><td>podela na jednom mestu</td><td>O(n²)</td><td>O(n)</td><td>O(n³)</td></tr><tr><td>par intervala iste dužine, sa podelom</td><td>O(n³)</td><td>O(n)</td><td>O(n⁴)</td></tr></tbody></table></div>
+<p>Stvarni broj koraka je osetno manji od n³. Kod podele na jednom mestu se probaju tačno (n³ − n) / 6 parova, pa za n = 100 to nije milion nego 166.650.</p>
+<p>Memorija je O(n²), i teško se smanjuje. Trik sa <a href="jedan-red-tabele.html">jednim redom tabele</a> ovde ne pomaže, jer podela čita delove <b>svih</b> kraćih dužina, a ne samo prethodne. Kod skidanja sa krajeva je drugačije: tu su dovoljna dva prethodna reda.</p></div></section>
+<section><h3>Odozdo ili odozgo</h3><div><p>Tabela popuni sva polja. <a href="memoizacija.html">Memoizacija</a> dođe samo do onih koja zatrebaju, i može da stane čim nađe odgovor. Šta je brže zavisi od toga koliki deo tabele je stvarno potreban:</p>
+<ul><li>kad se traži najmanja ili najveća vrednost, gledaju se sve podele, pa su potrebna skoro sva polja i tabela je bolja;</li><li>kad se traži „može ili ne može“, uz dobru proveru unapred većina polja nikad ne zatreba, i bolje prolazi memoizacija.</li></ul>
+<p>Merenje u zadatku <a href="../problems/leetcode_0087_scramble_string/index.html#poredjenje">Scramble String</a> pokazuje baš drugi slučaj. Pamćenje je na običnim rečima nekoliko puta brže, a tabela ima vreme koje ne zavisi od ulaza.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Niz je dugačak.</b> Za n = 10.000 tabela ima pedeset miliona polja, a koraka sa podelom je preko sto šezdeset milijardi.</li><li><b>Dovoljan je početak niza.</b> Ako se poslednji korak uvek dešava na kraju, jedna dimenzija je dovoljna, i sve ostalo je višak.</li><li><b>Delovi nisu uzastopni.</b> Za proizvoljne izbore članova intervali ne znače ništa; tu su potrebni <a href="podskupovi.html">podskupovi</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Granice.</b> Deo sa početkom i i dužinom len završava se pre mesta i + len. Poslednji dozvoljen početak je n − len, pa opseg mora da bude <code>0..=n - len</code>.</li><li><b>Podela bez jednog dela.</b> Mesto podele ide od 1 do len − 1. Sa 0 ili len bi jedan deo bio prazan, a drugi isti onaj koji se upravo računa.</li><li><b>Dužina ili kraj.</b> Tabela može da se čuva i kao <code>[početak][kraj]</code>. Oba zapisa su dobra, ali mešanje ta dva u istom programu daje greške koje se teško nalaze.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0095_unique_bst_2/index.html">95. Unique Binary Search Trees II</a>: Sva različita stabla pretrage sa brojevima od 1 do n</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="katalanovi-brojevi.html">Catalan numbers</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":60,"of":145,"prev":{"name":"Interpolation search","href":"interpolaciona-pretraga.html"},"next":{"name":"Iterative deepening","href":"iterativno-produbljivanje.html"}}]);</script>
+</body>
+</html>

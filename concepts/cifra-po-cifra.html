@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digit by digit</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Digit by digit</h1><p><b>Cifra po cifra.</b> Broj se rastavlja deljenjem sa 10 i sastavlja množenjem sa 10, bez pretvaranja u tekst.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Dve osnovne operacije</h3><div><p>Broj je u računaru zapisan binarno, pa njegove decimalne cifre ne postoje kao niz koji može da se čita. Do njih se dolazi računanjem:</p>
+<ul><li><code>n % 10</code> je poslednja cifra;</li><li><code>n / 10</code> je broj bez poslednje cifre.</li></ul>
+<div class="strip"><div class="step"><span>n = 942</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>4</b></span><span class="c active"><b>2</b></span></div></div><div class="step"><span>n % 10 = 2, n / 10 = 94</span><div class="cells"><span class="c "><b>9</b></span><span class="c active"><b>4</b></span><span class="c dim"><b>2</b></span></div></div><div class="step"><span>n % 10 = 4, n / 10 = 9</span><div class="cells"><span class="c active"><b>9</b></span><span class="c dim"><b>4</b></span><span class="c dim"><b>2</b></span></div></div></div>
+<p>Cifre izlaze <b>od kraja</b>. Nekad to baš odgovara, a nekad se mora paziti da se ne dobije obrnut redosled.</p></div></section>
+<section><h3>Sastavljanje broja</h3><div><p>Obrnut postupak: postojeći broj se pomnoži sa 10, pa se doda nova cifra. Time se sve dosadašnje cifre pomere za jedno mesto ulevo.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> value = <span class="t-num">0</span>;
+<span class="t-kw">for</span> digit <span class="t-kw">in</span> [<span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">2</span>] {
+    value = value * <span class="t-num">10</span> + digit; <span class="t-com">// 9, pa 94, pa 942</span>
+}
+assert_eq!(value, <span class="t-num">942</span>);</pre></div></section>
+<section><h3>Spojeno: obrtanje broja</h3><div><p>Ako se cifre skidaju sa kraja jednog broja i dodaju na kraj drugog, dobija se obrnut broj:</p>
+<pre><span class="t-kw">fn</span> reversed(<span class="t-kw">mut</span> n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        result = result * <span class="t-num">10</span> + n % <span class="t-num">10</span>;
+        n /= <span class="t-num">10</span>;
+    }
+    result
+}
+
+assert_eq!(reversed(<span class="t-num">942</span>), <span class="t-num">249</span>);
+assert_eq!(reversed(<span class="t-num">1200</span>), <span class="t-num">21</span>); <span class="t-com">// nule sa kraja postaju vodeće i nestaju</span></pre>
+<p>Drugi primer pokazuje da obrtanje dva puta ne vraća uvek početni broj.</p></div></section>
+<section><h3>Koliko koraka ima</h3><div><p>Petlja se ponovi jednom za svaku cifru. Broj n ima otprilike log₁₀ n cifara, pa je vreme <b>O(log n)</b>. Za najveći <code>i32</code> to je samo 10 koraka.</p>
+<p>Ako se kaže „O(n)“, obično se misli na broj cifara, a ne na vrednost broja. Vredi uvek proveriti šta u tekstu znači n.</p></div></section>
+<section><h3>Prekoračenje</h3><div><p>Množenje sa 10 brzo stiže do granice tipa. Za <code>i32</code> je granica 2.147.483.647, pa već desetocifren broj možda ne staje. Provera mora da bude <b>pre</b> računanja, ili ugrađena u njega:</p>
+<pre><span class="t-kw">fn</span> push_digit(value: <span class="t-ty">i32</span>, digit: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    value.checked_mul(<span class="t-num">10</span>)?.checked_add(digit)
+}
+
+assert_eq!(push_digit(<span class="t-num">214_748_364</span>, <span class="t-num">7</span>), <span class="t-ty">Some</span>(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>));
+assert_eq!(push_digit(<span class="t-num">214_748_364</span>, <span class="t-num">8</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Negativni brojevi</h3><div><p>U Rustu deljenje zaokružuje ka nuli, a ostatak zadržava znak deljenika. Zato isti postupak radi i za negativne brojeve, samo su i cifre negativne:</p>
+<pre>assert_eq!(-<span class="t-num">942</span> % <span class="t-num">10</span>, -<span class="t-num">2</span>);
+assert_eq!(-<span class="t-num">942</span> / <span class="t-num">10</span>, -<span class="t-num">94</span>);</pre>
+<p>Nije potrebno prvo uzeti apsolutnu vrednost. To je i bolje, jer <code>i32::MIN</code> nema pozitivnog para: 2.147.483.648 ne staje u <code>i32</code>.</p></div></section>
+<section><h3>Cifra kao znak</h3><div><p>Kad broj stiže kao tekst, znak se u vrednost pretvara oduzimanjem koda znaka <code>'0'</code>, jer su kodovi cifara uzastopni:</p>
+<pre><span class="t-kw">let</span> byte = <span class="t-num">b'7'</span>;
+assert_eq!(byte - <span class="t-num">b'0'</span>, <span class="t-num">7</span>);
+assert_eq!(<span class="t-num">'7'</span>.to_digit(<span class="t-num">10</span>), <span class="t-ty">Some</span>(<span class="t-num">7</span>));</pre>
+<p>Isti postupak u binarnom zapisu daje količnik bez deljenja: <a href="../problems/leetcode_0029_divide_integers/index.html#bit_po_bit">Divide Two Integers</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0007_reverse_integer/index.html">7. Reverse Integer</a>: Obrni cifre celog broja, a vrati 0 ako rezultat ne staje u 32 bita.</li><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li><li><a href="../problems/leetcode_0009_palindrome_number/index.html">9. Palindrome Number</a>: Proveri da li se broj isto čita sleva nadesno i zdesna nalevo.</li><li><a href="../problems/leetcode_0012_integer_to_roman/index.html">12. Integer to Roman</a>: Napiši ceo broj od 1 do 3999 rimskim brojevima.</li><li><a href="../problems/leetcode_0029_divide_integers/index.html">29. Divide Two Integers</a>: Podeli dva cela broja bez množenja, deljenja i ostatka.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0066_plus_one/index.html">66. Plus One</a>: Dodaj jedan broju koji je zapisan kao niz cifara.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0165_compare_version/index.html">165. Compare Version Numbers</a>: Uporedi dve verzije oblika 1.02.3 revizija po revizija.</li><li><a href="../problems/leetcode_0168_excel_column_title/index.html">168. Excel Sheet Column Title</a>: Naziv kolone u tabeli (A, Z, AA, ...) za dati redni broj.</li><li><a href="../problems/leetcode_0171_excel_sheet_column_number/index.html">171. Excel Sheet Column Number</a>: Redni broj kolone u tabeli za dati naziv (A, Z, AA, ...).</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li><li><a href="../problems/leetcode_0231_power_of_two/index.html">231. Power of Two</a>: Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.</li><li><a href="../problems/leetcode_0233_number_of_digit_one/index.html">233. Number of Digit One</a>: Koliko se puta cifra 1 javlja u zapisu svih brojeva od 0 do n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="parse.html">parse</a><a class="tag" href="rev.html">rev</a><a class="tag" href="rimski-brojevi.html">Roman numerals</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":33,"of":145,"prev":{"name":"Difference from minimum","href":"razlika-od-minimuma.html"},"next":{"name":"Dijkstra's algorithm","href":"dajkstrin-algoritam.html"}}]);</script>
+</body>
+</html>

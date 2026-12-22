@@ -1,0 +1,29 @@
+{
+  "razlicite": [
+    {"n": 10, "edits": 9, "full_table": 763.7, "full_table_mem": 772, "hirschberg": 1598.2, "hirschberg_mem": 376, "band": 1414.7, "band_mem": 992},
+    {"n": 30, "edits": 27, "full_table": 3229.1, "full_table_mem": 4612, "hirschberg": 6545.2, "hirschberg_mem": 1016, "band": 6609.4, "band_mem": 4736},
+    {"n": 100, "edits": 88, "full_table": 29113.7, "full_table_mem": 43236, "hirschberg": 48515.7, "hirschberg_mem": 3240, "band": 74928.0, "band_mem": 54144},
+    {"n": 300, "edits": 272, "full_table": 264619.9, "full_table_mem": 369636, "hirschberg": 365592.8, "hirschberg_mem": 9640, "band": 822027.7, "band_mem": 623680},
+    {"n": 1000, "edits": 887, "full_table": 3009027.5, "full_table_mem": 4032036, "hirschberg": 3749923.5, "hirschberg_mem": 32040, "band": 6301603.9, "band_mem": 4124128},
+    {"n": 3000, "edits": 2638, "full_table": 30218591.3, "full_table_mem": 36096036, "hirschberg": 32878739.0, "hirschberg_mem": 96040, "band": 81125581.0, "band_mem": 49240416},
+    {"n": 10000, "edits": 8807, "full_table": 387466589.0, "full_table_mem": 400320036, "hirschberg": 361550802.0, "hirschberg_mem": 320040, "band": 1210984439.0, "band_mem": 655665568}
+  ],
+  "slicne": [
+    {"n": 10, "edits": 1, "full_table": 882.2, "full_table_mem": 772, "hirschberg": 1495.7, "hirschberg_mem": 376, "band": 612.6, "band_mem": 376},
+    {"n": 30, "edits": 1, "full_table": 4013.9, "full_table_mem": 4464, "hirschberg": 6446.9, "hirschberg_mem": 984, "band": 937.2, "band_mem": 1116},
+    {"n": 100, "edits": 2, "full_table": 28976.1, "full_table_mem": 43236, "hirschberg": 47705.2, "hirschberg_mem": 3240, "band": 2780.4, "band_mem": 4048},
+    {"n": 300, "edits": 6, "full_table": 223364.8, "full_table_mem": 370848, "hirschberg": 364771.7, "hirschberg_mem": 9656, "band": 19400.8, "band_mem": 18076},
+    {"n": 1000, "edits": 20, "full_table": 2279745.6, "full_table_mem": 4048100, "hirschberg": 3743358.8, "hirschberg_mem": 32120, "band": 251070.6, "band_mem": 168224},
+    {"n": 3000, "edits": 60, "full_table": 23288206.7, "full_table_mem": 36108048, "hirschberg": 33832770.7, "hirschberg_mem": 96056, "band": 1768865.3, "band_mem": 852300},
+    {"n": 10000, "edits": 193, "full_table": 313711720.0, "full_table_mem": 400320036, "hirschberg": 374774674.0, "hirschberg_mem": 320040, "band": 20268487.0, "band_mem": 10481056}
+  ],
+  "pomerene": [
+    {"n": 10, "edits": 2, "full_table": 812.7, "full_table_mem": 772, "hirschberg": 1476.6, "hirschberg_mem": 376, "band": 752.1, "band_mem": 464},
+    {"n": 30, "edits": 6, "full_table": 4072.5, "full_table_mem": 4612, "hirschberg": 6318.9, "hirschberg_mem": 1016, "band": 2234.1, "band_mem": 1760},
+    {"n": 100, "edits": 20, "full_table": 29498.1, "full_table_mem": 43236, "hirschberg": 49626.1, "hirschberg_mem": 3240, "band": 23633.8, "band_mem": 15360},
+    {"n": 300, "edits": 60, "full_table": 221388.2, "full_table_mem": 369636, "hirschberg": 380334.9, "hirschberg_mem": 9640, "band": 140467.2, "band_mem": 84288},
+    {"n": 1000, "edits": 200, "full_table": 2257795.6, "full_table_mem": 4032036, "hirschberg": 3816150.9, "hirschberg_mem": 32040, "band": 1862429.4, "band_mem": 1049056},
+    {"n": 3000, "edits": 600, "full_table": 23115311.3, "full_table_mem": 36096036, "hirschberg": 33650633.7, "hirschberg_mem": 96040, "band": 22092000.3, "band_mem": 12364128},
+    {"n": 10000, "edits": 2000, "full_table": 304719047.0, "full_table_mem": 400320036, "hirschberg": 361987569.0, "hirschberg_mem": 320040, "band": 165535102.0, "band_mem": 82168224}
+  ]
+}

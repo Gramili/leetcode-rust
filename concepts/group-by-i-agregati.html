@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROUP BY and aggregates</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>GROUP BY and aggregates</h1><p><b>GROUP BY i agregati.</b> GROUP BY od svih redova sa istim ključem pravi jedan, a agregati (COUNT, SUM, MAX) kažu šta o grupi ostaje zapisano.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Mnoga pitanja nisu o pojedinačnom redu, nego o gomili: koliko porudžbina ima svaki kupac, kolika je najveća plata u odeljenju, koji email se ponavlja. Odgovor tada nema onoliko redova koliko i tabela, nego onoliko koliko ima različitih kupaca, odeljenja ili adresa.</p>
+<p><code>GROUP BY</code> kaže <b>po čemu</b> se redovi slažu na gomile. Agregat kaže <b>šta</b> se iz svake gomile čita: broj redova, zbir, najveća vrednost. Sve ostalo o pojedinačnim redovima se gubi, i iz toga potiču i korist i skoro sve zamke.</p>
+<p>Svi primeri rade nad ovom tabelom:</p>
+<pre>CREATE TABLE Employee (name TEXT, dept TEXT, salary INTEGER);
+INSERT INTO Employee VALUES
+  ('Ana', 'IT', 90), ('Bob', 'IT', 80), ('Ceca', 'HR', 80),
+  ('Dule', 'HR', NULL), ('Eva', 'IT', 90);</pre>
+<pre>SELECT dept, COUNT(*) AS ljudi, MAX(salary) AS najvise
+FROM Employee
+GROUP BY dept
+ORDER BY dept;
+-- HR 2 80
+-- IT 3 90</pre></div></section>
+<section><h3>Kako radi</h3><div><p>Zamisli jednu fioku za svaku vrednost ključa. Redovi se čitaju jedan po jedan, i svaki promeni samo ono što piše na njegovoj fioci. Za <code>MAX(salary)</code>, sa redovima poređanim kao u tabeli:</p>
+<div class="strip"><div class="step"><span>red</span><div class="cells"><span class="c active"><b>90</b><small>IT</small></span><span class="c compare"><b>80</b><small>IT</small></span><span class="c active"><b>80</b><small>HR</small></span><span class="c compare"><b>NULL</b><small>HR</small></span><span class="c compare"><b>90</b><small>IT</small></span></div></div><div class="step"><span>IT</span><div class="cells"><span class="c found"><b>90</b></span><span class="c "><b>90</b></span><span class="c "><b>90</b></span><span class="c "><b>90</b></span><span class="c "><b>90</b></span></div></div><div class="step"><span>HR</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>80</b></span><span class="c "><b>80</b></span><span class="c "><b>80</b></span></div></div></div>
+<p>Istaknuti su redovi koji su promenili broj na svojoj fioci; ostali su samo upoređeni sa njim. Ljudi se nigde ne čuvaju. Od svih redova iz IT-a ostaje jedan broj, pa je memorija srazmerna broju <b>grupa</b>, a ne broju redova. Isti rad, red po red, prikazuje scena <a href="../problems/leetcode_0184_department_highest_salary/index.html#spoj">MAX i spoj</a>.</p>
+<p>Baza ima dva uobičajena načina:</p>
+<ul><li><b>Heš tabela</b>: ključ vodi do fioke, kao <a href="hashmap.html">HashMap</a> u programu. Jedan prolaz, O(n) u proseku.</li><li><b>Uređivanje</b>: redovi se urede po ključu, pa grupe stoje jedna za drugom. To je O(n log n), ali ako po ključu već postoji indeks, uređivanje otpada.</li></ul>
+<p>SQLite koristi drugi način, i u planu se to vidi kao <code>USE TEMP B-TREE FOR GROUP BY</code>. Izlaz zato često izgleda uređen po ključu. Na to se ne treba oslanjati: bez <code>ORDER BY</code> redosled nije obećan, a u MySQL-u je od verzije 8 i stvarno drugačiji.</p></div></section>
+<section><h3>Šta sme da stoji u SELECT-u</h3><div><p>Jedan red izlaza predstavlja celu grupu. Zato u <code>SELECT</code>-u imaju smisla samo dve stvari: kolona iz <code>GROUP BY</code>, jer je ista za celu grupu, i agregat, jer je izračunat iz cele grupe.</p>
+<pre>-- GREŠKA u MySQL-u, 1055: koje ime, kad ih je u grupi tri?
+SELECT dept, name, MAX(salary)
+FROM Employee
+GROUP BY dept;</pre>
+<p>MySQL ovo odbija dok je uključen <code>ONLY_FULL_GROUP_BY</code>, a od verzije 5.7 je uključen unapred. SQLite prima i bira sam: uz jedan <code>MAX</code> ili <code>MIN</code> uzima red u kome je ta vrednost, a inače proizvoljan. U oba slučaja dobija se <b>jedno</b> ime. Kad najveću platu ima dvoje, jedno od njih nestane bez poruke.</p>
+<p>Izuzetak je kolona koju ključ određuje. Ako se grupiše po <code>id</code>-u, koji je primarni ključ, onda svaka grupa ima jedno ime, i MySQL dozvoljava da se <code>name</code> napiše.</p></div></section>
+<section><h3>Broj je jedno, a red drugo</h3><div><p>„Kolika je najveća plata“ i „ko je prima“ su dva pitanja. <code>GROUP BY</code> odgovara na prvo. Za drugo postoje dva puta:</p>
+<ul><li>nađi broj, pa ga <a href="spajanje-tabela.html">spoji</a> nazad sa tabelom, po ključu <b>i</b> po vrednosti, kao u sceni <a href="../problems/leetcode_0184_department_highest_salary/index.html#spoj">MAX i spoj</a>;</li><li>ne sabijaj redove uopšte, nego uz svaki upiši mesto u grupi. To radi <a href="prozorska-funkcija.html">prozorska funkcija</a>, kao u sceni <a href="../problems/leetcode_0184_department_highest_salary/index.html#rang">RANK</a>.</li></ul>
+<p>Čim zatreba više od jednog reda po grupi, na primer tri najveće plate, <code>MAX</code> više ne pomaže i ostaje drugi put: <a href="../problems/leetcode_0185_department_top_three_salaries/index.html#rang">zadatak 185</a>.</p></div></section>
+<section><h3>WHERE i HAVING</h3><div><p>Oba filtriraju, ali u različitom trenutku. <code>WHERE</code> bira <b>redove</b> pre slaganja na gomile, a <code>HAVING</code> bira <b>gomile</b> kad su već izbrojane.</p>
+<pre>SELECT dept, COUNT(*) AS ljudi
+FROM Employee
+WHERE salary &gt;= 80        -- Dule ispada pre brojanja
+GROUP BY dept
+HAVING COUNT(*) &gt;= 2;     -- HR sada ima jednog, pa ispada
+-- IT 3</pre>
+<p>Uslov nad agregatom u <code>WHERE</code> ne prolazi, jer zbir tada još ne postoji. Obrnuto, uslov nad običnom kolonom u <code>HAVING</code> ume da prođe, ali se nepotrebno slažu redovi koji će ionako biti bačeni. Najkraći primer za <code>HAVING</code> je traženje ponovljenih vrednosti, <code>HAVING COUNT(*) &gt; 1</code>, u <a href="../problems/leetcode_0182_duplicate_emails/index.html#grupe">zadatku 182</a>.</p></div></section>
+<section><h3>Šta agregat radi sa NULL</h3><div><p>Agregati preskaču <a href="null-u-sql.html">NULL</a>, osim <code>COUNT(*)</code>, koji broji redove, a ne vrednosti.</p>
+<pre>SELECT COUNT(*) AS redova, COUNT(salary) AS poznatih,
+  COUNT(DISTINCT salary) AS razlicitih, AVG(salary) AS prosek
+FROM Employee;
+-- 5 4 2 85.0</pre>
+<p>Prosek je 85, jer se deli sa 4, a ne sa 5. Ako nepoznata plata treba da se računa kao nula, to mora da piše: <code>AVG(COALESCE(salary, 0))</code>.</p>
+<p>U <code>GROUP BY</code> je obrnuto od običnog poređenja: svi redovi kojima je ključ <code>NULL</code> idu u <b>istu</b> grupu, iako <code>NULL = NULL</code> nije tačno.</p></div></section>
+<section><h3>Prazan ulaz</h3><div><p>Agregat bez <code>GROUP BY</code> uvek vraća tačno jedan red. Sa <code>GROUP BY</code> vraća po red za svaku grupu, a kad redova nema, nema ni grupa.</p>
+<pre>SELECT COUNT(*), MAX(salary) FROM Employee WHERE salary &gt; 500;
+-- 0 NULL
+
+SELECT dept, COUNT(*) FROM Employee WHERE salary &gt; 500 GROUP BY dept;
+-- bez ijednog reda</pre>
+<p>Prvi oblik je koristan kad odgovor mora da bude <code>NULL</code>, a ne prazan rezultat. Na tome počiva scena <a href="../problems/leetcode_0176_second_highest_salary/index.html#max_ispod_max">MAX ispod MAX</a>. Drugi objašnjava zašto kupac bez porudžbina nikad ne dobije nulu: njega u tabeli porudžbina nema, pa nema ni grupe. Nula se dobija kad se krene od kupaca, sa <code>LEFT JOIN</code>, i broji kolona iz <b>desne</b> tabele, na primer <code>COUNT(o.id)</code>. <code>COUNT(*)</code> bi tu dao 1, jer broji i red dopunjen sa <code>NULL</code>.</p></div></section>
+<section><h3>Ključ od više kolona i izračunat ključ</h3><div><p><code>GROUP BY a, b</code> pravi grupu za svaki <b>par</b> vrednosti. Što je više kolona u ključu, grupe su manje. Dodavanje kolone samo da bi nestala greška 1055 zato menja rezultat: <code>GROUP BY dept, name</code> svakog čoveka stavi u njegovu grupu.</p>
+<p>Nekad je baš to potrebno. U sceni <a href="../problems/leetcode_0178_rank_scores/index.html#spoj">Spoj i GROUP BY</a> u ključ ulazi i <code>id</code>, da se dva učesnika sa istom ocenom ne bi spojila u jedan red.</p>
+<p>Ključ može i da se izračuna. Scena <a href="../problems/leetcode_0180_consecutive_numbers/index.html#ostrva">Ostrva</a> uzastopne jednake redove skuplja tako što im prvo izračuna zajedničku oznaku, pa grupiše po njoj.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Spajanje pre sabiranja.</b> Ako red iz leve tabele ima tri para, u zbir ulazi tri puta. Prvo saberi, pa spoji.</li><li><b><code>COUNT(kolona)</code> umesto <code>COUNT(*)</code>.</b> Razlikuju se tek kad se pojavi <code>NULL</code>, dakle obično kasnije.</li><li><b><code>COUNT</code> gde treba <code>COUNT(DISTINCT ...)</code>.</b> Prvi broji redove, a drugi vrednosti. Na tome se lomi scena <a href="../problems/leetcode_0185_department_top_three_salaries/index.html#prebroj_vece">Prebroj veće</a>.</li><li><b>Dva najveća odjednom.</b> <code>MAX(datum), MAX(id)</code> ne moraju da budu iz istog reda. Za „poslednji red“ treba mesto u grupi, a ne dva maksimuma.</li><li><b>Grupisanje po imenu</b> umesto po ključu. Dva odeljenja istog imena postanu jedno.</li></ul></div></section>
+<section><h3>Kada ne treba</h3><div><p>Kad redovi moraju da ostanu, a treba im samo dodati zbir ili mesto, to je posao za <a href="prozorska-funkcija.html">prozorsku funkciju</a>. Kad treba samo znati da li bar jedan red postoji, <code>EXISTS</code> sme da stane kod prvog, a <code>COUNT(*) &gt; 0</code> broji do kraja. Kad treba jedna najveća vrednost u celoj tabeli, <code>GROUP BY</code> nije ni potreban: dovoljan je sam <code>MAX</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0176_second_highest_salary/index.html">176. Second Highest Salary</a>: Druga najveća različita plata, ili NULL kad je nema. Drugi red nije isto što i druga plata.</li><li><a href="../problems/leetcode_0177_nth_highest_salary/index.html">177. Nth Highest Salary</a>: N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.</li><li><a href="../problems/leetcode_0178_rank_scores/index.html">178. Rank Scores</a>: Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.</li><li><a href="../problems/leetcode_0180_consecutive_numbers/index.html">180. Consecutive Numbers</a>: Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.</li><li><a href="../problems/leetcode_0182_duplicate_emails/index.html">182. Duplicate Emails</a>: Koje se adrese javljaju više od jednom. Duplikat nije osobina reda, nego cele grupe.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li><li><a href="../problems/leetcode_0196_delete_duplicate_emails/index.html">196. Delete Duplicate Emails</a>: Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="relaciona-tabela.html">Relational table</a><a class="tag" href="samospajanje.html">Self join</a><a class="tag" href="podupit.html">Subquery</a><a class="tag" href="spajanje-tabela.html">Table join</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":51,"of":145,"prev":{"name":"Greedy","href":"pohlepni-izbor.html"},"next":{"name":"Grouping consecutive runs","href":"grupisanje-uzastopnih.html"}}]);</script>
+</body>
+</html>

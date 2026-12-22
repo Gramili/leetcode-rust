@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijkstra's algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Dijkstra's algorithm</h1><p><b>Dajkstrin algoritam.</b> Najjeftiniji put kroz mrežu: iz gomile uvek izađe najjeftinije poznato mesto, i od tada je njegova cena konačna.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Data je mreža mesta povezanih vezama, i svaka veza ima cenu. Traži se najjeftiniji put od početka do nekog mesta. <a href="pretraga-u-sirinu.html">Pretraga u širinu</a> to rešava samo kad sve veze koštaju isto. Dajkstrin algoritam (Edsger Dijkstra, 1959) radi za bilo koje cene koje <b>nisu negativne</b>.</p></div></section>
+<section><h3>Ideja</h3><div><p>Za svako mesto se pamti najmanja do sada nađena cena. Mesta koja čekaju stoje u gomili. Ponavlja se:</p>
+<ol><li>Uzmi mesto sa najmanjom cenom.</li><li>Ta cena je konačna.</li><li>Za svakog suseda proveri da li je put preko ovog mesta jeftiniji od dosadašnjeg. Ako jeste, upiši novu cenu i stavi ga u gomilu.</li></ol>
+<p>Mreža sa četiri mesta: A–B košta 4, A–C košta 1, C–B košta 2, B–D košta 5.</p>
+<div class="strip"><div class="step"><span>početak         </span><div class="cells"><span class="c active"><b>A</b><small>0</small></span><span class="c "><b>B</b><small>∞</small></span><span class="c "><b>C</b><small>∞</small></span><span class="c "><b>D</b><small>∞</small></span></div></div><div class="step"><span>izlazi A (0)    </span><div class="cells"><span class="c found"><b>A</b><small>0</small></span><span class="c compare"><b>B</b><small>4</small></span><span class="c compare"><b>C</b><small>1</small></span><span class="c "><b>D</b><small>∞</small></span></div></div><div class="step"><span>izlazi C (1)    </span><div class="cells"><span class="c found"><b>A</b><small>0</small></span><span class="c compare"><b>B</b><small>3</small></span><span class="c found"><b>C</b><small>1</small></span><span class="c "><b>D</b><small>∞</small></span></div></div><div class="step"><span>izlazi B (3)    </span><div class="cells"><span class="c found"><b>A</b><small>0</small></span><span class="c found"><b>B</b><small>3</small></span><span class="c found"><b>C</b><small>1</small></span><span class="c compare"><b>D</b><small>8</small></span></div></div><div class="step"><span>izlazi D (8)    </span><div class="cells"><span class="c found"><b>A</b><small>0</small></span><span class="c found"><b>B</b><small>3</small></span><span class="c found"><b>C</b><small>1</small></span><span class="c found"><b>D</b><small>8</small></span></div></div></div>
+<p>Cena za B je prvo bila 4, a preko C je popravljena na 3 pre nego što je B izašlo iz gomile.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-com">/// `roads[a]` su parovi (susedno mesto, cena). Vraća cenu do svakog mesta.</span>
+<span class="t-kw">fn</span> cheapest(roads: &amp;[<span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">u32</span>)&gt;], start: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Option</span>&lt;<span class="t-ty">u32</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-ty">None</span>; roads.len()];
+    best[start] = <span class="t-ty">Some</span>(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::from([<span class="t-ty">Reverse</span>((<span class="t-num">0</span>, start))]);
+
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-ty">Reverse</span>((cost, place))) = heap.pop() {
+        <span class="t-kw">if</span> best[place].is_some_and(|known| cost &gt; known) {
+            <span class="t-kw">continue</span>; <span class="t-com">// zastareo zapis, već je nađeno bolje</span>
+        }
+        <span class="t-kw">for</span> &amp;(next, price) <span class="t-kw">in</span> &amp;roads[place] {
+            <span class="t-kw">let</span> total = cost + price;
+            <span class="t-kw">if</span> best[next].is_none_or(|known| total &lt; known) {
+                best[next] = <span class="t-ty">Some</span>(total);
+                heap.push(<span class="t-ty">Reverse</span>((total, next)));
+            }
+        }
+    }
+    best
+}
+
+<span class="t-com">// 0 = A, 1 = B, 2 = C, 3 = D; mesto 4 nije povezano</span>
+<span class="t-kw">let</span> roads = vec![
+    vec![(<span class="t-num">1</span>, <span class="t-num">4</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>)],
+    vec![(<span class="t-num">0</span>, <span class="t-num">4</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">5</span>)],
+    vec![(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>)],
+    vec![(<span class="t-num">1</span>, <span class="t-num">5</span>)],
+    vec![],
+];
+assert_eq!(
+    cheapest(&amp;roads, <span class="t-num">0</span>),
+    [<span class="t-ty">Some</span>(<span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">8</span>), <span class="t-ty">None</span>]
+);</pre>
+<p><a href="binaryheap.html">BinaryHeap</a> daje najveći element, pa je cena umotana u <a href="reverse.html">Reverse</a>. Cena mora da bude <b>prva</b> u paru, jer se parovi porede redom po članovima.</p></div></section>
+<section><h3>Zašto je prvi izlazak konačan</h3><div><p>Neka mesto X izlazi sa cenom 7. Svaki drugi put do X mora u nekom trenutku da izađe iz završenog dela, i to kroz mesto koje još čeka u gomili. Ono košta bar 7, jer bi inače izašlo pre X. Ostatak puta ne može da pojeftini, jer negativnih cena nema. Dakle nijedan drugi put nije jeftiniji od 7.</p>
+<p>Argument stoji na rečima „ne može da pojeftini“. Sa jednom negativnom vezom više ne važi, i algoritam može da vrati pogrešnu cenu bez ikakvog upozorenja. Za negativne cene postoje drugi postupci, na primer Belman–Fordov.</p></div></section>
+<section><h3>Zastareli zapisi</h3><div><p>Iz sredine gomile element ne može da se izbaci niti promeni. Kad se nađe bolja cena, doda se nov zapis, a stari ostane. Kasnije izađe sa cenom većom od upisane, i tada se preskoči. Bez te provere odgovor bi i dalje bio tačan, ali bi se susedi istog mesta obrađivali više puta.</p></div></section>
+<section><h3>Složenost</h3><div><p>Za n mesta i m veza u gomilu uđe najviše m zapisa, pa je vreme O(m log m), a memorija O(n + m). U tabeli m × n svako polje ima najviše četiri suseda, i to postaje O(m · n log(m · n)).</p>
+<p>Ako treba samo jedno mesto, sme da se stane čim <b>ono izađe</b> iz gomile. Nije dovoljno da je u nju ušlo: upisana cena tada još može da se popravi.</p></div></section>
+<section><h3>Kada ne treba</h3><div><ul><li><b>Sve cene iste:</b> pretraga u širinu daje isto, bez logaritma.</li><li><b>Nema povratka:</b> ako se veze mogu poređati tako da sve vode unapred, dovoljna je petlja. U zadatku <a href="../problems/leetcode_0064_minimum_path_sum/index.html#dajkstra">Minimum Path Sum</a> se ide samo udesno i nadole, pa je <a href="jedan-red-tabele.html">jedan red tabele</a> višestruko brži. Da su dozvoljena sva četiri smera, petlja ne bi radila, a ovaj algoritam bi, uz dva nova suseda.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Beskonačna cena kao <code>u32::MAX</code> ume da se prelije čim joj se nešto doda. <code>Option</code>, kao u primeru, tu grešku ne dozvoljava.</li><li>Brojevi u <code>f64</code> nemaju potpun poredak, pa ne mogu pravo u <code>BinaryHeap</code>. Cene treba pretvoriti u cele brojeve, ili napisati sopstveni tip sa <code>total_cmp</code>.</li><li>Ako treba i sam put, uz cenu se pamti i prethodno mesto, pa se put čita unazad od cilja.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0064_minimum_path_sum/index.html">64. Minimum Path Sum</a>: Najmanji zbir cena na putu udesno i nadole kroz tabelu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="reverse.html">Reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":34,"of":145,"prev":{"name":"Digit by digit","href":"cifra-po-cifra.html"},"next":{"name":"Direct addressing","href":"direktno-adresiranje.html"}}]);</script>
+</body>
+</html>

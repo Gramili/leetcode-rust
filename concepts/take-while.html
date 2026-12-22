@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>take_while</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">take_while</h1><p>Uzima elemente sa početka dok uslov važi i staje na prvom za koji ne važi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.take_while" target="_blank" rel="noopener">Iterator::take_while ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.skip_while" target="_blank" rel="noopener">Iterator::skip_while ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map_while" target="_blank" rel="noopener">Iterator::map_while ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>take_while(uslov)</code> propušta elemente dok je uslov tačan. Prvi za koji nije tačan završava iterator, i posle njega se ništa ne gleda.</p>
+<div class="strip"><div class="step"><span>uslov: manje od 5</span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>3</b></span><span class="c compare"><b>7</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>4</b></span></div></div></div>
+<pre><span class="t-kw">let</span> small: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">2</span>, <span class="t-num">4</span>].into_iter().take_while(|&amp;x| x &lt; <span class="t-num">5</span>).collect();
+assert_eq!(small, [<span class="t-num">1</span>, <span class="t-num">3</span>]); <span class="t-com">// 2 i 4 su manji, ali su posle 7</span></pre></div></section>
+<section><h3>Nije isto što i filter</h3><div><p><code>filter</code> pregleda sve elemente i zadržava odgovarajuće, gde god da su. <code>take_while</code> uzima samo <b>neprekidan početak</b>:</p>
+<pre><span class="t-kw">let</span> n = [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">2</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;_&gt; = n.iter().filter(|&amp;&amp;x| x &lt; <span class="t-num">5</span>).collect();
+<span class="t-kw">let</span> start: <span class="t-ty">Vec</span>&lt;_&gt; = n.iter().take_while(|&amp;&amp;x| x &lt; <span class="t-num">5</span>).collect();
+
+assert_eq!(all.len(), <span class="t-num">4</span>);
+assert_eq!(start.len(), <span class="t-num">2</span>);</pre>
+<p>Zamena jednog drugim je česta greška. Na primer, zajednički prefiks reči <code>axcd</code> i <code>abcd</code> je <code>a</code>. Sa <code>filter</code> bi se prebrojala sva jednaka mesta, njih tri.</p></div></section>
+<section><h3>Koliko ih ima na početku</h3><div><p>Uz <code>count</code> se dobija dužina početka koji ispunjava uslov. To je isto što i indeks prvog koji ga <b>ne</b> ispunjava:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"042kg"</span>;
+<span class="t-kw">let</span> digits = text.bytes().take_while(<span class="t-ty">u8</span>::is_ascii_digit).count();
+
+assert_eq!(digits, <span class="t-num">3</span>);
+assert_eq!(&amp;text[..digits], <span class="t-num">"042"</span>);</pre>
+<p>Ovako se broj odvaja od ostatka teksta u zadatku <a href="../problems/leetcode_0008_atoi/index.html#parse">String to Integer (atoi)</a>. U zadatku <a href="../problems/leetcode_0014_longest_common_prefix/index.html#krajnje_reci">Longest Common Prefix</a> se isto broji nad parovima koje pravi <a href="zip.html">zip</a>.</p></div></section>
+<section><h3>Beskonačni iteratori</h3><div><p>Pošto staje sam, može da ograniči niz koji nema kraj:</p>
+<pre><span class="t-kw">let</span> squares: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">1</span>..).map(|x| x * x).take_while(|&amp;s| s &lt;= <span class="t-num">30</span>).collect();
+assert_eq!(squares, [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">16</span>, <span class="t-num">25</span>]);</pre>
+<p>Sa <code>filter</code> se ovaj program nikad ne bi završio, jer bi i dalje tražio sledeći broj. (Na kraju bi prekoračio tip.)</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta daje</th></tr></thead><tbody><tr><td><code>take(n)</code></td><td>najviše n elemenata</td></tr><tr><td><code>take_while(uslov)</code></td><td>početak dok uslov važi</td></tr><tr><td><code>skip_while(uslov)</code></td><td>sve <b>posle</b> tog početka</td></tr><tr><td><code>map_while(f)</code></td><td><code>map</code> koji staje kad <code>f</code> vrati <code>None</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> n = [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> rest: <span class="t-ty">Vec</span>&lt;_&gt; = n.iter().skip_while(|&amp;&amp;x| x &lt; <span class="t-num">5</span>).collect();
+assert_eq!(rest, [&amp;<span class="t-num">7</span>, &amp;<span class="t-num">2</span>]);
+
+<span class="t-com">// Pretvaraj dok uspeva.</span>
+<span class="t-kw">let</span> digits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = <span class="t-num">"12a3"</span>.chars().map_while(|c| c.to_digit(<span class="t-num">10</span>)).collect();
+assert_eq!(digits, [<span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p><code>map_while</code> je zgodan kad se provera i pretvaranje rade u istom potezu.</p></div></section>
+<section><h3>Zamka: granični element je potrošen</h3><div><p>Da bi saznao da treba da stane, <code>take_while</code> mora da pročita element koji ne odgovara. On se time gubi ako se iterator koristi i dalje:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> it = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">3</span>].into_iter();
+<span class="t-kw">let</span> start: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = it.by_ref().take_while(|&amp;x| x &lt; <span class="t-num">5</span>).collect();
+
+assert_eq!(start, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(it.next(), <span class="t-ty">Some</span>(<span class="t-num">3</span>)); <span class="t-com">// 9 je nestalo</span></pre>
+<p>Ako je i on potreban, koristi <a href="peekable.html">peekable</a> i <code>next_if</code>, koji element pogledaju pre nego što ga uzmu:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> it = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">3</span>].into_iter().peekable();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> start = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = it.next_if(|&amp;x| x &lt; <span class="t-num">5</span>) {
+    start.push(x);
+}
+
+assert_eq!(start, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(it.next(), <span class="t-ty">Some</span>(<span class="t-num">9</span>));</pre></div></section>
+<section><h3>Uslov dobija referencu</h3><div><p>Uslov samo gleda element, pa dobija <code>&amp;T</code>. Kod iteratora nad referencama to je <code>&amp;&amp;T</code>, i otuda zapis <code>|&amp;&amp;x|</code>. Kod parova iz <code>zip</code> je dovoljno <code>|(a, b)| a == b</code>.</p></div></section>
+<section><h3>Kad je niz sortiran</h3><div><p>Ako su svi koji ispunjavaju uslov na početku, granica može da se nađe i bez redom: <code>partition_point</code> je traži <a href="binarna-pretraga.html">binarnom pretragom</a>, u O(log n).</p>
+<pre><span class="t-kw">let</span> n = [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">9</span>];
+assert_eq!(n.partition_point(|&amp;x| x &lt; <span class="t-num">5</span>), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0014_longest_common_prefix/index.html">14. Longest Common Prefix</a>: Nađi najduži početak koji imaju sve reči.</li><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0058_length_of_last_word/index.html">58. Length of Last Word</a>: Koliko slova ima poslednja reč u tekstu?</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li><li><a href="../problems/leetcode_0204_count_primes/index.html">204. Count Primes</a>: Koliko ima prostih brojeva strogo manjih od n?</li><li><a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html">235. Lowest Common Ancestor of a Binary Search Tree</a>: Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="peekable.html">peekable</a><a class="tag" href="scan.html">scan</a><a class="tag" href="take.html">take</a><a class="tag" href="while-let.html">while let</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":103,"of":117,"prev":{"name":"take_if","href":"take-if.html"},"next":{"name":"to_ascii_lowercase and eq_ignore_ascii_case","href":"to-ascii-lowercase-i-eq-ignore-ascii-case.html"}}]);</script>
+</body>
+</html>

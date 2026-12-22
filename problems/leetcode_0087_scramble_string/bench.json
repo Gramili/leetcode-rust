@@ -1,0 +1,32 @@
+{
+  "scrambled": [
+    {"n": 4, "brute_force": 89.3, "letter_balance": 78.4, "memo": 116.1, "bit_rows": 123.3},
+    {"n": 6, "brute_force": 242.0, "letter_balance": 126.3, "memo": 170.8, "bit_rows": 214.9},
+    {"n": 8, "brute_force": 1069.2, "letter_balance": 182.1, "memo": 240.7, "bit_rows": 453.0},
+    {"n": 10, "brute_force": 7881.7, "letter_balance": 243.3, "memo": 437.6, "bit_rows": 649.0},
+    {"n": 12, "brute_force": null, "letter_balance": 311.4, "memo": 523.6, "bit_rows": 895.9},
+    {"n": 16, "brute_force": null, "letter_balance": 521.4, "memo": 755.5, "bit_rows": 1509.5},
+    {"n": 20, "brute_force": null, "letter_balance": 815.1, "memo": 995.3, "bit_rows": 2430.8},
+    {"n": 30, "brute_force": null, "letter_balance": null, "memo": 2033.0, "bit_rows": 6074.4}
+  ],
+  "shuffled": [
+    {"n": 4, "brute_force": 107.7, "letter_balance": 84.5, "memo": 122.6, "bit_rows": 122.9},
+    {"n": 6, "brute_force": 778.7, "letter_balance": 136.1, "memo": 179.5, "bit_rows": 215.1},
+    {"n": 8, "brute_force": 10463.1, "letter_balance": 201.2, "memo": 250.2, "bit_rows": 456.5},
+    {"n": 10, "brute_force": 158628.7, "letter_balance": 289.6, "memo": 436.7, "bit_rows": 651.3},
+    {"n": 12, "brute_force": null, "letter_balance": 483.2, "memo": 540.9, "bit_rows": 900.4},
+    {"n": 16, "brute_force": null, "letter_balance": 1549.2, "memo": 806.5, "bit_rows": 1505.0},
+    {"n": 20, "brute_force": null, "letter_balance": 2277.8, "memo": 1036.0, "bit_rows": 2455.0},
+    {"n": 30, "brute_force": null, "letter_balance": null, "memo": 1812.3, "bit_rows": 6203.8}
+  ],
+  "blocks": [
+    {"n": 4, "brute_force": 193.1, "letter_balance": 92.9, "memo": 123.1, "bit_rows": 141.0},
+    {"n": 6, "brute_force": 1138.7, "letter_balance": 152.2, "memo": 177.3, "bit_rows": 214.9},
+    {"n": 8, "brute_force": 17254.2, "letter_balance": 216.3, "memo": 248.5, "bit_rows": 452.5},
+    {"n": 10, "brute_force": 158392.3, "letter_balance": 702.1, "memo": 540.8, "bit_rows": 650.9},
+    {"n": 12, "brute_force": null, "letter_balance": 725.8, "memo": 623.0, "bit_rows": 891.9},
+    {"n": 16, "brute_force": null, "letter_balance": 3226.9, "memo": 1194.0, "bit_rows": 1519.9},
+    {"n": 20, "brute_force": null, "letter_balance": 13135.5, "memo": 2071.8, "bit_rows": 2438.2},
+    {"n": 30, "brute_force": null, "letter_balance": null, "memo": 6800.1, "bit_rows": 6363.8}
+  ]
+}

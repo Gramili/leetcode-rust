@@ -1,0 +1,29 @@
+{
+  "same": [
+    {"n": 1, "as_text": 223.1, "level_by_level": 297.6, "pair_stack": 93.4, "recursive": 22.3},
+    {"n": 3, "as_text": 524.7, "level_by_level": 558.4, "pair_stack": 135.1, "recursive": 46.9},
+    {"n": 10, "as_text": 1557.6, "level_by_level": 1641.9, "pair_stack": 326.6, "recursive": 188.1},
+    {"n": 30, "as_text": 3818.1, "level_by_level": 5459.5, "pair_stack": 759.4, "recursive": 584.2},
+    {"n": 100, "as_text": 11016.2, "level_by_level": 15436.9, "pair_stack": 2407.1, "recursive": 2020.8},
+    {"n": 1000, "as_text": 104545.6, "level_by_level": 111578.8, "pair_stack": 22396.5, "recursive": 21125.4},
+    {"n": 10000, "as_text": 1165007.6, "level_by_level": 1159881.4, "pair_stack": 249681.0, "recursive": 219179.1}
+  ],
+  "differ": [
+    {"n": 1, "as_text": 164.6, "level_by_level": 99.2, "pair_stack": 36.9, "recursive": 16.4},
+    {"n": 3, "as_text": 529.8, "level_by_level": 244.9, "pair_stack": 94.2, "recursive": 33.6},
+    {"n": 10, "as_text": 1494.6, "level_by_level": 712.1, "pair_stack": 211.5, "recursive": 107.9},
+    {"n": 30, "as_text": 3801.2, "level_by_level": 2336.1, "pair_stack": 486.2, "recursive": 313.4},
+    {"n": 100, "as_text": 10973.1, "level_by_level": 6615.6, "pair_stack": 1267.6, "recursive": 1006.3},
+    {"n": 1000, "as_text": 103317.5, "level_by_level": 51163.9, "pair_stack": 11428.4, "recursive": 11790.9},
+    {"n": 10000, "as_text": 1128999.2, "level_by_level": 509655.9, "pair_stack": 125466.8, "recursive": 126294.8}
+  ],
+  "chain": [
+    {"n": 1, "as_text": 164.8, "level_by_level": 276.6, "pair_stack": 89.4, "recursive": 22.0},
+    {"n": 3, "as_text": 522.1, "level_by_level": 629.5, "pair_stack": 128.5, "recursive": 48.1},
+    {"n": 10, "as_text": 1445.5, "level_by_level": 1840.0, "pair_stack": 342.8, "recursive": 163.3},
+    {"n": 30, "as_text": 4153.7, "level_by_level": 4973.6, "pair_stack": 751.3, "recursive": 550.3},
+    {"n": 100, "as_text": 11195.7, "level_by_level": 16016.1, "pair_stack": 2289.3, "recursive": 1977.9},
+    {"n": 1000, "as_text": 106725.9, "level_by_level": 159738.0, "pair_stack": 20744.6, "recursive": 20570.1},
+    {"n": 10000, "as_text": 1107894.2, "level_by_level": 1618856.2, "pair_stack": 219406.1, "recursive": 233199.1}
+  ]
+}

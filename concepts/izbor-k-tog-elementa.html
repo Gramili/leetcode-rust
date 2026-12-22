@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickselect</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Quickselect</h1><p><b>Izbor k-tog elementa.</b> Nađi element koji bi posle sortiranja bio na mestu k, a da se ostalo ne sortira.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Pitanje</h3><div><p>Koji je treći najmanji broj? Koja je medijana? Koji rezultat deli najboljih 10 % od ostalih? Sve su to ista pitanja: koji bi element bio na mestu k kad bi niz bio sortiran.</p>
+<p>Najlakši odgovor je da se niz sortira i pročita mesto k. To košta O(n log n), a uredi i sve ono što niko nije pitao. Za jedan element je dovoljno manje.</p></div></section>
+<section><h3>Glavna ideja: odbaci grupu</h3><div><p>Da bi se našao k-ti, ne mora se znati redosled onih ispred njega. Dovoljno je znati <b>da jesu</b> ispred. Ako se za celu grupu dokaže da spada među prvih k, ona se odbaci, a k se smanji za njenu veličinu.</p>
+<p>Razni algoritmi se razlikuju samo po tome kako dođu do takve grupe.</p></div></section>
+<section><h3>Dva sortirana niza</h3><div><p>Ako treba odbaciti <code>skip</code> najmanjih, iz svakog niza se pogleda grupa od polovine toga i porede se poslednji članovi. Grupa sa manjim poslednjim članom odlazi cela:</p>
+<div class="strip"><div class="step"><span>skip = 4, grupe po 2</span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>4</b></span><span class="c "><b>9</b></span><span class="c "><b>12</b></span></div></div><div class="step"><span>drugi niz</span><div class="cells"><span class="c "><b>2</b></span><span class="c compare"><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>3 &lt; 4, odbaci 2 i 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>9</b></span><span class="c "><b>12</b></span></div></div><div class="step"><span>drugi niz</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span></div></div></div>
+<p>Zašto sme: ispred broja 3 može da bude samo 2 iz njegove grupe i 1 iz prve. To je najviše dva broja, a odbacuje ih se četiri.</p>
+<pre><span class="t-com">/// Element na mestu k (od nule) u uniji dva sortirana niza.</span>
+<span class="t-kw">fn</span> kth(<span class="t-kw">mut</span> a: &amp;[<span class="t-ty">i32</span>], <span class="t-kw">mut</span> b: &amp;[<span class="t-ty">i32</span>], <span class="t-kw">mut</span> k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">while</span> k &gt; <span class="t-num">0</span> &amp;&amp; !a.is_empty() &amp;&amp; !b.is_empty() {
+        <span class="t-kw">let</span> half = k.div_ceil(<span class="t-num">2</span>);
+        <span class="t-kw">let</span> (p, q) = (half.min(a.len()), half.min(b.len()));
+        <span class="t-kw">if</span> a[p - <span class="t-num">1</span>] &lt;= b[q - <span class="t-num">1</span>] {
+            a = &amp;a[p..];
+            k -= p;
+        } <span class="t-kw">else</span> {
+            b = &amp;b[q..];
+            k -= q;
+        }
+    }
+    <span class="t-kw">match</span> (a.get(k), b.get(k)) {
+        (<span class="t-ty">Some</span>(x), <span class="t-ty">Some</span>(y)) =&gt; *x.min(y), <span class="t-com">// ovde je k sigurno 0</span>
+        (x, y) =&gt; *x.or(y).expect(<span class="t-num">"k mora da bude manje od zbira dužina"</span>),
+    }
+}
+
+assert_eq!(kth(&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">12</span>], &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>], <span class="t-num">4</span>), <span class="t-num">5</span>);
+assert_eq!(kth(&amp;[], &amp;[<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">9</span>], <span class="t-num">2</span>), <span class="t-num">9</span>);</pre>
+<p>Vreme je O(log k), jer se <code>k</code> u svakom krugu otprilike prepolovi. Tako radi i <a href="../problems/leetcode_0004_median/index.html#k_ti">jedno od rešenja</a> zadatka Median of Two Sorted Arrays.</p></div></section>
+<section><h3>Nesortiran niz</h3><div><p>Tu se grupa dobija deljenjem: izabere se jedan element, pa se manji prebace levo, a veći desno. Posle toga se zna tačno na kom je mestu izabrani. Nastavlja se samo u delu u kom je k, a drugi se odbacuje. Postupak se zove <i>quickselect</i>, i u proseku je <b>O(n)</b>. Korak po korak je u zadatku <a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html#izbor">Kth Largest Element in an Array</a>, zajedno sa dve zamke od kojih postane O(n²): pivot sa ivice na uređenom nizu, i podela samo na dva dela kad ima mnogo jednakih.</p>
+<p>U Rustu ga ne treba pisati:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = [<span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> k = <span class="t-num">2</span>;
+<span class="t-kw">let</span> (smaller, kth, larger) = numbers.select_nth_unstable(k);
+
+assert_eq!(*kth, <span class="t-num">3</span>);
+assert!(smaller.iter().all(|&amp;x| x &lt;= <span class="t-num">3</span>)); <span class="t-com">// ali nisu uređeni</span>
+assert!(larger.iter().all(|&amp;x| x &gt;= <span class="t-num">3</span>));</pre>
+<p>Za razliku od ručne podele, ova metoda obećava <b>O(n) i u najgorem slučaju</b>. <a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html#biblioteka">Kako to postiže</a> je opisano uz isti zadatak.</p>
+<p>Niz se pri tome izmeni. Ako original treba da ostane, prvo ga kopiraj.</p>
+<p>Kad treba zbir k najvećih, poredak se okrene, a onda se uzme sve ispred mesta k. Uslov <code>k &lt; dužina</code> je obavezan, jer mesto mora da postoji:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> gains = vec![<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> k = <span class="t-num">2</span>;
+<span class="t-kw">if</span> k &lt; gains.len() {
+    gains.select_nth_unstable_by(k, |a, b| b.cmp(a));
+    gains.truncate(k);
+}
+assert_eq!(gains.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">13</span>);</pre>
+<p>Tako se završava izabrano rešenje za <a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html#doline">Best Time to Buy and Sell Stock IV</a>.</p></div></section>
+<section><h3>Prvih k, ili podaci koji stižu</h3><div><p>Kad brojevi stižu jedan po jedan, deljenje nije moguće. Tada se čuva hip sa k najmanjih do sada. Na vrhu je najveći od njih, pa se za svaki novi broj odmah vidi da li treba da ga zameni:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">fn</span> k_smallest(stream: <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt;, k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::new(); <span class="t-com">// na vrhu je najveći</span>
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> stream {
+        heap.push(x);
+        <span class="t-kw">if</span> heap.len() &gt; k {
+            heap.pop(); <span class="t-com">// izbaci najveći</span>
+        }
+    }
+    heap.into_sorted_vec()
+}
+
+assert_eq!(k_smallest([<span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">3</span>].into_iter(), <span class="t-num">3</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Vreme je O(n log k), a memorija O(k), koliko god podataka stiglo.</p></div></section>
+<section><h3>Koji način izabrati</h3><div><div class="scroll"><table><thead><tr><th>Ulaz</th><th>Način</th><th>Vreme</th></tr></thead><tbody><tr><td>Sortiran niz</td><td><code>numbers[k]</code></td><td>O(1)</td></tr><tr><td>Dva sortirana niza</td><td>odbacivanje grupa</td><td>O(log k)</td></tr><tr><td>Nesortiran niz, jedno pitanje</td><td><code>select_nth_unstable</code></td><td>O(n)</td></tr><tr><td>Nesortiran niz, mnogo pitanja</td><td>jednom <a href="sortiranje.html">sortiraj</a></td><td>O(n log n)</td></tr><tr><td>Podaci stižu redom</td><td>hip veličine k</td><td>O(n log k)</td></tr></tbody></table></div></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Da li k počinje od nule ili od jedan.</b> „Treći najmanji“ je na mestu 2. Najviše grešaka za jedan potiče odavde.</li><li><b>k-ti najveći</b> je na mestu <code>n - k</code>, kad k počinje od jedan.</li><li><b>Jednaki elementi</b> se broje svaki posebno. Ako se traži k-ti <b>različit</b>, duplikate prvo treba ukloniti.</li><li><b>Grupa veća od niza.</b> Kod dva sortirana niza grupa mora da se skrati na dužinu niza, inače se čita van granica.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0004_median/index.html">4. Median of Two Sorted Arrays</a>: Nađi medijanu svih brojeva iz dva sortirana niza.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="holandska-zastava.html">Dutch national flag</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":99,"of":145,"prev":{"name":"Pruning","href":"odsecanje.html"},"next":{"name":"Radix sort","href":"radiks-sortiranje.html"}}]);</script>
+</body>
+</html>

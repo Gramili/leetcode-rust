@@ -1,0 +1,23 @@
+{
+  "trazenje": [
+    { "n": 100, "sorted_vec": 12.5, "search_tree": 40.9, "b_tree": 22.0, "narrow": 33.7, "wide": 37.4, "std": 28.8 },
+    { "n": 1000, "sorted_vec": 19.2, "search_tree": 62.4, "b_tree": 35.5, "narrow": 57.5, "wide": 49.0, "std": 45.8 },
+    { "n": 10000, "sorted_vec": 27.8, "search_tree": 94.0, "b_tree": 52.4, "narrow": 99.0, "wide": 82.0, "std": 61.1 },
+    { "n": 100000, "sorted_vec": 45.8, "search_tree": 169.6, "b_tree": 82.6, "narrow": 178.8, "wide": 96.3, "std": 90.6 },
+    { "n": 1000000, "sorted_vec": 136.3, "search_tree": 400.4, "b_tree": 158.6, "narrow": 493.4, "wide": 184.1, "std": 176.2 }
+  ],
+  "dodavanje": [
+    { "n": 100, "sorted_vec": 36.6, "search_tree": 50.5, "b_tree": 44.6, "narrow": 74.6, "wide": 47.8, "std": 49.5 },
+    { "n": 1000, "sorted_vec": 69.8, "search_tree": 72.6, "b_tree": 63.8, "narrow": 111.4, "wide": 81.9, "std": 69.1 },
+    { "n": 10000, "sorted_vec": 349.0, "search_tree": 101.2, "b_tree": 78.8, "narrow": 148.1, "wide": 98.7, "std": 84.6 },
+    { "n": 100000, "sorted_vec": 4107.8, "search_tree": 165.3, "b_tree": 106.1, "narrow": 210.8, "wide": 126.6, "std": 113.4 },
+    { "n": 1000000, "sorted_vec": null, "search_tree": 319.0, "b_tree": 159.3, "narrow": 394.6, "wide": 178.6, "std": 165.9 }
+  ],
+  "uzlazno": [
+    { "n": 100, "sorted_vec": 21.4, "search_tree": 147.3, "b_tree": 25.1, "narrow": 62.1, "wide": 33.3, "std": 34.3 },
+    { "n": 1000, "sorted_vec": 24.7, "search_tree": 1384.0, "b_tree": 58.7, "narrow": 109.7, "wide": 70.2, "std": 60.1 },
+    { "n": 10000, "sorted_vec": 47.1, "search_tree": 13714.5, "b_tree": 71.7, "narrow": 126.4, "wide": 95.0, "std": 71.7 },
+    { "n": 100000, "sorted_vec": 43.3, "search_tree": null, "b_tree": 76.7, "narrow": 134.7, "wide": 107.8, "std": 86.1 },
+    { "n": 1000000, "sorted_vec": 69.2, "search_tree": null, "b_tree": 93.6, "narrow": 169.3, "wide": 136.6, "std": 97.9 }
+  ]
+}

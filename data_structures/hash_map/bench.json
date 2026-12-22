@@ -1,0 +1,42 @@
+{
+  "pogodak": [
+    {"n": 100, "chaining": 13377.2, "tombstones": 13680.3, "backshift": 13036.6, "std": 28396.0, "std_fast": 9966.8},
+    {"n": 1000, "chaining": 16230.5, "tombstones": 14263.8, "backshift": 13681.5, "std": 27811.6, "std_fast": 9827.4},
+    {"n": 10000, "chaining": 17967.2, "tombstones": 19106.5, "backshift": 18493.4, "std": 28508.0, "std_fast": 10892.9},
+    {"n": 100000, "chaining": 23128.1, "tombstones": 15159.2, "backshift": 14605.1, "std": 38465.1, "std_fast": 14657.8},
+    {"n": 1000000, "chaining": 67957.1, "tombstones": 36014.2, "backshift": 36177.1, "std": 58629.7, "std_fast": 24465.6}
+  ],
+  "promasaj": [
+    {"n": 100, "chaining": 16317.4, "tombstones": 16785.0, "backshift": 16266.8, "std": 29785.2, "std_fast": 10808.1},
+    {"n": 1000, "chaining": 18761.7, "tombstones": 21151.9, "backshift": 20667.4, "std": 27674.8, "std_fast": 9534.0},
+    {"n": 10000, "chaining": 19695.4, "tombstones": 29792.8, "backshift": 30331.9, "std": 28008.1, "std_fast": 10262.6},
+    {"n": 100000, "chaining": 22361.1, "tombstones": 22738.6, "backshift": 22463.5, "std": 32065.1, "std_fast": 14797.4},
+    {"n": 1000000, "chaining": 48654.4, "tombstones": 53771.3, "backshift": 54507.4, "std": 31666.6, "std_fast": 12060.6}
+  ],
+  "smena": [
+    {"n": 100, "chaining": 24560.0, "tombstones": 52322.2, "backshift": 41360.4, "std": 61546.0, "std_fast": 34571.7},
+    {"n": 1000, "chaining": 28544.5, "tombstones": 65208.4, "backshift": 51053.9, "std": 71073.1, "std_fast": 41727.6},
+    {"n": 10000, "chaining": 38728.6, "tombstones": 58213.4, "backshift": 73938.1, "std": 72800.5, "std_fast": 43181.9},
+    {"n": 100000, "chaining": 84920.7, "tombstones": 75462.0, "backshift": 54690.1, "std": 79858.0, "std_fast": 54426.9},
+    {"n": 1000000, "chaining": 165891.1, "tombstones": 133280.1, "backshift": 149429.0, "std": 148077.0, "std_fast": 95282.3}
+  ],
+  "punjenje": [
+    {"n": 100, "chaining": 87239.4, "tombstones": 20086.4, "backshift": 20233.0, "std": 49005.5, "std_fast": 21109.4},
+    {"n": 1000, "chaining": 86732.6, "tombstones": 26605.5, "backshift": 21449.9, "std": 63901.1, "std_fast": 25433.7},
+    {"n": 10000, "chaining": 135844.2, "tombstones": 61126.0, "backshift": 58739.8, "std": 72957.0, "std_fast": 41888.1},
+    {"n": 100000, "chaining": 150663.3, "tombstones": 90520.3, "backshift": 80978.4, "std": 63087.3, "std_fast": 42413.9},
+    {"n": 1000000, "chaining": 342384.3, "tombstones": 91108.9, "backshift": 85555.4, "std": 81442.6, "std_fast": 47863.9}
+  ],
+  "napad": [
+    {"n": 100, "chaining": 47746.7, "tombstones": 57918.5, "backshift": 66231.9, "std": 23492.1, "std_fast": 106122.5},
+    {"n": 1000, "chaining": 345455.2, "tombstones": 417338.0, "backshift": 490039.2, "std": 23283.4, "std_fast": 1027035.6},
+    {"n": 10000, "chaining": 4126161.0, "tombstones": 5097326.0, "backshift": 6035109.0, "std": 28391.1, "std_fast": 10941289.0}
+  ],
+  "memorija": [
+    {"n": 100, "chaining": 74.9, "tombstones": 61.4, "backshift": 61.4, "std": 21.9, "std_fast": 21.9},
+    {"n": 1000, "chaining": 64.5, "tombstones": 49.2, "backshift": 49.2, "std": 34.8, "std_fast": 34.8},
+    {"n": 10000, "chaining": 87.1, "tombstones": 39.3, "backshift": 39.3, "std": 27.9, "std_fast": 27.9},
+    {"n": 100000, "chaining": 76.4, "tombstones": 62.9, "backshift": 62.9, "std": 22.3, "std_fast": 22.3},
+    {"n": 1000000, "chaining": 66.6, "tombstones": 50.3, "backshift": 50.3, "std": 35.7, "std_fast": 35.7}
+  ]
+}

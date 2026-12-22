@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapping bit groups</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Swapping bit groups</h1><p><b>Zamena grupa bitova.</b> Susedne grupe bitova zamene mesta jednom operacijom nad celim brojem; pet takvih zamena obrne 32 bita.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Bitovi nekog broja treba da promene mesta: da se obrnu, da se zamene bajtovi, ili parni sa neparnim. Petlja bi ih premeštala jedan po jedan. Zamena grupa ih premešta <b>sve odjednom</b>, jer jedno pomeranje pomera ceo broj.</p></div></section>
+<section><h3>Jedna zamena</h3><div><p>Broj je podeljen na grupe iste veličine k, i svaki par susednih grupa treba da zameni mesta. Potrebna je <a href="bitmaska.html">maska</a> sa jedinicama na desnoj grupi svakog para. Za k = 4 i osam bitova to je <code>0000 1111</code>.</p>
+<div class="strip"><div class="step"><span>x</span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span></div></div><div class="step"><span>(x &gt;&gt; 4) i maska</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div><div class="step"><span>(x i maska) &lt;&lt; 4</span><div class="cells"><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span></div></div><div class="step"><span>spojeno</span><div class="cells"><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div></div>
+<p>Leve grupe siđu za k, pa maska obriše ono što nije njihovo. Desne se prvo izdvoje maskom, pa se popnu za k. Dva dela nemaju nijedno zajedničko mesto, pa ih „ili“ samo spoji.</p>
+<pre><span class="t-com">/// Zameni susedne grupe od k bitova; maska označava desne grupe.</span>
+<span class="t-kw">fn</span> swap_groups(x: <span class="t-ty">u32</span>, k: <span class="t-ty">u32</span>, mask: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    (x &gt;&gt; k &amp; mask) | (x &amp; mask) &lt;&lt; k
+}
+
+<span class="t-com">// parni i neparni bitovi</span>
+assert_eq!(swap_groups(0b1001_1100, <span class="t-num">1</span>, 0x5555_5555), 0b0110_1100);
+<span class="t-com">// bajtovi u svakoj polovini</span>
+assert_eq!(swap_groups(0x1234_5678, <span class="t-num">8</span>, 0x00FF_00FF), 0x3412_7856);</pre>
+<p>Ista zamena primenjena dvaput vraća broj na početak.</p></div></section>
+<section><h3>Maske</h3><div><p>Svaka je isti kratak obrazac, ponovljen do kraja broja:</p>
+<div class="scroll"><table><thead><tr><th>Grupa</th><th>Obrazac</th><th>Maska za 32 bita</th></tr></thead><tbody><tr><td>1</td><td>01</td><td><code>0x5555_5555</code></td></tr><tr><td>2</td><td>0011</td><td><code>0x3333_3333</code></td></tr><tr><td>4</td><td>0000 1111</td><td><code>0x0F0F_0F0F</code></td></tr><tr><td>8</td><td>osam nula, osam jedinica</td><td><code>0x00FF_00FF</code></td></tr><tr><td>16</td><td>šesnaest nula, šesnaest jedinica</td><td><code>0x0000_FFFF</code></td></tr></tbody></table></div>
+<p>Mogu i da se izračunaju: sve jedinice podeljene sa 2ᵏ + 1 daju masku za grupe od k.</p>
+<pre><span class="t-kw">let</span> masks = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">16</span>].map(|k| <span class="t-ty">u32</span>::<span class="t-ty">MAX</span> / ((<span class="t-num">1</span> &lt;&lt; k) + <span class="t-num">1</span>));
+assert_eq!(
+    masks,
+    [0x5555_5555, 0x3333_3333, 0x0F0F_0F0F, 0x00FF_00FF, 0x0000_FFFF]
+);</pre>
+<p>Za polovine maska nije potrebna, jer <a href="rotate-left-i-rotate-right.html">rotacija</a> za pola dužine radi isto.</p></div></section>
+<section><h3>Obrtanje celog broja</h3><div><p>Zameni polovine, pa u svakoj polovini njene polovine, i tako do pojedinačnih bitova. To je <a href="podeli-pa-vladaj.html">podeli pa vladaj</a>, samo što se svi delovi iste veličine rade istom operacijom:</p>
+<pre><span class="t-kw">fn</span> reverse(<span class="t-kw">mut</span> x: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    x = x.rotate_left(<span class="t-num">16</span>);
+    x = (x &gt;&gt; <span class="t-num">8</span> &amp; 0x00FF_00FF) | (x &amp; 0x00FF_00FF) &lt;&lt; <span class="t-num">8</span>;
+    x = (x &gt;&gt; <span class="t-num">4</span> &amp; 0x0F0F_0F0F) | (x &amp; 0x0F0F_0F0F) &lt;&lt; <span class="t-num">4</span>;
+    x = (x &gt;&gt; <span class="t-num">2</span> &amp; 0x3333_3333) | (x &amp; 0x3333_3333) &lt;&lt; <span class="t-num">2</span>;
+    (x &gt;&gt; <span class="t-num">1</span> &amp; 0x5555_5555) | (x &amp; 0x5555_5555) &lt;&lt; <span class="t-num">1</span>
+}
+
+assert_eq!(reverse(<span class="t-num">1</span>), 0x8000_0000);
+assert_eq!(reverse(<span class="t-num">43_261_596</span>), <span class="t-num">964_176_192</span>);
+assert_eq!(reverse(0x1234_5678), 0x1234_5678_u32.reverse_bits());</pre>
+<p>Sve zamene, sa bitovima koji se kreću, prikazuje <a href="../problems/leetcode_0190_reverse_bits/index.html#zamene">izabrano rešenje za Reverse Bits</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Mesto bita je broj od 0 do 31, dakle pet binarnih cifara. Zamena grupa od k bitova pomeri bit za k ulevo ili udesno, zavisno od toga u kojoj je grupi. U zapisu mesta to je <b>okretanje cifre koja vredi k</b>, i ničeg drugog.</p>
+<pre><span class="t-com">// Bit na mestu 25 (11001) posle zamene grupa od 8 stoji na 17 (10001).</span>
+<span class="t-kw">let</span> x = 1_u32 &lt;&lt; <span class="t-num">25</span>;
+<span class="t-kw">let</span> y = (x &gt;&gt; <span class="t-num">8</span> &amp; 0x00FF_00FF) | (x &amp; 0x00FF_00FF) &lt;&lt; <span class="t-num">8</span>;
+assert_eq!(y, <span class="t-num">1</span> &lt;&lt; (<span class="t-num">25</span> ^ <span class="t-num">8</span>));
+assert_eq!(<span class="t-num">25</span> ^ <span class="t-num">8</span>, <span class="t-num">17</span>);</pre>
+<p>Pet zamena okrene svih pet cifara, a to je isto što i 31 − k, jer se 31 piše 11111:</p>
+<pre><span class="t-kw">for</span> place <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">32</span> {
+    assert_eq!(place ^ 0b11111, <span class="t-num">31</span> - place);
+}</pre>
+<p>Odavde slede dve stvari. <b>Redosled zamena nije bitan</b>, jer svaka dira svoju cifru. I može se uraditi samo deo njih: bez zamene bitova, parova i četvorki ostaje obrtanje redosleda bajtova.</p>
+<pre><span class="t-kw">let</span> x = 0x1234_5678_u32;
+<span class="t-kw">let</span> bytes = (x &gt;&gt; <span class="t-num">8</span> &amp; 0x00FF_00FF) | (x &amp; 0x00FF_00FF) &lt;&lt; <span class="t-num">8</span>;
+assert_eq!(bytes.rotate_left(<span class="t-num">16</span>), x.swap_bytes());
+assert_eq!(x.swap_bytes(), 0x7856_3412);</pre></div></section>
+<section><h3>Složenost</h3><div><p>Za w bitova treba log₂ w zamena: pet za 32, šest za 64. Svaka je nekoliko operacija, bez grananja i bez čitanja memorije. Petlja bit po bit ima w krugova.</p></div></section>
+<section><h3>Isti trik za druge poslove</h3><div><p>Broj može da se posmatra kao red malih polja i da se sa svima radi odjednom. Tako se broje jedinice: prvo zbir u svakom paru, pa u svakoj četvorci, i tako dalje, sa istim maskama.</p>
+<pre><span class="t-kw">fn</span> count_ones(<span class="t-kw">mut</span> x: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    x = (x &amp; 0x5555_5555) + (x &gt;&gt; <span class="t-num">1</span> &amp; 0x5555_5555);
+    x = (x &amp; 0x3333_3333) + (x &gt;&gt; <span class="t-num">2</span> &amp; 0x3333_3333);
+    x = (x &amp; 0x0F0F_0F0F) + (x &gt;&gt; <span class="t-num">4</span> &amp; 0x0F0F_0F0F);
+    x = (x &amp; 0x00FF_00FF) + (x &gt;&gt; <span class="t-num">8</span> &amp; 0x00FF_00FF);
+    (x &amp; 0x0000_FFFF) + (x &gt;&gt; <span class="t-num">16</span>)
+}
+
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">0</span>, <span class="t-num">1</span>, 0b1011, 0xF0F0, <span class="t-ty">u32</span>::<span class="t-ty">MAX</span>] {
+    assert_eq!(count_ones(x), x.count_ones());
+}</pre></div></section>
+<section><h3>Gotove metode</h3><div><p>U Rustu su česti slučajevi već napisani: <code>reverse_bits</code>, <code>swap_bytes</code>, <code>rotate_left</code>, <code>count_ones</code>. Treba ih koristiti kad god odgovaraju, jer prevodilac za njih bira naredbe procesora. Ručna zamena ostaje za raspored koji nema ime, na primer za zamenu parnih i neparnih bitova.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Raspored nije pravilan.</b> Ako svaki bit ide na svoje proizvoljno mesto, nema grupa koje se kreću zajedno. Tada ostaje petlja ili tabela.</li><li><b>Broj bitova nije stepen dvojke.</b> Za 10 bitova grupe ne mogu da se polove do kraja. Obrne se ceo broj, pa rezultat spusti na dno:</li></ul>
+<pre><span class="t-kw">let</span> x = 0b00_0000_1011_u32; <span class="t-com">// deset bitova</span>
+assert_eq!(x.reverse_bits() &gt;&gt; (<span class="t-num">32</span> - <span class="t-num">10</span>), 0b11_0100_0000);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Maska na pogrešnom mestu.</b> Leve grupe se odsecaju posle pomeranja, a desne pre. Obrnuto u oba slučaja traži i drugu, levu masku.</li><li><b>Pogrešna maska se prevodi bez greške.</b> Proveri sa po jednom jedinicom na svakom mestu: 32 testa pokriju sve.</li><li><b>Označen tip.</b> Pomeranje udesno kod <code>i32</code> dopisuje znak, pa gornje mesto može da bude pogrešno popunjeno. Računaj u <code>u32</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="from-be-bytes-i-to-be-bytes.html">from_be_bytes and to_be_bytes</a><a class="tag" href="rotate-left-i-rotate-right.html">rotate_left and rotate_right</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":129,"of":145,"prev":{"name":"Subquery","href":"podupit.html"},"next":{"name":"Sweep line","href":"pokretna-linija.html"}}]);</script>
+</body>
+</html>

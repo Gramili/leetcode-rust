@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 132.3, "dp_table": 453.4, "expand_center": 78.3, "manacher": 221.5},
+    {"n": 30, "brute_force": 1069.4, "dp_table": 2005.5, "expand_center": 187.5, "manacher": 480.3},
+    {"n": 100, "brute_force": 12716.4, "dp_table": 18331.1, "expand_center": 525.7, "manacher": 1377.9},
+    {"n": 300, "brute_force": 122723.2, "dp_table": 140285.7, "expand_center": 1511.4, "manacher": 3772.5},
+    {"n": 1000, "brute_force": 1374456.3, "dp_table": 1766688.7, "expand_center": 4926.9, "manacher": 12277.7},
+    {"n": 3000, "brute_force": null, "dp_table": 17583222.0, "expand_center": 14879.2, "manacher": 36890.2}
+  ],
+  "halves": [
+    {"n": 10, "brute_force": 128.6, "dp_table": 472.2, "expand_center": 82.9, "manacher": 238.1},
+    {"n": 30, "brute_force": 1254.8, "dp_table": 2392.5, "expand_center": 334.1, "manacher": 608.6},
+    {"n": 100, "brute_force": 40160.3, "dp_table": 22688.3, "expand_center": 2723.4, "manacher": 1869.1},
+    {"n": 300, "brute_force": 892835.2, "dp_table": 168875.1, "expand_center": 24535.2, "manacher": 5121.2},
+    {"n": 1000, "brute_force": 30448686.0, "dp_table": 2225873.0, "expand_center": 249247.2, "manacher": 16692.3},
+    {"n": 3000, "brute_force": null, "dp_table": 32475661.0, "expand_center": 2155581.0, "manacher": 50181.8}
+  ],
+  "same": [
+    {"n": 10, "brute_force": 42.9, "dp_table": 522.1, "expand_center": 108.4, "manacher": 251.3},
+    {"n": 30, "brute_force": 51.0, "dp_table": 2665.8, "expand_center": 536.9, "manacher": 551.1},
+    {"n": 100, "brute_force": 95.1, "dp_table": 25954.0, "expand_center": 5581.6, "manacher": 1635.3},
+    {"n": 300, "brute_force": 196.5, "dp_table": 197490.9, "expand_center": 46103.6, "manacher": 4676.8},
+    {"n": 1000, "brute_force": 541.6, "dp_table": 2516992.0, "expand_center": 484620.4, "manacher": 15235.3},
+    {"n": 3000, "brute_force": null, "dp_table": 33309664.0, "expand_center": 4268631.0, "manacher": 46047.7}
+  ]
+}

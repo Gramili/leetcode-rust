@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>position</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">position</h1><p>Mesto prvog elementa koji ispunjava uslov. Za samo „da li postoji“ dovoljan je contains.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.position" target="_blank" rel="noopener">Iterator::position ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.contains" target="_blank" rel="noopener">slice::contains ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.find" target="_blank" rel="noopener">Iterator::find ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>position</code> ide redom kroz iterator i vraća <b>redni broj</b> prvog elementa za koji uslov važi. Broji se od nule, pa je kod niza to odmah indeks. Ako takvog nema, vraća <code>None</code>.</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">3</span>];
+assert_eq!(nums.iter().position(|&amp;x| x == <span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(nums.iter().position(|&amp;x| x &gt; <span class="t-num">9</span>), <span class="t-ty">None</span>);</pre>
+<div class="strip"><div class="step"><span>x == 3</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c found"><b>3</b><small>position</small></span><span class="c "><b>8</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Staje na prvom pogotku. Ostatak niza se ne gleda.</p></div></section>
+<section><h3>Srodna pitanja</h3><div><div class="scroll"><table><thead><tr><th>Pitanje</th><th>Metoda</th><th>Rezultat</th></tr></thead><tbody><tr><td>da li postoji jednak</td><td><code>contains(&amp;x)</code></td><td><code>bool</code></td></tr><tr><td>da li postoji takav da</td><td><a href="any-i-all.html">any</a></td><td><code>bool</code></td></tr><tr><td>na kom je mestu</td><td><code>position</code></td><td><code>Option&lt;usize&gt;</code></td></tr><tr><td>koji je to element</td><td><code>find</code></td><td><code>Option</code> sa elementom</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">3</span>];
+assert!(nums.contains(&amp;<span class="t-num">8</span>));
+assert!(nums.iter().any(|&amp;x| x &gt; <span class="t-num">7</span>));
+assert_eq!(nums.iter().position(|&amp;x| x &gt; <span class="t-num">7</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+assert_eq!(nums.iter().find(|&amp;&amp;x| x &gt; <span class="t-num">7</span>), <span class="t-ty">Some</span>(&amp;<span class="t-num">8</span>));</pre>
+<p>Treba izabrati ono što kaže tačno koliko treba. <code>position(...).is_some()</code> radi isto što i <code>any</code>, ali čitaoca tera da se pita čemu mesto.</p></div></section>
+<section><h3>contains</h3><div><p><code>contains</code> je metoda <a href="isecak.html">isečka</a>, a ne iteratora, i poredi samo na jednakost. Traži referencu, jer radi i za tipove koji se ne kopiraju:</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"jabuka"</span>.to_string(), <span class="t-num">"kruška"</span>.to_string()];
+assert!(words.contains(&amp;<span class="t-num">"kruška"</span>.to_string()));
+<span class="t-com">// Bez pravljenja novog String-a:</span>
+assert!(words.iter().any(|w| w == <span class="t-num">"kruška"</span>));</pre>
+<p>Za cele brojeve je napisan tako da kompajler može da poredi više elemenata odjednom, pa je na nizovima brojeva obično brži od ručne petlje.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0073_set_matrix_zeroes/index.html#red_koji_nestaje">Set Matrix Zeroes</a> se traži prvi red koji sadrži nulu. Spoljna metoda vraća mesto, a unutrašnja samo da ili ne:</p>
+<pre><span class="t-kw">let</span> grid = [vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">0</span>], vec![<span class="t-num">0</span>, <span class="t-num">5</span>]];
+<span class="t-kw">let</span> first = grid.iter().position(|row| row.contains(&amp;<span class="t-num">0</span>));
+assert_eq!(first, <span class="t-ty">Some</span>(<span class="t-num">1</span>));</pre>
+<p>Može i nad izvedenim nizom. <a href="windows.html">windows</a> daje preklopljene trojke, a mesto trojke je mesto njenog prvog člana. Tako se u zadatku <a href="../problems/leetcode_0080_remove_duplicates_2/index.html#dva_unazad">Remove Duplicates II</a> nalazi prvi višak:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> first = nums.windows(<span class="t-num">3</span>).position(|w| w[<span class="t-num">0</span>] == w[<span class="t-num">2</span>]);
+assert_eq!(first, <span class="t-ty">Some</span>(<span class="t-num">3</span>)); <span class="t-com">// trojka 2, 2, 2 počinje na mestu 3</span></pre></div></section>
+<section><h3>Kad ničega nema</h3><div><p>Rezultat je <code>Option</code>, pa se slučaj „nema“ mora rešiti. Ako tada nema šta da se radi, <a href="let-else.html">let else</a> odmah završi:</p>
+<pre><span class="t-kw">fn</span> after_colon(text: &amp;[<span class="t-ty">u8</span>]) -&gt; &amp;[<span class="t-ty">u8</span>] {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(at) = text.iter().position(|&amp;b| b == <span class="t-num">b':'</span>) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> &amp;[];
+    };
+    &amp;text[at + <span class="t-num">1</span>..]
+}
+
+assert_eq!(after_colon(b<span class="t-num">"ime:ana"</span>), b<span class="t-num">"ana"</span>);
+assert_eq!(after_colon(b<span class="t-num">"ime"</span>), b<span class="t-num">""</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Mesto u iteratoru, ne u nizu.</b> Posle <code>skip(2)</code>, <code>rev()</code> ili <code>filter</code> brojanje kreće od prvog elementa koji iterator daje, pa indeks treba preračunati.</li></ul>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> in_rest = nums.iter().skip(<span class="t-num">2</span>).position(|&amp;x| x == <span class="t-num">4</span>);
+assert_eq!(in_rest, <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// u celom nizu je to mesto 3</span></pre>
+<ul><li><b>Poslednje pojavljivanje.</b> Za njega postoji <a href="rposition.html">rposition</a>, koji kreće zdesna, a mesto i dalje broji od početka.</li><li><b>Iterator se potroši do pogotka.</b> Ako je sačuvan u promenljivoj, sledeći poziv nastavlja odatle, i opet broji od nule.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Vreme je O(n), jer se u najgorem slučaju gleda svaki element. U uređenom nizu isto pitanje rešava <a href="binary-search.html">binary_search</a> za O(log n). Ako se u istom nizu traži mnogo puta, isplati se napraviti <a href="hashset.html">heš skup</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li><li><a href="../problems/leetcode_0162_find_peak_element/index.html">162. Find Peak Element</a>: Nađi indeks bilo kog elementa većeg od oba suseda, u vremenu O(log n).</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html">186. Reverse Words in a String II</a>: Obrni redosled reči u nizu znakova, bez drugog niza.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="binary-search.html">binary_search</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="rposition.html">rposition</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="windows.html">windows</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":72,"of":117,"prev":{"name":"peekable","href":"peekable.html"},"next":{"name":"push and pop","href":"push-i-pop.html"}}]);</script>
+</body>
+</html>

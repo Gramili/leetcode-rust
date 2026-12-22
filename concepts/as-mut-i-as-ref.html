@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>as_mut and as_ref</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">as_mut and as_ref</h1><p>Od reference na Option prave Option sa referencom, pa se do sadržaja dolazi bez iznošenja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.as_mut" target="_blank" rel="noopener">Option::as_mut ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.as_ref" target="_blank" rel="noopener">Option::as_ref ↗</a></p></div></section>
+<section><h3>Problem koji rešavaju</h3><div><p><code>Option&lt;T&gt;</code> je vlasnik onoga što je u njemu. Metode kao <code>unwrap</code> i <code>map</code> ga zato <b>troše</b>: vrednost izlazi napolje, a <code>Option</code> više ne postoji. To je u redu kad je on tvoj. Ali često imaš samo referencu na njega, na primer na polje <code>next</code> u čvoru liste. Iz tuđeg se vrednost ne može izneti:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> { name: <span class="t-ty">String</span> }
+
+<span class="t-kw">fn</span> name_length(slot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Node</span>&gt;) -&gt; <span class="t-ty">usize</span> {
+    slot.unwrap().name.len() <span class="t-com">// greška: unwrap bi izneo čvor iz reference</span>
+}</pre>
+<p>Potreban je samo pogled na sadržaj, a ne sam sadržaj. Baš to prave ove dve metode:</p>
+<div class="scroll"><table><thead><tr><th>Metoda</th><th>Od</th><th>Pravi</th></tr></thead><tbody><tr><td><code>as_ref</code></td><td><code>&amp;Option&lt;T&gt;</code></td><td><code>Option&lt;&amp;T&gt;</code></td></tr><tr><td><code>as_mut</code></td><td><code>&amp;mut Option&lt;T&gt;</code></td><td><code>Option&lt;&amp;mut T&gt;</code></td></tr></tbody></table></div>
+<p>Referenca se „premesti“ sa omotača na sadržaj. Dobijen <code>Option</code> je nov i tvoj je, pa sme da se potroši. U njemu je samo adresa, i ništa se ne kopira.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> { name: <span class="t-ty">String</span> }
+
+<span class="t-kw">fn</span> name_length(slot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Node</span>&gt;) -&gt; <span class="t-ty">usize</span> {
+    slot.as_ref().unwrap().name.len()
+}
+
+<span class="t-kw">let</span> slot = <span class="t-ty">Some</span>(<span class="t-ty">Node</span> { name: <span class="t-num">"Ana"</span>.to_string() });
+assert_eq!(name_length(&amp;slot), <span class="t-num">3</span>);
+assert!(slot.is_some()); <span class="t-com">// čvor je i dalje na svom mestu</span></pre></div></section>
+<section><h3>as_mut: izmena bez vađenja</h3><div><pre><span class="t-kw">let</span> <span class="t-kw">mut</span> score = <span class="t-ty">Some</span>(<span class="t-num">10</span>);
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(value) = score.as_mut() {
+    *value += <span class="t-num">5</span>; <span class="t-com">// menja broj unutar Option</span>
+}
+assert_eq!(score, <span class="t-ty">Some</span>(<span class="t-num">15</span>));</pre>
+<p>Za razliku od <a href="take.html">take</a>, mesto nijednog trenutka nije prazno. <code>take</code> iznosi vrednost, a <code>as_mut</code> samo dozvoljava da se ona promeni.</p></div></section>
+<section><h3>Kretanje kroz povezanu listu</h3><div><p>Najčešća primena u LeetCode zadacima je korak napred kroz listu koja se menja:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{list_from, list_to_vec};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> slot = &amp;<span class="t-kw">mut</span> head;
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">2</span> {
+    slot = &amp;<span class="t-kw">mut</span> slot.as_mut().unwrap().next;
+}
+
+<span class="t-com">// slot je sada mesto u kom stoji čvor 1.</span>
+slot.as_mut().unwrap().val = <span class="t-num">9</span>;
+assert_eq!(list_to_vec(&amp;head), [<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">9</span>]);</pre>
+<p>Izraz se čita sleva nadesno:</p>
+<ol><li><code>slot</code> je <code>&amp;mut Option&lt;Box&lt;ListNode&gt;&gt;</code>, dakle mesto;</li><li><code>.as_mut()</code> daje <code>Option&lt;&amp;mut Box&lt;ListNode&gt;&gt;</code>;</li><li><code>.unwrap()</code> daje <code>&amp;mut Box&lt;ListNode&gt;</code>, dakle pristup čvoru;</li><li><code>.next</code> je njegovo polje, a <code>&amp;mut</code> ispred svega daje novo mesto.</li></ol>
+<p>Isti red stoji u zadatku 19, u sceni <a href="../problems/leetcode_0019_remove_nth/index.html#dva_prolaza">Dva prolaza</a>. Zašto se pamti mesto, a ne čvor, objašnjava <a href="mut-option.html">&amp;mut Option</a>.</p></div></section>
+<section><h3>Kada nisu potrebne</h3><div><p>Obrazac <code>if let</code> i <code>while let</code> radi isto sam od sebe. Kad se referenca na <code>Option</code> poredi sa <code>Some(x)</code>, <code>x</code> automatski postaje referenca:</p>
+<pre><span class="t-kw">let</span> name = <span class="t-ty">Some</span>(<span class="t-ty">String</span>::from(<span class="t-num">"Ana"</span>));
+<span class="t-kw">let</span> slot = &amp;name;
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(text) = slot { <span class="t-com">// text je &amp;String, bez as_ref</span>
+    assert_eq!(text.len(), <span class="t-num">3</span>);
+}
+assert!(name.is_some());</pre>
+<p>Metode su zato potrebne uglavnom kad se nastavlja <b>lancem poziva</b>: <code>unwrap</code>, <code>map</code>, <code>and_then</code>, ili sa znakom <code>?</code>.</p>
+<pre><span class="t-kw">let</span> name: <span class="t-ty">Option</span>&lt;<span class="t-ty">String</span>&gt; = <span class="t-ty">Some</span>(<span class="t-num">"Ana"</span>.to_string());
+<span class="t-kw">let</span> length = name.as_ref().map(|text| text.len());
+assert_eq!(length, <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(name.as_deref(), <span class="t-ty">Some</span>(<span class="t-num">"Ana"</span>)); <span class="t-com">// name i dalje postoji</span></pre>
+<p>Bez <code>as_ref</code> bi <code>map</code> potrošio <code>name</code>, pa poslednji red ne bi mogao da se prevede.</p></div></section>
+<section><h3>as_deref: još jedan korak dublje</h3><div><p>Kad je unutra nešto što i samo pokazuje na podatke, kao <code>Box&lt;T&gt;</code> ili <code>String</code>, <code>as_ref</code> daje referencu na omotač, a <code>as_deref</code> na ono iza njega:</p>
+<div class="scroll"><table><thead><tr><th>Početni tip</th><th><code>as_ref</code></th><th><code>as_deref</code></th></tr></thead><tbody><tr><td><code>Option&lt;String&gt;</code></td><td><code>Option&lt;&amp;String&gt;</code></td><td><code>Option&lt;&amp;str&gt;</code></td></tr><tr><td><code>Option&lt;Box&lt;ListNode&gt;&gt;</code></td><td><code>Option&lt;&amp;Box&lt;ListNode&gt;&gt;</code></td><td><code>Option&lt;&amp;ListNode&gt;</code></td></tr></tbody></table></div>
+<p>Za izmenu postoji i <code>as_deref_mut</code>. Više o tome je na stranici <a href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>unwrap</code> i dalje može da prekine program.</b> <code>as_mut</code> ne proverava da li nečega ima. Bez garancije iz zadatka koristi <code>if let</code> ili <code>?</code>.</li><li><b><code>clone</code> umesto <code>as_ref</code>.</b> Kompajler ponekad predloži kopiranje. Za listu to znači kopiju svih čvorova, a dovoljan je pogled.</li><li><b>Dve promenljive reference.</b> Dok postoji referenca dobijena iz <code>as_mut</code>, izvorni <code>Option</code> se ne sme dirati.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0019_remove_nth/index.html">19. Remove Nth Node From End of List</a>: Ukloni n-ti čvor povezane liste, brojano od kraja.</li><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0061_rotate_list/index.html">61. Rotate List</a>: Pomeri povezanu listu za k mesta udesno.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0083_remove_duplicates_list/index.html">83. Remove Duplicates from Sorted List</a>: U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0101_symmetric_tree/index.html">101. Symmetric Tree</a>: Proveri da li je binarno stablo simetrično oko svog korena.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li><li><a href="../problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html">230. Kth Smallest Element in a BST</a>: k-ta najmanja vrednost u binarnom stablu pretrage: obilazak po redu koji stane čim izbroji k čvorova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="if-let.html">if let</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":5,"of":117,"prev":{"name":"as_deref_mut","href":"as-deref-mut.html"},"next":{"name":"BinaryHeap","href":"binaryheap.html"}}]);</script>
+</body>
+</html>

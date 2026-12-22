@@ -1,0 +1,50 @@
+{
+  "obilazak_uredno": [
+    {"n": 100, "rc_cycle": 1463.0, "arena": 1047.3, "rc_weak": 1194.0},
+    {"n": 1000, "rc_cycle": 12441.8, "arena": 10470.4, "rc_weak": 12153.0},
+    {"n": 10000, "rc_cycle": 123317.3, "arena": 104058.4, "rc_weak": 119956.8},
+    {"n": 100000, "rc_cycle": 2013845.5, "arena": 1310717.8, "rc_weak": 1965796.7},
+    {"n": 1000000, "rc_cycle": 26481409.0, "arena": 15040915.0, "rc_weak": 25940026.0}
+  ],
+  "obilazak_mesano": [
+    {"n": 100, "rc_cycle": 1323.5, "arena": 1187.0, "rc_weak": 1301.5},
+    {"n": 1000, "rc_cycle": 13874.7, "arena": 12429.3, "rc_weak": 13604.9},
+    {"n": 10000, "rc_cycle": 181826.1, "arena": 174190.3, "rc_weak": 181011.0},
+    {"n": 100000, "rc_cycle": 4629414.0, "arena": 2096359.0, "rc_weak": 4533038.0},
+    {"n": 1000000, "rc_cycle": 104665690.0, "arena": 77612937.0, "rc_weak": 105752577.0}
+  ],
+  "pravljenje_uredno": [
+    {"n": 100, "rc_cycle": 8849.4, "arena": 4209.6, "rc_weak": 9054.2},
+    {"n": 1000, "rc_cycle": 88347.3, "arena": 49099.5, "rc_weak": 90706.6},
+    {"n": 10000, "rc_cycle": 807349.2, "arena": 494696.6, "rc_weak": 828370.3},
+    {"n": 100000, "rc_cycle": 8573997.0, "arena": 3725292.5, "rc_weak": 8760884.0},
+    {"n": 1000000, "rc_cycle": 103902152.0, "arena": 44431562.0, "rc_weak": 105777090.0}
+  ],
+  "pravljenje_mesano": [
+    {"n": 100, "rc_cycle": 7825.2, "arena": 4275.8, "rc_weak": 8025.7},
+    {"n": 1000, "rc_cycle": 83562.2, "arena": 45231.9, "rc_weak": 84846.0},
+    {"n": 10000, "rc_cycle": 864721.0, "arena": 385755.4, "rc_weak": 858377.3},
+    {"n": 100000, "rc_cycle": 9785545.0, "arena": 4569772.0, "rc_weak": 9826191.0},
+    {"n": 1000000, "rc_cycle": 220894508.0, "arena": 134026165.0, "rc_weak": 221831663.0}
+  ],
+  "oslobadjanje_uredno": [
+    {"n": 100, "rc_cycle": null, "arena": 1517.4, "rc_weak": 2807.7},
+    {"n": 1000, "rc_cycle": null, "arena": 15671.6, "rc_weak": 27997.6},
+    {"n": 10000, "rc_cycle": null, "arena": 160197.3, "rc_weak": 279543.6},
+    {"n": 100000, "rc_cycle": null, "arena": 1377203.0, "rc_weak": 3611736.0},
+    {"n": 1000000, "rc_cycle": null, "arena": 13744445.0, "rc_weak": 44046056.0}
+  ],
+  "oslobadjanje_mesano": [
+    {"n": 100, "rc_cycle": null, "arena": 878.9, "rc_weak": 2951.4},
+    {"n": 1000, "rc_cycle": null, "arena": 16253.7, "rc_weak": 30171.5},
+    {"n": 10000, "rc_cycle": null, "arena": 175252.4, "rc_weak": 392756.6},
+    {"n": 100000, "rc_cycle": null, "arena": 1953482.0, "rc_weak": 7949577.0},
+    {"n": 1000000, "rc_cycle": null, "arena": 36793252.0, "rc_weak": 162024033.0}
+  ],
+  "memorija": [
+    {"n": 1000000, "rc_cycle": 121.2, "arena": 80.8, "rc_weak": 121.1}
+  ],
+  "dubina": [
+    {"n": 2097152, "arena": 10000000.0, "rc_weak": 32428.0}
+  ]
+}

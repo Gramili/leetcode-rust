@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Ownership and memory",
+  "serbian": "Vlasništvo i memorija",
+  "summary": "Ko je vlasnik vrednosti, ko samo gleda, i šta se pritom dešava na stack-u i heap-u.",
+  "intro": "Na ovim stranicama prođi sve tabove redom. Poslednji program na skoro svakoj namerno ne radi, i iz njega se najviše nauči: pokušaj da pogodiš grešku pre nego što je pročitaš.",
+  "steps": [
+    { "page": "memory/moves", "why": "Polazna tačka svega: kod let b = a prepiše se samo ono na stack-u, a vlasnik ostaje jedan." },
+    { "page": "memory/drop_order", "why": "Ako je vlasnik jedan, zna se i ko oslobađa memoriju. Ovde vidiš kada i kojim redom." },
+    { "page": "memory/borrowing", "why": "Vrednost može da se koristi i bez preuzimanja. Pravilo „ili mnogo čitalaca, ili jedan koji menja“ je razlog za većinu grešaka koje slede." },
+    { "page": "memory/string_slices", "why": "Pogled ne mora da bude na celu vrednost. Isečak je adresa i dužina, i važi isto pravilo." },
+    { "page": "memory/static_memory", "why": "Odakle dolazi tekst između navodnika, ako nije ni na stack-u ni na heap-u. Dopunjuje prethodnu stanicu." },
+    { "page": "memory/vec_growth", "why": "Zašto pravilo iz pozajmljivanja nije preterano: push može da preseli ceo niz, i stari pogled bi gledao u prazno." },
+    { "page": "memory/vec_of_strings", "why": "Vlasništvo u dva nivoa. Jedan element ne može samo da se iznese, jer bi u nizu ostala rupa." },
+    { "page": "memory/for_loop", "why": "Tri prethodna načina, pogled, pogled za izmenu i preuzimanje, u najčešćem kodu koji pišeš." },
+    { "page": "memory/closures", "why": "Isti izbor, ali ga ovde prevodilac pravi umesto tebe. Reč move ga menja." },
+    { "page": "memory/lifetimes", "why": "Oznaka 'a ne produžava život vrednosti, nego samo kaže u koga rezultat gleda. Posle prethodnih stanica to je mali korak." },
+    { "page": "memory/box_list", "why": "Vlasnik koji drži sledećeg vlasnika: tako se gradi lista, i vidi se zašto joj treba Box." },
+    { "page": "memory/rc_counts", "why": "Završna stanica: kad jedan vlasnik nije dovoljan. Brojač to rešava, ali donosi novu zamku, krug koji se nikad ne oslobodi." }
+  ]
+}

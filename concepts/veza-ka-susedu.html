@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next pointers on a level</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Next pointers on a level</h1><p><b>Veza ka susedu na nivou.</b> Svaki čvor stabla pamti desnog suseda na istom nivou, pa povezan nivo služi kao lista za rad na sledećem.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je to</h3><div><p>U običnom binarnom stablu čvor zna samo za svoju decu. Ko hoće da pročita ceo nivo, mora negde da ga skupi, jer dva suseda na nivou često nemaju istog roditelja. Ako se svakom čvoru doda još jedna veza, <code>next</code>, ka prvom čvoru desno od njega <b>na istom nivou</b>, svaki nivo postaje <a href="povezana-lista.html">povezana lista</a>:</p>
+<div class="strip"><div class="step"><span>nivo 0</span><div class="cells"><span class="c found"><b>1</b></span></div></div><div class="step"><span>nivo 1</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>3</b></span></div></div><div class="step"><span>nivo 2</span><div class="cells"><span class="c "><b>4</b></span><span class="word">→</span><span class="c "><b>5</b></span><span class="word">→</span><span class="c "><b>7</b></span></div></div></div>
+<p>Čvorovi 5 i 7 nisu braća: 5 je dete dvojke, a 7 dete trojke. U samom stablu između njih nema veze, a baš ta veza je korisna.</p>
+<p>Poslednji čvor nivoa nema suseda, pa je kod njega <code>next</code> prazno. To je i znak da je nivo pročitan.</p></div></section>
+<section><h3>Čemu služi</h3><div><ul><li><b>Nivo se čita bez dodatne memorije.</b> Dovoljno je znati prvi čvor nivoa, a dalje vodi <code>next</code>.</li><li><b>Sledeći posao na istom stablu je jeftiniji.</b> Veze se naprave jednom, a koriste se koliko puta treba.</li><li><b>Isti oblik imaju stvarne strukture na disku.</b> Listovi B+ stabla u bazama podataka su povezani baš ovako. Upit „sve od 100 do 200“ nađe prvi list silaskom od korena, a zatim ide samo udesno.</li></ul></div></section>
+<section><h3>Ključna ideja: gornji nivo je već lista</h3><div><p>Veze se mogu napraviti i <a href="obilazak-po-nivoima.html">običnim obilaskom po nivoima</a>, ali on čuva ceo nivo u redu ili nizu. Bolje je iskoristiti ono što se upravo pravi:</p>
+<ol><li>Nivo 0 ima samo koren, pa je već povezan.</li><li>Ako je nivo d povezan, može da se prođe preko <code>next</code>. Usput se sreću sva deca, sleva nadesno, i ona se povezuju.</li><li>Time je povezan nivo d + 1, pa se ponavlja korak 2.</li></ol>
+<p>Ništa se ne pamti osim nekoliko čvorova, dakle dodatna memorija je O(1). Red nije nestao, nego je upisan u samo stablo. Istu zamisao ima i <a href="morisov-obilazak.html">Morisov obilazak</a>: mesto za pomoćne podatke već postoji u čvorovima.</p></div></section>
+<section><h3>Savršeno stablo: sused se zna odmah</h3><div><p>Stablo je savršeno kad svaki čvor ima oba deteta ili nijedno, a svi listovi su na istom nivou. Tada postoje samo dve vrste veza, i svaka je jedan korak:</p>
+<ul><li><b>braća:</b> levo dete pokazuje na desno dete istog roditelja;</li><li><b>rođaci:</b> desno dete pokazuje na <b>levo dete susednog roditelja</b>. Ono sigurno postoji.</li></ul>
+<pre><span class="t-com">// Savršeno stablo u nizu: deca čvora i su 2i + 1 i 2i + 2.</span>
+<span class="t-kw">let</span> n = <span class="t-num">7</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> next = vec![<span class="t-ty">None</span>; n];
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n / <span class="t-num">2</span> {
+    <span class="t-kw">let</span> (left, right) = (<span class="t-num">2</span> * i + <span class="t-num">1</span>, <span class="t-num">2</span> * i + <span class="t-num">2</span>);
+    next[left] = <span class="t-ty">Some</span>(right); <span class="t-com">// braća</span>
+    next[right] = next[i].map(|neighbour: <span class="t-ty">usize</span>| <span class="t-num">2</span> * neighbour + <span class="t-num">1</span>); <span class="t-com">// rođaci</span>
+}
+assert_eq!(next, [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">2</span>), <span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">6</span>), <span class="t-ty">None</span>]);</pre>
+<p>Roditelj je uvek obrađen pre deteta, pa je <code>next[i]</code> gotovo kad zatreba. Sa pravim čvorovima, korak po korak, to je zadatak <a href="../problems/leetcode_0116_next_right_pointers/index.html#gornji-nivo">116</a>.</p></div></section>
+<section><h3>Bilo kakvo stablo: sused se traži</h3><div><p>Čim neko dete sme da nedostaje, pravilo o rođacima više ne važi. Susedni roditelj možda nema levo dete, možda nema nijedno, pa je pravi sused tek kod trećeg ili četvrtog roditelja.</p>
+<p>Umesto traženja od slučaja do slučaja, deca se <a href="dodavanje-na-kraj-liste.html">dodaju na kraj liste</a> koja raste. Pamte se njen početak i njen kraj, a ko je čije dete postaje nevažno:</p>
+<pre>#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt;,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt;,
+}
+
+<span class="t-kw">fn</span> connect(nodes: &amp;<span class="t-kw">mut</span> [<span class="t-ty">Node</span>]) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> current = (!nodes.is_empty()).then_some(<span class="t-num">0</span>);
+    <span class="t-kw">while</span> current.is_some() {
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> first, <span class="t-kw">mut</span> last) = (<span class="t-ty">None</span>, <span class="t-ty">None</span>::&lt;<span class="t-ty">usize</span>&gt;);
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(i) = current {
+            <span class="t-kw">for</span> child <span class="t-kw">in</span> [nodes[i].left, nodes[i].right].into_iter().flatten() {
+                <span class="t-kw">match</span> last.replace(child) {
+                    <span class="t-ty">Some</span>(end) =&gt; nodes[end].next = <span class="t-ty">Some</span>(child),
+                    <span class="t-ty">None</span> =&gt; first = <span class="t-ty">Some</span>(child), <span class="t-com">// početak nivoa ispod</span>
+                }
+            }
+            current = nodes[i].next;
+        }
+        current = first;
+    }
+}
+
+<span class="t-com">//        0</span>
+<span class="t-com">//      /   \</span>
+<span class="t-com">//     1     2</span>
+<span class="t-com">//    / \     \</span>
+<span class="t-com">//   3   4     5</span>
+<span class="t-kw">let</span> node = |left, right| <span class="t-ty">Node</span> { left, right, next: <span class="t-ty">None</span> };
+<span class="t-kw">let</span> leaf = <span class="t-ty">Node</span>::default;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nodes = [
+    node(<span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>)),
+    node(<span class="t-ty">Some</span>(<span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>)),
+    node(<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">5</span>)),
+    leaf(),
+    leaf(),
+    leaf(),
+];
+connect(&amp;<span class="t-kw">mut</span> nodes);
+<span class="t-kw">let</span> next: <span class="t-ty">Vec</span>&lt;_&gt; = nodes.iter().map(|n| n.next).collect();
+assert_eq!(next, [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">2</span>), <span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">5</span>), <span class="t-ty">None</span>]);</pre>
+<p>Isti postupak radi i za stablo u kom čvor ima proizvoljno mnogo dece. Na delu je u zadatku <a href="../problems/leetcode_0117_next_right_pointers_2/index.html#lista-dece">117</a>, zajedno sa rešenjem koje suseda zaista traži.</p></div></section>
+<section><h3>Zašto je vreme O(n)</h3><div><p>Svaki čvor se pročita jednom, dok se prolazi njegov nivo, i jednom se zakači na listu. I traženje preko čvorova bez dece ostaje linearno ako ga radi samo <b>poslednje</b> dete svakog roditelja. Niz uzastopnih čvorova bez dece tada prelazi samo jedan roditelj, onaj neposredno levo od njega.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled kod rekurzije.</b> Traženje suseda ide udesno po gornjem nivou, pa taj nivo mora da bude povezan do mesta dokle se traži. Ako se levo podstablo obradi pre desnog, u dubljim nivoima veze nedostaju. Mali primeri to često ne pokažu. Vidi zadatak <a href="../problems/leetcode_0117_next_right_pointers_2/index.html#desno-prvo">117</a>.</li><li><b>Gubljenje početka.</b> Dok se ide udesno po nivou, početak sledećeg mora da se zapamti čim se naiđe na prvo dete. Kasnije do njega više nema puta.</li><li><b>Veza preko granice nivoa.</b> Ako se sused uzima iz reda, poslednji čvor nivoa ne sme da pokaže na prvi čvor sledećeg.</li><li><b>Stare veze.</b> Posle dodavanja ili brisanja čvora <code>next</code> više nije tačno i mora da se ispravi. U stablu koje se često menja to može da košta više nego što donese.</li></ul></div></section>
+<section><h3>U Rustu</h3><div><p>Na isti čvor sada pokazuju dvoje, roditelj i levi sused, pa <code>Box</code> nije dovoljan. Potreban je <a href="rc-i-refcell.html">Rc i RefCell</a>, ili čvorovi u jednom nizu sa rednim brojevima umesto veza, kao u primerima gore.</p>
+<p>Krug ne može da nastane: <code>next</code> vodi samo udesno, a <code>left</code> i <code>right</code> samo naniže. Zato se sve oslobodi kad nestane koren. Veza ka <b>levom</b> susedu bi već napravila krug, i za nju bi trebao <code>Weak</code>.</p>
+<p>Ko zadrži jedan čvor, kroz <code>next</code> drži i sve desno od njega na tom nivou, sa njihovim podstablima. I poređenje <code>==</code> nad takvim čvorovima bi isti deo stabla prolazilo iznova, jednom preko roditelja i jednom preko suseda.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0116_next_right_pointers/index.html">116. Populating Next Right Pointers in Each Node</a>: U savršenom binarnom stablu upiši svakom čvoru vezu ka desnom susedu na istom nivou.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="morisov-obilazak.html">Morris traversal</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":87,"of":145,"prev":{"name":"Newton's method","href":"njutnova-metoda.html"},"next":{"name":"Node skipping","href":"preskakanje-cvora.html"}}]);</script>
+</body>
+</html>

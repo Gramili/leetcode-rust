@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Linked list",
+  "serbian": "Povezana lista",
+  "summary": "Od premeštanja jednog čvora do sortiranja cele liste bez niza.",
+  "intro": "U listi se do čvora stiže samo redom, a briše se i umeće promenom jedne veze. Na svakoj stanici se pitaj isto: ko posle ovog koraka drži ostatak liste?",
+  "steps": [
+    { "page": "concepts/povezana-lista", "why": "Kako lista izgleda u Rustu i tri osnovna načina da se kroz nju prođe. Bez toga je svaki sledeći kod teško čitati." },
+    { "page": "concepts/cuvar-na-pocetku-liste", "why": "Prvi čvor je poseban slučaj, jer ispred njega nema nikoga. Ovde vidiš kako se taj slučaj uklanja, i kada u Rustu postoji kraći način." },
+    { "page": 21, "scene": "cvor_po_cvor", "why": "Prvo građenje: čvorovi se skidaju sa dve liste i dodaju na kraj treće. Zapamti spajanje, vraća se na poslednjoj stanici." },
+    { "page": 19, "scene": "dva_prolaza", "why": "Prvo brisanje. Teško je samo to što se ne zna gde je kraj; kad se čvorovi izbroje, ostaje promena jedne veze." },
+    { "page": "concepts/obrtanje-povezane-liste", "why": "Najčešći potez nad listom. Redosled je bitan: prvo se sačuva ostatak, pa se tek onda okrene veza." },
+    { "page": 206, "scene": "petlja", "why": "Isto to kao zadatak, u najčistijem obliku: skini prvi i stavi ga ispred već skinutih." },
+    { "page": 92, "scene": "isecanje", "why": "Obrće se samo deo u sredini. Obrtanje je isto, a novo je isecanje tog dela i vraćanje na isto mesto." },
+    { "page": "concepts/spori-i-brzi-pokazivac", "why": "Druga važna ideja: dva pokazivača kroz istu listu. Razlika među njima otkriva ono što jedan ne vidi." },
+    { "page": 141, "scene": "flojd", "why": "Najkraća primena: ako krug postoji, brzi kad-tad sustigne sporog." },
+    { "page": 142, "scene": "flojd", "why": "Susret samo kaže da krug postoji. Sada iz mesta susreta treba naći gde krug počinje, i dokaz je važniji od koda." },
+    { "page": 143, "scene": "preplitanje", "why": "Tri dela zaredom: preseci na pola, obrni drugu polovinu kao u 206, pa ih isprepleti." },
+    { "page": 148, "scene": "odozgo", "why": "Završna stanica. Lista se deli dok ne ostane po jedan čvor, a zatim se delovi spajaju postupkom sa treće stanice. Izabrano rešenje na stranici spaja isto, ali bez rekurzije." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ima": [
+    {"n": 10, "linear": 8.2, "binary_search": 10.9, "std": 10.5},
+    {"n": 100, "linear": 42.9, "binary_search": 31.1, "std": 15.9},
+    {"n": 1000, "linear": 323.2, "binary_search": 49.9, "std": 23.1},
+    {"n": 10000, "linear": 3149.5, "binary_search": 72.0, "std": 35.2},
+    {"n": 100000, "linear": 31914.1, "binary_search": 102.1, "std": 53.4},
+    {"n": 1000000, "linear": 323655.7, "binary_search": 166.2, "std": 121.4}
+  ],
+  "nema": [
+    {"n": 10, "linear": 9.4, "binary_search": 14.4, "std": 10.1},
+    {"n": 100, "linear": 75.8, "binary_search": 36.4, "std": 15.5},
+    {"n": 1000, "linear": 639.2, "binary_search": 55.2, "std": 27.9},
+    {"n": 10000, "linear": 6285.8, "binary_search": 77.8, "std": 33.5},
+    {"n": 100000, "linear": 63330.0, "binary_search": 108.0, "std": 52.3},
+    {"n": 1000000, "linear": 638648.4, "binary_search": 168.2, "std": 111.9}
+  ]
+}

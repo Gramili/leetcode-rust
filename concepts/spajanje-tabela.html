@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table join</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Table join</h1><p><b>Spajanje tabela.</b> JOIN pravi parove redova iz dve tabele po uslovu, a LEFT JOIN uz to čuva i leve redove koji par nisu našli.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Podaci o istoj stvari često stoje u dve tabele: osobe u jednoj, njihove adrese u drugoj. Povezuje ih samo jednaka vrednost, na primer <code>personId</code>. Spajanje je postupak koji od dva reda sa istom vrednošću napravi jedan širi red.</p>
+<p><code>JOIN</code> pita: koji parovi redova zadovoljavaju uslov iz <code>ON</code>? <code>LEFT JOIN</code> pita isto, i dodaje obećanje: nijedan red leve tabele neće nestati.</p></div></section>
+<section><h3>Najjednostavnija slika: svaki sa svakim</h3><div><p>Spajanje se najlakše razume u dva koraka. Prvo se zamisle svi mogući parovi, a zatim se zadrže oni za koje je uslov tačan.</p>
+<pre>CREATE TABLE Person (personId INTEGER, firstName TEXT);
+CREATE TABLE Address (personId INTEGER, city TEXT);
+INSERT INTO Person VALUES (1, 'Ana'), (2, 'Bob'), (3, 'Mila');
+INSERT INTO Address VALUES (2, 'Nis'), (3, 'Rim'), (4, 'Split');
+
+SELECT COUNT(*) FROM Person, Address;        -- 9, svaki sa svakim
+
+SELECT p.firstName, a.city
+FROM Person AS p JOIN Address AS a
+  ON a.personId = p.personId;                -- Bob Nis, Mila Rim
+
+SELECT p.firstName, a.city
+FROM Person AS p LEFT JOIN Address AS a
+  ON a.personId = p.personId;                -- Ana NULL, Bob Nis, Mila Rim</pre>
+<p>Ovo je <b>značenje</b> spajanja, a ne način na koji se izvršava. Nijedna baza neće praviti devet parova ako ne mora.</p></div></section>
+<section><h3>Vrste</h3><div><div class="scroll"><table><thead><tr><th>vrsta</th><th>šta ostaje</th></tr></thead><tbody><tr><td><code>JOIN</code> (isto što i <code>INNER JOIN</code>)</td><td>samo parovi</td></tr><tr><td><code>LEFT JOIN</code></td><td>parovi, i svi levi redovi bez para, sa <code>NULL</code> desno</td></tr><tr><td><code>RIGHT JOIN</code></td><td>isto, samo obrnuto; gotovo uvek se čitljivije piše kao <code>LEFT JOIN</code></td></tr><tr><td><code>FULL JOIN</code></td><td>parovi, i redovi bez para sa obe strane; MySQL ga nema</td></tr><tr><td><code>CROSS JOIN</code></td><td>svaki sa svakim, bez uslova</td></tr></tbody></table></div>
+<p><code>LEFT JOIN</code> može da se sastavi od prostijih delova: parovi iz običnog <code>JOIN</code>, pa uz njih levi redovi za koje par ne postoji. Upravo to radi scena <a href="../problems/leetcode_0175_combine_two_tables/index.html#dve_gomile">Dve gomile</a>.</p></div></section>
+<section><h3>Kako se par stvarno traži</h3><div><p>Upit kaže šta se traži, a <b>bira baza</b> kako. Tri su glavna načina, za levu tabelu od n i desnu od m redova:</p>
+<ul><li><b>Petlja u petlji.</b> Za svaki levi red pročitaj celu desnu tabelu. O(n · m). Dobro samo kad je jedna strana sasvim mala.</li><li><b>Petlja sa indeksom.</b> Za svaki levi red potraži vrednost u indeksu desne tabele. O(n log m). Najčešći slučaj, jer su kolone po kojima se spaja obično indeksirane.</li><li><b>Heš spoj.</b> Jednom pročitaj manju tabelu i složi je u <a href="hes-tabela.html">heš tabelu</a>, pa jednom pročitaj drugu i za svaki red pogledaj u heš. O(n + m), uz memoriju za jednu tabelu. To je animacija u sceni <a href="../problems/leetcode_0175_combine_two_tables/index.html#spoj">LEFT JOIN</a>.</li></ul>
+<p>Koji je izabran vidi se naredbom <code>EXPLAIN</code> u MySQL-u, odnosno <code>EXPLAIN QUERY PLAN</code> u SQLite-u. SQLite na primer nema heš spoj, ali kad indeksa nema, sam napravi privremeni.</p></div></section>
+<section><h3>Koliko redova izlazi</h3><div><p>Ovo je pitanje koje vredi postaviti pre svakog spajanja. Levi red daje <b>onoliko redova koliko ima parova</b>:</p>
+<ul><li>desna kolona je jedinstvena (na primer, ključ): najviše jedan;</li><li>nije jedinstvena: po jedan za svaki par, pa se levi red <b>umnoži</b>.</li></ul>
+<pre>CREATE TABLE Customer (id INTEGER, name TEXT);
+CREATE TABLE Orders (customerId INTEGER, amount INTEGER);
+INSERT INTO Customer VALUES (1, 'Ana'), (2, 'Bob');
+INSERT INTO Orders VALUES (1, 10), (1, 20);
+
+SELECT c.name, o.amount
+FROM Customer AS c LEFT JOIN Orders AS o
+  ON o.customerId = c.id;      -- Ana 10, Ana 20, Bob NULL</pre>
+<p>Umnožavanje nije greška dok je očekivano. Postaje greška kad se posle njega sabira nešto iz leve tabele, jer se isti red tada sabere više puta.</p></div></section>
+<section><h3>ON ili WHERE</h3><div><p>Kod običnog <code>JOIN</code> je svejedno gde stoji uslov. Kod <code>LEFT JOIN</code> nije. <code>ON</code> odlučuje šta je par, a <code>WHERE</code> naknadno briše gotove redove:</p>
+<pre>CREATE TABLE P (id INTEGER, name TEXT);
+CREATE TABLE A (id INTEGER, state TEXT);
+INSERT INTO P VALUES (1, 'Ana'), (2, 'Bob');
+INSERT INTO A VALUES (2, 'Srbija');
+
+SELECT P.name, A.state FROM P LEFT JOIN A
+  ON A.id = P.id AND A.state = 'Srbija';  -- Ana NULL, Bob Srbija
+SELECT P.name, A.state FROM P LEFT JOIN A
+  ON A.id = P.id
+WHERE A.state = 'Srbija';                 -- Bob Srbija</pre>
+<p>U drugom upitu je Anin red prvo sačuvan, pa obrisan, jer <code>NULL = 'Srbija'</code> nije tačno. Zašto, objašnjava <a href="null-u-sql.html">NULL u SQL-u</a>.</p></div></section>
+<section><h3>Kada spajanje nije potrebno</h3><div><ul><li><b>Pitaš samo da li par postoji.</b> <code>WHERE EXISTS (...)</code> ne umnožava redove. Njegova negacija daje redove bez para, kao u <a href="../problems/leetcode_0183_customers_who_never_order/index.html#ne_postoji">zadatku 183</a>. Isto daje <code>LEFT JOIN</code> uz <code>WHERE o.id IS NULL</code>, i to se zove <a href="../problems/leetcode_0183_customers_who_never_order/index.html#spoj">antispoj</a>.</li><li><b>Treba ti jedna izračunata vrednost po redu</b>, na primer broj porudžbina. <a href="podupit.html">Podupit</a> sa <code>COUNT</code> je često kraći.</li><li><b>Obe uloge igra ista tabela.</b> To je i dalje spajanje, ali ima svoje zamke: <a href="samospajanje.html">samospajanje</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Običan <code>JOIN</code> gde je trebalo <code>LEFT</code>.</b> Redovi nestanu bez ijedne poruke. Scena <a href="../problems/leetcode_0175_combine_two_tables/index.html#zadatak">Zadatak</a> u zadatku 175 pokazuje baš to.</li><li><b>Zaboravljen uslov.</b> Bez <code>ON</code> nastaje svaki sa svakim: od dve tabele sa po 10.000 redova, 100 miliona.</li><li><b>Pogrešna kolona.</b> <code>a.addressId = p.personId</code> je ispravan SQL i ponekad čak nešto i nađe, jer su oba broja.</li><li><b><code>NULL</code> u koloni po kojoj se spaja</b> nikad nema par, čak ni sa drugim <code>NULL</code>.</li><li><b>Redosled redova nije obećan.</b> Ako je važan, mora da postoji <code>ORDER BY</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0175_combine_two_tables/index.html">175. Combine Two Tables</a>: Ime i adresa svake osobe iz dve tabele, i kad adrese nema. Običan JOIN takve osobe ćutke izgubi.</li><li><a href="../problems/leetcode_0178_rank_scores/index.html">178. Rank Scores</a>: Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.</li><li><a href="../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html">181. Employees Earning More Than Their Managers</a>: Ko zarađuje više od svog šefa, kad je i šef red iste tabele. Dve uloge, jedna tabela.</li><li><a href="../problems/leetcode_0183_customers_who_never_order/index.html">183. Customers Who Never Order</a>: Kupci bez ijedne narudžbine. Odsustvo se nigde ne zapisuje, pa se do njega dolazi oduzimanjem.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="relaciona-tabela.html">Relational table</a><a class="tag" href="samospajanje.html">Self join</a><a class="tag" href="podupit.html">Subquery</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":132,"of":145,"prev":{"name":"Symmetry","href":"simetrija.html"},"next":{"name":"Three-color DFS","href":"dfs-sa-tri-boje.html"}}]);</script>
+</body>
+</html>

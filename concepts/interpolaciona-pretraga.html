@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpolation search</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Interpolation search</h1><p><b>Interpolaciona pretraga.</b> Umesto sredine se gleda mesto procenjeno iz vrednosti, kao kad se u imeniku V traži pri kraju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="binarna-pretraga.html">Binarna pretraga</a> uvek gleda sredinu. Čovek sa imenikom u ruci to ne radi: prezime na slovo V traži pri kraju, a na slovo B pri početku. Koristi se ne samo <b>redosled</b>, nego i <b>koliko je</b> nešto veće ili manje.</p>
+<div class="strip"><div class="step"><span>traži se 80</span><div class="cells"><span class="c "><b>10</b></span><span class="c "><b>20</b></span><span class="c "><b>30</b></span><span class="c "><b>40</b></span><span class="c "><b>50</b></span><span class="c "><b>60</b></span><span class="c "><b>70</b></span><span class="c compare"><b>80</b></span><span class="c "><b>90</b></span></div></div><div class="step"><span>binarna gleda</span><div class="cells"><span class="c "><b>10</b></span><span class="c "><b>20</b></span><span class="c "><b>30</b></span><span class="c "><b>40</b></span><span class="c compare"><b>50</b></span><span class="c "><b>60</b></span><span class="c "><b>70</b></span><span class="c "><b>80</b></span><span class="c "><b>90</b></span></div></div></div>
+<p>Ako brojevi idu od 10 do 90, broj 80 je prešao 70 od 80 delova puta. Zato se gleda mesto na sedam osmina niza, i odmah se pogodi.</p></div></section>
+<section><h3>Račun</h3><div><p>Pretpostavi se da vrednosti rastu ravnomerno. Tada je pređeni deo vrednosti jednak pređenom delu mesta:</p>
+<p><code>mesto = low + (traženi - a[low]) * (high - low) / (a[high] - a[low])</code></p>
+<p>Prvo se množi, pa deli. Obrnutim redom bi celobrojno deljenje skoro uvek dalo nulu.</p></div></section>
+<section><h3>Kod</h3><div><p>Funkcija vraća mesto prvog broja koji nije manji od traženog:</p>
+<pre><span class="t-kw">fn</span> lower_bound(nums: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-ty">Some</span>(&amp;first), <span class="t-ty">Some</span>(&amp;last)) = (nums.first(), nums.last()) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    };
+    <span class="t-kw">if</span> target &lt;= first {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">if</span> target &gt; last {
+        <span class="t-kw">return</span> nums.len();
+    }
+
+    <span class="t-com">// Uvek važi: nums[low] &lt; target &lt;= nums[high].</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> high) = (<span class="t-num">0</span>, nums.len() - <span class="t-num">1</span>);
+    <span class="t-kw">while</span> high - low &gt; <span class="t-num">1</span> {
+        <span class="t-kw">let</span> (a, b) = (<span class="t-ty">i64</span>::from(nums[low]), <span class="t-ty">i64</span>::from(nums[high]));
+        <span class="t-kw">let</span> part = (<span class="t-ty">i64</span>::from(target) - a) * (high - low) <span class="t-kw">as</span> <span class="t-ty">i64</span> / (b - a);
+        <span class="t-com">// Strogo između granica, da se opseg sigurno smanji.</span>
+        <span class="t-kw">let</span> guess = (low + part <span class="t-kw">as</span> <span class="t-ty">usize</span>).clamp(low + <span class="t-num">1</span>, high - <span class="t-num">1</span>);
+        <span class="t-kw">if</span> nums[guess] &lt; target {
+            low = guess;
+        } <span class="t-kw">else</span> {
+            high = guess;
+        }
+    }
+    high
+}
+
+<span class="t-kw">let</span> nums = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>, <span class="t-num">50</span>, <span class="t-num">60</span>, <span class="t-num">70</span>, <span class="t-num">80</span>, <span class="t-num">90</span>];
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">80</span>), <span class="t-num">7</span>);
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">81</span>), <span class="t-num">8</span>);
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">5</span>), <span class="t-num">0</span>);
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">95</span>), <span class="t-num">9</span>);
+assert_eq!(lower_bound(&amp;[], <span class="t-num">1</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Ispravnost ne zavisi od procene. Kakvo god mesto da se pogleda, opseg se suzi po istom pravilu kao kod polovljenja, i rečenica u komentaru ostaje tačna. Loša procena znači samo više koraka.</p>
+<p>Dve stvari ipak moraju da se obezbede:</p>
+<ul><li><b>Opseg se svaki put smanjuje.</b> Zato se procena ograničava na mesta strogo između granica.</li><li><b>Delilac nije nula.</b> Broj na <code>low</code> je manji od traženog, a na <code>high</code> nije, pa ne mogu da budu jednaki.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za brojeve koji su <b>ravnomerno nasumični</b> očekivani broj koraka je O(log log n). To raste neverovatno sporo: za milijardu brojeva oko pet.</p>
+<p>U <b>najgorem slučaju</b> je O(n). Dovoljan je jedan broj koji odskače:</p>
+<div class="strip"><div class="step"><span>traži se 5</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>1000000</b></span></div></div><div class="step"><span>procena</span><div class="cells"><span class="c active"><b>1</b></span><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c active"><b>1000000</b></span></div></div><div class="step"><span>sledeća</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c active"><b>2</b></span><span class="c compare"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c active"><b>1000000</b></span></div></div></div>
+<p>Razlika krajeva je ogromna, pa je srazmera uvek skoro nula. Opseg se smanjuje za po jedno mesto. Binarna pretraga na to nije osetljiva, jer vrednosti ni ne gleda kao veličine.</p></div></section>
+<section><h3>Kada se isplati</h3><div><ul><li>Vrednosti su zaista ravnomerne: redni brojevi, vremenske oznake zapisa koji stižu u jednakim razmacima, rezultat dobre heš funkcije.</li><li>Jedno čitanje je skupo, na primer sa diska ili preko mreže. Tada su množenje i deljenje besplatni u poređenju sa uštedom.</li></ul>
+<p>Za niz u memoriji dobitak je mali. Jedan korak ima deljenje, koje je samo po sebi sporije od celog kruga polovljenja nad podacima u kešu.</p></div></section>
+<section><h3>Osiguranje od najgoreg slučaja</h3><div><p>Može da se naizmenično pravi jedan korak procene i jedan korak polovljenja. Opseg se tada prepolovi bar svaki drugi put, pa je najgori slučaj O(log n), a na ravnomernim podacima se i dalje stiže brzo. Cena je složeniji kod.</p></div></section>
+<section><h3>Na delu</h3><div><p>Zadatak <a href="../problems/leetcode_0035_search_insert/index.html#procena">Search Insert Position</a> je pokazuje korak po korak. Početni primer ima jedan broj koji odskače, pa se vidi kako se pretraga pretvori u prolaz redom. Uz merenje su dva rasporeda, ravnomeran i neravnomeran, i na njima se isto rešenje ponaša potpuno različito.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prekoračenje.</b> Proizvod razlike i broja mesta ne staje uvek u <code>i32</code>, pa se računa u širem tipu.</li><li><b>Tekst.</b> Za reči ne postoji prirodna razlika, pa se mora smisliti kako se pretvaraju u brojeve.</li><li><b>Jedno merenje nije dokaz.</b> Na lepim podacima će ova pretraga izgledati odlično. Pitanje je kakve podatke ćeš zaista dobiti.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0035_search_insert/index.html">35. Search Insert Position</a>: Nađi mesto broja u rastućem nizu, ili mesto na kom bi stajao.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="pretraga-bez-grananja.html">Branchless search</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":59,"of":145,"prev":{"name":"Interleaved copies","href":"preplitanje-kopija.html"},"next":{"name":"Interval DP","href":"dp-po-intervalima.html"}}]);</script>
+</body>
+</html>

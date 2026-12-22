@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wrapping_add</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">wrapping_add</h1><p>Sabiranje koje namerno zadrži samo onoliko bitova koliko staje u tip, umesto da prekine program.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.wrapping_add" target="_blank" rel="noopener">i32::wrapping_add ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_mul" target="_blank" rel="noopener">u32::wrapping_mul ↗</a><a href="https://doc.rust-lang.org/std/num/struct.Wrapping.html" target="_blank" rel="noopener">std::num::Wrapping ↗</a><a href="https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow" target="_blank" rel="noopener">Prekoračenje (knjiga) ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Kad zbir ne staje u tip, <code>wrapping_add</code> odbaci bitove viška i vrati ostatak. Brojevi se ponašaju kao kazaljka na satu: posle najvećeg opet dolazi najmanji.</p>
+<pre>assert_eq!(200_u8.wrapping_add(<span class="t-num">100</span>), <span class="t-num">44</span>); <span class="t-com">// 300 − 256</span>
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>.wrapping_add(<span class="t-num">1</span>), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+assert_eq!(5_u8.wrapping_sub(<span class="t-num">6</span>), <span class="t-num">255</span>);
+assert_eq!(1_000_000_u32.wrapping_mul(<span class="t-num">1_000_000</span>), <span class="t-num">3_567_587_328</span>);</pre>
+<p>Kad zbir staje, rezultat je isti kao sa običnim <code>+</code>.</p></div></section>
+<section><h3>Zašto ne obično sabiranje</h3><div><p>Običan <code>+</code> znači „siguran sam da staje“. U razvojnoj verziji programa Rust to i proverava, i prekida rad ako nije tako. U verziji <code>--release</code> provere podrazumevano nema, pa se broj tiho premota. Isti program tako ume da radi na jednom mestu, a da padne na drugom.</p>
+<p><code>wrapping_add</code> kaže „znam da možda ne staje, i hoću baš ostatak“. Ponašanje je svuda isto, i onaj ko čita kod vidi da je namerno.</p>
+<div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta kaže čitaocu</th></tr></thead><tbody><tr><td><code>+</code></td><td>Prekoračenja nema; ako ga bude, to je greška</td></tr><tr><td><code>wrapping_add</code></td><td>Hoću ostatak pri deljenju sa 2ⁿ</td></tr><tr><td><a href="checked-mul.html"><code>checked_add</code></a></td><td>Javi mi ako ne staje</td></tr><tr><td><a href="saturating-mul.html"><code>saturating_add</code></a></td><td>Ostani na granici</td></tr></tbody></table></div></div></section>
+<section><h3>Kad je ostatak dovoljan</h3><div><p>Sabiranje, oduzimanje i množenje poštuju ostatak: svejedno je da li se višak odbacuje posle svakog koraka ili tek na kraju. Zato važi korisno pravilo:</p>
+<p><b>Ako pravi rezultat staje u tip, a računao se samo sabiranjem, oduzimanjem i množenjem, premotan račun daje tačan rezultat, ma koliko da su međurezultati bili veliki.</b></p>
+<pre><span class="t-kw">let</span> (a, b) = (3_000_000_000_u32, 2_500_000_000_u32);
+<span class="t-kw">let</span> sum = a.wrapping_add(b); <span class="t-com">// pravi zbir ne staje</span>
+assert_eq!(sum.wrapping_sub(b), a); <span class="t-com">// a posle oduzimanja je opet tačno</span>
+
+<span class="t-com">// Isto i preko množenja: 70 000² − 69 999 · 70 001 = 1</span>
+<span class="t-kw">let</span> square = 70_000_u32.wrapping_mul(<span class="t-num">70_000</span>);
+<span class="t-kw">let</span> other = 69_999_u32.wrapping_mul(<span class="t-num">70_001</span>);
+assert_eq!(square.wrapping_sub(other), <span class="t-num">1</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0063_unique_paths_2/index.html#jedan_red">Unique Paths II</a> to pravilo nosi rešenje. Do polja u ćorsokaku vodi ogroman broj puteva, ali oni ne ulaze u odgovor, a odgovor staje u 32 bita. U <a href="../problems/leetcode_0063_unique_paths_2/index.html#oduzimanje">drugom rešenju</a> istog zadatka se i oduzima i množi sa ostacima brojeva koji imaju preko pedeset cifara.</p>
+<p>Isto važi i za broj načina u zadatku <a href="../problems/leetcode_0115_distinct_subsequences/index.html#jedan_red">Distinct Subsequences</a>: početak tražene reči ume da se dobije na ogroman broj načina, a da se cela reč ne dobije nijednim.</p></div></section>
+<section><h3>Šta ne podnosi premotavanje</h3><div><ul><li><b>Deljenje i ostatak.</b> Polovina premotanog broja nije premotana polovina.</li><li><b>Poređenje.</b> Premotan broj može da bude manji od oba sabirka, pa <code>min</code>, <code>max</code>, <code>&lt;</code> i sortiranje više nemaju smisla.</li></ul>
+<pre><span class="t-kw">let</span> big = 200_u8.wrapping_add(<span class="t-num">100</span>); <span class="t-com">// 44, umesto 300</span>
+assert!(big &lt; <span class="t-num">200</span>); <span class="t-com">// poredak je izgubljen</span>
+assert_ne!(big / <span class="t-num">2</span>, <span class="t-num">150</span>); <span class="t-com">// a i polovina</span></pre></div></section>
+<section><h3>Srodne metode i tip Wrapping</h3><div><p>Postoje i <code>wrapping_neg</code>, <code>wrapping_abs</code>, <code>wrapping_pow</code> i druge. Kad je ceo račun premotan, imena metoda postanu zamorna, pa služi tip <code>Wrapping</code> sa običnim znacima:</p>
+<pre><span class="t-kw">use</span> std::num::<span class="t-ty">Wrapping</span>;
+
+<span class="t-com">/// Mali mešač bitova, kakvi se koriste za heš.</span>
+<span class="t-kw">fn</span> mix(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> hash = <span class="t-ty">Wrapping</span>(2_166_136_261_u32);
+    <span class="t-kw">for</span> byte <span class="t-kw">in</span> text.bytes() {
+        hash ^= <span class="t-ty">Wrapping</span>(<span class="t-ty">u32</span>::from(byte));
+        hash *= <span class="t-ty">Wrapping</span>(<span class="t-num">16_777_619</span>);
+    }
+    hash.<span class="t-num">0</span>
+}
+
+assert_eq!(mix(<span class="t-num">""</span>), <span class="t-num">2_166_136_261</span>);
+assert_ne!(mix(<span class="t-num">"ab"</span>), mix(<span class="t-num">"ba"</span>));</pre>
+<p>Ako treba i rezultat i podatak da li je bilo prekoračenja, tu je <code>overflowing_add</code>:</p>
+<pre>assert_eq!(200_u8.overflowing_add(<span class="t-num">100</span>), (<span class="t-num">44</span>, <span class="t-kw">true</span>));
+assert_eq!(200_u8.overflowing_add(<span class="t-num">50</span>), (<span class="t-num">250</span>, <span class="t-kw">false</span>));</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Ne koristi <code>wrapping_add</code> samo da bi prekid nestao. Ako se broj koji ne staje posle poredi ili vraća, greška je i dalje tu, samo se ne vidi.</li><li>Širi tip nije uvek zamena. U zadatku 63 ni <code>i128</code> ne bi bio dovoljan za najveću tabelu.</li><li>Sličan postupak sa sopstvenim modulom je <a href="kotrljajuci-hes.html">kotrljajući heš</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0115_distinct_subsequences/index.html">115. Distinct Subsequences</a>: Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li><li><a href="../problems/leetcode_0238_product_of_array_except_self/index.html">238. Product of Array Except Self</a>: Za svako mesto niza proizvod svih ostalih brojeva, u O(n) i bez deljenja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="get.html">get</a><a class="tag" href="majersov-postupak.html">Myers' bit-parallel algorithm</a><a class="tag" href="kotrljajuci-hes.html">Rolling hash</a><a class="tag" href="saturating-mul.html">saturating_mul</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":116,"of":117,"prev":{"name":"with_capacity","href":"with-capacity.html"},"next":{"name":"zip","href":"zip.html"}}]);</script>
+</body>
+</html>

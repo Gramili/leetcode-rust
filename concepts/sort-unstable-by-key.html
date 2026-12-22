@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sort_unstable_by_key</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">sort_unstable_by_key</h1><p>Sortira niz u mestu po vrednosti koju izračuna zadata funkcija, bez čuvanja redosleda jednakih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.sort_unstable_by_key" target="_blank" rel="noopener">slice::sort_unstable_by_key ↗</a></p></div></section>
+<section><h3>Kako se čita naziv</h3><div><p>Naziv je dugačak, ali svaki deo nešto znači:</p>
+<ul><li><code>sort</code>: uredi niz rastuće, u mestu;</li><li><code>unstable</code>: jednaki elementi smeju da zamene mesta;</li><li><code>by_key</code>: ne poredi same elemente, nego <b>ključ</b> koji funkcija izračuna za svaki.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-num">"jabuka"</span>, <span class="t-num">"rak"</span>, <span class="t-num">"lopta"</span>];
+words.sort_unstable_by_key(|w| w.len());
+assert_eq!(words, [<span class="t-num">"rak"</span>, <span class="t-num">"lopta"</span>, <span class="t-num">"jabuka"</span>]);</pre></div></section>
+<section><h3>Sortiranje indeksa</h3><div><p>Najkorisnija primena u zadacima: sortiraju se indeksi, po brojevima na koje pokazuju. Vrednosti ostaju na mestu, pa se originalni položaj ne gubi.</p>
+<div class="strip"><div class="step"><span>nums</span><div class="cells"><span class="c "><b>3</b><small>0</small></span><span class="c "><b>8</b><small>1</small></span><span class="c "><b>11</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span><span class="c "><b>7</b><small>4</small></span><span class="c "><b>15</b><small>5</small></span></div></div><div class="step"><span>order</span><div class="cells"><span class="c active"><b>3</b></span><span class="c active"><b>0</b></span><span class="c active"><b>4</b></span><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>5</b></span></div></div></div>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">15</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> order: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..nums.len()).collect();
+order.sort_unstable_by_key(|&amp;i| nums[i]);
+
+assert_eq!(order, [<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>]);</pre>
+<p>Parametar je <code>|&amp;i|</code>, jer funkcija dobija referencu na element niza <code>order</code>, a nama treba sam broj. Vidi <a href="../problems/leetcode_0001_two_sum/index.html#dva_pokazivaca">Two Sum</a>.</p></div></section>
+<section><h3>Stabilno i nestabilno</h3><div><p>Stabilno sortiranje čuva redosled elemenata sa istim ključem. To je bitno kad se elementi sa istim ključem po nečemu drugom razlikuju:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> people = vec![(<span class="t-num">"Ana"</span>, <span class="t-num">30</span>), (<span class="t-num">"Vuk"</span>, <span class="t-num">25</span>), (<span class="t-num">"Iva"</span>, <span class="t-num">30</span>)];
+people.sort_by_key(|&amp;(_, age)| age);
+
+<span class="t-com">// Ana je bila pre Ive i sigurno ostaje pre nje.</span>
+assert_eq!(people, [(<span class="t-num">"Vuk"</span>, <span class="t-num">25</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">30</span>), (<span class="t-num">"Iva"</span>, <span class="t-num">30</span>)]);</pre>
+<p>Sa <code>sort_unstable_by_key</code> Iva bi smela da bude i pre Ane. Ako je to prihvatljivo, nestabilna verzija je bolji izbor: ne zauzima dodatnu memoriju i obično je brža.</p></div></section>
+<section><h3>Cela porodica</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Po čemu poredi</th></tr></thead><tbody><tr><td><code>sort()</code></td><td>Po samim elementima</td></tr><tr><td><code>sort_by(|a, b| ...)</code></td><td>Po funkciji koja vraća <code>Ordering</code></td></tr><tr><td><code>sort_by_key(|x| ...)</code></td><td>Po izračunatom ključu</td></tr><tr><td><code>sort_by_cached_key(|x| ...)</code></td><td>Isto, ali se ključ svakog elementa računa samo jednom</td></tr></tbody></table></div>
+<p>Prve tri postoje i u varijanti <code>sort_unstable...</code>. Svaka je O(n log n) u najgorem slučaju.</p></div></section>
+<section><h3>Na šta paziti</h3><div><p><b>Ključ se računa mnogo puta.</b> Funkcija se poziva pri svakom poređenju, a ne jednom po elementu. Ako je skupa, recimo ako pravi nov <code>String</code>, koristi <code>sort_by_cached_key</code>.</p>
+<p><b>Opadajući redosled.</b> Ključ se umota u <a href="reverse.html">Reverse</a>:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">2</span>];
+numbers.sort_unstable_by_key(|&amp;n| <span class="t-ty">Reverse</span>(n));
+assert_eq!(numbers, [<span class="t-num">8</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]);</pre>
+<p><b>Više ključeva.</b> Ključ može da bude torka, i tada se porede redom. Tako se ujedno dobija potpuno određen redosled i bez stabilnosti:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> people = vec![(<span class="t-num">"Iva"</span>, <span class="t-num">30</span>), (<span class="t-num">"Vuk"</span>, <span class="t-num">25</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">30</span>)];
+people.sort_unstable_by_key(|&amp;(name, age)| (age, name));
+assert_eq!(people, [(<span class="t-num">"Vuk"</span>, <span class="t-num">25</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">30</span>), (<span class="t-num">"Iva"</span>, <span class="t-num">30</span>)]);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0011_container_with_most_water/index.html">11. Container With Most Water</a>: Izaberi dve linije između kojih staje najviše vode.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="max-by-key.html">max_by_key</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":86,"of":117,"prev":{"name":"sort_by","href":"sort-by.html"},"next":{"name":"splice","href":"splice.html"}}]);</script>
+</body>
+</html>

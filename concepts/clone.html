@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clone</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">clone</h1><p>Pravi zasebnu kopiju vrednosti. U Rustu se takva kopija vidi u kodu, pa se vidi i šta košta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/clone/trait.Clone.html" target="_blank" rel="noopener">Clone ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.to_vec" target="_blank" rel="noopener">slice::to_vec ↗</a><a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#variables-and-data-interacting-with-clone" target="_blank" rel="noopener">knjiga, vlasništvo i clone ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Poziv <code>x.clone()</code> pravi novu vrednost, jednaku staroj i potpuno nezavisnu od nje. Kod vektora to znači novu memoriju i prepisane sve elemente:</p>
+<pre><span class="t-kw">let</span> original = vec![<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> copy = original.clone();
+copy.push(<span class="t-num">7</span>);
+
+assert_eq!(original, [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]); <span class="t-com">// nije se promenio</span>
+assert_eq!(copy, [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>]);</pre></div></section>
+<section><h3>Zašto je potreban</h3><div><p>Obično <code>let b = a;</code> u Rustu ne kopira vektor, nego ga <b>premešta</b>. Vlasnik je posle toga samo <code>b</code>:</p>
+<pre><span class="t-kw">let</span> a = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> b = a;
+println!(<span class="t-num">"{a:?}"</span>); <span class="t-com">// greška: vrednost je premeštena u b</span></pre>
+<p>Premeštanje je jeftino: prepisuju se samo pokazivač, dužina i kapacitet. Kad su stvarno potrebna dva spiska, to mora da se kaže rečju <code>clone</code>. Zato se u Rustu skupa kopija nikad ne dogodi neprimetno.</p></div></section>
+<section><h3>Copy i Clone</h3><div><p>Mali tipovi kao što su <code>i32</code>, <code>char</code>, <code>bool</code> i <code>&amp;T</code> imaju osobinu <code>Copy</code>. Oni se kopiraju sami, pri svakoj dodeli, i <code>clone</code> im nije potreban:</p>
+<pre><span class="t-kw">let</span> x = <span class="t-num">5</span>;
+<span class="t-kw">let</span> y = x; <span class="t-com">// kopija, x i dalje važi</span>
+assert_eq!(x + y, <span class="t-num">10</span>);</pre>
+<p><code>Vec</code> i <code>String</code> nisu <code>Copy</code>, jer poseduju memoriju van sebe. Da se kopiraju sami, i obična dodela bi mogla da traje koliko i ceo spisak.</p></div></section>
+<section><h3>Najčešća upotreba u ovim zadacima</h3><div><p>Kod <a href="vracanje-unazad.html">vraćanja unazad</a> jedan isti spisak se puni i prazni tokom cele pretrage. Kad se nađe rešenje, treba ga <b>fotografisati</b>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> chosen = vec![<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> found: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; = <span class="t-ty">Vec</span>::new();
+
+found.push(chosen.clone()); <span class="t-com">// slika trenutnog stanja</span>
+chosen.pop(); <span class="t-com">// pretraga ide dalje</span>
+chosen.push(<span class="t-num">6</span>);
+found.push(chosen.clone());
+
+assert_eq!(found, [[<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">6</span>]]);</pre>
+<p>Bez kopije se ovo ne bi ni prevelo: <code>found.push(chosen)</code> bi spisak premestio u rezultat, pa više ne bi imalo šta da se prazni. U jezicima gde se prosleđuje referenca isti propust se prevede, a na kraju su svi rezultati isti i prazni. Na delu se vidi u zadacima <a href="../problems/leetcode_0039_combination_sum/index.html#vracanje">Combination Sum</a> i <a href="../problems/leetcode_0040_combination_sum_2/index.html#vracanje">Combination Sum II</a>.</p>
+<p>Kopija je ovde neizbežna, jer rezultat mora negde da se upiše. Kopira se samo nađeno, a ne svaki pokušaj.</p></div></section>
+<section><h3>to_vec: kopija isečka</h3><div><p>Od isečka <code>&amp;[T]</code> se vektor pravi sa <code>to_vec</code>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> middle: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums[<span class="t-num">1</span>..<span class="t-num">3</span>].to_vec();
+assert_eq!(middle, [<span class="t-num">6</span>, <span class="t-num">7</span>]);</pre>
+<p>Postoji i zamka. Poziv <code>clone</code> nad referencom na isečak kopira <b>referencu</b>, a ne brojeve, jer je i referenca tip koji ume da se kopira:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>];
+<span class="t-kw">let</span> part: &amp;[<span class="t-ty">i32</span>] = &amp;nums[..<span class="t-num">2</span>];
+
+<span class="t-kw">let</span> same: &amp;[<span class="t-ty">i32</span>] = part.clone(); <span class="t-com">// i dalje pokazuje na nums</span>
+<span class="t-kw">let</span> own: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = part.to_vec(); <span class="t-com">// nova memorija</span>
+
+assert!(std::ptr::eq(same, part));
+assert!(!std::ptr::eq(own.as_slice(), part));</pre>
+<p>Za tekst istu ulogu ima <code>to_string</code> ili <code>to_owned</code>: od <code>&amp;str</code> prave <code>String</code>.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Za <code>Vec&lt;i32&gt;</code> dužine <code>n</code> je cena jedno zauzimanje memorije i prepisivanje <code>n</code> brojeva. Samo prepisivanje je brzo. Kod kratkih spiskova je zauzimanje memorije skuplji deo.</p>
+<p>Kopija ide u dubinu. Kod <code>Vec&lt;Vec&lt;i32&gt;&gt;</code> kopira se i svaki unutrašnji spisak, sa zasebnim zauzimanjem za svaki.</p>
+<pre><span class="t-kw">let</span> table = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>]];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> copy = table.clone();
+copy[<span class="t-num">0</span>][<span class="t-num">0</span>] = <span class="t-num">99</span>;
+assert_eq!(table[<span class="t-num">0</span>][<span class="t-num">0</span>], <span class="t-num">1</span>); <span class="t-com">// unutrašnji spiskovi su takođe novi</span></pre>
+<p>Novi vektor ne nasleđuje rezervisan prostor: garantovano je samo da staju elementi. Ako posle kopiranja sledi <code>push</code>, moguće je još jedno zauzimanje.</p>
+<p>Kad odredište već postoji, <code>clone_from</code> ume da iskoristi njegovu memoriju:</p>
+<pre><span class="t-kw">let</span> best = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> buffer: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::with_capacity(<span class="t-num">10</span>);
+buffer.clone_from(&amp;best);
+assert_eq!(buffer, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert!(buffer.capacity() &gt;= <span class="t-num">10</span>); <span class="t-com">// ništa nije ponovo zauzeto</span></pre></div></section>
+<section><h3>Kada ne kopirati</h3><div><p>Kad se prevodilac pobuni zbog vlasništva, <code>clone</code> skoro uvek ućutka grešku. Pre toga vredi proveriti jeftinije mogućnosti:</p>
+<ul><li><b>Samo se čita:</b> prosledi referencu ili <a href="isecak.html">isečak</a>, <code>&amp;[i32]</code> umesto <code>Vec&lt;i32&gt;</code>.</li><li><b>Stara vrednost više ne treba:</b> premesti je, bez kopije.</li><li><b>Vrednost treba izvaditi iz pozajmljenog mesta:</b> <a href="take.html"><code>take</code></a> ostavi praznu i vrati staru.</li><li><b>Kopija služi samo da se prođe kroz elemente:</b> dovoljan je <code>iter()</code>.</li></ul>
+<p>Kad je kopija zaista potrebna, ne treba je izbegavati po svaku cenu. Bolje je jedan jasan <code>clone</code> nego zapetljani životni vekovi.</p></div></section>
+<section><h3>Clone za sopstveni tip</h3><div><p>Za strukturu je dovoljan jedan red, ako svi delovi umeju da se kopiraju:</p>
+<pre>#[derive(<span class="t-ty">Clone</span>, <span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Attempt</span> {
+    chosen: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    left: <span class="t-ty">i32</span>,
+}
+
+<span class="t-kw">let</span> a = <span class="t-ty">Attempt</span> { chosen: vec![<span class="t-num">2</span>, <span class="t-num">3</span>], left: <span class="t-num">2</span> };
+<span class="t-kw">let</span> <span class="t-kw">mut</span> b = a.clone();
+b.chosen.push(<span class="t-num">2</span>);
+b.left = <span class="t-num">0</span>;
+assert_ne!(a, b);
+assert_eq!(a.chosen.len(), <span class="t-num">2</span>);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljena kopija u petlji.</b> <code>clone</code> u unutrašnjoj petlji lako pretvori O(n) u O(n²). Prvo mesto koje treba pogledati kad je rešenje neočekivano sporo.</li><li><b>Kopija pa izmena.</b> Izmena kopije ne menja original. Ako je trebalo menjati original, potrebna je <code>&amp;mut</code> referenca.</li><li><b><code>clone</code> nad referencom.</b> Ako tip iza reference nema <code>Clone</code>, kopira se sama referenca. Prevodilac tada obično prijavi pogrešan tip negde dalje u kodu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0094_inorder_traversal/index.html">94. Binary Tree Inorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.</li><li><a href="../problems/leetcode_0095_unique_bst_2/index.html">95. Unique Binary Search Trees II</a>: Sva različita stabla pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0100_same_tree/index.html">100. Same Tree</a>: Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.</li><li><a href="../problems/leetcode_0101_symmetric_tree/index.html">101. Symmetric Tree</a>: Proveri da li je binarno stablo simetrično oko svog korena.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0110_balanced_tree/index.html">110. Balanced Binary Tree</a>: Proveri da li se kod svakog čvora visine levog i desnog podstabla razlikuju najviše za jedan.</li><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0116_next_right_pointers/index.html">116. Populating Next Right Pointers in Each Node</a>: U savršenom binarnom stablu upiši svakom čvoru vezu ka desnom susedu na istom nivou.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0141_linked_list_cycle/index.html">141. Linked List Cycle</a>: Da li povezana lista ima krug, bez dodatne memorije.</li><li><a href="../problems/leetcode_0142_linked_list_cycle_2/index.html">142. Linked List Cycle II</a>: Nađi čvor u kom počinje krug povezane liste, bez dodatne memorije.</li><li><a href="../problems/leetcode_0144_preorder_traversal/index.html">144. Binary Tree Preorder Traversal</a>: Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.</li><li><a href="../problems/leetcode_0145_postorder_traversal/index.html">145. Binary Tree Postorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.</li><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0199_binary_tree_right_side_view/index.html">199. Binary Tree Right Side View</a>: Vrednosti čvorova koji se vide sa desne strane binarnog stabla: najdesniji na svakom nivou.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li><li><a href="../problems/leetcode_0226_invert_binary_tree/index.html">226. Invert Binary Tree</a>: Odraz binarnog stabla u ogledalu: u svakom čvoru se zamene levo i desno dete.</li><li><a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html">235. Lowest Common Ancestor of a Binary Search Tree</a>: Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="into-values.html">into_values</a><a class="tag" href="zivotni-vek.html">Lifetimes</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="string.html">String</a><a class="tag" href="take.html">take</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":17,"of":117,"prev":{"name":"chunks_exact","href":"chunks-exact.html"},"next":{"name":"const","href":"const.html"}}]);</script>
+</body>
+</html>

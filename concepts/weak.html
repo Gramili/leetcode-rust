@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Weak</h1><p>Veza ka vrednosti u Rc koja ne čini vlasnika: ne drži vrednost u životu, pa krug preko nje ne zadržava memoriju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/rc/struct.Weak.html" target="_blank" rel="noopener">std::rc::Weak ↗</a><a href="https://doc.rust-lang.org/std/rc/struct.Rc.html#method.downgrade" target="_blank" rel="noopener">Rc::downgrade ↗</a><a href="https://doc.rust-lang.org/std/rc/struct.Weak.html#method.upgrade" target="_blank" rel="noopener">Weak::upgrade ↗</a><a href="https://doc.rust-lang.org/book/ch15-06-reference-cycles.html" target="_blank" rel="noopener">Knjiga: Reference Cycles ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><a href="rc-i-refcell.html"><code>Rc</code></a> broji vlasnike, i vrednost se oslobodi kad brojač padne na nulu. Ako dva čvora preko <code>Rc</code> pokazuju jedan na drugog, nijednom brojač nikad ne padne na nulu, pa krug ostaje u memoriji do kraja programa.</p>
+<p><code>Weak</code> je veza ka istoj vrednosti koja <b>nije vlasnik</b>. Broji se posebno (<code>weak_count</code>), i ne sprečava oslobađanje. Zato pre upotrebe mora da se pita da li vrednost još postoji:</p>
+<pre><span class="t-kw">use</span> std::rc::{<span class="t-ty">Rc</span>, <span class="t-ty">Weak</span>};
+
+<span class="t-kw">let</span> strong = <span class="t-ty">Rc</span>::new(<span class="t-num">5</span>);
+<span class="t-kw">let</span> weak: <span class="t-ty">Weak</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Rc</span>::downgrade(&amp;strong);
+assert_eq!(<span class="t-ty">Rc</span>::strong_count(&amp;strong), <span class="t-num">1</span>); <span class="t-com">// weak se ne računa</span>
+assert_eq!(<span class="t-ty">Rc</span>::weak_count(&amp;strong), <span class="t-num">1</span>);
+
+assert_eq!(weak.upgrade().map(|v| *v), <span class="t-ty">Some</span>(<span class="t-num">5</span>)); <span class="t-com">// još postoji</span>
+drop(strong);
+assert!(weak.upgrade().is_none()); <span class="t-com">// poslednji vlasnik je otišao</span></pre>
+<ul><li><code>Rc::downgrade(&amp;rc)</code> pravi slabu vezu.</li><li><code>weak.upgrade()</code> vraća <code>Option&lt;Rc&lt;T&gt;&gt;</code>: <code>Some</code> sa novim vlasnikom dok vrednost postoji, inače <code>None</code>.</li></ul></div></section>
+<section><h3>Krug bez curenja</h3><div><pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+<span class="t-kw">use</span> std::rc::{<span class="t-ty">Rc</span>, <span class="t-ty">Weak</span>};
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;, <span class="t-com">// vlasnik: lista drži sledeći čvor</span>
+    back: <span class="t-ty">Option</span>&lt;<span class="t-ty">Weak</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;, <span class="t-com">// samo pokazuje</span>
+}
+
+<span class="t-kw">let</span> first = <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">None</span>, back: <span class="t-ty">None</span> }));
+<span class="t-kw">let</span> second = <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">None</span>, back: <span class="t-ty">None</span> }));
+first.borrow_mut().next = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::clone(&amp;second));
+second.borrow_mut().back = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::downgrade(&amp;first)); <span class="t-com">// krug 1 -&gt; 2 -&gt; 1</span>
+
+<span class="t-kw">let</span> probe = <span class="t-ty">Rc</span>::downgrade(&amp;second);
+drop((first, second));
+assert!(probe.upgrade().is_none()); <span class="t-com">// sve je oslobođeno</span></pre>
+<p>Da je <code>back</code> bio <code>Rc</code>, poslednja provera bi pala: drugi čvor bi držao prvi, a prvi drugi.</p>
+<p>Pravilo je: <b>vlasništvo ide u jednom smeru</b> (od korena, ili niz listu), a sve ostale veze su <code>Weak</code>. Tako je napravljen čvor u zadatku <a href="../problems/leetcode_0138_copy_random_list/index.html#zadatak">Copy List with Random Pointer</a>: <code>next</code> je <code>Rc</code>, a <code>random</code> je <code>Weak</code>, jer <code>random</code> sme da pokazuje unazad, pa i na sam čvor.</p></div></section>
+<section><h3>Adresa bez dizanja brojača</h3><div><p><code>Weak::as_ptr</code> vraća adresu vrednosti bez <code>upgrade</code>, dakle bez menjanja ijednog brojača. To je dobar ključ za <a href="mapa-starih-na-nove.html">mapu starih na nove</a>: <code>Rc::as_ptr</code> originala i <code>Weak::as_ptr</code> veze ka njemu daju istu adresu.</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">let</span> node = <span class="t-ty">Rc</span>::new(<span class="t-ty">String</span>::from(<span class="t-num">"čvor"</span>));
+<span class="t-kw">let</span> weak = <span class="t-ty">Rc</span>::downgrade(&amp;node);
+assert_eq!(weak.as_ptr(), <span class="t-ty">Rc</span>::as_ptr(&amp;node));</pre>
+<p>Uporedi <a href="../problems/leetcode_0138_copy_random_list/index.html#mapa">mapu po adresi</a> i <a href="../problems/leetcode_0138_copy_random_list/index.html#adrese">uređene adrese</a> u zadatku 138.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad nema drugog vlasnika.</b> Ako na vrednost pokazuju samo slabe veze, ona nestaje odmah. U grafu bez jasnog smera vlasništva (kao u zadatku <a href="../problems/leetcode_0133_clone_graph/index.html#zadatak">Clone Graph</a>) nema prirodnog izbora ko drži koga. Tada je jednostavnije čuvati sve čvorove u jednom nizu i vezivati ih indeksima.</li><li><b>Kad se <code>upgrade</code> radi u svakom koraku.</b> Svaki uspešan <code>upgrade</code> poveća i posle smanji brojač. Za samo poređenje adresa to nije potrebno.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><code>upgrade</code> može da vrati <code>None</code>. Ako po zamisli strukture to ne može da se desi, <code>unwrap</code> je u redu, ali neka to bude svesna odluka.</li><li><code>Weak::new()</code> pravi slabu vezu ni ka čemu; <code>upgrade</code> nad njom uvek daje <code>None</code>.</li><li><code>Weak</code> se ne može porediti sa <code>==</code>. Za „isti čvor“ služi <code>Weak::ptr_eq</code>, ili poređenje adresa iz <code>as_ptr</code>.</li><li>Memorija samog <code>Rc</code> bloka (brojači) ostaje zauzeta dok postoji i jedna slaba veza, iako je vrednost u njemu već oslobođena.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0138_copy_random_list/index.html">138. Copy List with Random Pointer</a>: Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="borrow-i-borrow-mut.html">borrow and borrow_mut</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="preplitanje-kopija.html">Interleaved copies</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="mapa-starih-na-nove.html">Old-to-new map</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":112,"of":117,"prev":{"name":"Vec::remove","href":"vec-remove.html"},"next":{"name":"while let","href":"while-let.html"}}]);</script>
+</body>
+</html>

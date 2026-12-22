@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split_at_mut</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">split_at_mut</h1><p>Deli isečak na dva dela koji se ne preklapaju, pa oba mogu da se menjaju istovremeno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.split_at_mut" target="_blank" rel="noopener">slice::split_at_mut ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.split_first_mut" target="_blank" rel="noopener">slice::split_first_mut ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.get_disjoint_mut" target="_blank" rel="noopener">slice::get_disjoint_mut ↗</a></p></div></section>
+<section><h3>Problem</h3><div><p>Rust ne dozvoljava dve promenljive reference u isti niz. Prevodilac ne upoređuje indekse, pa odbija i kod u kom su mesta očigledno različita:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> a = &amp;<span class="t-kw">mut</span> v[<span class="t-num">0</span>];
+<span class="t-kw">let</span> b = &amp;<span class="t-kw">mut</span> v[<span class="t-num">3</span>]; <span class="t-com">// greška: v je već pozajmljen</span>
+*a += *b;
+*b = <span class="t-num">0</span>;</pre></div></section>
+<section><h3>Rešenje</h3><div><p><code>split_at_mut(k)</code> vraća dva isečka: prvih k elemenata i sve ostale. Delovi se sigurno ne preklapaju, pa oba smeju da se menjaju u isto vreme:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> (left, right) = v.split_at_mut(<span class="t-num">2</span>);
+
+assert_eq!(left, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(right, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);
+
+left[<span class="t-num">0</span>] += right[<span class="t-num">2</span>];
+right[<span class="t-num">2</span>] = <span class="t-num">0</span>;
+assert_eq!(v, [<span class="t-num">6</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">0</span>]);</pre>
+<div class="strip"><div class="step"><span>delovi</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>5</b></span></div></div><div class="step"><span>indeks</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Indeksi u drugom delu <b>počinju ponovo od nule</b>. Element koji je bio na mestu i sada je na mestu i − k. To je najčešća greška pri upotrebi.</p>
+<p>Ništa se ne kopira. Dobijaju se samo dva pogleda na istu memoriju.</p></div></section>
+<section><h3>Dva reda matrice</h3><div><p>Najčešća potreba je rad sa dva reda iste matrice. Da bi red r primio nešto iz reda iznad, preseci između njih:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], vec![<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]];
+
+<span class="t-kw">let</span> (above, below) = grid.split_at_mut(<span class="t-num">2</span>);
+<span class="t-kw">let</span> (source, target) = (&amp;above[<span class="t-num">1</span>], &amp;<span class="t-kw">mut</span> below[<span class="t-num">0</span>]);
+<span class="t-kw">for</span> (t, s) <span class="t-kw">in</span> target.iter_mut().zip(source) {
+    *t += s; <span class="t-com">// red 2 dobija i vrednosti iz reda 1</span>
+}
+assert_eq!(grid[<span class="t-num">2</span>], [<span class="t-num">11</span>, <span class="t-num">13</span>, <span class="t-num">15</span>]);</pre>
+<p>U zadatku <a href="../problems/leetcode_0048_rotate_image/index.html#obrni_transponuj">Rotate Image</a> se tako menjaju brojevi između jednog reda i svih redova ispod njega. Gornji deo daje red koji se obrađuje, a donji sve redove sa kojima se menja.</p>
+<p>Zamena elemenata koji ne mogu da se kopiraju ide zajedno sa <a href="mem-swap.html">mem::swap</a>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![vec![<span class="t-ty">String</span>::from(<span class="t-num">"a"</span>), <span class="t-ty">String</span>::from(<span class="t-num">"b"</span>)],
+                     vec![<span class="t-ty">String</span>::from(<span class="t-num">"c"</span>), <span class="t-ty">String</span>::from(<span class="t-num">"d"</span>)]];
+<span class="t-kw">let</span> (above, below) = words.split_at_mut(<span class="t-num">1</span>);
+std::mem::swap(&amp;<span class="t-kw">mut</span> above[<span class="t-num">0</span>][<span class="t-num">1</span>], &amp;<span class="t-kw">mut</span> below[<span class="t-num">0</span>][<span class="t-num">0</span>]);
+
+assert_eq!(words, [[<span class="t-num">"a"</span>, <span class="t-num">"c"</span>], [<span class="t-num">"b"</span>, <span class="t-num">"d"</span>]]);</pre></div></section>
+<section><h3>Kad je dovoljno nešto jednostavnije</h3><div><ul><li><b>Zamena dva elementa istog niza:</b> metoda <code>swap(i, j)</code>, opisana uz <a href="swap-i-reverse.html">swap i reverse</a>.</li><li><b>Brojevi.</b> Vrednost može da se pročita u promenljivu, pa upiše. Pozajmica se tada završi pre upisa:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> last = v[<span class="t-num">3</span>]; <span class="t-com">// kopija, referenca više nije potrebna</span>
+v[<span class="t-num">0</span>] += last;
+assert_eq!(v, [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<ul><li><b>Svi delovi iste dužine:</b> <a href="chunks.html">chunks_mut</a> daje ih redom.</li></ul></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta daje</th></tr></thead><tbody><tr><td><code>split_at(k)</code></td><td>isto, samo za čitanje</td></tr><tr><td><code>split_first_mut()</code></td><td>prvi element i ostatak, ili <code>None</code> za prazan niz</td></tr><tr><td><code>split_last_mut()</code></td><td>poslednji element i ostatak</td></tr><tr><td><code>split_at_mut_checked(k)</code></td><td><code>None</code> umesto prekida kad je k preveliko</td></tr><tr><td><code>get_disjoint_mut([i, j])</code></td><td>reference na nekoliko različitih mesta</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((first, rest)) = v.split_first_mut() {
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> rest {
+        *x += *first;
+    }
+}
+assert_eq!(v, [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">6</span>, <span class="t-num">6</span>]);</pre>
+<p><code>get_disjoint_mut</code> postoji od Rusta 1.86. Proverava da li su mesta različita tek pri izvršavanju, pa vraća <code>Result</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Ok</span>([a, b]) = v.get_disjoint_mut([<span class="t-num">0</span>, <span class="t-num">3</span>]) {
+    std::mem::swap(a, b);
+}
+assert_eq!(v, [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]);
+assert!(v.get_disjoint_mut([<span class="t-num">1</span>, <span class="t-num">1</span>]).is_err());</pre></div></section>
+<section><h3>Kako to radi iznutra</h3><div><p>Biblioteka koristi <code>unsafe</code> kod da napravi dva dela, jer ni sama ne može da ubedi prevodilac na drugi način. Razlika je što je taj kod proveren na jednom mestu, a spolja nudi funkciju koju je nemoguće pogrešno upotrebiti. To je tipičan primer kako Rust bezbedan kod gradi nad malim brojem nebezbednih delova.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>k veće od dužine prekida program.</b> <code>k == len</code> je dozvoljeno: drugi deo je tada prazan.</li><li><b>Pomereni indeksi</b> u drugom delu.</li><li><b>Delovi žive koliko i pozajmica.</b> Dok se koristi bilo koji od njih, polazni niz ne može da se dira direktno.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>O(1). Uz to često i pomaže brzini: kad petlja radi sa isečkom čija je dužina poznata, prevodilac lakše izbaci provere granica.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0048_rotate_image/index.html">48. Rotate Image</a>: Okreni kvadratnu matricu za 90 stepeni udesno, bez druge matrice.</li><li><a href="../problems/leetcode_0075_sort_colors/index.html">75. Sort Colors</a>: Uredi niz koji sadrži samo 0, 1 i 2, u mestu i bez ugrađenog sortiranja.</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunks.html">chunks</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="transponovanje.html">Matrix transpose</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="split-at.html">split_at</a><a class="tag" href="split-first.html">split_first and split_last</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":90,"of":117,"prev":{"name":"split_at","href":"split-at.html"},"next":{"name":"split_first and split_last","href":"split-first.html"}}]);</script>
+</body>
+</html>

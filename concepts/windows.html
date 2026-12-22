@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>windows</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">windows</h1><p>Svi uzastopni delovi isečka zadate dužine, sa preklapanjem i bez kopiranja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.windows" target="_blank" rel="noopener">slice::windows ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact" target="_blank" rel="noopener">slice::chunks_exact ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>windows(k)</code> daje redom sve delove dužine <code>k</code>. Svaki sledeći je pomeren za jedno mesto:</p>
+<div class="strip"><div class="step"><span>1.</span><div class="cells"><span class="c active"><b>3</b></span><span class="c active"><b>5</b></span><span class="c active"><b>2</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>2.</span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>5</b></span><span class="c active"><b>2</b></span><span class="c active"><b>8</b></span></div></div></div>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;&amp;[<span class="t-ty">i32</span>]&gt; = numbers.windows(<span class="t-num">3</span>).collect();
+
+assert_eq!(all, [&amp;[<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>], &amp;[<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">8</span>]]);</pre>
+<p>Delovi su <a href="isecak.html">isečci</a>, dakle pogledi na isti niz. Ništa se ne kopira, ma koliko <code>k</code> bilo.</p></div></section>
+<section><h3>Koliko ih ima</h3><div><p>Za niz dužine n ima ih n − k + 1. Kad je niz kraći od <code>k</code>, nema nijednog, i to nije greška:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">5</span>];
+assert_eq!(numbers.windows(<span class="t-num">2</span>).count(), <span class="t-num">1</span>);
+assert_eq!(numbers.windows(<span class="t-num">3</span>).count(), <span class="t-num">0</span>);</pre>
+<p>Zbog toga nestaje jedna česta greška. Petlja <code>for i in 0..n - k + 1</code> sa kratkim nizom oduzima ispod nule i prekida program, a <code>windows</code> prosto ne uradi ništa.</p>
+<p>Dužina 0 nije dozvoljena i prekida program:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> _ = numbers.windows(<span class="t-num">0</span>);</pre></div></section>
+<section><h3>Susedni parovi</h3><div><p>Najčešća upotreba je <code>windows(2)</code>: poređenje svakog elementa sa sledećim.</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">9</span>];
+
+assert!(numbers.windows(<span class="t-num">2</span>).all(|pair| pair[<span class="t-num">0</span>] &lt;= pair[<span class="t-num">1</span>]));   <span class="t-com">// sortiran</span>
+assert!(numbers.windows(<span class="t-num">2</span>).any(|pair| pair[<span class="t-num">0</span>] == pair[<span class="t-num">1</span>]));   <span class="t-com">// ima jednakih</span>
+
+<span class="t-kw">let</span> steps: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = numbers.windows(<span class="t-num">2</span>).map(|p| p[<span class="t-num">1</span>] - p[<span class="t-num">0</span>]).collect();
+assert_eq!(steps, [<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">5</span>]);</pre>
+<p>Svaki par može da da i jedan element novog niza. Tako se od jednog reda Paskalovog trougla pravi sledeći, u zadatku <a href="../problems/leetcode_0118_pascals_triangle/index.html#iz_reda_iznad">Pascal's Triangle</a>: red od n brojeva ima n − 1 par, tačno koliko novi red ima unutrašnjih brojeva.</p>
+<p>Isto može i preko <a href="zip.html">zip</a>: <code>numbers.iter().zip(&amp;numbers[1..])</code>. Ali <code>&amp;numbers[1..]</code> prekida program na praznom nizu, a <code>windows(2)</code> ne.</p></div></section>
+<section><h3>Pretraga dela u celini</h3><div><p>Pošto isečci mogu da se porede, pretraga je jedan red:</p>
+<pre><span class="t-kw">let</span> text = b<span class="t-num">"sadbutsad"</span>;
+<span class="t-kw">let</span> word = b<span class="t-num">"but"</span>;
+assert_eq!(text.windows(word.len()).position(|w| w == word), <span class="t-ty">Some</span>(<span class="t-num">3</span>));</pre>
+<p>To je cela <a href="../problems/leetcode_0028_first_occurrence/index.html#gruba_sila">gruba sila u zadatku 28</a>. Za tekst postoji i gotova metoda <a href="str-find.html">find</a>, ali za isečak brojeva ili bajtova ne, pa je ovo uobičajen način.</p></div></section>
+<section><h3>Sa tekstom</h3><div><p><code>&amp;str</code> nema <code>windows</code>, jer znakovi nisu iste dužine u bajtovima. Za engleska slova se koristi <a href="as-bytes.html">as_bytes</a>. Za ostala se prvo napravi niz znakova:</p>
+<pre><span class="t-kw">let</span> letters: <span class="t-ty">Vec</span>&lt;<span class="t-ty">char</span>&gt; = <span class="t-num">"šuma"</span>.chars().collect();
+<span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; =
+    letters.windows(<span class="t-num">2</span>).map(|w| w.iter().collect()).collect();
+assert_eq!(pairs, [<span class="t-num">"šu"</span>, <span class="t-num">"um"</span>, <span class="t-num">"ma"</span>]);</pre></div></section>
+<section><h3>Preklapanje ili ne</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Delovi niza od 6 za k = 2</th><th>Koliko</th></tr></thead><tbody><tr><td><code>windows(2)</code></td><td>01, 12, 23, 34, 45</td><td>5</td></tr><tr><td><code>chunks_exact(2)</code></td><td>01, 23, 45</td><td>3</td></tr></tbody></table></div>
+<p>Kad delovi ne smeju da se preklapaju, koristi se <a href="chunks-exact.html">chunks_exact</a>. U zadatku <a href="../problems/leetcode_0030_concatenation_substring/index.html#gruba_sila">Substring with Concatenation</a> se koriste obe: prva daje sve početke, a druga svaki od njih seče na reči.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Nije zamena za klizni prozor.</b> Ako se za svaki deo računa zbir od početka, ukupno je to n · k koraka. <a href="klizni-prozor.html">Klizni prozor</a> stari zbir samo popravi.</li><li><b>Samo za čitanje.</b> <code>windows_mut</code> ne postoji, jer bi se dve promenljive reference preklapale, a to Rust ne dozvoljava.</li><li><b>Redni broj dela</b> je mesto njegovog početka, pa <code>enumerate</code> odmah daje i indeks.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0028_first_occurrence/index.html">28. Find the Index of the First Occurrence in a String</a>: Nađi gde se data reč prvi put pojavljuje u tekstu.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0118_pascals_triangle/index.html">118. Pascal's Triangle</a>: Napravi prvih n redova Paskalovog trougla, gde je svaki broj zbir dva iznad njega.</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0121_best_time_stock/index.html">121. Best Time to Buy and Sell Stock</a>: Najveća razlika kasnije i ranije cene: jedna kupovina, pa jedna prodaja.</li><li><a href="../problems/leetcode_0122_best_time_stock_2/index.html">122. Best Time to Buy and Sell Stock II</a>: Najveća ukupna zarada uz neograničen broj trgovina, sa najviše jednom akcijom u ruci.</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li><li><a href="../problems/leetcode_0156_upside_down_tree/index.html">156. Binary Tree Upside Down</a>: Okreni naopako stablo čiji su desni čvorovi listovi sa levim bratom (premium zadatak).</li><li><a href="../problems/leetcode_0162_find_peak_element/index.html">162. Find Peak Element</a>: Nađi indeks bilo kog elementa većeg od oba suseda, u vremenu O(log n).</li><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0217_contains_duplicate/index.html">217. Contains Duplicate</a>: Da li se neka vrednost u nizu javlja bar dva puta.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0223_rectangle_area/index.html">223. Rectangle Area</a>: Površina koju zajedno pokrivaju dva pravougaonika sa stranama uporednim sa osama.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="chunks-exact.html">chunks_exact</a><a class="tag" href="position.html">position</a><a class="tag" href="rposition.html">rposition</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":114,"of":117,"prev":{"name":"while let","href":"while-let.html"},"next":{"name":"with_capacity","href":"with-capacity.html"}}]);</script>
+</body>
+</html>

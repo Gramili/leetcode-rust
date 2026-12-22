@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0153_find_min_rotated"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

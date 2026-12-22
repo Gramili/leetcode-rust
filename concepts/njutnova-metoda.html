@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton's method</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Newton's method</h1><p><b>Njutnova metoda.</b> Pretpostavka se popravlja pomoću nagiba funkcije, pa se broj tačnih cifara u svakom koraku približno udvostruči.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Traži se broj za koji je neka funkcija jednaka nuli. Koren broja 99 je takav broj: to je r za koje je r² − 99 = 0. Mnoga pitanja se tako prevode, od korena i recipročne vrednosti do kamatne stope.</p>
+<p><a href="binarna-pretraga.html">Binarna pretraga</a> to isto rešava polovljenjem i u svakom koraku sazna jedan bit odgovora. Njutnova metoda koristi i <b>koliko</b> je pretpostavka pogrešila, pa napreduje mnogo brže.</p></div></section>
+<section><h3>Ideja</h3><div><p>Na mestu trenutne pretpostavke se funkcija zameni pravom linijom istog nagiba, tangentom. Gde linija seče nulu lako se izračuna, i to je sledeća pretpostavka:</p>
+<p><code>nova = stara − f(stara) / f'(stara)</code></p>
+<p>Funkcija i njena tangenta su u blizini skoro iste. Što je pretpostavka bliža, to je i zamena bolja.</p></div></section>
+<section><h3>Kvadratni koren</h3><div><p>Za f(r) = r² − x je nagib 2r. Kad se to uvrsti i sredi, ostane samo prosek:</p>
+<p><code>nova = (stara + x / stara) / 2</code></p>
+<p>To ima i jednostavno značenje bez ikakvih tangenti. Pravougaonik površine x ima stranice <code>stara</code> i <code>x / stara</code>. Ako je jedna duža od korena, druga je kraća, pa je njihov prosek bliži korenu od obe.</p>
+<pre><span class="t-kw">fn</span> sqrt(x: <span class="t-ty">f64</span>, steps: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">f64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> root = x; <span class="t-com">// loš, ali dozvoljen početak za x &gt;= 1</span>
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..steps {
+        root = (root + x / root) / <span class="t-num">2</span>.<span class="t-num">0</span>;
+    }
+    root
+}
+
+assert_eq!(sqrt(<span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">1</span>), <span class="t-num">1</span>.<span class="t-num">5</span>);
+assert!((sqrt(<span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">3</span>) - <span class="t-num">2</span>.0_f64.sqrt()).abs() &lt; 1e-<span class="t-num">5</span>);
+assert!((sqrt(<span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">5</span>) - <span class="t-num">2</span>.0_f64.sqrt()).abs() &lt; 1e-<span class="t-num">15</span>);</pre></div></section>
+<section><h3>Zašto je tako brza</h3><div><p>Neka je pretpostavka za deo <i>e</i> veća od korena. Posle jednog koraka je greška približno e² / 2. Kvadrat malog broja je mnogo manji broj: od 0,01 postane 0,00005. Broj tačnih cifara se zato otprilike udvostruči.</p>
+<div class="scroll"><table><thead><tr><th>Korak</th><th>Pretpostavka za √2</th><th>Tačnih cifara</th></tr></thead><tbody><tr><td>1</td><td><b>1</b>,5</td><td>1</td></tr><tr><td>2</td><td><b>1,41</b>6666…</td><td>3</td></tr><tr><td>3</td><td><b>1,41421</b>5686…</td><td>6</td></tr><tr><td>4</td><td><b>1,41421356237</b>4…</td><td>12</td></tr></tbody></table></div>
+<p>Ovo se zove kvadratna konvergencija. Za b tačnih bitova je potrebno oko log b koraka, pa je kod brojeva do n to O(log log n).</p></div></section>
+<section><h3>Početna pretpostavka</h3><div><p>Ubrzanje nastupa tek <b>u blizini</b> rešenja. Dok je pretpostavka mnogo veća od korena, x / stara je zanemarljivo, i korak je samo prepolovi. Od x = 2³⁰ do korena 2¹⁵ bi tako trebalo petnaestak koraka pre nego što ubrzanje uopšte počne.</p>
+<p>Zato vredi potrošiti malo truda na početak. Koren ima upola manje binarnih cifara od broja, a broj cifara daje <a href="leading-zeros-i-ilog2.html">ilog2</a> jednom instrukcijom:</p>
+<pre><span class="t-com">/// Najmanji stepen dvojke koji je sigurno veći od korena.</span>
+<span class="t-kw">fn</span> start(x: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-num">1</span> &lt;&lt; (x.ilog2() + <span class="t-num">1</span>).div_ceil(<span class="t-num">2</span>)
+}
+
+assert_eq!(start(<span class="t-num">99</span>), <span class="t-num">16</span>); <span class="t-com">// koren je 9,9</span>
+assert_eq!(start(<span class="t-num">1_000_000</span>), <span class="t-num">1024</span>); <span class="t-com">// koren je 1000</span></pre>
+<p>Takav početak je najviše duplo veći od korena, pa tri ili četiri koraka rešavaju svaki 32-bitni broj.</p></div></section>
+<section><h3>Celi brojevi</h3><div><p>Sa celim brojevima se i količnik i prosek zaokružuju naniže. Uobičajena petlja staje čim pretpostavka prestane da opada:</p>
+<pre><span class="t-kw">fn</span> integer_sqrt(x: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> x == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> root = <span class="t-num">1</span> &lt;&lt; (x.ilog2() + <span class="t-num">1</span>).div_ceil(<span class="t-num">2</span>);
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">let</span> next = (root + x / root) / <span class="t-num">2</span>;
+        <span class="t-kw">if</span> next &gt;= root {
+            <span class="t-kw">return</span> root;
+        }
+        root = next;
+    }
+}
+
+assert_eq!(integer_sqrt(<span class="t-num">99</span>), <span class="t-num">9</span>);
+assert_eq!(integer_sqrt(<span class="t-num">100</span>), <span class="t-num">10</span>);
+assert_eq!(integer_sqrt(10_u64.pow(<span class="t-num">18</span>) - <span class="t-num">1</span>), <span class="t-num">999_999_999</span>);</pre>
+<p>Početak <b>mora</b> da bude iznad korena. Odozgo niz opada sve do traženog broja, a odozdo prvi korak naraste i petlja bi odmah stala.</p>
+<p>Uslov ne sme da bude „dok se ne ustali“. Za x = 99 pretpostavka ide na 9, pa na 10, pa opet na 9, i nikad se ne ustali:</p>
+<div class="strip"><div class="step"><span>pretpostavke za 99</span><div class="cells"><span class="c "><b>16</b></span><span class="c "><b>11</b></span><span class="c "><b>10</b></span><span class="c found"><b>9</b></span><span class="c compare"><b>10</b></span><span class="c found"><b>9</b></span><span class="c compare"><b>10</b></span><span class="c found"><b>9</b></span></div></div></div>
+<p>To se dešava kad god je x za jedan manji od potpunog kvadrata.</p></div></section>
+<section><h3>Stalan broj koraka</h3><div><p>Kad je početak dobar, unapred se zna koliko je koraka dovoljno. Tada uslov nije potreban, a na kraju se jednom proveri da li je rezultat za jedan prevelik. Tako radi izabrano rešenje zadatka <a href="../problems/leetcode_0069_sqrt/index.html#njutn">Sqrt(x)</a>. Procesor nema šta da pogađa, pa je to i brže; isti razlog stoji iza <a href="pretraga-bez-grananja.html">pretrage bez grananja</a>.</p></div></section>
+<section><h3>Druge funkcije</h3><div><p>Za treći koren je f(r) = r³ − x, a nagib 3r². Sređeno:</p>
+<pre><span class="t-kw">fn</span> cube_root(x: <span class="t-ty">f64</span>) -&gt; <span class="t-ty">f64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> root = x.max(<span class="t-num">1</span>.<span class="t-num">0</span>);
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">60</span> {
+        root = (<span class="t-num">2</span>.<span class="t-num">0</span> * root + x / (root * root)) / <span class="t-num">3</span>.<span class="t-num">0</span>;
+    }
+    root
+}
+
+assert!((cube_root(<span class="t-num">27</span>.<span class="t-num">0</span>) - <span class="t-num">3</span>.<span class="t-num">0</span>).abs() &lt; 1e-<span class="t-num">12</span>);</pre>
+<p>Recipročna vrednost broja a je nula funkcije 1 / r − a. Sređen korak je <code>r · (2 − a · r)</code> i <b>nema deljenja</b>. Zato se tako deli tamo gde je množenje jeftino, a deljenja nema:</p>
+<pre><span class="t-kw">let</span> (a, <span class="t-kw">mut</span> r) = (<span class="t-num">7</span>.0_f64, <span class="t-num">0</span>.1_f64);
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">6</span> {
+    r *= <span class="t-num">2</span>.<span class="t-num">0</span> - a * r;
+}
+assert!((r - <span class="t-num">1</span>.<span class="t-num">0</span> / <span class="t-num">7</span>.<span class="t-num">0</span>).abs() &lt; 1e-<span class="t-num">15</span>);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Nema garancije.</b> Za proizvoljnu funkciju loš početak ume da odvede sve dalje od rešenja ili da se vrti u krug. Kod korena toga nema, jer je funkcija rastuća i svuda savijena na istu stranu.</li><li><b>Nagib blizu nule.</b> Deli se skoro nulom, pa nova pretpostavka odleti daleko.</li><li><b>Nagib nije poznat.</b> Tada se koristi binarna pretraga, kojoj je dovoljno „premalo“ i „previše“. Ona je sporija, ali uvek stigne.</li></ul>
+<p>Često se spajaju: polovljenje dok se ne priđe blizu, pa Njutn za ostale cifre.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Deljenje nulom.</b> Nula kao x se kod korena obrađuje posebno.</li><li><b>Poređenje decimalnih brojeva.</b> Uslov <code>root * root == x</code> se kod <a href="f64.html">f64</a> možda nikad ne ispuni. Koristi stalan broj koraka ili dozvoljenu razliku.</li><li><b>Cena deljenja.</b> Jedan korak je skuplji od koraka binarne pretrage. Dobitak dolazi od toga što ih je mnogo manje.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="f64.html">f64</a><a class="tag" href="interpolaciona-pretraga.html">Interpolation search</a><a class="tag" href="leading-zeros-i-ilog2.html">leading_zeros and ilog2</a><a class="tag" href="matematika.html">Math</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":86,"of":145,"prev":{"name":"Nearest smaller element","href":"najblizi-manji.html"},"next":{"name":"Next pointers on a level","href":"veza-ka-susedu.html"}}]);</script>
+</body>
+</html>

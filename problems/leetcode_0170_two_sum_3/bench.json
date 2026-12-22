@@ -1,0 +1,29 @@
+{
+  "many_adds": [
+    {"n": 10, "all_pairs": 115.9, "sorted_vec": 121.5, "count_map": 145.9, "pair_sums": 422.0},
+    {"n": 30, "all_pairs": 49.7, "sorted_vec": 55.4, "count_map": 84.0, "pair_sums": 165.8},
+    {"n": 100, "all_pairs": 83.1, "sorted_vec": 47.4, "count_map": 93.4, "pair_sums": 113.5},
+    {"n": 300, "all_pairs": 516.9, "sorted_vec": 77.2, "count_map": 191.4, "pair_sums": 197.2},
+    {"n": 1000, "all_pairs": 5500.8, "sorted_vec": 184.1, "count_map": 583.0, "pair_sums": 760.7},
+    {"n": 3000, "all_pairs": null, "sorted_vec": 456.8, "count_map": 1411.4, "pair_sums": 1980.0},
+    {"n": 10000, "all_pairs": null, "sorted_vec": 1547.9, "count_map": 4370.2, "pair_sums": 6128.1}
+  ],
+  "half": [
+    {"n": 10, "all_pairs": 123.2, "sorted_vec": 124.7, "count_map": 157.8, "pair_sums": 475.5},
+    {"n": 30, "all_pairs": 63.0, "sorted_vec": 62.5, "count_map": 123.2, "pair_sums": 176.5},
+    {"n": 100, "all_pairs": 154.5, "sorted_vec": 70.9, "count_map": 200.0, "pair_sums": 82.7},
+    {"n": 300, "all_pairs": 1006.3, "sorted_vec": 160.8, "count_map": 498.1, "pair_sums": 92.2},
+    {"n": 1000, "all_pairs": 9882.8, "sorted_vec": 467.6, "count_map": 1593.4, "pair_sums": 226.0},
+    {"n": 3000, "all_pairs": null, "sorted_vec": 1223.6, "count_map": 4024.5, "pair_sums": 615.8},
+    {"n": 10000, "all_pairs": null, "sorted_vec": 3691.7, "count_map": 11745.0, "pair_sums": 2002.5}
+  ],
+  "many_finds": [
+    {"n": 10, "all_pairs": 118.1, "sorted_vec": 118.2, "count_map": 145.5, "pair_sums": 459.9},
+    {"n": 30, "all_pairs": 48.4, "sorted_vec": 48.3, "count_map": 85.5, "pair_sums": 162.1},
+    {"n": 100, "all_pairs": 37.8, "sorted_vec": 33.6, "count_map": 107.1, "pair_sums": 54.3},
+    {"n": 300, "all_pairs": 106.7, "sorted_vec": 61.8, "count_map": 199.6, "pair_sums": 23.8},
+    {"n": 1000, "all_pairs": 860.3, "sorted_vec": 171.4, "count_map": 584.3, "pair_sums": 18.9},
+    {"n": 3000, "all_pairs": null, "sorted_vec": 476.4, "count_map": 1640.0, "pair_sums": 31.0},
+    {"n": 10000, "all_pairs": null, "sorted_vec": 1493.5, "count_map": 5177.0, "pair_sums": 89.4}
+  ]
+}

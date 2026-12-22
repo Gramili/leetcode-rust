@@ -1,0 +1,20 @@
+{
+  "full": [
+    {"n": 3, "recursion": 25.9, "spine_stack": 51.6, "reverse_in_place": 13.9},
+    {"n": 5, "recursion": 48.4, "spine_stack": 108.2, "reverse_in_place": 26.9},
+    {"n": 10, "recursion": 104.2, "spine_stack": 197.3, "reverse_in_place": 63.4},
+    {"n": 30, "recursion": 343.4, "spine_stack": 455.4, "reverse_in_place": 227.3},
+    {"n": 100, "recursion": 1060.1, "spine_stack": 1375.9, "reverse_in_place": 639.8},
+    {"n": 1000, "recursion": 13966.5, "spine_stack": 14162.2, "reverse_in_place": 5591.1},
+    {"n": 3000, "recursion": 59955.5, "spine_stack": 44677.3, "reverse_in_place": 22799.7}
+  ],
+  "random": [
+    {"n": 3, "recursion": 26.6, "spine_stack": 50.9, "reverse_in_place": 14.0},
+    {"n": 5, "recursion": 42.8, "spine_stack": 109.3, "reverse_in_place": 21.3},
+    {"n": 10, "recursion": 98.4, "spine_stack": 195.5, "reverse_in_place": 54.4},
+    {"n": 30, "recursion": 324.0, "spine_stack": 466.3, "reverse_in_place": 232.6},
+    {"n": 100, "recursion": 1082.4, "spine_stack": 1429.9, "reverse_in_place": 690.2},
+    {"n": 1000, "recursion": 13789.7, "spine_stack": 13560.5, "reverse_in_place": 6449.5},
+    {"n": 3000, "recursion": 53140.2, "spine_stack": 42900.4, "reverse_in_place": 18984.6}
+  ]
+}

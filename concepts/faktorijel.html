@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factorial</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Factorial</h1><p><b>Faktorijel.</b> Proizvod svih brojeva od 1 do n. Kaže na koliko načina može da se poređa n različitih stvari.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Faktorijel broja n je proizvod svih celih brojeva od 1 do n. Piše se n!:</p>
+<div class="strip"><div class="step"><span>4! = 24</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Nula faktorijel je po dogovoru 1. To nije izuzetak, nego jedini smislen odgovor: prazan spisak može da se poređa na tačno jedan način.</p></div></section>
+<section><h3>Odakle dolazi</h3><div><p>Pet ljudi staje u red. Na prvo mesto može bilo ko od pet, na drugo bilo ko od preostalih četiri, i tako dalje. Izbori se množe, jer se svaki raniji nastavlja na sve kasnije: 5 · 4 · 3 · 2 · 1 = 120.</p>
+<p>Zato je n! broj <a href="permutacije.html">permutacija</a>, odnosno redosleda n različitih stvari. U zadatku <a href="../problems/leetcode_0046_permutations/index.html">Permutations</a> je to dužina rezultata.</p></div></section>
+<section><h3>Koliko brzo raste</h3><div><div class="scroll"><table><thead><tr><th>n</th><th>n!</th><th>primer</th></tr></thead><tbody><tr><td>5</td><td>120</td><td></td></tr><tr><td>8</td><td>40.320</td><td>granica zadatka 47</td></tr><tr><td>10</td><td>3.628.800</td><td>sekunda posla, otprilike</td></tr><tr><td>12</td><td>479.001.600</td><td>najveći koji staje u <code>i32</code></td></tr><tr><td>20</td><td>oko 2,4 · 10¹⁸</td><td>najveći koji staje u <code>u64</code></td></tr></tbody></table></div>
+<p>Svaki sledeći je n puta veći od prethodnog, pa raste brže od 2ⁿ i od bilo kog stepena. Kad algoritam ima složenost O(n!), korak sa 10 na 11 elemenata ga uspori jedanaest puta.</p>
+<p>Važi i obrnuto: ako zadatak dozvoljava najviše osam ili deset elemenata, to je nagoveštaj da se očekuje obilazak svih redosleda.</p></div></section>
+<section><h3>U Rustu</h3><div><p>Najkraće je sa <a href="sum-i-product.html">product</a>. Prazan opseg daje 1, pa i 0! ispadne tačno:</p>
+<pre><span class="t-kw">fn</span> factorial(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=n).product()
+}
+
+assert_eq!(factorial(<span class="t-num">0</span>), <span class="t-num">1</span>);
+assert_eq!(factorial(<span class="t-num">5</span>), <span class="t-num">120</span>);
+assert_eq!(factorial(<span class="t-num">20</span>), <span class="t-num">2_432_902_008_176_640_000</span>);</pre>
+<p>Za 21 rezultat ne staje u <code>u64</code>. U razvojnoj verziji program tada stane, a u optimizovanoj tiho da pogrešan broj. Ako n dolazi spolja, bolje je množiti sa <a href="checked-mul.html">checked_mul</a>:</p>
+<pre><span class="t-kw">fn</span> factorial(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">u64</span>&gt; {
+    (<span class="t-num">1</span>..=n).try_fold(1_u64, |product, k| product.checked_mul(k))
+}
+
+assert_eq!(factorial(<span class="t-num">20</span>), <span class="t-ty">Some</span>(<span class="t-num">2_432_902_008_176_640_000</span>));
+assert_eq!(factorial(<span class="t-num">21</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kad ima jednakih</h3><div><p>Ako se neka vrednost javlja c puta, njeni primerci se međusobno mešaju na c! načina, a da se ništa ne vidi. Zato se broj redosleda deli sa c! za svaku vrednost:</p>
+<pre><span class="t-kw">fn</span> factorial(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    (<span class="t-num">1</span>..=n).product()
+}
+
+<span class="t-com">/// Niz mora da bude sortiran, da bi jednaki bili jedan do drugog.</span>
+<span class="t-kw">fn</span> distinct_orders(sorted: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">usize</span> {
+    sorted
+        .chunk_by(|a, b| a == b)
+        .fold(factorial(sorted.len()), |all, run| all / factorial(run.len()))
+}
+
+assert_eq!(distinct_orders(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]), <span class="t-num">3</span>);
+assert_eq!(distinct_orders(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>]), <span class="t-num">6</span>);
+assert_eq!(distinct_orders(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]), <span class="t-num">2520</span>);
+assert_eq!(distinct_orders(&amp;[<span class="t-num">5</span>; <span class="t-num">8</span>]), <span class="t-num">1</span>);</pre>
+<p>Toliko redosleda ima rezultat zadatka <a href="../problems/leetcode_0047_permutations_2/index.html">Permutations II</a>. Istom formulom se u testovima proverava da nijedan ne nedostaje.</p></div></section>
+<section><h3>Veza sa kombinacijama</h3><div><p>Broj načina da se od n stvari izabere k, kad redosled nije bitan, je n! / (k! · (n − k)!). To je ista ideja kao kod jednakih: izabrane među sobom mogu da se ispremeštaju na k! načina, a neizabrane na (n − k)!. Vidi <a href="kombinacije.html">Kombinacije</a>.</p>
+<p>Po toj formuli ne treba računati direktno. Brojevi u njoj su ogromni i kad je rezultat mali. U zadatku <a href="../problems/leetcode_0119_pascals_triangle_2/index.html#faktorijeli">Pascal's Triangle II</a> rezultat ima najviše deset cifara, a račun traži <code>u128</code>, koji je dovoljan samo do 34!. Bolje je množiti i deliti naizmenično:</p>
+<pre><span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-com">// Posle svakog koraka je deljenje bez ostatka.</span>
+    (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |ways, i| ways * (n - k + i) / i)
+}
+
+assert_eq!(choose(<span class="t-num">5</span>, <span class="t-num">2</span>), <span class="t-num">10</span>);
+assert_eq!(choose(<span class="t-num">40</span>, <span class="t-num">3</span>), <span class="t-num">9880</span>); <span class="t-com">// iako 40! ne staje ni u u128</span></pre></div></section>
+<section><h3>Koliko nula ima na kraju</h3><div><p>Česta zagonetka: koliko nula ima na kraju broja 100!? Nula nastaje od para 2 · 5, a dvojki ima više nego petica. Zato se broje samo petice: 100 / 5 = 20 brojeva ima jednu, a 100 / 25 = 4 broja još po jednu. Ukupno 24. Za svaki prost broj isto radi <a href="legendrova-formula.html">Ležandrova formula</a>, a slikom, sloj po sloj, zadatak <a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html#deljenje">Factorial Trailing Zeroes</a>.</p>
+<pre><span class="t-kw">fn</span> trailing_zeros_of_factorial(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> zeros = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        n /= <span class="t-num">5</span>;
+        zeros += n;
+    }
+    zeros
+}
+
+assert_eq!(trailing_zeros_of_factorial(<span class="t-num">10</span>), <span class="t-num">2</span>); <span class="t-com">// 3628800</span>
+assert_eq!(trailing_zeros_of_factorial(<span class="t-num">100</span>), <span class="t-num">24</span>);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prekoračenje.</b> <code>i32</code> staje već posle 12!, a <code>u64</code> posle 20!. Proveri granice pre nego što izabereš tip.</li><li><b>0! je 1</b>, a ne 0. Ako petlja kreće od nule, ceo proizvod postane nula.</li><li><b>Rezervisanje memorije.</b> <code>Vec::with_capacity</code> sa n! mesta je zgodno za malo n. Za n = 13 bi već tražilo preko sto gigabajta, i to pre nego što ijedan redosled nastane.</li></ul>
+<p>Faktorijeli mogu da budu i vrednosti mesta u zapisu broja: vidi <a href="faktorijelni-brojni-sistem.html">Faktorijelni brojni sistem</a> i zadatak <a href="../problems/leetcode_0060_permutation_sequence/index.html#blokovi">Permutation Sequence</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0119_pascals_triangle_2/index.html">119. Pascal's Triangle II</a>: Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.</li><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="faktorijelni-brojni-sistem.html">Factorial number system</a><a class="tag" href="hipov-algoritam.html">Heap's algorithm</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="sum-i-product.html">sum and product</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":17,"of":50,"prev":{"name":"Edit distance","href":"rastojanje-izmene.html"},"next":{"name":"Factorial number system","href":"faktorijelni-brojni-sistem.html"}}]);</script>
+</body>
+</html>

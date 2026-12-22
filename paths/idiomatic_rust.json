@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Idiomatic Rust",
+  "serbian": "Rust kako se piše",
+  "summary": "Od pozajmice umesto kopije do tipova koji ne dozvoljavaju pogrešnu upotrebu.",
+  "intro": "Svaka stranica poredi kod koji radi sa kodom kakav se u Rustu očekuje. Prvo pogledaj prvi tab sa rešenjem i pokušaj sam da kažeš šta mu je mana.",
+  "steps": [
+    { "page": "rust_patterns/borrow_not_clone", "scene": "pozajmica", "why": "Prva navika: funkcija koja samo čita traži pogled. Time nestaje većina suvišnih kopija." },
+    { "page": "rust_patterns/iterators", "scene": "tok", "why": "Petlja koja traži sledeću vrednost, a ne mesto. Nema granice koja može pogrešno da se izračuna." },
+    { "page": "rust_patterns/match_exhaustive", "scene": "potpun", "why": "Enum i match bez grane _: kad dodaš novo stanje, prevodilac ti nabroji sva mesta koja moraš da dopuniš." },
+    { "page": "rust_patterns/take_replace", "scene": "sadrzaj", "why": "Kad enum sa stanjem stoji iza &mut, sadržaj ne može samo da se iznese. Umesto kopije ostavi se jeftina zamena." },
+    { "page": "rust_patterns/question_mark", "scene": "upitnik", "why": "Greška se vraća pozivaocu, a ne obara program i ne krije se iza rezervne vrednosti." },
+    { "page": "rust_patterns/error_enum", "scene": "enum", "why": "Nastavak: kad pozivalac treba da reaguje različito, greška mora da bude enum, a ne tekst." },
+    { "page": "rust_patterns/raii_guard", "scene": "cuvar", "why": "Upitnik uvodi izlaze na sredini funkcije. Zato čišćenje ne sme da stoji na njenom kraju, nego u Drop." },
+    { "page": "rust_patterns/newtype", "scene": "newtype", "why": "Od ove stanice tip sprečava grešku. Dva broja različitog značenja su dva tipa, pa zamena argumenata ne može da se prevede." },
+    { "page": "rust_patterns/parse_dont_validate", "scene": "tip", "why": "Newtype koji ne može da nastane bez provere. Ko ga dobije, ne mora ništa da proverava." },
+    { "page": "rust_patterns/typestate", "scene": "tip", "why": "Ista ideja primenjena na redosled: u pogrešnom stanju metoda ne postoji." },
+    { "page": "rust_patterns/dispatch", "scene": "enum", "why": "Više vrsta iza istog ponašanja: enum, dyn ili generička funkcija, i kada koji." },
+    { "page": "rust_patterns/deref_polymorphism", "scene": "kompozicija", "why": "Završna stanica je zamka za one koji dolaze iz jezika sa nasleđivanjem, i kako se isto piše u Rustu." }
+  ]
+}

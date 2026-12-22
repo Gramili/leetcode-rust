@@ -1,0 +1,20 @@
+{
+  "short": [
+    {"n": 10, "sort_nodes": 254.7, "one_by_one": 73.9, "heap": 183.2, "pairwise": 71.9},
+    {"n": 30, "sort_nodes": 533.8, "one_by_one": 413.2, "heap": 669.7, "pairwise": 267.1},
+    {"n": 100, "sort_nodes": 2167.5, "one_by_one": 2743.8, "heap": 3682.1, "pairwise": 2353.9},
+    {"n": 300, "sort_nodes": 7098.1, "one_by_one": 17116.6, "heap": 13814.8, "pairwise": 10210.9},
+    {"n": 1000, "sort_nodes": 27325.2, "one_by_one": 150399.1, "heap": 55418.6, "pairwise": 43390.5},
+    {"n": 3000, "sort_nodes": 94343.1, "one_by_one": 2169007.8, "heap": 186199.4, "pairwise": 171105.8},
+    {"n": 10000, "sort_nodes": 440698.0, "one_by_one": 37188010.5, "heap": 747905.7, "pairwise": 734601.3}
+  ],
+  "long": [
+    {"n": 10, "sort_nodes": 266.2, "one_by_one": 119.6, "heap": 264.4, "pairwise": 150.4},
+    {"n": 30, "sort_nodes": 566.4, "one_by_one": 498.5, "heap": 789.6, "pairwise": 364.2},
+    {"n": 100, "sort_nodes": 2073.8, "one_by_one": 1950.0, "heap": 3014.5, "pairwise": 1819.3},
+    {"n": 300, "sort_nodes": 8229.3, "one_by_one": 6214.3, "heap": 9591.5, "pairwise": 5937.6},
+    {"n": 1000, "sort_nodes": 25580.5, "one_by_one": 25227.6, "heap": 32190.0, "pairwise": 22697.7},
+    {"n": 3000, "sort_nodes": 90652.5, "one_by_one": 94479.6, "heap": 100591.0, "pairwise": 74837.5},
+    {"n": 10000, "sort_nodes": 440069.6, "one_by_one": 474590.3, "heap": 350720.2, "pairwise": 315991.4}
+  ]
+}

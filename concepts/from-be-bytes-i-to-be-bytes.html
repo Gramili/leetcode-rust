@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>from_be_bytes and to_be_bytes</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">from_be_bytes and to_be_bytes</h1><p>Pretvaraju niz bajtova u ceo broj i nazad, sa zadatim redosledom: prvi bajt je najviši.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.from_be_bytes" target="_blank" rel="noopener">u64::from_be_bytes ↗</a><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.to_be_bytes" target="_blank" rel="noopener">u64::to_be_bytes ↗</a><a href="https://doc.rust-lang.org/std/primitive.u64.html#method.from_le_bytes" target="_blank" rel="noopener">u64::from_le_bytes ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Broj tipa <code>u32</code> zauzima četiri bajta. <code>from_be_bytes</code> ga sastavlja od njih, a <code>to_be_bytes</code> ga rastavlja:</p>
+<pre><span class="t-kw">let</span> number = <span class="t-ty">u32</span>::from_be_bytes([0x12, 0x34, 0x56, 0x78]);
+assert_eq!(number, 0x1234_5678);
+assert_eq!(number.to_be_bytes(), [0x12, 0x34, 0x56, 0x78]);</pre>
+<p>Dužina niza je deo tipa: <code>u32</code> traži tačno četiri bajta, a <code>u64</code> tačno osam. Pogrešna dužina se ne prevodi:</p>
+<pre><span class="t-kw">let</span> number = <span class="t-ty">u32</span>::from_be_bytes([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Koji bajt je prvi</h3><div><p>Dva su moguća redosleda, i oba postoje u praksi:</p>
+<ul><li><b>be</b> (<i>big-endian</i>): prvi bajt je najviši. Tako pišemo i brojeve na papiru.</li><li><b>le</b> (<i>little-endian</i>): prvi bajt je najniži. Tako ih u memoriji drži većina današnjih procesora.</li></ul>
+<div class="strip"><div class="step"><span>0x12345678, be</span><div class="cells"><span class="c active"><b>12</b></span><span class="c "><b>34</b></span><span class="c "><b>56</b></span><span class="c compare"><b>78</b></span></div></div><div class="step"><span>0x12345678, le</span><div class="cells"><span class="c compare"><b>78</b></span><span class="c "><b>56</b></span><span class="c "><b>34</b></span><span class="c active"><b>12</b></span></div></div></div>
+<pre>assert_eq!(0x1234_5678_u32.to_be_bytes(), [0x12, 0x34, 0x56, 0x78]);
+assert_eq!(0x1234_5678_u32.to_le_bytes(), [0x78, 0x56, 0x34, 0x12]);</pre>
+<p>Metode daju isti rezultat na svakom računaru. Postoji i treća varijanta, <code>from_ne_bytes</code>, koja koristi redosled samog procesora. Nju treba izbegavati kad se podaci šalju ili čuvaju.</p></div></section>
+<section><h3>Tekst kao broj</h3><div><p>Osam znakova teksta može da se uzme kao jedan <code>u64</code>. Sa redosledom <i>be</i> poslednji znak je u najnižem bajtu, baš kao što je poslednja cifra najniža. To je potrebno kad se cifre sabiraju, jer prenos ide od nižih bajtova ka višim:</p>
+<pre><span class="t-kw">let</span> block = <span class="t-ty">u64</span>::from_be_bytes(*b<span class="t-num">"00000101"</span>);
+<span class="t-com">// Kod znaka '0' je 48, u svakom od osam bajtova.</span>
+<span class="t-kw">let</span> zeros = <span class="t-ty">u64</span>::from_be_bytes([<span class="t-num">b'0'</span>; <span class="t-num">8</span>]);
+assert_eq!(block - zeros, 0x0000_0000_0001_0001);</pre>
+<p>Jedno oduzimanje je pretvorilo svih osam znakova u cifre. Ovako počinje izabrano rešenje za <a href="../problems/leetcode_0067_add_binary/index.html#blokovi">Add Binary</a>. Ceo postupak je na stranici <a href="sabiranje-po-blokovima.html">Sabiranje po blokovima</a>.</p></div></section>
+<section><h3>Od isečka do niza</h3><div><p>Iz isečka se ne može direktno, jer se njegova dužina zna tek pri izvršavanju. Pretvara se sa <code>try_into</code>, koji proverava dužinu:</p>
+<pre><span class="t-kw">let</span> text = b<span class="t-num">"0110101100000101"</span>;
+<span class="t-kw">let</span> first: [<span class="t-ty">u8</span>; <span class="t-num">8</span>] = text[..<span class="t-num">8</span>].try_into().unwrap();
+assert_eq!(&amp;first, b<span class="t-num">"01101011"</span>);
+
+<span class="t-kw">let</span> short: <span class="t-ty">Result</span>&lt;[<span class="t-ty">u8</span>; <span class="t-num">8</span>], _&gt; = text[..<span class="t-num">5</span>].try_into();
+assert!(short.is_err());</pre>
+<p>Za početak i kraj isečka postoje metode koje odmah daju niz, i vraćaju <code>Option</code>:</p>
+<pre><span class="t-kw">let</span> text = b<span class="t-num">"0110101100000101"</span>;
+assert_eq!(text.last_chunk::&lt;<span class="t-num">8</span>&gt;(), <span class="t-ty">Some</span>(b<span class="t-num">"00000101"</span>));
+assert_eq!(text[..<span class="t-num">3</span>].last_chunk::&lt;<span class="t-num">8</span>&gt;(), <span class="t-ty">None</span>);
+
+<span class="t-kw">let</span> (before, last) = text.split_last_chunk::&lt;<span class="t-num">8</span>&gt;().unwrap();
+assert_eq!((before.len(), last), (<span class="t-num">8</span>, b<span class="t-num">"00000101"</span>));</pre></div></section>
+<section><h3>Isto ručno</h3><div><p>Metoda radi ono što bi uradila petlja sa <a href="pomeranje-bitova.html">pomeranjem bitova</a>:</p>
+<pre><span class="t-kw">let</span> bytes = [0x12, 0x34, 0x56, 0x78];
+<span class="t-kw">let</span> number = bytes.iter().fold(0_u32, |n, &amp;byte| n &lt;&lt; <span class="t-num">8</span> | <span class="t-ty">u32</span>::from(byte));
+assert_eq!(number, <span class="t-ty">u32</span>::from_be_bytes(bytes));</pre>
+<p>Sa gotovom metodom je namera jasnija, i ne može da se pogreši broj pomeranja.</p></div></section>
+<section><h3>Gde se još koristi</h3><div><ul><li><b>Čitanje fajlova i mrežnih poruka.</b> Format propisuje redosled. Mrežni protokoli uglavnom koriste <i>be</i>, a formati nastali na PC računarima često <i>le</i>.</li><li><b>Poređenje više bajtova odjednom.</b> Sa redosledom <i>be</i> je poređenje brojeva isto što i poređenje teksta po abecedi:</li></ul>
+<pre><span class="t-kw">let</span> a = <span class="t-ty">u32</span>::from_be_bytes(*b<span class="t-num">"auto"</span>);
+<span class="t-kw">let</span> b = <span class="t-ty">u32</span>::from_be_bytes(*b<span class="t-num">"avet"</span>);
+assert_eq!(a &lt; b, <span class="t-num">"auto"</span> &lt; <span class="t-num">"avet"</span>);</pre>
+<ul><li><b>Rad po bajtovima.</b> Broj se rastavi, svaki bajt obradi za sebe i sastavi drugim redom, kao u zadatku <a href="../problems/leetcode_0190_reverse_bits/index.html#tabela">Reverse Bits</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Pogrešan redosled se ne vidi odmah.</b> Program se prevodi i radi, a broj je pogrešan. Proveri na vrednosti čiji se bajtovi razlikuju, a ne na nuli ili na <code>0x11111111</code>.</li><li><b>Broj nije tekst.</b> <code>u32::from_be_bytes(*b&quot;0101&quot;)</code> nije ni 101 ni 5, nego broj sastavljen od kodova znakova. Vrednost teksta čita <a href="parse.html">parse</a>.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Na procesoru koji koristi <i>le</i>, <code>from_be_bytes</code> je jedno čitanje iz memorije i jedna naredba koja obrne bajtove. <code>from_le_bytes</code> je samo čitanje.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="try-from.html">try_from</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":34,"of":117,"prev":{"name":"format!","href":"format.html"},"next":{"name":"get","href":"get.html"}}]);</script>
+</body>
+</html>

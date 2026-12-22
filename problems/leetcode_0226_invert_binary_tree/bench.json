@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "swap_recursive": 88.0, "swap_stack": 188.0, "mirrored_copy": 422.9},
+    {"n": 30, "swap_recursive": 277.3, "swap_stack": 462.1, "mirrored_copy": 1549.2},
+    {"n": 100, "swap_recursive": 969.6, "swap_stack": 1344.7, "mirrored_copy": 5455.8},
+    {"n": 1000, "swap_recursive": 9109.5, "swap_stack": 12608.8, "mirrored_copy": 54595.1},
+    {"n": 10000, "swap_recursive": 87658.2, "swap_stack": 116075.3, "mirrored_copy": 373786.5}
+  ],
+  "full": [
+    {"n": 10, "swap_recursive": 62.2, "swap_stack": 153.0, "mirrored_copy": 374.5},
+    {"n": 30, "swap_recursive": 181.1, "swap_stack": 373.6, "mirrored_copy": 1389.2},
+    {"n": 100, "swap_recursive": 603.6, "swap_stack": 906.5, "mirrored_copy": 4927.1},
+    {"n": 1000, "swap_recursive": 5643.8, "swap_stack": 7706.9, "mirrored_copy": 31503.7},
+    {"n": 10000, "swap_recursive": 56669.6, "swap_stack": 77687.7, "mirrored_copy": 316561.2}
+  ],
+  "chain": [
+    {"n": 10, "swap_recursive": 69.7, "swap_stack": 94.3, "mirrored_copy": 378.6},
+    {"n": 30, "swap_recursive": 257.1, "swap_stack": 266.0, "mirrored_copy": 1593.7},
+    {"n": 100, "swap_recursive": 812.7, "swap_stack": 699.5, "mirrored_copy": 5838.2},
+    {"n": 1000, "swap_recursive": 8158.8, "swap_stack": 6991.7, "mirrored_copy": 59874.9},
+    {"n": 10000, "swap_recursive": 98046.1, "swap_stack": 70847.3, "mirrored_copy": 525530.2}
+  ]
+}

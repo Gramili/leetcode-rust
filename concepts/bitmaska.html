@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitmask</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bitmask</h1><p><b>Bitmaska.</b> Mali skup zapisan kao jedan broj: element je bit, a unija, presek i komplement su po jedna naredba.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Često treba pamtiti mali skup: koje su cifre već upotrebljene, koji su članovi niza izabrani, koji su uslovi ispunjeni. Ako mogućih elemenata ima najviše 64 (ili 128 sa <code>u128</code>), ceo skup staje u <b>jedan broj</b>. Bit na mestu k kaže da li je element k u skupu.</p>
+<p>Takav broj se zove bitmaska, ili kraće maska. Skup cifara 2, 5 i 9 izgleda ovako ako cifri d pripada bit d − 1:</p>
+<div class="strip"><div class="step"><span>cifra</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>8</b></span><span class="c "><b>7</b></span><span class="c "><b>6</b></span><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>bit</span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Krajnji desni bit ima najmanju težinu. Zato je cifra 1 desno, iako se niz obično crta sleva nadesno. Isti skup je broj <code>0b1_0001_0010</code>, ili 274.</p></div></section>
+<section><h3>Operacije</h3><div><p>Sve što se radi sa skupom ima svoju operaciju nad bitovima:</p>
+<div class="scroll"><table><thead><tr><th>Skup</th><th>Maska</th></tr></thead><tbody><tr><td>prazan skup</td><td><code>0</code></td></tr><tr><td>svih n elemenata</td><td><code>(1 &lt;&lt; n) - 1</code></td></tr><tr><td>skup sa samo jednim elementom k</td><td><code>1 &lt;&lt; k</code></td></tr><tr><td>dodaj k</td><td><code>set |= 1 &lt;&lt; k</code></td></tr><tr><td>izbaci k</td><td><code>set &amp;= !(1 &lt;&lt; k)</code></td></tr><tr><td>ako je unutra izbaci, inače dodaj</td><td><code>set ^= 1 &lt;&lt; k</code></td></tr><tr><td>da li je k unutra</td><td><code>set &amp; (1 &lt;&lt; k) != 0</code></td></tr><tr><td>unija</td><td><code>a | b</code></td></tr><tr><td>presek</td><td><code>a &amp; b</code></td></tr><tr><td>razlika</td><td><code>a &amp; !b</code></td></tr><tr><td>koliko elemenata</td><td><code>set.count_ones()</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> digit = |d: <span class="t-ty">u32</span>| 1_u16 &lt;&lt; (d - <span class="t-num">1</span>);
+
+<span class="t-kw">let</span> row = digit(<span class="t-num">2</span>) | digit(<span class="t-num">5</span>) | digit(<span class="t-num">9</span>);
+<span class="t-kw">let</span> col = digit(<span class="t-num">5</span>) | digit(<span class="t-num">7</span>);
+
+assert_eq!(row, 0b1_0001_0010);
+assert!(row &amp; digit(<span class="t-num">5</span>) != <span class="t-num">0</span>); <span class="t-com">// 5 je u redu</span>
+assert!(row &amp; digit(<span class="t-num">7</span>) == <span class="t-num">0</span>); <span class="t-com">// 7 nije</span>
+assert_eq!(row &amp; col, digit(<span class="t-num">5</span>)); <span class="t-com">// presek</span>
+assert_eq!((row | col).count_ones(), <span class="t-num">4</span>); <span class="t-com">// unija ima četiri cifre</span></pre>
+<p>Cena ne zavisi od veličine skupa. Unija dva skupa od po šezdeset elemenata je jedna naredba, isto kao i unija dva prazna.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Operacije <code>|</code>, <code>&amp;</code> i <code>^</code> rade na svakom bitu posebno, i bitovi ne utiču jedan na drugi. Bit k u <code>a | b</code> je 1 tačno onda kad je 1 bar u jednom od brojeva. To je od reči do reči definicija unije. Isto važi za presek i „i jedno i drugo“.</p>
+<p>Sabiranje nema tu osobinu. Kad je bit već uključen, <code>+</code> prenosi jedinicu na susedni bit, pa se skup pokvari. Zato se dodaje sa <code>|=</code>, a ne sa <code>+=</code>.</p></div></section>
+<section><h3>Komplement: šta nedostaje</h3><div><p>Često se zna šta je <b>zabranjeno</b>, a treba ono što je dozvoljeno. Operator <code>!</code> okreće sve bitove:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">ALL</span>: <span class="t-ty">u16</span> = 0b1_1111_1111; <span class="t-com">// devet cifara</span>
+
+<span class="t-kw">fn</span> allowed(used: <span class="t-ty">u16</span>) -&gt; <span class="t-ty">u16</span> {
+    <span class="t-ty">ALL</span> &amp; !used
+}
+
+<span class="t-com">// Iskorišćene su sve osim 3 i 8.</span>
+assert_eq!(allowed(0b1_0111_1011), 0b0_1000_0100);
+<span class="t-com">// Bez maske ALL bi ostalo i sedam viših bitova, koji ne znače ništa.</span>
+assert_eq!((!0b1_0111_1011_u16).count_ones(), <span class="t-num">9</span>);</pre>
+<p><code>u16</code> ima 16 bitova, a cifara je devet. Višak se uvek skida sa <code>&amp;</code>.</p></div></section>
+<section><h3>Upotreba u pretrazi</h3><div><p>Kod <a href="vracanje-unazad.html">vraćanja unazad</a> skup se stalno menja i vraća. Maska je tu zgodna iz dva razloga.</p>
+<p><b>Povlačenje je besplatno.</b> Maska je običan broj koji se kopira. Svaki poziv može da dobije svoju, pa nema šta da se vraća. Ako se ipak menja na mestu, isti <code>^=</code> i dodaje i uklanja.</p>
+<p><b>Više pravila se spaja u jedno.</b> U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#najmanje_mogucnosti">Sudoku Solver</a> unija maske reda, kolone i kvadrata odmah daje sve cifre koje ne smeju, a njen komplement one koje smeju.</p></div></section>
+<section><h3>Svi podskupovi</h3><div><p>Brojevi od 0 do 2ⁿ − 1 su tačno svi podskupovi skupa od n elemenata. Dovoljna je obična petlja:</p>
+<pre><span class="t-com">/// Koliko podskupova ima dati zbir.</span>
+<span class="t-kw">fn</span> subsets_with_sum(nums: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    (<span class="t-num">0</span>..1_u32 &lt;&lt; nums.len())
+        .filter(|mask| {
+            <span class="t-kw">let</span> sum: <span class="t-ty">i32</span> = (<span class="t-num">0</span>..nums.len())
+                .filter(|i| mask &amp; (<span class="t-num">1</span> &lt;&lt; i) != <span class="t-num">0</span>)
+                .map(|i| nums[i])
+                .sum();
+            sum == target
+        })
+        .count()
+}
+
+<span class="t-com">// 1 + 4, 2 + 3</span>
+assert_eq!(subsets_with_sum(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>], <span class="t-num">5</span>), <span class="t-num">2</span>);</pre>
+<p>Ovo je upotrebljivo do dvadesetak elemenata, jer se broj podskupova sa svakim novim udvostruči.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Elemenata ima mnogo ili nisu mali brojevi.</b> Za tekstove i velike brojeve služi <a href="hashset.html">HashSet</a>. Za hiljade malih brojeva može niz <code>bool</code>, kao kod <a href="direktno-adresiranje.html">direktnog adresiranja</a>.</li><li><b>Treba pamtiti koliko puta, a ne samo da li.</b> Jedan bit čuva samo da ili ne. Za „jednom“ i „bar dvaput“ dovoljne su dve maske. Za prave brojače treba niz.</li><li><b>Red u skupu je bitan.</b> Maska ne pamti kojim su redom elementi dodati.</li><li><b>Brzina nije problem, a čitljivost jeste.</b> Niz <code>[bool; 9]</code> je često jednako brz. U zadatku <a href="../problems/leetcode_0036_valid_sudoku/index.html#poredjenje">Valid Sudoku</a> se to vidi iz merenja: razlika je pre svega u memoriji.</li></ul></div></section>
+<section><h3>Zamke</h3><div><p><b>Preuzak tip.</b> Devet elemenata ne staje u <code>u8</code>. Pomeranje za broj mesta koji je jednak širini tipa ili veći je greška. Kad se vidi pri prevođenju, program se i ne prevede:</p>
+<pre><span class="t-kw">let</span> digit_nine: <span class="t-ty">u8</span> = <span class="t-num">1</span> &lt;&lt; <span class="t-num">8</span>;</pre>
+<p><b>Tip jedinice.</b> U <code>1 &lt;&lt; k</code> jedinica je <code>i32</code> ako ništa drugo ne određuje tip. Za masku od 64 bita mora da piše <code>1_u64 &lt;&lt; k</code>, inače pomeranje za 40 mesta izazove grešku.</p>
+<p><b>Pomeraj za jedan.</b> Cifre počinju od 1, a bitovi od 0. Jedan dogovor treba da važi svuda: ili bit d − 1, ili bit d uz neiskorišćen bit 0. Oba su ispravna, mešanje nije.</p>
+<p><b>Prioritet.</b> U Rustu <code>set &amp; bit != 0</code> znači <code>(set &amp; bit) != 0</code>. U jezicima C i Java isti zapis znači <code>set &amp; (bit != 0)</code>. Pri prenosu koda između jezika zagrade nisu suvišne.</p></div></section>
+<section><h3>Složenost</h3><div><p>Dodavanje, provera, unija i presek su O(1), dok god skup staje u jedan broj. Prolaz kroz elemente traje onoliko koliko elemenata ima, a ne koliko ih je moguće. Kako se to radi opisuje stranica <a href="trailing-zeros-i-count-ones.html">trailing_zeros i count_ones</a>.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0036_valid_sudoku/index.html#bitmaske">Valid Sudoku</a> maske redova, kolona i kvadrata prikazane su bit po bit, zajedno sa njihovom unijom. U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#sirenje_ogranicenja">Sudoku Solver</a> dve maske po celini broje mesta za svih devet cifara odjednom.</p>
+<p>U zadatku <a href="../problems/leetcode_0051_n_queens/index.html#bitmaske">N-Queens</a> tri maske opisuju zauzeta polja jednog reda, a dijagonale se za sledeći red samo pomere za jedan bit.</p>
+<p>Skup može da bude i veći od jednog broja. U zadatku <a href="../problems/leetcode_0211_design_add_and_search_words/index.html#skupovi">Design Add and Search Words</a> reči su podeljene u blokove od po 128, a za svako mesto i slovo maska kaže koje ga reči imaju. Presek nekoliko maski odjednom odbaci ceo blok.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="dp-po-intervalima.html">Interval DP</a><a class="tag" href="majersov-postupak.html">Myers' bit-parallel algorithm</a><a class="tag" href="n-dama.html">N-Queens</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html","concepts/strukture.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":11,"of":145,"prev":{"name":"Binary search","href":"binarna-pretraga.html"},"next":{"name":"Bit packing","href":"pakovanje-u-bite.html"}},{"label":"Strukture podataka","href":"strukture.html","at":7,"of":21,"prev":{"name":"Binary tree","href":"binarno-stablo.html"},"next":{"name":"BTreeSet","href":"btreeset.html"}}]);</script>
+</body>
+</html>

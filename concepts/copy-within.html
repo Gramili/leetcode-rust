@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>copy_within</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">copy_within</h1><p>Prepisuje deo isečka na drugo mesto u istom isečku, i kad se delovi preklapaju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.copy_within" target="_blank" rel="noopener">slice::copy_within ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>copy_within(odakle, gde)</code> uzme raspon elemenata i prepiše ga tako da počinje na mestu <code>gde</code>. I izvor i odredište su u <b>istom</b> isečku.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>];
+nums.copy_within(<span class="t-num">3</span>..<span class="t-num">5</span>, <span class="t-num">0</span>);
+assert_eq!(nums, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]);</pre>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c found"><b>4</b></span><span class="c found"><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div></div>
+<p>Izvor ostaje kakav je bio, osim ako ga odredište ne prekrije. Dužina isečka se ne menja. Tip elementa mora da bude <code>Copy</code>.</p></div></section>
+<section><h3>Zašto postoji posebna metoda</h3><div><p>Za kopiranje između dva isečka služi <a href="copy-from-slice.html">copy_from_slice</a>. Ona traži jedan isečak za čitanje i jedan za pisanje. Nad istim nizom to prevodilac ne dozvoljava:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>];
+nums[..<span class="t-num">2</span>].copy_from_slice(&amp;nums[<span class="t-num">3</span>..<span class="t-num">5</span>]); <span class="t-com">// niz je već pozajmljen za pisanje</span></pre>
+<p>Može da se zaobiđe pomoću <a href="split-at-mut.html">split_at_mut</a>, ali samo kad se delovi ne dodiruju. <code>copy_within</code> radi u jednom pozivu i bez tog ograničenja.</p></div></section>
+<section><h3>Preklapanje</h3><div><p>Kad se izvor i odredište preklope, obična petlja sleva nadesno ume da pregazi ono što tek treba da pročita:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> wrong = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">4</span> {
+    wrong[i + <span class="t-num">1</span>] = wrong[i]; <span class="t-com">// pomeranje udesno, pogrešnim smerom</span>
+}
+assert_eq!(wrong, [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> right = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+right.copy_within(<span class="t-num">0</span>..<span class="t-num">4</span>, <span class="t-num">1</span>);
+assert_eq!(right, [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<p>Rezultat je uvek kao da je izvor prvo prepisan na stranu, pa tek onda upisan. Smer se bira sam. U jeziku C isto radi funkcija <code>memmove</code>, za razliku od <code>memcpy</code>.</p></div></section>
+<section><h3>Skupljanje u mestu</h3><div><p>Najčešća primena je <a href="citanje-i-pisanje.html">čitanje i pisanje</a>: delovi koji ostaju se pomeraju ka početku, a višak se na kraju odseče.</p>
+<pre><span class="t-com">/// Izbaci sve razmake, ali seli cele reči odjednom.</span>
+<span class="t-kw">fn</span> squeeze(text: <span class="t-ty">String</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> bytes = text.into_bytes();
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> read, <span class="t-kw">mut</span> write) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> read &lt; bytes.len() {
+        <span class="t-kw">let</span> rest = &amp;bytes[read..];
+        <span class="t-kw">let</span> length = rest.iter().position(|&amp;c| c == <span class="t-num">b' '</span>).unwrap_or(rest.len());
+        bytes.copy_within(read..read + length, write);
+        write += length;
+        read += length + <span class="t-num">1</span>;
+    }
+    bytes.truncate(write);
+    <span class="t-ty">String</span>::from_utf8(bytes).unwrap()
+}
+
+assert_eq!(squeeze(<span class="t-num">"a bc  def"</span>.to_string()), <span class="t-num">"abcdef"</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0071_simplify_path/index.html#u_mestu">Simplify Path</a> se na isti način imena foldera sele preko već potrošenog dela putanje.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>O(k) za k prepisanih elemenata. Prepisuje se ceo komad odjednom, pa je za duge delove brže od petlje po jednom elementu. Za dva-tri elementa je sam poziv srazmerno skup, i petlja može da bude jednako dobra.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Drugi parametar je <b>početak</b> odredišta, a ne raspon.</li><li>Ako odredište ne staje u isečak, program se prekida. Proverava se i izvor i odredište.</li><li>Za elemente koji nisu <code>Copy</code>, kao <code>String</code>, koristi <code>rotate_left</code>, <code>swap</code> ili <a href="splice.html">splice</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0088_merge_sorted_array/index.html">88. Merge Sorted Array</a>: Spoji dva uređena niza u prvi, koji na kraju ima dovoljno praznih mesta</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="copy-from-slice.html">copy_from_slice</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="splice.html">splice</a><a class="tag" href="split-at-mut.html">split_at_mut</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":20,"of":117,"prev":{"name":"copy_from_slice","href":"copy-from-slice.html"},"next":{"name":"dedup","href":"dedup.html"}}]);</script>
+</body>
+</html>

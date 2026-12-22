@@ -1,0 +1,6 @@
+[package]
+name = "leetcode_0064_minimum_path_sum"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+

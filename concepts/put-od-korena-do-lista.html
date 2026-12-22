@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root-to-leaf path</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Root-to-leaf path</h1><p><b>Put od korena do lista.</b> Podatak se nosi niz stablo, a pitanje se postavlja tek na čvoru bez dece. Šta se nosi, kada se proverava i ko čisti za sobom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je takav put</h3><div><p>Put kreće od korena, u svakom koraku silazi u jedno dete i završava se na <b>listu</b>, dakle na čvoru koji nema nijedno dete. Ne sme da stane ranije i ne sme da ide naviše.</p>
+<p>Svakom listu odgovara tačno jedan put, jer svaki čvor ima samo jednog roditelja. Zato je „prođi kroz sve puteve“ isto što i „obiđi sve listove, a usput znaj kako se do njih stiglo“.</p>
+<p>Stablo za primere na ovoj stranici ima koren 5, decu 4 i 8, ispod 4 je levo 11, a ispod 11 su 7 i 2. Njegova tri puta su:</p>
+<div class="strip"><div class="step"><span>do lista 7</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>11</b></span><span class="c found"><b>7</b></span></div></div><div class="step"><span>do lista 2</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>11</b></span><span class="c found"><b>2</b></span></div></div><div class="step"><span>do lista 8</span><div class="cells"><span class="c "><b>5</b></span><span class="c found"><b>8</b></span></div></div></div>
+<p>Prva dva puta imaju zajednički početak. Od toga koliko se puta taj početak obradi zavisi cena rešenja.</p>
+<p>Isti oblik se sreće svuda gde postoji hijerarhija: putanja fajla od korenskog foldera, niz kategorija iznad proizvoda, niz uslova koji vodi do odluke, sve reči u rečniku složenom kao <a href="trie.html">trie</a>.</p></div></section>
+<section><h3>Kada je čvor list</h3><div><p>Ovo je mesto najčešće greške. List je čvor kome su <b>oba</b> deteta prazna. Čvor sa jednim detetom nije list, i kroz njegovo prazno mesto ne vodi nijedan put.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+type <span class="t-ty">Spot</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;;
+
+<span class="t-com">/// Pogrešno: pita tek na praznom mestu.</span>
+<span class="t-kw">fn</span> wrong(spot: &amp;<span class="t-ty">Spot</span>, rest: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">match</span> spot {
+        <span class="t-ty">None</span> =&gt; rest == <span class="t-num">0</span>,
+        <span class="t-ty">Some</span>(node) =&gt; {
+            wrong(&amp;node.left, rest - node.val) || wrong(&amp;node.right, rest - node.val)
+        }
+    }
+}
+
+<span class="t-com">/// Ispravno: pita na čvoru bez dece.</span>
+<span class="t-kw">fn</span> right(spot: &amp;<span class="t-ty">Spot</span>, rest: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot <span class="t-kw">else</span> { <span class="t-kw">return</span> <span class="t-kw">false</span> };
+    <span class="t-kw">let</span> rest = rest - node.val;
+    <span class="t-kw">if</span> node.left.is_none() &amp;&amp; node.right.is_none() {
+        <span class="t-kw">return</span> rest == <span class="t-num">0</span>;
+    }
+    right(&amp;node.left, rest) || right(&amp;node.right, rest)
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left: <span class="t-ty">None</span>, right: <span class="t-ty">None</span> }));
+<span class="t-com">// Koren 1 sa samo jednim detetom, 2. Jedini put je 1 -&gt; 2, sa zbirom 3.</span>
+<span class="t-kw">let</span> tree = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">1</span>, left: leaf(<span class="t-num">2</span>), right: <span class="t-ty">None</span> }));
+assert!(right(&amp;tree, <span class="t-num">3</span>));
+assert!(!right(&amp;tree, <span class="t-num">1</span>));
+assert!(wrong(&amp;tree, <span class="t-num">1</span>)); <span class="t-com">// „put“ koji stane u korenu</span>
+
+<span class="t-com">// I prazno stablo: puta nema, pa nema ni zbira nula.</span>
+assert!(!right(&amp;<span class="t-ty">None</span>, <span class="t-num">0</span>));
+assert!(wrong(&amp;<span class="t-ty">None</span>, <span class="t-num">0</span>));</pre>
+<p>Pogrešna verzija radi na svakom stablu u kom čvorovi imaju ili dva deteta ili nijedno, pa lako prođe prve probe. Zato među testove uvek stavi čvor sa jednim detetom i prazno stablo.</p>
+<p>U zadatku <a href="../problems/leetcode_0111_min_depth/index.html#rekurzija">Minimum Depth</a> ista greška izgleda drugačije: prazno dete prijavi dubinu nula, i ta nula pobedi u poređenju.</p></div></section>
+<section><h3>Šta se nosi naniže</h3><div><p>Čvor zna samo za svoju decu. Sve što je potrebno o precima mora da dobije od roditelja. Pitanje je koliko je to veliko:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje na listu</th><th>Nosi se</th><th>Kopija pri silasku</th></tr></thead><tbody><tr><td>koliko je list dubok</td><td>broj</td><td>jeftina</td></tr><tr><td>koliki je zbir na putu</td><td>zbir, ili koliko još nedostaje</td><td>jeftina</td></tr><tr><td>da li se neka vrednost ponovila</td><td>skup viđenih</td><td>skupa</td></tr><tr><td>koje su vrednosti na putu</td><td>ceo put</td><td>skupa</td></tr></tbody></table></div>
+<p><b>Kad je podatak broj</b>, svako dete dobije svoju kopiju kao parametar. Roditeljeva se ne menja, pa drugo dete kreće od istog broja i nema šta da se poništava. Tako rade <a href="../problems/leetcode_0112_path_sum/index.html#rekurzija">Path Sum</a> i dubina u zadatku <a href="../problems/leetcode_0104_max_depth/index.html#stek">Maximum Depth</a>.</p>
+<p><b>Kad je podatak niz</b>, kopija za svako dete je dužine celog puta. Za stablo od n čvorova i visine h to je do n · h prepisanih brojeva, i kad nijedan put na kraju nije tražen. Tada se koristi jedan niz koji svi dele.</p></div></section>
+<section><h3>Dodaj, siđi, skini</h3><div><p>Zajednički niz se menja u tri koraka, i oni uvek idu zajedno:</p>
+<ol><li>na ulasku u čvor dodaj njegovu vrednost;</li><li>obradi decu;</li><li>pre povratka skini ono što je dodato.</li></ol>
+<pre><span class="t-kw">fn</span> paths(spot: &amp;<span class="t-ty">Spot</span>, path: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, found: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;) {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot <span class="t-kw">else</span> { <span class="t-kw">return</span> };
+    path.push(node.val);
+    <span class="t-kw">if</span> node.left.is_none() &amp;&amp; node.right.is_none() {
+        found.push(path.clone()); <span class="t-com">// kopija tek na listu</span>
+    }
+    paths(&amp;node.left, path, found);
+    paths(&amp;node.right, path, found);
+    path.pop(); <span class="t-com">// i za list i za unutrašnji čvor</span>
+}
+
+<span class="t-kw">let</span> node = |val, left, right| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }));
+<span class="t-kw">let</span> tree = node(
+    <span class="t-num">5</span>,
+    node(<span class="t-num">4</span>, node(<span class="t-num">11</span>, node(<span class="t-num">7</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>), node(<span class="t-num">2</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>)), <span class="t-ty">None</span>),
+    node(<span class="t-num">8</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>),
+);
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> path, <span class="t-kw">mut</span> found) = (<span class="t-ty">Vec</span>::new(), <span class="t-ty">Vec</span>::new());
+paths(&amp;tree, &amp;<span class="t-kw">mut</span> path, &amp;<span class="t-kw">mut</span> found);
+assert_eq!(found, [vec![<span class="t-num">5</span>, <span class="t-num">4</span>, <span class="t-num">11</span>, <span class="t-num">7</span>], vec![<span class="t-num">5</span>, <span class="t-num">4</span>, <span class="t-num">11</span>, <span class="t-num">2</span>], vec![<span class="t-num">5</span>, <span class="t-num">8</span>]]);
+assert!(path.is_empty()); <span class="t-com">// sve što je dodato je i skinuto</span></pre>
+<p>To je <a href="vracanje-unazad.html">vraćanje unazad</a>, samo što izbori nisu izmišljeni nego su deca čvora. Tačno je zbog jedne tvrdnje: <b>kad se poziv završi, niz je isti kao pre njega</b>. Pošto to važi za levo dete, desno zatiče baš put do svog roditelja.</p>
+<p>Kako se niz menja dok se obilazi stablo iz primera:</p>
+<div class="strip"><div class="step"><span>ulazak u 7    </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>11</b></span><span class="c active"><b>7</b></span></div></div><div class="step"><span>povratak u 11 </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>ulazak u 2    </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>11</b></span><span class="c active"><b>2</b></span></div></div><div class="step"><span>povratak u 5  </span><div class="cells"><span class="c "><b>5</b></span></div></div><div class="step"><span>ulazak u 8    </span><div class="cells"><span class="c "><b>5</b></span><span class="c active"><b>8</b></span></div></div></div></div></section>
+<section><h3>Bez rekurzije: skrati na dubinu</h3><div><p>Sa sopstvenim stekom nema trenutka „pre povratka“, jer se povratak ne vidi: sa steka se prosto skine sledeći čvor, možda i nekoliko nivoa više. Zato se uz čvor čuva broj njegovih predaka, i niz se skrati na tu dužinu. Tako se odjednom skine sve što pripada završenim granama.</p>
+<pre><span class="t-com">// Folderi sa dubinom, roditelj uvek pre dece.</span>
+<span class="t-kw">let</span> rows = [(<span class="t-num">0</span>, <span class="t-num">"src"</span>), (<span class="t-num">1</span>, <span class="t-num">"shared"</span>), (<span class="t-num">2</span>, <span class="t-num">"lc.js"</span>), (<span class="t-num">1</span>, <span class="t-num">"main.rs"</span>)];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> path = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> full = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> (depth, name) <span class="t-kw">in</span> rows {
+    path.truncate(depth); <span class="t-com">// ostaju samo preci</span>
+    path.push(name);
+    full.push(path.join(<span class="t-num">"/"</span>));
+}
+assert_eq!(full, [<span class="t-num">"src"</span>, <span class="t-num">"src/shared"</span>, <span class="t-num">"src/shared/lc.js"</span>, <span class="t-num">"src/main.rs"</span>]);</pre>
+<p>Ovo radi nad svakim spiskom u kom je roditelj pre dece i u kom su potomci odmah iza svog čvora, dakle i bez ikakvog stabla u memoriji. Na delu je u zadatku <a href="../problems/leetcode_0113_path_sum_2/index.html#dubina">Path Sum II</a>. Dužina do koje se put skrati je korisna i sama: najmanja takva dužina između dva čvora kaže koliko predaka im je zajedničko. Na tome počiva <a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html#jedan_put">traženje najnižeg zajedničkog pretka</a>.</p></div></section>
+<section><h3>Treći način: veze ka roditelju</h3><div><p>Umesto da se put nosi, može da se <b>sastavi na kraju</b>. Svaki posećen čvor se upiše u niz zajedno sa mestom roditelja. Kad se nađe dobar list, penje se od njega do korena, i dobijeni spisak se obrne.</p>
+<pre><span class="t-com">// (vrednost, mesto roditelja); koren nema roditelja.</span>
+<span class="t-kw">let</span> visited = [(<span class="t-num">5</span>, <span class="t-ty">None</span>), (<span class="t-num">4</span>, <span class="t-ty">Some</span>(<span class="t-num">0</span>)), (<span class="t-num">11</span>, <span class="t-ty">Some</span>(<span class="t-num">1</span>)), (<span class="t-num">7</span>, <span class="t-ty">Some</span>(<span class="t-num">2</span>)), (<span class="t-num">2</span>, <span class="t-ty">Some</span>(<span class="t-num">2</span>))];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> path: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = std::iter::successors(<span class="t-ty">Some</span>(<span class="t-num">4</span>), |&amp;at: &amp;<span class="t-ty">usize</span>| visited[at].<span class="t-num">1</span>)
+    .map(|at| visited[at].<span class="t-num">0</span>)
+    .collect();
+assert_eq!(path, [<span class="t-num">2</span>, <span class="t-num">11</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]); <span class="t-com">// od lista ka korenu</span>
+path.reverse();
+assert_eq!(path, [<span class="t-num">5</span>, <span class="t-num">4</span>, <span class="t-num">11</span>, <span class="t-num">2</span>]);</pre>
+<p>Ovo je jedini način koji radi i kad se stablo obilazi <a href="obilazak-po-nivoima.html">po nivoima</a>, gde susedni čvorovi u redu nemaju skoro ništa zajedničko. Cena je memorija za sve posećene čvorove, a ne samo za put. Vidi <a href="../problems/leetcode_0113_path_sum_2/index.html#veze">scenu u zadatku 113</a>.</p></div></section>
+<section><h3>Naviše umesto naniže</h3><div><p>Isto pitanje može da se okrene: neka svaki čvor vrati zbirove svih puteva ispod sebe. To je <a href="od-dece-ka-roditelju.html">od dece ka roditelju</a>, i ovde je obično loš izbor. Naniže putuje <b>jedan</b> broj, jer svaki čvor ima jednog roditelja. Naviše mora da putuje po jedan broj za <b>svaki list</b> ispod. Razlika se vidi u zadatku <a href="../problems/leetcode_0112_path_sum/index.html#zbirovi">Path Sum</a>.</p>
+<p>Naviše je dobro kad odgovori mogu da se spoje u jedan: najkraći put, najveći zbir, broj puteva. Tada roditelju ne trebaju svi, nego samo najbolji ili zbir.</p>
+<div class="scroll"><table><thead><tr><th>Traži se</th><th>Bolji smer</th></tr></thead><tbody><tr><td>najkraći, najduži, najveći, broj puteva</td><td>naviše, dete vrati jedan broj</td></tr><tr><td>da li postoji put sa tačnom osobinom</td><td>naniže, pitanje na listu</td></tr><tr><td>svi takvi putevi</td><td>naniže, uz zajednički niz</td></tr><tr><td>najbliži list</td><td><a href="../problems/leetcode_0111_min_depth/index.html#nivoi">po nivoima</a>, i stani na prvom</td></tr></tbody></table></div></div></section>
+<section><h3>Rano zaustavljanje</h3><div><p>Da li grana može da se napusti pre lista zavisi od toga <b>šta se sa podatkom dešava usput</b>.</p>
+<ul><li><b>Dubina samo raste.</b> Ako je već nađen list na dubini 4, ispod čvora na dubini 4 nema ničeg boljeg. To je ispravno <a href="odsecanje.html">odsecanje</a>, i koristi se u zadatku <a href="../problems/leetcode_0111_min_depth/index.html#granica">Minimum Depth</a>.</li><li><b>Zbir ne mora da raste.</b> Kad ima negativnih vrednosti, put sa prevelikim zbirom dalje niže može da se vrati na traženi. Odsecanje po zbiru bi tada izgubilo ispravne odgovore. Sme se samo ako su sve vrednosti iznad nule.</li><li><b>Prvi pogodak.</b> Ako je pitanje samo „postoji li“, ceo obilazak staje čim jedan list odgovori potvrdno. Ako se traže svi, to ne važi.</li></ul></div></section>
+<section><h3>Koliko košta</h3><div><p>Neka je n broj čvorova, h visina, a K broj puteva koji ulaze u rezultat.</p>
+<div class="scroll"><table><thead><tr><th>Način</th><th>Vreme</th><th>Dodatna memorija</th></tr></thead><tbody><tr><td>broj kao parametar</td><td>O(n)</td><td>O(h)</td></tr><tr><td>kopija puta za svaki čvor</td><td>O(n · h)</td><td>O(h²)</td></tr><tr><td>jedan niz, dodaj i skini</td><td>O(n + h · K)</td><td>O(h)</td></tr><tr><td>veze ka roditelju</td><td>O(n + h · K)</td><td>O(n)</td></tr></tbody></table></div>
+<p>Rezultat nije uračunat u memoriju, a ume da bude mnogo veći od ulaza. Lanac od n / 2 čvorova, pa ispod njega puno stablo sa n / 4 listova, daje n / 4 puteva dugih preko n / 2. To je oko n² / 8 brojeva: za 5000 čvorova preko tri miliona. Nijedan način to ne može da izbegne, jer se toliko traži.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Skidanje samo na jednoj grani.</b> Ako se iz funkcije izađe odmah posle upisa lista, pre <code>pop</code>, vrednost lista ostaje u nizu i kvari sve sledeće puteve.</li><li><b>Upis bez kopije.</b> U rezultat ide kopija niza. U jezicima gde se prosleđuje referenca, svi upisani putevi bi na kraju bili isti, prazan niz. Rust to ne dozvoljava: bez <code>clone</code> se program ne prevodi.</li><li><b>Pitanje pre oduzimanja.</b> Odluči da li ostatak uključuje tekući čvor ili ne, i drži se toga. Mešanje daje grešku za vrednost jednog čvora, najčešće lista.</li><li><b>Put koji ne počinje u korenu.</b> Ako sme da počne bilo gde, ovo više nije isti problem. Tada se na putu traže dva mesta sa zadatom razlikom zbirova, pomoću <a href="prefiksni-zbirovi.html">prefiksnih zbirova</a>.</li><li><b>Dubina.</b> Rekurzija otvori onoliko poziva koliko je put dugačak.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html">235. Lowest Common Ancestor of a Binary Search Tree</a>: Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":110,"of":145,"prev":{"name":"Rolling hash","href":"kotrljajuci-hes.html"},"next":{"name":"Self join","href":"samospajanje.html"}}]);</script>
+</body>
+</html>

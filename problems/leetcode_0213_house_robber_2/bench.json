@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 5, "every_subset": 237.9, "every_cut": 48.7, "two_cuts": 14.3, "one_pass": 14.5},
+    {"n": 10, "every_subset": 6431.2, "every_cut": 170.9, "two_cuts": 20.4, "one_pass": 19.2},
+    {"n": 20, "every_subset": 4076506.5, "every_cut": 715.0, "two_cuts": 37.3, "one_pass": 29.6},
+    {"n": 30, "every_subset": null, "every_cut": 1510.0, "two_cuts": 50.7, "one_pass": 40.2},
+    {"n": 50, "every_subset": null, "every_cut": 4474.0, "two_cuts": 82.6, "one_pass": 61.4},
+    {"n": 100, "every_subset": null, "every_cut": 17477.9, "two_cuts": 166.9, "one_pass": 117.0}
+  ],
+  "zigzag": [
+    {"n": 5, "every_subset": 237.9, "every_cut": 48.7, "two_cuts": 14.3, "one_pass": 14.5},
+    {"n": 10, "every_subset": 6430.8, "every_cut": 171.0, "two_cuts": 20.5, "one_pass": 19.2},
+    {"n": 20, "every_subset": 4088903.0, "every_cut": 709.9, "two_cuts": 37.4, "one_pass": 29.6},
+    {"n": 30, "every_subset": null, "every_cut": 1520.0, "two_cuts": 50.8, "one_pass": 40.2},
+    {"n": 50, "every_subset": null, "every_cut": 4478.1, "two_cuts": 82.5, "one_pass": 61.3},
+    {"n": 100, "every_subset": null, "every_cut": 17470.4, "two_cuts": 165.3, "one_pass": 116.8}
+  ]
+}

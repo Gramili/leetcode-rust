@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    {"n": 10, "all_masks": 1419.8, "sum_table": 2429.5, "backtracking": 197.0},
+    {"n": 15, "all_masks": 1453.0, "sum_table": 4090.4, "backtracking": 246.2},
+    {"n": 20, "all_masks": 1482.9, "sum_table": 5501.4, "backtracking": 280.7},
+    {"n": 25, "all_masks": 1516.3, "sum_table": 7090.5, "backtracking": 296.8},
+    {"n": 30, "all_masks": 1504.7, "sum_table": 8353.1, "backtracking": 276.8},
+    {"n": 45, "all_masks": 1400.2, "sum_table": 14567.9, "backtracking": 169.6}
+  ],
+  "three": [
+    {"n": 10, "all_masks": 1523.9, "sum_table": 1604.1, "backtracking": 315.3},
+    {"n": 15, "all_masks": 1636.5, "sum_table": 2733.4, "backtracking": 509.8},
+    {"n": 20, "all_masks": 1530.9, "sum_table": 3365.6, "backtracking": 327.4},
+    {"n": 25, "all_masks": 1444.4, "sum_table": 3890.6, "backtracking": 161.1},
+    {"n": 30, "all_masks": 1435.0, "sum_table": 4221.2, "backtracking": 162.6},
+    {"n": 45, "all_masks": 1398.3, "sum_table": 6846.0, "backtracking": 163.0}
+  ],
+  "four": [
+    {"n": 10, "all_masks": 1535.3, "sum_table": 1853.1, "backtracking": 213.8},
+    {"n": 15, "all_masks": 1679.6, "sum_table": 3226.9, "backtracking": 441.0},
+    {"n": 20, "all_masks": 1846.2, "sum_table": 4718.7, "backtracking": 713.5},
+    {"n": 25, "all_masks": 1676.4, "sum_table": 5732.1, "backtracking": 476.1},
+    {"n": 30, "all_masks": 1526.0, "sum_table": 6495.5, "backtracking": 219.7},
+    {"n": 45, "all_masks": 1508.2, "sum_table": 10506.1, "backtracking": 162.8}
+  ]
+}

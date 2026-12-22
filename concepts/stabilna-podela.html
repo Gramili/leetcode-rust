@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable partition</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Stable partition</h1><p><b>Stabilna podela.</b> Podela elemenata na dve grupe prema uslovu, tako da unutar svake ostane polazni redosled.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Dat je uslov, na primer „manji od 3“. Elementi za koje važi treba da dođu ispred ostalih. Podela je <b>stabilna</b> ako se pri tome ne promeni redosled unutar grupa:</p>
+<div class="strip"><div class="step"><span>ulaz</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c active"><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>5</b></span><span class="c active"><b>2</b></span><span class="c active"><b>0</b></span></div></div><div class="step"><span>stabilno</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>0</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>5</b></span></div></div><div class="step"><span>nije stabilno</span><div class="cells"><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span></div></div></div>
+<p>Treći red ima iste grupe, ali su elementi u njima ispremeštani. Da li je to bitno, zavisi od zadatka. Kad se dele goli brojevi koji će se ionako sortirati, nije. Kad redosled nešto znači, na primer vreme prijave, jeste.</p></div></section>
+<section><h3>Sa dodatnom memorijom je lako</h3><div><p>Dva niza, i svaki element ide na kraj svog:</p>
+<pre><span class="t-kw">fn</span> stable_split(nums: &amp;[<span class="t-ty">i32</span>], x: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> small, <span class="t-kw">mut</span> large) = (<span class="t-ty">Vec</span>::new(), <span class="t-ty">Vec</span>::new());
+    <span class="t-kw">for</span> &amp;value <span class="t-kw">in</span> nums {
+        <span class="t-kw">if</span> value &lt; x { small.push(value) } <span class="t-kw">else</span> { large.push(value) }
+    }
+    small.extend(large);
+    small
+}
+
+assert_eq!(stable_split(&amp;[<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">0</span>], <span class="t-num">3</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre>
+<p>Stabilnost se vidi odmah: dva elementa iste grupe ulaze u isti niz onim redom kojim su pročitani. Standardna biblioteka za ovo ima <a href="partition.html">partition</a>.</p></div></section>
+<section><h3>Zašto je u nizu bez dodatne memorije teško</h3><div><p>Podela iz brzog sortiranja i <a href="holandska-zastava.html">holandska zastava</a> zamenjuju udaljene elemente, pa im nije potrebna dodatna memorija. Ali zamena prebaci element preko svih između, i redosled se izgubi.</p>
+<p><a href="citanje-i-pisanje.html">Čitanje i pisanje</a> je stabilno za grupu koja ostaje, ali drugu grupu pregazi. Dovoljno je kad se drugi elementi bacaju, a ovde se ne bacaju.</p>
+<p>Stabilno u mestu može da se uradi sa podelom na pola i pomeranjem srednjeg dela. Cena je O(n log n) vremena:</p>
+<pre><span class="t-com">/// Deli isečak i vraća koliko je elemenata u prvoj grupi.</span>
+<span class="t-kw">fn</span> split_in_place(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], x: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">if</span> nums.len() &lt; <span class="t-num">2</span> {
+        <span class="t-kw">return</span> nums.iter().filter(|&amp;&amp;value| value &lt; x).count();
+    }
+    <span class="t-kw">let</span> middle = nums.len() / <span class="t-num">2</span>;
+    <span class="t-kw">let</span> left = split_in_place(&amp;<span class="t-kw">mut</span> nums[..middle], x);
+    <span class="t-kw">let</span> right = split_in_place(&amp;<span class="t-kw">mut</span> nums[middle..], x);
+    <span class="t-com">// mali veliki | mali veliki: srednja dva dela zamene mesta.</span>
+    nums[left..middle + right].rotate_left(middle - left);
+    left + right
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">0</span>];
+assert_eq!(split_in_place(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">3</span>), <span class="t-num">3</span>);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre></div></section>
+<section><h3>U povezanoj listi je lako i bez memorije</h3><div><p>Čvor se iz liste vadi i zakači na drugo mesto promenom nekoliko veza, bez pomeranja ostalih. Zato stabilna podela liste traje O(n) i ne traži dodatnu memoriju. To je suština zadatka <a href="../problems/leetcode_0086_partition_list/index.html#zadatak">Partition List</a>. Dva su načina:</p>
+<ul><li><b>Dve liste.</b> Svaki čvor ide na kraj jedne od njih, a na kraju se druga zakači iza prve. Vidi <a href="../problems/leetcode_0086_partition_list/index.html#dve_liste">rešenje sa dve liste</a>.</li><li><b>Izvlačenje.</b> Elementi prve grupe ostaju gde jesu, a vade se samo drugi. Vidi <a href="../problems/leetcode_0086_partition_list/index.html#izvuci">izabrano rešenje</a>.</li></ul>
+<div class="strip"><div class="step"><span>ulaz</span><div class="cells"><span class="c compare"><b>4</b></span><span class="word">→</span><span class="c active"><b>1</b></span><span class="word">→</span><span class="c compare"><b>3</b></span><span class="word">→</span><span class="c active"><b>2</b></span></div></div><div class="step"><span>ostaju</span><div class="cells"><span class="c active"><b>1</b></span><span class="word">→</span><span class="c active"><b>2</b></span></div></div><div class="step"><span>izvađeni</span><div class="cells"><span class="c compare"><b>4</b></span><span class="word">→</span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>spojeno</span><div class="cells"><span class="c active"><b>1</b></span><span class="word">→</span><span class="c active"><b>2</b></span><span class="word">→</span><span class="c compare"><b>4</b></span><span class="word">→</span><span class="c compare"><b>3</b></span></div></div></div></div></section>
+<section><h3>Preko stabilnog sortiranja</h3><div><p>Podela na dve grupe je sortiranje po ključu koji ima samo dve vrednosti. U Rustu je <code>false &lt; true</code>, pa je dovoljno:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = [<span class="t-num">"kruška"</span>, <span class="t-num">"av"</span>, <span class="t-num">"jabuka"</span>, <span class="t-num">"mu"</span>, <span class="t-num">"šljiva"</span>];
+<span class="t-com">// Kratke napred, a redosled ostaje.</span>
+words.sort_by_key(|word| word.chars().count() &gt; <span class="t-num">2</span>);
+assert_eq!(words, [<span class="t-num">"av"</span>, <span class="t-num">"mu"</span>, <span class="t-num">"kruška"</span>, <span class="t-num">"jabuka"</span>, <span class="t-num">"šljiva"</span>]);</pre>
+<p>Bitno je da je <code>sort_by_key</code> stabilan. <a href="sort-unstable-by-key.html">sort_unstable_by_key</a> nije, i sa njim bi grupe bile dobre, a redosled proizvoljan. Na kratkim nizovima se to često ne primeti, jer i on za njih koristi postupak koji slučajno ne meša elemente.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Granični slučaj.</b> „Manji od x“ i „manji ili jednak x“ su različite podele. Elementi jednaki x po pravilu su mesto greške.</li><li><b>Jedna grupa prazna.</b> Rezultat tada mora da bude isti kao ulaz.</li><li><b>Test koji ne vidi nestabilnost.</b> Ako su elementi iste grupe međusobno jednaki, stabilna i nestabilna podela daju isto. U testu zato treba različitih vrednosti, ili uz vrednost i polazno mesto.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="holandska-zastava.html">Dutch national flag</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="partition.html">partition</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="retain.html">retain</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":123,"of":145,"prev":{"name":"Spiral traversal","href":"obilazak-po-spirali.html"},"next":{"name":"Stack using a queue","href":"stek-preko-reda.html"}}]);</script>
+</body>
+</html>

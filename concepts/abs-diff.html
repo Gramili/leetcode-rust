@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abs_diff</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">abs_diff</h1><p>Rastojanje dva cela broja, bez opasnosti da oduzimanje izađe iz opsega.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.abs_diff" target="_blank" rel="noopener">i32::abs_diff ↗</a><a href="https://doc.rust-lang.org/std/primitive.usize.html#method.abs_diff" target="_blank" rel="noopener">usize::abs_diff ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p><code>a.abs_diff(b)</code> vraća koliko su dva broja udaljena, bez obzira na to koji je veći. U matematici se to piše |a − b|.</p>
+<pre>assert_eq!(10_i32.abs_diff(<span class="t-num">3</span>), <span class="t-num">7</span>);
+assert_eq!(3_i32.abs_diff(<span class="t-num">10</span>), <span class="t-num">7</span>);
+assert_eq!((-4_i32).abs_diff(<span class="t-num">5</span>), <span class="t-num">9</span>);</pre>
+<p>Negativan broj pre tačke ide u zagradu. Bez nje bi se znak minus primenio tek na rezultat metode, a ne na broj.</p></div></section>
+<section><h3>Čemu služi</h3><div><p>Kad se traži <b>najbliža</b> vrednost, svaki kandidat se ocenjuje rastojanjem od cilja. Bolji je onaj čije je rastojanje manje:</p>
+<pre><span class="t-kw">let</span> target = 8_i32;
+<span class="t-kw">let</span> sums = [2_i32, <span class="t-num">13</span>, <span class="t-num">7</span>, <span class="t-num">15</span>];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> best = sums[<span class="t-num">0</span>];
+<span class="t-kw">for</span> sum <span class="t-kw">in</span> sums {
+    <span class="t-kw">if</span> sum.abs_diff(target) &lt; best.abs_diff(target) {
+        best = sum;
+    }
+}
+assert_eq!(best, <span class="t-num">7</span>);</pre>
+<p>Pamti se sam kandidat, a ne rastojanje. Iz kandidata se rastojanje uvek može izračunati, a obrnuto ne može: ne zna se sa koje je strane. Tako radi zadatak <a href="../problems/leetcode_0016_three_sum_closest/index.html#gruba_sila">16. 3Sum Closest</a>.</p>
+<p>Isto se kraće zapisuje preko <code>min_by_key</code>, gde je ključ rastojanje:</p>
+<pre><span class="t-kw">let</span> best = [<span class="t-num">2</span>, <span class="t-num">13</span>, <span class="t-num">7</span>, <span class="t-num">15</span>].into_iter().min_by_key(|&amp;sum: &amp;<span class="t-ty">i32</span>| sum.abs_diff(<span class="t-num">8</span>));
+assert_eq!(best, <span class="t-ty">Some</span>(<span class="t-num">7</span>));</pre></div></section>
+<section><h3>Zašto ne <code>(a - b).abs()</code></h3><div><p>Za male brojeve je isto. Kod velikih već samo oduzimanje može da izađe iz opsega, pre nego što <code>abs</code> dođe na red:</p>
+<pre><span class="t-kw">let</span> a = 2_000_000_000_i32;
+<span class="t-kw">let</span> b = -2_000_000_000_i32;
+
+assert_eq!(a.checked_sub(b), <span class="t-ty">None</span>);          <span class="t-com">// razlika ne staje u i32</span>
+assert_eq!(a.abs_diff(b), <span class="t-num">4_000_000_000</span>);    <span class="t-com">// abs_diff nema taj problem</span></pre>
+<p>Razlog je tip rezultata. Za <code>i32</code> metoda vraća <code>u32</code>, koji nema negativne vrednosti, ali zato ide dvostruko dalje. Najveće moguće rastojanje dva <code>i32</code> broja u njega staje tačno:</p>
+<pre>assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.abs_diff(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>), <span class="t-ty">u32</span>::<span class="t-ty">MAX</span>);</pre>
+<p>Postoji i usamljen slučaj sa samim <code>abs</code>: vrednost <code>i32::MIN</code> nema pozitivan par u istom tipu, pa <code>i32::MIN.abs()</code> prekoračuje opseg. Za apsolutnu vrednost jednog broja to rešava <a href="unsigned-abs.html">unsigned_abs</a>.</p></div></section>
+<section><h3>Brojevi bez znaka</h3><div><p>Kod <code>usize</code> je korist još veća, jer oduzimanje manjeg od većeg broja prolazi, a obrnuto ne. Bez <code>abs_diff</code> bi uvek trebalo prvo proveriti koji je veći:</p>
+<pre><span class="t-kw">let</span> (l, r) = (2_usize, 9_usize);
+
+assert_eq!(l.checked_sub(r), <span class="t-ty">None</span>);    <span class="t-com">// l - r bi bilo negativno</span>
+assert_eq!(l.abs_diff(r), <span class="t-num">7</span>);
+assert_eq!(r.abs_diff(l), <span class="t-num">7</span>);</pre>
+<p>To je čest slučaj sa indeksima: rastojanje dva mesta u nizu, koraci u mreži ili razlika dve dužine.</p></div></section>
+<section><h3>Tip rezultata</h3><div><p>Označeni tip daje neoznačen rezultat iste širine: <code>i32</code> daje <code>u32</code>, a <code>i64</code> daje <code>u64</code>. Neoznačeni ostaju isti. Zato ovo ne može da se prevede:</p>
+<pre><span class="t-kw">let</span> distance: <span class="t-ty">i32</span> = 10_i32.abs_diff(<span class="t-num">3</span>);</pre>
+<p>Ako se rastojanja samo međusobno porede, tip ne smeta. Ako dalje ulaze u račun sa označenim brojevima, pretvori ih u širi tip, na primer sa <a href="i64-from.html">i64::from</a>:</p>
+<pre><span class="t-kw">let</span> distance = <span class="t-ty">i64</span>::from(10_i32.abs_diff(<span class="t-num">3</span>));
+assert_eq!(distance - <span class="t-num">20</span>, -<span class="t-num">13</span>);</pre></div></section>
+<section><h3>Kada nije potreban</h3><div><ul><li>Kad je važno <b>sa koje je strane</b> broj. Rastojanje gubi znak, a za izbor smera služi <code>cmp</code>, opisan na stranici <a href="ordering.html">Ordering</a>.</li><li>Kad se unapred zna koji je veći. U sortiranom nizu je <code>nums[r] - nums[l]</code> jasnije, ako razlika staje u tip.</li><li>Kod decimalnih brojeva. Oni nemaju <code>abs_diff</code>, a ni isti problem sa opsegom, pa se piše <code>(a - b).abs()</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0016_three_sum_closest/index.html">16. 3Sum Closest</a>: Nađi zbir tri broja koji je najbliži zadatom cilju.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0110_balanced_tree/index.html">110. Balanced Binary Tree</a>: Proveri da li se kod svakog čvora visine levog i desnog podstabla razlikuju najviše za jedan.</li><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":1,"of":117,"next":{"name":"any and all","href":"any-i-all.html"}}]);</script>
+</body>
+</html>

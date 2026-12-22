@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry propagation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Carry propagation</h1><p><b>Prenos cifre.</b> Računanje sa proizvoljno velikim brojevima, cifra po cifru, kao na papiru.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Kad broj ne staje ni u jedan ugrađeni tip, računa se kao u školi. Brojevi se potpišu jedan ispod drugog, krene se od jedinica i u svakoj koloni se saberu dve cifre i <b>prenos</b> iz prethodne kolone.</p>
+<div class="strip"><div class="step"><span>prenos</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>prvi sabirak</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>9</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>drugi sabirak</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>4</b></span><span class="c "><b>6</b></span><span class="c "><b>5</b></span></div></div></div>
+<p>Zbir u koloni se zatim deli na dva dela:</p>
+<ul><li><code>sum % 10</code> je cifra koja se piše;</li><li><code>sum / 10</code> je prenos u sledeću kolonu.</li></ul>
+<p>Najveći mogući zbir je 9 + 9 + 1 = 19, pa je prenos pri sabiranju dva broja uvek 0 ili 1.</p></div></section>
+<section><h3>Kod</h3><div><p>Cifre su ovde od jedinica naviše, pa kolona odgovara indeksu:</p>
+<pre><span class="t-kw">fn</span> add(a: &amp;[<span class="t-ty">u8</span>], b: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..a.len().max(b.len()) {
+        <span class="t-kw">let</span> x = a.get(i).copied().unwrap_or(<span class="t-num">0</span>);
+        <span class="t-kw">let</span> y = b.get(i).copied().unwrap_or(<span class="t-num">0</span>);
+        <span class="t-kw">let</span> sum = x + y + carry;
+        result.push(sum % <span class="t-num">10</span>);
+        carry = sum / <span class="t-num">10</span>;
+    }
+    <span class="t-kw">if</span> carry &gt; <span class="t-num">0</span> {
+        result.push(carry);
+    }
+    result
+}
+
+<span class="t-com">// 942 + 9465 = 10407</span>
+assert_eq!(add(&amp;[<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">9</span>], &amp;[<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]), [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);
+assert_eq!(add(&amp;[<span class="t-num">5</span>], &amp;[<span class="t-num">5</span>]), [<span class="t-num">0</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Kad su cifre u uobičajenom redosledu</h3><div><p>Ako je najviša cifra prva, ide se od kraja. Dodavanje jedinice (<a href="../problems/leetcode_0066_plus_one/index.html#stani_ranije">Plus One</a>) je najkraći primer, i pokazuje da se često može stati ranije:</p>
+<pre><span class="t-kw">fn</span> plus_one(<span class="t-kw">mut</span> digits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">for</span> digit <span class="t-kw">in</span> digits.iter_mut().rev() {
+        <span class="t-kw">if</span> *digit &lt; <span class="t-num">9</span> {
+            *digit += <span class="t-num">1</span>;
+            <span class="t-kw">return</span> digits; <span class="t-com">// nema prenosa, ostale cifre su tačne</span>
+        }
+        *digit = <span class="t-num">0</span>; <span class="t-com">// 9 + 1 = 10: piši 0, prenesi 1</span>
+    }
+    <span class="t-com">// Sve cifre su bile devetke: 999 + 1 = 1000.</span>
+    digits.insert(<span class="t-num">0</span>, <span class="t-num">1</span>);
+    digits
+}
+
+assert_eq!(plus_one(vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">9</span>]), [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">0</span>]);
+assert_eq!(plus_one(vec![<span class="t-num">9</span>, <span class="t-num">9</span>]), [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre></div></section>
+<section><h3>Druge osnove</h3><div><p>Ništa u postupku nije vezano za broj 10. Za <a href="binarni-zapis.html">binarne brojeve</a> se deli sa 2, kao u zadatku <a href="../problems/leetcode_0067_add_binary/index.html#cifra_po_cifra">Add Binary</a>. Biblioteke za velike brojeve koriste osnovu 2³² ili 2⁶⁴: svaka „cifra“ je ceo mašinski broj, pa se jednim sabiranjem obradi mnogo decimalnih cifara odjednom. Više o tome: <a href="sabiranje-po-blokovima.html">Sabiranje po blokovima</a>.</p>
+<pre><span class="t-com">/// Sabiranje sa „ciframa“ od 32 bita.</span>
+<span class="t-kw">fn</span> add_big(a: &amp;[<span class="t-ty">u32</span>], b: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = 0_u64;
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..a.len().max(b.len()) {
+        <span class="t-kw">let</span> x = <span class="t-ty">u64</span>::from(a.get(i).copied().unwrap_or(<span class="t-num">0</span>));
+        <span class="t-kw">let</span> y = <span class="t-ty">u64</span>::from(b.get(i).copied().unwrap_or(<span class="t-num">0</span>));
+        <span class="t-kw">let</span> sum = x + y + carry;
+        result.push(sum <span class="t-kw">as</span> <span class="t-ty">u32</span>); <span class="t-com">// donja 32 bita</span>
+        carry = sum &gt;&gt; <span class="t-num">32</span>;       <span class="t-com">// ono što nije stalo</span>
+    }
+    <span class="t-kw">if</span> carry &gt; <span class="t-num">0</span> {
+        result.push(carry <span class="t-kw">as</span> <span class="t-ty">u32</span>);
+    }
+    result
+}
+
+assert_eq!(add_big(&amp;[<span class="t-ty">u32</span>::<span class="t-ty">MAX</span>], &amp;[<span class="t-num">1</span>]), [<span class="t-num">0</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Poslednji prenos.</b> Posle petlje može da ostane jedinica, i ona je nova najviša cifra.</li><li><b>Različite dužine.</b> Kraći broj se u mislima dopuni nulama.</li><li><b>Prenos kroz ceo broj.</b> Kod 99.999 + 1 prenos ide do kraja. Dobar je test, jer otkrije obe prethodne greške.</li><li><b>Vodeće nule.</b> Kod oduzimanja i množenja rezultat može da ih ima, pa ih treba ukloniti.</li></ul>
+<p>Korak po korak: <a href="../problems/leetcode_0002_add_two_numbers/index.html#u_mestu">Add Two Numbers</a>.</p>
+<p>Kod množenja se prenos može odložiti do kraja: <a href="mnozenje-na-papiru.html">Množenje na papiru</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0066_plus_one/index.html">66. Plus One</a>: Dodaj jedan broju koji je zapisan kao niz cifara.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="matematika.html">Math</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":20,"of":145,"prev":{"name":"Canonical form","href":"kanonski-oblik.html"},"next":{"name":"Clearing the lowest set bit","href":"brisanje-najnizeg-bita.html"}}]);</script>
+</body>
+</html>

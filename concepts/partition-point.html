@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>partition_point</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">partition_point</h1><p>Binarna pretraga koja vraća granicu, odnosno mesto od kog uslov prestaje da važi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.partition_point" target="_blank" rel="noopener">slice::partition_point ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search" target="_blank" rel="noopener">slice::binary_search ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p><code>partition_point</code> je <a href="binarna-pretraga.html">binarna pretraga</a> iz standardne biblioteke, ali sa drugačijim pitanjem. Ne pita gde je neka vrednost, nego <b>koliko elemenata sa početka zadovoljava uslov</b>.</p>
+<div class="strip"><div class="step"><span>x &lt; 8</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c found"><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>11</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>mesto</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div></div>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">15</span>];
+assert_eq!(nums.partition_point(|&amp;x| x &lt; <span class="t-num">8</span>), <span class="t-num">3</span>);</pre>
+<p>Tri broja su manja od 8. Pošto su indeksi od nule, broj 3 je istovremeno i mesto prvog koji nije manji.</p></div></section>
+<section><h3>Šta mora da važi</h3><div><p>Niz mora da bude <b>podeljen</b> po tom uslovu: prvo svi za koje važi, pa svi za koje ne važi. Sortiran niz je podeljen za svaki uslov oblika <code>x &lt; granica</code>, ali potpuna sortiranost nije neophodna:</p>
+<pre><span class="t-com">// Prvo parni, pa neparni. Niz nije sortiran, ali je po uslovu podeljen.</span>
+<span class="t-kw">let</span> nums = [<span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">6</span>, <span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">1</span>];
+assert_eq!(nums.partition_point(|&amp;x| x % <span class="t-num">2</span> == <span class="t-num">0</span>), <span class="t-num">3</span>);</pre>
+<p>Ako podela ne postoji, neće biti ni greške ni upozorenja, samo besmislen rezultat. Provera bi tražila prolaz kroz ceo niz, a time bi se izgubila svrha.</p></div></section>
+<section><h3>Krajevi nisu poseban slučaj</h3><div><p>Rezultat je uvek između 0 i dužine niza, uključujući i nju:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>];
+
+assert_eq!(nums.partition_point(|&amp;x| x &lt; <span class="t-num">1</span>), <span class="t-num">0</span>);      <span class="t-com">// nijedan ne zadovoljava</span>
+assert_eq!(nums.partition_point(|&amp;x| x &lt; <span class="t-num">100</span>), <span class="t-num">3</span>);    <span class="t-com">// zadovoljavaju svi</span>
+assert_eq!([0_i32; <span class="t-num">0</span>].partition_point(|&amp;x| x &lt; <span class="t-num">5</span>), <span class="t-num">0</span>);</pre>
+<p>Važna posledica: rezultat <b>ne mora da bude ispravan indeks</b>. Kad uslov važi za sve, <code>nums[rezultat]</code> prekida program. Zato se koristi <code>get</code>, ili se prvo proveri dužina.</p>
+<p>Dve pretrage sa različitim uslovom daju ceo opseg koji treba zameniti: <a href="../problems/leetcode_0057_insert_interval/index.html#dve_pretrage">Insert Interval</a>.</p></div></section>
+<section><h3>Prvi i poslednji od jednakih</h3><div><p>Razlika između <code>&lt;</code> i <code>&lt;=</code> određuje sa koje strane grupe jednakih staje granica:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">9</span>];
+
+<span class="t-kw">let</span> first = nums.partition_point(|&amp;x| x &lt; <span class="t-num">4</span>);
+<span class="t-kw">let</span> after = nums.partition_point(|&amp;x| x &lt;= <span class="t-num">4</span>);
+
+assert_eq!((first, after), (<span class="t-num">1</span>, <span class="t-num">4</span>));
+assert_eq!(after - first, <span class="t-num">3</span>);                <span class="t-com">// koliko ima četvorki</span>
+assert_eq!(&amp;nums[first..after], [<span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]);</pre>
+<p>U drugim jezicima se ta dva poziva zovu <i>lower bound</i> i <i>upper bound</i>.</p></div></section>
+<section><h3>Najbliža vrednost</h3><div><p>Ako se traži broj najbliži datom, a njega samog možda nema, kandidati su samo dva: poslednji koji je manji i prvi koji nije. Svi levo od prvog su još manji, a svi desno od drugog još veći, dakle dalji.</p>
+<div class="strip"><div class="step"><span>traži se 9</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>5</b></span><span class="c compare"><b>8</b></span><span class="c compare"><b>12</b></span><span class="c "><b>20</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> nearest(nums: &amp;[<span class="t-ty">i32</span>], wanted: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> at = nums.partition_point(|&amp;x| x &lt; wanted);
+    <span class="t-com">// Isečak od najviše dva suseda. Na ivici ima jedan, a u praznom nizu nijedan.</span>
+    <span class="t-kw">let</span> around = &amp;nums[at.saturating_sub(<span class="t-num">1</span>)..nums.len().min(at + <span class="t-num">1</span>)];
+    around.iter().copied().min_by_key(|x| x.abs_diff(wanted))
+}
+
+assert_eq!(nearest(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">12</span>, <span class="t-num">20</span>], <span class="t-num">9</span>), <span class="t-ty">Some</span>(<span class="t-num">8</span>));
+assert_eq!(nearest(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>], <span class="t-num">100</span>), <span class="t-ty">Some</span>(<span class="t-num">8</span>));
+assert_eq!(nearest(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>], -<span class="t-num">7</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>));
+assert_eq!(nearest(&amp;[], <span class="t-num">1</span>), <span class="t-ty">None</span>);</pre>
+<p>Upravo to radi <a href="../problems/leetcode_0016_three_sum_closest/index.html#binarna_pretraga">binarna pretraga u zadatku 16. 3Sum Closest</a>, za svaki par prva dva broja. Rastojanje se računa metodom <a href="abs-diff.html">abs_diff</a>.</p></div></section>
+<section><h3>Razlika od <code>binary_search</code></h3><div><div class="scroll"><table><thead><tr><th></th><th><code>binary_search(&amp;x)</code></th><th><code>partition_point(uslov)</code></th></tr></thead><tbody><tr><td>Pitanje</td><td>gde je x</td><td>gde uslov prestaje da važi</td></tr><tr><td>Rezultat</td><td><code>Ok(mesto)</code> ili <code>Err(mesto)</code></td><td>mesto</td></tr><tr><td>Kad ima jednakih</td><td>bilo koji od njih</td><td>uvek ista granica</td></tr><tr><td>Uslov po izboru</td><td>preko <code>binary_search_by</code></td><td>neposredno</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>];
+assert_eq!(nums.binary_search(&amp;<span class="t-num">3</span>), <span class="t-ty">Ok</span>(<span class="t-num">1</span>));
+assert_eq!(nums.binary_search(&amp;<span class="t-num">5</span>), <span class="t-ty">Err</span>(<span class="t-num">2</span>));    <span class="t-com">// nema ga; ovde bi stajao</span>
+assert_eq!(nums.partition_point(|&amp;x| x &lt; <span class="t-num">5</span>), <span class="t-num">2</span>);</pre>
+<p>Kad je bitno samo da li vrednost postoji, <code>binary_search</code> je prirodniji. Kad je bitna granica, <code>partition_point</code> je kraći i određeniji.</p></div></section>
+<section><h3>Rad na delu niza</h3><div><p>Metoda pripada <a href="isecak.html">isečku</a>, pa može da se pozove i na delu niza. Rezultat se tada broji <b>od početka isečka</b>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">9</span>, <span class="t-num">12</span>];
+<span class="t-kw">let</span> rest = &amp;nums[<span class="t-num">2</span>..];
+
+<span class="t-kw">let</span> at = rest.partition_point(|&amp;x| x &lt; <span class="t-num">9</span>);
+assert_eq!(at, <span class="t-num">1</span>);                <span class="t-com">// u isečku</span>
+assert_eq!(nums[<span class="t-num">2</span> + at], <span class="t-num">9</span>);      <span class="t-com">// u celom nizu</span></pre>
+<p>Zaboravljeno dodavanje početka je česta greška.</p>
+<p>Tako se rešava i <a href="../problems/leetcode_0034_first_last_position/index.html#dve_granice">Find First and Last Position</a>.</p></div></section>
+<section><h3>Cena</h3><div><p>Najviše oko log₂ n poziva uslova: za milion elemenata oko dvadeset. To se isplati kad se pretražuje više puta. Za jedno pitanje nad nesortiranim nizom jeftiniji je običan prolaz, jer samo sortiranje košta više od njega. A kad se granica od pitanja do pitanja pomera samo u jednom smeru, <a href="dva-pokazivaca.html">dva pokazivača</a> ne moraju uopšte da pretražuju.</p>
+<p>Kad je granica verovatno blizu, pretraga se prvo suzi skokovima koji se udvostručuju: <a href="../problems/leetcode_0026_remove_duplicates/index.html#skokovi">Remove Duplicates</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0016_three_sum_closest/index.html">16. 3Sum Closest</a>: Nađi zbir tri broja koji je najbliži zadatom cilju.</li><li><a href="../problems/leetcode_0026_remove_duplicates/index.html">26. Remove Duplicates from Sorted Array</a>: U sortiranom nizu ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0033_search_rotated/index.html">33. Search in Rotated Sorted Array</a>: Nađi mesto broja u rastućem nizu čiji je početak prebačen na kraj.</li><li><a href="../problems/leetcode_0034_first_last_position/index.html">34. Find First and Last Position of Element in Sorted Array</a>: Nađi prvo i poslednje mesto broja u sortiranom nizu sa ponavljanjima.</li><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0074_search_2d_matrix/index.html">74. Search a 2D Matrix</a>: Da li je broj u tabeli čiji redovi, nalepljeni jedan na drugi, čine uređen niz?</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0088_merge_sorted_array/index.html">88. Merge Sorted Array</a>: Spoji dva uređena niza u prvi, koji na kraju ima dovoljno praznih mesta</li><li><a href="../problems/leetcode_0138_copy_random_list/index.html">138. Copy List with Random Pointer</a>: Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0153_find_min_rotated/index.html">153. Find Minimum in Rotated Sorted Array</a>: Nađi najmanji broj u rastućem nizu različitih brojeva koji je zarotiran, u vremenu O(log n).</li><li><a href="../problems/leetcode_0154_find_min_rotated_2/index.html">154. Find Minimum in Rotated Sorted Array II</a>: Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html">209. Minimum Size Subarray Sum</a>: Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li><li><a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html">240. Search a 2D Matrix II</a>: Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="binary-search.html">binary_search</a><a class="tag" href="pretraga-bez-grananja.html">Branchless search</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="is-some-and-i-is-none-or.html">is_some_and and is_none_or</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="partition.html">partition</a><a class="tag" href="rotiran-niz.html">Rotated array</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":70,"of":117,"prev":{"name":"partition","href":"partition.html"},"next":{"name":"peekable","href":"peekable.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "any": [
+    {"n": 1, "greedy_visited": 72.6, "mirror": 24.8, "flip_one_bit": 25.8, "formula": 23.6},
+    {"n": 2, "greedy_visited": 77.3, "mirror": 28.8, "flip_one_bit": 27.2, "formula": 24.2},
+    {"n": 4, "greedy_visited": 203.1, "mirror": 43.4, "flip_one_bit": 35.2, "formula": 24.2},
+    {"n": 6, "greedy_visited": 408.8, "mirror": 97.1, "flip_one_bit": 76.8, "formula": 30.3},
+    {"n": 8, "greedy_visited": 1105.4, "mirror": 281.1, "flip_one_bit": 230.9, "formula": 60.6},
+    {"n": 10, "greedy_visited": 3036.6, "mirror": 965.8, "flip_one_bit": 884.3, "formula": 205.0},
+    {"n": 12, "greedy_visited": 10285.2, "mirror": 3425.5, "flip_one_bit": 3311.6, "formula": 601.8},
+    {"n": 14, "greedy_visited": 41293.1, "mirror": 13632.1, "flip_one_bit": 13588.0, "formula": 2236.5},
+    {"n": 16, "greedy_visited": 156616.1, "mirror": 55497.8, "flip_one_bit": 55607.3, "formula": 8727.4}
+  ]
+}

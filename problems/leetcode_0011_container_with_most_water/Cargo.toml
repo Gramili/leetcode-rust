@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0011_container_with_most_water"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

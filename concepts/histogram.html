@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histogram</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Histogram</h1><p>Red stubova iste širine, jedan do drugog. Zadaci sa njim pitaju šta staje unutar stubova ili između njih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je to</h3><div><p>Histogram je crtež niza brojeva: za svaki broj po jedan stub, svi širine 1, tesno jedan uz drugi. Visina stuba je broj. U statistici tako izgleda koliko se puta nešto pojavilo. U zadacima je važniji sam <b>oblik</b>, izlomljena površ iznad zajedničkog tla.</p>
+<div class="strip"><div class="step"><span>mesto </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>visina</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>U programu je to običan <code>Vec&lt;i32&gt;</code>. Posebna struktura ne postoji, i sva pitanja o obliku su pitanja o nizu.</p></div></section>
+<section><h3>Dva osnovna pitanja</h3><div><div class="scroll"><table><thead><tr><th>Pitanje</th><th>Šta ograničava</th><th>Šta se traži za svaki stub</th></tr></thead><tbody><tr><td>Šta staje <b>unutar</b> stubova?</td><td>najniži stub u opsegu</td><td>prvi <b>niži</b> levo i desno</td></tr><tr><td>Šta staje <b>između</b> stubova?</td><td>niža od dve ivice</td><td>najviši, ili prvi <b>viši</b> levo i desno</td></tr></tbody></table></div>
+<p>Prvo pitanje je <a href="../problems/leetcode_0084_largest_rectangle/index.html">Largest Rectangle in Histogram</a>, a drugo <a href="../problems/leetcode_0042_trapping_rain_water/index.html">Trapping Rain Water</a>. Crtež im je isti, i lako se pomešaju, ali im je uslov suprotan.</p></div></section>
+<section><h3>Pravougaonik unutar histograma</h3><div><p>Pravougaonik koji pokriva stubove od <code>from</code> do <code>to</code> ne može da bude viši od najnižeg među njima. Zato je</p>
+<pre><span class="t-com">/// Najveća površina koja pokriva baš stubove from..to.</span>
+<span class="t-kw">fn</span> area(heights: &amp;[<span class="t-ty">i32</span>], from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> lowest = heights[from..to].iter().min().unwrap();
+    lowest * (to - from) <span class="t-kw">as</span> <span class="t-ty">i32</span>
+}
+
+<span class="t-kw">let</span> h = [<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">2</span>];
+assert_eq!(area(&amp;h, <span class="t-num">2</span>, <span class="t-num">4</span>), <span class="t-num">8</span>); <span class="t-com">// 4 i 5: visina 4, širina 2</span>
+assert_eq!(area(&amp;h, <span class="t-num">2</span>, <span class="t-num">6</span>), <span class="t-num">12</span>); <span class="t-com">// 4 5 3 3: visina 3, širina 4</span>
+assert_eq!(area(&amp;h, <span class="t-num">0</span>, <span class="t-num">7</span>), <span class="t-num">7</span>); <span class="t-com">// svi: visina 1</span></pre>
+<p>Iz ovoga sledi zapažanje na kom stoje brza rešenja. Najbolji pravougaonik je visok <b>tačno</b> koliko neki od stubova koje pokriva. Da nije, mogao bi da bude viši. Kandidata zato nema n², koliko ima parova krajeva, nego samo n, po jedan za svaki stub kao najniži. Kako se za svaki nađe dokle sme da se širi, objašnjeno je na stranici <a href="najblizi-manji.html">Najbliži manji</a>.</p></div></section>
+<section><h3>Histogram sakriven u tabeli</h3><div><p>Histogram se često pojavi tamo gde ga zadatak ne pominje. Uzmi tabelu nula i jedinica, stani na jedan red i gledaj naviše. U svakoj koloni stoji nekoliko jedinica jedna na drugoj, do prve nule. To su stubovi, a red je tlo.</p>
+<div class="strip"><div class="step"><span>red 0        </span><div class="cells"><span class="c dim"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c dim"><b>0</b></span></div></div><div class="step"><span>red 1        </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>red 2 (tlo)  </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c dim"><b>0</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>visine       </span><div class="cells"><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c active"><b>0</b></span><span class="c active"><b>2</b></span></div></div></div>
+<p>Visine za sledeći red se ne računaju iz početka. Jedinica stub podigne za jedan, a nula ga sruši:</p>
+<pre><span class="t-kw">fn</span> next_row(heights: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], row: &amp;[<span class="t-ty">u8</span>]) {
+    <span class="t-kw">for</span> (height, &amp;cell) <span class="t-kw">in</span> heights.iter_mut().zip(row) {
+        *height = <span class="t-kw">if</span> cell == <span class="t-num">1</span> { *height + <span class="t-num">1</span> } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heights = vec![<span class="t-num">0</span>; <span class="t-num">4</span>];
+<span class="t-kw">for</span> row <span class="t-kw">in</span> [[<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>], [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>], [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]] {
+    next_row(&amp;<span class="t-kw">mut</span> heights, &amp;row);
+}
+assert_eq!(heights, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]);</pre>
+<p>Svaki pravougaonik od jedinica čije je dno u tom redu je pravougaonik u tom histogramu. Zato zadatak <a href="../problems/leetcode_0085_maximal_rectangle/index.html#histogrami">Maximal Rectangle</a> samo primeni rešenje zadatka 84 na svaki red. Teži zadatak se sveo na lakši, ponovljen nekoliko puta.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Stub visine 0.</b> To je rupa do tla. Pravougaonik ne može preko nje, a voda u njoj može da stoji.</li><li><b>Jednake visine.</b> Površ je ravna, pa više stubova daje isti najbolji pravougaonik. Pogrešno izabrano <code>&lt;</code> ili <code>&lt;=</code> tu odseče pola širine.</li><li><b>Krajevi.</b> Levo od prvog i desno od poslednjeg stuba nema ničega. Često je zgodno zamisliti tamo stub visine 0.</li><li><b>Opseg broja.</b> Površina je proizvod dužine i visine. Za 100.000 stubova visine 10.000 je milijarda, što u <code>i32</code> još staje. Za malo veće granice više ne bi.</li></ul></div></section>
+<section><h3>Kada pomisliti na histogram</h3><div><p>Kad zadatak ima uzastopne elemente i traži nešto što zavisi od <b>najmanjeg</b> u opsegu puta dužina opsega. Primeri su najveći pravougaonik, najduži period u kom je svaki dan bilo bar toliko posetilaca, ili najveći slobodan prostor na planu.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="najblizi-manji.html">Nearest smaller element</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":24,"of":50,"prev":{"name":"Hash table","href":"hes-tabela.html"},"next":{"name":"Interleaving","href":"preplitanje.html"}}]);</script>
+</body>
+</html>

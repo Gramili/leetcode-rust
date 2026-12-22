@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difference from minimum</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Difference from minimum</h1><p><b>Razlika od minimuma.</b> Umesto vrednosti se čuva njena razlika od tekućeg minimuma, a znak razlike nosi podatak koji bi inače trebalo pamtiti posebno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p><a href="stek.html">Stek</a> sa naredbom „najmanji na steku“ mora da pamti istoriju minimuma: kad <code>pop</code> skine baš najmanji element, odmah treba znati koji je bio najmanji pre njega. Najprostije je da svaki element nosi i najmanji od dna do sebe, kao <a href="prefiksni-maksimumi.html">prefiksni minimum</a>. To su dva broja po elementu.</p>
+<p>Razlika od minimuma čuva jedan broj po elementu i jednu promenljivu <code>min</code>, a ipak ne gubi ništa.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Za svaki element se čuva <code>d = vrednost − min</code>, gde je <code>min</code> najmanji <b>pre</b> tog elementa.</p>
+<ul><li>Ako je <code>d ≥ 0</code>, element nije nov minimum. Njegova vrednost je <code>min + d</code>, a <code>min</code> se ne menja.</li><li>Ako je <code>d &lt; 0</code>, element je manji od svih pre njega i postaje nov <code>min</code>. Njegova vrednost je sada sam <code>min</code>, a stari minimum je <code>min − d</code>.</li></ul>
+<div class="strip"><div class="step"><span>push 5, min = 5</span><div class="cells"><span class="c active"><b>0</b><small>d</small></span></div></div><div class="step"><span>push 8, min = 5</span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>3</b><small>d</small></span></div></div><div class="step"><span>push 2, min = 2</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c compare"><b>-3</b><small>d</small></span></div></div><div class="step"><span>pop, min = 2 − (−3) = 5</span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>3</b><small>vrh</small></span></div></div></div>
+<p>Znak razlike tako kaže da li je element menjao minimum, a njena veličina koliko, pa se pri <code>pop</code> stari minimum vraća računom.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">MinStack</span> {
+    diffs: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;,
+    min: <span class="t-ty">i64</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">MinStack</span> {
+    <span class="t-kw">fn</span> push(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, val: <span class="t-ty">i32</span>) {
+        <span class="t-kw">let</span> val = <span class="t-ty">i64</span>::from(val);
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.diffs.is_empty() {
+            <span class="t-kw">self</span>.min = val;
+            <span class="t-kw">self</span>.diffs.push(<span class="t-num">0</span>);
+            <span class="t-kw">return</span>;
+        }
+        <span class="t-kw">self</span>.diffs.push(val - <span class="t-kw">self</span>.min);
+        <span class="t-kw">self</span>.min = <span class="t-kw">self</span>.min.min(val);
+    }
+    <span class="t-kw">fn</span> pop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">let</span> diff = <span class="t-kw">self</span>.diffs.pop().unwrap();
+        <span class="t-kw">if</span> diff &lt; <span class="t-num">0</span> {
+            <span class="t-kw">self</span>.min -= diff;
+        }
+    }
+    <span class="t-kw">fn</span> top(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">i64</span> {
+        <span class="t-kw">let</span> diff = *<span class="t-kw">self</span>.diffs.last().unwrap();
+        <span class="t-kw">if</span> diff &lt; <span class="t-num">0</span> { <span class="t-kw">self</span>.min } <span class="t-kw">else</span> { <span class="t-kw">self</span>.min + diff }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> s = <span class="t-ty">MinStack</span> { diffs: <span class="t-ty">Vec</span>::new(), min: <span class="t-num">0</span> };
+<span class="t-kw">for</span> v <span class="t-kw">in</span> [<span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">2</span>] {
+    s.push(v);
+}
+assert_eq!((s.top(), s.min), (<span class="t-num">2</span>, <span class="t-num">2</span>));
+s.pop();
+assert_eq!((s.top(), s.min), (<span class="t-num">8</span>, <span class="t-num">5</span>));
+s.pop();
+assert_eq!((s.top(), s.min), (<span class="t-num">5</span>, <span class="t-num">5</span>));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Pravilo koje važi posle svake naredbe: <code>min</code> je najmanji na steku, a svaki zapis je vrednost elementa minus najmanji ispod njega. <code>push</code> upisuje baš to. Pri <code>pop</code>, negativna razlika znači da je skinuti element bio <code>min</code>, pa je najmanji ispod njega <code>vrednost − d = min − d</code>. Nenegativna razlika znači da element nije menjao minimum. Zapisi ispod vrha se nikad ne menjaju, a ni stek ispod njih, pa ostaju tačni.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prelivanje.</b> Razlika dva broja tipa <code>i32</code> ide od −(2³² − 1) do 2³² − 1 i ne staje u <code>i32</code>. Zato se zapisi čuvaju kao <code>i64</code> (vidi <a href="i64-from.html">i64::from</a>). U debug prevodu bi Rust prekinuo program, a u release prevodu bi se tiho prelio.</li><li><b>Jednak minimumu nije nov minimum.</b> Kad je vrednost jednaka trenutnom <code>min</code>, razlika je 0. Pri <code>pop</code> se minimum ne menja, i to je tačno, jer je isti broj i ispod. Poređenje pri <code>push</code> mora da bude strogo.</li><li><b>Prvi element</b> nema „minimum pre sebe“; upisuje se 0, a <code>min</code> postaje sama vrednost.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Ušteda memorije postoji samo kad razlika staje u isti tip kao vrednost. Za ceo opseg <code>i32</code> zapis mora da bude <code>i64</code>, pa je to 8 bajtova, isto koliko i par <code>(vrednost, minimum)</code> od dva <code>i32</code>. Tada ostaje samo pitanje brzine, a u <a href="../problems/leetcode_0155_min_stack/index.html#razlika">zadatku 155</a> su u konačnom merenju bili jednako brzi. Zato je tamo izabran par: kraći je i nema zamku sa prelivanjem.</p>
+<p>Isti trik ne radi za upite koji nisu jedan broj: drugi najmanji, k-ti najmanji ili najveći i najmanji zajedno traže uređenu strukturu ili više polja.</p></div></section>
+<section><h3>Gde se javlja još</h3><div><p>Ideja „čuvaj razliku, a podatak sakrij u znak“ javlja se i drugde: u <a href="oznaka-u-znaku.html">oznaci u znaku broja</a>, gde se viđen element označava promenom znaka, i u kodiranju razlika susednih vrednosti (delta kodiranje) kod sažimanja vremenskih serija.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":32,"of":145,"prev":{"name":"Depth-first search","href":"pretraga-u-dubinu.html"},"next":{"name":"Digit by digit","href":"cifra-po-cifra.html"}}]);</script>
+</body>
+</html>

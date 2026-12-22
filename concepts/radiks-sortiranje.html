@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix sort</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Radix sort</h1><p><b>Radiks sortiranje.</b> Celi brojevi se uređuju bez ijednog poređenja: razvrstaju se po najnižoj cifri, pa po sledećoj, do najviše. Za brojeve fiksne širine to je O(n).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Svako sortiranje koje samo <b>poredi</b> dva elementa mora u najgorem slučaju da napravi oko n log₂ n poređenja. To je dokazana donja granica: n elemenata ima n! mogućih rasporeda, a svako poređenje odbaci najviše polovinu.</p>
+<p>Celi brojevi nude više od poređenja: imaju cifre. Radiks sortiranje (engleski <i>radix sort</i>, od latinskog „koren, osnova“) koristi samo cifre, i zato ga ta granica ne obavezuje. Za brojeve od 32 bita je dovoljno četiri prolaza kroz niz, bez obzira na to koliko je niz dug.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Cifra je ovde jedan <b>bajt</b>, pa ih broj tipa <code>u32</code> ima četiri, a svaka ima 256 mogućih vrednosti. Postupak ide od najniže cifre:</p>
+<ol><li>Prebroji koliko brojeva ima koju vrednost tekuće cifre (to je <a href="prebrojavanje.html">prebrojavanje</a>).</li><li>Iz brojača izračunaj gde počinje svaka vrednost: posle svih sa manjom.</li><li>Prepiši brojeve u drugi niz, svaki na sledeće slobodno mesto svoje vrednosti, <b>redom kojim dolaze</b>.</li><li>Zameni uloge nizova i pređi na sledeću cifru.</li></ol>
+<p>Sa decimalnim ciframa, radi lakšeg čitanja:</p>
+<div class="strip"><div class="step"><span>ulaz</span><div class="cells"><span class="c "><b>170</b></span><span class="c "><b>45</b></span><span class="c "><b>75</b></span><span class="c "><b>90</b></span><span class="c "><b>2</b></span><span class="c "><b>24</b></span><span class="c "><b>802</b></span><span class="c "><b>66</b></span></div></div><div class="step"><span>po jedinicama</span><div class="cells"><span class="c found"><b>170</b></span><span class="c found"><b>90</b></span><span class="c "><b>2</b></span><span class="c "><b>802</b></span><span class="c "><b>24</b></span><span class="c "><b>45</b></span><span class="c "><b>75</b></span><span class="c "><b>66</b></span></div></div><div class="step"><span>po deseticama</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>802</b></span><span class="c "><b>24</b></span><span class="c "><b>45</b></span><span class="c "><b>66</b></span><span class="c "><b>170</b></span><span class="c "><b>75</b></span><span class="c "><b>90</b></span></div></div><div class="step"><span>po stotinama</span><div class="cells"><span class="c found"><b>2</b></span><span class="c "><b>24</b></span><span class="c "><b>45</b></span><span class="c "><b>66</b></span><span class="c "><b>75</b></span><span class="c "><b>90</b></span><span class="c "><b>170</b></span><span class="c found"><b>802</b></span></div></div></div></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Ključ je korak 3: brojevi sa istom cifrom ostaju u redu kojim su došli. Takvo uređivanje se zove <b>stabilno</b>. Posle prolaza po cifri k niz je uređen po ciframa 0..k: po cifri k zato što je to upravo urađeno, a među brojevima sa istom cifrom k po nižim ciframa zato što je taj red sačuvan iz prethodnih prolaza.</p>
+<p>Da prolaz nije stabilan, svaki bi kvario prethodni, i na kraju bi niz bio uređen samo po najvišoj cifri.</p>
+<pre><span class="t-kw">fn</span> radix_sort(keys: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> spare = vec![<span class="t-num">0</span>; keys.len()];
+    <span class="t-kw">for</span> shift <span class="t-kw">in</span> [<span class="t-num">0</span>, <span class="t-num">8</span>, <span class="t-num">16</span>, <span class="t-num">24</span>] {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> start = [0usize; <span class="t-num">257</span>];
+        <span class="t-kw">for</span> &amp;k <span class="t-kw">in</span> keys.iter() {
+            start[(k &gt;&gt; shift &amp; 0xFF) <span class="t-kw">as</span> <span class="t-ty">usize</span> + <span class="t-num">1</span>] += <span class="t-num">1</span>;
+        }
+        <span class="t-kw">for</span> b <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">256</span> {
+            start[b + <span class="t-num">1</span>] += start[b]; <span class="t-com">// gde počinje svaka vrednost bajta</span>
+        }
+        <span class="t-kw">for</span> &amp;k <span class="t-kw">in</span> keys.iter() {
+            <span class="t-kw">let</span> b = (k &gt;&gt; shift &amp; 0xFF) <span class="t-kw">as</span> <span class="t-ty">usize</span>;
+            spare[start[b]] = k;
+            start[b] += <span class="t-num">1</span>;
+        }
+        std::mem::swap(keys, &amp;<span class="t-kw">mut</span> spare);
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> v = vec![<span class="t-num">802</span>, <span class="t-num">2</span>, <span class="t-num">66</span>, <span class="t-num">4_000_000_000</span>, <span class="t-num">170</span>, <span class="t-num">24</span>, <span class="t-num">45</span>, <span class="t-num">75</span>, <span class="t-num">90</span>];
+radix_sort(&amp;<span class="t-kw">mut</span> v);
+assert_eq!(v, [<span class="t-num">2</span>, <span class="t-num">24</span>, <span class="t-num">45</span>, <span class="t-num">66</span>, <span class="t-num">75</span>, <span class="t-num">90</span>, <span class="t-num">170</span>, <span class="t-num">802</span>, <span class="t-num">4_000_000_000</span>]);</pre></div></section>
+<section><h3>Negativni brojevi</h3><div><p><code>-1i32 as u32</code> je <code>0xFFFF_FFFF</code>, najveći neoznačen broj, pa bi negativni završili posle pozitivnih. Popravka je jedan <code>^</code> koji okrene bit znaka: tada −1 postaje <code>0x7FFF_FFFF</code>, a 0 postaje <code>0x8000_0000</code>, i neoznačen poredak je isti kao označen.</p>
+<pre><span class="t-kw">let</span> flip = |x: <span class="t-ty">i32</span>| x <span class="t-kw">as</span> <span class="t-ty">u32</span> ^ <span class="t-num">1</span> &lt;&lt; <span class="t-num">31</span>;
+assert!(flip(-<span class="t-num">1</span>) &lt; flip(<span class="t-num">0</span>));
+assert!(flip(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>) &lt; flip(-<span class="t-num">1_000_000_000</span>));
+assert!(flip(<span class="t-num">5</span>) &lt; flip(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>));</pre></div></section>
+<section><h3>Kada pomaže, a kada ne</h3><div><ul><li><b>Pomaže</b> kod velikih nizova celih brojeva, ili ključeva koji se lako pretvore u cele (vreme, id, cena u parama). Prolazi čitaju niz redom, a to procesor radi najbrže. U zadatku <a href="../problems/leetcode_0128_longest_consecutive/index.html#bajtovi">Longest Consecutive Sequence</a> je zato brže i od heš skupa i od <code>sort_unstable</code>, za hiljadu brojeva i više. Kad je dovoljno da isti brojevi budu zajedno, a poredak nije važan, ne treba ni okretanje bita znaka: <a href="../problems/leetcode_0217_contains_duplicate/index.html#bajtovi">Contains Duplicate</a>.</li><li><b>Ne pomaže</b> za mali niz: samo brojači imaju 4 · 256 mesta. Ispod nekoliko stotina elemenata je obično sortiranje brže, pa se tada i uzima.</li><li><b>Ne radi</b> za ključeve bez fiksne širine i bez cifara: tekst proizvoljne dužine, brojevi u pokretnom zarezu bez posebne pripreme, poređenje po složenom pravilu.</li><li>Traži dodatni niz iste dužine, dakle O(n) memorije, dok <code>sort_unstable</code> radi na mestu.</li><li><b>Kad ne treba ceo poredak</b>, nego samo nešto o susedima, <a href="kante-po-vrednosti.html">kante po vrednosti</a> često stignu brže: u zadatku <a href="../problems/leetcode_0164_maximum_gap/index.html#po_bajtovima">Maximum Gap</a> radiks uređuje sve, a kante samo ono što može biti odgovor.</li></ul></div></section>
+<section><h3>Prečice</h3><div><ul><li><b>Preskakanje prolaza.</b> Ako svi brojevi imaju isti bajt na nekom mestu, prolaz ništa ne bi pomerio. Kod gustih vrednosti (recimo od 0 do 100.000) gornji bajt je isti za sve, pa se jedan prolaz uštedi.</li><li><b>Svi brojači odjednom.</b> Jedan prolaz kroz niz može da prebroji sva četiri bajta, umesto da svaki prolaz broji posebno.</li><li><b>Veća cifra.</b> Sa 11 bita ima tri prolaza umesto četiri, ali 2.048 brojača, koji ispadaju iz najbržeg keša. Vredi tek za vrlo velike nizove.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za n brojeva od w bajtova vreme je O(w · (n + 256)), što je za <code>u32</code> O(n). Memorija je O(n) za drugi niz i stalna za brojače.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0217_contains_duplicate/index.html">217. Contains Duplicate</a>: Da li se neka vrednost u nizu javlja bar dva puta.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":100,"of":145,"prev":{"name":"Quickselect","href":"izbor-k-tog-elementa.html"},"next":{"name":"Ranking","href":"rangiranje.html"}}]);</script>
+</body>
+</html>

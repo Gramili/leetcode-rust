@@ -1,0 +1,20 @@
+{
+  "packed": [
+    {"n": 1, "as_array": 71.2, "slow_fast": 57.9, "rotations": 79.9, "in_order": 56.8},
+    {"n": 3, "as_array": 157.2, "slow_fast": 145.2, "rotations": 169.8, "in_order": 141.9},
+    {"n": 10, "as_array": 533.0, "slow_fast": 568.8, "rotations": 571.6, "in_order": 573.6},
+    {"n": 100, "as_array": 6062.3, "slow_fast": 7771.5, "rotations": 6474.8, "in_order": 6715.4},
+    {"n": 1000, "as_array": 58622.6, "slow_fast": 83861.3, "rotations": 67899.0, "in_order": 67104.6},
+    {"n": 10000, "as_array": 603734.6, "slow_fast": 949818.7, "rotations": 711132.8, "in_order": 665214.5},
+    {"n": 20000, "as_array": 1229272.6, "slow_fast": 1968055.0, "rotations": 1415963.2, "in_order": 1318120.2}
+  ],
+  "scattered": [
+    {"n": 1, "as_array": 71.1, "slow_fast": 55.2, "rotations": 80.2, "in_order": 54.1},
+    {"n": 3, "as_array": 157.9, "slow_fast": 145.0, "rotations": 171.2, "in_order": 145.2},
+    {"n": 10, "as_array": 629.0, "slow_fast": 660.1, "rotations": 658.2, "in_order": 625.0},
+    {"n": 100, "as_array": 8463.5, "slow_fast": 10820.0, "rotations": 8847.8, "in_order": 9091.5},
+    {"n": 1000, "as_array": 79915.5, "slow_fast": 131888.9, "rotations": 90793.9, "in_order": 91563.3},
+    {"n": 10000, "as_array": 850101.7, "slow_fast": 1658632.8, "rotations": 927435.7, "in_order": 952903.2},
+    {"n": 20000, "as_array": 1693545.7, "slow_fast": 3227383.5, "rotations": 1923149.0, "in_order": 1876474.7}
+  ]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary representation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Binary representation</h1><p><b>Binarni zapis.</b> Zapis broja sa samo dve cifre, u kome svako mesto vredi dvaput više od prethodnog. Tako su brojevi zapisani u računaru.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>U decimalnom zapisu mesta vrede 1, 10, 100, 1000. U binarnom vrede 1, 2, 4, 8, a cifre su samo 0 i 1. Broj se čita tako što se saberu vrednosti mesta na kojima stoji jedinica:</p>
+<div class="strip"><div class="step"><span>mesto vredi</span><div class="cells"><span class="c "><b>16</b></span><span class="c "><b>8</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>cifra</span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>0</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>doprinos</span><div class="cells"><span class="c "><b>16</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Dakle, 10110 je 16 + 4 + 2 = 22. Jedna binarna cifra se zove <b>bit</b>. Računar ih koristi jer se dva stanja, ima napona i nema napona, razlikuju mnogo pouzdanije nego deset.</p>
+<p>Isti broj može da se napiše na više načina, a vrednost je ista:</p>
+<pre>assert_eq!(0b10110, <span class="t-num">22</span>);
+assert_eq!(0x16, <span class="t-num">22</span>); <span class="t-com">// heksadecimalno: 1 · 16 + 6</span></pre></div></section>
+<section><h3>Od binarnog ka broju</h3><div><p>Čita se sleva. Pre svake nove cifre se dosadašnja vrednost udvostruči, jer se sve što je već pročitano pomera za jedno mesto ulevo:</p>
+<pre><span class="t-kw">fn</span> parse_binary(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    text.bytes().fold(<span class="t-num">0</span>, |value, c| value * <span class="t-num">2</span> + <span class="t-ty">u32</span>::from(c - <span class="t-num">b'0'</span>))
+}
+
+<span class="t-com">// 1, 2, 5, 11, 22</span>
+assert_eq!(parse_binary(<span class="t-num">"10110"</span>), <span class="t-num">22</span>);</pre>
+<p>Ovo je isti postupak kao u desetičnom zapisu, samo sa 2 umesto 10. Vidi <a href="cifra-po-cifra.html">Cifra po cifra</a>.</p></div></section>
+<section><h3>Od broja ka binarnom</h3><div><p>U obrnutom smeru se deli sa 2. Ostatak je poslednja cifra, a količnik je broj bez nje. Cifre izlaze <b>od kraja</b>, pa se na kraju okrenu:</p>
+<pre><span class="t-kw">fn</span> to_binary(<span class="t-kw">mut</span> value: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> digits = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">loop</span> {
+        digits.push(<span class="t-kw">if</span> value % <span class="t-num">2</span> == <span class="t-num">1</span> { <span class="t-num">'1'</span> } <span class="t-kw">else</span> { <span class="t-num">'0'</span> });
+        value /= <span class="t-num">2</span>;
+        <span class="t-kw">if</span> value == <span class="t-num">0</span> {
+            <span class="t-kw">break</span>; <span class="t-com">// provera je na kraju, pa nula daje „0“, a ne prazan tekst</span>
+        }
+    }
+    digits.iter().rev().collect()
+}
+
+assert_eq!(to_binary(<span class="t-num">22</span>), <span class="t-num">"10110"</span>);
+assert_eq!(to_binary(<span class="t-num">0</span>), <span class="t-num">"0"</span>);</pre></div></section>
+<section><h3>Gotovi alati u Rustu</h3><div><pre>assert_eq!(<span class="t-ty">u32</span>::from_str_radix(<span class="t-num">"10110"</span>, <span class="t-num">2</span>), <span class="t-ty">Ok</span>(<span class="t-num">22</span>));
+assert_eq!(format!(<span class="t-num">"{:b}"</span>, <span class="t-num">22</span>), <span class="t-num">"10110"</span>);
+assert_eq!(format!(<span class="t-num">"{:08b}"</span>, <span class="t-num">22</span>), <span class="t-num">"00010110"</span>); <span class="t-com">// dopunjeno nulama do osam mesta</span></pre>
+<p>Oba rade samo za brojeve koji staju u ugrađeni tip. U <code>u64</code> staju 64 binarne cifre, a u <code>u128</code> ih staje 128. Za tekst od 10.000 cifara mora da se računa nad samim tekstom, i to traži zadatak <a href="../problems/leetcode_0067_add_binary/index.html">Add Binary</a>.</p></div></section>
+<section><h3>Sabiranje</h3><div><p>Pravilo je kao u školi, samo što prenos nastaje već kod dvojke:</p>
+<div class="strip"><div class="step"><span>prenos</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>prvi</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>drugi</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Zdesna: 0 + 1 = 1. Zatim 1 + 1 = 10, piše se 0 i prenosi 1. Zatim 1 + 0 + 1 = 10, opet isto. Na kraju ostane prenos: 110 + 011 = 1001, to jest 6 + 3 = 9.</p>
+<p>Sve moguće kolone staju u četiri reda:</p>
+<div class="scroll"><table><thead><tr><th>cifre i prenos zajedno</th><th>piše se</th><th>prenosi se</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>Za dve cifre bez prenosa, ono što se piše je XOR, a ono što se prenosi je AND:</p>
+<pre><span class="t-kw">for</span> (x, y) <span class="t-kw">in</span> [(<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">1</span>, <span class="t-num">1</span>)] {
+    assert_eq!(x ^ y, (x + y) % <span class="t-num">2</span>);
+    assert_eq!(x &amp; y, (x + y) / <span class="t-num">2</span>);
+}</pre>
+<p>Otud i sabiranje bez znaka plus: XOR da zbir bez prenosa, AND prenose, pa se prenosi pomere za jedno mesto i dodaju na isti način, dok ih ne nestane.</p>
+<pre><span class="t-kw">fn</span> add(<span class="t-kw">mut</span> sum: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> carry: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">while</span> carry != <span class="t-num">0</span> {
+        <span class="t-kw">let</span> next = (sum &amp; carry) &lt;&lt; <span class="t-num">1</span>;
+        sum ^= carry;
+        carry = next;
+    }
+    sum
+}
+
+assert_eq!(add(0b110, 0b011), 0b1001);</pre>
+<p>Korak po korak, nad ciframa u nizu: <a href="../problems/leetcode_0067_add_binary/index.html#xor_and">XOR i AND</a>.</p></div></section>
+<section><h3>Koliko cifara ima broj</h3><div><p>Broj n veći od nule ima ⌊log₂ n⌋ + 1 binarnih cifara. Najveći broj sa k cifara je 2ᵏ − 1, dakle same jedinice. Dodavanjem jedan dobija se 2ᵏ, jedinica i k nula, kao što je 999 + 1 = 1000.</p>
+<pre>assert_eq!(1000_u32.ilog2() + <span class="t-num">1</span>, <span class="t-num">10</span>);
+assert_eq!(0b1111 + <span class="t-num">1</span>, 0b10000);
+assert_eq!(<span class="t-ty">u8</span>::<span class="t-ty">MAX</span>, 0b1111_1111);</pre>
+<p>Zapis je oko 3,3 puta duži od decimalnog. Broj od milijardu, deset decimalnih cifara, ima 30 binarnih.</p></div></section>
+<section><h3>Parnost i deljenje sa dva</h3><div><ul><li>Poslednja cifra kaže da li je broj paran: 0 je paran, 1 je neparan.</li><li>Brisanje poslednje cifre je deljenje sa 2, a dopisivanje nule je množenje sa 2. U kodu su to <a href="pomeranje-bitova.html">pomeranja bitova</a> <code>&gt;&gt; 1</code> i <code>&lt;&lt; 1</code>.</li></ul>
+<pre>assert_eq!(0b10110 &amp; <span class="t-num">1</span>, <span class="t-num">0</span>);
+assert_eq!(0b10110 &gt;&gt; <span class="t-num">1</span>, 0b1011);
+assert_eq!(0b10110 &lt;&lt; <span class="t-num">1</span>, 0b101100);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tekst nije broj.</b> Tekst <code>&quot;10110&quot;</code> je pet bajtova sa kodovima 49 i 48. Broj 22 je jedan bajt. Operacije nad bitovima rade nad brojem, a ne nad tekstom.</li><li><b>Smer.</b> Prva cifra teksta je najviša, a bit sa rednim brojem 0 je najniži. Pri prelasku iz jednog u drugo redosled se obrće.</li><li><b>Vodeće nule.</b> Zbir ili razlika mogu da ih imaju. Pri brisanju mora da ostane bar jedna cifra.</li><li><b>Negativni brojevi.</b> Minus se u računaru ne čuva kao posebna cifra. Za <code>i8</code> se −1 zapisuje kao osam jedinica:</li></ul>
+<pre>assert_eq!(format!(<span class="t-num">"{:b}"</span>, -1_i8), <span class="t-num">"11111111"</span>);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html">222. Count Complete Tree Nodes</a>: Broj čvorova potpunog binarnog stabla, bez obilaska svih: u svakom čvoru je bar jedna strana puna.</li><li><a href="../problems/leetcode_0231_power_of_two/index.html">231. Power of Two</a>: Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="grejov-kod.html">Gray code</a><a class="tag" href="matematika.html">Math</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/tehnike.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":4,"of":50,"prev":{"name":"Bijective numeration","href":"bijektivni-brojni-sistem.html"},"next":{"name":"Binary search","href":"binarna-pretraga.html"}},{"label":"Tehnike","href":"tehnike.html","at":9,"of":145,"prev":{"name":"Bidirectional BFS","href":"dvosmerna-pretraga-u-sirinu.html"},"next":{"name":"Binary search","href":"binarna-pretraga.html"}},{"label":"Strukture podataka","href":"strukture.html","at":4,"of":21,"prev":{"name":"BinaryHeap","href":"binaryheap.html"},"next":{"name":"Binary search tree","href":"binarno-stablo-pretrage.html"}}]);</script>
+</body>
+</html>

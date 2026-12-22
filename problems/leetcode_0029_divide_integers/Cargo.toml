@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0029_divide_integers"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

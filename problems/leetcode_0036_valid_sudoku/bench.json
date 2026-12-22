@@ -1,0 +1,18 @@
+{
+  "valid": [
+    {"n": 10, "by_definition": 729.1, "hash_set": 3794.8, "seen_tables": 275.2, "bitmask": 274.2},
+    {"n": 20, "by_definition": 1155.6, "hash_set": 7182.5, "seen_tables": 361.1, "bitmask": 358.5},
+    {"n": 30, "by_definition": 1559.6, "hash_set": 8358.6, "seen_tables": 456.2, "bitmask": 455.1},
+    {"n": 40, "by_definition": 1873.9, "hash_set": 13843.0, "seen_tables": 529.0, "bitmask": 536.8},
+    {"n": 60, "by_definition": 2246.2, "hash_set": 15925.2, "seen_tables": 468.2, "bitmask": 484.2},
+    {"n": 80, "by_definition": 2584.5, "hash_set": 26822.4, "seen_tables": 390.4, "bitmask": 365.7}
+  ],
+  "broken": [
+    {"n": 10, "by_definition": 343.3, "hash_set": 1919.8, "seen_tables": 213.9, "bitmask": 218.7},
+    {"n": 20, "by_definition": 519.1, "hash_set": 3463.5, "seen_tables": 260.6, "bitmask": 268.0},
+    {"n": 30, "by_definition": 621.2, "hash_set": 5148.6, "seen_tables": 310.5, "bitmask": 320.8},
+    {"n": 40, "by_definition": 730.7, "hash_set": 6548.0, "seen_tables": 335.4, "bitmask": 348.6},
+    {"n": 60, "by_definition": 709.7, "hash_set": 8415.6, "seen_tables": 285.9, "bitmask": 300.3},
+    {"n": 80, "by_definition": 891.3, "hash_set": 11705.9, "seen_tables": 263.5, "bitmask": 253.0}
+  ]
+}

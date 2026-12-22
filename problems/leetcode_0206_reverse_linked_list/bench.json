@@ -1,0 +1,20 @@
+{
+  "in_order": [
+    {"n": 10, "values_in_array": 146.9, "recursive": 50.0, "iterative": 26.6},
+    {"n": 30, "values_in_array": 268.1, "recursive": 172.5, "iterative": 84.8},
+    {"n": 100, "values_in_array": 853.0, "recursive": 582.3, "iterative": 310.4},
+    {"n": 300, "values_in_array": 2052.7, "recursive": 1768.6, "iterative": 934.7},
+    {"n": 1000, "values_in_array": 6159.0, "recursive": 7691.1, "iterative": 3197.5},
+    {"n": 3000, "values_in_array": 17991.5, "recursive": 26905.2, "iterative": 9460.4},
+    {"n": 5000, "values_in_array": 29931.2, "recursive": 49734.7, "iterative": 16314.8}
+  ],
+  "scattered": [
+    {"n": 10, "values_in_array": 150.1, "recursive": 53.7, "iterative": 30.0},
+    {"n": 30, "values_in_array": 369.5, "recursive": 203.3, "iterative": 124.3},
+    {"n": 100, "values_in_array": 1034.7, "recursive": 761.8, "iterative": 524.3},
+    {"n": 300, "values_in_array": 2913.9, "recursive": 2419.7, "iterative": 1674.8},
+    {"n": 1000, "values_in_array": 9893.8, "recursive": 10095.2, "iterative": 5789.9},
+    {"n": 3000, "values_in_array": 38148.3, "recursive": 34735.4, "iterative": 20180.9},
+    {"n": 5000, "values_in_array": 74950.0, "recursive": 71259.5, "iterative": 47141.8}
+  ]
+}

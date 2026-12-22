@@ -1,0 +1,14 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "both": "// Rezultat može da gleda u x ili u y, pa oba nose istu oznaku.\nfn longer<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() >= y.len() { x } else { y }\n}\n\npub fn run(text: &str) -> String {\n    let a = String::from(text);\n    let b = String::from(\"jutro\");\n    let best = longer(&a, &b);\n    format!(\"{best}!\")\n}\n",
+  "elided": "// Jedan ulaz sa pogledom, pa prevodilac oznaku dopiše sam.\nfn first_word(x: &str) -> &str {\n    x.split(' ').next().unwrap_or(x)\n}\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let first = first_word(&s);\n    let n = s.len();\n    format!(\"{first} {n}\")\n}\n",
+  "holder": "// Struktura sa pogledom mora da kaže koliko on važi.\nstruct Parser<'a> {\n    text: &'a str,\n}\n\nimpl<'a> Parser<'a> {\n    /// Skine prvu reč sa početka. Reč je deo teksta, a ne parsera.\n    fn word(&mut self) -> &'a str {\n        let parts = self.text.split_once(' ');\n        let (word, rest) = parts.unwrap_or((self.text, \"\"));\n        self.text = rest;\n        word\n    }\n}\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let mut parser = Parser { text: &s };\n    let first = parser.word();\n    let second = parser.word();\n    format!(\"{first}|{second}\")\n}\n",
+  "separate": "// Od y se koristi samo dužina, pa rezultat ne zavisi od njega.\nfn cut<'a, 'b>(x: &'a str, y: &'b str) -> &'a str {\n    &x[..x.len().min(y.len())]\n}\n\npub fn run(text: &str) -> String {\n    let a = String::from(text);\n    let part;\n    {\n        let b = String::from(\"dan\");\n        part = cut(&a, &b);\n    } // b nestaje ovde\n    format!(\"{part}!\")\n}\n",
+  "missing": "// Dva ulaza, a nigde ne piše od kog zavisi rezultat.\nfn longer(x: &str, y: &str) -> &str {\n    if x.len() >= y.len() { x } else { y }\n}\n\npub fn run(text: &str) -> String {\n    let a = String::from(text);\n    let b = String::from(\"jutro\");\n    let best = longer(&a, &b);\n    format!(\"{best}!\")\n}\n",
+  "too_short": "fn longer<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() >= y.len() { x } else { y }\n}\n\npub fn run(text: &str) -> String {\n    let a = String::from(text);\n    let part;\n    {\n        let b = String::from(\"jutro\");\n        part = longer(&a, &b);\n    } // b nestaje ovde\n    format!(\"{part}!\")\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"dobar dan\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

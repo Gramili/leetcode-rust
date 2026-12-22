@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunked reading</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Chunked reading</h1><p><b>Čitanje u delovima.</b> Izvor daje podatke u komadima svoje veličine, a program iz njih sastavlja tačno onoliko koliko mu treba, i čuva ostatak za sledeći put.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Gotovo nijedan izvor podataka ne daje tačno onoliko koliko program traži. Disk čita blokove, mreža donosi pakete, API vraća stranice od po sto zapisa, a dekompresor izbacuje komad po komad. Program, s druge strane, hoće „sledeća 4 bajta dužine“, „ceo red“ ili „sledećih n znakova“.</p>
+<p>Između ta dva sveta stoji sloj koji komade izvora pretvara u komade koje program traži. Mora da zna tri stvari:</p>
+<ul><li><b>koliko još fali</b> do traženog,</li><li><b>da li je izvor gotov</b> (kratak ili prazan komad),</li><li><b>šta je ostalo</b> od poslednjeg komada, kad je on bio veći od onoga što je trebalo.</li></ul>
+<p>Zadaci <a href="../problems/leetcode_0157_read_n_chars_read4/index.html#direktno">Read N Characters Given Read4</a> i <a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html#direktno">njegov nastavak sa više poziva</a> su baš to, sa izvorom koji uvek daje po 4 znaka.</p></div></section>
+<section><h3>Kako izgleda na delu</h3><div><p>Izvor daje po 4 znaka, a traže se prvo 3, pa 6:</p>
+<div class="strip"><div class="step"><span>fajl</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c "><b>c</b></span><span class="c "><b>d</b></span><span class="c "><b>e</b></span><span class="c "><b>f</b></span><span class="c "><b>g</b></span><span class="c "><b>h</b></span><span class="c "><b>i</b></span><span class="c "><b>j</b></span></div></div><div class="step"><span>prvi read4</span><div class="cells"><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span><span class="c active"><b>c</b></span><span class="c compare"><b>d</b></span></div></div><div class="step"><span>posle prvog poziva</span><div class="cells"><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c found"><b>c</b></span><span class="word">→</span><span class="c "><b>d</b><small>ostatak</small></span></div></div><div class="step"><span>drugi poziv</span><div class="cells"><span class="c found"><b>d</b></span><span class="c active"><b>e</b></span><span class="c active"><b>f</b></span><span class="c active"><b>g</b></span><span class="c active"><b>h</b></span><span class="c found"><b>i</b></span></div></div></div>
+<p>Prvi poziv dobije četiri znaka, a uzme tri. <code>d</code> je već izašao iz izvora i ne može da se vrati, pa mora da sačeka u baferu. Drugi poziv prvo uzima njega, pa tek onda traži nove komade.</p></div></section>
+<section><h3>Tri pravila</h3><div><pre><span class="t-com">// Izvor koji uvek daje najviše 4 bajta, kao read4.</span>
+<span class="t-kw">fn</span> read4(file: &amp;[<span class="t-ty">u8</span>], pos: &amp;<span class="t-kw">mut</span> <span class="t-ty">usize</span>, buf4: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u8</span>; <span class="t-num">4</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> got = (file.len() - *pos).min(<span class="t-num">4</span>);
+    buf4[..got].copy_from_slice(&amp;file[*pos..*pos + got]);
+    *pos += got;
+    got
+}
+
+<span class="t-com">// Sastavi tačno n bajtova (ili manje, ako izvor presuši).</span>
+<span class="t-kw">fn</span> read(file: &amp;[<span class="t-ty">u8</span>], pos: &amp;<span class="t-kw">mut</span> <span class="t-ty">usize</span>, buf: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u8</span>], n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> buf4 = [0u8; <span class="t-num">4</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> total &lt; n {
+        <span class="t-kw">let</span> got = read4(file, pos, &amp;<span class="t-kw">mut</span> buf4);
+        <span class="t-kw">let</span> take = got.min(n - total); <span class="t-com">// 1. ne više nego što fali</span>
+        buf[total..total + take].copy_from_slice(&amp;buf4[..take]);
+        total += take;
+        <span class="t-kw">if</span> got &lt; <span class="t-num">4</span> {
+            <span class="t-kw">break</span>; <span class="t-com">// 2. kratak komad je kraj izvora</span>
+        }
+    }
+    total
+}
+
+<span class="t-kw">let</span> file = b<span class="t-num">"abcdefghij"</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> pos = <span class="t-num">0</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> buf = [0u8; <span class="t-num">8</span>];
+assert_eq!(read(file, &amp;<span class="t-kw">mut</span> pos, &amp;<span class="t-kw">mut</span> buf, <span class="t-num">7</span>), <span class="t-num">7</span>);
+assert_eq!(&amp;buf[..<span class="t-num">7</span>], b<span class="t-num">"abcdefg"</span>);
+<span class="t-com">// 3. ovde se ostatak izgubio: izvor je već dao i `h`.</span>
+assert_eq!(pos, <span class="t-num">8</span>);</pre>
+<p>Treće pravilo, čuvanje ostatka, ovde namerno fali. Za jedan poziv nije ni potrebno, ali drugi poziv bi počeo od <code>i</code> i preskočio <code>h</code>. U zadatku 158 bafer zato prelazi iz lokalne promenljive u strukturu, da preživi između poziva.</p></div></section>
+<section><h3>U standardnoj biblioteci</h3><div><p>Rust za ovo ima osobinu <code>std::io::Read</code>. Njen <code>read</code> vraća koliko je bajtova upisao, i to <b>sme</b> da bude manje od traženog, čak i kad izvor nije gotov. Nula znači kraj.</p>
+<pre><span class="t-kw">use</span> std::io::<span class="t-ty">Read</span>;
+
+<span class="t-com">// Izvor koji, kao read4, nikad ne da više od 4 bajta odjednom.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Four</span>&lt;'a&gt;(&amp;'a [<span class="t-ty">u8</span>]);
+
+<span class="t-kw">impl</span> <span class="t-ty">Read</span> <span class="t-kw">for</span> <span class="t-ty">Four</span>&lt;'_&gt; {
+    <span class="t-kw">fn</span> read(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, buf: &amp;<span class="t-kw">mut</span> [<span class="t-ty">u8</span>]) -&gt; std::io::<span class="t-ty">Result</span>&lt;<span class="t-ty">usize</span>&gt; {
+        <span class="t-kw">let</span> got = buf.len().min(<span class="t-num">4</span>).min(<span class="t-kw">self</span>.<span class="t-num">0</span>.len());
+        buf[..got].copy_from_slice(&amp;<span class="t-kw">self</span>.<span class="t-num">0</span>[..got]);
+        <span class="t-kw">self</span>.<span class="t-num">0</span> = &amp;<span class="t-kw">self</span>.<span class="t-num">0</span>[got..];
+        <span class="t-ty">Ok</span>(got)
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> src = <span class="t-ty">Four</span>(b<span class="t-num">"abcdefghij"</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> buf = [0u8; <span class="t-num">7</span>];
+<span class="t-com">// Jedan read daje samo 4, iako je traženo 7.</span>
+assert_eq!(src.read(&amp;<span class="t-kw">mut</span> buf).unwrap(), <span class="t-num">4</span>);
+
+<span class="t-com">// read_exact ponavlja read dok ne skupi sve.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> src = <span class="t-ty">Four</span>(b<span class="t-num">"abcdefghij"</span>);
+src.read_exact(&amp;<span class="t-kw">mut</span> buf).unwrap();
+assert_eq!(&amp;buf, b<span class="t-num">"abcdefg"</span>);</pre>
+<p><code>read_exact</code> je prvo i drugo pravilo zajedno. Kad izvor presuši pre vremena, vraća grešku <code>UnexpectedEof</code>, a ne kraći rezultat.</p>
+<p>Treće pravilo radi <code>BufReader</code>: drži svoj bafer, puni ga velikim komadima, i daje iz njega koliko se traži. Ostatak čeka sledeći poziv.</p>
+<pre><span class="t-kw">use</span> std::io::{<span class="t-ty">BufRead</span>, <span class="t-ty">BufReader</span>, <span class="t-ty">Read</span>};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> reader = <span class="t-ty">BufReader</span>::new(&amp;b<span class="t-num">"prvi red\ndrugi red\n"</span>[..]);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> line = <span class="t-ty">String</span>::new();
+reader.read_line(&amp;<span class="t-kw">mut</span> line).unwrap();
+assert_eq!(line, <span class="t-num">"prvi red\n"</span>);
+<span class="t-com">// Ostatak prvog komada nije izgubljen.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rest = <span class="t-ty">String</span>::new();
+reader.read_to_string(&amp;<span class="t-kw">mut</span> rest).unwrap();
+assert_eq!(rest, <span class="t-num">"drugi red\n"</span>);</pre></div></section>
+<section><h3>Kada pomaže</h3><div><ul><li><b>Protokol sa dužinom na početku</b>: pročitaj tačno 4 bajta dužine, pa tačno toliko bajtova poruke. To je <code>read_exact</code> dvaput.</li><li><b>Mnogo malih čitanja</b> (bajt po bajt, red po red) iz fajla ili mreže. Svako sistemsko čitanje je skupo, pa <code>BufReader</code> uzme veliki komad jednom, a mala čitanja služi iz memorije.</li><li><b>Stranice API-ja</b>: ista ideja, samo je komad stranica zapisa, a „ostatak“ su zapisi sa stranice koji još nisu predati.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ceo izvor staje u memoriju i svakako treba ceo.</b> <code>std::fs::read</code> ili <code>read_to_end</code> su jednostavniji; sve iz ovog odeljka je tada suvišno.</li><li><b>Čitanje već ide velikim komadima</b> u odredište koje ima mesta. Bafer između tada samo dodaje jedno kopiranje, kao u drugom rešenju <a href="../problems/leetcode_0157_read_n_chars_read4/index.html#bafer">zadatka 157</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Pretpostavka da <code>read</code> napuni ceo bafer.</b> Na fajlu to često i bude tako, pa greška prođe testove, a na mreži ili cevi ne bude.</li><li><b>Izgubljen ostatak.</b> Ono što je izvor dao, a poziv nije predao, mora negde da ostane. Lokalna promenljiva nestaje sa krajem funkcije.</li><li><b>Pisanje preko granice.</b> Izvor uvek sme da da pun komad; ako odredište nema toliko mesta, komad ide prvo u bafer.</li><li><b>Kraj izvora.</b> Kratak komad (ili nula) se mora proveriti, inače petlja čeka zauvek ili poziva izvor uzalud.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za n traženih bajtova i komade veličine k: najviše ⌈n/k⌉ + 1 poziva izvora i O(n) kopiranja. Bafer zauzima k bajtova, nezavisno od n i od veličine izvora.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0157_read_n_chars_read4/index.html">157. Read N Characters Given Read4</a>: Od komada po 4 znaka sastavi tačno n znakova fajla. Premium zadatak.</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="copy-from-slice.html">copy_from_slice</a><a class="tag" href="extend.html">extend</a><a class="tag" href="impl-i-metode.html">impl and methods</a><a class="tag" href="impl-fn.html">impl Fn</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":11,"of":50,"prev":{"name":"Catalan numbers","href":"katalanovi-brojevi.html"},"next":{"name":"Combinations","href":"kombinacije.html"}}]);</script>
+</body>
+</html>

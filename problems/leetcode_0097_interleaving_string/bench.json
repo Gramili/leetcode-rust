@@ -1,0 +1,26 @@
+{
+  "many": [
+    {"n": 2, "brute_force": 97.3, "memo": 210.8, "one_row": 125.6, "bit_diagonals": 124.6},
+    {"n": 5, "brute_force": 150.2, "memo": 365.1, "one_row": 197.6, "bit_diagonals": 180.8},
+    {"n": 10, "brute_force": 251.2, "memo": 669.6, "one_row": 322.9, "bit_diagonals": 237.1},
+    {"n": 20, "brute_force": null, "memo": 1217.1, "one_row": 833.5, "bit_diagonals": 374.1},
+    {"n": 50, "brute_force": null, "memo": 4034.3, "one_row": 4633.5, "bit_diagonals": 769.9},
+    {"n": 100, "brute_force": null, "memo": 7897.5, "one_row": 17546.9, "bit_diagonals": 1496.3}
+  ],
+  "distinct": [
+    {"n": 2, "brute_force": 106.6, "memo": 213.2, "one_row": 129.8, "bit_diagonals": 126.1},
+    {"n": 5, "brute_force": 148.3, "memo": 330.6, "one_row": 182.9, "bit_diagonals": 168.1},
+    {"n": 10, "brute_force": 239.5, "memo": 672.1, "one_row": 340.1, "bit_diagonals": 268.5},
+    {"n": 20, "brute_force": 382.7, "memo": 1190.6, "one_row": 833.0, "bit_diagonals": 381.6},
+    {"n": 50, "brute_force": 798.1, "memo": 4055.3, "one_row": 4662.6, "bit_diagonals": 788.5},
+    {"n": 100, "brute_force": 1567.1, "memo": 8386.8, "one_row": 17616.0, "bit_diagonals": 1494.9}
+  ],
+  "dead_end": [
+    {"n": 2, "brute_force": 120.1, "memo": 235.7, "one_row": 129.9, "bit_diagonals": 124.0},
+    {"n": 5, "brute_force": 2153.9, "memo": 555.4, "one_row": 172.0, "bit_diagonals": 166.9},
+    {"n": 10, "brute_force": 1649759.4, "memo": 1610.9, "one_row": 314.1, "bit_diagonals": 237.6},
+    {"n": 20, "brute_force": null, "memo": 5592.5, "one_row": 835.3, "bit_diagonals": 373.4},
+    {"n": 50, "brute_force": null, "memo": 31867.9, "one_row": 4651.3, "bit_diagonals": 769.8},
+    {"n": 100, "brute_force": null, "memo": 119854.7, "one_row": 17587.0, "bit_diagonals": 1519.4}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "mixed": [
+    {"n": 1, "greedy_prefix": 30.9, "map_lookahead": 225.1, "from_the_right": 23.5},
+    {"n": 2, "greedy_prefix": 41.4, "map_lookahead": 255.7, "from_the_right": 25.2},
+    {"n": 3, "greedy_prefix": 45.3, "map_lookahead": 291.9, "from_the_right": 28.7},
+    {"n": 4, "greedy_prefix": 55.4, "map_lookahead": 318.7, "from_the_right": 30.9},
+    {"n": 5, "greedy_prefix": 53.6, "map_lookahead": 345.5, "from_the_right": 31.2},
+    {"n": 6, "greedy_prefix": 62.9, "map_lookahead": 378.7, "from_the_right": 34.0},
+    {"n": 7, "greedy_prefix": 58.8, "map_lookahead": 412.9, "from_the_right": 32.5},
+    {"n": 8, "greedy_prefix": 62.4, "map_lookahead": 440.9, "from_the_right": 34.3},
+    {"n": 9, "greedy_prefix": 62.6, "map_lookahead": 463.8, "from_the_right": 36.3},
+    {"n": 10, "greedy_prefix": 61.1, "map_lookahead": 502.5, "from_the_right": 38.1},
+    {"n": 11, "greedy_prefix": 59.6, "map_lookahead": 545.7, "from_the_right": 39.7},
+    {"n": 12, "greedy_prefix": 56.6, "map_lookahead": 574.4, "from_the_right": 40.4},
+    {"n": 13, "greedy_prefix": 53.4, "map_lookahead": 603.8, "from_the_right": 41.9}
+  ],
+  "same": [
+    {"n": 1, "greedy_prefix": 26.1, "map_lookahead": 224.4, "from_the_right": 24.7},
+    {"n": 2, "greedy_prefix": 28.3, "map_lookahead": 255.3, "from_the_right": 26.1},
+    {"n": 3, "greedy_prefix": 31.6, "map_lookahead": 284.8, "from_the_right": 28.0},
+    {"n": 4, "greedy_prefix": 32.8, "map_lookahead": 315.6, "from_the_right": 29.8},
+    {"n": 5, "greedy_prefix": 33.9, "map_lookahead": 344.6, "from_the_right": 31.5},
+    {"n": 6, "greedy_prefix": 28.1, "map_lookahead": 372.5, "from_the_right": 31.9},
+    {"n": 7, "greedy_prefix": 35.9, "map_lookahead": 405.4, "from_the_right": 32.5},
+    {"n": 8, "greedy_prefix": 32.7, "map_lookahead": 435.0, "from_the_right": 35.2},
+    {"n": 9, "greedy_prefix": 31.8, "map_lookahead": 465.0, "from_the_right": 35.4},
+    {"n": 10, "greedy_prefix": 34.3, "map_lookahead": 491.8, "from_the_right": 36.5},
+    {"n": 11, "greedy_prefix": 36.5, "map_lookahead": 522.7, "from_the_right": 39.5},
+    {"n": 12, "greedy_prefix": 37.1, "map_lookahead": 552.7, "from_the_right": 40.5},
+    {"n": 13, "greedy_prefix": 40.2, "map_lookahead": 582.7, "from_the_right": 41.9}
+  ]
+}

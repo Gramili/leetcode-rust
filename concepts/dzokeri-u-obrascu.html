@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildcard matching</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Wildcard matching</h1><p><b>Džokeri u obrascu.</b> Znakovi koji zamenjuju druge znakove, i zašto posle neuspeha treba popraviti samo poslednju zvezdicu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je džoker</h3><div><p>Džoker je znak u obrascu koji ne stoji za sebe, nego umesto drugih. U imenima fajlova se koriste dva:</p>
+<div class="scroll"><table><thead><tr><th>Znak</th><th>Zamenjuje</th></tr></thead><tbody><tr><td><code>?</code></td><td>tačno jedno slovo, bilo koje</td></tr><tr><td><code>*</code></td><td>bilo koji niz slova, i prazan</td></tr></tbody></table></div>
+<p>Obrazac <code>*.txt</code> opisuje sve što se završava sa <code>.txt</code>, a <code>slika?.png</code> opisuje <code>slika1.png</code>, ali ne i <code>slika10.png</code>. Traži se uvek da obrazac opiše <b>ceo</b> tekst, a ne samo neki njegov deo.</p></div></section>
+<section><h3>Nije isto što i regularni izraz</h3><div><p>U regularnim izrazima zvezdica menja znak ispred sebe, i sama ne znači ništa:</p>
+<div class="scroll"><table><thead><tr><th>Značenje</th><th>Džokeri</th><th>Regularni izraz</th></tr></thead><tbody><tr><td>jedno bilo koje slovo</td><td><code>?</code></td><td><code>.</code></td></tr><tr><td>bilo koji niz slova</td><td><code>*</code></td><td><code>.*</code></td></tr><tr><td>nula ili više slova a</td><td>ne može</td><td><code>a*</code></td></tr></tbody></table></div>
+<p>Regularni izrazi umeju više, ali su zato i teži za obradu. Razlika se vidi kad se uporede zadaci <a href="../problems/leetcode_0010_regular_expression/index.html">10</a> i <a href="../problems/leetcode_0044_wildcard_matching/index.html">44</a>.</p></div></section>
+<section><h3>Obrazac je niz komada</h3><div><p>Zvezdice ne traže ništa od teksta. One samo razdvajaju delove koji traže:</p>
+<div class="strip"><div class="step"><span>obrazac</span><div class="cells"><span class="c compare"><b>a</b></span><span class="c dim"><b>*</b></span><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c dim"><b>*</b></span><span class="c active"><b>c</b></span></div></div></div>
+<p>Čita se ovako: počni sa <code>a</code>, zatim negde dalje neka bude <code>aab</code>, i završi sa <code>c</code>. Prvi komad ima stalno mesto, na početku, a poslednji na kraju. Ostali se traže redom.</p>
+<pre><span class="t-com">/// Komadi bez upitnika, pa je dovoljan obični `find`.</span>
+<span class="t-kw">fn</span> matches(text: &amp;<span class="t-ty">str</span>, pattern: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>((head, rest)) = pattern.split_once(<span class="t-num">'*'</span>) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> text == pattern;
+    };
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> text) = text.strip_prefix(head) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    };
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> pieces: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = rest.split(<span class="t-num">'*'</span>).collect();
+    <span class="t-kw">let</span> tail = pieces.pop().unwrap_or(<span class="t-num">""</span>);
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(front) = text.strip_suffix(tail) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    };
+    text = front;
+    <span class="t-kw">for</span> piece <span class="t-kw">in</span> pieces {
+        <span class="t-kw">match</span> text.find(piece) {
+            <span class="t-ty">Some</span>(at) =&gt; text = &amp;text[at + piece.len()..],
+            <span class="t-ty">None</span> =&gt; <span class="t-kw">return</span> <span class="t-kw">false</span>,
+        }
+    }
+    <span class="t-kw">true</span>
+}
+
+assert!(matches(<span class="t-num">"abaabxc"</span>, <span class="t-num">"a*aab*c"</span>));
+assert!(matches(<span class="t-num">"izvestaj.txt"</span>, <span class="t-num">"*.txt"</span>));
+assert!(!matches(<span class="t-num">"a"</span>, <span class="t-num">"a*a"</span>)); <span class="t-com">// isto slovo ne sme da se potroši dvaput</span>
+assert!(matches(<span class="t-num">""</span>, <span class="t-num">"**"</span>));</pre></div></section>
+<section><h3>Zašto je najranije mesto uvek dobro</h3><div><p>Komad <code>aab</code> možda može da stane na više mesta. Uzima se prvo. Da je uzeto neko kasnije, komadima iza njega bi ostao <b>kraći</b> deo teksta. Sve što bi oni tada mogli da nađu, mogu da nađu i u dužem. Zato ranija odluka nikad ne mora da se menja. To je <a href="pohlepni-izbor.html">pohlepni izbor</a> koji može da se dokaže.</p></div></section>
+<section><h3>Poslednja zvezdica</h3><div><p>Isto se može uraditi i bez deljenja na komade, sa dva indeksa. Na zvezdici se zapamti mesto. Kad se kasnije ne poklopi, vrati se na to mesto i daj zvezdici jedno slovo više:</p>
+<pre><span class="t-kw">fn</span> matches(text: &amp;[<span class="t-ty">u8</span>], pattern: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> star: <span class="t-ty">Option</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)&gt; = <span class="t-ty">None</span>;
+    <span class="t-kw">while</span> i &lt; text.len() {
+        <span class="t-kw">match</span> (pattern.get(j), star) {
+            (<span class="t-ty">Some</span>(<span class="t-num">b'*'</span>), _) =&gt; {
+                j += <span class="t-num">1</span>;
+                star = <span class="t-ty">Some</span>((j, i));
+            }
+            (<span class="t-ty">Some</span>(&amp;x), _) <span class="t-kw">if</span> x == <span class="t-num">b'?'</span> || x == text[i] =&gt; {
+                i += <span class="t-num">1</span>;
+                j += <span class="t-num">1</span>;
+            }
+            (_, <span class="t-ty">Some</span>((after, taken))) =&gt; {
+                j = after;
+                i = taken + <span class="t-num">1</span>;
+                star = <span class="t-ty">Some</span>((after, i));
+            }
+            _ =&gt; <span class="t-kw">return</span> <span class="t-kw">false</span>,
+        }
+    }
+    pattern[j..].iter().all(|&amp;x| x == <span class="t-num">b'*'</span>)
+}
+
+assert!(matches(b<span class="t-num">"abcabx"</span>, b<span class="t-num">"*ab?"</span>));
+assert!(!matches(b<span class="t-num">"acdcb"</span>, b<span class="t-num">"a*c?b"</span>));</pre>
+<p>Pamti se samo <b>poslednja</b> zvezdica. Ranije ne treba dirati, iz istog razloga kao gore. Po tome se ovo razlikuje od običnog <a href="vracanje-unazad.html">vraćanja unazad</a>, koje bi posle neuspeha isprobavalo i njih, i radilo eksponencijalno mnogo posla.</p>
+<p>Korak po korak: <a href="../problems/leetcode_0044_wildcard_matching/index.html#poslednja_zvezdica">Wildcard Matching</a>.</p></div></section>
+<section><h3>Najgori slučaj</h3><div><p>Tekst <code>aaaa…a</code> i obrazac <code>*aaa…ab*</code>: od svakog mesta se poklopi skoro ceo komad, pa propadne na poslednjem slovu. To je O(m · n). Postoje tri izlaza:</p>
+<ul><li><b>Bez upitnika</b> komad može da se traži <a href="kmp.html">Knut-Moris-Pratovim algoritmom</a>, u linearnom vremenu.</li><li><b>Sa upitnikom</b> to ne radi, ali 64 pokušaja mogu da napreduju odjednom kao bitovi jednog broja: <a href="shift-and.html">Shift-And</a>.</li><li><b><a href="dinamicko-programiranje.html">Dinamičko programiranje</a></b> uvek radi O(m · n), ali bez eksponencijalnog rasta i bez ikakvog dokaza.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Samo početak teksta.</b> Posle petlje mora da se proveri i da je obrazac potrošen. Obrazac <code>ab</code> ne opisuje tekst <code>a</code>.</li><li><b>Dve zvezdice zaredom</b> znače isto što i jedna. Kod deljenja na komade između njih nastaje prazan komad, i on mora da bude dozvoljen.</li><li><b>Preklapanje krajeva.</b> Kod <code>a*a</code> i teksta <code>a</code> i početak i kraj odgovaraju, ali je to isto slovo. Zato prvo proveri dužinu.</li><li><b>Zvezdica koja ne sme sve.</b> U imenima fajlova <code>*</code> obično ne prelazi preko kose crte. Čim zvezdica ne sme da uzme bilo šta, dokaz o poslednjoj zvezdici više ne važi.</li></ul></div></section>
+<section><h3>Samo upitnik, a mnogo tekstova</h3><div><p>Kad zvezdice nema, a jedan obrazac se traži u velikom spisku reči, pitanje je drugačije: kako odbaciti što više reči odjednom. Dužina mora da bude ista, pa se reči dele po dužini. Dalje se vidi u zadatku <a href="../problems/leetcode_0211_design_add_and_search_words/index.html">Design Add and Search Words</a>, gde tačka ima ulogu upitnika: stablo slova se na njoj <a href="../problems/leetcode_0211_design_add_and_search_words/index.html#grananje">grana</a>, a <a href="../problems/leetcode_0211_design_add_and_search_words/index.html#skupovi">skupovi po mestu i slovu</a> je preskoče.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0193_valid_phone_numbers/index.html">193. Valid Phone Numbers</a>: Iz fajla ispiši redove koji su ceo telefonski broj u jednom od dva oblika. „Sadrži broj“ i „jeste broj“ su dva različita pitanja.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="split.html">split</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/tehnike.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":50,"of":50,"prev":{"name":"Trie","href":"trie.html"}},{"label":"Tehnike","href":"tehnike.html","at":143,"of":145,"prev":{"name":"Value buckets","href":"kante-po-vrednosti.html"},"next":{"name":"Window function","href":"prozorska-funkcija.html"}}]);</script>
+</body>
+</html>

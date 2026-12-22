@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 10, "sorting": 78.5, "min_heap": 96.6, "quickselect": 114.7, "counting": 6069.5, "library": 74.9},
+    {"n": 100, "sorting": 845.9, "min_heap": 772.5, "quickselect": 1117.8, "counting": 6190.6, "library": 337.3},
+    {"n": 1000, "sorting": 11361.4, "min_heap": 8904.3, "quickselect": 10808.5, "counting": 7221.6, "library": 2092.2},
+    {"n": 10000, "sorting": 141873.3, "min_heap": 111174.9, "quickselect": 104489.7, "counting": 18111.7, "library": 17988.4},
+    {"n": 100000, "sorting": 1672800.4, "min_heap": 1568436.4, "quickselect": 1058393.0, "counting": 123654.9, "library": 172019.5}
+  ],
+  "small_k": [
+    {"n": 10, "sorting": 79.9, "min_heap": 72.3, "quickselect": 87.2, "counting": 9131.7, "library": 25.6},
+    {"n": 100, "sorting": 845.9, "min_heap": 551.9, "quickselect": 986.6, "counting": 3081.5, "library": 329.6},
+    {"n": 1000, "sorting": 11352.1, "min_heap": 1699.9, "quickselect": 7609.7, "counting": 3521.4, "library": 1958.6},
+    {"n": 10000, "sorting": 141545.1, "min_heap": 9330.0, "quickselect": 71557.1, "counting": 14338.2, "library": 17343.1},
+    {"n": 100000, "sorting": 1673350.4, "min_heap": 81338.7, "quickselect": 711944.8, "counting": 119852.2, "library": 169807.9}
+  ],
+  "sorted": [
+    {"n": 10, "sorting": 14.9, "min_heap": 62.3, "quickselect": 54.3, "counting": 6101.8, "library": 19.8},
+    {"n": 100, "sorting": 69.2, "min_heap": 569.1, "quickselect": 488.0, "counting": 6171.8, "library": 221.6},
+    {"n": 1000, "sorting": 561.7, "min_heap": 8556.3, "quickselect": 4328.0, "counting": 7397.8, "library": 1952.2},
+    {"n": 10000, "sorting": 5444.9, "min_heap": 127565.9, "quickselect": 40906.1, "counting": 15169.8, "library": 17754.3},
+    {"n": 100000, "sorting": 53706.2, "min_heap": 1854326.5, "quickselect": 404313.3, "counting": 105158.4, "library": 170998.0}
+  ],
+  "few": [
+    {"n": 10, "sorting": 76.7, "min_heap": 93.0, "quickselect": 96.6, "counting": 9804.8, "library": 73.9},
+    {"n": 100, "sorting": 643.5, "min_heap": 703.3, "quickselect": 725.3, "counting": 9891.1, "library": 259.1},
+    {"n": 1000, "sorting": 3450.3, "min_heap": 8036.1, "quickselect": 6702.3, "counting": 10682.4, "library": 1868.8},
+    {"n": 10000, "sorting": 31477.0, "min_heap": 94190.3, "quickselect": 65778.3, "counting": 18782.9, "library": 17136.2},
+    {"n": 100000, "sorting": 309901.2, "min_heap": 1107742.1, "quickselect": 646192.4, "counting": 98017.5, "library": 166985.3}
+  ]
+}

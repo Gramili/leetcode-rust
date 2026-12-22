@@ -1,0 +1,34 @@
+{
+  "random": [
+    {"n": 3, "recursive": 31.4, "pruned_descent": 31.5, "level_by_level": 86.0},
+    {"n": 10, "recursive": 111.2, "pruned_descent": 83.2, "level_by_level": 159.5},
+    {"n": 100, "recursive": 1423.1, "pruned_descent": 311.3, "level_by_level": 416.8},
+    {"n": 1000, "recursive": 25478.3, "pruned_descent": 2098.9, "level_by_level": 1390.7},
+    {"n": 10000, "recursive": 255271.4, "pruned_descent": 5809.5, "level_by_level": 2939.2},
+    {"n": 100000, "recursive": 2622492.1, "pruned_descent": 14399.7, "level_by_level": 7442.1}
+  ],
+  "even": [
+    {"n": 3, "recursive": 21.8, "pruned_descent": 18.5, "level_by_level": 43.9},
+    {"n": 10, "recursive": 80.4, "pruned_descent": 60.8, "level_by_level": 146.1},
+    {"n": 100, "recursive": 870.4, "pruned_descent": 738.5, "level_by_level": 1009.7},
+    {"n": 1000, "recursive": 19202.3, "pruned_descent": 15211.2, "level_by_level": 11623.0},
+    {"n": 10000, "recursive": 211136.7, "pruned_descent": 142671.0, "level_by_level": 93465.8},
+    {"n": 100000, "recursive": 2163443.1, "pruned_descent": 1931646.8, "level_by_level": 1882188.4}
+  ],
+  "near": [
+    {"n": 3, "recursive": 21.3, "pruned_descent": 18.6, "level_by_level": 57.3},
+    {"n": 10, "recursive": 73.7, "pruned_descent": 40.8, "level_by_level": 65.6},
+    {"n": 100, "recursive": 883.1, "pruned_descent": 407.8, "level_by_level": 76.4},
+    {"n": 1000, "recursive": 18293.7, "pruned_descent": 6206.8, "level_by_level": 108.0},
+    {"n": 10000, "recursive": 207561.0, "pruned_descent": 71706.9, "level_by_level": 154.5},
+    {"n": 100000, "recursive": 2148554.5, "pruned_descent": 718173.8, "level_by_level": 336.1}
+  ],
+  "chain": [
+    {"n": 3, "recursive": 32.3, "pruned_descent": 34.1, "level_by_level": 93.5},
+    {"n": 10, "recursive": 105.1, "pruned_descent": 125.4, "level_by_level": 229.8},
+    {"n": 100, "recursive": 1090.5, "pruned_descent": 1391.8, "level_by_level": 1857.4},
+    {"n": 1000, "recursive": 14938.6, "pruned_descent": 17230.9, "level_by_level": 19990.3},
+    {"n": 10000, "recursive": 160515.3, "pruned_descent": 179996.3, "level_by_level": 202024.0},
+    {"n": 100000, "recursive": 1785235.9, "pruned_descent": 2115831.1, "level_by_level": 1985094.5}
+  ]
+}

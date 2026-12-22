@@ -1,0 +1,32 @@
+{
+  "none": [
+    {"n": 3, "hash_set": 115.4, "step_limit": 22.0, "floyd": 27.1, "brent": 23.1},
+    {"n": 10, "hash_set": 631.2, "step_limit": 58.8, "floyd": 62.5, "brent": 63.5},
+    {"n": 30, "hash_set": 1953.0, "step_limit": 176.1, "floyd": 180.5, "brent": 170.8},
+    {"n": 100, "hash_set": 4932.2, "step_limit": 558.5, "floyd": 597.8, "brent": 536.8},
+    {"n": 300, "hash_set": 18132.0, "step_limit": 1658.7, "floyd": 1722.5, "brent": 1567.7},
+    {"n": 1000, "hash_set": 64141.1, "step_limit": 5530.2, "floyd": 5686.6, "brent": 5211.6},
+    {"n": 3000, "hash_set": 155494.0, "step_limit": 16400.8, "floyd": 17695.3, "brent": 15463.6},
+    {"n": 10000, "hash_set": 628106.3, "step_limit": 54641.2, "floyd": 59065.7, "brent": 51057.5}
+  ],
+  "whole": [
+    {"n": 3, "hash_set": 225.9, "step_limit": 60202.4, "floyd": 42.5, "brent": 43.3},
+    {"n": 10, "hash_set": 566.7, "step_limit": 48259.9, "floyd": 115.1, "brent": 133.3},
+    {"n": 30, "hash_set": 1959.6, "step_limit": 74696.2, "floyd": 334.2, "brent": 319.2},
+    {"n": 100, "hash_set": 5121.4, "step_limit": 48311.8, "floyd": 1083.1, "brent": 1114.9},
+    {"n": 300, "hash_set": 17590.0, "step_limit": 50573.0, "floyd": 3254.1, "brent": 3846.4},
+    {"n": 1000, "hash_set": 64075.7, "step_limit": 51516.2, "floyd": 11304.9, "brent": 9788.3},
+    {"n": 3000, "hash_set": 156179.9, "step_limit": 51389.9, "floyd": 33113.7, "brent": 33897.8},
+    {"n": 10000, "hash_set": 631590.4, "step_limit": 55178.5, "floyd": 120734.2, "brent": 134673.0}
+  ],
+  "random": [
+    {"n": 3, "hash_set": 223.5, "step_limit": 57249.3, "floyd": 38.4, "brent": 40.4},
+    {"n": 10, "hash_set": 561.7, "step_limit": 48503.8, "floyd": 100.6, "brent": 98.3},
+    {"n": 30, "hash_set": 1952.1, "step_limit": 66324.7, "floyd": 276.8, "brent": 249.5},
+    {"n": 100, "hash_set": 4985.7, "step_limit": 70207.6, "floyd": 901.3, "brent": 816.3},
+    {"n": 300, "hash_set": 17622.3, "step_limit": 59526.9, "floyd": 2703.2, "brent": 2402.1},
+    {"n": 1000, "hash_set": 63872.8, "step_limit": 50945.0, "floyd": 8976.6, "brent": 7488.1},
+    {"n": 3000, "hash_set": 156419.4, "step_limit": 51325.8, "floyd": 27234.1, "brent": 23629.1},
+    {"n": 10000, "hash_set": 627881.4, "step_limit": 54635.6, "floyd": 94192.6, "brent": 83523.2}
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated passes</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Repeated passes</h1><p><b>Ponavljanje prolaza.</b> Prođi ceo spisak, uradi sve što trenutno može, pa kreni ispočetka, sve dok prolaz išta promeni.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Stanje se popravlja malo po malo. Jedan prolaz kroz ceo ulaz uradi sve što je u tom trenutku moguće. Time nešto novo postane moguće, pa se ceo ulaz pročita opet. Kad prolaz ne promeni ništa, gotovo je: sledeći bi video potpuno isto stanje, pa ni on ne bi ništa promenio.</p>
+<p>Tako čovek radi sa spiskom na papiru: precrta sve što može odmah, pa krene ispočetka.</p></div></section>
+<section><h3>Na primeru zavisnosti</h3><div><p>Za lanac u kom 0 čeka 1, 1 čeka 2, a 2 čeka 3, svaki prolaz oslobodi samo jednu stavku:</p>
+<div class="strip"><div class="step"><span>prolaz 1</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c found"><b>3</b></span></div></div><div class="step"><span>prolaz 2</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c found"><b>2</b></span><span class="c dim"><b>3</b></span></div></div><div class="step"><span>prolaz 3</span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span></div></div><div class="step"><span>prolaz 4</span><div class="cells"><span class="c found"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span></div></div></div>
+<pre><span class="t-com">/// `pairs` su (kasnija, ranija). Vraća grupe: svi iz iste grupe mogu uporedo.</span>
+<span class="t-kw">fn</span> groups(n: <span class="t-ty">usize</span>, pairs: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> taken = vec![<span class="t-kw">false</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> groups = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> taken.contains(&amp;<span class="t-kw">false</span>) {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> blocked = taken.clone();
+        <span class="t-kw">for</span> &amp;(after, before) <span class="t-kw">in</span> pairs {
+            <span class="t-kw">if</span> !taken[before] {
+                blocked[after] = <span class="t-kw">true</span>;
+            }
+        }
+        <span class="t-kw">let</span> free: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).filter(|&amp;v| !blocked[v]).collect();
+        <span class="t-kw">if</span> free.is_empty() {
+            <span class="t-kw">return</span> <span class="t-ty">None</span>; <span class="t-com">// ništa se nije promenilo, a ostalo je posla: krug</span>
+        }
+        <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> &amp;free {
+            taken[v] = <span class="t-kw">true</span>;
+        }
+        groups.push(free);
+    }
+    <span class="t-ty">Some</span>(groups)
+}
+
+<span class="t-kw">let</span> pairs = [(<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>), (<span class="t-num">3</span>, <span class="t-num">2</span>)];
+assert_eq!(groups(<span class="t-num">4</span>, &amp;pairs), <span class="t-ty">Some</span>(vec![vec![<span class="t-num">0</span>], vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>]]));
+assert_eq!(groups(<span class="t-num">2</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)]), <span class="t-ty">None</span>);</pre>
+<p>Korak po korak je to prikazano u <a href="../problems/leetcode_0210_course_schedule_2/index.html#prolazi">zadatku 210</a>.</p></div></section>
+<section><h3>Zašto sme da stane</h3><div><p>Potrebne su dve stvari, i vredi ih proveriti svaki put kad se tehnika upotrebi:</p>
+<ul><li><b>Napredak se ne poništava.</b> Položena stavka ostaje položena. Zato prolaza sa promenom ima najviše onoliko koliko ima stavki, i petlja se sigurno završi.</li><li><b>Prolaz bez promene je konačan odgovor.</b> Pošto ishod prolaza zavisi samo od stanja, isto stanje daje isti ishod.</li></ul>
+<p>Ako napredak može da se poništi (jedno pravilo uključi ono što drugo isključi), petlja može da se vrti zauvek. Tada joj treba granica broja prolaza.</p></div></section>
+<section><h3>Složenost</h3><div><p>Jedan prolaz je O(n + e), a prolaza je najviše n, pa je gornja granica <b>O(n · (n + e))</b>. Koliko ih zaista ima, zavisi od ulaza. Kod zavisnosti je to broj stavki u najdužem lancu. U nasumičnom grafu su lanci kratki, pa je mana mala. U lancu od 2.000 je 2.000 prolaza. Koliko je to u vremenu, vidi se u <a href="../problems/leetcode_0210_course_schedule_2/index.html#poredjenje">poređenju u zadatku 210</a>.</p>
+<p>Memorija je samo O(n), jer se ulaz ne pretvara ni u šta drugo.</p></div></section>
+<section><h3>Brže: pamti šta je pogođeno</h3><div><p>Prolaz je rasipan jer ponovo čita i delove na koje promena nije uticala. Lek je uvek isti: uz svaku stavku drži spisak onih na koje utiče, i posle promene pogledaj samo njih. Od ponavljanja prolaza kod zavisnosti tako nastaje <a href="kanov-algoritam.html">Kanov algoritam</a>.</p>
+<p>Isti odnos postoji i drugde. Najkraći putevi se mogu naći tako što se sva rastojanja popravljaju u prolazima (Belman–Fordov algoritam), a <a href="dajkstrin-algoritam.html">Dajkstrin algoritam</a> pogleda samo susede čvora koji je upravo završen.</p></div></section>
+<section><h3>Kada je ipak dobar izbor</h3><div><ul><li>Ulaz je mali, ili se zna da je potrebno svega nekoliko prolaza.</li><li>Ulaz je predugačak za memoriju, ali se može čitati iznova iz fajla.</li><li>Treba proveriti brži postupak: ovaj je toliko prost da je teško pogrešiti.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Nema provere napretka.</b> Bez nje je svaki krug u ulazu beskonačna petlja.</li><li><b>Menjanje u toku prolaza.</b> Ako se stavka proglasi položenom odmah, a ne na kraju prolaza, rezultat je i dalje ispravan i prolaza može da bude manje, ali njihov broj zavisi od redosleda u ulazu, i grupe više ne znače „može uporedo“.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="sirenje-ogranicenja.html">Constraint propagation</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="dfs-sa-tri-boje.html">Three-color DFS</a><a class="tag" href="topolosko-sortiranje.html">Topological sort</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":106,"of":145,"prev":{"name":"Regular expressions","href":"regularni-izrazi.html"},"next":{"name":"Reversing a linked list","href":"obrtanje-povezane-liste.html"}}]);</script>
+</body>
+</html>

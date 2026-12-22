@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Binary search",
+  "serbian": "Binarna pretraga",
+  "summary": "Od traženja broja u uređenom nizu do pretrage tamo gde uređenog niza nema.",
+  "intro": "Binarnoj pretrazi ne treba uređen niz. Treba joj pitanje posle kog polovina mogućnosti sigurno otpada. Na početku je to pitanje „da li je broj manji“, a svaka sledeća stanica ga menja.",
+  "steps": [
+    { "page": "concepts/binarna-pretraga", "why": "Ideja, osnovni oblik i traženje granice. Odeljak „Pretraga po odgovoru“ ti sada ne mora biti jasan; vratićeš mu se kod korena." },
+    { "page": "algorithms/binary_search", "scene": "binarna", "why": "Ista ideja korak po korak: opseg [lo, hi) i zašto se baš tako pomeraju njegove granice. Najviše grešaka nastaje upravo tu." },
+    { "page": 35, "scene": "tri_ishoda", "why": "Prvi zadatak. Kad broja nema, pretraga ipak nešto zna: mesto na kom bi stajao." },
+    { "page": "concepts/partition-point", "why": "Korak od „gde je broj“ ka „gde se odgovor menja sa da na ne“. Ostatak putanje je napisan tim rečnikom, a Rust za to ima gotovu metodu." },
+    { "page": 34, "scene": "dve_granice", "why": "Brojevi se ponavljaju, pa pretraga ne sme da stane na prvom pogotku. Dva pitanja daju dve granice, početak i kraj grupe." },
+    { "page": 69, "scene": "polovljenje", "why": "Niza više nema. Pretražuju se mogući odgovori 0, 1, 2 i dalje, uz pitanje „da li je prevelik“. Njutnova metoda je na stranici izabrana kao brža, ali je ovde bitno polovljenje." },
+    { "page": 162, "scene": "polovljenje", "why": "Niz postoji, ali nije uređen. Ne zna se gde su svi vrhovi, ali nagib na sredini kaže na kojoj strani ga sigurno ima." },
+    { "page": "concepts/rotiran-niz", "why": "Priprema za naredna tri zadatka: uređen niz sa jednim prekidom. Zapamti tri činjenice, jer se na njih oslanja sve što sledi." },
+    { "page": 153, "scene": "granica", "why": "Traži se samo prekid. Pitanje „da li je broj bar koliki prvi“ ima odgovor „da“ ispred prekida i „ne“ iza njega, pa je ovo opet obična granica." },
+    { "page": 33, "scene": "sortirana_polovina", "why": "Sada se traži broj, a prekid se usput i ne nalazi. Dovoljno je znati da je bar jedna polovina uređena, jer se za nju odmah vidi da li sadrži traženi broj." },
+    { "page": 81, "scene": "sortirana_polovina", "why": "Isto rešenje, ali sa ponavljanjima. Kad su oba kraja i sredina jednaki, ne zna se gde je prekid, pa otpadaju samo krajevi. Zato je najgori slučaj O(n)." },
+    { "page": 4, "scene": "podela", "why": "Završna stanica. Ne traži se ni broj ni mesto u jednom nizu, nego koliko brojeva kraći niz daje levoj polovini. Ako shvatiš zašto jedno poređenje odbacuje pola podela, cela putanja je savladana." }
+  ]
+}

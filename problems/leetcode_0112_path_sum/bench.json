@@ -1,0 +1,20 @@
+{
+  "none": [
+    {"n": 10, "sums_from_leaves": 363.1, "rest_stack": 165.4, "morris": 292.4, "recursive": 111.5},
+    {"n": 100, "sums_from_leaves": 4789.8, "rest_stack": 1535.9, "morris": 3233.1, "recursive": 1312.4},
+    {"n": 1000, "sums_from_leaves": 54546.2, "rest_stack": 13975.1, "morris": 31257.1, "recursive": 13087.5},
+    {"n": 5000, "sums_from_leaves": 268371.6, "rest_stack": 70761.3, "morris": 164353.8, "recursive": 64237.9}
+  ],
+  "found": [
+    {"n": 10, "sums_from_leaves": 376.9, "rest_stack": 139.4, "morris": 276.6, "recursive": 87.6},
+    {"n": 100, "sums_from_leaves": 5043.1, "rest_stack": 906.3, "morris": 3278.0, "recursive": 727.8},
+    {"n": 1000, "sums_from_leaves": 53991.5, "rest_stack": 7092.8, "morris": 33211.3, "recursive": 6530.8},
+    {"n": 5000, "sums_from_leaves": 267898.2, "rest_stack": 31218.8, "morris": 168134.7, "recursive": 28166.0}
+  ],
+  "deep": [
+    {"n": 10, "sums_from_leaves": 317.5, "rest_stack": 140.4, "morris": 254.8, "recursive": 86.2},
+    {"n": 100, "sums_from_leaves": 4833.2, "rest_stack": 1199.8, "morris": 2839.0, "recursive": 1138.6},
+    {"n": 1000, "sums_from_leaves": 193813.8, "rest_stack": 10716.1, "morris": 28063.3, "recursive": 10754.8},
+    {"n": 5000, "sums_from_leaves": 3236149.0, "rest_stack": 53340.6, "morris": 146291.0, "recursive": 58372.1}
+  ]
+}

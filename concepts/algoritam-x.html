@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm X</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Algorithm X</h1><p><b>Algoritam X.</b> Postupak za tačno pokrivanje: izaberi redove tabele tako da svaka kolona dobije tačno jednu jedinicu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Mnoge zagonetke se svode na isto pitanje. Dat je spisak <b>uslova</b> i spisak <b>poteza</b>, a svaki potez ispunjava neke uslove. Treba izabrati poteze tako da svaki uslov bude ispunjen <b>tačno jednom</b>. To se zove tačno pokrivanje (exact cover).</p>
+<p>Primeri:</p>
+<ul><li><b>Sudoku:</b> potez je „cifra 5 na polje (2, 3)“, a uslovi su „polje je popunjeno“, „red ima peticu“ i tako dalje.</li><li><b>Slaganje pločica:</b> potez je pločica na određenom mestu, a uslovi su „polje je pokriveno“ i „pločica je upotrebljena“.</li></ul>
+<p>Algoritam X je postupak koji to rešava. Opisao ga je Donald Knut, i ime je namerno skromno: to je prosto najočigledniji način.</p></div></section>
+<section><h3>Kao tabela</h3><div><p>Uslovi su kolone, potezi su redovi. Jedinica znači da potez ispunjava uslov:</p>
+<div class="strip"><div class="step"><span>A</span><div class="cells"><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>B</span><div class="cells"><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>C</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>D</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>E</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>F</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Traže se redovi koji zajedno u svakoj koloni imaju tačno jednu jedinicu. Ovde su to B, D i F:</p>
+<div class="strip"><div class="step"><span>B</span><div class="cells"><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>D</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>F</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span></div></div></div></div></section>
+<section><h3>Kako radi</h3><div><ol><li>Ako neispunjenih uslova nema, izabrani potezi su rešenje.</li><li>Izaberi uslov koji može da se ispuni na <b>najmanje načina</b>.</li><li>Za svaki potez koji ga ispunjava: izaberi ga. Svi uslovi koje on ispunjava su gotovi, a svi drugi potezi koji ispunjavaju neki od njih otpadaju.</li><li>Reši ostatak na isti način. Ako ne uspe, povuci potez i probaj sledeći.</li></ol>
+<p>Korak 2 je pravilo <a href="najmanje-mogucnosti-prvo.html">najmanje mogućnosti prvo</a>. Ako neki uslov ne može da se ispuni nikako, ima nula načina, pa se bira odmah i grana otpada.</p>
+<pre><span class="t-com">/// `moves[i]` je maska uslova koje potez i ispunjava.</span>
+<span class="t-kw">fn</span> exact_cover(moves: &amp;[<span class="t-ty">u32</span>], open: <span class="t-ty">u32</span>, chosen: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">if</span> open == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> <span class="t-kw">true</span>; <span class="t-com">// svi uslovi su ispunjeni</span>
+    }
+    <span class="t-com">// Potez sme samo ako ne dira nijedan već ispunjen uslov.</span>
+    <span class="t-kw">let</span> allowed = |i: &amp;<span class="t-ty">usize</span>| moves[*i] &amp; !open == <span class="t-num">0</span>;
+    <span class="t-kw">let</span> ways = |c: &amp;<span class="t-ty">u32</span>| {
+        (<span class="t-num">0</span>..moves.len())
+            .filter(allowed)
+            .filter(|&amp;i| moves[i] &amp; (<span class="t-num">1</span> &lt;&lt; c) != <span class="t-num">0</span>)
+            .count()
+    };
+    <span class="t-kw">let</span> tightest = (<span class="t-num">0</span>..<span class="t-num">32</span>).filter(|c| open &amp; (<span class="t-num">1</span> &lt;&lt; c) != <span class="t-num">0</span>).min_by_key(ways);
+    <span class="t-kw">let</span> c = tightest.expect(<span class="t-num">"bar jedan uslov je otvoren"</span>);
+
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> (<span class="t-num">0</span>..moves.len()).filter(allowed) {
+        <span class="t-kw">if</span> moves[i] &amp; (<span class="t-num">1</span> &lt;&lt; c) != <span class="t-num">0</span> {
+            chosen.push(i);
+            <span class="t-kw">if</span> exact_cover(moves, open &amp; !moves[i], chosen) {
+                <span class="t-kw">return</span> <span class="t-kw">true</span>;
+            }
+            chosen.pop();
+        }
+    }
+    <span class="t-kw">false</span>
+}
+
+<span class="t-com">// Tabela odozgo; krajnja leva kolona je najviši bit.</span>
+<span class="t-kw">let</span> moves = [
+    0b1001001, <span class="t-com">// A</span>
+    0b1001000, <span class="t-com">// B</span>
+    0b0001101, <span class="t-com">// C</span>
+    0b0010110, <span class="t-com">// D</span>
+    0b0110011, <span class="t-com">// E</span>
+    0b0100001, <span class="t-com">// F</span>
+];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> chosen = <span class="t-ty">Vec</span>::new();
+assert!(exact_cover(&amp;moves, 0b111_1111, &amp;<span class="t-kw">mut</span> chosen));
+chosen.sort();
+assert_eq!(chosen, [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]); <span class="t-com">// B, D, F</span></pre>
+<p>Ovaj oblik je dovoljan za male tabele. Broj načina se svaki put računa iznova, što je za veće presporo.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Izabrani uslov mora da bude ispunjen, a to može samo neki od poteza iz koraka 3. Pošto se probaju svi, nijedno rešenje ne može da se propusti.</p>
+<p>Potezi koji otpadaju ispunjavaju neki već ispunjen uslov. Njihov izbor bi ga ispunio po drugi put, što pravilo „tačno jednom“ zabranjuje. Zato se i oni odbacuju bez gubitka.</p></div></section>
+<section><h3>Plešući linkovi</h3><div><p>Skup deo posla je izbacivanje i vraćanje redova i kolona. Knut je predložio da se jedinice tabele povežu u dvostruko povezane liste, vodoravno i uspravno. Čvor se iz takve liste izbaci promenom dva pokazivača, a vrati promenom ista dva, jer izbačeni čvor i dalje zna svoje susede. Ta izvedba se zove Dancing Links, skraćeno DLX.</p>
+<p>U Rustu bi se umesto pokazivača koristili indeksi u nizovima, jer lista sa vezama u oba smera ne ide uz pravilo o jednom vlasniku.</p>
+<p>Kad je tabela mala i pravilna, dovoljni su <b>brojači</b>: za svaki uslov koliko poteza ga još može ispuniti, a za svaki potez koliko mu uslova smeta. Tako radi rešenje u zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#tacno_pokrivanje">Sudoku Solver</a>.</p></div></section>
+<section><h3>Uslovi koji ne moraju da budu ispunjeni</h3><div><p>Nekad uslov glasi „najviše jednom“, a ne „tačno jednom“. Kod <a href="n-dama.html">rasporeda dama</a> na šahovskoj tabli svaki red mora da ima damu, ali dijagonala sme da ostane prazna. Takav uslov se vodi u tabeli, ali se <b>nikad ne bira</b> u koraku 2. Potezi koji bi ga ispunili po drugi put i dalje otpadaju.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Uslov nije „tačno jednom“.</b> Ako je dovoljno „bar jednom“, to je drugi zadatak, pokrivanje skupa.</li><li><b>Postoji poseban, brži postupak.</b> Opštost ima cenu. U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#poredjenje">Sudoku Solver</a> rešenje pisano baš za sudoku je u merenjima brže, iako upisuje nešto više cifara.</li><li><b>Tabela je ogromna.</b> Pre pretrage mora da se napravi, a broj poteza ume da bude mnogo veći od broja uslova.</li></ul></div></section>
+<section><h3>Zamke</h3><div><p><b>Povlačenje mora da bude tačan obrt izbora.</b> Isti potez može da bude odbačen iz više razloga. Ako se vodi samo „odbačen ili nije“, povlačenje jednog razloga ga pogrešno oslobodi. Zato se razlozi broje.</p>
+<p><b>Zaboravljen uslov.</b> Ako se kod sudokua izostavi „na polju je neka cifra“, postupak može da upiše dve cifre na isto polje. Svako pravilo zagonetke mora da ima svoju kolonu.</p></div></section>
+<section><h3>Složenost</h3><div><p>Tačno pokrivanje je NP-potpun zadatak: ne zna se postupak koji bi za svaku tabelu bio brz. Algoritam X je u najgorem slučaju eksponencijalan. Na zagonetkama radi dobro, jer pravilo najmanje mogućnosti rano odseca pogrešne grane.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#tacno_pokrivanje">Sudoku Solver</a> svaki korak prikazuje pravilo koje se rešava i sva polja na kojima može da se ispuni. Vidi se i da jedan upis uvek ispuni tačno četiri pravila.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="sirenje-ogranicenja.html">Constraint propagation</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="najmanje-mogucnosti-prvo.html">Minimum remaining values</a><a class="tag" href="n-dama.html">N-Queens</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":2,"of":145,"prev":{"name":"Adjacent rows","href":"susedni-redovi.html"},"next":{"name":"Appending to a list tail","href":"dodavanje-na-kraj-liste.html"}}]);</script>
+</body>
+</html>

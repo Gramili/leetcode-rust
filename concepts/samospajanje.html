@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self join</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Self join</h1><p><b>Samospajanje.</b> Ista tabela se u upitu navede dvaput, pod dva imena, da bi se dva njena reda našla jedan pored drugog.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><code>WHERE</code> vidi samo jedan red. Mnoga pitanja su, međutim, o <b>dva reda iste tabele</b>: da li zaposleni zarađuje više od svog šefa, da li se ista adresa javlja još negde, da li je danas toplije nego juče.</p>
+<p>Samospajanje takva dva reda stavi u jedan. Ista tabela se u <code>FROM</code>-u pojavi dvaput, pod dva imena, i spoji se kao da su to dve tabele. Posle toga je pitanje o dva reda opet pitanje o jednom, samo širem.</p>
+<p>Posebne naredbe za to nema. To je običan <code>JOIN</code>, pa važi sve što i za <a href="spajanje-tabela.html">spajanje tabela</a>. Podaci se ne udvajaju: baza čita istu tabelu na dva mesta.</p></div></section>
+<section><h3>Dva imena su dve uloge</h3><div><pre>CREATE TABLE Employee (id INTEGER, name TEXT, salary INTEGER, managerId INTEGER);
+INSERT INTO Employee VALUES
+  (1, 'Vera', 100, NULL), (2, 'Boris', 70, 1),
+  (3, 'Ana', 85, 2),      (4, 'Goran', 60, 2);
+
+SELECT e.name, e.salary, m.name, m.salary
+FROM Employee AS e               -- e: zaposleni
+JOIN Employee AS m               -- m: njegov šef
+  ON m.id = e.managerId;
+-- Boris 70 Vera 100, Ana 85 Boris 70, Goran 60 Boris 70</pre>
+<p>Skraćenice ovde nisu ukras. Bez njih svaka kolona postoji dvaput, i upit ne prolazi. A kad već moraju da postoje, neka kažu ulogu: <code>e</code> i <code>m</code> se čitaju lakše nego <code>t1</code> i <code>t2</code>.</p>
+<p>Uloge se nigde drugde ne vide. Ako se u uslovu zamene, <code>ON e.id = m.managerId</code>, upit i dalje radi, samo je <code>e</code> sada šef. Zato uslov pročitaj naglas: „šefov broj je onaj koji piše kod zaposlenog“.</p>
+<p>Ceo primer, red po red, je u sceni <a href="../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html#spoj">Samospajanje</a> zadatka 181.</p></div></section>
+<section><h3>Tri oblika</h3><div><p>Razlikuju se po tome šta povezuje dva reda, a od toga zavisi i koliko će parova biti.</p>
+<p><b>Pokazivač na ključ.</b> Jedan red nosi <code>id</code> drugog: šef, nadređena kategorija, porudžbina koju zamenjuje. Pošto je <code>id</code> ključ, par je najviše jedan, pa se redovi ne umnožavaju. Ovo je najbezbedniji oblik.</p>
+<p><b>Ista vrednost.</b> Traže se redovi koji se u nečemu slažu, na primer imaju istu adresu. Ključ više ne štiti: k istih redova se međusobno spoji, pa nastane k · (k − 1) / 2 parova. Scena <a href="../problems/leetcode_0182_duplicate_emails/index.html#parovi">Parovi redova</a> crta baš tu mrežu.</p>
+<p><b>Pomeren položaj.</b> Drugi red je sledeći dan ili sledeći broj: <code>b.id = a.id + 1</code>. Radi dok u brojevima nema praznina. Šta se desi kad ih ima, pokazuje scena <a href="../problems/leetcode_0180_consecutive_numbers/index.html#spoj">Trostruki spoj</a>.</p></div></section>
+<section><h3>Red koji nađe samog sebe</h3><div><p>Kad se traži ista vrednost, svaki red je isti kao on sam. Bez dodatnog uslova zato i jedinstvena vrednost dobije par:</p>
+<pre>CREATE TABLE Person (id INTEGER, email TEXT);
+INSERT INTO Person VALUES (1, 'ana'), (2, 'bob'), (3, 'ana');
+
+SELECT a.id, b.id FROM Person AS a JOIN Person AS b
+  ON b.email = a.email;                   -- 1 1, 1 3, 2 2, 3 1, 3 3
+SELECT a.id, b.id FROM Person AS a JOIN Person AS b
+  ON b.email = a.email AND a.id &lt;&gt; b.id;  -- 1 3, 3 1
+SELECT a.id, b.id FROM Person AS a JOIN Person AS b
+  ON b.email = a.email AND a.id &lt; b.id;   -- 1 3</pre>
+<div class="scroll"><table><thead><tr><th>uslov</th><th>šta ostaje</th><th>kada</th></tr></thead><tbody><tr><td>bez uslova</td><td>i red sa samim sobom</td><td>nikad kad se traži <i>drugi</i> red</td></tr><tr><td><code>a.id &lt;&gt; b.id</code></td><td>svaki par dvaput, u oba smera</td><td>uz svaki red treba spisak njegovih parnjaka</td></tr><tr><td><code>a.id &lt; b.id</code></td><td>svaki par jednom</td><td>trebaju parovi, ili samo da li postoji</td></tr></tbody></table></div>
+<p>Kod pokazivača na ključ taj uslov ne treba, osim ako red sme da pokazuje na samog sebe.</p></div></section>
+<section><h3>Red bez para</h3><div><p>Direktor nema šefa, prvi dan nema prethodni, a <code>managerId</code> je tada <code>NULL</code>. Običan <code>JOIN</code> takav red izostavi. Da li je to dobro, zavisi od pitanja:</p>
+<ul><li>„Ko zarađuje <b>više od</b> šefa?“ Bez šefa nema poređenja, pa je dobro da ispadne.</li><li>„Ispiši svakoga <b>i</b> njegovog šefa.“ Tada treba <code>LEFT JOIN</code>, inače spisak zaposlenih nije ceo.</li></ul></div></section>
+<section><h3>Koliko košta</h3><div><p>Značenje je „svaki sa svakim, pa filter“, ali se tako ne izvršava dok postoji čime da se par nađe:</p>
+<ul><li><b>po ključu:</b> n kratkih pretraga, O(n log n);</li><li><b>po koloni sa indeksom:</b> isto to, plus svi parovi koji zaista postoje;</li><li><b>bez indeksa:</b> baza napravi privremeni indeks ili heš tabelu, ili pročita celu tabelu za svaki red, O(n²).</li></ul>
+<p>Dve stvari vredi razdvojiti. Indeks ubrzava <i>nalaženje</i> parova, ali ne smanjuje njihov <i>broj</i>. Kad je 2.000 adresa isto, parova je 1.999.000, sa indeksom ili bez njega.</p></div></section>
+<section><h3>Kada nešto drugo</h3><div><ul><li><b>Treba samo koliko ih je istih.</b> <a href="group-by-i-agregati.html">GROUP BY</a> prebroji u jednom prolazu, bez ijednog para.</li><li><b>Treba sused po redosledu.</b> <code>LAG</code> i <code>LEAD</code> (<a href="susedni-redovi.html">susedni redovi</a>) gledaju sledeći <i>red</i>, a ne sledeću vrednost, pa praznine ne smetaju.</li><li><b>Treba samo jedan broj iz drugog reda.</b> <a href="podupit.html">Podupit</a> je često čitljiviji, i ne umnožava redove. Isti zadatak na oba načina: scena <a href="../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html#podupit">Podupit po redu</a>.</li><li><b>Nivoa je nepoznato mnogo.</b> Svaka kopija tabele je jedan korak naviše. Za celu putanju do vrha treba <code>WITH RECURSIVE</code>.</li></ul>
+<p>Samospajanje je pravi izbor kad odnos dva reda nije ni jednakost ni susedstvo: preklapanje dva termina iste sale, isti kupac sa različitim adresama, dve uplate istog iznosa u razmaku od pet minuta. Uslov se samo dopiše u <code>ON</code>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zamenjene uloge.</b> Nema poruke, a rezultat je odgovor na obrnuto pitanje.</li><li><b><code>DISTINCT</code> kao zakrpa.</b> Kod ponovljenih vrednosti jeste potreban, jer izlazi red po paru. Kod pokazivača na ključ nije, a ume da bude i greška: dva Marka bi postala jedan.</li><li><b>Sabiranje posle spoja.</b> Šefova plata je u onoliko redova koliko ima podređenih, pa je <code>SUM(m.salary)</code> preveliki.</li><li><b><code>NULL</code> u koloni po kojoj se spaja</b> nema par, čak ni sa drugim <a href="null-u-sql.html">NULL</a>-om.</li><li><b>Brisanje.</b> <code>DELETE</code> koji gleda istu tabelu ima u MySQL-u svoja ograničenja; o tome govori <a href="brisanje-redova.html">brisanje redova</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0180_consecutive_numbers/index.html">180. Consecutive Numbers</a>: Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.</li><li><a href="../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html">181. Employees Earning More Than Their Managers</a>: Ko zarađuje više od svog šefa, kad je i šef red iste tabele. Dve uloge, jedna tabela.</li><li><a href="../problems/leetcode_0182_duplicate_emails/index.html">182. Duplicate Emails</a>: Koje se adrese javljaju više od jednom. Duplikat nije osobina reda, nego cele grupe.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li><li><a href="../problems/leetcode_0196_delete_duplicate_emails/index.html">196. Delete Duplicate Emails</a>: Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.</li><li><a href="../problems/leetcode_0197_rising_temperature/index.html">197. Rising Temperature</a>: Koji su dani bili topliji od jučerašnjeg. Juče je datum za jedan manji, a ne prethodni red ni prethodni id.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="susedni-redovi.html">Adjacent rows</a><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="group-by-i-agregati.html">GROUP BY and aggregates</a><a class="tag" href="relaciona-tabela.html">Relational table</a><a class="tag" href="podupit.html">Subquery</a><a class="tag" href="spajanje-tabela.html">Table join</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":111,"of":145,"prev":{"name":"Root-to-leaf path","href":"put-od-korena-do-lista.html"},"next":{"name":"Shift-And","href":"shift-and.html"}}]);</script>
+</body>
+</html>

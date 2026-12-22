@@ -1,0 +1,5 @@
+[package]
+name = "pat_parse_dont_validate"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

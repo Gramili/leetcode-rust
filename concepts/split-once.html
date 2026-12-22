@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split_once</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">split_once</h1><p>Deli tekst na prvom razdvajaču na dva dela, ili kaže da razdvajača nema.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_once" target="_blank" rel="noopener">str::split_once ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.rsplit_once" target="_blank" rel="noopener">str::rsplit_once ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>split_once</code> nađe <b>prvi</b> razdvajač i vrati ono ispred i ono iza njega. Sam razdvajač ne ulazi ni u jedan deo. Ako ga nema, rezultat je <code>None</code>.</p>
+<pre>assert_eq!(<span class="t-num">"ime=Ana"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">Some</span>((<span class="t-num">"ime"</span>, <span class="t-num">"Ana"</span>)));
+assert_eq!(<span class="t-num">"a=b=c"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">Some</span>((<span class="t-num">"a"</span>, <span class="t-num">"b=c"</span>)));
+assert_eq!(<span class="t-num">"bez znaka"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">None</span>);</pre>
+<div class="strip"><div class="step"><span>tekst</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>.</b></span><span class="c "><b>5</b></span><span class="c compare"><b>e</b></span><span class="c "><b>9</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>delovi</span><div class="cells"><span class="c found"><b>5</b></span><span class="c found"><b>3</b></span><span class="c found"><b>.</b></span><span class="c found"><b>5</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>9</b></span><span class="c active"><b>3</b></span></div></div></div>
+<p>Oba dela su pogledi u isti tekst: adresa i dužina. Ništa se ne kopira i ne zauzima se memorija.</p></div></section>
+<section><h3>Prazan deo nije isto što i None</h3><div><p>Razdvajač na kraju ili na početku daje prazan deo. To je druga informacija od „razdvajača nema“:</p>
+<pre>assert_eq!(<span class="t-num">"1e"</span>.split_once(<span class="t-num">'e'</span>), <span class="t-ty">Some</span>((<span class="t-num">"1"</span>, <span class="t-num">""</span>)));
+assert_eq!(<span class="t-num">"e3"</span>.split_once(<span class="t-num">'e'</span>), <span class="t-ty">Some</span>((<span class="t-num">""</span>, <span class="t-num">"3"</span>)));
+assert_eq!(<span class="t-num">"13"</span>.split_once(<span class="t-num">'e'</span>), <span class="t-ty">None</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0065_valid_number/index.html#definicija">Valid Number</a> je ta razlika presudna. Tekst <code>13</code> je ispravan broj bez izložioca, a <code>1e</code> nije ispravan, jer je izložilac započet i ostao prazan.</p></div></section>
+<section><h3>Šta sve može da bude razdvajač</h3><div><p>Isto kao kod <a href="split.html">split</a> i <a href="str-find.html">str::find</a>: znak, tekst, spisak znakova ili funkcija.</p>
+<pre>assert_eq!(<span class="t-num">"2E10"</span>.split_once([<span class="t-num">'e'</span>, <span class="t-num">'E'</span>]), <span class="t-ty">Some</span>((<span class="t-num">"2"</span>, <span class="t-num">"10"</span>)));
+assert_eq!(<span class="t-num">"a -&gt; b"</span>.split_once(<span class="t-num">" -&gt; "</span>), <span class="t-ty">Some</span>((<span class="t-num">"a"</span>, <span class="t-num">"b"</span>)));
+<span class="t-kw">let</span> digit = |c: <span class="t-ty">char</span>| c.is_ascii_digit();
+assert_eq!(<span class="t-num">"soba7levo"</span>.split_once(digit), <span class="t-ty">Some</span>((<span class="t-num">"soba"</span>, <span class="t-num">"levo"</span>)));</pre></div></section>
+<section><h3>Kad razdvajač ne mora da postoji</h3><div><p>Često je drugi deo neobavezan. Tada <code>unwrap_or</code> daje zamenu za slučaj <code>None</code>:</p>
+<pre><span class="t-kw">fn</span> parts(number: &amp;<span class="t-ty">str</span>) -&gt; (&amp;<span class="t-ty">str</span>, &amp;<span class="t-ty">str</span>) {
+    number.split_once(<span class="t-num">'.'</span>).unwrap_or((number, <span class="t-num">""</span>))
+}
+assert_eq!(parts(<span class="t-num">"3.14"</span>), (<span class="t-num">"3"</span>, <span class="t-num">"14"</span>));
+assert_eq!(parts(<span class="t-num">"42"</span>), (<span class="t-num">"42"</span>, <span class="t-num">""</span>));
+assert_eq!(parts(<span class="t-num">"4."</span>), (<span class="t-num">"4"</span>, <span class="t-num">""</span>));</pre>
+<p>Poslednja dva reda daju isti oblik rezultata. Ko mora da razlikuje <code>42</code> i <code>4.</code>, ne sme da koristi ovu zamenu, nego <code>match</code>.</p>
+<p>Kad bez razdvajača nema smisla nastavljati, zgodan je <a href="let-else.html">let else</a>:</p>
+<pre><span class="t-kw">fn</span> port(address: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">u16</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>((_, port)) = address.rsplit_once(<span class="t-num">':'</span>) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-ty">None</span>;
+    };
+    port.parse().ok()
+}
+assert_eq!(port(<span class="t-num">"localhost:8080"</span>), <span class="t-ty">Some</span>(<span class="t-num">8080</span>));
+assert_eq!(port(<span class="t-num">"localhost"</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Od kraja</h3><div><p><code>rsplit_once</code> seče na <b>poslednjem</b> razdvajaču. Za ime fajla je to obično ono što treba:</p>
+<pre><span class="t-kw">let</span> file = <span class="t-num">"podaci.2026.csv"</span>;
+assert_eq!(file.split_once(<span class="t-num">'.'</span>), <span class="t-ty">Some</span>((<span class="t-num">"podaci"</span>, <span class="t-num">"2026.csv"</span>)));
+assert_eq!(file.rsplit_once(<span class="t-num">'.'</span>), <span class="t-ty">Some</span>((<span class="t-num">"podaci.2026"</span>, <span class="t-num">"csv"</span>)));</pre></div></section>
+<section><h3>Zašto ne split ili find</h3><div><p>Isto može i sa <code>find</code>, ali se tada dužina razdvajača piše ručno:</p>
+<pre><span class="t-kw">let</span> s = <span class="t-num">"ime=Ana"</span>;
+<span class="t-kw">let</span> at = s.find(<span class="t-num">'='</span>).unwrap();
+assert_eq!((&amp;s[..at], &amp;s[at + <span class="t-num">1</span>..]), (<span class="t-num">"ime"</span>, <span class="t-num">"Ana"</span>));</pre>
+<p>Ono <code>+ 1</code> važi samo za razdvajač od jednog bajta. Kod <code>split_once</code> te mogućnosti za grešku nema.</p>
+<p>Sa <code>split</code> i <code>collect</code> u vektor dobijaju se <b>svi</b> delovi, pa treba proveriti i koliko ih je. Za tačno dva dela je to više posla i jedno zauzimanje memorije više.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Drugi razdvajač ostaje u drugom delu.</b> Nekad je to greška u podacima, a nekad baš ono što treba. U zadatku <a href="../problems/leetcode_0065_valid_number/index.html#definicija">Valid Number</a> drugo slovo e ostane u izložiocu i tamo padne na proveri cifara.</li><li><b>Razmaci se ne skidaju.</b> Za <code>&quot;ime = Ana&quot;</code> sa razdvajačem <code>'='</code> delovi su <code>&quot;ime &quot;</code> i <code>&quot; Ana&quot;</code>. Dodaj <a href="trim.html">trim</a>.</li><li><b>Isečci nemaju ovu metodu</b> u stabilnom Rustu. Za bajtove se traži mesto sa <code>iter().position(...)</code>, pa <code>split_at</code>.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(n) u najgorem slučaju, kad razdvajača nema. Inače se čita samo do njega. Memorija je O(1).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="let-else.html">let else</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="split.html">split</a><a class="tag" href="split-at.html">split_at</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="string.html">String</a><a class="tag" href="strip-prefix.html">strip_prefix</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":92,"of":117,"prev":{"name":"split_first and split_last","href":"split-first.html"},"next":{"name":"split_whitespace","href":"split-whitespace.html"}}]);</script>
+</body>
+</html>

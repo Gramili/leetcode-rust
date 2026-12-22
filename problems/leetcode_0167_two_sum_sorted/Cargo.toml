@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0167_two_sum_sorted"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

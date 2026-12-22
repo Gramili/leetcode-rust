@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">get</h1><p>Pristup elementu ili delu niza koji umesto prekida programa vraća None.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.get" target="_blank" rel="noopener">slice::get ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.get_mut" target="_blank" rel="noopener">slice::get_mut ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.and_then" target="_blank" rel="noopener">Option::and_then ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Zapis <code>numbers[i]</code> prekida program ako mesto <code>i</code> ne postoji. <code>numbers.get(i)</code> umesto toga vraća <code>Option</code>: <code>Some</code> sa referencom na element, ili <code>None</code>.</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>];
+assert_eq!(numbers.get(<span class="t-num">1</span>), <span class="t-ty">Some</span>(&amp;<span class="t-num">20</span>));
+assert_eq!(numbers.get(<span class="t-num">3</span>), <span class="t-ty">None</span>);</pre>
+<p>Za razliku od provere <code>if i &lt; numbers.len()</code>, ovde ne može da se desi da proveriš jedan indeks, a pročitaš drugi. Provera i čitanje su ista radnja.</p></div></section>
+<section><h3>Kada uglaste zagrade, a kada get</h3><div><ul><li><b><code>[i]</code></b> kad je indeks <b>sigurno</b> ispravan, na primer brojač petlje do <code>len()</code>. Ako ipak nije, to je greška u programu, i bolje je da se odmah vidi.</li><li><b><code>get(i)</code></b> kad je „nema ga“ običan ishod, a ne greška: sused polja na ivici table, sledeći znak na kraju teksta.</li></ul></div></section>
+<section><h3>Table: dva poziva zaredom</h3><div><p>U tabeli tipa <code>Vec&lt;Vec&lt;char&gt;&gt;</code> mogu da nedostaju i red i kolona. <code>and_then</code> nastavlja samo ako je prvi korak uspeo:</p>
+<pre><span class="t-kw">let</span> board = [vec![<span class="t-num">'a'</span>, <span class="t-num">'b'</span>], vec![<span class="t-num">'c'</span>, <span class="t-num">'d'</span>]];
+<span class="t-kw">let</span> at = |r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>| board.get(r).and_then(|row| row.get(c));
+
+assert_eq!(at(<span class="t-num">1</span>, <span class="t-num">0</span>), <span class="t-ty">Some</span>(&amp;<span class="t-num">'c'</span>));
+assert_eq!(at(<span class="t-num">1</span>, <span class="t-num">2</span>), <span class="t-ty">None</span>); <span class="t-com">// nema kolone</span>
+assert_eq!(at(<span class="t-num">2</span>, <span class="t-num">0</span>), <span class="t-ty">None</span>); <span class="t-com">// nema reda</span></pre>
+<p>Obično poređenje tada odjednom pokriva i ivicu i pogrešnu vrednost: <code>at(r, c) != Some(&amp;'a')</code>.</p></div></section>
+<section><h3>Levo od nule</h3><div><p>Indeksi su <code>usize</code> i ne mogu da budu negativni. Zato <code>c - 1</code> za <code>c</code> jednako nuli prekida program u razvojnom režimu. <code>wrapping_sub</code> umesto toga „pređe u krug“ i da najveći mogući broj, a za njega <code>get</code> sigurno vraća <code>None</code>:</p>
+<pre><span class="t-kw">let</span> row = [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>];
+<span class="t-kw">let</span> left_of = |c: <span class="t-ty">usize</span>| row.get(c.wrapping_sub(<span class="t-num">1</span>));
+
+assert_eq!(left_of(<span class="t-num">1</span>), <span class="t-ty">Some</span>(&amp;<span class="t-num">'a'</span>));
+assert_eq!(left_of(<span class="t-num">0</span>), <span class="t-ty">None</span>);
+assert_eq!(0_usize.wrapping_sub(<span class="t-num">1</span>), <span class="t-ty">usize</span>::<span class="t-ty">MAX</span>);</pre>
+<p>Tako se sva četiri suseda polja obrađuju istim kodom, bez ijednog posebnog slučaja za ivicu. Isto se postiže sa <a href="checked-add-signed.html">checked_add_signed</a> kad je pomeraj broj sa znakom. Srodne operacije su na stranici <a href="wrapping-add.html">wrapping_add</a>.</p></div></section>
+<section><h3>Opsezi</h3><div><p><code>get</code> prima i opseg, pa vraća deo niza ili teksta. I tu <code>None</code> znači da opseg ne staje:</p>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+assert_eq!(numbers.get(<span class="t-num">1</span>..<span class="t-num">3</span>), <span class="t-ty">Some</span>(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>][..]));
+assert_eq!(numbers.get(<span class="t-num">3</span>..<span class="t-num">6</span>), <span class="t-ty">None</span>); <span class="t-com">// ne skraćuje se na [4]</span>
+
+<span class="t-com">// Kod teksta je None i kad bi opseg presekao slovo na pola.</span>
+assert_eq!(<span class="t-num">"šal"</span>.get(<span class="t-num">0</span>..<span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">"š"</span>)); <span class="t-com">// š zauzima dva bajta</span>
+assert_eq!(<span class="t-num">"šal"</span>.get(<span class="t-num">0</span>..<span class="t-num">1</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>get_mut</h3><div><p>Isto, samo što daje referencu kroz koju sme da se piše:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = numbers.get_mut(<span class="t-num">2</span>) {
+    *x += <span class="t-num">10</span>;
+}
+assert_eq!(numbers, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">13</span>]);</pre>
+<p>Istog imena je i metoda mape: <code>HashMap::get</code> vraća vrednost za ključ, ili <code>None</code> ako ključa nema.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Rezultat je <b>referenca</b>. Poredi se sa <code>Some(&amp;x)</code>, a ne sa <code>Some(x)</code>. Kad je potrebna sama vrednost malog tipa, dodaj <code>.copied()</code>.</li><li><code>get(i).unwrap()</code> nema smisla: to je <code>[i]</code>, samo duže i sa lošijom porukom.</li><li>Ako se <code>None</code> nikad ne obradi nego samo prosledi, pogledaj <a href="operator-upitnik.html">operator ?</a>.</li></ul>
+<p>U zadatku <a href="../problems/leetcode_0079_word_search/index.html#tabela">Word Search</a> <code>get</code> čuva ivice table, a <code>get_mut</code> u <a href="../problems/leetcode_0079_word_search/index.html#oznaka">drugom rešenju</a> daje polje na koje se upisuje oznaka.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0115_distinct_subsequences/index.html">115. Distinct Subsequences</a>: Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0153_find_min_rotated/index.html">153. Find Minimum in Rotated Sorted Array</a>: Nađi najmanji broj u rastućem nizu različitih brojeva koji je zarotiran, u vremenu O(log n).</li><li><a href="../problems/leetcode_0154_find_min_rotated_2/index.html">154. Find Minimum in Rotated Sorted Array II</a>: Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li><li><a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html">240. Search a 2D Matrix II</a>: Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="operator-upitnik.html">? operator</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":35,"of":117,"prev":{"name":"from_be_bytes and to_be_bytes","href":"from-be-bytes-i-to-be-bytes.html"},"next":{"name":"get_or_insert_with","href":"get-or-insert-with.html"}}]);</script>
+</body>
+</html>

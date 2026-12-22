@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knapsack</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Knapsack</h1><p><b>Problem ranca.</b> Od predmeta sa zadatom težinom treba popuniti ranac. Tabela po popunjenosti zamenjuje isprobavanje svih izbora, a smer petlje određuje da li se predmet troši.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Imaš ranac određene nosivosti i predmete sa zadatim težinama. Pitanja se razlikuju, ali im je oblik isti:</p>
+<ul><li>da li ranac može da se popuni <b>tačno</b>;</li><li>na koliko načina;</li><li>koji su to načini;</li><li>koliko najviše vredi ono što staje, ako predmeti imaju i vrednost.</li></ul>
+<p>Isti zadatak se često krije iza drugih reči: plaćanje kovanicama, deljenje niza na dva dela sa jednakim zbirom, kombinacije sa traženim zbirom. Prepoznaje se po tome što se <b>nešto bira, a važan je samo zbir izabranog</b>.</p></div></section>
+<section><h3>Zašto ne isprobati sve</h3><div><p>Za <code>n</code> predmeta izbora ima 2 na <code>n</code>. Većina njih, međutim, vodi u isto stanje: ako su uzeti predmeti od 3 i 4, ili samo onaj od 7, u rancu je 7. Za ono što sledi nije bitno kako se do 7 došlo.</p>
+<p>Različitih popunjenosti ima samo onoliko kolika je nosivost, i jedna više. Zato je dovoljno za svaku zapamtiti odgovor. To je <a href="dinamicko-programiranje.html">dinamičko programiranje</a> sa tabelom po zbiru.</p></div></section>
+<section><h3>Osnovni oblik</h3><div><p>Polje <code>s</code> govori da li zbir <code>s</code> može da se napravi. Na početku može samo nula, tako što se ne uzme ništa. Zatim se uvodi predmet po predmet:</p>
+<pre><span class="t-com">/// Da li neki od brojeva, svaki najviše jednom, daju tačno target.</span>
+<span class="t-kw">fn</span> can_fill(weights: &amp;[<span class="t-ty">usize</span>], target: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> can = vec![<span class="t-kw">false</span>; target + <span class="t-num">1</span>];
+    can[<span class="t-num">0</span>] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> &amp;w <span class="t-kw">in</span> weights {
+        <span class="t-com">// Naniže: can[s - w] je još stanje bez ovog predmeta.</span>
+        <span class="t-kw">for</span> s <span class="t-kw">in</span> (w..=target).rev() {
+            can[s] |= can[s - w];
+        }
+    }
+    can[target]
+}
+
+assert!(can_fill(&amp;[<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">9</span>], <span class="t-num">7</span>));
+assert!(!can_fill(&amp;[<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">9</span>], <span class="t-num">8</span>));
+assert!(!can_fill(&amp;[<span class="t-num">3</span>], <span class="t-num">6</span>)); <span class="t-com">// trojka je samo jedna</span></pre>
+<p>Tabela posle svakog predmeta, sa jedinicom tamo gde je zbir dostižan:</p>
+<div class="strip"><div class="step"><span>zbir    </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>početak </span><div class="cells"><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>predmet 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>predmet 4</span><div class="cells"><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>1</b></span></div></div></div>
+<p>Vreme je O(n · t) za nosivost <code>t</code>, a memorija O(t).</p></div></section>
+<section><h3>Smer petlje odlučuje sve</h3><div><p>Ovo je najvažnija stvar u celoj temi. Pri računanju polja <code>s</code> čita se polje <code>s − w</code>:</p>
+<ul><li><b>zbir opada</b>: polje <code>s − w</code> još nije menjano u ovom krugu, pa predmeta <code>w</code> u njemu nema. Svaki predmet se troši <b>najviše jednom</b>.</li><li><b>zbir raste</b>: polje <code>s − w</code> je malopre dopunjeno i možda već sadrži <code>w</code>. Isti predmet može da uđe <b>koliko god puta treba</b>.</li></ul>
+<pre><span class="t-kw">fn</span> reach(target: <span class="t-ty">usize</span>, w: <span class="t-ty">usize</span>, sums: <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">usize</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> can = vec![<span class="t-kw">false</span>; target + <span class="t-num">1</span>];
+    can[<span class="t-num">0</span>] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> s <span class="t-kw">in</span> sums {
+        can[s] |= can[s - w];
+    }
+    (<span class="t-num">0</span>..=target).filter(|&amp;s| can[s]).collect()
+}
+
+<span class="t-com">// Jedan predmet težine 3, nosivost 10.</span>
+assert_eq!(reach(<span class="t-num">10</span>, <span class="t-num">3</span>, (<span class="t-num">3</span>..=<span class="t-num">10</span>).rev()), [<span class="t-num">0</span>, <span class="t-num">3</span>]);
+assert_eq!(reach(<span class="t-num">10</span>, <span class="t-num">3</span>, <span class="t-num">3</span>..=<span class="t-num">10</span>), [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]);</pre>
+<p>Prvi oblik se zove ranac 0/1, a drugi neograničeni ranac. Oba su na delu u susednim zadacima: <a href="../problems/leetcode_0039_combination_sum/index.html#tabela">Combination Sum</a> ide naviše, a <a href="../problems/leetcode_0040_combination_sum_2/index.html#tabela">Combination Sum II</a> naniže.</p>
+<p>Kad svakog predmeta ima određen broj, ide se naniže, a u unutrašnjoj petlji se proba jedan primerak, dva, tri i tako dalje.</p></div></section>
+<section><h3>Redosled petlji: kombinacije ili nizovi</h3><div><p>Kod brojanja je bitno i koja je petlja spolja.</p>
+<pre><span class="t-com">/// Predmeti spolja: broji kombinacije.</span>
+<span class="t-kw">fn</span> combinations(coins: &amp;[<span class="t-ty">usize</span>], target: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> ways = vec![<span class="t-num">0</span>; target + <span class="t-num">1</span>];
+    ways[<span class="t-num">0</span>] = <span class="t-num">1</span>;
+    <span class="t-kw">for</span> &amp;c <span class="t-kw">in</span> coins {
+        <span class="t-kw">for</span> s <span class="t-kw">in</span> c..=target {
+            ways[s] += ways[s - c];
+        }
+    }
+    ways[target]
+}
+
+<span class="t-com">/// Zbir spolja: broji nizove, dakle i različite redoslede.</span>
+<span class="t-kw">fn</span> sequences(coins: &amp;[<span class="t-ty">usize</span>], target: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> ways = vec![<span class="t-num">0</span>; target + <span class="t-num">1</span>];
+    ways[<span class="t-num">0</span>] = <span class="t-num">1</span>;
+    <span class="t-kw">for</span> s <span class="t-kw">in</span> <span class="t-num">1</span>..=target {
+        ways[s] = coins.iter().filter(|&amp;&amp;c| c &lt;= s).map(|&amp;c| ways[s - c]).sum();
+    }
+    ways[target]
+}
+
+assert_eq!(combinations(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>], <span class="t-num">4</span>), <span class="t-num">3</span>); <span class="t-com">// 1111, 112, 22</span>
+assert_eq!(sequences(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>], <span class="t-num">4</span>), <span class="t-num">5</span>); <span class="t-com">// i 121 i 211</span></pre>
+<p>Kad su predmeti spolja, svi primerci prvog se dodaju pre drugog, pa svaki izbor ima samo jedan redosled. Kad je spolja zbir, na svako mesto može da dođe bilo koji predmet. O toj razlici govori stranica <a href="kombinacije.html">Kombinacije</a>.</p></div></section>
+<section><h3>Cela tabela u jednom broju</h3><div><p>Kad je odgovor samo da ili ne, polje tabele je jedan bit. Dodavanje predmeta težine <code>w</code> svim zbirovima odjednom je tada pomeranje za <code>w</code> mesta:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> can = 1_u64; <span class="t-com">// samo zbir 0</span>
+<span class="t-kw">for</span> w <span class="t-kw">in</span> [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">9</span>] {
+    can |= can &lt;&lt; w;
+}
+<span class="t-kw">let</span> sums: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">64</span>).filter(|s| (can &gt;&gt; s) &amp; <span class="t-num">1</span> == <span class="t-num">1</span>).collect();
+assert_eq!(sums, [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">12</span>, <span class="t-num">13</span>, <span class="t-num">16</span>]);</pre>
+<p>Pomeranje čita staru vrednost u celini, pa se predmet troši jednom, kao kod petlje naniže. Jedna mašinska instrukcija zameni do 64 koraka. Ograničenje je da zbir stane u tip, dakle do 63 za <code>u64</code>. Više na stranici <a href="pomeranje-bitova.html">Pomeranje bitova</a>.</p></div></section>
+<section><h3>Najveća vrednost</h3><div><p>Kad predmeti imaju i vrednost, u polju stoji najbolja vrednost za tu popunjenost, a <code>|=</code> postaje <code>max</code>:</p>
+<pre><span class="t-com">/// Parovi (težina, vrednost), svaki najviše jednom.</span>
+<span class="t-kw">fn</span> best_value(items: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">u32</span>)], capacity: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-num">0</span>; capacity + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> &amp;(w, v) <span class="t-kw">in</span> items {
+        <span class="t-kw">for</span> s <span class="t-kw">in</span> (w..=capacity).rev() {
+            best[s] = best[s].max(best[s - w] + v);
+        }
+    }
+    best[capacity]
+}
+
+<span class="t-kw">let</span> items = [(<span class="t-num">6</span>, <span class="t-num">60</span>), (<span class="t-num">5</span>, <span class="t-num">48</span>), (<span class="t-num">5</span>, <span class="t-num">48</span>)];
+assert_eq!(best_value(&amp;items, <span class="t-num">10</span>), <span class="t-num">96</span>); <span class="t-com">// dva puta po 5</span></pre>
+<p>Primer pokazuje i zašto <a href="pohlepni-izbor.html">pohlepni izbor</a> nije dovoljan. Predmet od 6 najviše vredi po jedinici težine, ali kad se on uzme, u ostatak od 4 ne staje ništa.</p></div></section>
+<section><h3>Kad se traže sami izbori</h3><div><p>Tabela lako odgovara „da li“ i „koliko“. Za spisak svih izbora postoje dva puta:</p>
+<ul><li>u polju čuvati spiskove umesto brojeva. Jednostavno je, ali se prave i izbori za sve manje zbirove;</li><li>u polju čuvati samo da ili ne, pa izbore naći <a href="vracanje-unazad.html">vraćanjem unazad</a> koje u tabeli proverava da li grana uspeva. To je <a href="odsecanje.html">odsecanje</a> bez ijednog promašaja.</li></ul>
+<p>Razlika je izmerena u zadatku <a href="../problems/leetcode_0039_combination_sum/index.html#poredjenje">Combination Sum</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Vreme O(n · t) zavisi od <b>vrednosti</b> broja <code>t</code>, a ne od njegove dužine. Za nosivost 40 to je sitnica, a za 10 na 12 tabela ne staje u memoriju. Zato se za ovakve algoritme kaže da su pseudopolinomijalni.</p>
+<p>Tabela ne pomaže ni kad težine nisu celi brojevi, jer tada popunjenost ne može da bude redni broj polja.</p>
+<p>Uz malo predmeta i ogromnu nosivost bolje je isprobavanje sa odsecanjem, ili podela predmeta na dve polovine čiji se zbirovi posle upare.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Pogrešan smer petlje.</b> Program radi i daje uverljive, ali pogrešne brojeve. Proveri na jednom predmetu: <code>[3]</code> i zbir 6.</li><li><b>Zaboravljena nula.</b> Bez <code>can[0] = true</code> odnosno <code>ways[0] = 1</code> cela tabela ostane prazna.</li><li><b>Predmet teži od ranca.</b> Opseg <code>w..=target</code> je tada prazan, pa je sve u redu. Kad se ide preko oduzimanja tipa <code>usize</code>, <code>s − w</code> bi prekinulo program.</li><li><b>Prekoračenje.</b> Broj načina raste brzo. Za veće ulaze treba <code>u64</code> ili račun po modulu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="odsecanje.html">Pruning</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":65,"of":145,"prev":{"name":"Karatsuba algorithm","href":"karacubin-algoritam.html"},"next":{"name":"Knuth-Morris-Pratt","href":"kmp.html"}}]);</script>
+</body>
+</html>

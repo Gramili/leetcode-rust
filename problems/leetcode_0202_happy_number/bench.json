@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 1, "seen_set": 494.36, "floyd": 96.92, "known_cycle": 43.52, "small_table": 3.21},
+    {"n": 2, "seen_set": 531.85, "floyd": 99.14, "known_cycle": 53.33, "small_table": 5.13},
+    {"n": 3, "seen_set": 650.72, "floyd": 118.43, "known_cycle": 66.68, "small_table": 7.47},
+    {"n": 5, "seen_set": 692.58, "floyd": 133.85, "known_cycle": 77.30, "small_table": 12.33},
+    {"n": 7, "seen_set": 705.08, "floyd": 144.19, "known_cycle": 82.01, "small_table": 17.62},
+    {"n": 10, "seen_set": 744.25, "floyd": 159.46, "known_cycle": 89.52, "small_table": 25.83}
+  ],
+  "happy": [
+    {"n": 1, "seen_set": 119.06, "floyd": 33.89, "known_cycle": 17.65, "small_table": 3.24},
+    {"n": 2, "seen_set": 143.38, "floyd": 44.05, "known_cycle": 26.75, "small_table": 5.14},
+    {"n": 3, "seen_set": 199.71, "floyd": 62.94, "known_cycle": 37.64, "small_table": 7.48},
+    {"n": 5, "seen_set": 218.73, "floyd": 73.24, "known_cycle": 44.94, "small_table": 12.30},
+    {"n": 7, "seen_set": 236.16, "floyd": 87.63, "known_cycle": 51.44, "small_table": 17.81},
+    {"n": 10, "seen_set": 251.96, "floyd": 103.64, "known_cycle": 60.78, "small_table": 25.77}
+  ],
+  "unhappy": [
+    {"n": 1, "seen_set": 622.10, "floyd": 114.04, "known_cycle": 50.46, "small_table": 3.23},
+    {"n": 2, "seen_set": 661.88, "floyd": 110.88, "known_cycle": 58.86, "small_table": 5.16},
+    {"n": 3, "seen_set": 720.30, "floyd": 126.48, "known_cycle": 70.00, "small_table": 7.47},
+    {"n": 5, "seen_set": 760.76, "floyd": 142.23, "known_cycle": 81.90, "small_table": 12.29},
+    {"n": 7, "seen_set": 774.54, "floyd": 152.56, "known_cycle": 86.23, "small_table": 17.63},
+    {"n": 10, "seen_set": 767.49, "floyd": 167.81, "known_cycle": 93.49, "small_table": 25.75}
+  ]
+}

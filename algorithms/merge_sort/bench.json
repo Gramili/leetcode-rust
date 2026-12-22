@@ -1,0 +1,26 @@
+{
+  "slucajan": [
+    {"n": 10, "insertion": 88.5, "merge_sort": 254.9, "std": 85.5},
+    {"n": 30, "insertion": 418.1, "merge_sort": 1042.1, "std": 365.5},
+    {"n": 100, "insertion": 2826.0, "merge_sort": 4354.8, "std": 1691.0},
+    {"n": 1000, "insertion": 173767.2, "merge_sort": 61359.2, "std": 20313.2},
+    {"n": 10000, "insertion": 16296557.2, "merge_sort": 813678.6, "std": 254988.7},
+    {"n": 100000, "insertion": 1829453846.5, "merge_sort": 10220177.5, "std": 3245538.0}
+  ],
+  "sortiran": [
+    {"n": 10, "insertion": 10.5, "merge_sort": 173.4, "std": 9.4},
+    {"n": 30, "insertion": 39.2, "merge_sort": 602.7, "std": 53.3},
+    {"n": 100, "insertion": 106.7, "merge_sort": 2270.7, "std": 108.3},
+    {"n": 1000, "insertion": 954.5, "merge_sort": 28428.1, "std": 741.0},
+    {"n": 10000, "insertion": 9732.0, "merge_sort": 363448.4, "std": 6259.2},
+    {"n": 100000, "insertion": 136891.0, "merge_sort": 4576481.2, "std": 119375.8}
+  ],
+  "obrnut": [
+    {"n": 10, "insertion": 41.4, "merge_sort": 160.3, "std": 43.5},
+    {"n": 30, "insertion": 428.1, "merge_sort": 553.0, "std": 64.0},
+    {"n": 100, "insertion": 4293.8, "merge_sort": 2049.8, "std": 129.8},
+    {"n": 1000, "insertion": 327208.6, "merge_sort": 25828.9, "std": 2044.0},
+    {"n": 10000, "insertion": 32604945.5, "merge_sort": 332574.7, "std": 152211.9},
+    {"n": 100000, "insertion": 3832854699.0, "merge_sort": 4263974.0, "std": 2722320.8}
+  ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myers' bit-parallel algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Myers' bit-parallel algorithm</h1><p><b>Majersov postupak.</b> Rastojanje izmene računa po 64 polja odjednom: kolona tabele se pamti kao bitovi koji kažu gde raste, a gde opada.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p>Tabela za <a href="rastojanje-izmene.html">rastojanje izmene</a> ima m · n polja. Svako polje zavisi od gornjeg, levog i gornjeg levog, pa deluje kao da se moraju računati jedno po jedno. Ipak, u njoj ima mnogo manje podataka nego što izgleda.</p></div></section>
+<section><h3>Susedi se razlikuju najviše za jedan</h3><div><p>Uzmimo dva polja jedno ispod drugog. Donje odgovara početku dužem za jedno slovo, a jedno slovo više može da promeni odgovor najviše za jednu izmenu. Razlika je zato uvek <b>+1, 0 ili −1</b>. Isto važi za polja jedno pored drugog.</p>
+<div class="strip"><div class="step"><span>kolona       </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>razlike      </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>-1</b></span><span class="c found"><b>-1</b></span><span class="c compare"><b>+1</b></span><span class="c compare"><b>+1</b></span></div></div></div>
+<p>Kolona se onda može zapisati kao dva niza bitova: <code>up</code> ima jedinicu gde je razlika +1, a <code>down</code> gde je −1. Gde su obe nule, susedi su isti. Šezdeset četiri reda staju u dva broja tipa <code>u64</code>.</p></div></section>
+<section><h3>Jedan korak</h3><div><p>Za svako slovo drugog teksta se iz stare kolone dobije nova. Pre toga se, kao kod postupka <a href="shift-and.html">Shift-And</a>, za svako slovo zapiše na kojim mestima prvog teksta stoji.</p>
+<pre><span class="t-com">/// Rastojanje izmene; prva reč ima od 1 do 64 mala slova.</span>
+<span class="t-kw">fn</span> distance(word: &amp;<span class="t-ty">str</span>, text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> places = [0_u64; <span class="t-num">26</span>];
+    <span class="t-kw">for</span> (bit, c) <span class="t-kw">in</span> word.bytes().enumerate() {
+        places[<span class="t-ty">usize</span>::from(c - <span class="t-num">b'a'</span>)] |= <span class="t-num">1</span> &lt;&lt; bit;
+    }
+    <span class="t-com">// Prva kolona je 0, 1, 2, 3..., dakle svuda raste.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> up, <span class="t-kw">mut</span> down) = (<span class="t-ty">u64</span>::<span class="t-ty">MAX</span>, 0_u64);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> score = word.len() <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> text.bytes() {
+        <span class="t-kw">let</span> same = places[<span class="t-ty">usize</span>::from(c - <span class="t-num">b'a'</span>)];
+        <span class="t-com">// Gde je novo polje jednako polju gore levo?</span>
+        <span class="t-kw">let</span> equal = (((same &amp; up).wrapping_add(up)) ^ up) | same | down;
+        <span class="t-com">// Razlike prema levoj koloni.</span>
+        <span class="t-kw">let</span> plus = down | !(equal | up);
+        <span class="t-kw">let</span> minus = up &amp; equal;
+        <span class="t-com">// Poslednji red: samo on se pamti kao broj.</span>
+        score += (plus &gt;&gt; (word.len() - <span class="t-num">1</span>) &amp; <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+        score -= (minus &gt;&gt; (word.len() - <span class="t-num">1</span>) &amp; <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+        <span class="t-com">// Spusti razlike za jedan red. U nultom redu je uvek +1.</span>
+        <span class="t-kw">let</span> (plus, minus) = (plus &lt;&lt; <span class="t-num">1</span> | <span class="t-num">1</span>, minus &lt;&lt; <span class="t-num">1</span>);
+        <span class="t-kw">let</span> touched = same | down;
+        up = minus | !(touched | plus);
+        down = plus &amp; touched;
+    }
+    score
+}
+
+assert_eq!(distance(<span class="t-num">"horse"</span>, <span class="t-num">"ros"</span>), <span class="t-num">3</span>);
+assert_eq!(distance(<span class="t-num">"intention"</span>, <span class="t-num">"execution"</span>), <span class="t-num">5</span>);
+assert_eq!(distance(<span class="t-num">"abc"</span>, <span class="t-num">""</span>), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Otkud ove naredbe</h3><div><p>Svaka se dobija iz slike četiri susedna polja: gore levo, gore, levo i novo. Dve su jednostavne:</p>
+<ul><li><b><code>minus = up &amp; equal</code></b>. Levo polje je za 1 veće od gore levog (<code>up</code>), a novo je jednako gore levom (<code>equal</code>). Novo je dakle za 1 manje od levog.</li><li><b><code>plus = down | !(equal | up)</code></b>. Ako je levo za 1 manje od gore levog, novo mora da bude veće od levog. Isto i ako su gore levo i levo jednaki, a novo nije jednako njima.</li></ul>
+<p>Na isti način se iz razlika prema levoj koloni i podatka o istim slovima dobiju nove razlike po redovima, samo što se gleda polje iznad. Otuda pomeranje za jedno mesto.</p></div></section>
+<section><h3>Uloga sabiranja</h3><div><p>Podatak <code>equal</code> je najteži, jer za jedan red može da zavisi od reda iznad u istoj koloni, a taj od reda iznad njega. Niz takvih zavisnosti ide baš preko uzastopnih jedinica u <code>up</code>.</p>
+<p>Prenos kod sabiranja radi isto: jedinica dodata na početak niza jedinica stigne do njegovog kraja. Zato jedno sabiranje zameni celu petlju.</p>
+<pre><span class="t-kw">let</span> up = 0b0001_1110_u64;
+<span class="t-kw">let</span> hit = 0b0000_0010_u64; <span class="t-com">// pogodak na početku niza jedinica</span>
+
+assert_eq!(hit + up, 0b0010_0000); <span class="t-com">// prenos je prošao kroz ceo niz</span>
+assert_eq!((hit + up) ^ up, 0b0011_1110); <span class="t-com">// i usput obeležio sva mesta</span></pre>
+<p>Prenos sme i da ispadne sa vrha broja, pa se koristi <a href="wrapping-add.html">wrapping_add</a>.</p></div></section>
+<section><h3>Duži tekstovi</h3><div><p>Kolona duža od 64 reda se deli na blokove. Iz bloka u blok prelazi samo razlika prema levoj koloni u poslednjem redu, dakle +1, 0 ili −1. Na delu, sa blokovima: <a href="../problems/leetcode_0072_edit_distance/index.html#bitovi">Edit Distance</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je O(m · n / 64), a memorija O(m). Vreme <b>ne zavisi od sadržaja</b>: isto je za slične i za potpuno različite tekstove.</p></div></section>
+<section><h3>Kad ne pomaže</h3><div><ul><li><b>Različite cene.</b> Ako zamena košta 2, a brisanje 1, razlike suseda mogu da budu i veće, pa dva bita više nisu dovoljna.</li><li><b>Treba i spisak izmena.</b> Bitovi svake kolone bi se tada morali čuvati, što je i dalje 32 puta manje od tabele brojeva od 64 bita, ali kod postaje složeniji.</li><li><b>Vrlo slični tekstovi.</b> <a href="../problems/leetcode_0072_edit_distance/index.html#dijagonale">Talasi po dijagonalama</a> tada pogledaju samo mali deo tabele i budu brži.</li><li><b>Sasvim kratke reči.</b> Priprema tabele za sva slova košta više od samog računa.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Bitovi iznad dužine reči sadrže besmislene vrednosti. To ne smeta, jer se podaci kreću samo ka višim bitovima, a čita se tačno bit poslednjeg slova.</li><li>U nulti red uvek ulazi +1 (<code>plus &lt;&lt; 1 | 1</code>). Bez toga se dobija drugi zadatak: najbolje pojavljivanje reči <b>bilo gde</b> u tekstu. I on je koristan, i baš zbog njega je postupak prvobitno objavljen.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="rastojanje-izmene.html">Edit distance</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":84,"of":145,"prev":{"name":"Morris traversal","href":"morisov-obilazak.html"},"next":{"name":"Nearest smaller element","href":"najblizi-manji.html"}}]);</script>
+</body>
+</html>

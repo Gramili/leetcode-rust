@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>last_mut</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">last_mut</h1><p>Vraća poslednji element niza tako da sme da se menja, ili None ako je niz prazan.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.last_mut" target="_blank" rel="noopener">slice::last_mut ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.last" target="_blank" rel="noopener">slice::last ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.split_last_mut" target="_blank" rel="noopener">slice::split_last_mut ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>last_mut</code> daje pristup poslednjem elementu. Vrednost ostaje u nizu, a dobija se referenca preko koje se može menjati:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(last) = nums.last_mut() {
+    *last += <span class="t-num">10</span>;
+}
+assert_eq!(nums, [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">14</span>]);</pre>
+<div class="strip"><div class="step"><span>pre  </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c found"><b>14</b></span></div></div></div>
+<p>Niz može da bude prazan, pa je rezultat <code>Option&lt;&amp;mut T&gt;</code>. Prazan slučaj ne može da se zaboravi, jer se do elementa dolazi samo kroz <code>Some</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> empty: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+assert_eq!(empty.last_mut(), <span class="t-ty">None</span>);</pre>
+<p>Bez ove metode bi pisalo <code>nums[nums.len() - 1]</code>. To kod praznog niza prekida program, jer 0 − 1 ne staje u <code>usize</code>.</p></div></section>
+<section><h3>Nastavi poslednju grupu ili počni novu</h3><div><p>Ovo je obrazac zbog kog se metoda najčešće sreće. Rezultat se gradi kao niz grupa, a novi element pripada ili poslednjoj ili novoj:</p>
+<pre><span class="t-kw">fn</span> merge(sorted: &amp;[(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)]) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> merged: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;(start, end) <span class="t-kw">in</span> sorted {
+        <span class="t-kw">match</span> merged.last_mut() {
+            <span class="t-ty">Some</span>(group) <span class="t-kw">if</span> start &lt;= group.<span class="t-num">1</span> =&gt; group.<span class="t-num">1</span> = group.<span class="t-num">1</span>.max(end),
+            _ =&gt; merged.push((start, end)),
+        }
+    }
+    merged
+}
+
+assert_eq!(merge(&amp;[(<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">6</span>), (<span class="t-num">8</span>, <span class="t-num">9</span>)]), [(<span class="t-num">1</span>, <span class="t-num">6</span>), (<span class="t-num">8</span>, <span class="t-num">9</span>)]);</pre>
+<p>Grana <code>_</code> pokriva dva slučaja odjednom: grupe još nema, ili postoji ali ne odgovara. U oba se radi isto. <a href="match-sa-uslovom.html">Uslov u grani</a> je taj koji ih spaja. Tako rade rešenja zadataka <a href="../problems/leetcode_0056_merge_intervals/index.html#sortiranje">Merge Intervals</a> i <a href="../problems/leetcode_0057_insert_interval/index.html#dodaj_sortiraj">Insert Interval</a>.</p>
+<p>Isti oblik broji uzastopna ponavljanja:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> runs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">char</span>, <span class="t-ty">usize</span>)&gt; = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">"aabccc"</span>.chars() {
+    <span class="t-kw">match</span> runs.last_mut() {
+        <span class="t-ty">Some</span>((letter, count)) <span class="t-kw">if</span> *letter == c =&gt; *count += <span class="t-num">1</span>,
+        _ =&gt; runs.push((c, <span class="t-num">1</span>)),
+    }
+}
+assert_eq!(runs, [(<span class="t-num">'a'</span>, <span class="t-num">2</span>), (<span class="t-num">'b'</span>, <span class="t-num">1</span>), (<span class="t-num">'c'</span>, <span class="t-num">3</span>)]);</pre></div></section>
+<section><h3>Zašto prevodilac dozvoljava push</h3><div><p>U grani <code>_</code> se niz menja dok je još u toku <code>match</code> nad referencom na njegov element. To je dozvoljeno zato što se ta referenca u grani <code>_</code> nigde ne koristi, pa pozajmica tu više ne traje.</p>
+<p>Ako se referenca sačuva i koristi posle <code>push</code>, prevodilac to odbija:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> last = nums.last_mut().unwrap();
+nums.push(<span class="t-num">3</span>); <span class="t-com">// greška: nums je još pozajmljen</span>
+*last = <span class="t-num">9</span>;</pre>
+<p>Razlog nije formalnost. <code>push</code> može da preseli ceo niz na drugo mesto u memoriji, i referenca bi ostala da pokazuje na staro.</p></div></section>
+<section><h3>Deo niza</h3><div><p>Metoda pripada <a href="isecak.html">isečku</a>, pa radi i nad delom. <code>nums[..count].last_mut()</code> je poslednji od prvih <code>count</code>, što je korisno kad se gotov deo rezultata čuva na početku istog niza:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> count = <span class="t-num">2</span>;
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(last) = nums[..count].last_mut() {
+    *last = <span class="t-num">60</span>;
+}
+assert_eq!(nums, [<span class="t-num">5</span>, <span class="t-num">60</span>, <span class="t-num">7</span>, <span class="t-num">8</span>]);
+assert_eq!(nums[..<span class="t-num">0</span>].last_mut(), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Srodne metode</h3><div><ul><li><code>last</code> daje referencu samo za čitanje.</li><li><code>first</code> i <code>first_mut</code> rade isto na početku.</li><li><a href="push-i-pop.html"><code>pop</code></a> poslednji element <b>izvadi</b> iz niza, pa ga daje u vlasništvo.</li><li><code>split_last_mut</code> daje poslednji i sve ostale istovremeno, pa mogu da se menjaju zajedno:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((last, rest)) = nums.split_last_mut() {
+    rest[<span class="t-num">0</span>] += *last; <span class="t-com">// oba dela su dostupna</span>
+    *last = <span class="t-num">0</span>;
+}
+assert_eq!(nums, [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">0</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zvezdica.</b> Kod brojeva je <code>last</code> referenca, pa se menja sa <code>*last = ...</code>. Kod polja u paru ili strukturi zvezdica nije potrebna: <code>group.1 = ...</code>.</li><li><b>Ime.</b> Postoji i metoda iteratora <code>last()</code>, koja prođe kroz ceo iterator da bi došla do poslednjeg. <code>nums.last()</code> je odmah, a <code>nums.iter().map(...).last()</code> nije.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(1): poznati su početak i dužina, pa se mesto poslednjeg odmah izračuna.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":48,"of":117,"prev":{"name":"join and concat","href":"join-i-concat.html"},"next":{"name":"leading_zeros and ilog2","href":"leading-zeros-i-ilog2.html"}}]);</script>
+</body>
+</html>

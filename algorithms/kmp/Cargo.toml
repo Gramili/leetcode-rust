@@ -1,0 +1,5 @@
+[package]
+name = "algo_kmp"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

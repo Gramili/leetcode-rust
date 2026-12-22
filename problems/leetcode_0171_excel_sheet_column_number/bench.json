@@ -1,0 +1,11 @@
+{
+  "random": [
+    {"n": 1, "horner": 7.67, "place_weights": 7.37},
+    {"n": 2, "horner": 8.63, "place_weights": 8.80},
+    {"n": 3, "horner": 10.15, "place_weights": 9.83},
+    {"n": 4, "horner": 10.51, "place_weights": 12.20},
+    {"n": 5, "horner": 11.78, "place_weights": 12.43},
+    {"n": 6, "horner": 12.84, "place_weights": 14.52},
+    {"n": 7, "horner": 13.88, "place_weights": 14.51}
+  ]
+}

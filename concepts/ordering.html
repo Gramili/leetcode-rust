@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordering</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Ordering</h1><p>Rezultat poređenja dve vrednosti, sa tačno tri mogućnosti: manje, jednako, veće.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/cmp/enum.Ordering.html" target="_blank" rel="noopener">Ordering ↗</a><a href="https://doc.rust-lang.org/std/cmp/trait.Ord.html#tymethod.cmp" target="_blank" rel="noopener">Ord::cmp ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p>Metoda <code>cmp</code> poredi dve vrednosti i vraća <code>Ordering</code>, tip sa tri moguće vrednosti:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+assert_eq!(<span class="t-num">3</span>.cmp(&amp;<span class="t-num">5</span>), <span class="t-ty">Ordering</span>::<span class="t-ty">Less</span>);
+assert_eq!(<span class="t-num">5</span>.cmp(&amp;<span class="t-num">5</span>), <span class="t-ty">Ordering</span>::<span class="t-ty">Equal</span>);
+assert_eq!(<span class="t-num">9</span>.cmp(&amp;<span class="t-num">5</span>), <span class="t-ty">Ordering</span>::<span class="t-ty">Greater</span>);</pre>
+<p>Čita se sleva: <code>a.cmp(&amp;b)</code> govori kakvo je <code>a</code> u odnosu na <code>b</code>. Argument je referenca, jer poređenje ne treba da preuzme vrednost.</p></div></section>
+<section><h3>Zašto je bolji od dva if</h3><div><p>Kod tri ishoda se lako pogreši sa <code>if</code>, <code>else if</code> i <code>else</code>: jedan slučaj se zaboravi ili se umesto <code>&lt;</code> napiše <code>&lt;=</code>. <code>match</code> mora da pokrije sve tri vrednosti, pa zaboravljen slučaj ne može ni da se prevede.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+<span class="t-com">/// Binarna pretraga u sortiranom nizu.</span>
+<span class="t-kw">fn</span> find(numbers: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> from, <span class="t-kw">mut</span> to) = (<span class="t-num">0</span>, numbers.len());
+    <span class="t-kw">while</span> from &lt; to {
+        <span class="t-kw">let</span> middle = from + (to - from) / <span class="t-num">2</span>;
+        <span class="t-kw">match</span> numbers[middle].cmp(&amp;target) {
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Less</span> =&gt; from = middle + <span class="t-num">1</span>,
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Greater</span> =&gt; to = middle,
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Equal</span> =&gt; <span class="t-kw">return</span> <span class="t-ty">Some</span>(middle),
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+<span class="t-kw">let</span> numbers = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">15</span>];
+assert_eq!(find(&amp;numbers, <span class="t-num">8</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(find(&amp;numbers, <span class="t-num">4</span>), <span class="t-ty">None</span>);</pre>
+<p>Na isti način se u <a href="../problems/leetcode_0001_two_sum/index.html#dva_pokazivaca">Two Sum</a> odlučuje koji se pokazivač pomera.</p></div></section>
+<section><h3>Sortiranje po više osobina</h3><div><p>Funkcije za sortiranje očekuju baš <code>Ordering</code>. Dva poređenja se nadovezuju sa <code>then_with</code>: drugo važi samo ako je prvo dalo jednakost.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-num">"som"</span>, <span class="t-num">"lopta"</span>, <span class="t-num">"rak"</span>, <span class="t-num">"jabuka"</span>];
+
+<span class="t-com">// Prvo po dužini, a kod iste dužine po abecedi.</span>
+words.sort_by(|a, b| a.len().cmp(&amp;b.len()).then_with(|| a.cmp(b)));
+assert_eq!(words, [<span class="t-num">"rak"</span>, <span class="t-num">"som"</span>, <span class="t-num">"lopta"</span>, <span class="t-num">"jabuka"</span>]);
+
+<span class="t-com">// Obrnut redosled: od najduže.</span>
+words.sort_by(|a, b| a.len().cmp(&amp;b.len()).reverse());
+assert_eq!(words[<span class="t-num">0</span>], <span class="t-num">"jabuka"</span>);</pre></div></section>
+<section><h3>Kako porediti sopstvene tipove</h3><div><p>Ako sva polja umeju da se porede, dovoljno je <code>derive</code>. Porede se redom kojim su napisana:</p>
+<pre>#[derive(<span class="t-ty">PartialEq</span>, <span class="t-ty">Eq</span>, <span class="t-ty">PartialOrd</span>, <span class="t-ty">Ord</span>, <span class="t-ty">Debug</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Version</span> {
+    major: <span class="t-ty">u32</span>,
+    minor: <span class="t-ty">u32</span>,
+}
+
+assert!(<span class="t-ty">Version</span> { major: <span class="t-num">2</span>, minor: <span class="t-num">0</span> } &gt; <span class="t-ty">Version</span> { major: <span class="t-num">1</span>, minor: <span class="t-num">9</span> });</pre></div></section>
+<section><h3>Decimalni brojevi</h3><div><p>Za <code>f64</code> ne postoji <code>cmp</code>, jer se <code>NaN</code> ne može porediti ni sa čim. Postoji <code>partial_cmp</code>, koji vraća <code>Option&lt;Ordering&gt;</code>, i <code>total_cmp</code>, koji i za <code>NaN</code> ima dogovoreno mesto:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+assert_eq!(<span class="t-num">1</span>.5_f64.partial_cmp(&amp;<span class="t-num">2</span>.<span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-ty">Ordering</span>::<span class="t-ty">Less</span>));
+assert_eq!(<span class="t-ty">f64</span>::<span class="t-ty">NAN</span>.partial_cmp(&amp;<span class="t-num">2</span>.<span class="t-num">0</span>), <span class="t-ty">None</span>);
+assert_eq!(<span class="t-num">1</span>.5_f64.total_cmp(&amp;<span class="t-num">2</span>.<span class="t-num">0</span>), <span class="t-ty">Ordering</span>::<span class="t-ty">Less</span>);</pre></div></section>
+<section><h3>Zamka</h3><div><p>Poređenje oduzimanjem, <code>a - b</code>, poznato iz jezika C, u Rustu nema smisla: <code>cmp</code> je jednako brz, a oduzimanje može da prekorači granice tipa i da pogrešan odgovor.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0015_three_sum/index.html">15. 3Sum</a>: Nađi sve različite trojke brojeva čiji je zbir nula.</li><li><a href="../problems/leetcode_0016_three_sum_closest/index.html">16. 3Sum Closest</a>: Nađi zbir tri broja koji je najbliži zadatom cilju.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0035_search_insert/index.html">35. Search Insert Position</a>: Nađi mesto broja u rastućem nizu, ili mesto na kom bi stajao.</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0154_find_min_rotated_2/index.html">154. Find Minimum in Rotated Sorted Array II</a>: Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.</li><li><a href="../problems/leetcode_0165_compare_version/index.html">165. Compare Version Numbers</a>: Uporedi dve verzije oblika 1.02.3 revizija po revizija.</li><li><a href="../problems/leetcode_0167_two_sum_sorted/index.html">167. Two Sum II - Input Array Is Sorted</a>: U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":66,"of":117,"prev":{"name":"or_default","href":"or-default.html"},"next":{"name":"overflowing_add","href":"overflowing-add.html"}}]);</script>
+</body>
+</html>

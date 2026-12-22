@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast exponentiation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Fast exponentiation</h1><p><b>Brzo stepenovanje.</b> Stepen sa ogromnim izložiocem u nekoliko desetina množenja, preko kvadriranja i bitova izložioca.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Stepen xⁿ je po definiciji n množenja. Za n = 1.000 to je prihvatljivo, a za n od dve milijarde nije. Brzo stepenovanje isti posao radi u najviše dva množenja po <b>bitu</b> izložioca, pa ih ni za dve milijarde nema više od 64.</p></div></section>
+<section><h3>Dva načina da se ideja ispriča</h3><div><p><b>Polovljenje.</b> Parni stepen je kvadrat polovine: x¹² = (x⁶)². Neparni je isto to, uz još jedan činilac: x¹³ = (x⁶)² · x. Polovina se računa na isti način, sve do x⁰ = 1.</p>
+<p><b>Bitovi.</b> Broj 13 je binarno <code>1101</code>, dakle 8 + 4 + 1. Zato je x¹³ = x⁸ · x⁴ · x. Stepeni x, x², x⁴, x⁸ nastaju jedan iz drugog, kvadriranjem:</p>
+<div class="strip"><div class="step"><span>kvadrati</span><div class="cells"><span class="c compare"><b>x</b><small>1</small></span><span class="c "><b>x²</b><small>0</small></span><span class="c compare"><b>x⁴</b><small>1</small></span><span class="c compare"><b>x⁸</b><small>1</small></span></div></div></div>
+<p>Ispod svakog kvadrata je odgovarajući bit izložioca 13, od najnižeg. Množe se samo obeleženi.</p>
+<p>To je isti postupak, jednom ispričan odozgo, a jednom odozdo. Prvi se prirodno piše <a href="rekurzija.html">rekurzijom</a>, a drugi petljom.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-kw">fn</span> power(<span class="t-kw">mut</span> base: <span class="t-ty">u64</span>, <span class="t-kw">mut</span> exponent: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> exponent &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> exponent &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result *= base; <span class="t-com">// ovaj kvadrat ulazi u proizvod</span>
+        }
+        exponent &gt;&gt;= <span class="t-num">1</span>;
+        <span class="t-kw">if</span> exponent &gt; <span class="t-num">0</span> {
+            base *= base; <span class="t-com">// sledeći kvadrat</span>
+        }
+    }
+    result
+}
+
+assert_eq!(power(<span class="t-num">3</span>, <span class="t-num">13</span>), <span class="t-num">1_594_323</span>);
+assert_eq!(power(<span class="t-num">7</span>, <span class="t-num">0</span>), <span class="t-num">1</span>);
+assert_eq!(power(<span class="t-num">2</span>, <span class="t-num">63</span>), <span class="t-num">1</span> &lt;&lt; <span class="t-num">63</span>);</pre>
+<p>Drugi <code>if</code> izostavlja poslednje kvadriranje, koje nikome ne treba. Kod celih brojeva je važan: za 2⁶³ bi se baza na kraju kvadrirala na 2⁶⁴, što u <code>u64</code> ne staje.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>U svakom krugu važi ista jednakost:</p>
+<p><b>result · (base na exponent) = traženi stepen</b></p>
+<p>Na početku je <code>result</code> 1, pa je jednakost očigledna. Kad je izložilac neparan, jedan činilac prelazi iz stepena u <code>result</code>. Zatim se baza kvadrira, a izložilac prepolovi, i vrednost stepena se ne menja. Na kraju je izložilac 0, pa je ceo odgovor u <code>result</code>.</p></div></section>
+<section><h3>Ostatak pri deljenju</h3><div><p>Najčešća upotreba nije sam stepen, nego njegov ostatak. Broj 3¹⁰⁰⁰ ima 478 cifara, ali ostatak pri deljenju sa milion je mali. Dovoljno je da se ostatak uzme posle svakog množenja:</p>
+<pre><span class="t-kw">fn</span> power_mod(<span class="t-kw">mut</span> base: <span class="t-ty">u64</span>, <span class="t-kw">mut</span> exponent: <span class="t-ty">u64</span>, modulus: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-num">1</span> % modulus;
+    base %= modulus;
+    <span class="t-kw">while</span> exponent &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> exponent &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result = result * base % modulus;
+        }
+        base = base * base % modulus;
+        exponent &gt;&gt;= <span class="t-num">1</span>;
+    }
+    result
+}
+
+assert_eq!(power_mod(<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">100</span>), <span class="t-num">43</span>); <span class="t-com">// 243</span>
+<span class="t-com">// Mala Fermaova teorema: za prost p, a^(p-1) ima ostatak 1.</span>
+assert_eq!(power_mod(<span class="t-num">123_456</span>, <span class="t-num">1_000_000_006</span>, <span class="t-num">1_000_000_007</span>), <span class="t-num">1</span>);</pre>
+<p>Proizvod dva ostatka mora da stane u tip. Za <code>u64</code> to znači da modul sme da bude najviše oko četiri milijarde. Za veće se međurezultat računa u <code>u128</code>.</p>
+<p>Izraz <code>1 % modulus</code> na početku nije greška. Za modul 1 svaki ostatak je 0, pa i rezultat mora da bude 0.</p></div></section>
+<section><h3>Nisu potrebni brojevi</h3><div><p>Postupak koristi samo to da se stvari množe i da zagrade ne menjaju rezultat. Zato radi i za matrice. Poznat primer je Fibonačijev niz, čiji je n-ti član zapisan u n-tom stepenu male matrice:</p>
+<pre>type <span class="t-ty">M</span> = [[<span class="t-ty">u64</span>; <span class="t-num">2</span>]; <span class="t-num">2</span>];
+
+<span class="t-kw">fn</span> product(a: <span class="t-ty">M</span>, b: <span class="t-ty">M</span>) -&gt; <span class="t-ty">M</span> {
+    <span class="t-kw">let</span> cell = |r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>| a[r][<span class="t-num">0</span>] * b[<span class="t-num">0</span>][c] + a[r][<span class="t-num">1</span>] * b[<span class="t-num">1</span>][c];
+    [[cell(<span class="t-num">0</span>, <span class="t-num">0</span>), cell(<span class="t-num">0</span>, <span class="t-num">1</span>)], [cell(<span class="t-num">1</span>, <span class="t-num">0</span>), cell(<span class="t-num">1</span>, <span class="t-num">1</span>)]]
+}
+
+<span class="t-kw">fn</span> fibonacci(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> result, <span class="t-kw">mut</span> square) = ([[<span class="t-num">1</span>, <span class="t-num">0</span>], [<span class="t-num">0</span>, <span class="t-num">1</span>]], [[<span class="t-num">1</span>, <span class="t-num">1</span>], [<span class="t-num">1</span>, <span class="t-num">0</span>]]);
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> n &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result = product(result, square);
+        }
+        n &gt;&gt;= <span class="t-num">1</span>;
+        <span class="t-kw">if</span> n &gt; <span class="t-num">0</span> {
+            square = product(square, square);
+        }
+    }
+    result[<span class="t-num">0</span>][<span class="t-num">1</span>]
+}
+
+assert_eq!(fibonacci(<span class="t-num">10</span>), <span class="t-num">55</span>);
+assert_eq!(fibonacci(<span class="t-num">90</span>), <span class="t-num">2_880_067_194_370_816_120</span>);</pre>
+<p>Umesto devedeset sabiranja dovoljno je sedam krugova. Jedinica je ovde jedinična matrica, a ne broj 1. Više o tome je na stranici <a href="stepenovanje-matrice.html">Stepenovanje matrice</a>.</p></div></section>
+<section><h3>Decimalni brojevi</h3><div><p>U zadatku <a href="../problems/leetcode_0050_pow/index.html#kvadriranje">Pow(x, n)</a> je osnova <a href="f64.html">f64</a>. Tu se pojavljuju dve stvari kojih kod celih brojeva nema.</p>
+<p><b>Negativan izložilac.</b> Računa se stepen sa pozitivnim, pa se uzme recipročna vrednost. Pozitivan par broja <code>i32::MIN</code> ne postoji u istom tipu, pa se koristi <a href="unsigned-abs.html">unsigned_abs</a>.</p>
+<p><b>Greška raste.</b> Kvadriranje udvostruči i relativnu grešku. Ona iz prvog kruga se zato do kraja uveća otprilike n puta. Za izložilac od hiljadu to ne smeta, a za milijardu ostaje oko sedam tačnih cifara.</p></div></section>
+<section><h3>Bez grananja</h3><div><p>Bitovi izložioca su za procesor nasumični, pa uslov <code>if exponent &amp; 1 == 1</code> često pogrešno predvidi. Kod decimalnih brojeva je množenje jeftinije od promašaja, pa se isplati množiti uvek, makar jedinicom:</p>
+<pre><span class="t-kw">fn</span> power(x: <span class="t-ty">f64</span>, n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">f64</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> rest, <span class="t-kw">mut</span> square, <span class="t-kw">mut</span> result) = (n, x, <span class="t-num">1</span>.<span class="t-num">0</span>);
+    <span class="t-kw">while</span> rest &gt; <span class="t-num">0</span> {
+        result *= [<span class="t-num">1</span>.<span class="t-num">0</span>, square][(rest &amp; <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span>];
+        square *= square;
+        rest &gt;&gt;= <span class="t-num">1</span>;
+    }
+    result
+}
+
+assert_eq!(power(<span class="t-num">1</span>.<span class="t-num">5</span>, <span class="t-num">5</span>), <span class="t-num">7</span>.<span class="t-num">59375</span>);</pre>
+<p>Isti razlog je objašnjen na stranici <a href="pretraga-bez-grananja.html">Pretraga bez grananja</a>.</p></div></section>
+<section><h3>Veza sa udvostručavanjem</h3><div><p>Ako se množenje zameni sabiranjem, dobije se proizvod umesto stepena: 13 · x = 8x + 4x + x. To je <a href="udvostrucavanje.html">udvostručavanje</a>, poznato i kao rusko množenje. Razlika je samo u operaciji.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Dva poziva umesto jednog.</b> Izraz <code>power(x, n / 2) * power(x, n / 2)</code> istu polovinu računa dvaput i vraća O(n). Polovina mora da se sačuva.</li><li><b>Prekoračenje.</b> Stepeni rastu brzo. Za tačan rezultat koji možda ne staje koristi <code>checked_pow</code>.</li><li><b>Izložilac nula.</b> Petlja se ne izvrši nijednom, i 1 je tačan odgovor. Ne treba poseban slučaj.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(log n) množenja: po jedno kvadriranje za svaki bit i još najviše toliko množenja. Memorija je O(1) za petlju, a O(log n) za rekurziju. Kad množenje nije jeftino, na primer kod brojeva od hiljadu cifara, ukupnu cenu određuju poslednja, najveća množenja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0050_pow/index.html">50. Pow(x, n)</a>: Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.</li><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="pretraga-bez-grananja.html">Branchless search</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="f64.html">f64</a><a class="tag" href="leading-zeros-i-ilog2.html">leading_zeros and ilog2</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="stepenovanje-matrice.html">Matrix exponentiation</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":43,"of":145,"prev":{"name":"Expand around center","href":"sirenje-iz-centra.html"},"next":{"name":"Finite automaton","href":"konacni-automat.html"}}]);</script>
+</body>
+</html>

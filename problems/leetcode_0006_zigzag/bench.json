@@ -1,0 +1,20 @@
+{
+  "four_rows": [
+    {"n": 10, "grid": 264.1, "row_buffers": 274.7, "visit_by_row": 93.2},
+    {"n": 30, "grid": 419.1, "row_buffers": 430.5, "visit_by_row": 134.4},
+    {"n": 100, "grid": 989.0, "row_buffers": 1271.2, "visit_by_row": 283.4},
+    {"n": 300, "grid": 2617.9, "row_buffers": 2473.7, "visit_by_row": 716.1},
+    {"n": 1000, "grid": 8202.2, "row_buffers": 6244.6, "visit_by_row": 2169.0},
+    {"n": 3000, "grid": 24286.5, "row_buffers": 16258.4, "visit_by_row": 6263.6},
+    {"n": 10000, "grid": 79845.3, "row_buffers": 50429.0, "visit_by_row": 20458.6}
+  ],
+  "half_rows": [
+    {"n": 10, "grid": 304.3, "row_buffers": 330.0, "visit_by_row": 101.0},
+    {"n": 30, "grid": 949.7, "row_buffers": 993.4, "visit_by_row": 207.6},
+    {"n": 100, "grid": 7073.9, "row_buffers": 4041.3, "visit_by_row": 582.6},
+    {"n": 300, "grid": 40088.6, "row_buffers": 12366.6, "visit_by_row": 1620.1},
+    {"n": 1000, "grid": 373423.2, "row_buffers": 39306.8, "visit_by_row": 5286.0},
+    {"n": 3000, "grid": 3369867.6, "row_buffers": 112532.1, "visit_by_row": 15813.0},
+    {"n": 10000, "grid": 44297403.3, "row_buffers": 400153.7, "visit_by_row": 52354.2}
+  ]
+}

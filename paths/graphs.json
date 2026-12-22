@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Graphs",
+  "serbian": "Grafovi",
+  "summary": "Obilasci, najkraći i najjeftiniji put, redosled zavisnosti i povezane grupe.",
+  "intro": "Graf retko piše u zadatku. Na svakoj stanici prvo odredi šta je čvor, a šta veza; tek onda biraj algoritam.",
+  "steps": [
+    { "page": "concepts/graf", "why": "Šta je graf, kako se čuva i zašto se pamti šta je već viđeno. Pročitaj i deo o grafu koji nigde nije zapisan." },
+    { "page": "algorithms/bfs", "scene": "bfs", "why": "Obilazak sloj po sloj. Kad sve veze vrede isto, prvi dolazak do cilja je i najkraći." },
+    { "page": 200, "scene": "poplava", "why": "Prvi graf koji nije zapisan: čvor je polje mreže. Ne traži se put, nego koliko ima odvojenih delova." },
+    { "page": 130, "scene": "dubina", "why": "Isti obilazak, ali pitanje okrenuto: umesto da tražiš opkoljene, kreni od ivice i označi sve što nije opkoljeno." },
+    { "page": 127, "scene": "zamena-slova", "why": "Najkraći put među rečima. Susedi se prave usput, menjanjem po jednog slova. Posle pogledaj dvosmernu pretragu, koja je izabrana." },
+    { "page": "algorithms/dijkstra", "scene": "gomila", "why": "Veze sada imaju cenu, pa sloj po sloj više nije tačno. Uzima se uvek najjeftiniji poznat čvor, iz gomile umesto iz reda." },
+    { "page": "concepts/dfs-sa-tri-boje", "why": "Veze dobijaju smer, i pojavljuje se novo pitanje: ima li kruga? „Viđen“ više nije dovoljno, mora da se zna i da li je čvor još na putu." },
+    { "page": 207, "scene": "tri-boje", "why": "Isto pitanje kao zadatak: predmeti se ne mogu položiti tačno onda kad u zavisnostima postoji krug." },
+    { "page": "algorithms/dfs", "scene": "rekurzivno", "why": "Iz istog obilaska se dobija i redosled: čvor se zapiše tek kad je gotovo sve iza njega." },
+    { "page": 210, "scene": "kan", "why": "Drugi put do istog redosleda, od početka: na red ide ko više nikoga ne čeka. Ako neko nikad ne dođe na red, postoji krug." },
+    { "page": "data_structures/union_find", "scene": "union-find", "why": "Kad se grupe samo spajaju, obilazak nije potreban. Pitanje „jesu li u istoj grupi“ košta skoro ništa." },
+    { "page": "algorithms/kruskal", "scene": "union-find", "why": "Završna stanica: najjeftinije povezivanje svih čvorova. Union-Find kaže da li bi nova veza zatvorila krug." }
+  ]
+}

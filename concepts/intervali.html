@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervals</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Intervals</h1><p><b>Intervali.</b> Delovi ose zadati početkom i krajem. Skoro svaki zadatak sa njima počinje pitanjem da li se dva dodiruju i kojim ih redom gledati.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je interval</h3><div><p>Interval <code>[a, b]</code> su sva mesta na osi od a do b. To može da bude termin u kalendaru, opseg stranica, deo teksta ili zauzeto mesto na disku. U zadacima je obično dat kao par brojeva, a ponekad kao niz od dva broja.</p>
+<p>Prvo treba razjasniti da li <b>krajevi pripadaju</b> intervalu. Kod zatvorenog <code>[1, 4]</code> pripadaju oba. Kod poluotvorenog <code>[1, 4)</code> poslednji ne pripada, kao kod opsega <code>1..4</code> u Rustu. Od toga zavisi da li se <code>1..4</code> i <code>4..5</code> dodiruju.</p></div></section>
+<section><h3>Da li imaju nešto zajedničko</h3><div><p>Dva intervala mogu da stoje na mnogo načina: jedan levo, delimično preko, jedan unutar drugog, i tako dalje. Nabrajanje svih slučajeva lako dovede do greške. Lakše je opisati kada <b>nemaju</b> ništa zajedničko: jedan se završava pre nego što drugi počne. Preklapanje je sve ostalo:</p>
+<pre><span class="t-com">/// Zatvoreni intervali: i zajednička granica se računa.</span>
+<span class="t-kw">fn</span> touch(a: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>), b: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)) -&gt; <span class="t-ty">bool</span> {
+    a.<span class="t-num">0</span> &lt;= b.<span class="t-num">1</span> &amp;&amp; b.<span class="t-num">0</span> &lt;= a.<span class="t-num">1</span>
+}
+
+assert!(touch((<span class="t-num">1</span>, <span class="t-num">5</span>), (<span class="t-num">3</span>, <span class="t-num">8</span>))); <span class="t-com">// delimično</span>
+assert!(touch((<span class="t-num">1</span>, <span class="t-num">9</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>))); <span class="t-com">// jedan unutar drugog</span>
+assert!(touch((<span class="t-num">1</span>, <span class="t-num">4</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>))); <span class="t-com">// samo granica</span>
+assert!(!touch((<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>))); <span class="t-com">// između 2 i 3 je prazno</span></pre>
+<p>Uslov se čita ovako: svaki počinje pre nego što se drugi završi. Kod poluotvorenih intervala se <code>&lt;=</code> zameni sa <code>&lt;</code>.</p></div></section>
+<section><h3>Presek i unija</h3><div><p>Presek počinje na <b>većem</b> početku, a završava se na <b>manjem</b> kraju. Unija je obrnuto, ali ima smisla samo ako se intervali dodiruju, jer bi inače obuhvatila i prazninu između:</p>
+<pre><span class="t-kw">fn</span> intersection(a: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>), b: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    <span class="t-kw">let</span> (start, end) = (a.<span class="t-num">0</span>.max(b.<span class="t-num">0</span>), a.<span class="t-num">1</span>.min(b.<span class="t-num">1</span>));
+    (start &lt;= end).then_some((start, end))
+}
+
+<span class="t-kw">fn</span> union(a: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>), b: (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    intersection(a, b).map(|_| (a.<span class="t-num">0</span>.min(b.<span class="t-num">0</span>), a.<span class="t-num">1</span>.max(b.<span class="t-num">1</span>)))
+}
+
+assert_eq!(intersection((<span class="t-num">1</span>, <span class="t-num">5</span>), (<span class="t-num">3</span>, <span class="t-num">8</span>)), <span class="t-ty">Some</span>((<span class="t-num">3</span>, <span class="t-num">5</span>)));
+assert_eq!(intersection((<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>)), <span class="t-ty">None</span>);
+assert_eq!(union((<span class="t-num">1</span>, <span class="t-num">9</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>)), <span class="t-ty">Some</span>((<span class="t-num">1</span>, <span class="t-num">9</span>)));</pre>
+<p>Poslednji red je najčešća zamka: kraj unije je <b>veći od dva kraja</b>, a ne kraj onog koji počinje kasnije.</p>
+<p>Presek dva pravougaonika su dva ovakva preseka, jedan po x i jedan po y: <a href="../problems/leetcode_0223_rectangle_area/index.html#zadatak">Rectangle Area</a>. Ako se umesto <code>Option</code> računa samo dužina, negativna mora da postane 0 pre množenja, jer dva minusa daju plus.</p></div></section>
+<section><h3>Sortiranje je prvi korak</h3><div><p>Dok su izmešani, svaki interval može da dodiruje bilo koji drugi. Kad se poređaju po početku, oni koji se dodiruju stoje zajedno, i dovoljan je jedan prolaz. Tako radi zadatak <a href="../problems/leetcode_0056_merge_intervals/index.html#sortiranje">Merge Intervals</a>:</p>
+<pre><span class="t-kw">fn</span> merge(<span class="t-kw">mut</span> intervals: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+    intervals.sort_unstable();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> merged: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (start, end) <span class="t-kw">in</span> intervals {
+        <span class="t-kw">match</span> merged.last_mut() {
+            <span class="t-ty">Some</span>(group) <span class="t-kw">if</span> start &lt;= group.<span class="t-num">1</span> =&gt; group.<span class="t-num">1</span> = group.<span class="t-num">1</span>.max(end),
+            _ =&gt; merged.push((start, end)),
+        }
+    }
+    merged
+}
+
+assert_eq!(merge(vec![(<span class="t-num">8</span>, <span class="t-num">10</span>), (<span class="t-num">1</span>, <span class="t-num">9</span>), (<span class="t-num">2</span>, <span class="t-num">4</span>), (<span class="t-num">12</span>, <span class="t-num">13</span>)]), [(<span class="t-num">1</span>, <span class="t-num">10</span>), (<span class="t-num">12</span>, <span class="t-num">13</span>)]);</pre></div></section>
+<section><h3>Po početku ili po kraju</h3><div><p>Izbor ključa zavisi od pitanja:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje</th><th>Sortira se po</th></tr></thead><tbody><tr><td>spoji one koji se dodiruju</td><td>početku</td></tr><tr><td>izaberi najviše njih koji se ne dodiruju</td><td>kraju</td></tr><tr><td>koliko ih se istovremeno preklapa</td><td>svim krajevima, kao <a href="pokretna-linija.html">pokretna linija</a></td></tr></tbody></table></div>
+<p>Za drugi red je razlog <a href="pohlepni-izbor.html">pohlepni izbor</a>: onaj koji se najranije završava ostavlja najviše mesta za ostale.</p>
+<pre><span class="t-com">/// Najviše intervala koji nemaju zajedničku tačku.</span>
+<span class="t-kw">fn</span> most_apart(<span class="t-kw">mut</span> intervals: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">usize</span> {
+    intervals.sort_unstable_by_key(|&amp;(_, end)| end);
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> count, <span class="t-kw">mut</span> free_from) = (<span class="t-num">0</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+    <span class="t-kw">for</span> (start, end) <span class="t-kw">in</span> intervals {
+        <span class="t-kw">if</span> start &gt; free_from {
+            count += <span class="t-num">1</span>;
+            free_from = end;
+        }
+    }
+    count
+}
+
+assert_eq!(most_apart(vec![(<span class="t-num">1</span>, <span class="t-num">10</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>), (<span class="t-num">4</span>, <span class="t-num">5</span>), (<span class="t-num">5</span>, <span class="t-num">8</span>)]), <span class="t-num">2</span>);</pre>
+<p>Po početku bi prvi bio uzet <code>(1, 10)</code>, i za ostale ne bi bilo mesta.</p></div></section>
+<section><h3>Kad su već razdvojeni i poređani</h3><div><p>Tada su poređani i počeci i krajevi, a ne samo jedni. Zato se svaka granica može naći <a href="partition-point.html">binarnom pretragom</a>, što koristi zadatak <a href="../problems/leetcode_0057_insert_interval/index.html#dve_pretrage">Insert Interval</a>:</p>
+<pre><span class="t-kw">let</span> list = [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>), (<span class="t-num">8</span>, <span class="t-num">10</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)];
+<span class="t-kw">let</span> new = (<span class="t-num">4</span>, <span class="t-num">8</span>);
+
+<span class="t-kw">let</span> from = list.partition_point(|iv| iv.<span class="t-num">1</span> &lt; new.<span class="t-num">0</span>); <span class="t-com">// završavaju se ranije</span>
+<span class="t-kw">let</span> to = list.partition_point(|iv| iv.<span class="t-num">0</span> &lt;= new.<span class="t-num">1</span>); <span class="t-com">// počinju na vreme</span>
+assert_eq!(&amp;list[from..to], [(<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>), (<span class="t-num">8</span>, <span class="t-num">10</span>)]);</pre>
+<p>Ako intervali smeju da se preklapaju, ovo ne važi: kod <code>(1, 10), (2, 3)</code> su počeci poređani, a krajevi nisu.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dodir ili ne.</b> Pročitaj u zadatku da li <code>[1, 4]</code> i <code>[4, 5]</code> treba spojiti. Razlika je jedan znak, a primeri je često ne pokažu.</li><li><b>Tačka.</b> <code>[5, 5]</code> je ispravan interval kad su krajevi uključeni.</li><li><b>Dužina.</b> Razdaljina od a do b je b − a. Broj celih mesta u zatvorenom intervalu je b − a + 1.</li><li><b>Susedni brojevi.</b> <code>[1, 2]</code> i <code>[3, 4]</code> nemaju zajedničku tačku. Ako se broje cela mesta, na primer stranice, možda ih ipak treba spojiti. Tada uslov glasi <code>start &lt;= end + 1</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li><li><a href="../problems/leetcode_0163_missing_ranges/index.html">163. Missing Ranges</a>: Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0223_rectangle_area/index.html">223. Rectangle Area</a>: Površina koju zajedno pokrivaju dva pravougaonika sa stranama uporednim sa osama.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="last-mut.html">last_mut</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="sort-unstable-by-key.html">sort_unstable_by_key</a><a class="tag" href="splice.html">splice</a><a class="tag" href="pokretna-linija.html">Sweep line</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":26,"of":50,"prev":{"name":"Interleaving","href":"preplitanje.html"},"next":{"name":"Lexicographic order","href":"leksikografski-poredak.html"}}]);</script>
+</body>
+</html>

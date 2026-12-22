@@ -1,0 +1,20 @@
+{
+  "last": [
+    {"n": 10, "node_vector": 225.8, "recursive": 74.5, "fast_slow": 268.8, "two_pass": 43.4},
+    {"n": 30, "node_vector": 352.7, "recursive": 294.0, "fast_slow": 871.1, "two_pass": 117.1},
+    {"n": 100, "node_vector": 830.0, "recursive": 1288.1, "fast_slow": 3291.1, "two_pass": 539.7},
+    {"n": 300, "node_vector": 2940.2, "recursive": 4559.7, "fast_slow": 10896.7, "two_pass": 2497.7},
+    {"n": 1000, "node_vector": 7693.9, "recursive": 14856.3, "fast_slow": 41294.1, "two_pass": 6805.5},
+    {"n": 3000, "node_vector": 19277.6, "recursive": 48669.5, "fast_slow": 122359.9, "two_pass": 14380.9},
+    {"n": 10000, "node_vector": 58605.1, "recursive": 157533.5, "fast_slow": 388828.3, "two_pass": 45895.9}
+  ],
+  "first": [
+    {"n": 10, "node_vector": 246.3, "recursive": 81.5, "fast_slow": 273.0, "two_pass": 36.6},
+    {"n": 30, "node_vector": 300.4, "recursive": 293.2, "fast_slow": 884.9, "two_pass": 105.4},
+    {"n": 100, "node_vector": 895.6, "recursive": 1284.4, "fast_slow": 3260.7, "two_pass": 441.4},
+    {"n": 300, "node_vector": 3150.1, "recursive": 4547.6, "fast_slow": 10643.7, "two_pass": 2163.7},
+    {"n": 1000, "node_vector": 7294.3, "recursive": 14041.2, "fast_slow": 41865.5, "two_pass": 4422.3},
+    {"n": 3000, "node_vector": 21255.1, "recursive": 46575.0, "fast_slow": 117367.6, "two_pass": 12673.0},
+    {"n": 10000, "node_vector": 62719.7, "recursive": 155430.7, "fast_slow": 404483.7, "two_pass": 26923.0}
+  ]
+}

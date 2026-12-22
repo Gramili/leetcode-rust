@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive descent parsing</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Recursive descent parsing</h1><p><b>Rastavljanje po gramatici.</b> Pravila zapisa se pretvore u funkcije, po jedna za svaki deo, i svaka zove one od kojih se taj deo sastoji.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Pravila po kojima je nešto napisano najčešće se opisuju preko manjih delova. Datum je dan, tačka, mesec, tačka, godina. Decimalan broj je ceo broj, tačka, cifre. Takav spisak pravila se zove <b>gramatika</b>.</p>
+<p>Rastavljanje po gramatici prepiše spisak u program: <b>svako pravilo postane jedna funkcija</b>, a kad se u pravilu pominje drugi deo, funkcija pozove funkciju tog dela. Engleski naziv za ovaj način pisanja je <i>recursive descent</i>.</p></div></section>
+<section><h3>Primer: broj sa izložiocem</h3><div><p>Pravila iz zadatka <a href="../problems/leetcode_0065_valid_number/index.html#definicija">Valid Number</a>:</p>
+<div class="scroll"><table><thead><tr><th>Deo</th><th>Sastoji se od</th></tr></thead><tbody><tr><td>broj</td><td>decimalan, pa po želji <code>e</code> i ceo</td></tr><tr><td>decimalan</td><td>znak po želji, pa cifre, po želji tačka i cifre</td></tr><tr><td>ceo</td><td>znak po želji, pa bar jedna cifra</td></tr></tbody></table></div>
+<div class="strip"><div class="step"><span>broj</span><div class="cells"><span class="c active"><b>-</b></span><span class="c active"><b>4</b></span><span class="c active"><b>.</b></span><span class="c active"><b>7</b></span><span class="c compare"><b>e</b></span><span class="c found"><b>+</b></span><span class="c found"><b>2</b></span><span class="c found"><b>5</b></span></div></div><div class="step"><span>delovi</span><div class="cells"><span class="word">osnova:</span><span class="c active"><b>-4.7</b></span><span class="word">→</span><span class="word">izložilac:</span><span class="c found"><b>+25</b></span></div></div></div>
+<p>Deo „ceo“ se pojavljuje kao izložilac, ali i kao poseban slučaj osnove. Umesto da se isti uslovi pišu dvaput, napiše se jedna funkcija:</p>
+<pre><span class="t-kw">fn</span> integer(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> digits = text.strip_prefix([<span class="t-num">'+'</span>, <span class="t-num">'-'</span>]).unwrap_or(text);
+    !digits.is_empty() &amp;&amp; digits.bytes().all(|b| b.is_ascii_digit())
+}
+
+assert!(integer(<span class="t-num">"+25"</span>));
+assert!(!integer(<span class="t-num">"+"</span>));
+assert!(!integer(<span class="t-num">"2.5"</span>));</pre></div></section>
+<section><h3>Dva načina da se deli tekst</h3><div><p><b>Sečenjem.</b> Kad između delova stoji jasan razdvajač, tekst se preseče sa <a href="split-once.html">split_once</a>, pa svaka funkcija dobije tačno svoj deo. Kod je kratak. Radi samo ako se razdvajač ne može pojaviti i unutar nekog dela.</p>
+<p><b>Skidanjem sa početka.</b> Svaka funkcija pročita koliko joj pripada i vrati ostatak. To radi uvek, pa i kad delovi mogu da budu jedan u drugom:</p>
+<pre><span class="t-com">/// Skine cifre sa početka; vrati ih zajedno sa ostatkom.</span>
+<span class="t-kw">fn</span> digits(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;(&amp;<span class="t-ty">str</span>, &amp;<span class="t-ty">str</span>)&gt; {
+    <span class="t-kw">let</span> end = text.find(|c: <span class="t-ty">char</span>| !c.is_ascii_digit()).unwrap_or(text.len());
+    (end &gt; <span class="t-num">0</span>).then(|| text.split_at(end))
+}
+
+assert_eq!(digits(<span class="t-num">"42+7"</span>), <span class="t-ty">Some</span>((<span class="t-num">"42"</span>, <span class="t-num">"+7"</span>)));
+assert_eq!(digits(<span class="t-num">"+7"</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kad se pravilo pominje u samom sebi</h3><div><p>Prava snaga se vidi kad su delovi ugnežđeni. Račun sa sabiranjem i zagradama:</p>
+<div class="scroll"><table><thead><tr><th>Deo</th><th>Sastoji se od</th></tr></thead><tbody><tr><td>zbir</td><td>član, pa bilo koliko puta <code>+</code> i član</td></tr><tr><td>član</td><td>broj, ili <code>(</code> zbir <code>)</code></td></tr></tbody></table></div>
+<p>Zbir se sastoji od članova, a član može da bude ceo nov zbir. Funkcije zato zovu jedna drugu, što je <a href="rekurzija.html">rekurzija</a>:</p>
+<pre><span class="t-kw">fn</span> sum(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">u32</span>, &amp;<span class="t-ty">str</span>)&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> total, <span class="t-kw">mut</span> rest) = term(text)?;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(after) = rest.strip_prefix(<span class="t-num">'+'</span>) {
+        <span class="t-kw">let</span> (value, next) = term(after)?;
+        total += value;
+        rest = next;
+    }
+    <span class="t-ty">Some</span>((total, rest))
+}
+
+<span class="t-kw">fn</span> term(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">u32</span>, &amp;<span class="t-ty">str</span>)&gt; {
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(inside) = text.strip_prefix(<span class="t-num">'('</span>) {
+        <span class="t-kw">let</span> (value, rest) = sum(inside)?;
+        <span class="t-kw">return</span> <span class="t-ty">Some</span>((value, rest.strip_prefix(<span class="t-num">')'</span>)?));
+    }
+    <span class="t-kw">let</span> end = text.find(|c: <span class="t-ty">char</span>| !c.is_ascii_digit()).unwrap_or(text.len());
+    <span class="t-ty">Some</span>((text[..end].parse().ok()?, &amp;text[end..]))
+}
+
+assert_eq!(sum(<span class="t-num">"1+(2+3)+4"</span>), <span class="t-ty">Some</span>((<span class="t-num">10</span>, <span class="t-num">""</span>)));
+assert_eq!(sum(<span class="t-num">"((5))"</span>), <span class="t-ty">Some</span>((<span class="t-num">5</span>, <span class="t-num">""</span>)));
+assert_eq!(sum(<span class="t-num">"(1+2"</span>), <span class="t-ty">None</span>); <span class="t-com">// zagrada nije zatvorena</span>
+assert_eq!(sum(<span class="t-num">"1+2)"</span>), <span class="t-ty">Some</span>((<span class="t-num">3</span>, <span class="t-num">")"</span>))); <span class="t-com">// ostatak nije prazan</span></pre>
+<p>Poslednji red je važan. Funkcija je pročitala ispravan početak i vratila ono što nije umela. Da je <b>ceo</b> tekst ispravan, zna se tek kad je ostatak prazan.</p></div></section>
+<section><h3>Veza sa konačnim automatom</h3><div><p><a href="konacni-automat.html">Konačni automat</a> čita znak po znak i pamti samo stanje. Dovoljan je kad delovi idu jedan za drugim, kao kod broja. U istom zadatku postoje <a href="../problems/leetcode_0065_valid_number/index.html#tabela">oba rešenja</a>, pa mogu da se uporede.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Po gramatici</th><th>Automat</th></tr></thead><tbody><tr><td>Liči na</td><td>tekst pravila</td><td>crtež sa strelicama</td></tr><tr><td>Ugnežđene zagrade</td><td>da</td><td>ne</td></tr><tr><td>Prolaza kroz tekst</td><td>jedan ili nekoliko</td><td>tačno jedan</td></tr><tr><td>Novo pravilo</td><td>nova funkcija</td><td>nova stanja i prelazi</td></tr></tbody></table></div>
+<p>Za ugnežđene delove automat nije dovoljan, jer bi mu za svaku dubinu trebalo novo stanje. Rekurzija dubinu pamti na stack-u poziva. Isto može i sa sopstvenim <a href="stek.html">stekom</a>.</p></div></section>
+<section><h3>Kako se pravi</h3><div><ol><li>Napiši pravila kao spisak, od najvećeg dela ka najmanjem.</li><li>Za svaki deo napiši funkciju. Odluči da li vraća samo da ili ne, ili i vrednost i ostatak.</li><li>Razdvoji slučajeve po prvom znaku. Ako po njemu ne može da se odluči koje pravilo važi, preuredi pravila.</li><li>Na vrhu proveri da ništa nije ostalo nepročitano.</li></ol></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prazan deo.</b> Uslov „sve su cifre“ važi i za prazan tekst. Reci izričito da li deo sme da bude prazan.</li><li><b>Pravilo koje počinje samim sobom.</b> Da je zbir opisan kao „zbir, plus, član“, funkcija <code>sum</code> bi odmah pozvala samu sebe sa istim tekstom i nikad ne bi stala. Zato se piše kao član, pa petlja.</li><li><b>Dubina.</b> Svaka otvorena zagrada je jedan poziv više. Za tekst sa stotinama hiljada zagrada stek može da se potroši, kao u zadatku <a href="../problems/leetcode_0224_basic_calculator/index.html#rekurzija">Basic Calculator</a>, gde se vidi i poziv po zagradi.</li><li><b>Zaboravljen ostatak.</b> Bez provere na kraju prolazi i tekst sa viškom.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Kad se iz prvog znaka zna koje pravilo važi, svaki znak se pročita mali broj puta, pa je vreme O(n). Memorija je srazmerna dubini ugnežđenja, a bez ugnežđenja O(1).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0224_basic_calculator/index.html">224. Basic Calculator</a>: Vrednost izraza zadatog tekstom, sa sabiranjem, oduzimanjem i zagradama.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="parse.html">parse</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="split-once.html">split_once</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="strip-prefix.html">strip_prefix</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":104,"of":145,"prev":{"name":"Recursion","href":"rekurzija.html"},"next":{"name":"Regular expressions","href":"regularni-izrazi.html"}}]);</script>
+</body>
+</html>

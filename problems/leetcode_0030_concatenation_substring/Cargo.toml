@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0030_concatenation_substring"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,32 @@
+{
+  "letters": [
+    {"n": 10, "all_pairs": 94.8, "canonical": 306.2, "last_seen": 97.5, "mapping": 65.7},
+    {"n": 30, "all_pairs": 586.8, "canonical": 510.0, "last_seen": 122.9, "mapping": 146.8},
+    {"n": 100, "all_pairs": 6322.9, "canonical": 806.0, "last_seen": 227.5, "mapping": 294.3},
+    {"n": 300, "all_pairs": 57091.6, "canonical": 1260.0, "last_seen": 543.8, "mapping": 400.8},
+    {"n": 1000, "all_pairs": 629598.4, "canonical": 2873.3, "last_seen": 1492.3, "mapping": 810.9},
+    {"n": 3000, "all_pairs": 5812087.1, "canonical": 8202.4, "last_seen": 4572.8, "mapping": 2217.0},
+    {"n": 10000, "all_pairs": 64599400.7, "canonical": 64955.8, "last_seen": 13927.0, "mapping": 6799.3},
+    {"n": 50000, "all_pairs": null, "canonical": 387038.1, "last_seen": 68659.6, "mapping": 32898.2}
+  ],
+  "printable": [
+    {"n": 10, "all_pairs": 95.3, "canonical": 296.3, "last_seen": 96.7, "mapping": 64.3},
+    {"n": 30, "all_pairs": 569.3, "canonical": 401.4, "last_seen": 119.6, "mapping": 110.4},
+    {"n": 100, "all_pairs": 6325.9, "canonical": 1131.2, "last_seen": 219.1, "mapping": 472.3},
+    {"n": 300, "all_pairs": 57401.2, "canonical": 2245.9, "last_seen": 523.8, "mapping": 927.8},
+    {"n": 1000, "all_pairs": 638996.6, "canonical": 3528.5, "last_seen": 1539.2, "mapping": 1205.4},
+    {"n": 3000, "all_pairs": 5786666.0, "canonical": 8437.4, "last_seen": 4498.4, "mapping": 2400.6},
+    {"n": 10000, "all_pairs": 63939363.0, "canonical": 26363.4, "last_seen": 13911.1, "mapping": 6965.7},
+    {"n": 50000, "all_pairs": null, "canonical": 390121.0, "last_seen": 68401.7, "mapping": 32989.3}
+  ],
+  "same": [
+    {"n": 10, "all_pairs": 94.4, "canonical": 284.1, "last_seen": 94.6, "mapping": 53.8},
+    {"n": 30, "all_pairs": 584.6, "canonical": 341.8, "last_seen": 120.4, "mapping": 72.3},
+    {"n": 100, "all_pairs": 6454.4, "canonical": 531.4, "last_seen": 221.7, "mapping": 122.5},
+    {"n": 300, "all_pairs": 56843.5, "canonical": 1116.4, "last_seen": 519.2, "mapping": 279.1},
+    {"n": 1000, "all_pairs": 629940.9, "canonical": 2779.9, "last_seen": 1460.3, "mapping": 755.9},
+    {"n": 3000, "all_pairs": 5754870.0, "canonical": 8068.5, "last_seen": 4296.6, "mapping": 2155.4},
+    {"n": 10000, "all_pairs": 64048286.7, "canonical": 26627.1, "last_seen": 13659.5, "mapping": 6944.9},
+    {"n": 50000, "all_pairs": null, "canonical": 486009.9, "last_seen": 91350.4, "mapping": 32592.2}
+  ]
+}

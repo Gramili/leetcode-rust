@@ -1,0 +1,8 @@
+{
+  "imena": [
+    {"n": 10, "by_clone": 623.2, "by_borrow": 27.8},
+    {"n": 100, "by_clone": 10173.8, "by_borrow": 260.3},
+    {"n": 1000, "by_clone": 103257.5, "by_borrow": 2913.3},
+    {"n": 10000, "by_clone": 1257361.4, "by_borrow": 36312.7}
+  ]
+}

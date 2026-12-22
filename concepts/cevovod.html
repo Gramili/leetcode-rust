@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Pipeline</h1><p><b>Cevovod.</b> Izlaz jedne komande ide pravo na ulaz sledeće. Delovi rade istovremeno, a međurezultat se nigde ne čuva ceo.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Znak <code>|</code> spaja standardni izlaz jedne komande sa standardnim ulazom sledeće. Svaka radi jednu stvar i ne zna ko je pre nje ni ko je posle. Složen posao se tako rastavi na niz prostih, a jedino o čemu komande moraju da se slože je oblik teksta: jedan zapis po redu.</p>
+<p>Primer sa brojanjem. Svaka kolona je ono što izađe iz jedne komande:</p>
+<div class="strip"><div class="step"><span>tr</span><div class="cells"><span class="c "><b>the</b></span><span class="c "><b>day</b></span><span class="c "><b>the</b></span><span class="c "><b>is</b></span><span class="c "><b>the</b></span></div></div><div class="step"><span>sort</span><div class="cells"><span class="c "><b>day</b></span><span class="c "><b>is</b></span><span class="c active"><b>the</b></span><span class="c active"><b>the</b></span><span class="c active"><b>the</b></span></div></div><div class="step"><span>uniq -c</span><div class="cells"><span class="c "><b>1·day</b></span><span class="c "><b>1·is</b></span><span class="c found"><b>3·the</b></span></div></div><div class="step"><span>sort -rn</span><div class="cells"><span class="c found"><b>3·the</b></span><span class="c "><b>1·is</b></span><span class="c "><b>1·day</b></span></div></div></div>
+<pre>tr -s ' ' '\n' &lt; words.txt | sort | uniq -c | sort -rn</pre>
+<p>Korak po korak, sa zamkama, ide u zadatku <a href="../problems/leetcode_0192_word_frequency/index.html#cevovod">Word Frequency</a>.</p></div></section>
+<section><h3>Kako zaista radi</h3><div><p>Komande se <b>ne</b> izvršavaju jedna posle druge. Shell ih pokrene sve odjednom, a između svake dve sistem drži mali međuprostor u memoriji. Ko piše u pun međuprostor, čeka. Ko čita iz praznog, čeka. <code>sleep 1 | sleep 1</code> zato traje jednu sekundu, a ne dve.</p>
+<p>Iz toga slede tri stvari:</p>
+<ul><li>Međurezultat nikad ne postoji ceo. Fajl može da bude mnogo veći od memorije.</li><li>Na računaru sa više jezgara delovi zaista rade uporedo.</li><li>Ukupno trajanje određuje najsporiji deo, a ne zbir svih.</li></ul></div></section>
+<section><h3>Komande koje propuštaju i komande koje čekaju</h3><div><p>Ovo je najvažnija razlika kad se procenjuje cena.</p>
+<div class="scroll"><table><thead><tr><th>Vrsta</th><th>Primeri</th><th>Šta pamti</th><th>Kad daje prvi red</th></tr></thead><tbody><tr><td>propušta</td><td><code>grep</code>, <code>cut</code>, <code>tr</code>, <code>uniq</code></td><td>najviše tekući i prethodni red</td><td>odmah</td></tr><tr><td>čeka kraj</td><td><code>sort</code>, <code>tac</code>, <code>awk</code> sa celim poslom u <code>END</code></td><td>sve, ili sažetak svega</td><td>kad ulaza više nema</td></tr></tbody></table></div>
+<p><code>sort</code> mora da čeka: najmanji red može da bude baš poslednji. GNU <code>sort</code> zato veliki ulaz uređuje u delovima, piše ih u privremene fajlove i na kraju <a href="sortiranje-spajanjem.html">spaja</a>. U cevovodu od pet komandi vreme obično odlazi na prvi <code>sort</code>.</p>
+<p>Koristi se i obrnuto: <code>sort</code> preko diska zamenjuje memoriju koju program nema. Na tome počiva <a href="../problems/leetcode_0194_transpose_file/index.html#trojke">treće rešenje zadatka Transpose File</a>.</p></div></section>
+<section><h3>Rano zaustavljanje</h3><div><p>Kad <code>head</code> dobije dovoljno redova, završi se i zatvori svoj kraj cevi. Onaj ko pokuša da piše dalje dobije signal SIGPIPE i prekine se. Zato <code>yes | head -n 1</code> stane, iako <code>yes</code> sam ne bi stao nikad.</p>
+<p>To štedi posao samo ispred komandi koje propuštaju. U <code>sort s | head -n 1</code> ceo fajl se ipak uredi pre nego što <code>head</code> dobije ijedan red.</p></div></section>
+<section><h3>Zašto uniq traži sort</h3><div><p><code>uniq</code> poredi red samo sa prethodnim, i zato pamti jedan jedini red. To je <a href="grupisanje-uzastopnih.html">grupisanje uzastopnih</a>. Ako iste vrednosti nisu susedne, svaki niz dobije svoj red i svoj, premali broj. <code>sort</code> ispred toga nije ukras nego uslov da brojanje bude tačno.</p></div></section>
+<section><h3>Kod završetka</h3><div><p>Kod celog cevovoda je kod <b>poslednje</b> komande. Greška u sredini se zato lako izgubi:</p>
+<pre>cat nema.txt | sort; echo $?         # 0, iako fajl ne postoji
+set -o pipefail                      # sada se računa i greška iz sredine</pre>
+<p>Bash čuva i kod svake komande, u <code>${PIPESTATUS[@]}</code>. <code>pipefail</code> ima svoju cenu: tada se i bezazlen SIGPIPE računa kao neuspeh (<code>yes | head -n 1</code> vrati 141), kao i <code>grep</code> koji nije našao ništa.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Promenljiva promenjena u petlji nestane.</b> Petlja posle <code>|</code> u bash-u radi u zasebnom procesu. Posle <code>... | while read -r x; do n=$((n+1)); done</code> je <code>n</code> i dalje 0. Rešenje je da petlja ostane u glavnom: <code>while ...; done &lt; &lt;(komanda)</code>, ili da i ispisivanje bude u istoj grupi kao petlja.</li><li><b>Upis u fajl koji se čita.</b> <code>sort f | uniq &gt; f</code> ume da isprazni <code>f</code> pre čitanja, jer se sve pokreće odjednom. Piši u drugi fajl, pa ga preimenuj.</li><li><b>Prazan red je red.</b> Kroz cev prolazi kao i svaki drugi, i <code>uniq -c</code> ga broji. Uklanja ga <code>grep .</code>.</li><li><b>Suvišan <code>cat</code>.</b> <code>cat f | sort</code> radi isto što i <code>sort f</code>, uz jedan proces više. Uz to <code>sort f</code> zna veličinu fajla unapred.</li></ul></div></section>
+<section><h3>Kako se sastavlja i proverava</h3><div><p>Cevovod se piše s leva na desno, i posle svake dodate komande se pogleda izlaz, obično uz <code>| head</code>. Kad nešto u sredini nije jasno, <code>tee</code> sačuva međurezultat, a tok ide dalje:</p>
+<pre>tr -s ' ' '\n' &lt; words.txt | tee posle_tr.txt | sort | uniq -c</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Svaka komanda zna samo za red koji je pred njom. Kad odluka zavisi od dve udaljene stvari, ili kad jedan podatak treba upotrebiti na više mesta, cevovod postaje zapetljan, a jedan <a href="awk.html">awk</a> program sa nizom je i kraći i brži. I svaki deo je proces: u petlji od deset hiljada koraka to je deset hiljada pokretanja, pa se pokretanje plaća više od samog posla.</p>
+<p>Ista zamisao postoji i u Rustu: lanac iteratora (<code>lines().filter(...).map(...)</code>) takođe propušta po jedan element i ne čuva međurezultat, samo bez procesa i bez pretvaranja u tekst.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0192_word_frequency/index.html">192. Word Frequency</a>: Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.</li><li><a href="../problems/leetcode_0194_transpose_file/index.html">194. Transpose File</a>: Okreni tabelu iz tekstualnog fajla. Prvi red izlaza čeka poslednji red ulaza, pa se nešto mora pamtiti ili čitati ponovo.</li><li><a href="../problems/leetcode_0195_tenth_line/index.html">195. Tenth Line</a>: Ispiši samo deseti red fajla, a ništa kad ga nema. Preskakanje devet redova ne greši na kratkom fajlu, a „poslednji od prvih deset“ greši.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="awk.html">awk</a><a class="tag" href="citanje-u-delovima.html">Chunked reading</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="sortiranje-spajanjem.html">Merge sort</a><a class="tag" href="shell-skripte.html">Shell scripting</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":94,"of":145,"prev":{"name":"Pigeonhole principle","href":"golubiji-princip.html"},"next":{"name":"Prefix maxima","href":"prefiksni-maksimumi.html"}}]);</script>
+</body>
+</html>

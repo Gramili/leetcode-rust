@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option&lt;Box&lt;T&gt;&gt;</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Option&lt;Box&lt;T&gt;&gt;</h1><p>Veza ka nečemu što možda postoji i ima tačno jednog vlasnika. Osnova lista i stabala u Rustu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html" target="_blank" rel="noopener">Option ↗</a><a href="https://doc.rust-lang.org/std/boxed/struct.Box.html" target="_blank" rel="noopener">Box ↗</a><a href="https://doc.rust-lang.org/book/ch15-01-box.html#enabling-recursive-types-with-boxes" target="_blank" rel="noopener">Rekurzivni tipovi sa Box (knjiga) ↗</a></p></div></section>
+<section><h3>Dva dela, dve uloge</h3><div><p>Tip deluje zastrašujuće, ali svaki deo odgovara na jedno pitanje:</p>
+<ul><li><code>Option</code> odgovara na „da li uopšte postoji?“. <code>None</code> znači da ne postoji.</li><li><code>Box</code> odgovara na „gde je i čije je?“. Vrednost je na heap-u i ima jednog vlasnika.</li></ul>
+<p>Zajedno su zamena za pokazivač koji može da bude nula, poznat iz drugih jezika. Razlika je što kompajler ne dozvoljava da se vrednost upotrebi dok se ne proveri da li postoji.</p>
+<div class="strip"><div class="step"><span>tri čvora i kraj</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>4</b></span><span class="word">→</span><span class="c "><b>9</b></span><span class="word">→</span><span class="c dim"><b>None</b></span></div></div></div></div></section>
+<section><h3>Zašto je Box neophodan</h3><div><p>Struktura ne može direktno da sadrži samu sebe. Čvor bi sadržao čvor, koji sadrži čvor, i veličina bi bila beskonačna. Ovo se ne prevodi:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">ListNode</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">ListNode</span>&gt;, <span class="t-com">// greška: beskonačna veličina</span>
+}</pre>
+<p><code>Box</code> je samo adresa, uvek iste veličine, a sam čvor je negde na heap-u:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">ListNode</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;,
+}
+
+<span class="t-kw">let</span> list = <span class="t-ty">ListNode</span> { val: <span class="t-num">2</span>, next: <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span> { val: <span class="t-num">4</span>, next: <span class="t-ty">None</span> })) };
+assert_eq!(list.val + list.next.unwrap().val, <span class="t-num">6</span>);</pre>
+<p><code>Option</code> pritom ništa ne košta. Pošto <code>Box</code> nikad nije nula, nula služi kao oznaka za <code>None</code>:</p>
+<pre><span class="t-kw">use</span> std::mem::size_of;
+assert_eq!(size_of::&lt;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">i64</span>&gt;&gt;&gt;(), size_of::&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">i64</span>&gt;&gt;());</pre></div></section>
+<section><h3>Kako do sadržaja</h3><div><p>Zavisi od toga šta želiš da uradiš:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> slot: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">i32</span>&gt;&gt; = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-num">5</span>));
+
+<span class="t-com">// Čitanje: pozajmi.</span>
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(value) = &amp;slot {
+    assert_eq!(**value, <span class="t-num">5</span>);
+}
+
+<span class="t-com">// Izmena: pozajmi promenljivo.</span>
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(value) = &amp;<span class="t-kw">mut</span> slot {
+    **value += <span class="t-num">1</span>;
+}
+
+<span class="t-com">// Preuzimanje: izvadi i ostavi prazno mesto.</span>
+<span class="t-kw">let</span> taken = slot.take();
+assert_eq!(taken, <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-num">6</span>)));
+assert_eq!(slot, <span class="t-ty">None</span>);</pre>
+<p>Dve zvezdice su tu zato što postoje dva sloja: referenca, pa <code>Box</code>. Kod čvorova se retko pišu, jer tačka sama prolazi kroz slojeve: <code>node.val</code> radi i kad je <code>node</code> referenca na <code>Box</code>.</p></div></section>
+<section><h3>as_ref, as_mut i as_deref</h3><div><p>Kad je <code>Option</code> iza reference, metode kao <code>map</code> i <code>unwrap</code> bi pokušale da ga preuzmu. Zato se prvo pretvori u <code>Option</code> sa referencom:</p>
+<div class="scroll"><table><thead><tr><th>Poziv</th><th>Od</th><th>Dobija se</th></tr></thead><tbody><tr><td><code>as_ref()</code></td><td><code>&amp;Option&lt;Box&lt;T&gt;&gt;</code></td><td><code>Option&lt;&amp;Box&lt;T&gt;&gt;</code></td></tr><tr><td><code>as_deref()</code></td><td><code>&amp;Option&lt;Box&lt;T&gt;&gt;</code></td><td><code>Option&lt;&amp;T&gt;</code></td></tr><tr><td><code>as_mut()</code></td><td><code>&amp;mut Option&lt;Box&lt;T&gt;&gt;</code></td><td><code>Option&lt;&amp;mut Box&lt;T&gt;&gt;</code></td></tr><tr><td><code>as_deref_mut()</code></td><td><code>&amp;mut Option&lt;Box&lt;T&gt;&gt;</code></td><td><code>Option&lt;&amp;mut T&gt;</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">use</span> leetcode_types::list_from;
+
+<span class="t-kw">let</span> list = list_from(&amp;[<span class="t-num">2</span>, <span class="t-num">4</span>]);
+<span class="t-kw">let</span> second = list.as_ref().and_then(|node| node.next.as_ref()).map(|node| node.val);
+assert_eq!(second, <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert!(list.is_some()); <span class="t-com">// lista je i dalje tu</span></pre>
+<p>Opširnije: <a href="as-mut-i-as-ref.html">as_mut i as_ref</a>.</p></div></section>
+<section><h3>Jedan vlasnik</h3><div><p>Na isti čvor ne mogu da pokazuju dva <code>Box</code>-a. Zato je ovaj tip dobar za liste i stabla, gde svaki čvor ima jednog prethodnika. Za grafove, ili liste sa vezom i napred i nazad, nije dovoljan. Tu se obično koriste indeksi u <code>Vec</code> ili <code>Rc&lt;RefCell&lt;T&gt;&gt;</code>.</p>
+<p>U zadatku <a href="../problems/leetcode_0002_add_two_numbers/index.html#zadatak">Add Two Numbers</a> su i ulaz i rezultat baš ovog tipa.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0019_remove_nth/index.html">19. Remove Nth Node From End of List</a>: Ukloni n-ti čvor povezane liste, brojano od kraja.</li><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0024_swap_pairs/index.html">24. Swap Nodes in Pairs</a>: Zameni mesta svaka dva susedna čvora povezane liste.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0061_rotate_list/index.html">61. Rotate List</a>: Pomeri povezanu listu za k mesta udesno.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0083_remove_duplicates_list/index.html">83. Remove Duplicates from Sorted List</a>: U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html">206. Reverse Linked List</a>: Obrni povezanu listu i vrati njen novi početak.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html">230. Kth Smallest Element in a BST</a>: k-ta najmanja vrednost u binarnom stablu pretrage: obilazak po redu koji stane čim izbroji k čvorova.</li><li><a href="../problems/leetcode_0234_palindrome_linked_list/index.html">234. Palindrome Linked List</a>: Da li se povezana lista isto čita od početka i od kraja.</li><li><a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html">237. Delete Node in a Linked List</a>: Izbriši čvor iz povezane liste kad je dat samo on, bez početka liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":62,"of":117,"prev":{"name":"? operator","href":"operator-upitnik.html"},"next":{"name":"Option::insert","href":"option-insert.html"}}]);</script>
+</body>
+</html>

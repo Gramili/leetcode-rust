@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtracking</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Backtracking</h1><p><b>Vraćanje unazad.</b> Izaberi, reši ostatak, povuci izbor. Tako se nabroje sve mogućnosti uz samo jednu radnu kopiju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Neki zadaci traže <b>sve</b> načine da se nešto složi: sve reči, sve podskupove, sve rasporede. Drugi traže jedan koji ispunjava pravila, a do njega se ne zna put, kao kod <a href="../problems/leetcode_0037_sudoku_solver/index.html">sudokua</a>. U oba slučaja se rešenje gradi korak po korak, a u svakom koraku ima više izbora.</p>
+<p>Vraćanje unazad (engleski: <i>backtracking</i>) obilazi sve te izbore redom, uz samo jedno delimično rešenje u memoriji.</p></div></section>
+<section><h3>Kostur</h3><div><p>Jedna funkcija dobija delimično rešenje i treba da ga dopuni na sve načine:</p>
+<ol><li>Ako je rešenje potpuno, zapiši njegovu kopiju i vrati se.</li><li>Inače uzmi prvi izbor koji dolazi u obzir i dodaj ga.</li><li>Pozovi istu funkciju za ostatak.</li><li>Povuci izbor, pa ponovi korake 2 i 3 sa sledećim.</li></ol>
+<p>Poslednji korak je suština. Posle njega je delimično rešenje tačno onakvo kakvo je bilo pre izbora, pa sledeći izbor kreće od istog mesta.</p></div></section>
+<section><h3>Primer: svi podskupovi</h3><div><p>Za svaki element postoje dva izbora: uzmi ga ili ga preskoči.</p>
+<pre><span class="t-kw">fn</span> extend(rest: &amp;[<span class="t-ty">i32</span>], chosen: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, found: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;) {
+    <span class="t-kw">let</span> [first, rest @ ..] = rest <span class="t-kw">else</span> {
+        found.push(chosen.clone()); <span class="t-com">// elemenata više nema</span>
+        <span class="t-kw">return</span>;
+    };
+    extend(rest, chosen, found); <span class="t-com">// preskoči</span>
+
+    chosen.push(*first); <span class="t-com">// uzmi</span>
+    extend(rest, chosen, found);
+    chosen.pop(); <span class="t-com">// povuci izbor</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+extend(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>::new(), &amp;<span class="t-kw">mut</span> found);
+
+assert_eq!(found.len(), <span class="t-num">8</span>); <span class="t-com">// 2 · 2 · 2</span>
+assert_eq!(found[<span class="t-num">0</span>], []);
+assert_eq!(found[<span class="t-num">7</span>], [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Ovako izgleda <code>chosen</code> kroz vreme, kad se dođe do grane u kojoj je 1 uzeto:</p>
+<div class="strip"><div class="step"><span>uzmi 1</span><div class="cells"><span class="c active"><b>1</b></span></div></div><div class="step"><span>preskoči 2, uzmi 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>povuci 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>uzmi 2</span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>2</b></span></div></div><div class="step"><span>uzmi 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>3</b></span></div></div></div></div></section>
+<section><h3>Stablo izbora</h3><div><p>Svi izbori zajedno čine stablo. Koren je prazno rešenje, svaka grana je jedan izbor, a listovi su potpuna rešenja. Program silazi jednom granom do lista, vrati se do poslednjeg raskršća i krene sledećom. Na steku su u svakom trenutku samo pozivi sa trenutnog puta, pa je memorija srazmerna <b>dubini</b>, a ne broju rešenja.</p></div></section>
+<section><h3>Odsecanje</h3><div><p>Dok se ispisuju sve kombinacije, vraćanje unazad je samo uredna <a href="gruba-sila.html">gruba sila</a>. Prava snaga se vidi kad postoje pravila. Ako je već jasno da delimično rešenje ne može da uspe, cela grana ispod njega se preskače.</p>
+<p>Ovde se traže načini da se zbir sastavi od datih brojeva, sortiranih rastuće. Čim je neki broj veći od ostatka, veći su i svi posle njega:</p>
+<pre><span class="t-kw">fn</span> sums(numbers: &amp;[<span class="t-ty">u32</span>], left: <span class="t-ty">u32</span>, chosen: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;, found: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;&gt;) {
+    <span class="t-kw">if</span> left == <span class="t-num">0</span> {
+        found.push(chosen.clone());
+        <span class="t-kw">return</span>;
+    }
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> numbers.iter().enumerate() {
+        <span class="t-kw">if</span> x &gt; left {
+            <span class="t-kw">break</span>; <span class="t-com">// odsecanje: ni sledeći ne mogu da stanu</span>
+        }
+        chosen.push(x);
+        sums(&amp;numbers[i..], left - x, chosen, found); <span class="t-com">// isti broj sme opet</span>
+        chosen.pop();
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+sums(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">7</span>], <span class="t-num">7</span>, &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>::new(), &amp;<span class="t-kw">mut</span> found);
+assert_eq!(found, [vec![<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">7</span>]]);</pre>
+<p>Predaja isečka <code>&amp;numbers[i..]</code> ima još jednu ulogu. Brojevi se biraju samo unapred, pa se isti zbir ne pojavi i kao <code>2 2 3</code> i kao <code>3 2 2</code>.</p>
+<p>Primer gde odsecanje zavisi samo od dužine ostatka je <a href="../problems/leetcode_0093_restore_ip_addresses/index.html#vracanje">Restore IP Addresses</a>: četiri dela adrese ne mogu da prime više od 12 cifara.</p></div></section>
+<section><h3>Zašto kopija na kraju</h3><div><p>U rezultat se stavlja <code>chosen.clone()</code>. Sam <code>chosen</code> ne može, jer će se i dalje menjati. U jezicima u kojima bi se tu sačuvala referenca, na kraju bi svi rezultati pokazivali na isti, prazan spisak. To je česta greška, a u Rustu se takav kod ni ne prevodi.</p></div></section>
+<section><h3>Menjati istu vrednost ili praviti novu</h3><div><p>Može i bez povlačenja, tako što svaki poziv dobije svoju, produženu kopiju. Tada nema šta da se vrati u prethodno stanje, ali se kopira na svakom koraku, a ne samo na kraju. Za kratke vrednosti razlika nije bitna, a za duže jeste.</p></div></section>
+<section><h3>Složenost</h3><div><p>Broj listova je broj mogućnosti, i on obično raste eksponencijalno: 2ⁿ za podskupove, n! za redoslede. Odsecanje ne menja najgori slučaj, ali u praksi ume da skrati posao hiljadama puta. Zato vredi potrošiti vreme na pitanje: <b>koliko rano mogu da prepoznam lošu granu?</b> U zadatku <a href="../problems/leetcode_0022_generate_parentheses/index.html#vracanje">Generate Parentheses</a> se to vidi odmah, iz samo dva uslova, pa nijedna grana ne propadne.</p>
+<p>Koja još pitanja mogu da se postave pre ulaska u granu, i koliko koštaju, piše na stranici <a href="odsecanje.html">Odsecanje</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Traži se samo broj načina ili najbolja vrednost.</b> Ako se isti ostatak pojavljuje u više grana, dovoljno je rešiti ga jednom: <a href="memoizacija.html">memoizacija</a> ili <a href="dinamicko-programiranje.html">dinamičko programiranje</a>.</li><li><b>Svaki korak ima samo jedan razuman izbor.</b> Tada nema šta da se vraća, i dovoljna je obična petlja.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Svako <code>push</code> ima svoje <code>pop</code></b>, i kad se iz petlje izlazi ranije. Najbezbednije je da stoje jedno ispod drugog, sa samo jednim pozivom između.</li><li><b>Povuci sve što je izabrano.</b> Ako se uz element vodi i zbir ili skup iskorišćenih, i to mora da se vrati.</li><li><b>Duplikati u ulazu</b> prave ista rešenja više puta. Sortiraj ulaz i preskoči izbor jednak prethodnom na istom nivou.</li></ul>
+<p>Korak po korak: <a href="../problems/leetcode_0017_letter_combinations/index.html#vracanje">slova na tasterima telefona</a>.</p>
+<p>Put po tabli slova, gde se polje pri povratku oslobađa: <a href="../problems/leetcode_0079_word_search/index.html#tabela">Word Search</a>.</p>
+<p>Najpoznatiji primer je <a href="../problems/leetcode_0051_n_queens/index.html#pregled_table">raspored dama</a>: postavi damu, reši red ispod, pa je skloni.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0017_letter_combinations/index.html">17. Letter Combinations of a Phone Number</a>: Nabroj sve reči koje mogu da se otkucaju datim ciframa.</li><li><a href="../problems/leetcode_0022_generate_parentheses/index.html">22. Generate Parentheses</a>: Napiši sve ispravne rasporede od n parova zagrada.</li><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0093_restore_ip_addresses/index.html">93. Restore IP Addresses</a>: Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="katalanovi-brojevi.html">Catalan numbers</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="sirenje-ogranicenja.html">Constraint propagation</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="hipov-algoritam.html">Heap's algorithm</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="najmanje-mogucnosti-prvo.html">Minimum remaining values</a><a class="tag" href="n-dama.html">N-Queens</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="podskupovi.html">Subsets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":6,"of":145,"prev":{"name":"awk","href":"awk.html"},"next":{"name":"Backward DP","href":"dp-unazad.html"}}]);</script>
+</body>
+</html>

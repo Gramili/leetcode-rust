@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0203_remove_linked_list_elements"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

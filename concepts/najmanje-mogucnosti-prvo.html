@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum remaining values</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Minimum remaining values</h1><p><b>Najmanje mogućnosti prvo.</b> U pretrazi uvek odluči prvo ono za šta je ostalo najmanje izbora; stablo mogućnosti tada ostaje usko, a greške se vide rano.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kod <a href="vracanje-unazad.html">vraćanja unazad</a> se za svaku nepoznatu probaju sve vrednosti. Nepoznate moraju da se odrede sve, ali <b>kojim redom</b> je slobodan izbor. Taj izbor ne menja rešenje, a može da promeni vreme hiljadama puta.</p>
+<p>Pravilo glasi: uzmi onu nepoznatu za koju je ostalo najmanje vrednosti. Na engleskom se zove „minimum remaining values“, skraćeno MRV.</p></div></section>
+<section><h3>Zašto pomaže</h3><div><p>Zamisli pretragu kao stablo. Nepoznata sa tri mogućnosti pravi tri grane, a ona sa jednom ne grana uopšte. Razlika se množi na svakom nivou.</p>
+<p>Redosled utiče i kad su iste nepoznate u pitanju. Neka jedna ima 2 mogućnosti, a druga 9. Broj listova je u oba slučaja 18, ali broj čvorova nije:</p>
+<div class="scroll"><table><thead><tr><th>Redosled</th><th>Prvi nivo</th><th>Drugi nivo</th><th>Ukupno</th></tr></thead><tbody><tr><td>prvo 2, pa 9</td><td>2</td><td>18</td><td>20</td></tr><tr><td>prvo 9, pa 2</td><td>9</td><td>18</td><td>27</td></tr></tbody></table></div>
+<p>Veća korist dolazi iz dva krajnja slučaja:</p>
+<ul><li><b>Jedna mogućnost.</b> Vrednost je iznuđena. Upisuje se bez pogađanja, a usput smanjuje izbor ostalima.</li><li><b>Nula mogućnosti.</b> Neka ranija odluka je pogrešna. Pošto je nula najmanja, takva nepoznata se bira odmah, pa se grana napušta na mestu gde je greška nastala, a ne mnogo kasnije.</li></ul>
+<p>Pretraga zadatim redom oba slučaja primeti tek kad slučajno stigne do te nepoznate.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Menja se samo redosled odluka. Za izabranu nepoznatu i dalje se probaju <b>sve</b> preostale vrednosti. Svako rešenje joj daje neku od njih, pa mora da bude u jednoj od grana. Zato se ništa ne gubi, bez obzira na to koja je nepoznata izabrana.</p>
+<p>Po tome se razlikuje od <a href="pohlepni-izbor.html">pohlepnog izbora</a>. Pohlepni postupak odluku više ne menja, pa mora da se dokaže da je dobra. Ovde loš izbor košta samo vreme.</p></div></section>
+<section><h3>Primer</h3><div><p>Nekoliko poslova treba dodeliti ljudima, svakom po jedan. Za svaki posao se zna ko ume da ga uradi, i to je <a href="bitmaska.html">bitmaska</a>:</p>
+<pre><span class="t-com">/// Dodeli svaki posao drugom čoveku. `can[i]` je maska ljudi za posao i.</span>
+<span class="t-com">/// Vraća dodelu (maska sa jednom jedinicom po poslu) i broj pokušaja.</span>
+<span class="t-kw">fn</span> assign(can: &amp;[<span class="t-ty">u16</span>], fewest_first: <span class="t-ty">bool</span>) -&gt; (<span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u16</span>&gt;&gt;, <span class="t-ty">u32</span>) {
+    <span class="t-kw">fn</span> go(
+        can: &amp;[<span class="t-ty">u16</span>],
+        taken: <span class="t-ty">u16</span>,
+        given: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u16</span>&gt;,
+        fewest_first: <span class="t-ty">bool</span>,
+        tries: &amp;<span class="t-kw">mut</span> <span class="t-ty">u32</span>,
+    ) -&gt; <span class="t-ty">bool</span> {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> open = (<span class="t-num">0</span>..can.len()).filter(|&amp;i| given[i] == <span class="t-num">0</span>);
+        <span class="t-kw">let</span> job = <span class="t-kw">if</span> fewest_first {
+            open.min_by_key(|&amp;i| (can[i] &amp; !taken).count_ones())
+        } <span class="t-kw">else</span> {
+            open.next()
+        };
+        <span class="t-kw">let</span> <span class="t-ty">Some</span>(job) = job <span class="t-kw">else</span> { <span class="t-kw">return</span> <span class="t-kw">true</span> };
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> free = can[job] &amp; !taken;
+        <span class="t-kw">while</span> free != <span class="t-num">0</span> {
+            <span class="t-kw">let</span> person = free &amp; free.wrapping_neg();
+            free ^= person;
+            *tries += <span class="t-num">1</span>;
+            given[job] = person;
+            <span class="t-kw">if</span> go(can, taken | person, given, fewest_first, tries) {
+                <span class="t-kw">return</span> <span class="t-kw">true</span>;
+            }
+            given[job] = <span class="t-num">0</span>;
+        }
+        <span class="t-kw">false</span>
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> given, <span class="t-kw">mut</span> tries) = (vec![<span class="t-num">0</span>; can.len()], <span class="t-num">0</span>);
+    <span class="t-kw">let</span> found = go(can, <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> given, fewest_first, &amp;<span class="t-kw">mut</span> tries);
+    (found.then_some(given), tries)
+}
+
+<span class="t-com">// Prva tri posla ume svako, a poslednja dva samo po jedan čovek.</span>
+<span class="t-kw">let</span> can = [0b11111, 0b11111, 0b11111, 0b00001, 0b00010];
+<span class="t-kw">let</span> (in_order, slow) = assign(&amp;can, <span class="t-kw">false</span>);
+<span class="t-kw">let</span> (smart, fast) = assign(&amp;can, <span class="t-kw">true</span>);
+assert!(in_order.is_some() &amp;&amp; smart.is_some());
+assert_eq!(fast, <span class="t-num">5</span>); <span class="t-com">// nijedan pogrešan pokušaj</span>
+assert!(slow &gt; <span class="t-num">5</span> * fast);</pre>
+<p>Redom se prvo dodele poslovi koje može svako, pa poslednjima ne ostane niko. Obrnutim redom nema nijednog povlačenja.</p></div></section>
+<section><h3>Kada izabrati drugačije</h3><div><ul><li><b>Svi imaju podjednako mogućnosti.</b> Tada pravilo ne bira ništa. Dopunsko pravilo je uzeti nepoznatu koja ograničava najviše drugih.</li><li><b>Pronalaženje najmanje je skupo.</b> Prebrojavanje svih nepoznatih u svakom koraku mora da se isplati. Na lakim ulazima ume da bude sporije nego samo ići redom.</li><li><b>Traže se sva rešenja, a pravila skoro ništa ne odbacuju.</b> Stablo je tada široko kojim god redom se išlo.</li></ul>
+<p>Pravilo je <b>iskustveno</b>. Skoro uvek pomaže, ali ne postoji garancija, i lako je napraviti ulaz na kome drugi redosled prođe bolje. Najgori slučaj ostaje eksponencijalan.</p></div></section>
+<section><h3>Zamke</h3><div><p><b>Brojanje po zastarelom stanju.</b> Broj mogućnosti se menja posle svake odluke. Redosled izračunat jednom na početku vredi mnogo manje.</p>
+<p><b>Gleda se samo jedna vrsta nepoznatih.</b> U sudokuu se može pitati koliko cifara sme na polje, ali i koliko mesta ima cifra u redu. Ako se gleda samo prvo, iznuđene cifre druge vrste ostanu neprimećene. To rešavaju <a href="sirenje-ogranicenja.html">širenje ograničenja</a> i <a href="algoritam-x.html">Algoritam X</a>, koji isto pravilo primenjuje na sve uslove odjednom.</p>
+<p><b>Redosled nepoznatih i redosled vrednosti nisu isto.</b> Za nepoznatu se bira ona sa <b>najmanje</b> mogućnosti, da se greška vidi što pre. Za vrednost bi, obrnuto, bilo dobro prvo probati onu koja drugima ostavlja najviše, jer je verovatnije da je prava.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#najmanje_mogucnosti">Sudoku Solver</a> se u svakom praznom polju vidi broj mogućnosti, i polje sa najmanjim ide prvo. U <a href="../problems/leetcode_0037_sudoku_solver/index.html#redom">prethodnoj sceni</a> ista tabla se popunjava redom, pa se brojevi upisa mogu uporediti.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="algoritam-x.html">Algorithm X</a><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="sirenje-ogranicenja.html">Constraint propagation</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":80,"of":145,"prev":{"name":"Merging sorted arrays","href":"spajanje-sortiranih-nizova.html"},"next":{"name":"Monotonic queue","href":"monotoni-red.html"}}]);</script>
+</body>
+</html>

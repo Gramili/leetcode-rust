@@ -1,0 +1,14 @@
+{
+  "n_upita": [
+    {"n": 10, "per_query": 80.4, "prefix": 74.8},
+    {"n": 100, "per_query": 1618.0, "prefix": 255.1},
+    {"n": 1000, "per_query": 108151.6, "prefix": 1974.5},
+    {"n": 10000, "per_query": 10791908.0, "prefix": 48582.1}
+  ],
+  "jedan_upit": [
+    {"n": 10, "per_query": 33.3, "prefix": 64.5},
+    {"n": 100, "per_query": 52.6, "prefix": 125.5},
+    {"n": 1000, "per_query": 201.3, "prefix": 648.6},
+    {"n": 10000, "per_query": 1883.3, "prefix": 7737.7}
+  ]
+}

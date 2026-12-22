@@ -1,0 +1,19 @@
+{
+  "plain": [
+    {"n": 10, "word_by_word": 8610, "prefix_map": 30130, "trie_walk": 5778, "pruned_trie": 5781},
+    {"n": 100, "word_by_word": 73055, "prefix_map": 180043, "trie_walk": 28669, "pruned_trie": 30254},
+    {"n": 1000, "word_by_word": 711371, "prefix_map": 1435303, "trie_walk": 214355, "pruned_trie": 229839},
+    {"n": 10000, "word_by_word": 7218186, "prefix_map": 11206255, "trie_walk": 2064736, "pruned_trie": 2159380}
+  ],
+  "only_a": [
+    {"n": 10, "word_by_word": 25714165, "prefix_map": 225243552, "trie_walk": 30035593, "pruned_trie": 3302},
+    {"n": 100, "word_by_word": 349036001, "prefix_map": 235613778, "trie_walk": 30044532, "pruned_trie": 7335},
+    {"n": 1000, "word_by_word": null, "prefix_map": 230341577, "trie_walk": 30112484, "pruned_trie": 43636},
+    {"n": 10000, "word_by_word": null, "prefix_map": 230790076, "trie_walk": 30813936, "pruned_trie": 484068}
+  ],
+  "rare_end": [
+    {"n": 10, "word_by_word": 27514865, "prefix_map": 31979949, "trie_walk": 4423726, "pruned_trie": 4651957},
+    {"n": 100, "word_by_word": 280748249, "prefix_map": 33311548, "trie_walk": 4533093, "pruned_trie": 4835602},
+    {"n": 1000, "word_by_word": null, "prefix_map": 35201570, "trie_walk": 5000584, "pruned_trie": 4946365}
+  ]
+}

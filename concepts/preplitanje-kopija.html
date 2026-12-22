@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleaved copies</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Interleaved copies</h1><p><b>Preplitanje kopija.</b> Kopija svakog čvora stane odmah iza originala u istoj listi, pa „kopija od X“ postaje X.next; na kraju se dve liste razdvoje, bez dodatne memorije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kopija liste u kojoj svaki čvor ima i dodatnu vezu (<code>random</code>, ka bilo kom čvoru iste liste) traži odgovor na pitanje „koja je kopija ovog čvora?“. Uobičajen odgovor je <a href="mapa-starih-na-nove.html">mapa starih na nove</a>, koja troši memoriju srazmernu dužini liste.</p>
+<p>Preplitanje odgovara bez mape: kopija se privremeno <b>ubaci u samu listu</b>, odmah iza svog originala. Tada je kopija čvora X uvek <code>X.next</code>, a sama lista je mapa.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Tri prolaza:</p>
+<div class="strip"><div class="step"><span>polazna lista</span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>13</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>1. umetni kopije</span><div class="cells"><span class="c "><b>7</b></span><span class="c active"><b>7′</b></span><span class="c "><b>13</b></span><span class="c active"><b>13′</b></span><span class="c "><b>11</b></span><span class="c active"><b>11′</b></span></div></div><div class="step"><span>2. random kopije</span><div class="cells"><span class="c "><b>7</b></span><span class="c found"><b>7′</b></span><span class="c "><b>13</b></span><span class="c found"><b>13′</b></span><span class="c "><b>11</b></span><span class="c found"><b>11′</b></span></div></div><div class="step"><span>3. razdvoji</span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>13</b></span><span class="c "><b>11</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>7′</b></span><span class="c active"><b>13′</b></span><span class="c active"><b>11′</b></span></div></div></div>
+<ol><li><b>Umetni.</b> Iza svakog čvora X stane nova kopija X′, a X′.next postane stari X.next.</li><li><b>Random.</b> Ako X.random pokazuje na Y, onda X′.random treba da pokazuje na Y′, a Y′ je <code>Y.next</code>. Dakle <code>X.next.random = X.random.next</code>.</li><li><b>Razdvoji.</b> Svaki original preskoči svoju kopiju, a svaka kopija preskoči sledeći original. Polazna lista je opet kakva je bila.</li></ol>
+<p>Isto na običnom nizu, gde je „lista“ niz parova, a veza indeks:</p>
+<pre><span class="t-com">// (vrednost, random kao indeks). Kopija čvora i staje na mesto 2i + 1.</span>
+<span class="t-kw">let</span> list = [(<span class="t-num">7</span>, <span class="t-ty">None</span>), (<span class="t-num">13</span>, <span class="t-ty">Some</span>(<span class="t-num">0</span>)), (<span class="t-num">11</span>, <span class="t-ty">Some</span>(<span class="t-num">2</span>))];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> woven = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> &amp;(val, random) <span class="t-kw">in</span> &amp;list {
+    woven.push((val, random.map(|r: <span class="t-ty">usize</span>| <span class="t-num">2</span> * r))); <span class="t-com">// original</span>
+    woven.push((val, <span class="t-ty">None</span>)); <span class="t-com">// kopija, random još prazan</span>
+}
+<span class="t-com">// Random kopije je „sledeći“ iza random-a originala.</span>
+<span class="t-kw">for</span> i <span class="t-kw">in</span> (<span class="t-num">0</span>..woven.len()).step_by(<span class="t-num">2</span>) {
+    woven[i + <span class="t-num">1</span>].<span class="t-num">1</span> = woven[i].<span class="t-num">1</span>.map(|r| r + <span class="t-num">1</span>);
+}
+<span class="t-com">// Razdvajanje: kopije su na neparnim mestima.</span>
+<span class="t-kw">let</span> copy: <span class="t-ty">Vec</span>&lt;_&gt; = woven.iter().skip(<span class="t-num">1</span>).step_by(<span class="t-num">2</span>)
+    .map(|&amp;(val, r)| (val, r.map(|r| r / <span class="t-num">2</span>))).collect();
+assert_eq!(copy, list);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Posle prvog prolaza važi: za svaki original X je <code>X.next</code> njegova kopija, i ništa drugo. Drugi prolaz menja samo <code>random</code> kopija, pa to i dalje važi kad se čita <code>Y.next</code> za bilo koje Y. Treći prolaz vraća originalima njihov stari <code>next</code> (to je <code>X′.next</code> posle umetanja), a kopijama daje <code>next</code> kopije sledećeg originala.</p>
+<p>Bitno je da se drugi i treći prolaz <b>ne spoje</b>: random može da pokazuje unazad, na čvor koji bi već bio razdvojen, pa njegov <code>next</code> više ne bi bio kopija.</p></div></section>
+<section><h3>Kada pomaže</h3><div><ul><li>Kada dodatna memorija zaista mora da bude O(1), na primer kao uslov na razgovoru za posao.</li><li>Kada su čvorovi već u keš memoriji jedan za drugim: kopija tik do originala se čita uz njega. U zadatku <a href="../problems/leetcode_0138_copy_random_list/index.html#preplitanje">Copy List with Random Pointer</a> je ovo bilo i najbrže rešenje.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Graf</b>, ne lista. Čvor sa više suseda nema jedno „sledeće“ mesto za kopiju. Tu ostaje mapa.</li><li><b>Lista koju drugi čitaju istovremeno.</b> Za vreme rada lista je privremeno pokvarena: ko je čita između prvog i trećeg prolaza, vidi duplirane čvorove.</li><li><b>Lista koja se ne sme menjati</b>, na primer jer je pozajmljena samo za čitanje. Preplitanje menja original, makar privremeno.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Original mora da se vrati.</b> Zaboravljen treći prolaz ili pogrešno razdvajanje kvari polaznu listu, a provera to obično traži.</li><li><b>Kraj liste.</b> Poslednja kopija dobija <code>next = None</code>; razdvajanje ne sme da traži original posle poslednjeg.</li><li><b>Random na samog sebe</b> radi sam od sebe: X.random = X, pa X′.random = X.next = X′.</li><li><b>U Rustu</b> se uz <code>Rc&lt;RefCell&lt;..&gt;&gt;</code> pazi da se isti čvor ne pozajmi istovremeno za čitanje i pisanje. U drugom prolazu se original čita, a kopija piše, pa se to ne dešava ni kad je random sam čvor. Ako je <code>random</code> slaba veza (<a href="weak.html">Weak</a>), lista je i dalje jedini vlasnik, pa ubacivanje ne pravi krug jakih veza.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0138_copy_random_list/index.html">138. Copy List with Random Pointer</a>: Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="mapa-starih-na-nove.html">Old-to-new map</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="weak.html">Weak</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":58,"of":145,"prev":{"name":"Insertion sort","href":"sortiranje-umetanjem.html"},"next":{"name":"Interpolation search","href":"interpolaciona-pretraga.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long multiplication</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Long multiplication</h1><p><b>Množenje na papiru.</b> Školski postupak za brojeve koji ne staju ni u jedan tip: svaka cifra sa svakom, pa sabiranje po mestima.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Kada je potrebno</h3><div><p>Najveći ugrađeni ceo broj, <code>u128</code>, ima 39 cifara. Za duže brojeve račun mora da se radi nad nizom cifara, onako kako se radi na papiru. To rade i biblioteke za velike brojeve.</p>
+<p>Obrnut postupak, kad treba više cifara količnika nego što daje procesor, opisan je na stranici <a href="deljenje-na-papiru.html">Deljenje na papiru</a>.</p></div></section>
+<section><h3>Gde ide koji proizvod</h3><div><p>Cifra koja je p mesta od kraja vredi 10 na p. Proizvod cifara sa p i q mesta od kraja zato vredi 10 na (p + q), pa pripada mestu <b>p + q</b> od kraja. To je sve što treba znati: redovi sa papira služe samo da se mesta poravnaju.</p>
+<p>Za 34 · 12, sa ciframa od jedinica naviše:</p>
+<div class="strip"><div class="step"><span>34</span><div class="cells"><span class="c active"><b>4</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>12</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>mesto</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>zbir </span><div class="cells"><span class="c "><b>8</b></span><span class="c "><b>10</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Mesto 0 dobija 4 · 2 = 8. Mesto 1 dobija 3 · 2 i 4 · 1, dakle 10. Mesto 2 dobija 3 · 1 = 3. Posle prenosa je rezultat 408.</p></div></section>
+<section><h3>Kod</h3><div><p>Najčistije je u dva koraka: prvo se sabere sve, pa se jednom uradi <a href="prenos-cifre.html">prenos</a>.</p>
+<pre><span class="t-com">/// Cifre su od jedinica naviše: 34 je [4, 3].</span>
+<span class="t-kw">fn</span> multiply(a: &amp;[<span class="t-ty">u32</span>], b: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> cells = vec![<span class="t-num">0</span>; a.len() + b.len()];
+    <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> a.iter().enumerate() {
+        <span class="t-kw">for</span> (j, y) <span class="t-kw">in</span> b.iter().enumerate() {
+            cells[i + j] += x * y;
+        }
+    }
+
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> cell <span class="t-kw">in</span> &amp;<span class="t-kw">mut</span> cells {
+        <span class="t-kw">let</span> sum = *cell + carry;
+        *cell = sum % <span class="t-num">10</span>;
+        carry = sum / <span class="t-num">10</span>;
+    }
+    <span class="t-kw">while</span> cells.len() &gt; <span class="t-num">1</span> &amp;&amp; cells.last() == <span class="t-ty">Some</span>(&amp;<span class="t-num">0</span>) {
+        cells.pop(); <span class="t-com">// vodeće nule</span>
+    }
+    cells
+}
+
+assert_eq!(multiply(&amp;[<span class="t-num">4</span>, <span class="t-num">3</span>], &amp;[<span class="t-num">2</span>, <span class="t-num">1</span>]), [<span class="t-num">8</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);       <span class="t-com">// 34 * 12 = 408</span>
+assert_eq!(multiply(&amp;[<span class="t-num">9</span>, <span class="t-num">9</span>], &amp;[<span class="t-num">9</span>, <span class="t-num">9</span>]), [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]);    <span class="t-com">// 99 * 99 = 9801</span>
+assert_eq!(multiply(&amp;[<span class="t-num">5</span>, <span class="t-num">2</span>], &amp;[<span class="t-num">0</span>]), [<span class="t-num">0</span>]);                <span class="t-com">// 52 * 0</span></pre></div></section>
+<section><h3>Koliko mesta treba</h3><div><p>Proizvod broja od m i broja od n cifara ima <b>m + n ili m + n − 1</b> cifru, osim kad je jedan od njih nula. Najveći slučaj: 99 · 99 = 9801, dva i dva daju četiri. Najmanji: 10 · 10 = 100, dva i dva daju tri. Niz dužine m + n je zato uvek dovoljan, a iz poslednjeg mesta nikad nema prenosa.</p></div></section>
+<section><h3>Veća osnova</h3><div><p>Postupak radi u svakoj osnovi, pa i u osnovi milion ili milijardu. Procesor množi velike brojeve jednako brzo kao male, pa se isplati da jedna „cifra“ bude blok od više pravih cifara.</p>
+<pre><span class="t-com">/// Seče tekst na blokove po četiri cifre, od kraja.</span>
+<span class="t-kw">fn</span> blocks(number: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; {
+    number
+        .as_bytes()
+        .rchunks(<span class="t-num">4</span>)
+        .map(|part| part.iter().fold(<span class="t-num">0</span>, |n, c| n * <span class="t-num">10</span> + <span class="t-ty">u64</span>::from(c - <span class="t-num">b'0'</span>)))
+        .collect()
+}
+
+assert_eq!(blocks(<span class="t-num">"12345678"</span>), [<span class="t-num">5678</span>, <span class="t-num">1234</span>]);
+assert_eq!(blocks(<span class="t-num">"100020003"</span>), [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<p>Sa blokovima od osam cifara ima osam puta manje mesta, dakle 64 puta manje parova. U zadatku <a href="../problems/leetcode_0043_multiply_strings/index.html#blokovi">Multiply Strings</a> je to za 200 cifara desetinama puta brže od istog postupka <a href="../problems/leetcode_0043_multiply_strings/index.html#mesto_i_j">cifru po cifru</a>.</p>
+<p>Veličina bloka zavisi od tipa u kom se sabira. Proizvod dva bloka, puta broj blokova, mora da stane. Za osam cifara i <code>u64</code> to je 1.844 proizvoda.</p></div></section>
+<section><h3>Ispis blokova</h3><div><p>Svaki blok osim najvišeg mora da se dopuni nulama do pune dužine. Broj 100020003 iz primera je <code>[3, 2, 1]</code>, a ispis bez dopunjavanja bi dao 123.</p>
+<pre><span class="t-kw">let</span> cells = [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> text = cells[<span class="t-num">2</span>].to_string();
+<span class="t-kw">for</span> cell <span class="t-kw">in</span> cells[..<span class="t-num">2</span>].iter().rev() {
+    text += &amp;format!(<span class="t-num">"{cell:04}"</span>);
+}
+assert_eq!(text, <span class="t-num">"100020003"</span>);</pre>
+<p>Zapis <code>{cell:04}</code> je objašnjen na stranici <a href="format.html">format!</a>.</p></div></section>
+<section><h3>Množenje jednom cifrom</h3><div><p>Kad je jedan činilac mali, dovoljna je jedna petlja. Tako se, na primer, računa faktorijel koji ne staje u tip:</p>
+<pre><span class="t-kw">fn</span> times(digits: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;, factor: <span class="t-ty">u32</span>) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> digit <span class="t-kw">in</span> digits.iter_mut() {
+        <span class="t-kw">let</span> product = *digit * factor + carry;
+        *digit = product % <span class="t-num">10</span>;
+        carry = product / <span class="t-num">10</span>;
+    }
+    <span class="t-kw">while</span> carry &gt; <span class="t-num">0</span> {
+        digits.push(carry % <span class="t-num">10</span>);
+        carry /= <span class="t-num">10</span>;
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> digits = vec![<span class="t-num">1</span>];
+<span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">2</span>..=<span class="t-num">30</span> {
+    times(&amp;<span class="t-kw">mut</span> digits, k);
+}
+<span class="t-kw">let</span> text: <span class="t-ty">String</span> = digits.iter().rev().map(<span class="t-ty">u32</span>::to_string).collect();
+assert_eq!(text, <span class="t-num">"265252859812191058636308480000000"</span>); <span class="t-com">// 30!</span></pre></div></section>
+<section><h3>Složenost</h3><div><p>O(m · n), jer se svaka cifra sreće sa svakom. Za brojeve iste dužine je to O(n²). Za nekoliko stotina cifara bolje od toga nije ni potrebno. Za hiljade se koristi <a href="karacubin-algoritam.html">Karacubin algoritam</a>, a za desetine hiljada brza Furijeova transformacija.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Nula.</b> Brisanje vodećih nula mora da stane pre poslednje, inače je rezultat prazan tekst.</li><li><b>Prevelik međuzbir.</b> Ako se prenos odlaže, izračunaj najveći mogući zbir na jednom mestu, i proveri da staje u tip.</li><li><b>Smer.</b> Kad se cifre čuvaju sleva, mesta su i + j i i + j + 1. Kad se čuvaju od jedinica, samo i + j.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="chunks.html">chunks</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="karacubin-algoritam.html">Karatsuba algorithm</a><a class="tag" href="deljenje-na-papiru.html">Long division</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="simulacija.html">Simulation</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":73,"of":145,"prev":{"name":"Long division","href":"deljenje-na-papiru.html"},"next":{"name":"Manacher's algorithm","href":"manacherov-algoritam.html"}}]);</script>
+</body>
+</html>

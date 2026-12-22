@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Drop</h1><p>Kod koji se sam izvrši kad vrednost nestane. Služi da se vrati, zatvori ili očisti ono što je vrednost držala, i kad se izađe ranije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/ops/trait.Drop.html" target="_blank" rel="noopener">Drop ↗</a><a href="https://doc.rust-lang.org/std/mem/fn.drop.html" target="_blank" rel="noopener">std::mem::drop ↗</a><a href="https://doc.rust-lang.org/reference/destructors.html" target="_blank" rel="noopener">Destruktori, redosled ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p>Svaka vrednost u Rustu ima jednog vlasnika, i prevodilac tačno zna gde ona nestaje: na kraju bloka, pri dodeli nove vrednosti ili kad nestane struktura u kojoj je. Na to mesto može da se prikači sopstveni kod. To je <code>Drop</code>.</p>
+<p>Koristi se kad vrednost nešto <b>drži</b> ili je nešto <b>privremeno izmenila</b>: otvoren fajl, zaključanu bravu, vezu sa serverom, izmenjeno stablo. Standardna biblioteka je puna toga. <code>File</code> se sam zatvori, <code>MutexGuard</code> sam otključa, a <code>Rc</code> sam smanji brojač.</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Guard</span>&lt;'a&gt; {
+    name: &amp;'static <span class="t-ty">str</span>,
+    log: &amp;'a <span class="t-ty">RefCell</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt;&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Drop</span> <span class="t-kw">for</span> <span class="t-ty">Guard</span>&lt;'_&gt; {
+    <span class="t-kw">fn</span> drop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">self</span>.log.borrow_mut().push(format!(<span class="t-num">"kraj: {}"</span>, <span class="t-kw">self</span>.name));
+    }
+}
+
+<span class="t-kw">let</span> log = <span class="t-ty">RefCell</span>::new(<span class="t-ty">Vec</span>::new());
+{
+    <span class="t-kw">let</span> _first = <span class="t-ty">Guard</span> { name: <span class="t-num">"prvi"</span>, log: &amp;log };
+    <span class="t-kw">let</span> _second = <span class="t-ty">Guard</span> { name: <span class="t-num">"drugi"</span>, log: &amp;log };
+    log.borrow_mut().push(<span class="t-num">"radi se"</span>.to_string());
+}
+assert_eq!(*log.borrow(), [<span class="t-num">"radi se"</span>, <span class="t-num">"kraj: drugi"</span>, <span class="t-num">"kraj: prvi"</span>]);</pre>
+<p>Promenljive nestaju obrnutim redom od onog kojim su napravljene. Razlog je što kasnija sme da koristi raniju, pa ranija mora da je nadživi.</p></div></section>
+<section><h3>Zašto ne obična funkcija close</h3><div><p>Funkciju neko mora da pozove. Između početka i kraja posla stoje <code>return</code>, operator <code>?</code>, <code>break</code> i panika, i svaki od njih je izlaz na kom se poziv lako zaboravi. <code>Drop</code> se izvrši na svakom od tih puteva:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">Cell</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Busy</span>&lt;'a&gt;(&amp;'a <span class="t-ty">Cell</span>&lt;<span class="t-ty">bool</span>&gt;);
+
+<span class="t-kw">impl</span> <span class="t-ty">Drop</span> <span class="t-kw">for</span> <span class="t-ty">Busy</span>&lt;'_&gt; {
+    <span class="t-kw">fn</span> drop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">self</span>.<span class="t-num">0</span>.set(<span class="t-kw">false</span>);
+    }
+}
+
+<span class="t-kw">fn</span> work(busy: &amp;<span class="t-ty">Cell</span>&lt;<span class="t-ty">bool</span>&gt;, text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    busy.set(<span class="t-kw">true</span>);
+    <span class="t-kw">let</span> _busy = <span class="t-ty">Busy</span>(busy);
+    <span class="t-kw">let</span> number: <span class="t-ty">i32</span> = text.parse().ok()?; <span class="t-com">// ovde se nekad izađe ranije</span>
+    <span class="t-ty">Some</span>(number * <span class="t-num">2</span>)
+}
+
+<span class="t-kw">let</span> busy = <span class="t-ty">Cell</span>::new(<span class="t-kw">false</span>);
+assert_eq!(work(&amp;busy, <span class="t-num">"21"</span>), <span class="t-ty">Some</span>(<span class="t-num">42</span>));
+assert_eq!(work(&amp;busy, <span class="t-num">"abc"</span>), <span class="t-ty">None</span>);
+assert!(!busy.get()); <span class="t-com">// vraćeno i u drugom slučaju</span></pre></div></section>
+<section><h3>Iterator koji mora da počisti za sobom</h3><div><p>U zadatku <a href="../problems/leetcode_0173_bst_iterator/index.html#moris">173</a> iterator štedi memoriju tako što privremeno upisuje veze u samo stablo. Kad se uzmu sve vrednosti, svaka veza je i obrisana. Ali potrošač iteratora sme da stane kad hoće, i tada u stablu ostane krug. Zato taj iterator ima <code>Drop</code> koji obilazak dovrši:</p>
+<pre><span class="t-kw">impl</span> <span class="t-ty">Drop</span> <span class="t-kw">for</span> <span class="t-ty">BSTIterator</span> {
+    <span class="t-kw">fn</span> drop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">while</span> <span class="t-kw">self</span>.has_next() {
+            <span class="t-kw">self</span>.next();
+        }
+    }
+}</pre>
+<p>Isto radi i <code>Vec::drain</code> iz standardne biblioteke: ako se povuče samo nekoliko elemenata, ostatak opsega se ipak izbaci iz niza, i to u njegovom <code>drop</code>.</p>
+<p>Cena se pri tom ne vidi na mestu poziva. Uzeta je jedna vrednost, a odbacivanje iteratora košta kao ceo obilazak. U merenju uz zadatak 173 se to jasno vidi u rasporedu „uzmi prvih pet“.</p></div></section>
+<section><h3>Ranije nego na kraju bloka</h3><div><p>Metoda <code>drop</code> ne može da se pozove rukom, jer bi je prevodilac na kraju pozvao još jednom:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Guard</span>;
+<span class="t-kw">impl</span> <span class="t-ty">Drop</span> <span class="t-kw">for</span> <span class="t-ty">Guard</span> {
+    <span class="t-kw">fn</span> drop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {}
+}
+<span class="t-kw">let</span> guard = <span class="t-ty">Guard</span>;
+guard.drop(); <span class="t-com">// greška: explicit use of destructor method</span></pre>
+<p>Umesto toga služi funkcija <code>drop(guard)</code>. Ona samo preuzme vlasništvo, pa vrednost nestane na njenom kraju. Česta je kod pozajmica koje traju duže nego što treba:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+
+<span class="t-kw">let</span> cell = <span class="t-ty">RefCell</span>::new(<span class="t-num">1</span>);
+<span class="t-kw">let</span> reading = cell.borrow();
+assert!(cell.try_borrow_mut().is_err()); <span class="t-com">// čitanje još traje</span>
+drop(reading);
+*cell.borrow_mut() += <span class="t-num">1</span>;
+assert_eq!(*cell.borrow(), <span class="t-num">2</span>);</pre></div></section>
+<section><h3>Duboke strukture i stek</h3><div><p>I kad <code>Drop</code> nije napisan, prevodilac pravi svoj: posle strukture redom nestaju i njena polja. Za listu ili stablo od <code>Box</code> ili <code>Rc</code> to je rekurzija, po jedan poziv za svaki nivo. Lanac od nekoliko stotina hiljada čvorova tako može da prepuni stack samim nestajanjem. Lek je sopstveni <code>drop</code> sa petljom:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">List</span> {
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">List</span>&gt;&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Drop</span> <span class="t-kw">for</span> <span class="t-ty">List</span> {
+    <span class="t-kw">fn</span> drop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-com">// Svaki čvor se otkači pre nego što nestane, pa nema rekurzije.</span>
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-kw">self</span>.next.take();
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> node) = next {
+            next = node.next.take();
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> list = <span class="t-ty">List</span> { next: <span class="t-ty">None</span> };
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">1_000_000</span> {
+    list = <span class="t-ty">List</span> { next: <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(list)) };
+}
+drop(list); <span class="t-com">// bez sopstvenog drop bi ovde program pao</span></pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Donja crta.</b> <code>let _ = Guard;</code> odmah odbaci vrednost, a <code>let _guard = Guard;</code> je čuva do kraja bloka. Razlika je jedno ime, a čuvar u prvom slučaju ne čuva ništa.</li><li><b>Premeštanje polja.</b> Iz tipa koji ima <code>Drop</code> ne može da se iznese polje, jer bi <code>drop</code> dobio nepotpunu vrednost. Polje se uzima sa <code>take()</code> ili <a href="mem-take.html">mem::take</a>.</li><li><b>Drop i Copy.</b> Isti tip ne može da ima oba: kopija bi značila dva čišćenja za jednu stvar.</li><li><b>Nije zagarantovan.</b> <code>std::mem::forget</code>, krug od <code>Rc</code> veza ili prekid programa ga preskoče. Bezbednost podataka zato ne sme da počiva samo na njemu.</li><li><b>Bez greške nazad.</b> <code>drop</code> ne vraća ništa. Ako zatvaranje može da ne uspe, a to je važno, treba i obična funkcija koja vraća <code>Result</code>. <code>File</code>, na primer, grešku pri zatvaranju proguta.</li></ul></div></section>
+<section><h3>Kada nije potreban</h3><div><p>Skoro uvek. Ako su polja <code>Vec</code>, <code>String</code>, <code>Box</code>, <code>Rc</code> ili <code>File</code>, ona se čiste sama. Sopstveni <code>Drop</code> ima smisla samo kad postoji obaveza za koju nijedno polje ne zna.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="impl-i-metode.html">impl and methods</a><a class="tag" href="impl-iterator.html">impl Iterator</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="morisov-obilazak.html">Morris traversal</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="weak.html">Weak</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":24,"of":117,"prev":{"name":"div_euclid","href":"div-euclid.html"},"next":{"name":"entry","href":"entry.html"}}]);</script>
+</body>
+</html>

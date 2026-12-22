@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level-order traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Level-order traversal</h1><p><b>Obilazak po nivoima.</b> Prvo koren, pa sva njegova deca, pa sva njihova. Ceo nivo se obradi pre nego što se siđe na sledeći.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je nivo</h3><div><p>Nivo čvora je broj koraka od korena do njega. Koren je na nivou 0, njegova deca na nivou 1, unuci na nivou 2. Obilazak po nivoima (engleski: <i>level-order traversal</i>) daje čvorove baš tim redom, a unutar nivoa sleva nadesno. Za stablo sa korenom 5, decom 3 i 8, i unucima 1, 6 i 9:</p>
+<div class="strip"><div class="step"><span>nivo 0</span><div class="cells"><span class="c found"><b>5</b></span></div></div><div class="step"><span>nivo 1</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>nivo 2</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>6</b></span><span class="c "><b>9</b></span></div></div></div>
+<p>Teškoća je u tome što susedi na nivou nisu povezani. Čvor 1 je dete trojke, a 6 dete osmice, i ni jedan ne zna za drugog. Obilazak zato mora negde da čuva ceo nivo, ili da čvorove poseti drugim redom i svaki zapiše u pravu pregradu.</p>
+<p>Za <b>šta</b> se koristi: najkraći put od korena do nečega, ispis hijerarhije po spratovima, najplići list, širina stabla, i svaki posao u kom roditelji moraju da budu gotovi pre dece.</p></div></section>
+<section><h3>Dva niza</h3><div><p>Najpreglednije je da svaki nivo ima svoj niz. Jedan se čita, u drugi se skupljaju deca, a na kraju nivoa zamene uloge:</p>
+<div class="strip"><div class="step"><span>čita se nivo 1</span><div class="cells"><span class="c active"><b>3</b></span><span class="c "><b>8</b></span><span class="word">→</span><span class="c "><b>1</b></span></div></div><div class="step"><span>              </span><div class="cells"><span class="c active"><b>8</b></span><span class="word">→</span><span class="c "><b>1</b></span><span class="c "><b>6</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>zamena        </span><div class="cells"><span class="c compare"><b>1</b></span><span class="c compare"><b>6</b></span><span class="c compare"><b>9</b></span><span class="word">→</span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> levels(root: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> current: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">Node</span>&gt; = root.as_deref().into_iter().collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> !current.is_empty() {
+        out.push(current.iter().map(|node| node.val).collect());
+        <span class="t-kw">for</span> node <span class="t-kw">in</span> current.drain(..) {
+            next.extend(node.left.as_deref());
+            next.extend(node.right.as_deref());
+        }
+        std::mem::swap(&amp;<span class="t-kw">mut</span> current, &amp;<span class="t-kw">mut</span> next);
+    }
+    out
+}
+
+<span class="t-kw">let</span> node = |val, left, right| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }));
+<span class="t-kw">let</span> leaf = |val| node(val, <span class="t-ty">None</span>, <span class="t-ty">None</span>);
+<span class="t-kw">let</span> root = node(<span class="t-num">5</span>, node(<span class="t-num">3</span>, leaf(<span class="t-num">1</span>), <span class="t-ty">None</span>), node(<span class="t-num">8</span>, leaf(<span class="t-num">6</span>), leaf(<span class="t-num">9</span>)));
+assert_eq!(levels(&amp;root), [vec![<span class="t-num">5</span>], vec![<span class="t-num">3</span>, <span class="t-num">8</span>], vec![<span class="t-num">1</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]]);
+assert!(levels(&amp;<span class="t-ty">None</span>).is_empty());</pre>
+<p><a href="mem-swap.html">mem::swap</a> menja samo dva mala zapisa, pa se memorija oba niza koristi iznova na svakom nivou. Na delu je u zadatku <a href="../problems/leetcode_0102_level_order/index.html#dva-niza">102</a>.</p></div></section>
+<section><h3>Jedan red i brojanje</h3><div><p>Isti redosled daje i <a href="vecdeque.html">red</a>: čvor izađe sa početka, a njegova deca stanu na kraj. To je <a href="pretraga-u-sirinu.html">pretraga u širinu</a>, primenjena na stablo. Pošto stablo nema krugova, spisak već viđenih čvorova nije potreban.</p>
+<p>Red sam ne kaže gde se nivo završava. Za to služi jedno zapažanje: kad se nivo d skine do kraja, u redu je <b>tačno</b> nivo d + 1. Zato se dužina reda pročita pre nivoa, i skine se baš toliko čvorova.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-com">// Deca su data kao spisak: children[i] su deca čvora i.</span>
+<span class="t-kw">let</span> children = [vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>], vec![], vec![], vec![]];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">VecDeque</span>::from([<span class="t-num">0</span>]);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> widths = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> !queue.is_empty() {
+    <span class="t-kw">let</span> count = queue.len(); <span class="t-com">// pre petlje, jer u njoj ulaze deca</span>
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..count {
+        <span class="t-kw">let</span> <span class="t-ty">Some</span>(at) = queue.pop_front() <span class="t-kw">else</span> { <span class="t-kw">break</span> };
+        queue.extend(&amp;children[at]);
+    }
+    widths.push(count);
+}
+assert_eq!(widths, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Primer pokazuje i da postupak nije vezan za <b>binarno</b> stablo: čvor sme da ima koliko god dece. Scena sa redom je u zadatku <a href="../problems/leetcode_0102_level_order/index.html#red">102</a>.</p></div></section>
+<section><h3>Rekurzija koja nosi dubinu</h3><div><p>Čvorovi ne moraju da se posete po nivoima da bi se po nivoima <b>zapisali</b>. Običan obilazak u dubinu prosleđuje dubinu kao parametar, i svaku vrednost upiše u red njenog nivoa:</p>
+<pre><span class="t-kw">fn</span> visit(spot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, depth: <span class="t-ty">usize</span>, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;) {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot <span class="t-kw">else</span> { <span class="t-kw">return</span> };
+    <span class="t-kw">if</span> depth == out.len() {
+        out.push(<span class="t-ty">Vec</span>::new()); <span class="t-com">// prvi čvor na ovoj dubini</span>
+    }
+    out[depth].push(node.val);
+    visit(&amp;node.left, depth + <span class="t-num">1</span>, out);
+    visit(&amp;node.right, depth + <span class="t-num">1</span>, out);
+}
+<span class="t-kw">let</span> root = node(<span class="t-num">5</span>, node(<span class="t-num">3</span>, leaf(<span class="t-num">1</span>), <span class="t-ty">None</span>), node(<span class="t-num">8</span>, leaf(<span class="t-num">6</span>), leaf(<span class="t-num">9</span>)));
+<span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+visit(&amp;root, <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out, [vec![<span class="t-num">5</span>], vec![<span class="t-num">3</span>, <span class="t-num">8</span>], vec![<span class="t-num">1</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]]);</pre>
+<p>Tačno je zato što se levo podstablo uvek obiđe pre desnog, pa u svaki red levlji čvor stigne prvi. Ovo važi samo za <b>zapisivanje</b>. Kad obrada nivoa zavisi od toga da je prethodni ceo gotov, ili kad se sme stati na prvom pogotku, potreban je pravi obilazak po nivoima. Korak po korak je u zadatku <a href="../problems/leetcode_0102_level_order/index.html#rekurzija">102</a>.</p></div></section>
+<section><h3>Koliko memorije</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Šta pamti</th><th>Lanac od n</th><th>Potpuno stablo od n</th></tr></thead><tbody><tr><td>dva niza</td><td>dva susedna nivoa</td><td>2 čvora</td><td>oko 3n / 4</td></tr><tr><td>red</td><td>delove dva susedna nivoa</td><td>1 čvor</td><td>oko n / 2</td></tr><tr><td>rekurzija</td><td>put od korena</td><td>n poziva</td><td>oko log₂ n poziva</td></tr></tbody></table></div>
+<p>Vreme je u sva tri slučaja O(n). Za duboka stabla su bezbedniji nizovi, jer su na heap-u, a za vrlo široka rekurzija troši manje.</p></div></section>
+<section><h3>Drugačiji redosled ispisa</h3><div><p>Kad se nivoi jednom skupe, lako se menja i smer:</p>
+<ul><li><b>Cik-cak:</b> svaki drugi nivo zdesna nalevo. Menja se samo upis, a obilazak ostaje isti. Zadatak <a href="../problems/leetcode_0103_zigzag_level_order/index.html#obrtanje">103</a> pokazuje četiri načina.</li><li><b>Odozdo naviše:</b> poslednji nivo prvi. Najjednostavnije je da se na kraju obrne spisak nivoa, kao u zadatku <a href="../problems/leetcode_0107_level_order_bottom/index.html#obrtanje">107</a>.</li><li><b>Pogled sa strane:</b> sa svakog nivoa samo poslednji čvor, kao u zadatku <a href="../problems/leetcode_0199_binary_tree_right_side_view/index.html#nivoi">199</a>. Pošto se traži samo jedan po nivou, tu se isplati i <a href="../problems/leetcode_0199_binary_tree_right_side_view/index.html#desno-prvo">pretraga u dubinu koja prvo ide desno</a>: prvi koji stigne na nivo je baš taj.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dužina reda se menja u petlji.</b> Uslov <code>while i &lt; queue.len()</code> nikad ne stigne do granice nivoa, jer deca stalno ulaze.</li><li><b>Prazna mesta se ne broje.</b> Ako u red uđu i ona, dužina više nije širina nivoa, a na kraju ostane jedan prazan nivo viška.</li><li><b>Prazno stablo nema nijedan nivo.</b> Rezultat je prazan spisak, a ne spisak sa jednim praznim nivoom.</li><li><b>Nivo se broji od korena, a ne od lista.</b> List može da bude na bilo kom nivou, pa se „poslednji nivo“ ne dobija brojanjem koraka od čvora do lista ispod njega.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0101_symmetric_tree/index.html">101. Symmetric Tree</a>: Proveri da li je binarno stablo simetrično oko svog korena.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0110_balanced_tree/index.html">110. Balanced Binary Tree</a>: Proveri da li se kod svakog čvora visine levog i desnog podstabla razlikuju najviše za jedan.</li><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0116_next_right_pointers/index.html">116. Populating Next Right Pointers in Each Node</a>: U savršenom binarnom stablu upiši svakom čvoru vezu ka desnom susedu na istom nivou.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0124_max_path_sum/index.html">124. Binary Tree Maximum Path Sum</a>: Nađi najveći zbir vrednosti na nekom putu u binarnom stablu; put ne mora da prolazi kroz koren.</li><li><a href="../problems/leetcode_0199_binary_tree_right_side_view/index.html">199. Binary Tree Right Side View</a>: Vrednosti čvorova koji se vide sa desne strane binarnog stabla: najdesniji na svakom nivou.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":71,"of":145,"prev":{"name":"Length alignment","href":"izjednacavanje-duzina.html"},"next":{"name":"Long division","href":"deljenje-na-papiru.html"}}]);</script>
+</body>
+</html>

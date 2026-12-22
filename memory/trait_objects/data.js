@@ -1,0 +1,12 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "boxed": "pub trait Area {\n    fn area(&self) -> u64;\n}\n\npub struct Square {\n    pub side: u64,\n}\n\nimpl Area for Square {\n    fn area(&self) -> u64 {\n        self.side * self.side\n    }\n}\n\npub fn run(n: u64) -> u64 {\n    // Iz tipa se više ne vidi da je unutra Square.\n    let shape: Box<dyn Area> = Box::new(Square { side: n });\n    shape.area()\n}\n",
+  "mixed": "pub trait Area {\n    fn area(&self) -> u64;\n}\n\npub struct Square {\n    pub side: u64,\n}\n\nimpl Area for Square {\n    fn area(&self) -> u64 {\n        self.side * self.side\n    }\n}\n\npub struct Rect {\n    pub a: u64,\n    pub b: u64,\n}\n\nimpl Area for Rect {\n    fn area(&self) -> u64 {\n        self.a * self.b\n    }\n}\n\npub fn run(n: u64) -> u64 {\n    let shapes: Vec<Box<dyn Area>> =\n        vec![Box::new(Square { side: n }), Box::new(Rect { a: n, b: 2 })];\n    let mut total = 0;\n    for s in &shapes {\n        // Isti red, a svaki put druga funkcija.\n        total += s.area();\n    }\n    total\n}\n",
+  "viewed": "pub trait Area {\n    fn area(&self) -> u64;\n}\n\npub struct Square {\n    pub side: u64,\n}\n\nimpl Area for Square {\n    fn area(&self) -> u64 {\n        self.side * self.side\n    }\n}\n\npub fn run(n: u64) -> u64 {\n    let square = Square { side: n };\n    // Pogled od dva dela; na heap-u nema ničega.\n    let shape: &dyn Area = &square;\n    shape.area()\n}\n",
+  "by_value": "pub trait Area {\n    fn area(&self) -> u64;\n}\n\npub struct Square {\n    pub side: u64,\n}\n\nimpl Area for Square {\n    fn area(&self) -> u64 {\n        self.side * self.side\n    }\n}\n\npub struct Rect {\n    pub a: u64,\n    pub b: u64,\n}\n\nimpl Area for Rect {\n    fn area(&self) -> u64 {\n        self.a * self.b\n    }\n}\n\npub fn run(n: u64) -> u64 {\n    // Koja je vrsta, zna se tek dok program radi.\n    let shape: Box<dyn Area> = if n > 3 {\n        Box::new(Rect { a: n, b: 2 })\n    } else {\n        Box::new(Square { side: n })\n    };\n    twice(*shape)\n}\n\nfn twice(shape: dyn Area) -> u64 {\n    2 * shape.area()\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let count = 3;\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(count);\n\n    println!(\"{count} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

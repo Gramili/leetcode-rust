@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node skipping</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Node skipping</h1><p><b>Preskakanje čvora.</b> Čvor se iz povezane liste briše tako što se veza koja u njega ulazi preusmeri na ono iza njega. Kad ta veza nije dostupna, sledeći se useli na njegovo mesto, pa se preskoči sledeći.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Osnovni potez</h3><div><p>U <a href="povezana-lista.html">povezanoj listi</a> čvor postoji samo zato što neko na njega pokazuje. Da bi nestao, ne menja se on, nego <b>veza koja u njega ulazi</b>:</p>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c "><b>4</b><small>-&gt;5</small></span><span class="c active"><b>5</b><small>-&gt;1</small></span><span class="c "><b>1</b><small>-&gt;9</small></span><span class="c "><b>9</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c found"><b>4</b><small>-&gt;1</small></span><span class="c dim"><b>5</b></span><span class="c "><b>1</b><small>-&gt;9</small></span><span class="c "><b>9</b></span></div></div></div>
+<p>Ništa se ne pomera i ništa ne kopira, pa je cena ista za listu od tri i od tri miliona čvorova. Skupo može da bude samo nalaženje mesta.</p></div></section>
+<section><h3>Mesto, a ne čvor</h3><div><p>Veza koja ulazi u čvor stoji u njegovom prethodniku, ili u promenljivoj <code>head</code> ako je prvi. Zato je za brisanje najzgodnije držati baš to <b>mesto</b>. U Rustu je to <a href="mut-option.html"><code>&amp;mut Option&lt;Box&lt;Node&gt;&gt;</code></a>, i prvi čvor prestaje da bude poseban slučaj:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+type <span class="t-ty">List</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;;
+
+<span class="t-com">/// Izbaci čvor koji stoji na ovom mestu i vrati njegovu vrednost.</span>
+<span class="t-kw">fn</span> remove(slot: &amp;<span class="t-kw">mut</span> <span class="t-ty">List</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> node = slot.take()?;
+    *slot = node.next; <span class="t-com">// mesto sada drži ono iza</span>
+    <span class="t-ty">Some</span>(node.val)
+}
+
+<span class="t-kw">fn</span> list(vals: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">List</span> {
+    <span class="t-kw">let</span> front = |next, &amp;val| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, next }));
+    vals.iter().rev().fold(<span class="t-ty">None</span>, front)
+}
+<span class="t-kw">fn</span> values(list: &amp;<span class="t-ty">List</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> nodes = std::iter::successors(list.as_deref(), |n| n.next.as_deref());
+    nodes.map(|n| n.val).collect()
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list(&amp;[<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">9</span>]);
+assert_eq!(remove(&amp;<span class="t-kw">mut</span> head), <span class="t-ty">Some</span>(<span class="t-num">4</span>)); <span class="t-com">// prvi</span>
+<span class="t-kw">let</span> after_five = &amp;<span class="t-kw">mut</span> head.as_mut().unwrap().next;
+assert_eq!(remove(after_five), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// iz sredine</span>
+assert_eq!(remove(after_five), <span class="t-ty">Some</span>(<span class="t-num">9</span>)); <span class="t-com">// poslednji</span>
+assert_eq!(values(&amp;head), [<span class="t-num">5</span>]);</pre>
+<p>Red <code>*slot = node.next</code> u drugim jezicima glasi <code>previous.next = node.next</code>. U zadatku <a href="../problems/leetcode_0203_remove_linked_list_elements/index.html#zadatak">203</a> se tako izbacuje više čvorova u jednom prolazu. Drugi način da se prvi čvor ne izdvaja je <a href="cuvar-na-pocetku-liste.html">čuvar na početku liste</a>.</p></div></section>
+<section><h3>Kad prethodnik nije dostupan</h3><div><p>Ponekad je dat samo čvor. Iz njega se vidi ono iza, a ne i ono ispred, pa veza koju bi trebalo promeniti nije na dohvat. Ali jedna veza jeste: ona koja iz njega <b>izlazi</b> i ulazi u sledeći. Sledeći dakle može da se preskoči. Da se njegova vrednost ne bi izgubila, prvo se preseli:</p>
+<div class="strip"><div class="step"><span>dat je čvor 5</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>5</b><small>-&gt;1</small></span><span class="c compare"><b>1</b><small>-&gt;9</small></span><span class="c "><b>9</b></span></div></div><div class="step"><span>vrednost i veza sledećeg prelaze ovamo</span><div class="cells"><span class="c "><b>4</b></span><span class="c found"><b>1</b><small>-&gt;9</small></span><span class="c dim"><b>1</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>čitano od početka</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>9</b></span></div></div></div>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-com">/// Vraća false za poslednji čvor: njega ovako nije moguće obrisati.</span>
+<span class="t-kw">fn</span> delete(node: &amp;<span class="t-kw">mut</span> <span class="t-ty">Node</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(next) = node.next.take() <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    };
+    *node = *next; <span class="t-com">// i vrednost i veza</span>
+    <span class="t-kw">true</span>
+}
+
+<span class="t-kw">let</span> tail = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">9</span>, next: <span class="t-ty">None</span> }));
+<span class="t-kw">let</span> <span class="t-kw">mut</span> node = <span class="t-ty">Node</span> { val: <span class="t-num">5</span>, next: <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">1</span>, next: tail })) };
+assert!(delete(&amp;<span class="t-kw">mut</span> node));
+assert_eq!((node.val, node.next.as_ref().unwrap().val), (<span class="t-num">1</span>, <span class="t-num">9</span>));
+assert!(delete(&amp;<span class="t-kw">mut</span> node)); <span class="t-com">// 9 se useli umesto 1</span>
+assert!(!delete(&amp;<span class="t-kw">mut</span> node)); <span class="t-com">// sada je poslednji</span></pre>
+<p>Zašto je tačno: pre poteza se čita „…, dati, sledeći, ostatak“, a posle „…, sledeći, ostatak“. Nestala je data <b>vrednost</b>, ali <b>kutija</b> sledećeg. Veza koja ulazi u datu kutiju nije ni dotaknuta, i još važi. Animacija: <a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html#kopija">Delete Node in a Linked List</a>.</p></div></section>
+<section><h3>Šta se vidi spolja</h3><div><p>Za onoga ko listu čita od početka, razlike nema. Za onoga ko je zapamtio određen čvor, ima, i to na dva mesta. Sa <a href="rc-i-refcell.html">Rc i RefCell</a>, gde čvor sme da ima više vlasnika, to se lepo vidi:</p>
+<pre><span class="t-kw">use</span> std::{cell::<span class="t-ty">RefCell</span>, rc::<span class="t-ty">Rc</span>};
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;,
+}
+<span class="t-kw">let</span> node = |val, next| <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-ty">Node</span> { val, next }));
+
+<span class="t-kw">let</span> nine = node(<span class="t-num">9</span>, <span class="t-ty">None</span>);
+<span class="t-kw">let</span> one = node(<span class="t-num">1</span>, <span class="t-ty">Some</span>(nine.clone()));
+<span class="t-kw">let</span> five = node(<span class="t-num">5</span>, <span class="t-ty">Some</span>(one.clone()));
+<span class="t-kw">let</span> head = node(<span class="t-num">4</span>, <span class="t-ty">Some</span>(five.clone()));
+
+<span class="t-com">// Brisanje vrednosti 5 bez prethodnika.</span>
+<span class="t-kw">let</span> next = five.borrow_mut().next.take().unwrap();
+five.borrow_mut().val = next.borrow().val;
+five.borrow_mut().next = next.borrow().next.clone();
+
+assert_eq!(five.borrow().val, <span class="t-num">1</span>); <span class="t-com">// ko je pamtio čvor 5, sada vidi 1</span>
+one.borrow_mut().val = <span class="t-num">100</span>; <span class="t-com">// ko je pamtio čvor 1, menja izbačen čvor</span>
+<span class="t-kw">let</span> second = head.borrow().next.clone().unwrap();
+assert_eq!(second.borrow().val, <span class="t-num">1</span>); <span class="t-com">// a lista to ne zna</span></pre>
+<p>U jezicima bez provere, drugi slučaj je i gori: izbačen čvor može već da bude oslobođen. Obična <code>&amp;mut</code> referenca u Rustu takvog drugog pokazivača ne dozvoljava.</p></div></section>
+<section><h3>Poslednji čvor i prazan čvor na kraju</h3><div><p>Za poslednji čvor nema koga useliti, a veza ispred njega mora da postane prazna. Bez prethodnika to ne može. Postoji dogovor koji prepreku uklanja: lista na kraju uvek ima jedan <b>prazan čvor</b>, koji ne nosi podatak. Tada iza svakog pravog čvora neko stoji:</p>
+<div class="strip"><div class="step"><span>4 → 9 → prazan, briše se 9</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>9</b></span><span class="c compare"><b>0</b><small>prazan</small></span></div></div><div class="step"><span>prazan se useli umesto 9</span><div class="cells"><span class="c "><b>4</b></span><span class="c found"><b>0</b><small>prazan</small></span><span class="c dim"><b>0</b></span></div></div></div>
+<p>Cena je jedan čvor više, i to što svako čitanje mora da zna da na praznom stane.</p></div></section>
+<section><h3>Isti potez bez liste</h3><div><p>Preskakanje radi svuda gde podatak ima jednu vezu „sledeći“ ili „roditelj“, pa i kad su veze obični indeksi u nizu:</p>
+<pre><span class="t-com">// next[i] je redni broj sledećeg; poslednji pokazuje na sebe.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> next = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">4</span>];
+next[<span class="t-num">1</span>] = next[next[<span class="t-num">1</span>]]; <span class="t-com">// čvor 2 je preskočen</span>
+assert_eq!(next, [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]);
+
+<span class="t-com">// Skraćivanje puta do korena: svaki čvor usput preskoči svog roditelja.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> parent = [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> x = <span class="t-num">5</span>;
+<span class="t-kw">while</span> parent[x] != x {
+    parent[x] = parent[parent[x]];
+    x = parent[x];
+}
+assert_eq!(x, <span class="t-num">0</span>);
+assert_eq!(parent, [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">3</span>]); <span class="t-com">// put od 5 je sa pet koraka pao na tri</span></pre>
+<p>Drugi primer je ono što <a href="disjunktni-skupovi.html">disjunktne skupove</a> čini brzim. Svako traženje korena usput skrati put za sledeće.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Čvorovi su zapamćeni spolja</b>, na primer u mapi „ključ, njegov čvor“. Posle useljenja mapa laže na dva mesta. Zato <a href="lru-kes.html">LRU keš</a> koristi dvostruko povezanu listu: svaki čvor zna prethodnika, i briše se osnovnim potezom, bez seljenja.</li><li><b>Vrednost je velika i upisana u sam čvor.</b> Useljenje je kopira celu, a osnovni potez nijedan bajt. Izmereno je u poređenju zadatka <a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html#kopija">237</a>. Ako čvor drži <code>Box</code>, <code>String</code> ili <code>Vec</code>, seli se samo adresa i još koji podatak.</li><li><b>Čvorove čita druga nit.</b> Useljenje su dve izmene, vrednost i veza, i čitalac može da naiđe između njih. Kod osnovnog poteza menja se samo jedna veza.</li><li><b>Traži se samo brisanje po vrednosti ili rednom broju.</b> Nalaženje mesta je ionako O(n), pa je <a href="vec.html">Vec</a> obično bolji izbor od liste, iako mora da <a href="pomeranje-vrednosti.html">pomera vrednosti</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>node = node.next</code></b> ne briše ništa. Pomeri se samo lokalna promenljiva, a lista ostane ista.</li><li><b>Veza pre vrednosti.</b> Ako se prvo upiše <code>node.next = node.next.next</code>, sledeći čvor je van domašaja, i njegova vrednost sa njim. U Rustu ga prvo izvadi <a href="take.html">take</a>, pa su na raspolaganju i vrednost i veza.</li><li><b>Korak dalje posle brisanja.</b> Na mesto obrisanog je upravo došao sledeći, i on još nije pregledan. Ko brisanje ponavlja u petlji, posle brisanja ne sme da se pomeri.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html">237. Delete Node in a Linked List</a>: Izbriši čvor iz povezane liste kad je dat samo on, bez početka liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="pomeranje-vrednosti.html">Shifting values</a><a class="tag" href="take.html">take</a><a class="tag" href="disjunktni-skupovi.html">Union-Find</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":88,"of":145,"prev":{"name":"Next pointers on a level","href":"veza-ka-susedu.html"},"next":{"name":"NULL in SQL","href":"null-u-sql.html"}}]);</script>
+</body>
+</html>

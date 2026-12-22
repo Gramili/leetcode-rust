@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fold</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">fold</h1><p>Prolazi kroz iterator i usput nosi jednu vrednost. Na kraju vraća samo nju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold" target="_blank" rel="noopener">Iterator::fold ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.try_fold" target="_blank" rel="noopener">Iterator::try_fold ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.reduce" target="_blank" rel="noopener">Iterator::reduce ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>fold</code> prima početnu vrednost i funkciju. Funkcija dobije ono što je dosad skupljeno i sledeći element, a vrati novo skupljeno. Kad elemenata nestane, poslednja vrednost je rezultat.</p>
+<pre><span class="t-kw">let</span> digits = [<span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> number = digits.iter().fold(<span class="t-num">0</span>, |n, d| n * <span class="t-num">10</span> + d);
+assert_eq!(number, <span class="t-num">942</span>);</pre>
+<div class="strip"><div class="step"><span>element  </span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>skupljeno</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>94</b></span><span class="c found"><b>942</b></span></div></div></div>
+<p>To je isto što i petlja sa jednom promenljivom izvan nje:</p>
+<pre><span class="t-kw">let</span> digits = [<span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> number = <span class="t-num">0</span>;
+<span class="t-kw">for</span> d <span class="t-kw">in</span> digits {
+    number = number * <span class="t-num">10</span> + d;
+}
+assert_eq!(number, <span class="t-num">942</span>);</pre>
+<p>Razlika je u tome što kod <code>fold</code> ništa nije <code>mut</code>, i vidi se da petlja ne menja ništa drugo.</p></div></section>
+<section><h3>Tip ne mora da bude tip elementa</h3><div><p>Skupljena vrednost može da bude bilo šta: drugi broj, tekst, vektor, mapa.</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"jedan"</span>, <span class="t-num">"dva"</span>, <span class="t-num">"tri"</span>];
+<span class="t-kw">let</span> longest = words.iter().fold(<span class="t-num">0</span>, |top, word| top.max(word.len()));
+assert_eq!(longest, <span class="t-num">5</span>);
+
+<span class="t-kw">let</span> line = words.iter().fold(<span class="t-ty">String</span>::new(), |<span class="t-kw">mut</span> line, word| {
+    line.push_str(&amp;word[..<span class="t-num">1</span>]);
+    line
+});
+assert_eq!(line, <span class="t-num">"jdt"</span>);</pre>
+<p>U drugom primeru funkcija dobije tekst u vlasništvo, dopiše u njega i vrati ga. Ništa se ne kopira.</p></div></section>
+<section><h3>Kad treba nositi dve stvari: par</h3><div><p>Često jedna vrednost nije dovoljna. Tada se nosi par, i u zagradama funkcije se odmah razdvoji. Tako se piše <a href="kadaneov-algoritam.html">Kadaneov algoritam</a> u zadatku <a href="../problems/leetcode_0053_maximum_subarray/index.html#kadane">Maximum Subarray</a>:</p>
+<pre><span class="t-kw">let</span> nums = [-<span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">3</span>, <span class="t-num">4</span>, -<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">5</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> (best, _) = nums.iter().fold((<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-num">0</span>), |(best, ending), &amp;x| {
+    <span class="t-kw">let</span> ending = ending.max(<span class="t-num">0</span>) + x;
+    (best.max(ending), ending)
+});
+assert_eq!(best, <span class="t-num">6</span>);</pre>
+<p>Donja crta znači da drugi broj na kraju nije potreban. Za tri i više vrednosti je obična petlja obično čitljivija.</p></div></section>
+<section><h3>Gotove kraće varijante</h3><div><p>Za najčešće slučajeve postoji posebna metoda, i ona se lakše čita:</p>
+<div class="scroll"><table><thead><tr><th>Umesto</th><th>Piši</th></tr></thead><tbody><tr><td><code>fold(0, |a, x| a + x)</code></td><td><code>sum()</code>, vidi <a href="sum-i-product.html">sum i product</a></td></tr><tr><td><code>fold(1, |a, x| a * x)</code></td><td><code>product()</code></td></tr><tr><td><code>fold(i32::MIN, |a, x| a.max(x))</code></td><td><code>max()</code></td></tr><tr><td><code>fold(true, |a, x| a &amp;&amp; uslov(x))</code></td><td><code>all(uslov)</code>, vidi <a href="any-i-all.html">any i all</a></td></tr><tr><td><code>fold(0, |a, _| a + 1)</code></td><td><code>count()</code></td></tr></tbody></table></div>
+<p>Kod <code>all</code> razlika nije samo u izgledu: <code>all</code> staje čim zna odgovor, a <code>fold</code> uvek prođe sve.</p></div></section>
+<section><h3>reduce: početak je prvi element</h3><div><p>Kad smislene početne vrednosti nema, <code>reduce</code> uzme prvi element. Pošto iterator može da bude prazan, rezultat je <code>Option</code>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">12</span>, <span class="t-num">18</span>, <span class="t-num">30</span>];
+<span class="t-kw">let</span> gcd = |<span class="t-kw">mut</span> a: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> b: <span class="t-ty">u32</span>| {
+    <span class="t-kw">while</span> b != <span class="t-num">0</span> {
+        (a, b) = (b, a % b);
+    }
+    a
+};
+assert_eq!(nums.into_iter().reduce(gcd), <span class="t-ty">Some</span>(<span class="t-num">6</span>));
+
+<span class="t-kw">let</span> empty: [<span class="t-ty">u32</span>; <span class="t-num">0</span>] = [];
+assert_eq!(empty.into_iter().reduce(gcd), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>try_fold: može da stane ranije</h3><div><p><code>fold</code> ne može da se prekine. Kad funkcija vraća <code>Option</code> ili <code>Result</code>, <code>try_fold</code> staje na prvom neuspehu:</p>
+<pre><span class="t-kw">let</span> checked = |nums: &amp;[<span class="t-ty">i32</span>]| {
+    nums.iter().try_fold(0_i32, |sum, &amp;x| sum.checked_add(x))
+};
+assert_eq!(checked(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]), <span class="t-ty">Some</span>(<span class="t-num">6</span>));
+assert_eq!(checked(&amp;[<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>fold ili scan</h3><div><p><a href="scan.html">scan</a> nosi stanje na isti način, ali daje rezultat posle <b>svakog</b> koraka, a ne samo na kraju. Ako trebaju svi <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>, to je <code>scan</code>; ako treba samo ukupan, <code>fold</code> ili <code>sum</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled.</b> Prvo ide ono što je skupljeno, pa element. Obrnuto se prevede samo kad su istog tipa, a tada može da da pogrešan rezultat bez ikakve greške.</li><li><b>Tip početne vrednosti.</b> <code>fold(0, …)</code> uzima <code>i32</code> ako ništa drugo ne kaže šta treba. Za velike zbirove napiši <code>0_i64</code>.</li><li><b>Zaboravljen povratak.</b> Kad telo menja skupljenu vrednost, mora i da je vrati poslednjim redom.</li><li><b>Prazan iterator</b> vraća početnu vrednost. Za zbir je to 0 i ima smisla, a za najveći <code>i32::MIN</code> možda i nema.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(n) poziva funkcije, bez dodatne memorije osim same vrednosti koja se nosi. Prevodilac <code>fold</code> najčešće svede na istu petlju koju bi napravio i od <code>for</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0053_maximum_subarray/index.html">53. Maximum Subarray</a>: Nađi neprekidan deo niza sa najvećim zbirom.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0081_search_rotated_2/index.html">81. Search in Rotated Sorted Array II</a>: Da li broj postoji u uređenom, pa zarotiranom nizu u kom brojevi smeju da se ponavljaju</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0118_pascals_triangle/index.html">118. Pascal's Triangle</a>: Napravi prvih n redova Paskalovog trougla, gde je svaki broj zbir dva iznad njega.</li><li><a href="../problems/leetcode_0136_single_number/index.html">136. Single Number</a>: Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0154_find_min_rotated_2/index.html">154. Find Minimum in Rotated Sorted Array II</a>: Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.</li><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="flat-map.html">flat_map</a><a class="tag" href="kadaneov-algoritam.html">Kadane's algorithm</a><a class="tag" href="scan.html">scan</a><a class="tag" href="sum-i-product.html">sum and product</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":32,"of":117,"prev":{"name":"flat_map","href":"flat-map.html"},"next":{"name":"format!","href":"format.html"}}]);</script>
+</body>
+</html>

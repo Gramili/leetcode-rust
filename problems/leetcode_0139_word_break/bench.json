@@ -1,0 +1,29 @@
+{
+  "sentence": [
+    {"n": 10, "brute_force": 2281.7, "memo": 2263.0, "prefix_dp": 10607.4, "trie": 16658.6},
+    {"n": 20, "brute_force": 3791.3, "memo": 3658.2, "prefix_dp": 10666.2, "trie": 16669.4},
+    {"n": 30, "brute_force": 4847.1, "memo": 4868.1, "prefix_dp": 11464.9, "trie": 16927.5},
+    {"n": 50, "brute_force": 8011.2, "memo": 8012.3, "prefix_dp": 12848.2, "trie": 17271.8},
+    {"n": 100, "brute_force": 15974.7, "memo": 15817.7, "prefix_dp": 15907.2, "trie": 18351.0},
+    {"n": 200, "brute_force": 29915.3, "memo": 30085.0, "prefix_dp": 22550.3, "trie": 20363.8},
+    {"n": 300, "brute_force": 44633.6, "memo": 44759.2, "prefix_dp": 28275.6, "trie": 22155.9}
+  ],
+  "dict1000": [
+    {"n": 10, "brute_force": 8725.2, "memo": 9118.1, "prefix_dp": 54826.9, "trie": 162642.8},
+    {"n": 20, "brute_force": 14762.8, "memo": 14880.7, "prefix_dp": 55358.6, "trie": 177309.5},
+    {"n": 30, "brute_force": 19084.9, "memo": 19476.0, "prefix_dp": 56461.5, "trie": 179255.2},
+    {"n": 50, "brute_force": 29125.9, "memo": 29304.8, "prefix_dp": 61966.3, "trie": 177116.1},
+    {"n": 100, "brute_force": 47111.6, "memo": 47902.6, "prefix_dp": 62081.0, "trie": 177763.5},
+    {"n": 200, "brute_force": 84548.9, "memo": 85580.5, "prefix_dp": 72573.5, "trie": 182975.2},
+    {"n": 300, "brute_force": 101008.8, "memo": 101864.1, "prefix_dp": 79906.2, "trie": 183392.7}
+  ],
+  "trap": [
+    {"n": 10, "brute_force": 9088.3, "memo": 655.7, "prefix_dp": 1264.2, "trie": 670.5},
+    {"n": 20, "brute_force": 9067913.4, "memo": 1470.9, "prefix_dp": 3481.3, "trie": 1025.8},
+    {"n": 30, "brute_force": null, "memo": 2294.1, "prefix_dp": 7157.6, "trie": 1378.7},
+    {"n": 50, "brute_force": null, "memo": 3926.0, "prefix_dp": 14467.7, "trie": 2075.3},
+    {"n": 100, "brute_force": null, "memo": 8255.0, "prefix_dp": 32732.0, "trie": 3813.0},
+    {"n": 200, "brute_force": null, "memo": 16790.3, "prefix_dp": 68436.4, "trie": 7296.3},
+    {"n": 300, "brute_force": null, "memo": 25165.4, "prefix_dp": 105059.7, "trie": 10801.2}
+  ]
+}

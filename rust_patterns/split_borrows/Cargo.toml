@@ -1,0 +1,5 @@
+[package]
+name = "pat_split_borrows"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

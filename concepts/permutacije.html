@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permutations</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Permutations</h1><p><b>Permutacije.</b> Svi redosledi u kojima mogu da stoje isti brojevi: koliko ih ima i kako se prolazi kroz njih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je permutacija</h3><div><p>Permutacija je jedan redosled istih elemenata. Ništa se ne dodaje i ništa ne izbacuje, samo se menja ko gde stoji. Brojevi 1, 2 i 3 imaju šest permutacija:</p>
+<div class="strip"><div class="step"><span>1.</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>2.</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>3.</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>4.</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>5.</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>6.</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Permutacije se pojavljuju kad je redosled ono što se bira: kojim redom obići gradove, kako rasporediti ljude za sto, kojim redom obaviti poslove.</p></div></section>
+<section><h3>Koliko ih ima</h3><div><p>Na prvo mesto može da dođe bilo koji od n elemenata, na drugo bilo koji od preostalih n − 1, i tako do poslednjeg. Ukupno je to n · (n − 1) · … · 1. Taj proizvod se zove <b><a href="faktorijel.html">faktorijel</a></b> i piše se n!.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>n!</th></tr></thead><tbody><tr><td>5</td><td>120</td></tr><tr><td>10</td><td>3.628.800</td></tr><tr><td>13</td><td>6.227.020.800</td></tr><tr><td>20</td><td>oko 2,4 · 10¹⁸</td></tr></tbody></table></div>
+<p>Faktorijel raste brže od svakog stepena, pa i od 2ⁿ. Prolazak kroz sve permutacije je zato moguć samo za desetak elemenata. Kad zadatak dozvoljava 100 brojeva, to je znak da rešenje mora da nađe traženi redosled bez nabrajanja.</p>
+<pre><span class="t-kw">fn</span> factorial(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=n).product()
+}
+
+assert_eq!(factorial(<span class="t-num">0</span>), <span class="t-num">1</span>); <span class="t-com">// prazan niz ima jedan redosled</span>
+assert_eq!(factorial(<span class="t-num">5</span>), <span class="t-num">120</span>);
+assert_eq!(factorial(<span class="t-num">20</span>), <span class="t-num">2_432_902_008_176_640_000</span>);</pre>
+<p>Već 21! ne staje u <code>u64</code>.</p></div></section>
+<section><h3>Kad ima jednakih elemenata</h3><div><p>Ako zameniš mesta dvema jednakim peticama, redosled je isti. Zato se n! deli faktorijelom broja ponavljanja svake vrednosti. Za <code>[1, 1, 5]</code> je to 3! / 2! = 3:</p>
+<div class="strip"><div class="step"><span>1.</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>2.</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>5</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>3.</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>U zadacima je to česta zamka. Postupak koji jednake elemente smatra različitim daje tačne redoslede, ali neke od njih više puta.</p>
+<p>Kako se ponavljanja izbegavaju, pokazuje zadatak <a href="../problems/leetcode_0047_permutations_2/index.html">Permutations II</a>.</p></div></section>
+<section><h3>Kako se prolazi kroz sve</h3><div><p><b>Zamenama i vraćanjem unazad.</b> Na prvo mesto se redom stavlja svaki element, pa se isto uradi sa ostatkom. Posle svakog izbora se zamena poništi. To je <a href="vracanje-unazad.html">vraćanje unazad</a>.</p>
+<pre><span class="t-kw">fn</span> visit(items: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], from: <span class="t-ty">usize</span>, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;) {
+    <span class="t-kw">if</span> from == items.len() {
+        out.push(items.to_vec());
+        <span class="t-kw">return</span>;
+    }
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> from..items.len() {
+        items.swap(from, i);
+        visit(items, from + <span class="t-num">1</span>, out);
+        items.swap(from, i); <span class="t-com">// vrati kako je bilo</span>
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> all = <span class="t-ty">Vec</span>::new();
+visit(&amp;<span class="t-kw">mut</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> all);
+assert_eq!(all.len(), <span class="t-num">6</span>);
+<span class="t-com">// Redosledi ne stižu po veličini: 3 2 1 je ispred 3 1 2.</span>
+assert_eq!(all[<span class="t-num">4</span>], [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);
+assert_eq!(all[<span class="t-num">5</span>], [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p><b>Od svakog na sledeći.</b> Krene se od sortiranog niza i stalno traži sledeći redosled po <a href="leksikografski-poredak.html">rečničkom poretku</a>. Ne treba ni rekurzija ni pamćenje, a jednaki elementi ne prave duplikate:</p>
+<pre><span class="t-kw">fn</span> next(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(i) = nums.windows(<span class="t-num">2</span>).rposition(|p| p[<span class="t-num">0</span>] &lt; p[<span class="t-num">1</span>]) <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-kw">false</span>; <span class="t-com">// to je bio poslednji redosled</span>
+    };
+    <span class="t-kw">let</span> j = nums.iter().rposition(|&amp;x| x &gt; nums[i]).unwrap();
+    nums.swap(i, j);
+    nums[i + <span class="t-num">1</span>..].reverse();
+    <span class="t-kw">true</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> all = vec![nums];
+<span class="t-kw">while</span> next(&amp;<span class="t-kw">mut</span> nums) {
+    all.push(nums);
+}
+assert_eq!(all, [[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">5</span>], [<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">1</span>], [<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]]);</pre>
+<p>Zašto taj korak radi, objašnjeno je u zadatku <a href="../problems/leetcode_0031_next_permutation/index.html#obrtanje">Next Permutation</a>.</p>
+<p><b>Jednom zamenom po redosledu.</b> <a href="hipov-algoritam.html">Hipov algoritam</a> ništa ne vraća unazad. Svih pet načina je upoređeno u zadatku <a href="../problems/leetcode_0046_permutations/index.html#poredjenje">Permutations</a>.</p></div></section>
+<section><h3>Permutacija kao spisak mesta</h3><div><p>Ponekad se ne premeštaju sami elementi, nego brojevi njihovih mesta. Niz <code>[2, 0, 1]</code> tada znači: prvo uzmi element sa mesta 2, pa sa mesta 0, pa sa mesta 1. Tako se isti redosled može primeniti na više nizova.</p>
+<pre><span class="t-kw">let</span> order = [<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> names = [<span class="t-num">"Ana"</span>, <span class="t-num">"Iva"</span>, <span class="t-num">"Vuk"</span>];
+<span class="t-kw">let</span> sorted: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = order.iter().map(|&amp;i| names[i]).collect();
+assert_eq!(sorted, [<span class="t-num">"Vuk"</span>, <span class="t-num">"Ana"</span>, <span class="t-num">"Iva"</span>]);</pre></div></section>
+<section><h3>Permutacija, kombinacija, podskup</h3><div><ul><li><b>Permutacija</b>: uzimaju se svi elementi, a bitan je redosled. Ima ih n!.</li><li><b>Kombinacija</b>: bira se k elemenata, a redosled nije bitan.</li><li><b>Podskup</b>: svaki element se ili uzme ili ne. Ima ih 2ⁿ.</li></ul>
+<p>Ako u zadatku <code>[1, 2]</code> i <code>[2, 1]</code> znače isto, ne radi se o permutacijama. Nabrajanje permutacija bi tada svaki odgovor dalo mnogo puta.</p></div></section>
+<section><h3>Kada nabrajanje nije potrebno</h3><div><ul><li><b>Traži se najbolji redosled.</b> Često postoji pravilo za <a href="sortiranje.html">sortiranje</a> koje ga odmah daje.</li><li><b>Pita se da li je jedan niz permutacija drugog.</b> Dovoljno je <a href="prebrojavanje.html">prebrojati</a> vrednosti, ili sortirati oba.</li><li><b>Traži se sledeći redosled.</b> Menja se samo kraj niza, u O(n).</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="faktorijelni-brojni-sistem.html">Factorial number system</a><a class="tag" href="hipov-algoritam.html">Heap's algorithm</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":34,"of":50,"prev":{"name":"Palindrome","href":"palindrom.html"},"next":{"name":"Queue","href":"red.html"}}]);</script>
+</body>
+</html>

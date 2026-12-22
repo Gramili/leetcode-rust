@@ -1,0 +1,24 @@
+{
+  "end": [
+    {"n": 10, "brute_force": 104.6, "sort_two_pointers": 146.1, "hash_two_pass": 420.6, "hash_one_pass": 403.7},
+    {"n": 30, "brute_force": 485.7, "sort_two_pointers": 768.4, "hash_two_pass": 1203.6, "hash_one_pass": 1358.2},
+    {"n": 100, "brute_force": 5290.4, "sort_two_pointers": 2440.1, "hash_two_pass": 5089.1, "hash_one_pass": 3643.3},
+    {"n": 300, "brute_force": 41802.0, "sort_two_pointers": 8367.2, "hash_two_pass": 10368.7, "hash_one_pass": 14359.2},
+    {"n": 1000, "brute_force": 460560.7, "sort_two_pointers": 20948.4, "hash_two_pass": 33189.9, "hash_one_pass": 35044.1},
+    {"n": 3000, "brute_force": 2740487.3, "sort_two_pointers": 77383.1, "hash_two_pass": 109749.8, "hash_one_pass": 107275.6},
+    {"n": 10000, "brute_force": 33664930.3, "sort_two_pointers": 458241.7, "hash_two_pass": 345275.8, "hash_one_pass": 358687.5},
+    {"n": 30000, "brute_force": null, "sort_two_pointers": 1252862.1, "hash_two_pass": 1167989.7, "hash_one_pass": 1167471.0},
+    {"n": 100000, "brute_force": null, "sort_two_pointers": 5677741.5, "hash_two_pass": 5689544.0, "hash_one_pass": 4443716.0}
+  ],
+  "middle": [
+    {"n": 10, "brute_force": 83.7, "sort_two_pointers": 170.1, "hash_two_pass": 383.9, "hash_one_pass": 420.6},
+    {"n": 30, "brute_force": 393.8, "sort_two_pointers": 720.9, "hash_two_pass": 999.0, "hash_one_pass": 902.1},
+    {"n": 100, "brute_force": 3910.2, "sort_two_pointers": 1901.6, "hash_two_pass": 3087.5, "hash_one_pass": 2694.0},
+    {"n": 300, "brute_force": 31910.8, "sort_two_pointers": 8143.1, "hash_two_pass": 8604.0, "hash_one_pass": 5281.9},
+    {"n": 1000, "brute_force": 232051.2, "sort_two_pointers": 19618.5, "hash_two_pass": 27683.6, "hash_one_pass": 24347.0},
+    {"n": 3000, "brute_force": 2224399.4, "sort_two_pointers": 76517.1, "hash_two_pass": 96082.1, "hash_one_pass": 57212.0},
+    {"n": 10000, "brute_force": 26484652.7, "sort_two_pointers": 499255.6, "hash_two_pass": 334389.0, "hash_one_pass": 178932.6},
+    {"n": 30000, "brute_force": null, "sort_two_pointers": 1368951.7, "hash_two_pass": 990022.2, "hash_one_pass": 634784.1},
+    {"n": 100000, "brute_force": null, "sort_two_pointers": 4857118.0, "hash_two_pass": 4317625.0, "hash_one_pass": 2274864.5}
+  ]
+}

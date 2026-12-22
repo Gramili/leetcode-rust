@@ -1,0 +1,11 @@
+{
+  "random": [
+    {"n": 10, "big_product": 119.1, "each_multiple": 10.1, "divide_by_five": 3.6},
+    {"n": 30, "big_product": 238.7, "each_multiple": 25.9, "divide_by_five": 7.4},
+    {"n": 100, "big_product": 1624.1, "each_multiple": 68.9, "divide_by_five": 4.6},
+    {"n": 300, "big_product": 16230.4, "each_multiple": 189.5, "divide_by_five": 5.8},
+    {"n": 1000, "big_product": 231764.1, "each_multiple": 624.4, "divide_by_five": 9.7},
+    {"n": 3000, "big_product": 2291784.0, "each_multiple": 1888.9, "divide_by_five": 7.3},
+    {"n": 10000, "big_product": 29780044.0, "each_multiple": 6333.2, "divide_by_five": 8.6}
+  ]
+}

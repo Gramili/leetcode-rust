@@ -1,0 +1,3944 @@
+// Generisano: node scripts/dev/log.mjs. Ne menjati ručno.
+window.LC_LOG = {
+ "tabs": [
+  [
+   "problems",
+   "Zadaci"
+  ],
+  [
+   "topics",
+   "Teme"
+  ],
+  [
+   "techniques",
+   "Tehnike"
+  ],
+  [
+   "structures",
+   "Strukture"
+  ],
+  [
+   "rust",
+   "Iz Rusta"
+  ],
+  [
+   "algorithms",
+   "Algorithms"
+  ],
+  [
+   "data_structures",
+   "Data structures"
+  ],
+  [
+   "patterns",
+   "Patterns"
+  ],
+  [
+   "rust_patterns",
+   "Rust patterns"
+  ],
+  [
+   "memory",
+   "Memory"
+  ],
+  [
+   "architecture",
+   "Architecture"
+  ]
+ ],
+ "rows": [
+  {
+   "when": "2026-12-12 22:43",
+   "done": "2026-12-12 22:51",
+   "title": "Početak projekta i prvi zadatak",
+   "summary": "Two Sum kao uzor: Rust rešenja, testovi, merenje i animacija korak po korak.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "1",
+      "name": "1. Two Sum",
+      "href": "../problems/leetcode_0001_two_sum/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-12 23:22",
+   "done": "2026-12-12 23:32",
+   "title": "Zadatak 2",
+   "summary": "Add Two Numbers.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "2",
+      "name": "2. Add Two Numbers",
+      "href": "../problems/leetcode_0002_add_two_numbers/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-12 23:36",
+   "done": "2026-12-12 23:53",
+   "title": "Stranice za teme, tehnike i strukture",
+   "summary": "Svaki pojam iz zadataka dobija svoju stranicu, a svaka grupa tabelu.",
+   "session": "d7670386",
+   "links": {
+    "techniques": [
+     {
+      "label": "Appending to a list tail",
+      "name": "Appending to a list tail",
+      "href": "../concepts/dodavanje-na-kraj-liste.html"
+     },
+     {
+      "label": "Two pointers",
+      "name": "Two pointers",
+      "href": "../concepts/dva-pokazivaca.html"
+     },
+     {
+      "label": "Brute force",
+      "name": "Brute force",
+      "href": "../concepts/gruba-sila.html"
+     },
+     {
+      "label": "Hash table",
+      "name": "Hash table",
+      "href": "../concepts/hes-tabela.html"
+     },
+     {
+      "label": "In-place modification",
+      "name": "In-place modification",
+      "href": "../concepts/izmena-u-mestu.html"
+     },
+     {
+      "label": "Carry propagation",
+      "name": "Carry propagation",
+      "href": "../concepts/prenos-cifre.html"
+     },
+     {
+      "label": "Recursion",
+      "name": "Recursion",
+      "href": "../concepts/rekurzija.html"
+     },
+     {
+      "label": "Sorting",
+      "name": "Sorting",
+      "href": "../concepts/sortiranje.html"
+     },
+     {
+      "label": "Complement lookup",
+      "name": "Complement lookup",
+      "href": "../concepts/trazenje-dopune.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "HashMap",
+      "name": "HashMap",
+      "href": "../concepts/hashmap.html"
+     },
+     {
+      "label": "Array",
+      "name": "Array",
+      "href": "../concepts/niz.html"
+     },
+     {
+      "label": "Linked list",
+      "name": "Linked list",
+      "href": "../concepts/povezana-lista.html"
+     },
+     {
+      "label": "Vec",
+      "name": "Vec",
+      "href": "../concepts/vec.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Hash table",
+      "name": "Hash table",
+      "href": "../concepts/hes-tabela.html"
+     },
+     {
+      "label": "Math",
+      "name": "Math",
+      "href": "../concepts/matematika.html"
+     },
+     {
+      "label": "Array",
+      "name": "Array",
+      "href": "../concepts/niz.html"
+     },
+     {
+      "label": "Linked list",
+      "name": "Linked list",
+      "href": "../concepts/povezana-lista.html"
+     },
+     {
+      "label": "Recursion",
+      "name": "Recursion",
+      "href": "../concepts/rekurzija.html"
+     },
+     {
+      "label": "Sorting",
+      "name": "Sorting",
+      "href": "../concepts/sortiranje.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-12 23:37",
+   "done": "2026-12-12 23:53",
+   "title": "Stranice za delove Rusta",
+   "summary": "Nova grupa „Iz Rusta“, sa stranicom za svaki deo jezika.",
+   "session": "d7670386",
+   "links": {
+    "rust": [
+     {
+      "label": "enumerate",
+      "name": "enumerate",
+      "href": "../concepts/enumerate.html"
+     },
+     {
+      "label": "get_or_insert_with",
+      "name": "get_or_insert_with",
+      "href": "../concepts/get-or-insert-with.html"
+     },
+     {
+      "label": "if let",
+      "name": "if let",
+      "href": "../concepts/if-let.html"
+     },
+     {
+      "label": "match guards",
+      "name": "match guards",
+      "href": "../concepts/match-sa-uslovom.html"
+     },
+     {
+      "label": "&mut Option",
+      "name": "&mut Option",
+      "href": "../concepts/mut-option.html"
+     },
+     {
+      "label": "Option<Box<T>>",
+      "name": "Option<Box<T>>",
+      "href": "../concepts/option-box.html"
+     },
+     {
+      "label": "Option::insert",
+      "name": "Option::insert",
+      "href": "../concepts/option-insert.html"
+     },
+     {
+      "label": "Ordering",
+      "name": "Ordering",
+      "href": "../concepts/ordering.html"
+     },
+     {
+      "label": "sort_unstable_by_key",
+      "name": "sort_unstable_by_key",
+      "href": "../concepts/sort-unstable-by-key.html"
+     },
+     {
+      "label": "take",
+      "name": "take",
+      "href": "../concepts/take.html"
+     },
+     {
+      "label": "while let",
+      "name": "while let",
+      "href": "../concepts/while-let.html"
+     },
+     {
+      "label": "with_capacity",
+      "name": "with_capacity",
+      "href": "../concepts/with-capacity.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 00:07",
+   "done": "2026-12-13 00:30",
+   "title": "Zadaci 3–10",
+   "summary": "Osam zadataka odjednom.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "3",
+      "name": "3. Longest Substring Without Repeating Characters",
+      "href": "../problems/leetcode_0003_longest_substring/index.html"
+     },
+     {
+      "label": "4",
+      "name": "4. Median of Two Sorted Arrays",
+      "href": "../problems/leetcode_0004_median/index.html"
+     },
+     {
+      "label": "5",
+      "name": "5. Longest Palindromic Substring",
+      "href": "../problems/leetcode_0005_longest_palindrome/index.html"
+     },
+     {
+      "label": "6",
+      "name": "6. Zigzag Conversion",
+      "href": "../problems/leetcode_0006_zigzag/index.html"
+     },
+     {
+      "label": "7",
+      "name": "7. Reverse Integer",
+      "href": "../problems/leetcode_0007_reverse_integer/index.html"
+     },
+     {
+      "label": "8",
+      "name": "8. String to Integer (atoi)",
+      "href": "../problems/leetcode_0008_atoi/index.html"
+     },
+     {
+      "label": "9",
+      "name": "9. Palindrome Number",
+      "href": "../problems/leetcode_0009_palindrome_number/index.html"
+     },
+     {
+      "label": "10",
+      "name": "10. Regular Expression Matching",
+      "href": "../problems/leetcode_0010_regular_expression/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "as_bytes",
+      "name": "as_bytes",
+      "href": "../concepts/as-bytes.html"
+     },
+     {
+      "label": "checked_mul",
+      "name": "checked_mul",
+      "href": "../concepts/checked-mul.html"
+     },
+     {
+      "label": "enum",
+      "name": "enum",
+      "href": "../concepts/enum.html"
+     },
+     {
+      "label": "i32::MIN and i32::MAX",
+      "name": "i32::MIN and i32::MAX",
+      "href": "../concepts/min-max.html"
+     },
+     {
+      "label": "mem::swap",
+      "name": "mem::swap",
+      "href": "../concepts/mem-swap.html"
+     },
+     {
+      "label": "parse",
+      "name": "parse",
+      "href": "../concepts/parse.html"
+     },
+     {
+      "label": "rev",
+      "name": "rev",
+      "href": "../concepts/rev.html"
+     },
+     {
+      "label": "saturating_mul",
+      "name": "saturating_mul",
+      "href": "../concepts/saturating-mul.html"
+     },
+     {
+      "label": "step_by",
+      "name": "step_by",
+      "href": "../concepts/step-by.html"
+     },
+     {
+      "label": "Slice patterns",
+      "name": "Slice patterns",
+      "href": "../concepts/sabloni-isecaka.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Binary search",
+      "name": "Binary search",
+      "href": "../concepts/binarna-pretraga.html"
+     },
+     {
+      "label": "Dynamic programming",
+      "name": "Dynamic programming",
+      "href": "../concepts/dinamicko-programiranje.html"
+     },
+     {
+      "label": "Sliding window",
+      "name": "Sliding window",
+      "href": "../concepts/klizni-prozor.html"
+     },
+     {
+      "label": "Matrix",
+      "name": "Matrix",
+      "href": "../concepts/matrica.html"
+     },
+     {
+      "label": "Palindrome",
+      "name": "Palindrome",
+      "href": "../concepts/palindrom.html"
+     },
+     {
+      "label": "Strings",
+      "name": "Strings",
+      "href": "../concepts/tekst.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Binary search",
+      "name": "Binary search",
+      "href": "../concepts/binarna-pretraga.html"
+     },
+     {
+      "label": "Digit by digit",
+      "name": "Digit by digit",
+      "href": "../concepts/cifra-po-cifra.html"
+     },
+     {
+      "label": "Cycle and stride",
+      "name": "Cycle and stride",
+      "href": "../concepts/ciklus-i-korak.html"
+     },
+     {
+      "label": "Dynamic programming",
+      "name": "Dynamic programming",
+      "href": "../concepts/dinamicko-programiranje.html"
+     },
+     {
+      "label": "Direct addressing",
+      "name": "Direct addressing",
+      "href": "../concepts/direktno-adresiranje.html"
+     },
+     {
+      "label": "Sliding window",
+      "name": "Sliding window",
+      "href": "../concepts/klizni-prozor.html"
+     },
+     {
+      "label": "Finite automaton",
+      "name": "Finite automaton",
+      "href": "../concepts/konacni-automat.html"
+     },
+     {
+      "label": "Memoization",
+      "name": "Memoization",
+      "href": "../concepts/memoizacija.html"
+     },
+     {
+      "label": "Simulation",
+      "name": "Simulation",
+      "href": "../concepts/simulacija.html"
+     },
+     {
+      "label": "Expand around center",
+      "name": "Expand around center",
+      "href": "../concepts/sirenje-iz-centra.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "HashSet",
+      "name": "HashSet",
+      "href": "../concepts/hashset.html"
+     },
+     {
+      "label": "Matrix",
+      "name": "Matrix",
+      "href": "../concepts/matrica.html"
+     },
+     {
+      "label": "String",
+      "name": "String",
+      "href": "../concepts/string.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 00:31",
+   "done": "2026-12-13 00:43",
+   "title": "Do pet rešenja po zadatku",
+   "summary": "Dodato pet rešenja u zadatke 3, 4, 5 i 10. U dva se posle merenja promenilo izabrano.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "3",
+      "name": "3. Longest Substring Without Repeating Characters",
+      "href": "../problems/leetcode_0003_longest_substring/index.html"
+     },
+     {
+      "label": "4",
+      "name": "4. Median of Two Sorted Arrays",
+      "href": "../problems/leetcode_0004_median/index.html"
+     },
+     {
+      "label": "5",
+      "name": "5. Longest Palindromic Substring",
+      "href": "../problems/leetcode_0005_longest_palindrome/index.html"
+     },
+     {
+      "label": "10",
+      "name": "10. Regular Expression Matching",
+      "href": "../problems/leetcode_0010_regular_expression/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "Slice",
+      "name": "Slice",
+      "href": "../concepts/isecak.html"
+     },
+     {
+      "label": "Lifetimes",
+      "name": "Lifetimes",
+      "href": "../concepts/zivotni-vek.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Quickselect",
+      "name": "Quickselect",
+      "href": "../concepts/izbor-k-tog-elementa.html"
+     },
+     {
+      "label": "Manacher's algorithm",
+      "name": "Manacher's algorithm",
+      "href": "../concepts/manacherov-algoritam.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 00:45",
+   "done": "2026-12-13 01:24",
+   "title": "Zadaci 11–20",
+   "summary": "Deset zadataka.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "11",
+      "name": "11. Container With Most Water",
+      "href": "../problems/leetcode_0011_container_with_most_water/index.html"
+     },
+     {
+      "label": "12",
+      "name": "12. Integer to Roman",
+      "href": "../problems/leetcode_0012_integer_to_roman/index.html"
+     },
+     {
+      "label": "13",
+      "name": "13. Roman to Integer",
+      "href": "../problems/leetcode_0013_roman_to_integer/index.html"
+     },
+     {
+      "label": "14",
+      "name": "14. Longest Common Prefix",
+      "href": "../problems/leetcode_0014_longest_common_prefix/index.html"
+     },
+     {
+      "label": "15",
+      "name": "15. 3Sum",
+      "href": "../problems/leetcode_0015_three_sum/index.html"
+     },
+     {
+      "label": "16",
+      "name": "16. 3Sum Closest",
+      "href": "../problems/leetcode_0016_three_sum_closest/index.html"
+     },
+     {
+      "label": "17",
+      "name": "17. Letter Combinations of a Phone Number",
+      "href": "../problems/leetcode_0017_letter_combinations/index.html"
+     },
+     {
+      "label": "18",
+      "name": "18. 4Sum",
+      "href": "../problems/leetcode_0018_four_sum/index.html"
+     },
+     {
+      "label": "19",
+      "name": "19. Remove Nth Node From End of List",
+      "href": "../problems/leetcode_0019_remove_nth/index.html"
+     },
+     {
+      "label": "20",
+      "name": "20. Valid Parentheses",
+      "href": "../problems/leetcode_0020_valid_parentheses/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "abs_diff",
+      "name": "abs_diff",
+      "href": "../concepts/abs-diff.html"
+     },
+     {
+      "label": "as_mut and as_ref",
+      "name": "as_mut and as_ref",
+      "href": "../concepts/as-mut-i-as-ref.html"
+     },
+     {
+      "label": "const",
+      "name": "const",
+      "href": "../concepts/const.html"
+     },
+     {
+      "label": "flat_map",
+      "name": "flat_map",
+      "href": "../concepts/flat-map.html"
+     },
+     {
+      "label": "i64::from",
+      "name": "i64::from",
+      "href": "../concepts/i64-from.html"
+     },
+     {
+      "label": "let else",
+      "name": "let else",
+      "href": "../concepts/let-else.html"
+     },
+     {
+      "label": "match",
+      "name": "match",
+      "href": "../concepts/match.html"
+     },
+     {
+      "label": "? operator",
+      "name": "? operator",
+      "href": "../concepts/operator-upitnik.html"
+     },
+     {
+      "label": "partition_point",
+      "name": "partition_point",
+      "href": "../concepts/partition-point.html"
+     },
+     {
+      "label": "push and pop",
+      "name": "push and pop",
+      "href": "../concepts/push-i-pop.html"
+     },
+     {
+      "label": "Reverse",
+      "name": "Reverse",
+      "href": "../concepts/reverse.html"
+     },
+     {
+      "label": "strip_prefix",
+      "name": "strip_prefix",
+      "href": "../concepts/strip-prefix.html"
+     },
+     {
+      "label": "take_while",
+      "name": "take_while",
+      "href": "../concepts/take-while.html"
+     },
+     {
+      "label": "zip",
+      "name": "zip",
+      "href": "../concepts/zip.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Greedy",
+      "name": "Greedy",
+      "href": "../concepts/pohlepni-izbor.html"
+     },
+     {
+      "label": "Skipping duplicates",
+      "name": "Skipping duplicates",
+      "href": "../concepts/preskakanje-duplikata.html"
+     },
+     {
+      "label": "Slow and fast pointers",
+      "name": "Slow and fast pointers",
+      "href": "../concepts/spori-i-brzi-pokazivac.html"
+     },
+     {
+      "label": "Trie",
+      "name": "Trie",
+      "href": "../concepts/trie.html"
+     },
+     {
+      "label": "Backtracking",
+      "name": "Backtracking",
+      "href": "../concepts/vracanje-unazad.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Roman numerals",
+      "name": "Roman numerals",
+      "href": "../concepts/rimski-brojevi.html"
+     },
+     {
+      "label": "Stack",
+      "name": "Stack",
+      "href": "../concepts/stek.html"
+     },
+     {
+      "label": "Trie",
+      "name": "Trie",
+      "href": "../concepts/trie.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Stack",
+      "name": "Stack",
+      "href": "../concepts/stek.html"
+     },
+     {
+      "label": "Trie",
+      "name": "Trie",
+      "href": "../concepts/trie.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 01:29",
+   "done": "2026-12-13 02:20",
+   "title": "Zadaci 21–30",
+   "summary": "Deset zadataka.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "21",
+      "name": "21. Merge Two Sorted Lists",
+      "href": "../problems/leetcode_0021_merge_two_lists/index.html"
+     },
+     {
+      "label": "22",
+      "name": "22. Generate Parentheses",
+      "href": "../problems/leetcode_0022_generate_parentheses/index.html"
+     },
+     {
+      "label": "23",
+      "name": "23. Merge k Sorted Lists",
+      "href": "../problems/leetcode_0023_merge_k_lists/index.html"
+     },
+     {
+      "label": "24",
+      "name": "24. Swap Nodes in Pairs",
+      "href": "../problems/leetcode_0024_swap_pairs/index.html"
+     },
+     {
+      "label": "25",
+      "name": "25. Reverse Nodes in k-Group",
+      "href": "../problems/leetcode_0025_reverse_k_group/index.html"
+     },
+     {
+      "label": "26",
+      "name": "26. Remove Duplicates from Sorted Array",
+      "href": "../problems/leetcode_0026_remove_duplicates/index.html"
+     },
+     {
+      "label": "27",
+      "name": "27. Remove Element",
+      "href": "../problems/leetcode_0027_remove_element/index.html"
+     },
+     {
+      "label": "28",
+      "name": "28. Find the Index of the First Occurrence in a String",
+      "href": "../problems/leetcode_0028_first_occurrence/index.html"
+     },
+     {
+      "label": "29",
+      "name": "29. Divide Two Integers",
+      "href": "../problems/leetcode_0029_divide_integers/index.html"
+     },
+     {
+      "label": "30",
+      "name": "30. Substring with Concatenation of All Words",
+      "href": "../problems/leetcode_0030_concatenation_substring/index.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "BinaryHeap",
+      "name": "BinaryHeap",
+      "href": "../concepts/binaryheap.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "BinaryHeap",
+      "name": "BinaryHeap",
+      "href": "../concepts/binaryheap.html"
+     },
+     {
+      "label": "chunks",
+      "name": "chunks",
+      "href": "../concepts/chunks.html"
+     },
+     {
+      "label": "chunks_exact",
+      "name": "chunks_exact",
+      "href": "../concepts/chunks-exact.html"
+     },
+     {
+      "label": "dedup",
+      "name": "dedup",
+      "href": "../concepts/dedup.html"
+     },
+     {
+      "label": "entry",
+      "name": "entry",
+      "href": "../concepts/entry.html"
+     },
+     {
+      "label": "Bit shifts",
+      "name": "Bit shifts",
+      "href": "../concepts/pomeranje-bitova.html"
+     },
+     {
+      "label": "retain",
+      "name": "retain",
+      "href": "../concepts/retain.html"
+     },
+     {
+      "label": "str::find",
+      "name": "str::find",
+      "href": "../concepts/str-find.html"
+     },
+     {
+      "label": "swap_remove",
+      "name": "swap_remove",
+      "href": "../concepts/swap-remove.html"
+     },
+     {
+      "label": "unsigned_abs",
+      "name": "unsigned_abs",
+      "href": "../concepts/unsigned-abs.html"
+     },
+     {
+      "label": "windows",
+      "name": "windows",
+      "href": "../concepts/windows.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Read and write pointers",
+      "name": "Read and write pointers",
+      "href": "../concepts/citanje-i-pisanje.html"
+     },
+     {
+      "label": "Knuth-Morris-Pratt",
+      "name": "Knuth-Morris-Pratt",
+      "href": "../concepts/kmp.html"
+     },
+     {
+      "label": "Rolling hash",
+      "name": "Rolling hash",
+      "href": "../concepts/kotrljajuci-hes.html"
+     },
+     {
+      "label": "Reversing a linked list",
+      "name": "Reversing a linked list",
+      "href": "../concepts/obrtanje-povezane-liste.html"
+     },
+     {
+      "label": "Divide and conquer",
+      "name": "Divide and conquer",
+      "href": "../concepts/podeli-pa-vladaj.html"
+     },
+     {
+      "label": "Counting",
+      "name": "Counting",
+      "href": "../concepts/prebrojavanje.html"
+     },
+     {
+      "label": "Merging sorted arrays",
+      "name": "Merging sorted arrays",
+      "href": "../concepts/spajanje-sortiranih-nizova.html"
+     },
+     {
+      "label": "Doubling",
+      "name": "Doubling",
+      "href": "../concepts/udvostrucavanje.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Catalan numbers",
+      "name": "Catalan numbers",
+      "href": "../concepts/katalanovi-brojevi.html"
+     },
+     {
+      "label": "Bit manipulation",
+      "name": "Bit manipulation",
+      "href": "../concepts/operacije-nad-bitovima.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 02:11",
+   "done": "2026-12-13 05:19",
+   "title": "Zadaci 31–60",
+   "summary": "Trideset zadataka u tri bloka po deset.",
+   "session": "d7670386",
+   "links": {
+    "problems": [
+     {
+      "label": "31",
+      "name": "31. Next Permutation",
+      "href": "../problems/leetcode_0031_next_permutation/index.html"
+     },
+     {
+      "label": "32",
+      "name": "32. Longest Valid Parentheses",
+      "href": "../problems/leetcode_0032_longest_valid_parentheses/index.html"
+     },
+     {
+      "label": "33",
+      "name": "33. Search in Rotated Sorted Array",
+      "href": "../problems/leetcode_0033_search_rotated/index.html"
+     },
+     {
+      "label": "34",
+      "name": "34. Find First and Last Position of Element in Sorted Array",
+      "href": "../problems/leetcode_0034_first_last_position/index.html"
+     },
+     {
+      "label": "35",
+      "name": "35. Search Insert Position",
+      "href": "../problems/leetcode_0035_search_insert/index.html"
+     },
+     {
+      "label": "36",
+      "name": "36. Valid Sudoku",
+      "href": "../problems/leetcode_0036_valid_sudoku/index.html"
+     },
+     {
+      "label": "37",
+      "name": "37. Sudoku Solver",
+      "href": "../problems/leetcode_0037_sudoku_solver/index.html"
+     },
+     {
+      "label": "38",
+      "name": "38. Count and Say",
+      "href": "../problems/leetcode_0038_count_and_say/index.html"
+     },
+     {
+      "label": "39",
+      "name": "39. Combination Sum",
+      "href": "../problems/leetcode_0039_combination_sum/index.html"
+     },
+     {
+      "label": "40",
+      "name": "40. Combination Sum II",
+      "href": "../problems/leetcode_0040_combination_sum_2/index.html"
+     },
+     {
+      "label": "41",
+      "name": "41. First Missing Positive",
+      "href": "../problems/leetcode_0041_first_missing_positive/index.html"
+     },
+     {
+      "label": "42",
+      "name": "42. Trapping Rain Water",
+      "href": "../problems/leetcode_0042_trapping_rain_water/index.html"
+     },
+     {
+      "label": "43",
+      "name": "43. Multiply Strings",
+      "href": "../problems/leetcode_0043_multiply_strings/index.html"
+     },
+     {
+      "label": "44",
+      "name": "44. Wildcard Matching",
+      "href": "../problems/leetcode_0044_wildcard_matching/index.html"
+     },
+     {
+      "label": "45",
+      "name": "45. Jump Game II",
+      "href": "../problems/leetcode_0045_jump_game_2/index.html"
+     },
+     {
+      "label": "46",
+      "name": "46. Permutations",
+      "href": "../problems/leetcode_0046_permutations/index.html"
+     },
+     {
+      "label": "47",
+      "name": "47. Permutations II",
+      "href": "../problems/leetcode_0047_permutations_2/index.html"
+     },
+     {
+      "label": "48",
+      "name": "48. Rotate Image",
+      "href": "../problems/leetcode_0048_rotate_image/index.html"
+     },
+     {
+      "label": "49",
+      "name": "49. Group Anagrams",
+      "href": "../problems/leetcode_0049_group_anagrams/index.html"
+     },
+     {
+      "label": "50",
+      "name": "50. Pow(x, n)",
+      "href": "../problems/leetcode_0050_pow/index.html"
+     },
+     {
+      "label": "51",
+      "name": "51. N-Queens",
+      "href": "../problems/leetcode_0051_n_queens/index.html"
+     },
+     {
+      "label": "52",
+      "name": "52. N-Queens II",
+      "href": "../problems/leetcode_0052_n_queens_2/index.html"
+     },
+     {
+      "label": "53",
+      "name": "53. Maximum Subarray",
+      "href": "../problems/leetcode_0053_maximum_subarray/index.html"
+     },
+     {
+      "label": "54",
+      "name": "54. Spiral Matrix",
+      "href": "../problems/leetcode_0054_spiral_matrix/index.html"
+     },
+     {
+      "label": "55",
+      "name": "55. Jump Game",
+      "href": "../problems/leetcode_0055_jump_game/index.html"
+     },
+     {
+      "label": "56",
+      "name": "56. Merge Intervals",
+      "href": "../problems/leetcode_0056_merge_intervals/index.html"
+     },
+     {
+      "label": "57",
+      "name": "57. Insert Interval",
+      "href": "../problems/leetcode_0057_insert_interval/index.html"
+     },
+     {
+      "label": "58",
+      "name": "58. Length of Last Word",
+      "href": "../problems/leetcode_0058_length_of_last_word/index.html"
+     },
+     {
+      "label": "59",
+      "name": "59. Spiral Matrix II",
+      "href": "../problems/leetcode_0059_spiral_matrix_2/index.html"
+     },
+     {
+      "label": "60",
+      "name": "60. Permutation Sequence",
+      "href": "../problems/leetcode_0060_permutation_sequence/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Algorithm X",
+      "name": "Algorithm X",
+      "href": "../concepts/algoritam-x.html"
+     },
+     {
+      "label": "Bitmask",
+      "name": "Bitmask",
+      "href": "../concepts/bitmaska.html"
+     },
+     {
+      "label": "Fast exponentiation",
+      "name": "Fast exponentiation",
+      "href": "../concepts/brzo-stepenovanje.html"
+     },
+     {
+      "label": "Cyclic sort",
+      "name": "Cyclic sort",
+      "href": "../concepts/ciklicna-zamena.html"
+     },
+     {
+      "label": "Wildcard matching",
+      "name": "Wildcard matching",
+      "href": "../concepts/dzokeri-u-obrascu.html"
+     },
+     {
+      "label": "Grouping consecutive runs",
+      "name": "Grouping consecutive runs",
+      "href": "../concepts/grupisanje-uzastopnih.html"
+     },
+     {
+      "label": "Heap's algorithm",
+      "name": "Heap's algorithm",
+      "href": "../concepts/hipov-algoritam.html"
+     },
+     {
+      "label": "Interpolation search",
+      "name": "Interpolation search",
+      "href": "../concepts/interpolaciona-pretraga.html"
+     },
+     {
+      "label": "Kadane's algorithm",
+      "name": "Kadane's algorithm",
+      "href": "../concepts/kadaneov-algoritam.html"
+     },
+     {
+      "label": "Canonical form",
+      "name": "Canonical form",
+      "href": "../concepts/kanonski-oblik.html"
+     },
+     {
+      "label": "Karatsuba algorithm",
+      "name": "Karatsuba algorithm",
+      "href": "../concepts/karacubin-algoritam.html"
+     },
+     {
+      "label": "Long multiplication",
+      "name": "Long multiplication",
+      "href": "../concepts/mnozenje-na-papiru.html"
+     },
+     {
+      "label": "Monotonic stack",
+      "name": "Monotonic stack",
+      "href": "../concepts/monotoni-stek.html"
+     },
+     {
+      "label": "Minimum remaining values",
+      "name": "Minimum remaining values",
+      "href": "../concepts/najmanje-mogucnosti-prvo.html"
+     },
+     {
+      "label": "Spiral traversal",
+      "name": "Spiral traversal",
+      "href": "../concepts/obilazak-po-spirali.html"
+     },
+     {
+      "label": "Pruning",
+      "name": "Pruning",
+      "href": "../concepts/odsecanje.html"
+     },
+     {
+      "label": "Sign as a marker",
+      "name": "Sign as a marker",
+      "href": "../concepts/oznaka-u-znaku.html"
+     },
+     {
+      "label": "Sweep line",
+      "name": "Sweep line",
+      "href": "../concepts/pokretna-linija.html"
+     },
+     {
+      "label": "Prefix maxima",
+      "name": "Prefix maxima",
+      "href": "../concepts/prefiksni-maksimumi.html"
+     },
+     {
+      "label": "Prefix sums",
+      "name": "Prefix sums",
+      "href": "../concepts/prefiksni-zbirovi.html"
+     },
+     {
+      "label": "Branchless search",
+      "name": "Branchless search",
+      "href": "../concepts/pretraga-bez-grananja.html"
+     },
+     {
+      "label": "Breadth-first search",
+      "name": "Breadth-first search",
+      "href": "../concepts/pretraga-u-sirinu.html"
+     },
+     {
+      "label": "Knapsack",
+      "name": "Knapsack",
+      "href": "../concepts/problem-ranca.html"
+     },
+     {
+      "label": "Shift-And",
+      "name": "Shift-And",
+      "href": "../concepts/shift-and.html"
+     },
+     {
+      "label": "Symmetry",
+      "name": "Symmetry",
+      "href": "../concepts/simetrija.html"
+     },
+     {
+      "label": "Constraint propagation",
+      "name": "Constraint propagation",
+      "href": "../concepts/sirenje-ogranicenja.html"
+     },
+     {
+      "label": "Matrix transpose",
+      "name": "Matrix transpose",
+      "href": "../concepts/transponovanje.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "any and all",
+      "name": "any and all",
+      "href": "../concepts/any-i-all.html"
+     },
+     {
+      "label": "binary_search",
+      "name": "binary_search",
+      "href": "../concepts/binary-search.html"
+     },
+     {
+      "label": "char::from",
+      "name": "char::from",
+      "href": "../concepts/char-from.html"
+     },
+     {
+      "label": "checked_add_signed",
+      "name": "checked_add_signed",
+      "href": "../concepts/checked-add-signed.html"
+     },
+     {
+      "label": "chunk_by",
+      "name": "chunk_by",
+      "href": "../concepts/chunk-by.html"
+     },
+     {
+      "label": "clone",
+      "name": "clone",
+      "href": "../concepts/clone.html"
+     },
+     {
+      "label": "extend",
+      "name": "extend",
+      "href": "../concepts/extend.html"
+     },
+     {
+      "label": "f64",
+      "name": "f64",
+      "href": "../concepts/f64.html"
+     },
+     {
+      "label": "fold",
+      "name": "fold",
+      "href": "../concepts/fold.html"
+     },
+     {
+      "label": "format!",
+      "name": "format!",
+      "href": "../concepts/format.html"
+     },
+     {
+      "label": "into_values",
+      "name": "into_values",
+      "href": "../concepts/into-values.html"
+     },
+     {
+      "label": "last_mut",
+      "name": "last_mut",
+      "href": "../concepts/last-mut.html"
+     },
+     {
+      "label": "max_by_key",
+      "name": "max_by_key",
+      "href": "../concepts/max-by-key.html"
+     },
+     {
+      "label": "or_default",
+      "name": "or_default",
+      "href": "../concepts/or-default.html"
+     },
+     {
+      "label": "peekable",
+      "name": "peekable",
+      "href": "../concepts/peekable.html"
+     },
+     {
+      "label": "repeat",
+      "name": "repeat",
+      "href": "../concepts/repeat.html"
+     },
+     {
+      "label": "rposition",
+      "name": "rposition",
+      "href": "../concepts/rposition.html"
+     },
+     {
+      "label": "scan",
+      "name": "scan",
+      "href": "../concepts/scan.html"
+     },
+     {
+      "label": "splice",
+      "name": "splice",
+      "href": "../concepts/splice.html"
+     },
+     {
+      "label": "split",
+      "name": "split",
+      "href": "../concepts/split.html"
+     },
+     {
+      "label": "split_at_mut",
+      "name": "split_at_mut",
+      "href": "../concepts/split-at-mut.html"
+     },
+     {
+      "label": "split_first and split_last",
+      "name": "split_first and split_last",
+      "href": "../concepts/split-first.html"
+     },
+     {
+      "label": "split_whitespace",
+      "name": "split_whitespace",
+      "href": "../concepts/split-whitespace.html"
+     },
+     {
+      "label": "sum and product",
+      "name": "sum and product",
+      "href": "../concepts/sum-i-product.html"
+     },
+     {
+      "label": "swap and reverse",
+      "name": "swap and reverse",
+      "href": "../concepts/swap-i-reverse.html"
+     },
+     {
+      "label": "trailing_zeros and count_ones",
+      "name": "trailing_zeros and count_ones",
+      "href": "../concepts/trailing-zeros-i-count-ones.html"
+     },
+     {
+      "label": "trim",
+      "name": "trim",
+      "href": "../concepts/trim.html"
+     },
+     {
+      "label": "try_from",
+      "name": "try_from",
+      "href": "../concepts/try-from.html"
+     },
+     {
+      "label": "Vec::insert",
+      "name": "Vec::insert",
+      "href": "../concepts/vec-insert.html"
+     },
+     {
+      "label": "Vec::remove",
+      "name": "Vec::remove",
+      "href": "../concepts/vec-remove.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Bitmask",
+      "name": "Bitmask",
+      "href": "../concepts/bitmaska.html"
+     },
+     {
+      "label": "VecDeque",
+      "name": "VecDeque",
+      "href": "../concepts/vecdeque.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Wildcard matching",
+      "name": "Wildcard matching",
+      "href": "../concepts/dzokeri-u-obrascu.html"
+     },
+     {
+      "label": "Factorial",
+      "name": "Factorial",
+      "href": "../concepts/faktorijel.html"
+     },
+     {
+      "label": "Factorial number system",
+      "name": "Factorial number system",
+      "href": "../concepts/faktorijelni-brojni-sistem.html"
+     },
+     {
+      "label": "Intervals",
+      "name": "Intervals",
+      "href": "../concepts/intervali.html"
+     },
+     {
+      "label": "Combinations",
+      "name": "Combinations",
+      "href": "../concepts/kombinacije.html"
+     },
+     {
+      "label": "Lexicographic order",
+      "name": "Lexicographic order",
+      "href": "../concepts/leksikografski-poredak.html"
+     },
+     {
+      "label": "N-Queens",
+      "name": "N-Queens",
+      "href": "../concepts/n-dama.html"
+     },
+     {
+      "label": "Permutations",
+      "name": "Permutations",
+      "href": "../concepts/permutacije.html"
+     },
+     {
+      "label": "Rotated array",
+      "name": "Rotated array",
+      "href": "../concepts/rotiran-niz.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 13:51",
+   "done": "2026-12-13 17:16",
+   "title": "Zadaci 61–100",
+   "summary": "Četrdeset zadataka u četiri bloka po deset.",
+   "session": "2e20adda",
+   "links": {
+    "problems": [
+     {
+      "label": "61",
+      "name": "61. Rotate List",
+      "href": "../problems/leetcode_0061_rotate_list/index.html"
+     },
+     {
+      "label": "62",
+      "name": "62. Unique Paths",
+      "href": "../problems/leetcode_0062_unique_paths/index.html"
+     },
+     {
+      "label": "63",
+      "name": "63. Unique Paths II",
+      "href": "../problems/leetcode_0063_unique_paths_2/index.html"
+     },
+     {
+      "label": "64",
+      "name": "64. Minimum Path Sum",
+      "href": "../problems/leetcode_0064_minimum_path_sum/index.html"
+     },
+     {
+      "label": "65",
+      "name": "65. Valid Number",
+      "href": "../problems/leetcode_0065_valid_number/index.html"
+     },
+     {
+      "label": "66",
+      "name": "66. Plus One",
+      "href": "../problems/leetcode_0066_plus_one/index.html"
+     },
+     {
+      "label": "67",
+      "name": "67. Add Binary",
+      "href": "../problems/leetcode_0067_add_binary/index.html"
+     },
+     {
+      "label": "68",
+      "name": "68. Text Justification",
+      "href": "../problems/leetcode_0068_text_justification/index.html"
+     },
+     {
+      "label": "69",
+      "name": "69. Sqrt(x)",
+      "href": "../problems/leetcode_0069_sqrt/index.html"
+     },
+     {
+      "label": "70",
+      "name": "70. Climbing Stairs",
+      "href": "../problems/leetcode_0070_climbing_stairs/index.html"
+     },
+     {
+      "label": "71",
+      "name": "71. Simplify Path",
+      "href": "../problems/leetcode_0071_simplify_path/index.html"
+     },
+     {
+      "label": "72",
+      "name": "72. Edit Distance",
+      "href": "../problems/leetcode_0072_edit_distance/index.html"
+     },
+     {
+      "label": "73",
+      "name": "73. Set Matrix Zeroes",
+      "href": "../problems/leetcode_0073_set_matrix_zeroes/index.html"
+     },
+     {
+      "label": "74",
+      "name": "74. Search a 2D Matrix",
+      "href": "../problems/leetcode_0074_search_2d_matrix/index.html"
+     },
+     {
+      "label": "75",
+      "name": "75. Sort Colors",
+      "href": "../problems/leetcode_0075_sort_colors/index.html"
+     },
+     {
+      "label": "76",
+      "name": "76. Minimum Window Substring",
+      "href": "../problems/leetcode_0076_minimum_window/index.html"
+     },
+     {
+      "label": "77",
+      "name": "77. Combinations",
+      "href": "../problems/leetcode_0077_combinations/index.html"
+     },
+     {
+      "label": "78",
+      "name": "78. Subsets",
+      "href": "../problems/leetcode_0078_subsets/index.html"
+     },
+     {
+      "label": "79",
+      "name": "79. Word Search",
+      "href": "../problems/leetcode_0079_word_search/index.html"
+     },
+     {
+      "label": "80",
+      "name": "80. Remove Duplicates from Sorted Array II",
+      "href": "../problems/leetcode_0080_remove_duplicates_2/index.html"
+     },
+     {
+      "label": "81",
+      "name": "81. Search in Rotated Sorted Array II",
+      "href": "../problems/leetcode_0081_search_rotated_2/index.html"
+     },
+     {
+      "label": "82",
+      "name": "82. Remove Duplicates from Sorted List II",
+      "href": "../problems/leetcode_0082_remove_duplicates_list_2/index.html"
+     },
+     {
+      "label": "83",
+      "name": "83. Remove Duplicates from Sorted List",
+      "href": "../problems/leetcode_0083_remove_duplicates_list/index.html"
+     },
+     {
+      "label": "84",
+      "name": "84. Largest Rectangle in Histogram",
+      "href": "../problems/leetcode_0084_largest_rectangle/index.html"
+     },
+     {
+      "label": "85",
+      "name": "85. Maximal Rectangle",
+      "href": "../problems/leetcode_0085_maximal_rectangle/index.html"
+     },
+     {
+      "label": "86",
+      "name": "86. Partition List",
+      "href": "../problems/leetcode_0086_partition_list/index.html"
+     },
+     {
+      "label": "87",
+      "name": "87. Scramble String",
+      "href": "../problems/leetcode_0087_scramble_string/index.html"
+     },
+     {
+      "label": "88",
+      "name": "88. Merge Sorted Array",
+      "href": "../problems/leetcode_0088_merge_sorted_array/index.html"
+     },
+     {
+      "label": "89",
+      "name": "89. Gray Code",
+      "href": "../problems/leetcode_0089_gray_code/index.html"
+     },
+     {
+      "label": "90",
+      "name": "90. Subsets II",
+      "href": "../problems/leetcode_0090_subsets_2/index.html"
+     },
+     {
+      "label": "91",
+      "name": "91. Decode Ways",
+      "href": "../problems/leetcode_0091_decode_ways/index.html"
+     },
+     {
+      "label": "92",
+      "name": "92. Reverse Linked List II",
+      "href": "../problems/leetcode_0092_reverse_list_2/index.html"
+     },
+     {
+      "label": "93",
+      "name": "93. Restore IP Addresses",
+      "href": "../problems/leetcode_0093_restore_ip_addresses/index.html"
+     },
+     {
+      "label": "94",
+      "name": "94. Binary Tree Inorder Traversal",
+      "href": "../problems/leetcode_0094_inorder_traversal/index.html"
+     },
+     {
+      "label": "95",
+      "name": "95. Unique Binary Search Trees II",
+      "href": "../problems/leetcode_0095_unique_bst_2/index.html"
+     },
+     {
+      "label": "96",
+      "name": "96. Unique Binary Search Trees",
+      "href": "../problems/leetcode_0096_unique_bst/index.html"
+     },
+     {
+      "label": "97",
+      "name": "97. Interleaving String",
+      "href": "../problems/leetcode_0097_interleaving_string/index.html"
+     },
+     {
+      "label": "98",
+      "name": "98. Validate Binary Search Tree",
+      "href": "../problems/leetcode_0098_validate_bst/index.html"
+     },
+     {
+      "label": "99",
+      "name": "99. Recover Binary Search Tree",
+      "href": "../problems/leetcode_0099_recover_bst/index.html"
+     },
+     {
+      "label": "100",
+      "name": "100. Same Tree",
+      "href": "../problems/leetcode_0100_same_tree/index.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Binary representation",
+      "name": "Binary representation",
+      "href": "../concepts/binarni-zapis.html"
+     },
+     {
+      "label": "Binary tree",
+      "name": "Binary tree",
+      "href": "../concepts/binarno-stablo.html"
+     },
+     {
+      "label": "Binary search tree",
+      "name": "Binary search tree",
+      "href": "../concepts/binarno-stablo-pretrage.html"
+     },
+     {
+      "label": "Binomial coefficients",
+      "name": "Binomial coefficients",
+      "href": "../concepts/binomni-koeficijenti.html"
+     },
+     {
+      "label": "Fibonacci numbers",
+      "name": "Fibonacci numbers",
+      "href": "../concepts/fibonacijevi-brojevi.html"
+     },
+     {
+      "label": "Gray code",
+      "name": "Gray code",
+      "href": "../concepts/grejov-kod.html"
+     },
+     {
+      "label": "Histogram",
+      "name": "Histogram",
+      "href": "../concepts/histogram.html"
+     },
+     {
+      "label": "Grid traversal",
+      "name": "Grid traversal",
+      "href": "../concepts/kretanje-po-mrezi.html"
+     },
+     {
+      "label": "Subsets",
+      "name": "Subsets",
+      "href": "../concepts/podskupovi.html"
+     },
+     {
+      "label": "Text wrapping",
+      "name": "Text wrapping",
+      "href": "../concepts/prelamanje-teksta.html"
+     },
+     {
+      "label": "Interleaving",
+      "name": "Interleaving",
+      "href": "../concepts/preplitanje.html"
+     },
+     {
+      "label": "Depth-first search",
+      "name": "Depth-first search",
+      "href": "../concepts/pretraga-u-dubinu.html"
+     },
+     {
+      "label": "Edit distance",
+      "name": "Edit distance",
+      "href": "../concepts/rastojanje-izmene.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Binary representation",
+      "name": "Binary representation",
+      "href": "../concepts/binarni-zapis.html"
+     },
+     {
+      "label": "Dummy head node",
+      "name": "Dummy head node",
+      "href": "../concepts/cuvar-na-pocetku-liste.html"
+     },
+     {
+      "label": "Dijkstra's algorithm",
+      "name": "Dijkstra's algorithm",
+      "href": "../concepts/dajkstrin-algoritam.html"
+     },
+     {
+      "label": "Interval DP",
+      "name": "Interval DP",
+      "href": "../concepts/dp-po-intervalima.html"
+     },
+     {
+      "label": "Gosper's hack",
+      "name": "Gosper's hack",
+      "href": "../concepts/gosperov-postupak.html"
+     },
+     {
+      "label": "Dutch national flag",
+      "name": "Dutch national flag",
+      "href": "../concepts/holandska-zastava.html"
+     },
+     {
+      "label": "Rolling array",
+      "name": "Rolling array",
+      "href": "../concepts/jedan-red-tabele.html"
+     },
+     {
+      "label": "Myers' bit-parallel algorithm",
+      "name": "Myers' bit-parallel algorithm",
+      "href": "../concepts/majersov-postupak.html"
+     },
+     {
+      "label": "Morris traversal",
+      "name": "Morris traversal",
+      "href": "../concepts/morisov-obilazak.html"
+     },
+     {
+      "label": "Nearest smaller element",
+      "name": "Nearest smaller element",
+      "href": "../concepts/najblizi-manji.html"
+     },
+     {
+      "label": "Newton's method",
+      "name": "Newton's method",
+      "href": "../concepts/njutnova-metoda.html"
+     },
+     {
+      "label": "Tree traversal",
+      "name": "Tree traversal",
+      "href": "../concepts/obilazak-stabla.html"
+     },
+     {
+      "label": "First row and column as markers",
+      "name": "First row and column as markers",
+      "href": "../concepts/oznake-u-prvom-redu-i-koloni.html"
+     },
+     {
+      "label": "Depth-first search",
+      "name": "Depth-first search",
+      "href": "../concepts/pretraga-u-dubinu.html"
+     },
+     {
+      "label": "Recursive descent parsing",
+      "name": "Recursive descent parsing",
+      "href": "../concepts/rastavljanje-po-gramatici.html"
+     },
+     {
+      "label": "Block-wise addition",
+      "name": "Block-wise addition",
+      "href": "../concepts/sabiranje-po-blokovima.html"
+     },
+     {
+      "label": "Stable partition",
+      "name": "Stable partition",
+      "href": "../concepts/stabilna-podela.html"
+     },
+     {
+      "label": "Staircase search",
+      "name": "Staircase search",
+      "href": "../concepts/stepenicasta-pretraga.html"
+     },
+     {
+      "label": "Matrix exponentiation",
+      "name": "Matrix exponentiation",
+      "href": "../concepts/stepenovanje-matrice.html"
+     },
+     {
+      "label": "Inclusion-exclusion",
+      "name": "Inclusion-exclusion",
+      "href": "../concepts/ukljucivanje-i-iskljucivanje.html"
+     },
+     {
+      "label": "Structural sharing",
+      "name": "Structural sharing",
+      "href": "../concepts/zajednicki-delovi.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Binary representation",
+      "name": "Binary representation",
+      "href": "../concepts/binarni-zapis.html"
+     },
+     {
+      "label": "Binary tree",
+      "name": "Binary tree",
+      "href": "../concepts/binarno-stablo.html"
+     },
+     {
+      "label": "Binary search tree",
+      "name": "Binary search tree",
+      "href": "../concepts/binarno-stablo-pretrage.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "borrow and borrow_mut",
+      "name": "borrow and borrow_mut",
+      "href": "../concepts/borrow-i-borrow-mut.html"
+     },
+     {
+      "label": "chain",
+      "name": "chain",
+      "href": "../concepts/chain.html"
+     },
+     {
+      "label": "copy_from_slice",
+      "name": "copy_from_slice",
+      "href": "../concepts/copy-from-slice.html"
+     },
+     {
+      "label": "copy_within",
+      "name": "copy_within",
+      "href": "../concepts/copy-within.html"
+     },
+     {
+      "label": "fill",
+      "name": "fill",
+      "href": "../concepts/fill.html"
+     },
+     {
+      "label": "from_be_bytes and to_be_bytes",
+      "name": "from_be_bytes and to_be_bytes",
+      "href": "../concepts/from-be-bytes-i-to-be-bytes.html"
+     },
+     {
+      "label": "get",
+      "name": "get",
+      "href": "../concepts/get.html"
+     },
+     {
+      "label": "impl Fn",
+      "name": "impl Fn",
+      "href": "../concepts/impl-fn.html"
+     },
+     {
+      "label": "is_some_and and is_none_or",
+      "name": "is_some_and and is_none_or",
+      "href": "../concepts/is-some-and-i-is-none-or.html"
+     },
+     {
+      "label": "join and concat",
+      "name": "join and concat",
+      "href": "../concepts/join-i-concat.html"
+     },
+     {
+      "label": "leading_zeros and ilog2",
+      "name": "leading_zeros and ilog2",
+      "href": "../concepts/leading-zeros-i-ilog2.html"
+     },
+     {
+      "label": "matches!",
+      "name": "matches!",
+      "href": "../concepts/matches.html"
+     },
+     {
+      "label": "mem::replace",
+      "name": "mem::replace",
+      "href": "../concepts/mem-replace.html"
+     },
+     {
+      "label": "mem::take",
+      "name": "mem::take",
+      "href": "../concepts/mem-take.html"
+     },
+     {
+      "label": "Option::replace",
+      "name": "Option::replace",
+      "href": "../concepts/option-replace.html"
+     },
+     {
+      "label": "overflowing_add",
+      "name": "overflowing_add",
+      "href": "../concepts/overflowing-add.html"
+     },
+     {
+      "label": "partition",
+      "name": "partition",
+      "href": "../concepts/partition.html"
+     },
+     {
+      "label": "position",
+      "name": "position",
+      "href": "../concepts/position.html"
+     },
+     {
+      "label": "Rc and RefCell",
+      "name": "Rc and RefCell",
+      "href": "../concepts/rc-i-refcell.html"
+     },
+     {
+      "label": "rotate_left and rotate_right",
+      "name": "rotate_left and rotate_right",
+      "href": "../concepts/rotate-left-i-rotate-right.html"
+     },
+     {
+      "label": "split_at",
+      "name": "split_at",
+      "href": "../concepts/split-at.html"
+     },
+     {
+      "label": "split_once",
+      "name": "split_once",
+      "href": "../concepts/split-once.html"
+     },
+     {
+      "label": "String::from_utf8",
+      "name": "String::from_utf8",
+      "href": "../concepts/from-utf8.html"
+     },
+     {
+      "label": "take_if",
+      "name": "take_if",
+      "href": "../concepts/take-if.html"
+     },
+     {
+      "label": "Vec::drain",
+      "name": "Vec::drain",
+      "href": "../concepts/drain.html"
+     },
+     {
+      "label": "wrapping_add",
+      "name": "wrapping_add",
+      "href": "../concepts/wrapping-add.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 20:07",
+   "done": "2026-12-13 21:38",
+   "title": "Zadaci 101–110",
+   "summary": "Uz njih i kartica o stablima.",
+   "session": "625f994e",
+   "links": {
+    "problems": [
+     {
+      "label": "101",
+      "name": "101. Symmetric Tree",
+      "href": "../problems/leetcode_0101_symmetric_tree/index.html"
+     },
+     {
+      "label": "102",
+      "name": "102. Binary Tree Level Order Traversal",
+      "href": "../problems/leetcode_0102_level_order/index.html"
+     },
+     {
+      "label": "103",
+      "name": "103. Binary Tree Zigzag Level Order Traversal",
+      "href": "../problems/leetcode_0103_zigzag_level_order/index.html"
+     },
+     {
+      "label": "104",
+      "name": "104. Maximum Depth of Binary Tree",
+      "href": "../problems/leetcode_0104_max_depth/index.html"
+     },
+     {
+      "label": "105",
+      "name": "105. Construct Binary Tree from Preorder and Inorder Traversal",
+      "href": "../problems/leetcode_0105_tree_from_preorder_inorder/index.html"
+     },
+     {
+      "label": "106",
+      "name": "106. Construct Binary Tree from Inorder and Postorder Traversal",
+      "href": "../problems/leetcode_0106_tree_from_inorder_postorder/index.html"
+     },
+     {
+      "label": "107",
+      "name": "107. Binary Tree Level Order Traversal II",
+      "href": "../problems/leetcode_0107_level_order_bottom/index.html"
+     },
+     {
+      "label": "108",
+      "name": "108. Convert Sorted Array to Binary Search Tree",
+      "href": "../problems/leetcode_0108_sorted_array_to_bst/index.html"
+     },
+     {
+      "label": "109",
+      "name": "109. Convert Sorted List to Binary Search Tree",
+      "href": "../problems/leetcode_0109_sorted_list_to_bst/index.html"
+     },
+     {
+      "label": "110",
+      "name": "110. Balanced Binary Tree",
+      "href": "../problems/leetcode_0110_balanced_tree/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Level-order traversal",
+      "name": "Level-order traversal",
+      "href": "../concepts/obilazak-po-nivoima.html"
+     },
+     {
+      "label": "Bottom-up tree recursion",
+      "name": "Bottom-up tree recursion",
+      "href": "../concepts/od-dece-ka-roditelju.html"
+     },
+     {
+      "label": "Tree rotation",
+      "name": "Tree rotation",
+      "href": "../concepts/rotacija-stabla.html"
+     },
+     {
+      "label": "Tree from traversals",
+      "name": "Tree from traversals",
+      "href": "../concepts/stablo-iz-obilazaka.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Balanced tree",
+      "name": "Balanced tree",
+      "href": "../concepts/uravnotezeno-stablo.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Balanced tree",
+      "name": "Balanced tree",
+      "href": "../concepts/uravnotezeno-stablo.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-13 22:03",
+   "done": "2026-12-13 23:18",
+   "title": "Zadaci 111–120",
+   "summary": "Uz njih i kartica o najjeftinijem putu.",
+   "session": "625f994e",
+   "links": {
+    "problems": [
+     {
+      "label": "111",
+      "name": "111. Minimum Depth of Binary Tree",
+      "href": "../problems/leetcode_0111_min_depth/index.html"
+     },
+     {
+      "label": "112",
+      "name": "112. Path Sum",
+      "href": "../problems/leetcode_0112_path_sum/index.html"
+     },
+     {
+      "label": "113",
+      "name": "113. Path Sum II",
+      "href": "../problems/leetcode_0113_path_sum_2/index.html"
+     },
+     {
+      "label": "114",
+      "name": "114. Flatten Binary Tree to Linked List",
+      "href": "../problems/leetcode_0114_flatten_tree/index.html"
+     },
+     {
+      "label": "115",
+      "name": "115. Distinct Subsequences",
+      "href": "../problems/leetcode_0115_distinct_subsequences/index.html"
+     },
+     {
+      "label": "116",
+      "name": "116. Populating Next Right Pointers in Each Node",
+      "href": "../problems/leetcode_0116_next_right_pointers/index.html"
+     },
+     {
+      "label": "117",
+      "name": "117. Populating Next Right Pointers in Each Node II",
+      "href": "../problems/leetcode_0117_next_right_pointers_2/index.html"
+     },
+     {
+      "label": "118",
+      "name": "118. Pascal's Triangle",
+      "href": "../problems/leetcode_0118_pascals_triangle/index.html"
+     },
+     {
+      "label": "119",
+      "name": "119. Pascal's Triangle II",
+      "href": "../problems/leetcode_0119_pascals_triangle_2/index.html"
+     },
+     {
+      "label": "120",
+      "name": "120. Triangle",
+      "href": "../problems/leetcode_0120_triangle/index.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Subarray",
+      "name": "Subarray",
+      "href": "../concepts/podniz.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Root-to-leaf path",
+      "name": "Root-to-leaf path",
+      "href": "../concepts/put-od-korena-do-lista.html"
+     },
+     {
+      "label": "Next pointers on a level",
+      "name": "Next pointers on a level",
+      "href": "../concepts/veza-ka-susedu.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-17 16:28",
+   "done": "2026-12-17 17:46",
+   "title": "Zadaci 121–130",
+   "summary": "Uz njih četiri kartice: najduži deo, najmanje koraka, najveći rast i povezane oblasti.",
+   "session": "643cbd38",
+   "links": {
+    "problems": [
+     {
+      "label": "121",
+      "name": "121. Best Time to Buy and Sell Stock",
+      "href": "../problems/leetcode_0121_best_time_stock/index.html"
+     },
+     {
+      "label": "122",
+      "name": "122. Best Time to Buy and Sell Stock II",
+      "href": "../problems/leetcode_0122_best_time_stock_2/index.html"
+     },
+     {
+      "label": "123",
+      "name": "123. Best Time to Buy and Sell Stock III",
+      "href": "../problems/leetcode_0123_best_time_stock_3/index.html"
+     },
+     {
+      "label": "124",
+      "name": "124. Binary Tree Maximum Path Sum",
+      "href": "../problems/leetcode_0124_max_path_sum/index.html"
+     },
+     {
+      "label": "125",
+      "name": "125. Valid Palindrome",
+      "href": "../problems/leetcode_0125_valid_palindrome/index.html"
+     },
+     {
+      "label": "126",
+      "name": "126. Word Ladder II",
+      "href": "../problems/leetcode_0126_word_ladder_2/index.html"
+     },
+     {
+      "label": "127",
+      "name": "127. Word Ladder",
+      "href": "../problems/leetcode_0127_word_ladder/index.html"
+     },
+     {
+      "label": "128",
+      "name": "128. Longest Consecutive Sequence",
+      "href": "../problems/leetcode_0128_longest_consecutive/index.html"
+     },
+     {
+      "label": "129",
+      "name": "129. Sum Root to Leaf Numbers",
+      "href": "../problems/leetcode_0129_sum_root_to_leaf/index.html"
+     },
+     {
+      "label": "130",
+      "name": "130. Surrounded Regions",
+      "href": "../problems/leetcode_0130_surrounded_regions/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Union-Find",
+      "name": "Union-Find",
+      "href": "../concepts/disjunktni-skupovi.html"
+     },
+     {
+      "label": "State machine DP",
+      "name": "State machine DP",
+      "href": "../concepts/dp-sa-stanjima.html"
+     },
+     {
+      "label": "Bidirectional BFS",
+      "name": "Bidirectional BFS",
+      "href": "../concepts/dvosmerna-pretraga-u-sirinu.html"
+     },
+     {
+      "label": "Iterative deepening",
+      "name": "Iterative deepening",
+      "href": "../concepts/iterativno-produbljivanje.html"
+     },
+     {
+      "label": "Pattern buckets",
+      "name": "Pattern buckets",
+      "href": "../concepts/kante-po-obrascu.html"
+     },
+     {
+      "label": "Flood fill",
+      "name": "Flood fill",
+      "href": "../concepts/popunjavanje-oblasti.html"
+     },
+     {
+      "label": "Radix sort",
+      "name": "Radix sort",
+      "href": "../concepts/radiks-sortiranje.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Union-Find",
+      "name": "Union-Find",
+      "href": "../concepts/disjunktni-skupovi.html"
+     },
+     {
+      "label": "Graph",
+      "name": "Graph",
+      "href": "../concepts/graf.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Graph",
+      "name": "Graph",
+      "href": "../concepts/graf.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "Hasher and BuildHasherDefault",
+      "name": "Hasher and BuildHasherDefault",
+      "href": "../concepts/hasher-i-buildhasherdefault.html"
+     },
+     {
+      "label": "is_ascii_alphanumeric",
+      "name": "is_ascii_alphanumeric",
+      "href": "../concepts/is-ascii-alphanumeric.html"
+     },
+     {
+      "label": "to_ascii_lowercase and eq_ignore_ascii_case",
+      "name": "to_ascii_lowercase and eq_ignore_ascii_case",
+      "href": "../concepts/to-ascii-lowercase-i-eq-ignore-ascii-case.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-17 18:01",
+   "done": "2026-12-17 19:09",
+   "title": "Zadaci 131–140",
+   "summary": "Uz njih tri kartice: kopija sa vezama, najniže stanje i rastavljanje na reči.",
+   "session": "643cbd38",
+   "links": {
+    "problems": [
+     {
+      "label": "131",
+      "name": "131. Palindrome Partitioning",
+      "href": "../problems/leetcode_0131_palindrome_partitioning/index.html"
+     },
+     {
+      "label": "132",
+      "name": "132. Palindrome Partitioning II",
+      "href": "../problems/leetcode_0132_palindrome_partitioning_2/index.html"
+     },
+     {
+      "label": "133",
+      "name": "133. Clone Graph",
+      "href": "../problems/leetcode_0133_clone_graph/index.html"
+     },
+     {
+      "label": "134",
+      "name": "134. Gas Station",
+      "href": "../problems/leetcode_0134_gas_station/index.html"
+     },
+     {
+      "label": "135",
+      "name": "135. Candy",
+      "href": "../problems/leetcode_0135_candy/index.html"
+     },
+     {
+      "label": "136",
+      "name": "136. Single Number",
+      "href": "../problems/leetcode_0136_single_number/index.html"
+     },
+     {
+      "label": "137",
+      "name": "137. Single Number II",
+      "href": "../problems/leetcode_0137_single_number_2/index.html"
+     },
+     {
+      "label": "138",
+      "name": "138. Copy List with Random Pointer",
+      "href": "../problems/leetcode_0138_copy_random_list/index.html"
+     },
+     {
+      "label": "139",
+      "name": "139. Word Break",
+      "href": "../problems/leetcode_0139_word_break/index.html"
+     },
+     {
+      "label": "140",
+      "name": "140. Word Break II",
+      "href": "../problems/leetcode_0140_word_break_2/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Counting bits by position",
+      "name": "Counting bits by position",
+      "href": "../concepts/brojanje-bitova-po-mestu.html"
+     },
+     {
+      "label": "DP over prefixes",
+      "name": "DP over prefixes",
+      "href": "../concepts/dp-nad-prefiksima.html"
+     },
+     {
+      "label": "Forward and backward passes",
+      "name": "Forward and backward passes",
+      "href": "../concepts/dva-prolaza-u-suprotnim-smerovima.html"
+     },
+     {
+      "label": "Old-to-new map",
+      "name": "Old-to-new map",
+      "href": "../concepts/mapa-starih-na-nove.html"
+     },
+     {
+      "label": "Interleaved copies",
+      "name": "Interleaved copies",
+      "href": "../concepts/preplitanje-kopija.html"
+     },
+     {
+      "label": "XOR",
+      "name": "XOR",
+      "href": "../concepts/xor.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "Loop labels",
+      "name": "Loop labels",
+      "href": "../concepts/oznaka-petlje.html"
+     },
+     {
+      "label": "Weak",
+      "name": "Weak",
+      "href": "../concepts/weak.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-17 18:39",
+   "done": "2026-12-17 20:12",
+   "title": "Zadaci 141–150",
+   "summary": "Uz njih dve kartice: krug u lancu i LRU keš.",
+   "session": "643cbd38",
+   "links": {
+    "problems": [
+     {
+      "label": "141",
+      "name": "141. Linked List Cycle",
+      "href": "../problems/leetcode_0141_linked_list_cycle/index.html"
+     },
+     {
+      "label": "142",
+      "name": "142. Linked List Cycle II",
+      "href": "../problems/leetcode_0142_linked_list_cycle_2/index.html"
+     },
+     {
+      "label": "143",
+      "name": "143. Reorder List",
+      "href": "../problems/leetcode_0143_reorder_list/index.html"
+     },
+     {
+      "label": "144",
+      "name": "144. Binary Tree Preorder Traversal",
+      "href": "../problems/leetcode_0144_preorder_traversal/index.html"
+     },
+     {
+      "label": "145",
+      "name": "145. Binary Tree Postorder Traversal",
+      "href": "../problems/leetcode_0145_postorder_traversal/index.html"
+     },
+     {
+      "label": "146",
+      "name": "146. LRU Cache",
+      "href": "../problems/leetcode_0146_lru_cache/index.html"
+     },
+     {
+      "label": "147",
+      "name": "147. Insertion Sort List",
+      "href": "../problems/leetcode_0147_insertion_sort_list/index.html"
+     },
+     {
+      "label": "148",
+      "name": "148. Sort List",
+      "href": "../problems/leetcode_0148_sort_list/index.html"
+     },
+     {
+      "label": "149",
+      "name": "149. Max Points on a Line",
+      "href": "../problems/leetcode_0149_max_points_on_line/index.html"
+     },
+     {
+      "label": "150",
+      "name": "150. Evaluate Reverse Polish Notation",
+      "href": "../problems/leetcode_0150_evaluate_rpn/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "impl and methods",
+      "name": "impl and methods",
+      "href": "../concepts/impl-i-metode.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Lazy deletion",
+      "name": "Lazy deletion",
+      "href": "../concepts/lenjo-brisanje.html"
+     },
+     {
+      "label": "Greatest common divisor",
+      "name": "Greatest common divisor",
+      "href": "../concepts/najveci-zajednicki-delilac.html"
+     },
+     {
+      "label": "Merge sort",
+      "name": "Merge sort",
+      "href": "../concepts/sortiranje-spajanjem.html"
+     },
+     {
+      "label": "Insertion sort",
+      "name": "Insertion sort",
+      "href": "../concepts/sortiranje-umetanjem.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "LRU cache",
+      "name": "LRU cache",
+      "href": "../concepts/lru-kes.html"
+     },
+     {
+      "label": "Reverse Polish notation",
+      "name": "Reverse Polish notation",
+      "href": "../concepts/obrnuta-poljska-notacija.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "LRU cache",
+      "name": "LRU cache",
+      "href": "../concepts/lru-kes.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-17 19:43",
+   "done": "2026-12-17 21:07",
+   "title": "Zadaci 151–160",
+   "summary": "Uz njih kartica o čitanju u delovima.",
+   "session": "643cbd38",
+   "links": {
+    "problems": [
+     {
+      "label": "151",
+      "name": "151. Reverse Words in a String",
+      "href": "../problems/leetcode_0151_reverse_words/index.html"
+     },
+     {
+      "label": "152",
+      "name": "152. Maximum Product Subarray",
+      "href": "../problems/leetcode_0152_max_product_subarray/index.html"
+     },
+     {
+      "label": "153",
+      "name": "153. Find Minimum in Rotated Sorted Array",
+      "href": "../problems/leetcode_0153_find_min_rotated/index.html"
+     },
+     {
+      "label": "154",
+      "name": "154. Find Minimum in Rotated Sorted Array II",
+      "href": "../problems/leetcode_0154_find_min_rotated_2/index.html"
+     },
+     {
+      "label": "155",
+      "name": "155. Min Stack",
+      "href": "../problems/leetcode_0155_min_stack/index.html"
+     },
+     {
+      "label": "156",
+      "name": "156. Binary Tree Upside Down",
+      "href": "../problems/leetcode_0156_upside_down_tree/index.html"
+     },
+     {
+      "label": "157",
+      "name": "157. Read N Characters Given Read4",
+      "href": "../problems/leetcode_0157_read_n_chars_read4/index.html"
+     },
+     {
+      "label": "158",
+      "name": "158. Read N Characters Given read4 II - Call Multiple Times",
+      "href": "../problems/leetcode_0158_read_n_chars_read4_2/index.html"
+     },
+     {
+      "label": "159",
+      "name": "159. Longest Substring with At Most Two Distinct Characters",
+      "href": "../problems/leetcode_0159_longest_two_distinct/index.html"
+     },
+     {
+      "label": "160",
+      "name": "160. Intersection of Two Linked Lists",
+      "href": "../problems/leetcode_0160_intersection_lists/index.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Chunked reading",
+      "name": "Chunked reading",
+      "href": "../concepts/citanje-u-delovima.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "Default",
+      "name": "Default",
+      "href": "../concepts/default.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Length alignment",
+      "name": "Length alignment",
+      "href": "../concepts/izjednacavanje-duzina.html"
+     },
+     {
+      "label": "Difference from minimum",
+      "name": "Difference from minimum",
+      "href": "../concepts/razlika-od-minimuma.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-17 23:51",
+   "done": "2026-12-18 19:08",
+   "title": "Zadaci 161–170",
+   "summary": "Uz njih kartica o poređenju verzija. Računar se zaglavio, pa su provere završene sledeće večeri.",
+   "session": "d46c82df",
+   "links": {
+    "problems": [
+     {
+      "label": "161",
+      "name": "161. One Edit Distance",
+      "href": "../problems/leetcode_0161_one_edit_distance/index.html"
+     },
+     {
+      "label": "162",
+      "name": "162. Find Peak Element",
+      "href": "../problems/leetcode_0162_find_peak_element/index.html"
+     },
+     {
+      "label": "163",
+      "name": "163. Missing Ranges",
+      "href": "../problems/leetcode_0163_missing_ranges/index.html"
+     },
+     {
+      "label": "164",
+      "name": "164. Maximum Gap",
+      "href": "../problems/leetcode_0164_maximum_gap/index.html"
+     },
+     {
+      "label": "165",
+      "name": "165. Compare Version Numbers",
+      "href": "../problems/leetcode_0165_compare_version/index.html"
+     },
+     {
+      "label": "166",
+      "name": "166. Fraction to Recurring Decimal",
+      "href": "../problems/leetcode_0166_fraction_to_decimal/index.html"
+     },
+     {
+      "label": "167",
+      "name": "167. Two Sum II - Input Array Is Sorted",
+      "href": "../problems/leetcode_0167_two_sum_sorted/index.html"
+     },
+     {
+      "label": "168",
+      "name": "168. Excel Sheet Column Title",
+      "href": "../problems/leetcode_0168_excel_column_title/index.html"
+     },
+     {
+      "label": "169",
+      "name": "169. Majority Element",
+      "href": "../problems/leetcode_0169_majority_element/index.html"
+     },
+     {
+      "label": "170",
+      "name": "170. Two Sum III - Data structure design",
+      "href": "../problems/leetcode_0170_two_sum_3/index.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Bijective numeration",
+      "name": "Bijective numeration",
+      "href": "../concepts/bijektivni-brojni-sistem.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Boyer-Moore voting",
+      "name": "Boyer-Moore voting",
+      "href": "../concepts/bojer-murovo-glasanje.html"
+     },
+     {
+      "label": "Long division",
+      "name": "Long division",
+      "href": "../concepts/deljenje-na-papiru.html"
+     },
+     {
+      "label": "Pigeonhole principle",
+      "name": "Pigeonhole principle",
+      "href": "../concepts/golubiji-princip.html"
+     },
+     {
+      "label": "Value buckets",
+      "name": "Value buckets",
+      "href": "../concepts/kante-po-vrednosti.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 18:18",
+   "done": "2026-12-19 19:01",
+   "title": "Algorithms od nule",
+   "summary": "Svih pet stranica napisano ponovo, sa merenjem.",
+   "session": "fe1a1e8a",
+   "links": {
+    "algorithms": [
+     {
+      "label": "Binary search",
+      "name": "Binary search",
+      "href": "../algorithms/binary_search/index.html"
+     },
+     {
+      "label": "Prefix sums",
+      "name": "Prefix sums",
+      "href": "../algorithms/prefix_sums/index.html"
+     },
+     {
+      "label": "Merge sort",
+      "name": "Merge sort",
+      "href": "../algorithms/merge_sort/index.html"
+     },
+     {
+      "label": "Breadth-first search",
+      "name": "Breadth-first search",
+      "href": "../algorithms/bfs/index.html"
+     },
+     {
+      "label": "Dijkstra's algorithm",
+      "name": "Dijkstra's algorithm",
+      "href": "../algorithms/dijkstra/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 20:31",
+   "done": "2026-12-19 21:27",
+   "title": "Patterns od nule",
+   "summary": "Svih 23 Gang of Four obrasca napisano ponovo.",
+   "session": "fe1a1e8a",
+   "links": {
+    "patterns": [
+     {
+      "label": "Abstract Factory",
+      "name": "Abstract Factory",
+      "href": "../patterns/abstract_factory/index.html"
+     },
+     {
+      "label": "Adapter",
+      "name": "Adapter",
+      "href": "../patterns/adapter/index.html"
+     },
+     {
+      "label": "Bridge",
+      "name": "Bridge",
+      "href": "../patterns/bridge/index.html"
+     },
+     {
+      "label": "Builder",
+      "name": "Builder",
+      "href": "../patterns/builder/index.html"
+     },
+     {
+      "label": "Chain of Responsibility",
+      "name": "Chain of Responsibility",
+      "href": "../patterns/chain_of_responsibility/index.html"
+     },
+     {
+      "label": "Command",
+      "name": "Command",
+      "href": "../patterns/command/index.html"
+     },
+     {
+      "label": "Composite",
+      "name": "Composite",
+      "href": "../patterns/composite/index.html"
+     },
+     {
+      "label": "Decorator",
+      "name": "Decorator",
+      "href": "../patterns/decorator/index.html"
+     },
+     {
+      "label": "Facade",
+      "name": "Facade",
+      "href": "../patterns/facade/index.html"
+     },
+     {
+      "label": "Factory Method",
+      "name": "Factory Method",
+      "href": "../patterns/factory_method/index.html"
+     },
+     {
+      "label": "Flyweight",
+      "name": "Flyweight",
+      "href": "../patterns/flyweight/index.html"
+     },
+     {
+      "label": "Interpreter",
+      "name": "Interpreter",
+      "href": "../patterns/interpreter/index.html"
+     },
+     {
+      "label": "Iterator",
+      "name": "Iterator",
+      "href": "../patterns/iterator/index.html"
+     },
+     {
+      "label": "Mediator",
+      "name": "Mediator",
+      "href": "../patterns/mediator/index.html"
+     },
+     {
+      "label": "Memento",
+      "name": "Memento",
+      "href": "../patterns/memento/index.html"
+     },
+     {
+      "label": "Observer",
+      "name": "Observer",
+      "href": "../patterns/observer/index.html"
+     },
+     {
+      "label": "Prototype",
+      "name": "Prototype",
+      "href": "../patterns/prototype/index.html"
+     },
+     {
+      "label": "Proxy",
+      "name": "Proxy",
+      "href": "../patterns/proxy/index.html"
+     },
+     {
+      "label": "Singleton",
+      "name": "Singleton",
+      "href": "../patterns/singleton/index.html"
+     },
+     {
+      "label": "State",
+      "name": "State",
+      "href": "../patterns/state/index.html"
+     },
+     {
+      "label": "Strategy",
+      "name": "Strategy",
+      "href": "../patterns/strategy/index.html"
+     },
+     {
+      "label": "Template Method",
+      "name": "Template Method",
+      "href": "../patterns/template_method/index.html"
+     },
+     {
+      "label": "Visitor",
+      "name": "Visitor",
+      "href": "../patterns/visitor/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 21:08",
+   "done": "2026-12-19 21:27",
+   "title": "Hexagonal od nule",
+   "summary": "Heksagonalna arhitektura napisana ponovo.",
+   "session": "fe1a1e8a",
+   "links": {
+    "architecture": [
+     {
+      "label": "Hexagonal architecture",
+      "name": "Hexagonal architecture",
+      "href": "../architecture/hexagonal/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 21:28",
+   "done": "2026-12-19 21:53",
+   "title": "Rust patterns od nule",
+   "summary": "Svih pet stranica napisano ponovo.",
+   "session": "fe1a1e8a",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Borrow instead of clone",
+      "name": "Borrow instead of clone",
+      "href": "../rust_patterns/borrow_not_clone/index.html"
+     },
+     {
+      "label": "Iterators instead of index loop",
+      "name": "Iterators instead of index loop",
+      "href": "../rust_patterns/iterators/index.html"
+     },
+     {
+      "label": "Exhaustive match instead of wildcard",
+      "name": "Exhaustive match instead of wildcard",
+      "href": "../rust_patterns/match_exhaustive/index.html"
+     },
+     {
+      "label": "Question mark instead of unwrap",
+      "name": "Question mark instead of unwrap",
+      "href": "../rust_patterns/question_mark/index.html"
+     },
+     {
+      "label": "Reserve String capacity",
+      "name": "Reserve String capacity",
+      "href": "../rust_patterns/string_capacity/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 21:53",
+   "done": "2026-12-19 22:15",
+   "title": "Architecture od nule, bez Hexagonal",
+   "summary": "Preostale četiri stranice napisane ponovo.",
+   "session": "fe1a1e8a",
+   "links": {
+    "architecture": [
+     {
+      "label": "Layered architecture",
+      "name": "Layered architecture",
+      "href": "../architecture/layered/index.html"
+     },
+     {
+      "label": "Anti-corruption layer",
+      "name": "Anti-corruption layer",
+      "href": "../architecture/anti_corruption/index.html"
+     },
+     {
+      "label": "Composition root",
+      "name": "Composition root",
+      "href": "../architecture/composition_root/index.html"
+     },
+     {
+      "label": "Events between modules",
+      "name": "Events between modules",
+      "href": "../architecture/events/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 22:28",
+   "done": "2026-12-19 23:26",
+   "title": "Zadaci 171–180 od nule",
+   "summary": "Pet u Rustu i pet u SQL-u.",
+   "session": "fe1a1e8a",
+   "links": {
+    "problems": [
+     {
+      "label": "171",
+      "name": "171. Excel Sheet Column Number",
+      "href": "../problems/leetcode_0171_excel_sheet_column_number/index.html"
+     },
+     {
+      "label": "172",
+      "name": "172. Factorial Trailing Zeroes",
+      "href": "../problems/leetcode_0172_factorial_trailing_zeroes/index.html"
+     },
+     {
+      "label": "173",
+      "name": "173. Binary Search Tree Iterator",
+      "href": "../problems/leetcode_0173_bst_iterator/index.html"
+     },
+     {
+      "label": "174",
+      "name": "174. Dungeon Game",
+      "href": "../problems/leetcode_0174_dungeon_game/index.html"
+     },
+     {
+      "label": "175",
+      "name": "175. Combine Two Tables",
+      "href": "../problems/leetcode_0175_combine_two_tables/index.html"
+     },
+     {
+      "label": "176",
+      "name": "176. Second Highest Salary",
+      "href": "../problems/leetcode_0176_second_highest_salary/index.html"
+     },
+     {
+      "label": "177",
+      "name": "177. Nth Highest Salary",
+      "href": "../problems/leetcode_0177_nth_highest_salary/index.html"
+     },
+     {
+      "label": "178",
+      "name": "178. Rank Scores",
+      "href": "../problems/leetcode_0178_rank_scores/index.html"
+     },
+     {
+      "label": "179",
+      "name": "179. Largest Number",
+      "href": "../problems/leetcode_0179_largest_number/index.html"
+     },
+     {
+      "label": "180",
+      "name": "180. Consecutive Numbers",
+      "href": "../problems/leetcode_0180_consecutive_numbers/index.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Databases",
+      "name": "Databases",
+      "href": "../concepts/baze-podataka.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Backward DP",
+      "name": "Backward DP",
+      "href": "../concepts/dp-unazad.html"
+     },
+     {
+      "label": "GROUP BY and aggregates",
+      "name": "GROUP BY and aggregates",
+      "href": "../concepts/group-by-i-agregati.html"
+     },
+     {
+      "label": "Legendre's formula",
+      "name": "Legendre's formula",
+      "href": "../concepts/legendrova-formula.html"
+     },
+     {
+      "label": "NULL in SQL",
+      "name": "NULL in SQL",
+      "href": "../concepts/null-u-sql.html"
+     },
+     {
+      "label": "Pareto front",
+      "name": "Pareto front",
+      "href": "../concepts/pareto-front.html"
+     },
+     {
+      "label": "Subquery",
+      "name": "Subquery",
+      "href": "../concepts/podupit.html"
+     },
+     {
+      "label": "Window function",
+      "name": "Window function",
+      "href": "../concepts/prozorska-funkcija.html"
+     },
+     {
+      "label": "Ranking",
+      "name": "Ranking",
+      "href": "../concepts/rangiranje.html"
+     },
+     {
+      "label": "Self join",
+      "name": "Self join",
+      "href": "../concepts/samospajanje.html"
+     },
+     {
+      "label": "Tree successor",
+      "name": "Tree successor",
+      "href": "../concepts/sledbenik-u-stablu.html"
+     },
+     {
+      "label": "Sorting by concatenation",
+      "name": "Sorting by concatenation",
+      "href": "../concepts/sortiranje-po-spoju.html"
+     },
+     {
+      "label": "Table join",
+      "name": "Table join",
+      "href": "../concepts/spajanje-tabela.html"
+     },
+     {
+      "label": "Adjacent rows",
+      "name": "Adjacent rows",
+      "href": "../concepts/susedni-redovi.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "Drop",
+      "name": "Drop",
+      "href": "../concepts/drop.html"
+     },
+     {
+      "label": "impl Iterator",
+      "name": "impl Iterator",
+      "href": "../concepts/impl-iterator.html"
+     },
+     {
+      "label": "sort_by",
+      "name": "sort_by",
+      "href": "../concepts/sort-by.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Relational table",
+      "name": "Relational table",
+      "href": "../concepts/relaciona-tabela.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 23:27",
+   "done": "2026-12-20 00:18",
+   "title": "Zadaci 181–190 od nule",
+   "summary": "Uz njih kartica „Prvih k po grupi“.",
+   "session": "fe1a1e8a",
+   "links": {
+    "problems": [
+     {
+      "label": "181",
+      "name": "181. Employees Earning More Than Their Managers",
+      "href": "../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html"
+     },
+     {
+      "label": "182",
+      "name": "182. Duplicate Emails",
+      "href": "../problems/leetcode_0182_duplicate_emails/index.html"
+     },
+     {
+      "label": "183",
+      "name": "183. Customers Who Never Order",
+      "href": "../problems/leetcode_0183_customers_who_never_order/index.html"
+     },
+     {
+      "label": "184",
+      "name": "184. Department Highest Salary",
+      "href": "../problems/leetcode_0184_department_highest_salary/index.html"
+     },
+     {
+      "label": "185",
+      "name": "185. Department Top Three Salaries",
+      "href": "../problems/leetcode_0185_department_top_three_salaries/index.html"
+     },
+     {
+      "label": "186",
+      "name": "186. Reverse Words in a String II",
+      "href": "../problems/leetcode_0186_reverse_words_in_a_string_2/index.html"
+     },
+     {
+      "label": "187",
+      "name": "187. Repeated DNA Sequences",
+      "href": "../problems/leetcode_0187_repeated_dna_sequences/index.html"
+     },
+     {
+      "label": "188",
+      "name": "188. Best Time to Buy and Sell Stock IV",
+      "href": "../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html"
+     },
+     {
+      "label": "189",
+      "name": "189. Rotate Array",
+      "href": "../problems/leetcode_0189_rotate_array/index.html"
+     },
+     {
+      "label": "190",
+      "name": "190. Reverse Bits",
+      "href": "../problems/leetcode_0190_reverse_bits/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Lagrangian relaxation",
+      "name": "Lagrangian relaxation",
+      "href": "../concepts/kazna-umesto-ogranicenja.html"
+     },
+     {
+      "label": "Bit packing",
+      "name": "Bit packing",
+      "href": "../concepts/pakovanje-u-bite.html"
+     },
+     {
+      "label": "Auxiliary array",
+      "name": "Auxiliary array",
+      "href": "../concepts/pomocni-niz.html"
+     },
+     {
+      "label": "Swapping bit groups",
+      "name": "Swapping bit groups",
+      "href": "../concepts/zamena-grupa-bitova.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-19 23:30",
+   "done": "2026-12-20 01:20",
+   "title": "Zadaci 191–200 od nule",
+   "summary": "Rust, shell i SQL.",
+   "session": "fe1a1e8a",
+   "links": {
+    "problems": [
+     {
+      "label": "191",
+      "name": "191. Number of 1 Bits",
+      "href": "../problems/leetcode_0191_number_of_1_bits/index.html"
+     },
+     {
+      "label": "192",
+      "name": "192. Word Frequency",
+      "href": "../problems/leetcode_0192_word_frequency/index.html"
+     },
+     {
+      "label": "193",
+      "name": "193. Valid Phone Numbers",
+      "href": "../problems/leetcode_0193_valid_phone_numbers/index.html"
+     },
+     {
+      "label": "194",
+      "name": "194. Transpose File",
+      "href": "../problems/leetcode_0194_transpose_file/index.html"
+     },
+     {
+      "label": "195",
+      "name": "195. Tenth Line",
+      "href": "../problems/leetcode_0195_tenth_line/index.html"
+     },
+     {
+      "label": "196",
+      "name": "196. Delete Duplicate Emails",
+      "href": "../problems/leetcode_0196_delete_duplicate_emails/index.html"
+     },
+     {
+      "label": "197",
+      "name": "197. Rising Temperature",
+      "href": "../problems/leetcode_0197_rising_temperature/index.html"
+     },
+     {
+      "label": "198",
+      "name": "198. House Robber",
+      "href": "../problems/leetcode_0198_house_robber/index.html"
+     },
+     {
+      "label": "199",
+      "name": "199. Binary Tree Right Side View",
+      "href": "../problems/leetcode_0199_binary_tree_right_side_view/index.html"
+     },
+     {
+      "label": "200",
+      "name": "200. Number of Islands",
+      "href": "../problems/leetcode_0200_number_of_islands/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "awk",
+      "name": "awk",
+      "href": "../concepts/awk.html"
+     },
+     {
+      "label": "Clearing the lowest set bit",
+      "name": "Clearing the lowest set bit",
+      "href": "../concepts/brisanje-najnizeg-bita.html"
+     },
+     {
+      "label": "Deleting rows",
+      "name": "Deleting rows",
+      "href": "../concepts/brisanje-redova.html"
+     },
+     {
+      "label": "Pipeline",
+      "name": "Pipeline",
+      "href": "../concepts/cevovod.html"
+     },
+     {
+      "label": "Regular expressions",
+      "name": "Regular expressions",
+      "href": "../concepts/regularni-izrazi.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Shell scripting",
+      "name": "Shell scripting",
+      "href": "../concepts/shell-skripte.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 01:24",
+   "done": "2026-12-20 02:36",
+   "title": "Zadaci 201–210 od nule",
+   "summary": "Prerađene su i dve kartice.",
+   "session": "fe1a1e8a",
+   "links": {
+    "problems": [
+     {
+      "label": "201",
+      "name": "201. Bitwise AND of Numbers Range",
+      "href": "../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html"
+     },
+     {
+      "label": "202",
+      "name": "202. Happy Number",
+      "href": "../problems/leetcode_0202_happy_number/index.html"
+     },
+     {
+      "label": "203",
+      "name": "203. Remove Linked List Elements",
+      "href": "../problems/leetcode_0203_remove_linked_list_elements/index.html"
+     },
+     {
+      "label": "204",
+      "name": "204. Count Primes",
+      "href": "../problems/leetcode_0204_count_primes/index.html"
+     },
+     {
+      "label": "205",
+      "name": "205. Isomorphic Strings",
+      "href": "../problems/leetcode_0205_isomorphic_strings/index.html"
+     },
+     {
+      "label": "206",
+      "name": "206. Reverse Linked List",
+      "href": "../problems/leetcode_0206_reverse_linked_list/index.html"
+     },
+     {
+      "label": "207",
+      "name": "207. Course Schedule",
+      "href": "../problems/leetcode_0207_course_schedule/index.html"
+     },
+     {
+      "label": "208",
+      "name": "208. Implement Trie (Prefix Tree)",
+      "href": "../problems/leetcode_0208_implement_trie/index.html"
+     },
+     {
+      "label": "209",
+      "name": "209. Minimum Size Subarray Sum",
+      "href": "../problems/leetcode_0209_minimum_size_subarray_sum/index.html"
+     },
+     {
+      "label": "210",
+      "name": "210. Course Schedule II",
+      "href": "../problems/leetcode_0210_course_schedule_2/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "as_deref_mut",
+      "name": "as_deref_mut",
+      "href": "../concepts/as-deref-mut.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "BTreeSet",
+      "name": "BTreeSet",
+      "href": "../concepts/btreeset.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Three-color DFS",
+      "name": "Three-color DFS",
+      "href": "../concepts/dfs-sa-tri-boje.html"
+     },
+     {
+      "label": "Kahn's algorithm",
+      "name": "Kahn's algorithm",
+      "href": "../concepts/kanov-algoritam.html"
+     },
+     {
+      "label": "Repeated passes",
+      "name": "Repeated passes",
+      "href": "../concepts/ponavljanje-prolaza.html"
+     },
+     {
+      "label": "Sieve",
+      "name": "Sieve",
+      "href": "../concepts/sito.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Queue",
+      "name": "Queue",
+      "href": "../concepts/red.html"
+     },
+     {
+      "label": "Topological sort",
+      "name": "Topological sort",
+      "href": "../concepts/topolosko-sortiranje.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 01:34",
+   "done": "2026-12-20 05:14",
+   "title": "Zadaci 211–240 od nule",
+   "summary": "Trideset zadataka u tri bloka po deset.",
+   "session": "fe1a1e8a",
+   "links": {
+    "problems": [
+     {
+      "label": "211",
+      "name": "211. Design Add and Search Words Data Structure",
+      "href": "../problems/leetcode_0211_design_add_and_search_words/index.html"
+     },
+     {
+      "label": "212",
+      "name": "212. Word Search II",
+      "href": "../problems/leetcode_0212_word_search_2/index.html"
+     },
+     {
+      "label": "213",
+      "name": "213. House Robber II",
+      "href": "../problems/leetcode_0213_house_robber_2/index.html"
+     },
+     {
+      "label": "214",
+      "name": "214. Shortest Palindrome",
+      "href": "../problems/leetcode_0214_shortest_palindrome/index.html"
+     },
+     {
+      "label": "215",
+      "name": "215. Kth Largest Element in an Array",
+      "href": "../problems/leetcode_0215_kth_largest_element_in_an_array/index.html"
+     },
+     {
+      "label": "216",
+      "name": "216. Combination Sum III",
+      "href": "../problems/leetcode_0216_combination_sum_3/index.html"
+     },
+     {
+      "label": "217",
+      "name": "217. Contains Duplicate",
+      "href": "../problems/leetcode_0217_contains_duplicate/index.html"
+     },
+     {
+      "label": "218",
+      "name": "218. The Skyline Problem",
+      "href": "../problems/leetcode_0218_the_skyline_problem/index.html"
+     },
+     {
+      "label": "219",
+      "name": "219. Contains Duplicate II",
+      "href": "../problems/leetcode_0219_contains_duplicate_2/index.html"
+     },
+     {
+      "label": "220",
+      "name": "220. Contains Duplicate III",
+      "href": "../problems/leetcode_0220_contains_duplicate_3/index.html"
+     },
+     {
+      "label": "221",
+      "name": "221. Maximal Square",
+      "href": "../problems/leetcode_0221_maximal_square/index.html"
+     },
+     {
+      "label": "222",
+      "name": "222. Count Complete Tree Nodes",
+      "href": "../problems/leetcode_0222_count_complete_tree_nodes/index.html"
+     },
+     {
+      "label": "223",
+      "name": "223. Rectangle Area",
+      "href": "../problems/leetcode_0223_rectangle_area/index.html"
+     },
+     {
+      "label": "224",
+      "name": "224. Basic Calculator",
+      "href": "../problems/leetcode_0224_basic_calculator/index.html"
+     },
+     {
+      "label": "225",
+      "name": "225. Implement Stack using Queues",
+      "href": "../problems/leetcode_0225_implement_stack_using_queues/index.html"
+     },
+     {
+      "label": "226",
+      "name": "226. Invert Binary Tree",
+      "href": "../problems/leetcode_0226_invert_binary_tree/index.html"
+     },
+     {
+      "label": "227",
+      "name": "227. Basic Calculator II",
+      "href": "../problems/leetcode_0227_basic_calculator_2/index.html"
+     },
+     {
+      "label": "228",
+      "name": "228. Summary Ranges",
+      "href": "../problems/leetcode_0228_summary_ranges/index.html"
+     },
+     {
+      "label": "229",
+      "name": "229. Majority Element II",
+      "href": "../problems/leetcode_0229_majority_element_2/index.html"
+     },
+     {
+      "label": "230",
+      "name": "230. Kth Smallest Element in a BST",
+      "href": "../problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html"
+     },
+     {
+      "label": "231",
+      "name": "231. Power of Two",
+      "href": "../problems/leetcode_0231_power_of_two/index.html"
+     },
+     {
+      "label": "232",
+      "name": "232. Implement Queue using Stacks",
+      "href": "../problems/leetcode_0232_implement_queue_using_stacks/index.html"
+     },
+     {
+      "label": "233",
+      "name": "233. Number of Digit One",
+      "href": "../problems/leetcode_0233_number_of_digit_one/index.html"
+     },
+     {
+      "label": "234",
+      "name": "234. Palindrome Linked List",
+      "href": "../problems/leetcode_0234_palindrome_linked_list/index.html"
+     },
+     {
+      "label": "235",
+      "name": "235. Lowest Common Ancestor of a Binary Search Tree",
+      "href": "../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html"
+     },
+     {
+      "label": "236",
+      "name": "236. Lowest Common Ancestor of a Binary Tree",
+      "href": "../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html"
+     },
+     {
+      "label": "237",
+      "name": "237. Delete Node in a Linked List",
+      "href": "../problems/leetcode_0237_delete_node_in_a_linked_list/index.html"
+     },
+     {
+      "label": "238",
+      "name": "238. Product of Array Except Self",
+      "href": "../problems/leetcode_0238_product_of_array_except_self/index.html"
+     },
+     {
+      "label": "239",
+      "name": "239. Sliding Window Maximum",
+      "href": "../problems/leetcode_0239_sliding_window_maximum/index.html"
+     },
+     {
+      "label": "240",
+      "name": "240. Search a 2D Matrix II",
+      "href": "../problems/leetcode_0240_search_a_2d_matrix_2/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "div_euclid",
+      "name": "div_euclid",
+      "href": "../concepts/div-euclid.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Two stacks",
+      "name": "Two stacks",
+      "href": "../concepts/dva-steka.html"
+     },
+     {
+      "label": "Monotonic queue",
+      "name": "Monotonic queue",
+      "href": "../concepts/monotoni-red.html"
+     },
+     {
+      "label": "Shifting values",
+      "name": "Shifting values",
+      "href": "../concepts/pomeranje-vrednosti.html"
+     },
+     {
+      "label": "Complete binary tree",
+      "name": "Complete binary tree",
+      "href": "../concepts/potpuno-binarno-stablo.html"
+     },
+     {
+      "label": "Prefix products",
+      "name": "Prefix products",
+      "href": "../concepts/prefiksni-proizvodi.html"
+     },
+     {
+      "label": "Node skipping",
+      "name": "Node skipping",
+      "href": "../concepts/preskakanje-cvora.html"
+     },
+     {
+      "label": "Coordinate compression",
+      "name": "Coordinate compression",
+      "href": "../concepts/sazimanje-koordinata.html"
+     },
+     {
+      "label": "Stack using a queue",
+      "name": "Stack using a queue",
+      "href": "../concepts/stek-preko-reda.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 04:44",
+   "done": "2026-12-20 06:03",
+   "title": "Pet algoritama: sortiranje i grafovi",
+   "summary": "Svi izmereni u dva kruga.",
+   "session": "fe1a1e8a",
+   "links": {
+    "algorithms": [
+     {
+      "label": "Quicksort",
+      "name": "Quicksort",
+      "href": "../algorithms/quicksort/index.html"
+     },
+     {
+      "label": "Heapsort",
+      "name": "Heapsort",
+      "href": "../algorithms/heapsort/index.html"
+     },
+     {
+      "label": "Depth-first search",
+      "name": "Depth-first search",
+      "href": "../algorithms/dfs/index.html"
+     },
+     {
+      "label": "Bellman-Ford",
+      "name": "Bellman-Ford",
+      "href": "../algorithms/bellman_ford/index.html"
+     },
+     {
+      "label": "Kruskal's algorithm",
+      "name": "Kruskal's algorithm",
+      "href": "../algorithms/kruskal/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 05:30",
+   "done": "2026-12-20 06:38",
+   "title": "Pet algoritama: tekst, DP i uzorak",
+   "summary": "Svi izmereni u dva kruga.",
+   "session": "fe1a1e8a",
+   "links": {
+    "algorithms": [
+     {
+      "label": "Knuth-Morris-Pratt",
+      "name": "Knuth-Morris-Pratt",
+      "href": "../algorithms/kmp/index.html"
+     },
+     {
+      "label": "Edit distance",
+      "name": "Edit distance",
+      "href": "../algorithms/edit_distance/index.html"
+     },
+     {
+      "label": "Knapsack",
+      "name": "Knapsack",
+      "href": "../algorithms/knapsack/index.html"
+     },
+     {
+      "label": "Floyd-Warshall",
+      "name": "Floyd-Warshall",
+      "href": "../algorithms/floyd_warshall/index.html"
+     },
+     {
+      "label": "Reservoir sampling",
+      "name": "Reservoir sampling",
+      "href": "../algorithms/reservoir_sampling/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 05:31",
+   "done": "2026-12-20 07:02",
+   "title": "Pet novih Rust patterns",
+   "summary": "Greške koje tipovi i vlasništvo spreče. Uz to se sada proverava i kod očekivane greške kompajlera.",
+   "session": "fe1a1e8a",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Newtype instead of primitive",
+      "name": "Newtype instead of primitive",
+      "href": "../rust_patterns/newtype/index.html"
+     },
+     {
+      "label": "Parse, don't validate",
+      "name": "Parse, don't validate",
+      "href": "../rust_patterns/parse_dont_validate/index.html"
+     },
+     {
+      "label": "Typestate instead of runtime flags",
+      "name": "Typestate instead of runtime flags",
+      "href": "../rust_patterns/typestate/index.html"
+     },
+     {
+      "label": "RAII guard instead of manual cleanup",
+      "name": "RAII guard instead of manual cleanup",
+      "href": "../rust_patterns/raii_guard/index.html"
+     },
+     {
+      "label": "Arena indices instead of Rc<RefCell>",
+      "name": "Arena indices instead of Rc<RefCell>",
+      "href": "../rust_patterns/arena_indices/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 14:58",
+   "done": "2026-12-20 15:14",
+   "title": "Deset novih Rust patterns",
+   "summary": "Cow i izbor između enuma, dyn i generika su izmereni u dva kruga.",
+   "session": "d96c7335",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Cow instead of always cloning",
+      "name": "Cow instead of always cloning",
+      "href": "../rust_patterns/cow/index.html"
+     },
+     {
+      "label": "Take and replace instead of clone",
+      "name": "Take and replace instead of clone",
+      "href": "../rust_patterns/take_replace/index.html"
+     },
+     {
+      "label": "Split borrows instead of borrowing all of self",
+      "name": "Split borrows instead of borrowing all of self",
+      "href": "../rust_patterns/split_borrows/index.html"
+     },
+     {
+      "label": "Enum, dyn or generics for dispatch",
+      "name": "Enum, dyn or generics for dispatch",
+      "href": "../rust_patterns/dispatch/index.html"
+     },
+     {
+      "label": "Error enum instead of String errors",
+      "name": "Error enum instead of String errors",
+      "href": "../rust_patterns/error_enum/index.html"
+     },
+     {
+      "label": "Extension trait for foreign types",
+      "name": "Extension trait for foreign types",
+      "href": "../rust_patterns/extension_trait/index.html"
+     },
+     {
+      "label": "Sealed trait instead of open trait",
+      "name": "Sealed trait instead of open trait",
+      "href": "../rust_patterns/sealed_trait/index.html"
+     },
+     {
+      "label": "Interior mutability behind a shared reference",
+      "name": "Interior mutability behind a shared reference",
+      "href": "../rust_patterns/interior_mutability/index.html"
+     },
+     {
+      "label": "Channels instead of shared state",
+      "name": "Channels instead of shared state",
+      "href": "../rust_patterns/channels/index.html"
+     },
+     {
+      "label": "Composition instead of Deref inheritance",
+      "name": "Composition instead of Deref inheritance",
+      "href": "../rust_patterns/deref_polymorphism/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 15:20",
+   "done": "2026-12-20 15:36",
+   "title": "Stack i heap uživo",
+   "summary": "Nova celina Memory: 25 kratkih Rust programa red po red, od toga 8 koji se namerno ne prevode.",
+   "session": "d96c7335",
+   "links": {
+    "memory": [
+     {
+      "label": "Move, clone and copy",
+      "name": "Move, clone and copy",
+      "href": "../memory/moves/index.html"
+     },
+     {
+      "label": "Shared and exclusive borrows",
+      "name": "Shared and exclusive borrows",
+      "href": "../memory/borrowing/index.html"
+     },
+     {
+      "label": "Vec growth and reallocation",
+      "name": "Vec growth and reallocation",
+      "href": "../memory/vec_growth/index.html"
+     },
+     {
+      "label": "String, &str and bytes",
+      "name": "String, &str and bytes",
+      "href": "../memory/string_slices/index.html"
+     },
+     {
+      "label": "Box and linked nodes",
+      "name": "Box and linked nodes",
+      "href": "../memory/box_list/index.html"
+     },
+     {
+      "label": "Rc, cycles and Weak",
+      "name": "Rc, cycles and Weak",
+      "href": "../memory/rc_counts/index.html"
+     },
+     {
+      "label": "Drop order",
+      "name": "Drop order",
+      "href": "../memory/drop_order/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 15:22",
+   "done": "2026-12-20 16:07",
+   "title": "Data structures",
+   "summary": "Nova celina: pet struktura napravljenih od nule, sa animacijom i merenjem u dva kruga.",
+   "session": "d96c7335",
+   "links": {
+    "data_structures": [
+     {
+      "label": "Hash map",
+      "name": "Hash map",
+      "href": "../data_structures/hash_map/index.html"
+     },
+     {
+      "label": "Ring buffer",
+      "name": "Ring buffer",
+      "href": "../data_structures/ring_buffer/index.html"
+     },
+     {
+      "label": "Bloom filter",
+      "name": "Bloom filter",
+      "href": "../data_structures/bloom_filter/index.html"
+     },
+     {
+      "label": "Skip list",
+      "name": "Skip list",
+      "href": "../data_structures/skip_list/index.html"
+     },
+     {
+      "label": "B-tree",
+      "name": "B-tree",
+      "href": "../data_structures/b_tree/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 16:26",
+   "done": "2026-12-20 16:38",
+   "title": "Memory, pet novih stranica",
+   "summary": "Niz tekstova, petlja for, zatvorenja, niti i static; crtež ima i treći prostor i stack druge niti.",
+   "session": "d96c7335",
+   "links": {
+    "memory": [
+     {
+      "label": "Vec of Strings",
+      "name": "Vec of Strings",
+      "href": "../memory/vec_of_strings/index.html"
+     },
+     {
+      "label": "for loop: v, &v and &mut v",
+      "name": "for loop: v, &v and &mut v",
+      "href": "../memory/for_loop/index.html"
+     },
+     {
+      "label": "Closures",
+      "name": "Closures",
+      "href": "../memory/closures/index.html"
+     },
+     {
+      "label": "Threads and Arc",
+      "name": "Threads and Arc",
+      "href": "../memory/threads/index.html"
+     },
+     {
+      "label": "Static memory",
+      "name": "Static memory",
+      "href": "../memory/static_memory/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 16:52",
+   "done": "2026-12-20 17:15",
+   "title": "Pet novih struktura podataka",
+   "summary": "Gomila, Union-Find, LRU keš, trie i Fenwick, napravljeni od nule i izmereni u dva kruga.",
+   "session": "d96c7335",
+   "links": {
+    "data_structures": [
+     {
+      "label": "Binary heap",
+      "name": "Binary heap",
+      "href": "../data_structures/binary_heap/index.html"
+     },
+     {
+      "label": "Union-Find",
+      "name": "Union-Find",
+      "href": "../data_structures/union_find/index.html"
+     },
+     {
+      "label": "LRU cache",
+      "name": "LRU cache",
+      "href": "../data_structures/lru_cache/index.html"
+     },
+     {
+      "label": "Trie",
+      "name": "Trie",
+      "href": "../data_structures/trie/index.html"
+     },
+     {
+      "label": "Fenwick tree",
+      "name": "Fenwick tree",
+      "href": "../data_structures/fenwick_tree/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 17:14",
+   "done": "2026-12-20 17:23",
+   "title": "Memory: Lifetimes",
+   "summary": "Šest programa o oznaci 'a, i traka trajanja ispod crteža memorije.",
+   "session": "d96c7335",
+   "links": {
+    "memory": [
+     {
+      "label": "Lifetimes",
+      "name": "Lifetimes",
+      "href": "../memory/lifetimes/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 17:36",
+   "done": "2026-12-20 17:49",
+   "title": "Memory: Shared state between threads",
+   "summary": "Šta je svoje, a šta zajedničko kad radi više niti; ko drži bravu i ko čeka.",
+   "session": "d96c7335",
+   "links": {
+    "memory": [
+     {
+      "label": "Shared state between threads",
+      "name": "Shared state between threads",
+      "href": "../memory/shared_state/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 17:40",
+   "done": "2026-12-20 17:49",
+   "title": "Memory: Thread functions",
+   "summary": "Svaka funkcija iz std::thread u svom tabu, i tri kombinovana primera.",
+   "session": "d96c7335",
+   "links": {
+    "memory": [
+     {
+      "label": "Thread functions",
+      "name": "Thread functions",
+      "href": "../memory/thread_functions/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-20 18:41",
+   "done": "2026-12-20 18:55",
+   "title": "Memory: poslednjih pet primera",
+   "summary": "Recursion and stack overflow, RefCell at runtime, Box<dyn Trait>, Struct layout and padding, Option and enum size. Novi su traka bajtova i prikaz programa koji pada.",
+   "session": "c70b7488",
+   "links": {
+    "memory": [
+     {
+      "label": "Recursion and stack overflow",
+      "name": "Recursion and stack overflow",
+      "href": "../memory/recursion/index.html"
+     },
+     {
+      "label": "RefCell at runtime",
+      "name": "RefCell at runtime",
+      "href": "../memory/refcell_runtime/index.html"
+     },
+     {
+      "label": "Box<dyn Trait>",
+      "name": "Box<dyn Trait>",
+      "href": "../memory/trait_objects/index.html"
+     },
+     {
+      "label": "Struct layout and padding",
+      "name": "Struct layout and padding",
+      "href": "../memory/struct_layout/index.html"
+     },
+     {
+      "label": "Option and enum size",
+      "name": "Option and enum size",
+      "href": "../memory/enum_size/index.html"
+     }
+    ]
+   }
+  }
+ ]
+};

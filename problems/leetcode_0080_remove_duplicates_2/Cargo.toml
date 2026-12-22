@@ -1,0 +1,6 @@
+[package]
+name = "leetcode_0080_remove_duplicates_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+

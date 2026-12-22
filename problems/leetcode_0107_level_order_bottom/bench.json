@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 3, "insert_front": 219.2, "reverse_at_end": 218.7, "height_first": 194.1, "one_list": 303.6},
+    {"n": 10, "insert_front": 605.3, "reverse_at_end": 552.4, "height_first": 521.5, "one_list": 837.1},
+    {"n": 30, "insert_front": 1506.6, "reverse_at_end": 1291.9, "height_first": 1415.4, "one_list": 1553.8},
+    {"n": 100, "insert_front": 3754.4, "reverse_at_end": 2951.6, "height_first": 4448.3, "one_list": 3386.0},
+    {"n": 1000, "insert_front": 26834.8, "reverse_at_end": 17066.3, "height_first": 38485.9, "one_list": 19750.0},
+    {"n": 2000, "insert_front": 54055.2, "reverse_at_end": 33767.5, "height_first": 74114.3, "one_list": 38820.4}
+  ],
+  "full": [
+    {"n": 3, "insert_front": 228.3, "reverse_at_end": 188.1, "height_first": 155.6, "one_list": 256.8},
+    {"n": 10, "insert_front": 409.5, "reverse_at_end": 376.4, "height_first": 328.3, "one_list": 603.9},
+    {"n": 30, "insert_front": 967.7, "reverse_at_end": 853.1, "height_first": 905.3, "one_list": 1001.7},
+    {"n": 100, "insert_front": 2597.1, "reverse_at_end": 1852.8, "height_first": 2736.6, "one_list": 2057.0},
+    {"n": 1000, "insert_front": 19863.6, "reverse_at_end": 12021.3, "height_first": 20887.4, "one_list": 14578.7},
+    {"n": 2000, "insert_front": 38187.0, "reverse_at_end": 23432.8, "height_first": 41427.1, "one_list": 29086.3}
+  ],
+  "chain": [
+    {"n": 3, "insert_front": 224.9, "reverse_at_end": 228.6, "height_first": 205.0, "one_list": 306.2},
+    {"n": 10, "insert_front": 947.7, "reverse_at_end": 820.1, "height_first": 669.2, "one_list": 984.6},
+    {"n": 30, "insert_front": 2680.6, "reverse_at_end": 2260.7, "height_first": 2379.1, "one_list": 2272.1},
+    {"n": 100, "insert_front": 11492.1, "reverse_at_end": 7388.0, "height_first": 8479.2, "one_list": 8247.5},
+    {"n": 1000, "insert_front": 421621.3, "reverse_at_end": 59528.5, "height_first": 83740.0, "one_list": 74606.0},
+    {"n": 2000, "insert_front": 1750207.4, "reverse_at_end": 108404.9, "height_first": 169056.4, "one_list": 143578.8}
+  ]
+}

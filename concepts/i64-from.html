@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>i64::from</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">i64::from</h1><p>Pretvaranje manjeg celobrojnog tipa u i64 koje sigurno čuva vrednost, što prevodilac proverava.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/convert/trait.From.html" target="_blank" rel="noopener">From ↗</a><a href="https://doc.rust-lang.org/std/primitive.i64.html#impl-From%3Ci32%3E-for-i64" target="_blank" rel="noopener">impl From&lt;i32&gt; for i64 ↗</a><a href="https://doc.rust-lang.org/reference/expressions/operator-expr.html#numeric-cast" target="_blank" rel="noopener">Numeric cast (as) ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p>Rust nikad sam ne meša tipove brojeva. Da bi se <code>i32</code> sabrao sa <code>i64</code>, jedan mora izričito da se pretvori u drugi:</p>
+<pre><span class="t-kw">let</span> small: <span class="t-ty">i32</span> = <span class="t-num">5</span>;
+<span class="t-kw">let</span> big: <span class="t-ty">i64</span> = <span class="t-num">10</span>;
+<span class="t-kw">let</span> sum = small + big;</pre>
+<p><code>i64::from(x)</code> je pretvaranje koje <b>uvek uspeva i uvek čuva vrednost</b>. Postoji samo za tipove čija svaka vrednost staje u <code>i64</code>.</p>
+<pre><span class="t-kw">let</span> small: <span class="t-ty">i32</span> = <span class="t-num">5</span>;
+<span class="t-kw">let</span> big: <span class="t-ty">i64</span> = <span class="t-num">10</span>;
+assert_eq!(<span class="t-ty">i64</span>::from(small) + big, <span class="t-num">15</span>);
+assert_eq!(<span class="t-ty">i64</span>::from(-7_i32), -<span class="t-num">7</span>);</pre></div></section>
+<section><h3>Čemu služi u zadacima</h3><div><p>LeetCode skoro uvek daje brojeve kao <code>i32</code>, a njihov zbir ili proizvod ne mora da stane u isti tip. Najveća vrednost je 2.147.483.647. Pre računanja se zato brojevi prošire:</p>
+<pre><span class="t-kw">let</span> nums = [1_000_000_000_i32; <span class="t-num">4</span>];
+
+<span class="t-kw">let</span> sum: <span class="t-ty">i64</span> = nums.iter().map(|&amp;x| <span class="t-ty">i64</span>::from(x)).sum();
+assert_eq!(sum, <span class="t-num">4_000_000_000</span>);</pre>
+<p>Bez toga se u razvojnoj verziji program prekine, a u optimizovanoj se broj podrazumevano prelije bez upozorenja. Koliko to može da zavara pokazuje zadatak <a href="../problems/leetcode_0018_four_sum/index.html#zadatak">18. 4Sum</a>. Prelivena vrednost je baš ona koja se tamo traži:</p>
+<pre><span class="t-kw">let</span> x = 1_000_000_000_i32;
+<span class="t-kw">let</span> wrapped = x.wrapping_mul(<span class="t-num">4</span>);
+
+assert_eq!(wrapped, -<span class="t-num">294_967_296</span>);</pre></div></section>
+<section><h3>Proširi pre računanja</h3><div><p>Najčešća greška je pretvaranje gotovog rezultata. Zagrada odlučuje u kom tipu se računa:</p>
+<pre><span class="t-kw">let</span> (a, b) = (2_000_000_000_i32, 2_000_000_000_i32);
+
+<span class="t-com">// i64::from(a + b) bi prvo sabralo u i32, i tu bi već bilo kasno.</span>
+assert_eq!(a.checked_add(b), <span class="t-ty">None</span>);
+assert_eq!(<span class="t-ty">i64</span>::from(a) + <span class="t-ty">i64</span>::from(b), <span class="t-num">4_000_000_000</span>);</pre>
+<p>Dovoljno je da jedan učesnik bude proširen, ali tada i drugi mora da se pretvori, jer tipovi moraju da budu isti. Prevodilac na to podseti.</p></div></section>
+<section><h3>Razlika od <code>as</code></h3><div><p><code>x as i64</code> za <code>i32</code> daje isti rezultat. Razlika je u tome šta se dešava kad pretvaranje <b>nije</b> bezbedno:</p>
+<pre><span class="t-kw">let</span> big = 4_000_000_000_i64;
+
+<span class="t-com">// as se uvek prevodi, ali odbaci bitove koji ne staju.</span>
+assert_eq!(big <span class="t-kw">as</span> <span class="t-ty">i32</span>, -<span class="t-num">294_967_296</span>);
+assert_eq!(-1_i32 <span class="t-kw">as</span> <span class="t-ty">u32</span>, <span class="t-num">4_294_967_295</span>);</pre>
+<p><code>From</code> u takvom slučaju jednostavno ne postoji, pa se greška vidi pri prevođenju:</p>
+<pre><span class="t-kw">let</span> big = 4_000_000_000_i64;
+<span class="t-kw">let</span> small = <span class="t-ty">i32</span>::from(big);</pre>
+<div class="scroll"><table><thead><tr><th>Pretvaranje</th><th>Kad vrednost ne staje</th></tr></thead><tbody><tr><td><code>i64::from(x)</code></td><td>ne prevodi se, ako to uopšte može da se desi</td></tr><tr><td><code>i32::try_from(x)</code></td><td>vraća <code>Err</code>, pa se greška obradi</td></tr><tr><td><code>x as i32</code></td><td>tiho daje drugi broj</td></tr></tbody></table></div>
+<p>Pravilo: naviše <code>from</code>, naniže <code>try_from</code>. <code>as</code> ostaje za slučajeve kad je iz zadatka jasno da vrednost staje, i tada to treba napisati u komentaru.</p>
+<pre>assert_eq!(<span class="t-ty">i32</span>::try_from(42_i64), <span class="t-ty">Ok</span>(<span class="t-num">42</span>));
+assert!(<span class="t-ty">i32</span>::try_from(4_000_000_000_i64).is_err());</pre></div></section>
+<section><h3>Kao funkcija</h3><div><p><code>i64::from</code> je obična funkcija, pa može da se prosledi tamo gde se očekuje zatvorenje. To radi i za obične nizove, koji imaju svoju metodu <code>map</code>:</p>
+<pre><span class="t-kw">let</span> four = [1_i32, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+
+assert_eq!(four.map(<span class="t-ty">i64</span>::from), [1_i64, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+
+<span class="t-kw">let</span> wide: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; = vec![5_i32, <span class="t-num">6</span>].into_iter().map(<span class="t-ty">i64</span>::from).collect();
+assert_eq!(wide, [<span class="t-num">5</span>, <span class="t-num">6</span>]);</pre>
+<p>Kod <code>iter()</code> stižu reference, a <code>i64::from</code> prima vrednost. Tada se dodaje <code>copied()</code>:</p>
+<pre><span class="t-kw">let</span> nums = vec![5_i32, <span class="t-num">6</span>];
+<span class="t-kw">let</span> sum: <span class="t-ty">i64</span> = nums.iter().copied().map(<span class="t-ty">i64</span>::from).sum();
+assert_eq!(sum, <span class="t-num">11</span>);</pre></div></section>
+<section><h3><code>into</code></h3><div><p>Ko ima <code>From</code>, dobija i obrnuti zapis <code>into()</code>. Tip tada mora da se zna iz okoline:</p>
+<pre><span class="t-kw">let</span> small: <span class="t-ty">i32</span> = <span class="t-num">5</span>;
+<span class="t-kw">let</span> big: <span class="t-ty">i64</span> = small.into();
+assert_eq!(big, <span class="t-num">5</span>);</pre>
+<p>U računu je <code>i64::from(x)</code> čitljivije, jer se ciljni tip vidi na licu mesta.</p></div></section>
+<section><h3>Šta nema <code>from</code></h3><div><p>Za <code>usize</code> ne postoji <code>i64::from</code>, iako na današnjim računarima deluje prirodno. Širina tipa <code>usize</code> zavisi od računara, a na 64-bitnom njegove najveće vrednosti ne staju u <code>i64</code>:</p>
+<pre><span class="t-kw">let</span> index: <span class="t-ty">usize</span> = <span class="t-num">3</span>;
+<span class="t-kw">let</span> wide = <span class="t-ty">i64</span>::from(index);</pre>
+<p>Za dužine i indekse se zato koristi <code>i64::try_from(index)</code>, ili <code>index as i64</code> kad je poznato da je niz kratak.</p>
+<p>Iz istog razloga ne postoji ni <code>i64::from</code> za <code>u64</code>. Za <code>u32</code> postoji, jer svaka njegova vrednost staje.</p></div></section>
+<section><h3>Cena</h3><div><p>Proširenje je jedna jednostavna instrukcija, a često ni toliko. Jedino vidljivo je da niz od <code>i64</code> zauzima dvostruko više memorije nego isti niz od <code>i32</code>. Zato se na velikim nizovima brojevi proširuju pri računanju, a ne unapred.</p>
+<p>Kad broj možda ne staje, koristi se <a href="try-from.html">try_from</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0163_missing_ranges/index.html">163. Missing Ranges</a>: Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0171_excel_sheet_column_number/index.html">171. Excel Sheet Column Number</a>: Redni broj kolone u tabeli za dati naziv (A, Z, AA, ...).</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0224_basic_calculator/index.html">224. Basic Calculator</a>: Vrednost izraza zadatog tekstom, sa sabiranjem, oduzimanjem i zagradama.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li><li><a href="../problems/leetcode_0233_number_of_digit_one/index.html">233. Number of Digit One</a>: Koliko se puta cifra 1 javlja u zapisu svih brojeva od 0 do n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="abs-diff.html">abs_diff</a><a class="tag" href="niz.html">Array</a><a class="tag" href="char-from.html">char::from</a><a class="tag" href="f64.html">f64</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="sum-i-product.html">sum and product</a><a class="tag" href="try-from.html">try_from</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":39,"of":117,"prev":{"name":"i32::MIN and i32::MAX","href":"min-max.html"},"next":{"name":"if let","href":"if-let.html"}}]);</script>
+</body>
+</html>

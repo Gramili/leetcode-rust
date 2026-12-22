@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dutch national flag</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Dutch national flag</h1><p><b>Holandska zastava.</b> Deli niz na manje, jednake i veće u jednom prolazu, sa tri pokazivača i bez dodatne memorije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Elemente treba podeliti u tri grupe, u istom nizu: prvo svi iz prve, pa iz druge, pa iz treće. Unutar grupe redosled nije bitan. Edsger Dajkstra je zadatak opisao preko tri pruge holandske zastave, i po tome je tehnika dobila ime.</p>
+<p>Dve su tipične prilike: elementi koji imaju samo tri vrste, kao u zadatku <a href="../problems/leetcode_0075_sort_colors/index.html#zastava">Sort Colors</a>, i podela na <b>manje, jednake i veće</b> od izabranog broja, koja je srce brzog sortiranja.</p></div></section>
+<section><h3>Četiri dela</h3><div><p>Tri pokazivača dele niz na četiri dela. Srednji, nepregledani, se stalno smanjuje:</p>
+<div class="strip"><div class="step"><span>delovi</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b><small>low</small></span><span class="c "><b>1</b></span><span class="c compare"><b>?</b><small>mid</small></span><span class="c "><b>?</b></span><span class="c "><b>?</b></span><span class="c "><b>2</b><small>high</small></span><span class="c "><b>2</b></span></div></div></div>
+<ul><li><code>[0, low)</code> su nule;</li><li><code>[low, mid)</code> su jedinice;</li><li><code>[mid, high)</code> još nije pregledano;</li><li><code>[high, n)</code> su dvojke.</li></ul>
+<p>Gleda se <code>nums[mid]</code>. Nula se zamenjuje sa mestom <code>low</code>, dvojka sa poslednjim nepregledanim, a jedinica ostaje.</p>
+<pre><span class="t-kw">fn</span> split_three(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], pivot: <span class="t-ty">i32</span>) -&gt; (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> mid, <span class="t-kw">mut</span> high) = (<span class="t-num">0</span>, <span class="t-num">0</span>, nums.len());
+    <span class="t-kw">while</span> mid &lt; high {
+        <span class="t-kw">if</span> nums[mid] &lt; pivot {
+            nums.swap(low, mid);
+            low += <span class="t-num">1</span>;
+            mid += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> <span class="t-kw">if</span> nums[mid] == pivot {
+            mid += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            high -= <span class="t-num">1</span>;
+            nums.swap(mid, high); <span class="t-com">// mid ostaje!</span>
+        }
+    }
+    (low, high) <span class="t-com">// jednaki su na mestima low..high</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> (low, high) = split_three(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">5</span>);
+assert!(nums[..low].iter().all(|&amp;x| x &lt; <span class="t-num">5</span>));
+assert_eq!(nums[low..high], [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>]);
+assert!(nums[high..].iter().all(|&amp;x| x &gt; <span class="t-num">5</span>));</pre></div></section>
+<section><h3>Zašto mid nekad stoji</h3><div><p>Posle zamene na mestu <code>mid</code> stoji drugi broj. Važno je odakle je stigao:</p>
+<div class="strip"><div class="step"><span>nula, pre zamene   </span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>1</b><small>low</small></span><span class="c "><b>1</b></span><span class="c compare"><b>0</b><small>mid</small></span><span class="c "><b>?</b></span><span class="c "><b>?</b></span></div></div><div class="step"><span>nula, posle        </span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>0</b></span><span class="c "><b>1</b><small>low</small></span><span class="c active"><b>1</b></span><span class="c "><b>?</b><small>mid</small></span><span class="c "><b>?</b></span></div></div><div class="step"><span>dvojka, pre zamene </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c compare"><b>2</b><small>mid</small></span><span class="c "><b>?</b></span><span class="c active"><b>0</b></span><span class="c "><b>2</b><small>high</small></span></div></div><div class="step"><span>dvojka, posle      </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c active"><b>0</b><small>mid</small></span><span class="c "><b>?</b></span><span class="c found"><b>2</b><small>high</small></span><span class="c "><b>2</b></span></div></div></div>
+<ul><li>Sa mesta <code>low</code> stiže <b>već pregledan</b> broj, i on je sigurno jedinica (ili isti taj element). Sme se dalje.</li><li>Sa desnog kraja stiže <b>nepregledan</b> broj. Može da bude bilo šta, pa <code>mid</code> mora da ostane i da ga pogleda.</li></ul>
+<p>Ko uvek pomeri <code>mid</code>, dobije kod koji radi na mnogo primera, a na nekima ostavi nulu ili dvojku u sredini:</p>
+<pre><span class="t-kw">fn</span> wrong(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>]) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> mid, <span class="t-kw">mut</span> high) = (<span class="t-num">0</span>, <span class="t-num">0</span>, nums.len());
+    <span class="t-kw">while</span> mid &lt; high {
+        <span class="t-kw">match</span> nums[mid] {
+            <span class="t-num">0</span> =&gt; {
+                nums.swap(low, mid);
+                low += <span class="t-num">1</span>;
+            }
+            <span class="t-num">2</span> =&gt; {
+                high -= <span class="t-num">1</span>;
+                nums.swap(mid, high);
+            }
+            _ =&gt; {}
+        }
+        mid += <span class="t-num">1</span>; <span class="t-com">// greška: i posle dvojke</span>
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>];
+wrong(&amp;<span class="t-kw">mut</span> nums);
+assert_eq!(nums, [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]); <span class="t-com">// nula je ostala iza jedinice</span></pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Tvrdnja o četiri dela važi na početku, jer su tri dela prazna. Svaka grana je održava i smanji nepregledani deo za tačno jedan. Posle n koraka on je prazan, pa su ostala samo tri uređena dela.</p></div></section>
+<section><h3>U brzom sortiranju</h3><div><p>Obična podela na dva dela ima slabost: kad ima mnogo jednakih brojeva, jedan deo ispadne skoro ceo niz, i vreme sklizne u O(n²). Sa podelom na tri se svi jednaki odjednom smeste na konačno mesto, i dalje se uređuju samo manji i veći. Isto važi i za <a href="izbor-k-tog-elementa.html">izbor k-tog elementa</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>O(n) vremena, tačno n koraka, i O(1) memorije.</p></div></section>
+<section><h3>Kad ne koristiti</h3><div><ul><li><b>Goli brojevi iz malog skupa.</b> <a href="prebrojavanje.html">Prebrojavanje</a> je jednostavnije, a u zadatku <a href="../problems/leetcode_0075_sort_colors/index.html#brojanje">Sort Colors</a> i nekoliko puta brže, jer nema odluka koje procesor ne može da pogodi.</li><li><b>Redosled unutar grupe mora da ostane.</b> Zamena sa desnim krajem ga kvari. Tada je pravi izbor <code>sort_by_key</code>, koje čuva redosled jednakih.</li><li><b>Više od tri grupe.</b> Za četiri i više bolje je prebrojavanje ili obično <a href="sortiranje.html">sortiranje</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><code>high</code> je mesto <b>iza</b> poslednjeg nepregledanog. Uslov petlje je zato <code>mid &lt; high</code>, a smanjuje se pre zamene.</li><li>Ako je <code>high</code> zamišljen kao poslednje nepregledano mesto, sa tipom <code>usize</code> ume da padne ispod nule na nizu od jednog elementa.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0075_sort_colors/index.html">75. Sort Colors</a>: Uredi niz koji sadrži samo 0, 1 i 2, u mestu i bez ugrađenog sortiranja.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="stabilna-podela.html">Stable partition</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":40,"of":145,"prev":{"name":"Dummy head node","href":"cuvar-na-pocetku-liste.html"},"next":{"name":"Dynamic programming","href":"dinamicko-programiranje.html"}}]);</script>
+</body>
+</html>

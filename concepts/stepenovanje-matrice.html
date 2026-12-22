@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix exponentiation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Matrix exponentiation</h1><p><b>Stepenovanje matrice.</b> Mnogo jednakih koraka se zapiše kao stepen jedne male matrice, a on se izračuna u O(log n) množenja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p><a href="dinamicko-programiranje.html">Dinamičko programiranje</a> nad nizom ide korak po korak: novi broj se pravi od nekoliko prethodnih. Za n koraka je to O(n). Ako je n milijarda, to je već sekunda rada, a za 10¹⁸ nikad ne bi stiglo.</p>
+<p>Ako je <b>svaki korak isti</b>, koraci ne moraju da se rade jedan po jedan.</p></div></section>
+<section><h3>Korak kao matrica</h3><div><p>Za <a href="fibonacijevi-brojevi.html">Fibonačijeve brojeve</a> se od para (a, b) pravi par (a + b, a). Oba nova broja su zbirovi starih pomnoženih stalnim brojevima, a to je baš množenje matricom:</p>
+<div class="scroll"><table><thead><tr><th>Novi broj</th><th>puta a</th><th>puta b</th></tr></thead><tbody><tr><td>prvi = a + b</td><td>1</td><td>1</td></tr><tr><td>drugi = a</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>Dva koraka su množenje tom matricom dvaput. Pošto kod množenja matrica zagrade ne menjaju rezultat, umesto „n puta pomnoži par“ može „podigni matricu na n, pa pomnoži par jednom“.</p></div></section>
+<section><h3>Stepen u O(log n)</h3><div><p>Stepen se gradi kvadriranjem, isto kao kod brojeva. To je <a href="brzo-stepenovanje.html">brzo stepenovanje</a>, samo je množenje drugačije:</p>
+<pre>type <span class="t-ty">M</span> = [[<span class="t-ty">u64</span>; <span class="t-num">2</span>]; <span class="t-num">2</span>];
+
+<span class="t-kw">fn</span> product(a: <span class="t-ty">M</span>, b: <span class="t-ty">M</span>) -&gt; <span class="t-ty">M</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = [[<span class="t-num">0</span>; <span class="t-num">2</span>]; <span class="t-num">2</span>];
+    <span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> out.iter_mut().enumerate() {
+        <span class="t-kw">for</span> (c, cell) <span class="t-kw">in</span> row.iter_mut().enumerate() {
+            *cell = a[r][<span class="t-num">0</span>] * b[<span class="t-num">0</span>][c] + a[r][<span class="t-num">1</span>] * b[<span class="t-num">1</span>][c];
+        }
+    }
+    out
+}
+
+<span class="t-kw">fn</span> power(base: <span class="t-ty">M</span>, n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">M</span> {
+    <span class="t-com">// Jedinična matrica: množenje njome ništa ne menja.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = [[<span class="t-num">1</span>, <span class="t-num">0</span>], [<span class="t-num">0</span>, <span class="t-num">1</span>]];
+    <span class="t-kw">for</span> place <span class="t-kw">in</span> (<span class="t-num">0</span>..<span class="t-num">32</span> - n.leading_zeros()).rev() {
+        result = product(result, result);
+        <span class="t-kw">if</span> n &gt;&gt; place &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result = product(result, base);
+        }
+    }
+    result
+}
+
+<span class="t-kw">let</span> step = [[<span class="t-num">1</span>, <span class="t-num">1</span>], [<span class="t-num">1</span>, <span class="t-num">0</span>]];
+assert_eq!(power(step, <span class="t-num">5</span>), [[<span class="t-num">8</span>, <span class="t-num">5</span>], [<span class="t-num">5</span>, <span class="t-num">3</span>]]);
+assert_eq!(power(step, <span class="t-num">90</span>)[<span class="t-num">0</span>][<span class="t-num">1</span>], <span class="t-num">2_880_067_194_370_816_120</span>);
+assert_eq!(power(step, <span class="t-num">0</span>), [[<span class="t-num">1</span>, <span class="t-num">0</span>], [<span class="t-num">0</span>, <span class="t-num">1</span>]]);</pre>
+<p>U stepenu na k su redom F(k + 1), F(k), F(k) i F(k − 1). Bitovi se čitaju od najvišeg, pa eksponent raste ovako:</p>
+<div class="strip"><div class="step"><span>n = 13 = 1101</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>k posle bita</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c found"><b>13</b></span></div></div></div></div></section>
+<section><h3>Manje množenja</h3><div><p>Opšte množenje matrica 2 × 2 ima osam množenja. Ovde je matrica uvek simetrična, a četvrto polje je razlika prva dva, pa su dovoljna dva broja:</p>
+<pre><span class="t-com">/// Par F(n), F(n + 1).</span>
+<span class="t-kw">fn</span> pair(n: <span class="t-ty">u32</span>) -&gt; (<span class="t-ty">u64</span>, <span class="t-ty">u64</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> high) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">for</span> place <span class="t-kw">in</span> (<span class="t-num">0</span>..<span class="t-num">32</span> - n.leading_zeros()).rev() {
+        <span class="t-kw">let</span> double = low * (<span class="t-num">2</span> * high - low);
+        <span class="t-kw">let</span> next = low * low + high * high;
+        (low, high) = <span class="t-kw">if</span> n &gt;&gt; place &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            (next, double + next)
+        } <span class="t-kw">else</span> {
+            (double, next)
+        };
+    }
+    (low, high)
+}
+
+assert_eq!(pair(<span class="t-num">10</span>), (<span class="t-num">55</span>, <span class="t-num">89</span>));
+assert_eq!(pair(<span class="t-num">0</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>));</pre>
+<p>Tako radi <a href="../problems/leetcode_0070_climbing_stairs/index.html#matrica">četvrto rešenje</a> zadatka Climbing Stairs. Takvo skraćivanje postoji samo za posebne matrice. Opšti oblik je duži, ali radi za svako pravilo.</p></div></section>
+<section><h3>Kako se matrica sastavi</h3><div><ol><li>Napiši šta sve korak mora da zna. Ako pravilo gleda tri mesta unazad, stanje su tri broja.</li><li>Za svaki broj novog stanja napiši od čega se dobija. To je jedan red matrice.</li><li>Ostali redovi samo prepisuju stare brojeve na sledeće mesto.</li></ol>
+<p>Primer sa skokovima od 1, 2 ili 3 stepenika i matricom proizvoljne veličine:</p>
+<pre><span class="t-kw">fn</span> product(a: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt;], b: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt;&gt; {
+    <span class="t-kw">let</span> n = a.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = vec![vec![<span class="t-num">0</span>; n]; n];
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+            out[r][c] = (<span class="t-num">0</span>..n).map(|k| a[r][k] * b[k][c]).sum();
+        }
+    }
+    out
+}
+
+<span class="t-com">// Stanje je (načini(k), načini(k - 1), načini(k - 2)).</span>
+<span class="t-kw">let</span> step = vec![
+    vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>], <span class="t-com">// novi je zbir sva tri</span>
+    vec![<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>], <span class="t-com">// stari se pomeraju za jedno mesto</span>
+    vec![<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>],
+];
+<span class="t-kw">let</span> two = product(&amp;step, &amp;step);
+<span class="t-kw">let</span> four = product(&amp;two, &amp;two);
+<span class="t-com">// Polazno stanje za k = 0 je (1, 0, 0), pa je odgovor prvo polje.</span>
+assert_eq!(four[<span class="t-num">0</span>][<span class="t-num">0</span>], <span class="t-num">7</span>);</pre>
+<p>Četiri stepenika sa takvim skokovima zaista imaju sedam načina.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Dovoljna je jedna osobina: (A · B) · C = A · (B · C). Zbog nje Aᵏ · Aᵐ = Aᵏ⁺ᵐ, pa stepeni smeju da se sastavljaju kojim god redom. Množenje matrica nije zamenljivo, A · B obično nije B · A, ali ovde se množe samo stepeni <b>iste</b> matrice, i za njih redosled nije bitan.</p></div></section>
+<section><h3>Složenost</h3><div><p>Za matricu s × s je jedno množenje O(s³), a treba ih najviše dva po bitu. Ukupno je <b>O(s³ · log n)</b>.</p>
+<p>To raste brzo sa veličinom stanja. Za stanje od 100 brojeva je jedno množenje milion operacija, pa se ovaj način isplati tek kad je n mnogo veće od s².</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Koraci nisu isti.</b> Ako pravilo zavisi od mesta, na primer od cene k-tog stepenika, svaka matrica je druga i nema šta da se kvadrira.</li><li><b>Pravilo nije linearno.</b> Zbir i množenje stalnim brojem mogu. Proizvod dva člana niza ne može.</li><li><b>n je malo.</b> Za n = 45 petlja sa dve promenljive je jednako brza, a mnogo kraća.</li></ul>
+<p>Umesto zbira i proizvoda može da stoji i najmanje i zbir. Tada stepen matrice daje najkraće puteve sa tačno n koraka.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prekoračenje.</b> Rezultat za veliko n skoro nikad ne staje u tip. Zadaci traže ostatak, na primer sa 1.000.000.007, i on se uzima posle svakog množenja. Proizvod dva ostatka mora da stane u <code>u64</code>.</li><li><b>Poslednje kvadriranje.</b> Kad se bitovi čitaju od najnižeg, uobičajena petlja na kraju kvadrira bazu još jednom, uzalud, i tu može da prekorači. Čitanje od najvišeg taj problem nema.</li><li><b>Pomeren indeks.</b> Da li je odgovor u polju za k, k − 1 ili k + 1 proveri na n = 1 i n = 2.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="fibonacijevi-brojevi.html">Fibonacci numbers</a><a class="tag" href="leading-zeros-i-ilog2.html">leading_zeros and ilog2</a><a class="tag" href="matrica.html">Matrix</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":75,"of":145,"prev":{"name":"Manacher's algorithm","href":"manacherov-algoritam.html"},"next":{"name":"Matrix transpose","href":"transponovanje.html"}}]);</script>
+</body>
+</html>

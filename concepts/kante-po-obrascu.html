@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern buckets</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Pattern buckets</h1><p><b>Kante po obrascu.</b> Svaki zapis ide u nekoliko kanti, po jednu za svaki obrazac sa džokerom. Zapisi iz iste kante su slični, bez poređenja svakog sa svakim.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Kad su dva zapisa „slična“ ako se razlikuju na tačno jednom mestu, svaki par ne mora da se poredi. Dovoljno je za svako mesto napraviti <b>obrazac</b> u kom je to mesto zamenjeno džokerom:</p>
+<div class="strip"><div class="step"><span>hot</span><div class="cells"><span class="c "><b>*ot</b></span><span class="c "><b>h*t</b></span><span class="c "><b>ho*</b></span></div></div><div class="step"><span>hit</span><div class="cells"><span class="c "><b>*it</b></span><span class="c found"><b>h*t</b></span><span class="c "><b>hi*</b></span></div></div><div class="step"><span>dot</span><div class="cells"><span class="c found"><b>*ot</b></span><span class="c "><b>d*t</b></span><span class="c "><b>do*</b></span></div></div></div>
+<p>Reči <code>hot</code> i <code>hit</code> dele obrazac <code>h*t</code>, pa su susedi; <code>hot</code> i <code>dot</code> dele <code>*ot</code>. Obrazac je <a href="kanonski-oblik.html">kanonski oblik</a> za grupu reči koje se razlikuju samo na tom mestu, a <a href="hashmap.html">HashMap</a> od obrasca do spiska je skup kanti.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> buckets&lt;'a&gt;(words: &amp;[&amp;'a <span class="t-ty">str</span>]) -&gt; <span class="t-ty">HashMap</span>&lt;<span class="t-ty">String</span>, <span class="t-ty">Vec</span>&lt;&amp;'a <span class="t-ty">str</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">String</span>, <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+    <span class="t-kw">for</span> &amp;w <span class="t-kw">in</span> words {
+        <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..w.len() {
+            <span class="t-com">// Reči su ASCII, pa je bajt isto što i slovo.</span>
+            <span class="t-kw">let</span> key = format!(<span class="t-num">"{}*{}"</span>, &amp;w[..i], &amp;w[i + <span class="t-num">1</span>..]);
+            out.entry(key).or_default().push(w);
+        }
+    }
+    out
+}
+
+<span class="t-kw">let</span> b = buckets(&amp;[<span class="t-num">"hot"</span>, <span class="t-num">"hit"</span>, <span class="t-num">"dot"</span>, <span class="t-num">"dog"</span>]);
+assert_eq!(b[<span class="t-num">"h*t"</span>], [<span class="t-num">"hot"</span>, <span class="t-num">"hit"</span>]);
+assert_eq!(b[<span class="t-num">"*ot"</span>], [<span class="t-num">"hot"</span>, <span class="t-num">"dot"</span>]);
+assert_eq!(b[<span class="t-num">"do*"</span>], [<span class="t-num">"dot"</span>, <span class="t-num">"dog"</span>]);
+assert_eq!(b[<span class="t-num">"hi*"</span>], [<span class="t-num">"hit"</span>]); <span class="t-com">// kanta sa jednom rečju ne daje granu</span></pre>
+<p>Nije isto što i <a href="kante-po-vrednosti.html">kante po vrednosti</a>: tamo broj ide u tačno jednu kantu, po svojoj veličini, i kante su uređene. Ovde zapis ide u više kanti, a kanta je ključ, bez ikakvog redosleda.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Ako se dve reči razlikuju samo na mestu i, obrazac na mestu i im je isti, pa su u istoj kanti. Obrnuto, dve reči iz iste kante se poklapaju svuda osim možda na džokeru. Ako su različite, razlikuju se baš tamo, u jednom slovu.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Za n reči od m slova pravi se m · n obrazaca, svaki od m znakova: O(m² · n) vremena i memorije. Poređenje svakog para je O(m · n²). Kante se isplate kad je n mnogo veće od m, što je obično slučaj: 5.000 reči od 10 slova je 50.000 obrazaca prema 12,5 miliona parova.</p>
+<p>Kad se kante čitaju u <a href="pretraga-u-sirinu.html">pretrazi u širinu</a>, pročitanu kantu treba isprazniti. Inače bi gusta kanta od stotinu reči bila pročitana stotinu puta, i posao bi opet postao kvadratan. U zadatku <a href="../problems/leetcode_0127_word_ladder/index.html#kante">Word Ladder</a> se to vidi na delu.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Jedno pitanje nad malim delom podataka.</b> Kante se prave za sve, iako pretraga možda dotakne nekoliko reči. Tada je jeftinije nabrojati moguće susede i proveriti ih u skupu.</li><li><b>Sličnost nije „jedno mesto“.</b> Za umetanje i brisanje slova (rastojanje izmene) obrazac mora da ima i džoker za „ništa“, pa kanti ima više. Za veće razlike broj obrazaca brzo raste.</li></ul></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li>Traženje gotovo istih zapisa: šifre, registarske tablice, kodovi proizvoda sa jednom greškom u kucanju.</li><li>Grupisanje po delu ključa: svi telefoni koji se razlikuju samo u poslednjoj cifri.</li><li>Uopšte, kad je poređenje „svaki sa svakim“ preskupo, a sličnost se može opisati kao „isti, osim na jednom mestu“.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zapisi moraju biti različiti.</b> Dva ista zapisa dele svih m kanti, pa bi izgledali kao susedi.</li><li><b>Ključ je nov niz.</b> Svaki obrazac zauzima memoriju. Kad su zapisi kratki, može se umesto niza čuvati broj ili par (mesto, ostatak).</li><li><b>Džoker ne sme da bude znak iz podataka.</b> Za mala slova je <code>*</code> bezbedan.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dvosmerna-pretraga-u-sirinu.html">Bidirectional BFS</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="entry.html">entry</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":92,"of":145,"prev":{"name":"Pareto front","href":"pareto-front.html"},"next":{"name":"Pigeonhole principle","href":"golubiji-princip.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Mapa znanja: crtež levo, izabrani pojam desno. */
+body { --k-topics: var(--c1); --k-techniques: var(--c2); --k-structures: var(--c5); --k-rust: var(--c4); }
+.cover > div { max-width: none; }
+main { max-width: none; padding-block: 14px 20px; }
+.maptools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.maptools input { height: 40px; width: min(320px, 100%); padding: 0 12px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; }
+.kind { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.kind i { width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--k); }
+.kind[aria-pressed="false"] { color: var(--ink-2); border-style: dashed; } .kind[aria-pressed="false"] i { opacity: .35; }
+.maptools .total { margin-left: auto; color: var(--ink-2); } .maptools .total b { color: var(--ink); font-family: var(--mono); }
+.mapwork { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; height: max(460px, calc(100vh - 190px)); }
+.mapwork > * { border: 1.5px solid var(--line-strong); border-radius: 12px; background-color: var(--surface); overflow: hidden; }
+.canvas { position: relative; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.canvas svg { display: block; width: 100%; height: 100%; cursor: grab; } .canvas svg:active { cursor: grabbing; }
+.canvas .zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.edge { stroke: var(--line-strong); stroke-opacity: .45; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.edge.near { stroke: var(--active); stroke-opacity: 1; stroke-width: 2; }
+.node { cursor: pointer; }
+.node .back { fill: var(--surface); stroke: var(--k); stroke-width: 2.5; }
+.node .part { fill: var(--k); } .node.full .back { fill: var(--k); }
+.node.on .back { stroke: var(--ink); stroke-width: 4; }
+.node text { font: 500 12px var(--sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.node.mute text { visibility: hidden; } .node:hover text, .node.on text { visibility: visible; font-weight: 700; }
+.picked .node:not(.near):not(.on) { opacity: .25; } .picked .edge:not(.near) { stroke-opacity: .12; }
+.side { overflow-y: auto !important; padding: 18px 20px; }
+.side h2 { font-size: 22px; line-height: 1.2; } .side h3 { font-size: 16px; margin: 20px 0 8px; }
+.side > p { margin-top: 8px; } .side .group { color: var(--ink-2); font-size: 14px; }
+.side .meter { height: 12px; margin: 8px 0; border-radius: 4px; background: var(--sunk); overflow: hidden; } .side .meter i { display: block; height: 100%; background: var(--found); }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.side li a { flex: 1; } .side li span { color: var(--ink-2); font-size: 14px; }
+.side input[type=checkbox] { flex: none; width: 18px; height: 18px; accent-color: var(--found); }
+.side .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .side .err { color: var(--compare); font-weight: 600; }
+@media (max-width: 960px) { .mapwork { grid-template-columns: minmax(0, 1fr); height: auto; } .canvas { height: 60vh; } }

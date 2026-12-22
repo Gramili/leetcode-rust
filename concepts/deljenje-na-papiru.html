@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long division</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Long division</h1><p><b>Deljenje na papiru.</b> Školsko deljenje cifru po cifru: ostatak puta 10 daje sledeću cifru i novi ostatak, a ponovljen ostatak znači period.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Procesor deli cele brojeve i daje celobrojni količnik i ostatak. Cifre <b>posle zareza</b> ne daje, a <code>f64</code> ima samo oko 16 tačnih cifara. Kad treba tačan decimalni zapis, ili više cifara nego što staje u tip, deli se kao u školi: cifru po cifru.</p>
+<p>Postupak je par <a href="mnozenje-na-papiru.html">množenju na papiru</a>. Tamo se cifre sabiraju i prenosi se višak naviše. Ovde se deli, a <b>ostatak</b> se prenosi na sledeće, niže mesto.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Za a / d, sa 0 ≤ a &lt; d (ceo deo je već izdvojen), svaki korak je:</p>
+<ol><li>pomnoži ostatak sa 10 („spusti nulu“);</li><li>celobrojni količnik sa d je sledeća cifra;</li><li>ostatak tog deljenja je novi ostatak.</li></ol>
+<p>Za 3 / 7:</p>
+<div class="strip"><div class="step"><span>ostatak</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>1</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>cifra</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>2</b></span><span class="c "><b>8</b></span><span class="c "><b>5</b></span><span class="c "><b>7</b></span><span class="c "><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>30 = 4 · 7 + 2, pa je prva cifra 4, a ostatak 2. Zatim 20 = 2 · 7 + 6, i tako dalje. Posle šest koraka se vraća ostatak 3, i od tog mesta se sve ponavlja: 3/7 = 0,(428571).</p>
+<pre><span class="t-com">/// Prvih `count` cifara posle zareza za a / d, kad je 0 &lt;= a &lt; d.</span>
+<span class="t-kw">fn</span> digits(<span class="t-kw">mut</span> rem: <span class="t-ty">u64</span>, den: <span class="t-ty">u64</span>, count: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">String</span>::new();
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..count {
+        rem *= <span class="t-num">10</span>;
+        out.push(<span class="t-ty">char</span>::from(<span class="t-num">b'0'</span> + (rem / den) <span class="t-kw">as</span> <span class="t-ty">u8</span>));
+        rem %= den;
+    }
+    out
+}
+
+assert_eq!(digits(<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>), <span class="t-num">"42857142"</span>);
+assert_eq!(digits(<span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">5</span>), <span class="t-num">"12500"</span>);
+assert_eq!(digits(<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>), <span class="t-num">"3333"</span>);</pre></div></section>
+<section><h3>Zašto se ponavlja</h3><div><p>Sledeći ostatak zavisi <b>samo</b> od prethodnog: <code>r → r · 10 % d</code>. Ostatak je uvek od 0 do d − 1. Posle najviše d koraka se zato neki ostatak mora ponoviti (<a href="golubiji-princip.html">golubiji princip</a>), a od tog trenutka i sve cifre. Ako se pojavi nula, ona prelazi u nulu, i zapis je konačan.</p>
+<p>Bitno je da se prati ostatak, a ne cifra. U 13/28 = 0,46(428571) cifra 4 je i prva i treća, ali ostaci su 13 i 12, pa se tu ništa ne ponavlja.</p></div></section>
+<section><h3>Gde počinje period</h3><div><p>Tri načina, sva prikazana u zadatku <a href="../problems/leetcode_0166_fraction_to_decimal/index.html#zadatak">Fraction to Recurring Decimal</a>:</p>
+<ul><li><b>Pamćenje ostataka</b>: <a href="hes-tabela.html">heš tabela</a> ostatak → mesto cifre. Prvi ponovljen ostatak kaže gde ide zagrada (<a href="../problems/leetcode_0166_fraction_to_decimal/index.html#hash">scena</a>).</li><li><b>Krug u lancu</b>: ostaci su lanac sledbenika, pa <a href="spori-i-brzi-pokazivac.html">spori i brzi pokazivač</a> nađe početak kruga bez pamćenja (<a href="../problems/leetcode_0166_fraction_to_decimal/index.html#flojd">scena</a>).</li><li><b>Iz imenioca</b>: posle skraćivanja <a href="najveci-zajednicki-delilac.html">NZD-om</a>, ako je d = 2ᵅ · 5ᵝ · m i m nije deljivo sa 2 ni 5, pre perioda je tačno max(α, β) cifara, a period postoji samo ako je m &gt; 1 (<a href="../problems/leetcode_0166_fraction_to_decimal/index.html#teorija">scena</a>).</li></ul>
+<pre><span class="t-com">/// Broj cifara pre perioda i da li period postoji, za skraćeno a / d.</span>
+<span class="t-kw">fn</span> shape(den: <span class="t-ty">u64</span>) -&gt; (<span class="t-ty">u32</span>, <span class="t-ty">bool</span>) {
+    <span class="t-kw">let</span> twos = den.trailing_zeros();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> rest = den &gt;&gt; twos;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> fives = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> rest % <span class="t-num">5</span> == <span class="t-num">0</span> {
+        rest /= <span class="t-num">5</span>;
+        fives += <span class="t-num">1</span>;
+    }
+    (twos.max(fives), rest &gt; <span class="t-num">1</span>)
+}
+
+assert_eq!(shape(<span class="t-num">8</span>), (<span class="t-num">3</span>, <span class="t-kw">false</span>));  <span class="t-com">// 1/8 = 0.125</span>
+assert_eq!(shape(<span class="t-num">6</span>), (<span class="t-num">1</span>, <span class="t-kw">true</span>));   <span class="t-com">// 1/6 = 0.1(6)</span>
+assert_eq!(shape(<span class="t-num">28</span>), (<span class="t-num">2</span>, <span class="t-kw">true</span>));  <span class="t-com">// 13/28 = 0.46(428571)</span>
+assert_eq!(shape(<span class="t-num">7</span>), (<span class="t-num">0</span>, <span class="t-kw">true</span>));   <span class="t-com">// 1/7 = 0.(142857)</span></pre>
+<p>Zašto baš toliko: množenje sa 10ᵗ skida t dvojki i t petica iz imenioca. Kad ih više nema, ostaje razlomak sa imeniocem m uzajamno prostim sa 10, a takav ima čist period, bez repa ispred.</p></div></section>
+<section><h3>Koliko je dug period</h3><div><p>Najviše d − 1 cifra. Tačno d − 1 je kod prostih brojeva kao što su 7, 17, 19 i 23: 1/17 ima period od 16 cifara. U opštem slučaju dužina perioda je najmanje p za koje je 10ᵖ − 1 deljivo sa m. Kod velikog imenioca period zato može da bude ogroman: 1/(2³¹ − 1) ima period od oko 195 miliona cifara, pa zadatak 166 garantuje kratak odgovor.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prelivanje pri množenju ostatka.</b> Ostatak je manji od d, pa je r · 10 &lt; 10 · d. Za d do 2³¹ to staje u <code>u64</code>, a u <code>i32</code> ne.</li><li><b>Znak.</b> Deli se apsolutnim vrednostima, a znak se odredi posebno. −2³¹ nema apsolutnu vrednost u <code>i32</code>; vidi <a href="unsigned-abs.html">unsigned_abs</a>.</li><li><b>Neskraćen razlomak.</b> Pravilo o dvojkama i peticama važi za skraćen razlomak: 3/6 nije periodično iako je 6 = 2 · 3.</li><li><b>Poređenje cifara umesto ostataka</b>, kao u primeru 13/28 iznad.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Jedno deljenje po cifri, dakle O(L) za L cifara. Deljenje <code>u64</code> je među najsporijim celobrojnim instrukcijama, pa se kod velikog broja cifara isplati da jedan korak daje više cifara odjednom: množi se sa 10ᵏ umesto sa 10, a količnik se ispiše sa k cifara, kao blokovi kod <a href="mnozenje-na-papiru.html">množenja</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="spori-i-brzi-pokazivac.html">Slow and fast pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":72,"of":145,"prev":{"name":"Level-order traversal","href":"obilazak-po-nivoima.html"},"next":{"name":"Long multiplication","href":"mnozenje-na-papiru.html"}}]);</script>
+</body>
+</html>

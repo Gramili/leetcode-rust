@@ -1,0 +1,189 @@
+# Za kasnije
+
+## Da drugi projekti koriste ovu zbirku za izbor metode
+
+**Cilj.** Kad Claude u nekom drugom projektu naiđe na problem (pretraga, spajanje, duplikati…), da ovde brzo nađe najbolju metodu, proveren Rust kod i izmereno vreme i memoriju, umesto da smišlja iz početka.
+
+**Urađeno (proba, 13. 12. 2026):** 12 kartica (`cards/`, u međuvremenu dodato: `stablo`, `najjeftiniji-put`), praktični Rust oblici sa merenjem vremena i memorije (`crates/methods`), pretraga (`scripts/nadji.mjs`) i skill `izbor-metode`. Kako se prave i održavaju piše u `CLAUDE.md`, „Kartice za druge projekte“. Jedno pitanje košta oko 1.500–2.000 tokena (procena po broju znakova): skill, pretraga i jedna kartica.
+
+**Rezultat slepe probe:** 15 od 15. Jedan agent je napisao 15 izmišljenih opisa (11 pokrivenih, 4 ne), a drugi ih je rešavao samo preko skilla. Doslovno ubačen opis pogađa pravu karticu samo u 6 od 11 slučajeva, pa skill traži da se problem opiše opštim rečima, a skripta uvek ispisuje i naslove ostalih kartica. Posle probe su kartice i kod popravljeni po kritikama agenta; sa tim izmenama proba nije ponavljana.
+
+**Ponovljena proba posle kartice `stablo` (13. 12. 2026):** opet 15 od 15 (11 pokrivenih, 4 ne). Po kritikama su dopunjeni kartica i `tree_walk.rs`; sa tim izmenama proba nije ponavljana. Ostalo od kritika: `slican-tekst` ne kaže kako se daje nekoliko predloga, a `najduzi-deo` nema kod za najduži niz kad uslov važi za svaki zapis posebno.
+
+**Ponovljena proba posle kartice `najjeftiniji-put` (13. 12. 2026):** 15 od 15, sa drugim opisima (11 pokrivenih, 4 ne, birana da liče na najjeftiniji put). Skripta je za sva četiri nepokrivena na prvo mesto stavila baš tu karticu, pa sada njen `when` kaže i šta ne pokriva. Sa tim izmenama proba nije ponavljana.
+
+**Nove kartice posle bloka 121–130 (17. 12. 2026):** `najveci-rast`, `povezane-oblasti`, `najmanje-koraka`; `najduzi-deo` je dobila `longest_streak` i `longest_run_of_values`. Opis skilla je dopunjen, a slepa proba sa njima još nije ponovljena.
+
+**Nove kartice posle bloka 131–140 (17. 12. 2026):** `najnize-stanje`, `kopija-sa-vezama`, `rastavljanje-na-reci`. Opis skilla je dopunjen, a slepa proba sa njima nije ponovljena.
+
+**Nova kartica posle bloka 151–160 (17. 12. 2026):** `citanje-u-delovima`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Nove kartice posle bloka 141–150 (17. 12. 2026):** `krug-u-lancu`, `lru-kes`. Opis skilla je dopunjen, a slepa proba sa njima nije ponovljena.
+
+**Nova kartica posle prerade 181–190 (19. 12. 2026):** `prvih-k-po-grupi`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Posle prerade 201–240 (20. 12. 2026):** iznova su napisane `redosled-zavisnosti`, `pretraga-po-prefiksu`, `najveci-k`, `najvece-istovremeno`, `izraz-iz-teksta` i `maksimum-u-prozoru`, sa modulima i merenjem. Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlozi koji nisu napravljeni, jer su ređi: `bez-jednog` (šta ostaje bez svakog pojedinačnog člana, 0238), preklapanje kraja jednog i početka drugog izvoda (KMP, 0214), zbir nad prozorom koji ne može da se oduzme (dva steka, 0232).
+
+### Koraci
+
+- [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.
+- [ ] Kartice koje čekaju: 8 njih, za 11 zadataka iz prvih 100. Spisak: `node scripts/dev/check_cards.mjs`. Prvo one koje zatrebaju u praksi.
+- [x] Svaki zadatak ima odluku (`meta.card`): kartica, čeka ili samo vežba. `build.mjs` to traži i za nove.
+- [ ] Kad kartica bude preko 40, proveriti da li ispis svih naslova i dalje košta malo.
+- [ ] Odluka: samo za lično korišćenje, ili i `methods` kao Rust biblioteka koju projekti direktno uključe.
+
+### Kako se ponavlja slepa proba
+
+Zaključaj kartice. Jedan agent, kome se ne pokažu kartice, piše 15 opisa iz raznih oblasti, od toga 4 nepokrivena, i ključ u poseban fajl. Drugi dobija samo opise i skill, i za svaki kaže karticu ili „nema“, uz kritiku saveta. Prolazi ako je tačno bar 12 i ako nijedan nepokriven nije uklopljen na silu.
+
+### Na šta paziti
+
+- Izbor „najboljeg“ ovde važi za ograničenja sa LeetCode-a. U stvarnom projektu su veličine drugačije, pa kartica mora da kaže i za koje veličine važi, i šta izabrati van njih.
+- Za mnogo toga je u stvarnom programu najbolje ono iz standardne biblioteke (`sort`, `dedup`, `find`, `binary_search`). Kartica to treba da kaže prva.
+- Zbirka ne pokriva grafove, keš, geografske upite, raspoređivanje uz ograničenja ni rad sa bazom. Deo toga dolazi sa kasnijim zadacima.
+
+## Poseban odeljak: poznati algoritmi
+
+Algoritmi sami za sebe, nezavisno od LeetCode-a: ne moraju da se javljaju ni u jednom zadatku. Svaki dobija isto što i zadatak: Rust izvedbe, animaciju korak po korak, merenje i poređenje. Poređenje ovde ne bira jednog pobednika, nego kaže kada koji vredi (veličina ulaza, stabilnost, skoro uređen ulaz...).
+
+### Pre prvog algoritma
+
+- [x] Raspored: `algorithms/<ime>/` (`algorithm.js` umesto `problem.js`, bez broja zadatka), tabela u `algorithms/index.html`, pravi je `scripts/dev/build_algorithms.mjs`, koji je dodat u `verify.sh`. Traka (`shell.js`) ima „Algoritmi“. Motor (`lc.js`) prihvata algoritam bez broja i bez LeetCode veze.
+- [ ] Veza sa stranicama pojmova: pojam ostaje objašnjenje, a algoritam je živa stranica. Povezati ih u oba smera. (Još nije urađeno; `data.js` algoritma ima `concepts: []`.)
+- [ ] Kartice: pošto je cilj učenje, verovatno ih algoritmi ne dobijaju (ili svi „samo vežba“). Potvrditi pre početka. (Algoritmi nemaju `meta.card`, nisu u zbirci kartica.)
+- [x] Cilj je **učenje** (odluka 17. 12. 2026). Težište je na animaciji i razumevanju: zašto algoritam radi, kako je nastao, gde greši naivna verzija. Merenje ostaje, ali da pokaže teoriju na delu (npr. n² protiv n log n), a ne da bira pobednika.
+
+### Spisak (32)
+
+Van spiska je urađen i Prefix sums (`algorithms/prefix_sums`).
+
+Sortiranje:
+- [ ] 1. Sortiranje umetanjem (insertion sort)
+- [x] 2. Sortiranje spajanjem (merge sort): `algorithms/merge_sort`
+- [x] 3. Brzo sortiranje (quicksort): `algorithms/quicksort`
+- [x] 4. Sortiranje gomilom (heapsort): `algorithms/heapsort`
+- [ ] 5. Sortiranje prebrojavanjem i radix sort
+
+Pretraga:
+- [x] 6. Binarna pretraga (`algorithms/binary_search`: linearna i binarna, merenje, poređenje)
+- [ ] 7. Interpolaciona pretraga (predlog: preskočiti, varijanta binarne i retko se koristi)
+
+Grafovi:
+- [x] 8. Pretraga u širinu (BFS): `algorithms/bfs`
+- [x] 9. Pretraga u dubinu (DFS): `algorithms/dfs`
+- [x] 10. Dijkstrin algoritam: `algorithms/dijkstra`
+- [x] 11. Bellman-Ford: `algorithms/bellman_ford`
+- [x] 12. Floyd-Warshall: `algorithms/floyd_warshall`
+- [ ] 13. Topološko sortiranje (obrađeno u `algorithms/dfs` i zadatku 210; posebna stranica verovatno ne treba)
+- [x] 14. Kruskalov algoritam (sa union-find): `algorithms/kruskal`
+- [ ] 15. Primov algoritam (obrađen kao rešenje u `algorithms/kruskal`; predlog: preskočiti)
+
+Tekst:
+- [x] 16. Knuth-Morris-Pratt (KMP): `algorithms/kmp`
+- [ ] 17. Rabin-Karp
+- [ ] 18. Z-algoritam (predlog: preskočiti, rešava isto što i KMP)
+
+Dinamičko programiranje:
+- [ ] 19. Najduži zajednički podniz (LCS) (predlog: obraditi kroz Myers diff, 30)
+- [x] 20. Edit distanca (Levenštajn): `algorithms/edit_distance`
+- [x] 21. Problem ranca (knapsack): `algorithms/knapsack`
+
+Ostalo:
+- [ ] 22. Euklidov algoritam (NZD)
+- [ ] 23. Eratostenovo sito
+- [ ] 24. Brzo stepenovanje
+- [x] 25. Rezervoarsko uzorkovanje: `algorithms/reservoir_sampling`
+
+Novi predlozi (20. 12. 2026), izbor još nije potvrđen:
+- [ ] 26. A*: Dijkstra koji zna gde je cilj (nastavlja `algorithms/dijkstra`)
+- [ ] 27. Quickselect: k-ti najmanji bez sortiranja celog niza (podela kao u `algorithms/quicksort`; zadatak 215)
+- [ ] 28. Tarjan's SCC: grupe čvorova koji se međusobno dosežu, kružne zavisnosti
+- [ ] 29. Huffman coding: česta slova dobiju kraći zapis
+- [ ] 30. Myers diff: najmanje izmena između dva teksta, kao `git diff`
+- [ ] 31. Aho-Corasick: mnogo reči u jednom prolazu (nastavlja `algorithms/kmp`)
+- [ ] 32. Max flow: koliko najviše prolazi kroz mrežu i gde je usko grlo
+
+### Sledećih deset, predloženi red
+
+Brojevi su sa spiska iznad; kućice se štikliraju tamo. Preporuka je prvih pet.
+
+1. A* (26)
+2. Counting and radix sort (5)
+3. Quickselect (27)
+4. Huffman coding (29)
+5. Myers diff (30)
+6. Rabin-Karp (17)
+7. Aho-Corasick (31)
+8. Tarjan's SCC (28)
+9. Max flow (32)
+10. Sieve of Eratosthenes (23), delom u zadatku 204
+
+Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), brzo stepenovanje (24).
+
+## Memory: primeri
+
+Celina `memory/` ima 20 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Novih predloga trenutno nema. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+
+Prvih šest (preporuka):
+- [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
+- [x] 2. for loop: `v`, `&v`, `&mut v`: kad petlja pojede ceo niz, a kad ga samo gleda → `memory/for_loop`
+- [x] 3. Closures: zatvorenje je struktura na stack-u; pogled na promenljivu naspram `move` → `memory/closures`
+- [x] 4. Threads and Arc: dva stack-a i jedan zajednički heap; zašto `Rc` ne sme u drugu nit (E0277) → `memory/threads`
+- [x] 5. Static memory: treći prostor, gde stoji `"hvala"`, i zašto `&'static str` ne pravi ništa na heap-u → `memory/static_memory`
+- [x] 6. Recursion and stack overflow: okviri se ređaju dok ne ponestane mesta → `memory/recursion`
+
+Posle njih:
+- [x] 7. RefCell at runtime: brojač pozajmica koji se menja dok program radi, i panika kad se prekrši pravilo → `memory/refcell_runtime`
+- [x] 8. `Box<dyn Trait>`: pokazivač od dva dela, adresa podatka i adresa tabele metoda → `memory/trait_objects`
+- [x] 9. Struct layout and padding: prazni bajtovi između polja, i redosled polja uz `repr(C)` → `memory/struct_layout`
+- [x] 10. Option and enum size: zašto je `Option<Box<T>>` iste veličine kao `Box<T>`, a `Option<u64>` duplo veći od `u64` → `memory/enum_size`
+
+## Data structures: sledeće strukture
+
+Celina `data_structures/` ima 10 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i prvih pet sa ovog spiska (20. 12. 2026). Predlozi od 20. 12. 2026, redom kojim bi se radili; izbor još nije potvrđen. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
+
+Prvih pet (preporuka):
+- [x] 1. Binary heap: stablo smešteno u niz, najmanji je uvek na vrhu (delom u `algorithms/heapsort`) → `data_structures/binary_heap`
+- [x] 2. Union-Find: spajanje grupa i skraćivanje puta pri traženju (delom u `algorithms/kruskal`) → `data_structures/union_find`
+- [x] 3. LRU cache: hash mapa i dvostruko povezana lista zajedno (zadatak 146, kartica `lru-kes`) → `data_structures/lru_cache`
+- [x] 4. Trie: reči sa istim početkom dele put; zbijeni oblik, radix (zadatak 208) → `data_structures/trie`
+- [x] 5. Fenwick tree: zbir dela niza koji se stalno menja → `data_structures/fenwick_tree`
+
+Posle njih:
+- [ ] 6. Segment tree: isto, ali i najmanji, najveći i izmena celog opsega
+- [ ] 7. Red-black tree: stablo koje se samo ispravlja rotacijama
+- [ ] 8. Slab with generations: mesta se ponovo koriste, a stari ključ se prepozna kao nevažeći (srodno: `rust_patterns/arena_indices`)
+- [ ] 9. Gap buffer: tekst sa rupom na mestu kursora
+- [ ] 10. Count-Min Sketch: približno brojanje u maloj, stalnoj memoriji
+
+Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve stranice, povezane međusobno. Postojećem B-tree nedostaje brisanje; to je posebna dopuna.
+
+## Architecture: sledeće stranice
+
+Celina `architecture/` ima 5 stranica (Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer, Layered architecture). Predlozi od 20. 12. 2026, redom kojim bi se radili; izbor još nije potvrđen. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
+
+Prvih pet (preporuka), svaka polazi od kvara koji se odigra korak po korak:
+- [ ] 1. Transactional outbox: izmena i poruka se upišu zajedno, pa se poruka ne izgubi kad program padne između (nastavlja `architecture/events`)
+- [ ] 2. Idempotency and retries: isti zahtev stigne dvaput, a naplati se jednom (nastavlja 1)
+- [ ] 3. Circuit breaker: tuđ servis ne radi, pa se neko vreme ni ne zove
+- [ ] 4. Saga: posao kroz više servisa; kad treći korak padne, prva dva se poništavaju
+- [ ] 5. Event sourcing: čuva se svaka promena, a stanje se izračuna iz njih
+
+Posle njih:
+- [ ] 6. CQRS: odvojeni oblici podataka za upis i za čitanje
+- [ ] 7. Modular monolith: jedan program sa čvrstim granicama između modula
+- [ ] 8. Actor model: svako stanje ima jednog vlasnika, koji prima poruke redom (srodno: `rust_patterns/channels`)
+- [ ] 9. Pipes and filters: obrada kao niz malih koraka, i šta biva kad je jedan spor
+- [ ] 10. Functional core, imperative shell: pravila su čiste funkcije, a čitanje i upis su na obodu (srodno: `architecture/hexagonal`)
+
+Mikroservisi namerno nisu na spisku: to je odluka o podeli sistema, a glavne teškoće pokrivaju 1–4 i 7.
+
+## Putanje učenja: sledeće
+
+Urađeno je jedanaest (20. 12. 2026, `paths/`). Predlozi, izbor još nije potvrđen:
+- [ ] Sorting: merge sort, quicksort, heapsort, 75, 179, 215
+- [ ] Hashing: 1, hash mapa iznutra, 49, 128, 187, Bloom filter
+- [ ] Prefix sums: pojam, algoritam, 209, 238, Fenwick tree (kratka)
+- [ ] Bit manipulation: binarni zapis, 191, 190, 231, 136, 137, 201
+- [ ] SQL: 175, 181, 183, 182, 176, 178, 184, 185, 180 (treća grupa u `PATH_GROUPS`)
+- [ ] Software design: Strategy, Decorator, Adapter, Observer, slojevita, heksagonalna, composition root, događaji

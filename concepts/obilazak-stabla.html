@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Tree traversal</h1><p><b>Obilazak stabla.</b> Poseti svaki čvor tačno jednom. Redosled (pre, između, posle dece, ili po nivoima) bira se prema pitanju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Četiri redosleda</h3><div><p>Kroz niz se ide sleva nadesno i tu nema izbora. Kod stabla izbor postoji: kad se uđe u čvor, može prvo da se obradi on, pa deca, ili obrnuto. Za stablo sa korenom 1, decom 2 i 3, i decom 4 i 5 čvora 2:</p>
+<div class="strip"><div class="step"><span>preorder: čvor, levo, desno </span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>inorder: levo, čvor, desno  </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>2</b></span><span class="c "><b>5</b></span><span class="c found"><b>1</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>postorder: levo, desno, čvor</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c found"><b>1</b></span></div></div><div class="step"><span>po nivoima                  </span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div></div>
+<p>Engleska imena govore gde je <b>čvor</b> u odnosu na svoju decu: <i>pre</i> ispred, <i>in</i> između, <i>post</i> iza. Levo podstablo je u sva tri uvek pre desnog.</p></div></section>
+<section><h3>Prva tri su ista funkcija</h3><div><p>Razlikuju se samo po tome gde stoji jedan red.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Orders</span> {
+    pre: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    inorder: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    post: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+}
+
+<span class="t-kw">fn</span> visit(spot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Orders</span>) {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot <span class="t-kw">else</span> { <span class="t-kw">return</span> };
+    out.pre.push(node.val); <span class="t-com">// pre oba deteta</span>
+    visit(&amp;node.left, out);
+    out.inorder.push(node.val); <span class="t-com">// između</span>
+    visit(&amp;node.right, out);
+    out.post.push(node.val); <span class="t-com">// posle oba</span>
+}
+
+<span class="t-kw">let</span> node = |val, left, right| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }));
+<span class="t-kw">let</span> leaf = |val| node(val, <span class="t-ty">None</span>, <span class="t-ty">None</span>);
+
+<span class="t-kw">let</span> root = node(<span class="t-num">1</span>, node(<span class="t-num">2</span>, leaf(<span class="t-num">4</span>), leaf(<span class="t-num">5</span>)), leaf(<span class="t-num">3</span>));
+<span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Orders</span>::default();
+visit(&amp;root, &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out.pre, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">3</span>]);
+assert_eq!(out.inorder, [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">3</span>]);
+assert_eq!(out.post, [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]);</pre>
+<p>Sva tri su <a href="pretraga-u-dubinu.html">pretraga u dubinu</a>. Kroz stablo se ide istim putem, a menja se samo trenutak u kom se čvor zapisuje.</p></div></section>
+<section><h3>Koji kada</h3><div><ul><li><b>Preorder:</b> kad dete zavisi od onog iznad njega. Primer su granice koje se prenose naniže u zadatku <a href="../problems/leetcode_0098_validate_bst/index.html#granice">98</a>, ili kopiranje stabla, gde prvo mora da postoji roditelj.</li><li><b>Inorder:</b> kad je stablo <a href="binarno-stablo-pretrage.html">stablo pretrage</a>. Vrednosti tada izlaze uređene.</li><li><b>Postorder:</b> kad odgovor za čvor zavisi od odgovora za decu. Primeri su visina, zbir podstabla i oslobađanje memorije. Vidi <a href="od-dece-ka-roditelju.html">Od dece ka roditelju</a>.</li><li><b>Po nivoima:</b> kad je pitanje o udaljenosti od korena, ili se traži najbliži list.</li></ul></div></section>
+<section><h3>Bez rekurzije: stek</h3><div><p>Rekurzija pamti gde treba da se vrati. To isto može da radi i <a href="stek.html">stek</a> u našoj funkciji. Za inorder: silazi se levo dokle može i usput se čvorovi ostavljaju na steku. Kad levo više nema ničega, skine se jedan sa steka, zapiše, i pređe se na njegovo desno dete.</p>
+<pre><span class="t-kw">fn</span> inorder(root: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> out, <span class="t-kw">mut</span> stack) = (<span class="t-ty">Vec</span>::new(), <span class="t-ty">Vec</span>::new());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> current = root.as_deref();
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = current {
+            stack.push(node);
+            current = node.left.as_deref();
+        }
+        <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = stack.pop() <span class="t-kw">else</span> { <span class="t-kw">return</span> out };
+        out.push(node.val);
+        current = node.right.as_deref();
+    }
+}
+<span class="t-kw">let</span> root = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">2</span>, left: leaf(<span class="t-num">1</span>), right: leaf(<span class="t-num">3</span>) }));
+assert_eq!(inorder(&amp;root), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Na steku nikad nema više od h čvorova, gde je h visina. Vidi se na delu u zadatku <a href="../problems/leetcode_0094_inorder_traversal/index.html#stek">94</a>.</p></div></section>
+<section><h3>Po nivoima: red</h3><div><p>Ovde čvor koji je prvi otkriven mora i prvi da se obradi, pa umesto steka dolazi red, <a href="vecdeque.html">VecDeque</a>. To je <a href="pretraga-u-sirinu.html">pretraga u širinu</a>, a o načinima, zamkama i memoriji opširnije piše na stranici <a href="obilazak-po-nivoima.html">Obilazak po nivoima</a>.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">fn</span> levels(root: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> queue: <span class="t-ty">VecDeque</span>&lt;&amp;<span class="t-ty">Node</span>&gt; = root.as_deref().into_iter().collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> !queue.is_empty() {
+        <span class="t-com">// U redu je tačno jedan nivo. Njegova dužina se pročita pre petlje,</span>
+        <span class="t-com">// jer se u petlji već dodaje sledeći nivo.</span>
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> level = <span class="t-ty">Vec</span>::new();
+        <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..queue.len() {
+            <span class="t-kw">let</span> node = queue.pop_front().unwrap();
+            level.push(node.val);
+            queue.extend(node.left.as_deref());
+            queue.extend(node.right.as_deref());
+        }
+        out.push(level);
+    }
+    out
+}
+<span class="t-kw">let</span> root = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">2</span>, left: leaf(<span class="t-num">1</span>), right: leaf(<span class="t-num">3</span>) }));
+assert_eq!(levels(&amp;root), [vec![<span class="t-num">2</span>], vec![<span class="t-num">1</span>, <span class="t-num">3</span>]]);</pre></div></section>
+<section><h3>Cena</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>rekurzija</td><td>O(n)</td><td>O(h) na stack-u programa</td></tr><tr><td>sopstveni stek</td><td>O(n)</td><td>O(h) na heap-u</td></tr><tr><td>red, po nivoima</td><td>O(n)</td><td>O(širina), najviše oko n / 2</td></tr><tr><td><a href="morisov-obilazak.html">Morisov obilazak</a></td><td>O(n)</td><td>O(1)</td></tr></tbody></table></div>
+<p>Brže od O(n) ne može, jer svaki čvor mora da se poseti.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Spajanje nizova.</b> Ako svaki poziv vraća svoj <code>Vec</code>, a roditelj ih spaja, isti brojevi se prepisuju na svakom nivou. Kod lanca je to O(n²). Bolje je da svi pozivi dopisuju u jedan niz.</li><li><b>Lanac.</b> Za duboko stablo rekurzija može da prepuni stack. Tada pomaže sopstveni stek, jer hip ima mnogo više mesta.</li><li><b>Rani izlaz.</b> Kad obilazak sme da stane čim nađe odgovor, i pozivi iznad moraju to da saznaju. Vraćanje <code>bool</code> uz <code>&amp;&amp;</code> to rešava samo od sebe.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0094_inorder_traversal/index.html">94. Binary Tree Inorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.</li><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0100_same_tree/index.html">100. Same Tree</a>: Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0107_level_order_bottom/index.html">107. Binary Tree Level Order Traversal II</a>: Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0144_preorder_traversal/index.html">144. Binary Tree Preorder Traversal</a>: Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.</li><li><a href="../problems/leetcode_0145_postorder_traversal/index.html">145. Binary Tree Postorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html">230. Kth Smallest Element in a BST</a>: k-ta najmanja vrednost u binarnom stablu pretrage: obilazak po redu koji stane čim izbroji k čvorova.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="morisov-obilazak.html">Morris traversal</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="stablo-iz-obilazaka.html">Tree from traversals</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":137,"of":145,"prev":{"name":"Tree successor","href":"sledbenik-u-stablu.html"},"next":{"name":"Trie","href":"trie.html"}}]);</script>
+</body>
+</html>

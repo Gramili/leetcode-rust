@@ -1,0 +1,29 @@
+{
+  "random": [
+    {"n": 10, "linear_scan": 12.2, "halves": 26.8, "compare_last": 28.1, "trimmed_tail": 15.7},
+    {"n": 30, "linear_scan": 17.8, "halves": 37.9, "compare_last": 37.9, "trimmed_tail": 19.1},
+    {"n": 100, "linear_scan": 35.2, "halves": 54.9, "compare_last": 52.2, "trimmed_tail": 27.1},
+    {"n": 300, "linear_scan": 92.2, "halves": 79.7, "compare_last": 72.3, "trimmed_tail": 42.0},
+    {"n": 1000, "linear_scan": 273.4, "halves": 119.4, "compare_last": 109.6, "trimmed_tail": 70.7},
+    {"n": 3000, "linear_scan": 789.6, "halves": 202.4, "compare_last": 189.0, "trimmed_tail": 148.9},
+    {"n": 5000, "linear_scan": 1305.0, "halves": 279.3, "compare_last": 262.8, "trimmed_tail": 223.8}
+  ],
+  "few": [
+    {"n": 10, "linear_scan": 12.2, "halves": 29.2, "compare_last": 30.8, "trimmed_tail": 22.7},
+    {"n": 30, "linear_scan": 18.0, "halves": 44.3, "compare_last": 40.2, "trimmed_tail": 29.5},
+    {"n": 100, "linear_scan": 35.5, "halves": 91.9, "compare_last": 57.3, "trimmed_tail": 41.0},
+    {"n": 300, "linear_scan": 91.8, "halves": 226.8, "compare_last": 96.6, "trimmed_tail": 64.3},
+    {"n": 1000, "linear_scan": 273.3, "halves": 760.5, "compare_last": 216.5, "trimmed_tail": 106.3},
+    {"n": 3000, "linear_scan": 786.5, "halves": 2114.7, "compare_last": 549.0, "trimmed_tail": 207.8},
+    {"n": 5000, "linear_scan": 1299.8, "halves": 3473.6, "compare_last": 874.0, "trimmed_tail": 301.1}
+  ],
+  "flat": [
+    {"n": 10, "linear_scan": 12.2, "halves": 35.8, "compare_last": 26.6, "trimmed_tail": 21.7},
+    {"n": 30, "linear_scan": 17.9, "halves": 96.2, "compare_last": 39.5, "trimmed_tail": 32.5},
+    {"n": 100, "linear_scan": 35.4, "halves": 319.6, "compare_last": 81.8, "trimmed_tail": 45.1},
+    {"n": 300, "linear_scan": 91.0, "halves": 967.9, "compare_last": 188.6, "trimmed_tail": 70.1},
+    {"n": 1000, "linear_scan": 273.0, "halves": 3527.7, "compare_last": 552.5, "trimmed_tail": 140.3},
+    {"n": 3000, "linear_scan": 785.5, "halves": 10080.1, "compare_last": 1597.2, "trimmed_tail": 329.9},
+    {"n": 5000, "linear_scan": 1300.2, "halves": 16388.0, "compare_last": 2605.1, "trimmed_tail": 512.8}
+  ]
+}

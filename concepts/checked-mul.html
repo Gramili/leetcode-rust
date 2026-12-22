@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checked_mul</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">checked_mul</h1><p>Računska operacija koja umesto pogrešnog broja vraća None kad rezultat ne staje u tip.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.checked_mul" target="_blank" rel="noopener">i32::checked_mul ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.checked_add" target="_blank" rel="noopener">i32::checked_add ↗</a><a href="https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow" target="_blank" rel="noopener">Prekoračenje celih brojeva (knjiga) ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Svaki celobrojni tip ima granice. Kad rezultat pređe preko njih, nastaje <b>prekoračenje</b>. <code>checked_mul</code> množi i odmah proverava: ako proizvod staje, vraća <code>Some</code>, a ako ne staje, <code>None</code>.</p>
+<pre><span class="t-kw">let</span> a: <span class="t-ty">i32</span> = <span class="t-num">50_000</span>;
+
+assert_eq!(a.checked_mul(<span class="t-num">40_000</span>), <span class="t-ty">Some</span>(<span class="t-num">2_000_000_000</span>));
+assert_eq!(a.checked_mul(<span class="t-num">50_000</span>), <span class="t-ty">None</span>); <span class="t-com">// 2,5 milijardi ne staje u i32</span></pre>
+<p>Pogrešna vrednost se ne pojavljuje, pa ne može ni da se upotrebi. Do broja se dolazi samo kroz <code>Option</code>, i kompajler ne dozvoljava da se provera zaboravi.</p></div></section>
+<section><h3>Šta radi običan znak *</h3><div><div class="scroll"><table><thead><tr><th>Situacija</th><th>Šta se desi</th></tr></thead><tbody><tr><td>Razvojna verzija (<code>cargo run</code>, <code>cargo test</code>)</td><td>Program se prekida sa porukom</td></tr><tr><td><code>--release</code></td><td>Vrednost se podrazumevano premota i program nastavlja</td></tr></tbody></table></div>
+<p>Premotavanje je opasnije, jer se ne vidi. Dobije se broj koji izgleda sasvim obično. Zato greška može da prođe kroz sve probe, a pojavi se tek sa većim podacima.</p></div></section>
+<section><h3>Cela porodica</h3><div><p>Ista četiri ponašanja postoje za sabiranje, oduzimanje i množenje:</p>
+<div class="scroll"><table><thead><tr><th>Početak naziva</th><th>Kad rezultat ne staje</th></tr></thead><tbody><tr><td><code>checked_</code></td><td>Vraća <code>None</code></td></tr><tr><td><code>saturating_</code></td><td>Ostaje na granici tipa</td></tr><tr><td><code>wrapping_</code></td><td>Premotava, namerno</td></tr><tr><td><code>overflowing_</code></td><td>Vraća premotanu vrednost i <code>true</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> max = <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>;
+
+assert_eq!(max.checked_add(<span class="t-num">1</span>), <span class="t-ty">None</span>);
+assert_eq!(max.saturating_add(<span class="t-num">1</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);
+assert_eq!(max.wrapping_add(<span class="t-num">1</span>), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+assert_eq!(max.overflowing_add(<span class="t-num">1</span>), (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-kw">true</span>));</pre>
+<p>Verzija sa zasićenjem ima svoju stranicu: <a href="saturating-mul.html">saturating_mul</a>.</p></div></section>
+<section><h3>Više koraka zaredom</h3><div><p>Račun obično ima više operacija, a svaka može da prekorači. Povezuju se sa <code>and_then</code>: sledeći korak se izvrši samo ako je prethodni uspeo.</p>
+<pre><span class="t-kw">fn</span> push_digit(value: <span class="t-ty">i32</span>, digit: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    value
+        .checked_mul(<span class="t-num">10</span>)
+        .and_then(|shifted| shifted.checked_add(digit))
+}
+
+assert_eq!(push_digit(<span class="t-num">94</span>, <span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">942</span>));
+assert_eq!(push_digit(<span class="t-num">214_748_364</span>, <span class="t-num">8</span>), <span class="t-ty">None</span>);</pre>
+<p>U funkciji koja i sama vraća <code>Option</code> isto može kraće, sa znakom <code>?</code>. On kod <code>None</code> odmah izlazi iz funkcije:</p>
+<pre><span class="t-kw">fn</span> push_digit(value: <span class="t-ty">i32</span>, digit: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    value.checked_mul(<span class="t-num">10</span>)?.checked_add(digit)
+}
+
+assert_eq!(push_digit(<span class="t-num">94</span>, <span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">942</span>));
+assert_eq!(push_digit(<span class="t-num">214_748_364</span>, <span class="t-num">8</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Primer iz zadatka</h3><div><p>U zadatku <a href="../problems/leetcode_0007_reverse_integer/index.html#provera">Reverse Integer</a> rezultat raste cifru po cifru, a ako ne staje, vraća se nula. Za broj 1534236469 prvih devet cifara prolazi, a deseti korak ne:</p>
+<div class="strip"><div class="step"><span>result posle devet cifara</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>6</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>· 10 ne staje</span><div class="cells"><span class="c compare"><b>9</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>6</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>najveći i32</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c "><b>4</b></span><span class="c "><b>8</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span></div></div></div></div></section>
+<section><h3>Donja granica i druge operacije</h3><div><p>Provera radi na obe strane, bez posebnog koda za negativne brojeve:</p>
+<pre>assert_eq!((-50_000_i32).checked_mul(<span class="t-num">50_000</span>), <span class="t-ty">None</span>);
+
+<span class="t-com">// Kod tipa bez znaka je česta granica nula.</span>
+<span class="t-kw">let</span> empty: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = vec![];
+assert_eq!(empty.len().checked_sub(<span class="t-num">1</span>), <span class="t-ty">None</span>);
+
+<span class="t-com">// Deljenje nulom je isto None, umesto prekida programa.</span>
+assert_eq!(7_i32.checked_div(<span class="t-num">0</span>), <span class="t-ty">None</span>);</pre>
+<p>Dve operacije nad <code>i32::MIN</code> umeju da iznenade, jer 2.147.483.648 ne staje u <code>i32</code>:</p>
+<pre>assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_abs(), <span class="t-ty">None</span>);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_neg(), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Proveri svaki korak.</b> Ako se množi sa <code>*</code>, a tek sabira sa <code>checked_add</code>, provera stiže prekasno.</li><li><b>Veći tip je često jednostavniji.</b> Ako rezultat sigurno staje u <code>i64</code>, računaj tamo i proveri jednom, na kraju, sa <code>i32::try_from</code>.</li><li><b>None nije nula.</b> <code>unwrap_or(0)</code> ima smisla samo ako zadatak nulu zaista traži, jer se posle toga prava nula i prekoračenje više ne razlikuju.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0007_reverse_integer/index.html">7. Reverse Integer</a>: Obrni cifre celog broja, a vrati 0 ako rezultat ne staje u 32 bita.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="overflowing-add.html">overflowing_add</a><a class="tag" href="saturating-mul.html">saturating_mul</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":13,"of":117,"prev":{"name":"checked_add_signed","href":"checked-add-signed.html"},"next":{"name":"chunk_by","href":"chunk-by.html"}}]);</script>
+</body>
+</html>

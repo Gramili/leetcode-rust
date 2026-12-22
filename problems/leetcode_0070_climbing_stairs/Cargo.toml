@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0070_climbing_stairs"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

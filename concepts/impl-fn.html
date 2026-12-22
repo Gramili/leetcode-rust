@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>impl Fn</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">impl Fn</h1><p>Parametar koji prima funkciju ili zatvorenje, pa pozivalac zadaje uslov ili postupak.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/ops/trait.Fn.html" target="_blank" rel="noopener">Trait Fn ↗</a><a href="https://doc.rust-lang.org/std/ops/trait.FnMut.html" target="_blank" rel="noopener">Trait FnMut ↗</a><a href="https://doc.rust-lang.org/book/ch13-01-closures.html" target="_blank" rel="noopener">Knjiga: zatvorenja ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Funkcija kao <code>all</code> ne zna unapred šta treba da proveri. Uslov joj daje onaj ko je poziva, u obliku <b>zatvorenja</b> (engleski: <i>closure</i>), male funkcije bez imena: <code>|x| x &lt; 10</code>.</p>
+<p>Parametar koji to prima piše se <code>impl Fn(i32) -&gt; bool</code>. Čita se: bilo šta što može da se pozove sa jednim <code>i32</code>, a vrati <code>bool</code>.</p>
+<pre><span class="t-kw">fn</span> count(values: &amp;[<span class="t-ty">i32</span>], test: <span class="t-kw">impl</span> <span class="t-ty">Fn</span>(<span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span>) -&gt; <span class="t-ty">usize</span> {
+    values.iter().filter(|&amp;&amp;x| test(x)).count()
+}
+
+<span class="t-kw">let</span> limit = <span class="t-num">5</span>;
+assert_eq!(count(&amp;[<span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">3</span>, <span class="t-num">9</span>], |x| x &lt; limit), <span class="t-num">2</span>); <span class="t-com">// zatvorenje vidi limit</span>
+assert_eq!(count(&amp;[<span class="t-num">1</span>, -<span class="t-num">7</span>, <span class="t-num">3</span>], <span class="t-ty">i32</span>::is_negative), <span class="t-num">1</span>); <span class="t-com">// može i obična funkcija</span></pre>
+<p>Zatvorenje sme da koristi promenljive iz okoline, ovde <code>limit</code>. Obična <code>fn</code> to ne može, i to je glavna razlika između njih.</p></div></section>
+<section><h3>Tri vrste</h3><div><div class="scroll"><table><thead><tr><th>Trait</th><th>Šta zatvorenje radi sa okolinom</th><th>Koliko puta se poziva</th></tr></thead><tbody><tr><td><code>Fn</code></td><td>samo je čita</td><td>koliko god treba</td></tr><tr><td><code>FnMut</code></td><td>menja je</td><td>koliko god treba</td></tr><tr><td><code>FnOnce</code></td><td>uzima je sebi</td><td>jednom</td></tr></tbody></table></div>
+<p>Traži se najblaže što je dovoljno. Uslov koji samo poredi je <code>Fn</code>. Postupak koji nešto skuplja je <code>FnMut</code>:</p>
+<pre><span class="t-kw">fn</span> for_each(values: &amp;[<span class="t-ty">i32</span>], <span class="t-kw">mut</span> action: <span class="t-kw">impl</span> <span class="t-ty">FnMut</span>(<span class="t-ty">i32</span>)) {
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> values {
+        action(x);
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+for_each(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], |x| sum += x); <span class="t-com">// menja promenljivu iz okoline</span>
+assert_eq!(sum, <span class="t-num">6</span>);</pre></div></section>
+<section><h3>U rekurziji: prosledi referencu</h3><div><p>Kad funkcija poziva samu sebe dvaput, zatvorenje ne sme da se potroši u prvom pozivu. Zato se prima <code>&amp;impl Fn</code>:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> all(spot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, test: &amp;<span class="t-kw">impl</span> <span class="t-ty">Fn</span>(<span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot <span class="t-kw">else</span> { <span class="t-kw">return</span> <span class="t-kw">true</span> };
+    test(node.val) &amp;&amp; all(&amp;node.left, test) &amp;&amp; all(&amp;node.right, test)
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left: <span class="t-ty">None</span>, right: <span class="t-ty">None</span> }));
+<span class="t-kw">let</span> root = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">2</span>, left: leaf(<span class="t-num">1</span>), right: leaf(<span class="t-num">3</span>) }));
+assert!(all(&amp;root, &amp;|x| x &gt; <span class="t-num">0</span>));
+assert!(!all(&amp;root, &amp;|x| x &lt; <span class="t-num">3</span>));</pre>
+<p>Ista funkcija stoji u zadatku <a href="../problems/leetcode_0098_validate_bst/index.html#podstabla">98</a>, gde jednom proverava da je sve manje, a drugi put da je sve veće.</p>
+<p>Zamka je pozvati sledeći nivo sa <code>&amp;test</code> umesto <code>test</code>. Svaki nivo bi tada dodao još jednu referencu, dakle novi tip, i kompajler bi pravio novu verziju funkcije bez kraja. Takav program se ne prevede.</p></div></section>
+<section><h3>Da li košta</h3><div><p>Uglavnom ne. Za svako zatvorenje kompajler napravi posebnu verziju funkcije, pa poziv uslova može da se ugradi na licu mesta, kao da je ručno napisan. Cena je nešto veći program.</p>
+<p>Ako tip mora da bude isti za različita zatvorenja, na primer u nizu, koristi se <code>&amp;dyn Fn(i32) -&gt; bool</code>. Tada se adresa funkcije čita dok program radi.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zatvorenje pozajmljuje okolinu.</b> Dok ono živi, promenljiva koju menja ne može da se koristi drugde.</li><li><b>Kada ne treba.</b> Ako postoji samo jedan uslov, jednostavnije je napisati ga direktno u funkciji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0157_read_n_chars_read4/index.html">157. Read N Characters Given Read4</a>: Od komada po 4 znaka sastavi tačno n znakova fajla. Premium zadatak.</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="is-some-and-i-is-none-or.html">is_some_and and is_none_or</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":42,"of":117,"prev":{"name":"impl and methods","href":"impl-i-metode.html"},"next":{"name":"impl Iterator","href":"impl-iterator.html"}}]);</script>
+</body>
+</html>

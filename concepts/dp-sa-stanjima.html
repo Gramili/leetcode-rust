@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State machine DP</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>State machine DP</h1><p><b>DP sa stanjima.</b> Dinamičko programiranje u kom se za svaki korak pamti po jedan najbolji rezultat za svako od nekoliko stanja, na primer „drži akciju“ i „ne drži“.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnogi zadaci prolaze kroz niz korak po korak (dane, slova, polja), a u svakom koraku se donosi odluka. Šta se sme sledeće zavisi od toga <b>u kakvom se stanju</b> sada nalazi: da li se drži akcija, koliko je trgovina već obavljeno, da li je juče bila pauza.</p>
+<p>Takvih stanja je obično malo, dva, četiri, desetak. Za svako se pamti jedan broj: najbolji rezultat koji se može imati ako se posle ovog koraka nalazi baš u tom stanju. Sledeći korak se računa samo iz tih brojeva.</p>
+<div class="strip"><div class="step"><span>cena    </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c "><b>2</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>ne drži </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c found"><b>6</b></span><span class="c "><b>6</b></span><span class="c found"><b>11</b></span></div></div><div class="step"><span>drži    </span><div class="cells"><span class="c "><b>-1</b></span><span class="c "><b>-1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>4</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Ovo je <a href="dinamicko-programiranje.html">dinamičko programiranje</a> čija tabela ima po jedan red za svako stanje i po jednu kolonu za svaki korak. Pošto kolona zavisi samo od prethodne, dovoljno je pamtiti jednu, kao u <a href="jedan-red-tabele.html">jednom redu tabele</a>.</p></div></section>
+<section><h3>Kako se postavlja</h3><div><p>Tri pitanja vode do rešenja:</p>
+<ol><li><b>Koja su stanja?</b> Sve što utiče na to šta se sme dalje, a ništa više. Za berzu sa neograničenim trgovinama: drži, ne drži.</li><li><b>Kako se prelazi iz stanja u stanje?</b> Svaka strelica je jedna odluka: kupi, prodaj, čekaj. Uz strelicu ide i šta ona donese ili košta.</li><li><b>Šta je na početku, a šta je odgovor?</b> Pre prvog koraka je obično dozvoljeno samo jedno stanje; ostala dobiju „nemoguće“.</li></ol>
+<pre><span class="t-kw">fn</span> max_profit(prices: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-com">// Pre prvog dana se akcija ne drži; „drži“ je nemoguće.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> free, <span class="t-kw">mut</span> hold) = (<span class="t-num">0</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span> / <span class="t-num">2</span>);
+    <span class="t-kw">for</span> &amp;price <span class="t-kw">in</span> prices {
+        <span class="t-com">// Oba nova stanja iz oba stara: prodaj ili čekaj, kupi ili čekaj.</span>
+        (free, hold) = (free.max(hold + price), hold.max(free - price));
+    }
+    free
+}
+
+assert_eq!(max_profit(&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">2</span>, <span class="t-num">7</span>]), <span class="t-num">11</span>);
+assert_eq!(max_profit(&amp;[<span class="t-num">7</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), <span class="t-num">0</span>);</pre>
+<p><code>i32::MIN / 2</code> znači „nemoguće“, a ostavlja mesta za račun bez prekoračenja. Ovde bi radio i sam <code>i32::MIN</code>, jer se cena na „drži“ samo dodaje. Ali čim neki prelaz od nemogućeg stanja nešto oduzme, na primer proviziju, <code>i32::MIN</code> bi prešao granicu opsega.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka su dve strategije posle istog koraka u istom stanju. Od tog trenutka imaju potpuno iste mogućnosti, pa će ona koja sada ima više i na kraju imati više, ma šta se dalje radilo. Zato od svih strategija u jednom stanju vredi pamtiti samo najbolju.</p>
+<p>Tu je ključ izbora stanja: ako bi dve strategije sa „istim“ stanjem ipak imale različite mogućnosti, stanje je izabrano preusko. Na primer, kad je broj trgovina ograničen, „drži“ nije dovoljno; mora se znati i koliko je trgovina već iskorišćeno.</p></div></section>
+<section><h3>Više stanja: brojanje</h3><div><p>Kad su dozvoljene najviše dve trgovine, stanja su četiri, poređana u lanac: posle prve kupovine, posle prve prodaje, posle druge kupovine, posle druge prodaje.</p>
+<pre><span class="t-kw">fn</span> two_trades(prices: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> buy1, <span class="t-kw">mut</span> sell1) = (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-num">0</span>);
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> buy2, <span class="t-kw">mut</span> sell2) = (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> &amp;p <span class="t-kw">in</span> prices {
+        buy1 = buy1.max(-p);
+        sell1 = sell1.max(buy1 + p);
+        buy2 = buy2.max(sell1 - p);
+        sell2 = sell2.max(buy2 + p);
+    }
+    sell2
+}
+
+assert_eq!(two_trades(&amp;[<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>]), <span class="t-num">6</span>);
+assert_eq!(two_trades(&amp;[<span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">2</span>, <span class="t-num">9</span>]), <span class="t-num">13</span>);</pre>
+<p>Za najviše k trgovina stanja ima 2k, a vreme je O(k · n). Više od n/2 trgovina nikad ne treba, jer svaka troši bar dva dana. Ceo lanac za proizvoljno k je u zadatku <a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html#stanja">Best Time to Buy and Sell Stock IV</a>, a tamo se vidi i kako se broj stanja vraća na dva, pomoću <a href="kazna-umesto-ogranicenja.html">kazne umesto ograničenja</a>.</p></div></section>
+<section><h3>Isti obrazac, druga pravila</h3><div><p>Ista dva stanja, sa malom izmenom prelaza, rešavaju i druge varijante:</p>
+<ul><li><b>Provizija po trgovini:</b> pri prodaji se oduzme provizija, <code>hold + price - fee</code>.</li><li><b>Dan pauze posle prodaje:</b> treće stanje „upravo prodao“, iz kog se sutra može samo u „ne drži“.</li><li><b>Najveći proizvod dela niza:</b> stanja su „najveći“ i „najmanji“ proizvod koji se završava ovde, jer negativan broj zamenjuje uloge.</li></ul>
+<p>To je u suštini <a href="konacni-automat.html">konačni automat</a> kome se uz svako stanje pamti i najbolji broj.</p></div></section>
+<section><h3>Kada redosled naredbi smeta</h3><div><p>U lancu od četiri stanja svaka naredba koristi vrednost koju je prethodna <b>već promenila</b> za isti dan. To znači „kupi i prodaj istog dana“, što donosi 0 i ne smeta. Ali kad prelaz košta (provizija) ili ima pauzu, isti dan ne sme da se iskoristi dvaput. Tada se nove vrednosti računaju iz kopije starih, ili dodelom torke kao u prvom primeru.</p></div></section>
+<section><h3>Stanja kao krajnosti</h3><div><p>Stanje ne mora da bude odluka („držim“, „ne držim“). Ponekad je to samo <b>druga mera</b> istog dela. Kod najvećeg proizvoda neprekidnog dela pamti se najveći i najmanji proizvod koji se završava na ovom mestu. Najmanji izgleda beskorisno, ali negativan broj ga jednim množenjem pretvori u najveći:</p>
+<pre><span class="t-kw">fn</span> max_product(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> best, <span class="t-kw">mut</span> high, <span class="t-kw">mut</span> low) = (nums[<span class="t-num">0</span>], nums[<span class="t-num">0</span>], nums[<span class="t-num">0</span>]);
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> &amp;nums[<span class="t-num">1</span>..] {
+        <span class="t-com">// Oba proizvoda se računaju iz starih vrednosti, pre izmene.</span>
+        <span class="t-kw">let</span> (a, b) = (high * x, low * x);
+        (high, low) = (x.max(a).max(b), x.min(a).min(b));
+        best = best.max(high);
+    }
+    best
+}
+
+assert_eq!(max_product(&amp;[-<span class="t-num">2</span>, <span class="t-num">3</span>, -<span class="t-num">4</span>]), <span class="t-num">24</span>);
+assert_eq!(max_product(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, -<span class="t-num">2</span>, <span class="t-num">4</span>]), <span class="t-num">6</span>);</pre>
+<p>Pravilo je isto kao kod odluka: za svako stanje jedan broj, i svaki novi se računa samo iz starih. <a href="../problems/leetcode_0152_max_product_subarray/index.html#najveci_i_najmanji">Maximum Product Subarray</a> prikazuje oba reda korak po korak.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad je stanja mnogo.</b> Ako stanje mora da pamti, recimo, skup već posećenih mesta, stanja ima eksponencijalno mnogo. Tada je to <a href="bitmaska.html">bitmaska</a> ili pretraga.</li><li><b>Kad postoji direktna formula.</b> Bez ograničenja broja trgovina dovoljno je sabrati sve dnevne poraste cene; to je <a href="pohlepni-izbor.html">pohlepni izbor</a> i brži je od dva stanja.</li></ul></div></section>
+<section><h3>Gde se vidi na delu</h3><div><ul><li><a href="../problems/leetcode_0122_best_time_stock_2/index.html#stanja">Dva stanja, drži i ne drži</a>: tabela sa dva reda, i strelice koje pokazuju iz kog stanja je stigao najbolji broj.</li><li><a href="../problems/leetcode_0123_best_time_stock_3/index.html#stanja">Četiri stanja za dve trgovine</a>: lanac kupovina i prodaja.</li><li><a href="../problems/leetcode_0152_max_product_subarray/index.html#najveci_i_najmanji">Najveći i najmanji proizvod</a>: dva stanja nisu odluke, nego krajnosti. Pamti se najveći i najmanji proizvod koji se završava na ovom mestu, jer negativan broj zameni njihove uloge.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html#jedan_prolaz">Kuće u krugu</a>: stanje je odluka sa samog početka. Jedan račun zna za prvu kuću, a drugi se pravi da ne postoji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0122_best_time_stock_2/index.html">122. Best Time to Buy and Sell Stock II</a>: Najveća ukupna zarada uz neograničen broj trgovina, sa najviše jednom akcijom u ruci.</li><li><a href="../problems/leetcode_0123_best_time_stock_3/index.html">123. Best Time to Buy and Sell Stock III</a>: Najveća ukupna zarada sa najviše dve trgovine koje se ne preklapaju.</li><li><a href="../problems/leetcode_0152_max_product_subarray/index.html">152. Maximum Product Subarray</a>: Nađi neprekidan deo niza sa najvećim proizvodom, uz negativne brojeve i nule.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="kadaneov-algoritam.html">Kadane's algorithm</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":126,"of":145,"prev":{"name":"Staircase search","href":"stepenicasta-pretraga.html"},"next":{"name":"Structural sharing","href":"zajednicki-delovi.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix products</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Prefix products</h1><p><b>Prefiksni proizvodi.</b> Proizvod svega levo i svega desno od svakog mesta. Zajedno daju rezultat „svih osim ovog“ bez deljenja, i rade za svaku operaciju, i onu koja se ne poništava.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Za svako mesto niza treba rezultat <b>svih ostalih</b>: proizvod bez tog broja, zajednički delilac bez tog broja, prava korisnika bez te uloge. Ako se svaki put kreće ispočetka, za n mesta je to n² koraka.</p>
+<p>Izostavljeno mesto preseče niz na dva cela dela. Levi delovi susednih mesta se razlikuju za jedan broj, a desni takođe:</p>
+<div class="strip"><div class="step"><span>niz, mesto 2 se izostavlja</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c dim"><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>levo od mesta 2           </span><div class="cells"><span class="c active"><b>3</b></span><span class="c active"><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>desno od mesta 2          </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>2</b></span></div></div></div>
+<p>Zato su dovoljna dva prolaza. Jedan ide sleva i za svako mesto zna proizvod svega pre njega, a drugi zdesna i zna proizvod svega posle njega:</p>
+<div class="strip"><div class="step"><span>niz            </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>proizvod levo  </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c active"><b>6</b></span><span class="c "><b>24</b></span><span class="c "><b>120</b></span></div></div><div class="step"><span>proizvod desno </span><div class="cells"><span class="c "><b>80</b></span><span class="c "><b>40</b></span><span class="c compare"><b>10</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>levo · desno   </span><div class="cells"><span class="c "><b>80</b></span><span class="c "><b>120</b></span><span class="c found"><b>60</b></span><span class="c "><b>48</b></span><span class="c "><b>120</b></span></div></div></div>
+<p>Na mestu 2 je 6 · 10 = 60, a to je 3 · 2 · 5 · 2. Broj 4 nije ni u jednom od ta dva.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Levi proizvodi mogu odmah da se upišu u rezultat. Desni se u drugom prolazu čitaju redom, pa je umesto niza dovoljan jedan broj:</p>
+<pre><span class="t-kw">fn</span> product_except_self(nums: &amp;[<span class="t-ty">i64</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::with_capacity(nums.len());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left = <span class="t-num">1</span>;
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        result.push(left); <span class="t-com">// prvo upis</span>
+        left *= x;         <span class="t-com">// pa tek onda sam broj</span>
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> right = <span class="t-num">1</span>;
+    <span class="t-kw">for</span> (slot, &amp;x) <span class="t-kw">in</span> result.iter_mut().zip(nums).rev() {
+        *slot *= right;
+        right *= x;
+    }
+    result
+}
+
+assert_eq!(product_except_self(&amp;[<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">2</span>]), [<span class="t-num">80</span>, <span class="t-num">120</span>, <span class="t-num">60</span>, <span class="t-num">48</span>, <span class="t-num">120</span>]);
+assert_eq!(product_except_self(&amp;[<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">5</span>]), [<span class="t-num">0</span>, <span class="t-num">10</span>, <span class="t-num">0</span>]);
+assert_eq!(product_except_self(&amp;[<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">0</span>]), [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre>
+<p>Nule ne traže poseban slučaj. Korak po korak je to prikazano u zadatku <a href="../problems/leetcode_0238_product_of_array_except_self/index.html#u_mestu">Product of Array Except Self</a>, a oblik sa oba sačuvana niza <a href="../problems/leetcode_0238_product_of_array_except_self/index.html#dva_niza">pored njega</a>.</p></div></section>
+<section><h3>Veza sa prefiksnim zbirovima</h3><div><p>Kod <a href="prefiksni-zbirovi.html">prefiksnih zbirova</a> je dovoljan jedan smer. Zbir dela se dobije tako što se od većeg zbira <b>oduzme</b> početak, a zbir svih osim jednog je ukupan zbir minus taj broj. Drugi prolaz nije potreban, jer oduzimanje poništava sabiranje.</p>
+<p>Isti postupak za proizvod glasi: umesto oduzimanja, deljenje. Proizvod od mesta a do pre mesta b je <code>P[b] / P[a]</code>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> p = vec![<span class="t-num">1</span>];
+<span class="t-kw">for</span> x <span class="t-kw">in</span> nums {
+    p.push(p[p.len() - <span class="t-num">1</span>] * x);
+}
+assert_eq!(p, [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">24</span>, <span class="t-num">120</span>, <span class="t-num">240</span>]);
+assert_eq!(p[<span class="t-num">4</span>] / p[<span class="t-num">1</span>], <span class="t-num">2</span> * <span class="t-num">4</span> * <span class="t-num">5</span>);</pre>
+<p>To radi sve dok u nizu nema nule.</p></div></section>
+<section><h3>Zašto je nula problem</h3><div><p>Oduzimanje poništava dodavanje <b>svakog</b> broja. Deljenje poništava množenje svakog broja <b>osim nule</b>. Kad se jednom pomnoži nulom, ono pre nje je izgubljeno: i 6 · 0 i 7 · 0 su 0, pa se iz nule ne vidi da li je bilo 6 ili 7.</p>
+<div class="strip"><div class="step"><span>niz</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c compare"><b>0</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>P  </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span></div></div></div>
+<p>Za deo <code>5, 2</code> bi trebalo izračunati 0 / 0. Proizvod je 10, ali u <code>P</code> ga više nema.</p>
+<p>Ako deljenje jeste dozvoljeno, nule mogu da se broje odvojeno, a množi se samo ostalo:</p>
+<pre><span class="t-com">/// Za svaki početak: proizvod brojeva koji nisu nula, i broj nula.</span>
+<span class="t-kw">fn</span> prefixes(nums: &amp;[<span class="t-ty">i64</span>]) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i64</span>, <span class="t-ty">usize</span>)&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = vec![(<span class="t-num">1</span>, <span class="t-num">0</span>)];
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        <span class="t-kw">let</span> (product, zeros) = all[all.len() - <span class="t-num">1</span>];
+        all.push(<span class="t-kw">if</span> x == <span class="t-num">0</span> { (product, zeros + <span class="t-num">1</span>) } <span class="t-kw">else</span> { (product * x, zeros) });
+    }
+    all
+}
+
+<span class="t-kw">fn</span> range(all: &amp;[(<span class="t-ty">i64</span>, <span class="t-ty">usize</span>)], from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i64</span> {
+    <span class="t-kw">let</span> ((p, a), (q, b)) = (all[from], all[to]);
+    <span class="t-kw">if</span> a == b { q / p } <span class="t-kw">else</span> { <span class="t-num">0</span> } <span class="t-com">// nula u delu odlučuje sama</span>
+}
+
+<span class="t-kw">let</span> all = prefixes(&amp;[<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">2</span>]);
+assert_eq!(range(&amp;all, <span class="t-num">3</span>, <span class="t-num">5</span>), <span class="t-num">10</span>);
+assert_eq!(range(&amp;all, <span class="t-num">0</span>, <span class="t-num">2</span>), <span class="t-num">6</span>);
+assert_eq!(range(&amp;all, <span class="t-num">1</span>, <span class="t-num">4</span>), <span class="t-num">0</span>);</pre>
+<p>Deljenje ima još dve mane. Ukupan proizvod mora da stane u tip, iako se traže samo manji delovi. Kod decimalnih brojeva se uz to rezultat zaokruži i pri množenju i pri deljenju.</p></div></section>
+<section><h3>Operacije bez obrnute</h3><div><p>Za mnogo operacija obrnuta ne postoji ni za jednu vrednost. Iz najvećeg broja se ne vidi drugi po veličini, iz unije skupova se ne vidi ko je šta doneo, a iz spojenih podešavanja se ne vidi šta je koji sloj prepisao. Kod svih njih „sve, pa poništi jedan“ ne može ni da se zapiše, a „sve levo, pa sve desno“ radi bez izmene. Potrebna su samo dva uslova:</p>
+<ul><li><b>grupisanje ne menja rezultat</b>: <code>(a · b) · c</code> je isto što i <code>a · (b · c)</code>;</li><li><b>postoji prazna vrednost</b> koja ne menja ništa: 1 za proizvod, 0 za zajednički delilac, prazan skup za uniju.</li></ul>
+<p>Redosled <b>ne mora</b> da bude slobodan, jer se uvek spaja ono levo sa onim desno, pravim redom.</p>
+<pre><span class="t-kw">fn</span> all_except_each&lt;<span class="t-ty">T</span>: <span class="t-ty">Clone</span>&gt;(
+    items: &amp;[<span class="t-ty">T</span>],
+    empty: <span class="t-ty">T</span>,
+    join: <span class="t-kw">impl</span> <span class="t-ty">Fn</span>(&amp;<span class="t-ty">T</span>, &amp;<span class="t-ty">T</span>) -&gt; <span class="t-ty">T</span>,
+) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::with_capacity(items.len());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left = empty.clone();
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> items {
+        result.push(left.clone());
+        left = join(&amp;left, x);
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> right = empty;
+    <span class="t-kw">for</span> (slot, x) <span class="t-kw">in</span> result.iter_mut().zip(items).rev() {
+        *slot = join(slot, &amp;right);
+        right = join(x, &amp;right); <span class="t-com">// x stoji levo od onog što je već spojeno</span>
+    }
+    result
+}
+
+<span class="t-com">// Najveći zajednički delilac svih osim jednog.</span>
+<span class="t-kw">fn</span> gcd(a: &amp;<span class="t-ty">u32</span>, b: &amp;<span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> *b == <span class="t-num">0</span> { *a } <span class="t-kw">else</span> { gcd(b, &amp;(a % b)) }
+}
+assert_eq!(all_except_each(&amp;[<span class="t-num">12</span>, <span class="t-num">18</span>, <span class="t-num">7</span>, <span class="t-num">24</span>], <span class="t-num">0</span>, gcd), [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">6</span>, <span class="t-num">1</span>]);
+
+<span class="t-com">// Prava iz uloga, kao bitovi: šta korisniku ostaje bez jedne uloge?</span>
+<span class="t-kw">let</span> roles = [0b0011, 0b0110, 0b1000_u32];
+assert_eq!(all_except_each(&amp;roles, <span class="t-num">0</span>, |a, b| a | b), [0b1110, 0b1011, 0b0111]);
+
+<span class="t-com">// Redosled je sačuvan: tekst bez jednog dela.</span>
+<span class="t-kw">let</span> parts = [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>].map(<span class="t-ty">String</span>::from);
+<span class="t-kw">let</span> without = all_except_each(&amp;parts, <span class="t-ty">String</span>::new(), |a, b| format!(<span class="t-num">"{a}{b}"</span>));
+assert_eq!(without, [<span class="t-num">"bc"</span>, <span class="t-num">"ac"</span>, <span class="t-num">"ab"</span>]);</pre>
+<p>Prvi primer odmah kaže i koji broj kvari delilac: bez broja 7 je 6, a sa njim 1.</p>
+<p>U poslednjem primeru je broj spajanja linearan, ali svako kopira sve duži tekst. Zato ukupno vreme nije O(n). To važi za svaku vrednost koja spajanjem raste.</p></div></section>
+<section><h3>Kada postoji nešto jednostavnije</h3><div><ul><li><b>Zbir, isključivo ili, brojanje.</b> Obrnuta operacija postoji za svaku vrednost: <code>ukupno - x</code> ili <code>ukupno ^ x</code>. Jedan prolaz i bez drugog niza.</li><li><b>Najveći ili najmanji osim ovog.</b> Dovoljne su dve najveće vrednosti celog niza. Odgovor je najveća, osim na mestu gde ona stoji, a tamo druga.</li><li><b>„Da li svi ostali ispunjavaju uslov“.</b> Broji se koliko ih ne ispunjava. Kad je taj broj 0, ili je 1 i to baš ovaj, odgovor je da.</li><li><b>Treba samo jedno mesto.</b> Običan prolaz koji ga preskoči.</li></ul>
+<pre><span class="t-kw">fn</span> max_except_each(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> first, <span class="t-kw">mut</span> second) = (<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        <span class="t-kw">if</span> x &gt; first {
+            (first, second) = (x, first);
+        } <span class="t-kw">else</span> {
+            second = second.max(x); <span class="t-com">// i jednak najvećem je drugi po redu</span>
+        }
+    }
+    nums.iter().map(|&amp;x| <span class="t-kw">if</span> x == first { second } <span class="t-kw">else</span> { first }).collect()
+}
+
+assert_eq!(max_except_each(&amp;[<span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">7</span>]), [<span class="t-num">9</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">9</span>]);
+assert_eq!(max_except_each(&amp;[<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">1</span>]), [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>]);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Izostavlja se proizvoljan deo, a ne jedno mesto.</b> Za „sve osim od a do b“ su potrebna oba sačuvana niza: levo od a, desno od b. Jedan niz i jedan broj nisu dovoljni.</li><li><b>Pitanje o proizvoljnom delu, bez obrnute operacije.</b> Prefiks i sufiks znaju samo delove koji dodiruju ivicu. Tada se koristi segmentno stablo, ili tabela delova čija je dužina stepen dvojke.</li><li><b>Niz se menja između pitanja.</b> Promena na jednom mestu kvari leve proizvode svih mesta posle njega i desne svih pre njega. Segmentno stablo promenu obradi u O(log n).</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Početna vrednost je prazna vrednost operacije.</b> Za proizvod 1, a ne 0: nula bi poništila sve.</li><li><b>Prvo iskoristi, pa dodaj.</b> Obrnut redosled ubaci broj u njegov sopstveni rezultat.</li><li><b>Prekoračenje usput.</b> Rezultat za svako mesto može da staje, a proizvod celog niza ne. Kod celih brojeva pomaže <a href="wrapping-add.html">wrapping_mul</a>: računa ostatak pri deljenju sa 2³², a on je na kraju tačan ako tačan rezultat staje. Deljenje prelivenog proizvoda tu osobinu nema.</li></ul>
+<pre><span class="t-kw">let</span> nums = [2_i32; <span class="t-num">31</span>];
+<span class="t-com">// svih 31 je 2^31 i ne staje, a bez jednog je 2^30 i staje</span>
+<span class="t-kw">let</span> all = nums.iter().fold(1_i32, |p, x| p.wrapping_mul(*x));
+assert_eq!(all, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+assert_eq!(all / <span class="t-num">2</span>, -(<span class="t-num">1</span> &lt;&lt; <span class="t-num">30</span>)); <span class="t-com">// pogrešan znak</span>
+assert_eq!(nums[<span class="t-num">1</span>..].iter().product::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">1</span> &lt;&lt; <span class="t-num">30</span>);</pre></div></section>
+<section><h3>Složenost</h3><div><p>Dva prolaza, dakle <b>O(n)</b> spajanja. Dodatna memorija je jedna vrednost kad se levi deo upisuje u sam rezultat, a dva niza kad oba dela treba sačuvati. Koliko to vredi na merenju, piše u poređenju kod zadatka <a href="../problems/leetcode_0238_product_of_array_except_self/index.html#poredjenje">238</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0238_product_of_array_except_self/index.html">238. Product of Array Except Self</a>: Za svako mesto niza proizvod svih ostalih brojeva, u O(n) i bez deljenja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="dva-prolaza-u-suprotnim-smerovima.html">Forward and backward passes</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":96,"of":145,"prev":{"name":"Prefix maxima","href":"prefiksni-maksimumi.html"},"next":{"name":"Prefix sums","href":"prefiksni-zbirovi.html"}}]);</script>
+</body>
+</html>

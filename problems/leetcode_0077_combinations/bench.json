@@ -1,0 +1,29 @@
+{
+  "half": [
+    {"n": 4, "all_masks": 231.4, "backtracking": 262.0, "gosper": 208.4, "next_combination": 229.6},
+    {"n": 6, "all_masks": 762.0, "backtracking": 747.1, "gosper": 590.9, "next_combination": 654.0},
+    {"n": 8, "all_masks": 2890.7, "backtracking": 2463.1, "gosper": 2018.7, "next_combination": 2121.6},
+    {"n": 10, "all_masks": 12988.9, "backtracking": 9776.2, "gosper": 8243.9, "next_combination": 8387.7},
+    {"n": 12, "all_masks": 71514.5, "backtracking": 35392.3, "gosper": 30950.5, "next_combination": 30503.2},
+    {"n": 16, "all_masks": 1117111.6, "backtracking": 448341.2, "gosper": 399464.8, "next_combination": 380795.1},
+    {"n": 20, "all_masks": 17220631.0, "backtracking": 6606246.5, "gosper": 6105998.0, "next_combination": 5649607.5}
+  ],
+  "two": [
+    {"n": 4, "all_masks": 231.4, "backtracking": 254.4, "gosper": 208.4, "next_combination": 230.0},
+    {"n": 6, "all_masks": 596.3, "backtracking": 556.1, "gosper": 453.8, "next_combination": 496.5},
+    {"n": 8, "all_masks": 1432.1, "backtracking": 971.0, "gosper": 810.5, "next_combination": 872.2},
+    {"n": 10, "all_masks": 3858.3, "backtracking": 1507.2, "gosper": 1279.7, "next_combination": 1362.5},
+    {"n": 12, "all_masks": 12174.2, "backtracking": 2166.4, "gosper": 1855.0, "next_combination": 1949.8},
+    {"n": 16, "all_masks": 160370.1, "backtracking": 4358.1, "gosper": 3781.4, "next_combination": 3893.4},
+    {"n": 20, "all_masks": 2487037.6, "backtracking": 6764.8, "gosper": 5919.3, "next_combination": 6075.2}
+  ],
+  "all_but_two": [
+    {"n": 4, "all_masks": 231.2, "backtracking": 253.4, "gosper": 208.2, "next_combination": 228.1},
+    {"n": 6, "all_masks": 620.8, "backtracking": 594.0, "gosper": 481.9, "next_combination": 496.5},
+    {"n": 8, "all_masks": 1559.9, "backtracking": 1157.1, "gosper": 911.4, "next_combination": 927.9},
+    {"n": 10, "all_masks": 4102.0, "backtracking": 1983.6, "gosper": 1508.2, "next_combination": 1479.7},
+    {"n": 12, "all_masks": 12420.0, "backtracking": 3152.2, "gosper": 2285.7, "next_combination": 2284.7},
+    {"n": 16, "all_masks": 161027.2, "backtracking": 7134.7, "gosper": 5175.8, "next_combination": 4848.5},
+    {"n": 20, "all_masks": 2485946.8, "backtracking": 12753.0, "gosper": 9049.9, "next_combination": 8109.1}
+  ]
+}

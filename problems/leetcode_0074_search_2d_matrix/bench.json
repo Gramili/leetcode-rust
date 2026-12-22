@@ -1,0 +1,29 @@
+{
+  "hit": [
+    {"n": 2, "full_scan": 17.2, "staircase": 15.2, "one_array": 27.1, "row_then_column": 9.0},
+    {"n": 5, "full_scan": 30.4, "staircase": 27.0, "one_array": 54.9, "row_then_column": 26.0},
+    {"n": 10, "full_scan": 63.1, "staircase": 47.2, "one_array": 89.5, "row_then_column": 50.8},
+    {"n": 20, "full_scan": 99.4, "staircase": 78.6, "one_array": 133.9, "row_then_column": 81.6},
+    {"n": 50, "full_scan": 285.7, "staircase": 170.6, "one_array": 219.9, "row_then_column": 147.0},
+    {"n": 100, "full_scan": 832.9, "staircase": 343.0, "one_array": 332.7, "row_then_column": 251.3},
+    {"n": 300, "full_scan": 7781.1, "staircase": 1018.5, "one_array": 692.5, "row_then_column": 643.1}
+  ],
+  "miss": [
+    {"n": 2, "full_scan": 11.1, "staircase": 16.5, "one_array": 29.6, "row_then_column": 9.1},
+    {"n": 5, "full_scan": 31.4, "staircase": 31.9, "one_array": 61.6, "row_then_column": 26.0},
+    {"n": 10, "full_scan": 92.0, "staircase": 56.6, "one_array": 98.2, "row_then_column": 51.0},
+    {"n": 20, "full_scan": 145.1, "staircase": 99.3, "one_array": 143.3, "row_then_column": 81.7},
+    {"n": 50, "full_scan": 464.2, "staircase": 220.0, "one_array": 229.6, "row_then_column": 147.0},
+    {"n": 100, "full_scan": 1471.1, "staircase": 431.7, "one_array": 340.6, "row_then_column": 250.2},
+    {"n": 300, "full_scan": 15064.6, "staircase": 1265.8, "one_array": 695.4, "row_then_column": 643.1}
+  ],
+  "corner": [
+    {"n": 2, "full_scan": 9.6, "staircase": 8.3, "one_array": 9.9, "row_then_column": 9.0},
+    {"n": 5, "full_scan": 31.8, "staircase": 25.5, "one_array": 41.9, "row_then_column": 25.2},
+    {"n": 10, "full_scan": 81.9, "staircase": 48.8, "one_array": 65.7, "row_then_column": 49.6},
+    {"n": 20, "full_scan": 136.4, "staircase": 92.4, "one_array": 98.6, "row_then_column": 81.0},
+    {"n": 50, "full_scan": 428.4, "staircase": 218.4, "one_array": 178.7, "row_then_column": 145.8},
+    {"n": 100, "full_scan": 1337.5, "staircase": 454.9, "one_array": 303.7, "row_then_column": 247.5},
+    {"n": 300, "full_scan": 13746.4, "staircase": 1507.4, "one_array": 643.2, "row_then_column": 631.5}
+  ]
+}

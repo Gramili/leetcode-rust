@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward DP</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Backward DP</h1><p><b>DP unazad.</b> Tabela se puni od cilja ka početku. Svako stanje pamti koliko vredi, ili koliko traži, ostatak puta, pa prošlost ne mora da se pamti.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="dinamicko-programiranje.html">Dinamičko programiranje</a> može da se puni u dva smera:</p>
+<ul><li><b>unapred:</b> „koliko najbolje mogu da stignem <i>dovde</i>“;</li><li><b>unazad:</b> „koliko najbolje mogu <i>odavde</i> do kraja“.</li></ul>
+<p>Često je svejedno. U zadatku sa najmanjim zbirom puta se broj isto tako lako sabira od starta kao i od cilja. Razlika se pojavi kad pravilo važi <b>usput</b>, a ne samo na kraju. Tada jedan smer traži da stanje pamti više podataka, a drugi se zadovolji jednim brojem.</p></div></section>
+<section><h3>Primer na jednoj liniji</h3><div><p>Na računu se redom dešavaju promene. Sa koliko najmanje novca treba početi da stanje nikad ne bude ispod 1? Za promene 4, −9, 8, −3 računa se od kraja:</p>
+<div class="strip"><div class="step"><span>promene                     </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>-9</b></span><span class="c "><b>8</b></span><span class="c "><b>-3</b></span></div></div><div class="step"><span>posle −3 mora ostati 1: 1+3 </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>posle 8 treba 4: 4−8, pa 1  </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>1</b></span><span class="c compare"><b>4</b></span></div></div><div class="step"><span>posle −9 treba 1: 1+9       </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>10</b></span><span class="c compare"><b>1</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>posle 4 treba 10: 10−4      </span><div class="cells"><span class="c found"><b>6</b></span><span class="c compare"><b>10</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Svaki broj kaže koliko treba imati <b>pre</b> te promene. Početnih 6 daje redom 10, 1, 9, 6: nigde ispod 1, a sa 5 bi u drugom koraku bilo 0.</p>
+<pre><span class="t-com">/// Najmanje početno stanje sa kojim ono nikad nije ispod 1.</span>
+<span class="t-kw">fn</span> needed(changes: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    changes.iter().rev().fold(<span class="t-num">1</span>, |need, change| (need - change).max(<span class="t-num">1</span>))
+}
+
+assert_eq!(needed(&amp;[<span class="t-num">4</span>, -<span class="t-num">9</span>, <span class="t-num">8</span>, -<span class="t-num">3</span>]), <span class="t-num">6</span>);
+assert_eq!(needed(&amp;[<span class="t-num">50</span>, -<span class="t-num">10</span>]), <span class="t-num">1</span>);
+assert_eq!(needed(&amp;[-<span class="t-num">10</span>, <span class="t-num">50</span>]), <span class="t-num">11</span>); <span class="t-com">// dobitak posle gubitka ne pomaže</span>
+assert_eq!(needed(&amp;[]), <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Zašto tu stoji max</h3><div><p>Treći korak u primeru računa 4 − 8 = −4. To bi značilo „može se ući i sa −4“, a stanje ispod 1 nije dozvoljeno. Zato se potreba podigne na najmanju dozvoljenu, 1.</p>
+<p>Bez toga bi se višak iz kasnijeg dobitka preneo na <b>ranije</b> gubitke. Za promene −10, 50 bi ispalo −39 umesto 11, kao da se novac koji tek stiže može potrošiti unapred.</p></div></section>
+<section><h3>Kad ima izbora: mreža</h3><div><p>U zadatku <a href="../problems/leetcode_0174_dungeon_game/index.html#unazad">174</a> posle svakog polja se bira desno ili dole. Pravilo dobija još samo minimum, jer se bira smer koji traži manje:</p>
+<p><code>treba(polje) = max(1, min(treba(desno), treba(dole)) − vrednost(polje))</code></p>
+<p>Tabela se puni od donjeg desnog ugla, red po red, s desna ulevo. Tada su oba suseda uvek gotova, i dovoljan je <a href="jedan-red-tabele.html">jedan red</a>.</p></div></section>
+<section><h3>Zašto je dovoljan jedan broj</h3><div><p>Da bi rešenje po delovima bilo tačno, odluka u stanju ne sme da zavisi od toga kako se u njega stiglo. Ovde to važi. Ko uđe u polje sa bar toliko zdravlja koliko piše, može da završi, a ko uđe sa manje, ne može. Nikakav drugi podatak o putu dovde ne menja odgovor.</p>
+<p>Unapred to ne važi. Dolazak sa većim zbirom je mogao usput da padne niže, a koji je bolji, određuje tek ostatak puta. Scena <a href="../problems/leetcode_0174_dungeon_game/index.html#zadatak">„Zadatak“</a> to pokazuje na jednom polju, a rešenje sa <a href="../problems/leetcode_0174_dungeon_game/index.html#parovi">parovima</a> šta se dešava kad se ide tim putem do kraja: polje mora da pamti ceo <a href="pareto-front.html">Pareto front</a>.</p></div></section>
+<section><h3>Kada krenuti od kraja</h3><div><ul><li>Uslov važi <b>u svakom trenutku</b>, a traži se najmanji početak: zdravlje, gorivo, gotovina, vreme.</li><li><b>Cilj je jedan, a polazaka mnogo.</b> Jedna tabela od cilja odgovara za sve polaske odjednom.</li><li>Treba i <b>sam izbor</b>, a ne samo vrednost. Sa tabelom unazad se od početka samo prati bolji sused, pa se odluke dobijaju pravim redom.</li><li>U stanju se odlučuje šta <b>dalje</b>, kao kod „uzmi ili preskoči“: najbolje od mesta i do kraja zavisi samo od i. Taj oblik je u zadatku <a href="../problems/leetcode_0198_house_robber/index.html#memo">House Robber</a>.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Pravilo gleda na prošlost.</b> „Najviše tri kugle ukupno“ ili „nijedno polje dvaput“ ne može da se oceni samo od ostatka puta. Tada broj iskorišćenih kugli postaje deo stanja (<a href="dp-sa-stanjima.html">DP sa stanjima</a>).</li><li><b>Krajeva je mnogo, a početak jedan.</b> Tada je prirodniji smer unapred.</li><li><b>Podaci stižu redom, uživo.</b> Od kraja se ne može krenuti dok kraj ne stigne.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled petlji.</b> Petlja mora da ide ka početku. U Rustu se isečak obilazi sa <code>iter().enumerate().rev()</code>. Obrnut zapis, <code>rev().enumerate()</code>, broji od nule, pa indeksi ne odgovaraju.</li><li><b>Ivica.</b> Nepostojeći sused mora da izgubi u poređenju. Kod minimuma je to najveći broj, a ne nula.</li><li><b>Prelivanje.</b> Od <code>i32::MAX</code> ne sme ništa da se oduzima ako oduzeto može da bude negativno. Dovoljno je proveriti da svako stanje ima bar jednog pravog suseda.</li><li><b>Šta tačno znači broj.</b> „Pre polja“ i „posle polja“ se razlikuju za vrednost tog polja. Zapiši jedno od ta dva u komentar i drži se toga.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Ista kao unapred: broj stanja puta broj izbora u svakom. Za mrežu m × n je to O(m · n) vremena i O(n) memorije sa jednim redom.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0198_house_robber/index.html">198. House Robber</a>: Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dp-nad-prefiksima.html">DP over prefixes</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="pareto-front.html">Pareto front</a><a class="tag" href="rev.html">rev</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="dp-sa-stanjima.html">State machine DP</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":7,"of":145,"prev":{"name":"Backtracking","href":"vracanje-unazad.html"},"next":{"name":"Bidirectional BFS","href":"dvosmerna-pretraga-u-sirinu.html"}}]);</script>
+</body>
+</html>

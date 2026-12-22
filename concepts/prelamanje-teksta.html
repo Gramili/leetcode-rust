@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text wrapping</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Text wrapping</h1><p><b>Prelamanje teksta.</b> Kako se reči raspoređuju u redove ograničene širine, i šta se radi sa razmacima koji preostanu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta spada ovde</h3><div><p>Dat je niz reči i najveća širina reda. Reči idu redom i ne dele se, pa se odlučuje samo <b>iza koje reči se prelazi u nov red</b>. To radi svaki program koji prikazuje tekst: pregledač, terminal, program za pisanje.</p>
+<p>Posle toga dolazi drugo pitanje: šta sa praznim mestom na kraju reda. Može da ostane (tekst uz levu ivicu), ili da se raspodeli između reči (tekst poravnat sa obe strane).</p></div></section>
+<section><h3>Pohlepno: koliko staje</h3><div><p>Najjednostavnije pravilo je da u red ide svaka reč koja staje:</p>
+<pre><span class="t-kw">fn</span> wrap(text: &amp;<span class="t-ty">str</span>, width: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> lines: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> word <span class="t-kw">in</span> text.split_whitespace() {
+        <span class="t-kw">match</span> lines.last_mut() {
+            <span class="t-ty">Some</span>(line) <span class="t-kw">if</span> line.len() + <span class="t-num">1</span> + word.len() &lt;= width =&gt; {
+                line.push(<span class="t-num">' '</span>);
+                line.push_str(word);
+            }
+            _ =&gt; lines.push(word.to_string()), <span class="t-com">// nov red</span>
+        }
+    }
+    lines
+}
+
+<span class="t-kw">let</span> lines = wrap(<span class="t-num">"This is an example of text"</span>, <span class="t-num">10</span>);
+assert_eq!(lines, [<span class="t-num">"This is an"</span>, <span class="t-num">"example of"</span>, <span class="t-num">"text"</span>]);</pre>
+<p>Uslov ima <code>+ 1</code> zbog razmaka ispred nove reči. Red koji je tačno pun je ispravan, pa je poređenje <code>&lt;=</code>.</p></div></section>
+<section><h3>Zašto je to najmanji broj redova</h3><div><p>Ovo je <a href="pohlepni-izbor.html">pohlepni izbor</a>, i za broj redova je dokazano najbolji. Posle svakog reda pohlepni postupak je potrošio bar onoliko reči koliko i bilo koji drugi raspored. Ako je drugi raspored posle r redova stigao do neke reči, pohlepni je stigao do nje ili dalje. Zato ne može da završi kasnije.</p></div></section>
+<section><h3>Raspodela razmaka</h3><div><p>Neka red ima g praznina i s razmaka koje treba podeliti. Količnik <code>s / g</code> dobija svaka praznina, a ostatak <code>s % g</code> je broj onih koje dobijaju još po jedan:</p>
+<pre><span class="t-kw">fn</span> gaps(spaces: <span class="t-ty">usize</span>, count: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> (each, wider) = (spaces / count, spaces % count);
+    (<span class="t-num">0</span>..count).map(|k| each + <span class="t-ty">usize</span>::from(k &lt; wider)).collect()
+}
+
+assert_eq!(gaps(<span class="t-num">8</span>, <span class="t-num">2</span>), [<span class="t-num">4</span>, <span class="t-num">4</span>]);
+assert_eq!(gaps(<span class="t-num">5</span>, <span class="t-num">2</span>), [<span class="t-num">3</span>, <span class="t-num">2</span>]);
+assert_eq!(gaps(<span class="t-num">14</span>, <span class="t-num">4</span>), [<span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">3</span>]);</pre>
+<div class="strip"><div class="step"><span>red širine 9</span><div class="cells"><span class="c "><b>a</b></span><span class="c compare"><b>·</b></span><span class="c compare"><b>·</b></span><span class="c "><b>b</b></span><span class="c compare"><b>·</b></span><span class="c compare"><b>·</b></span><span class="c "><b>c</b></span><span class="c compare"><b>·</b></span><span class="c "><b>d</b></span></div></div></div>
+<p>U zadatku <a href="../problems/leetcode_0068_text_justification/index.html#deljenje">Text Justification</a> je izabrano baš to. Isti rezultat daje i <a href="../problems/leetcode_0068_text_justification/index.html#u_krug">deljenje u krug</a>, razmak po razmak.</p>
+<p>Posebno se obrađuju:</p>
+<ul><li><b>red sa jednom reči</b>, jer je broj praznina nula;</li><li><b>poslednji red</b>, koji se po pravilu ne širi, inače bi dve reči mogle da završe na suprotnim ivicama.</li></ul></div></section>
+<section><h3>Najmanje redova nije uvek najlepše</h3><div><p>Pohlepni postupak ne gleda unapred. Može da napravi dva puna reda, a između njih jedan skoro prazan. Lepši pasus ima <b>ravnomerne</b> redove. Uobičajena mera je zbir kvadrata praznih mesta, jer kvadrat jedan veoma prazan red kažnjava više nego nekoliko pomalo praznih.</p>
+<p>Takav raspored traži <a href="dinamicko-programiranje.html">dinamičko programiranje</a>: najbolja cena od i-te reči do kraja dobija se tako što se isproba svaki mogući kraj prvog reda.</p>
+<pre><span class="t-com">/// Najmanji zbir kvadrata praznih mesta; poslednji red se ne računa.</span>
+<span class="t-kw">fn</span> best_cost(words: &amp;[&amp;<span class="t-ty">str</span>], width: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> n = words.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-num">0</span>; n + <span class="t-num">1</span>]; <span class="t-com">// best[i]: od reči i do kraja</span>
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> (<span class="t-num">0</span>..n).rev() {
+        best[i] = <span class="t-ty">usize</span>::<span class="t-ty">MAX</span>;
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> length = <span class="t-num">0</span>;
+        <span class="t-kw">for</span> j <span class="t-kw">in</span> i..n {
+            length += words[j].len() + <span class="t-ty">usize</span>::from(j &gt; i);
+            <span class="t-kw">if</span> length &gt; width {
+                <span class="t-kw">break</span>;
+            }
+            <span class="t-kw">let</span> empty = <span class="t-kw">if</span> j + <span class="t-num">1</span> == n { <span class="t-num">0</span> } <span class="t-kw">else</span> { (width - length).pow(<span class="t-num">2</span>) };
+            best[i] = best[i].min(empty + best[j + <span class="t-num">1</span>]);
+        }
+    }
+    best[<span class="t-num">0</span>]
+}
+
+<span class="t-com">// Pohlepno: "aaa bb" | "cc" | "ddddd", prazno 0 i 4, dakle 16.</span>
+<span class="t-com">// Bolje:    "aaa" | "bb cc" | "ddddd", prazno 3 i 1, dakle 10.</span>
+assert_eq!(best_cost(&amp;[<span class="t-num">"aaa"</span>, <span class="t-num">"bb"</span>, <span class="t-num">"cc"</span>, <span class="t-num">"ddddd"</span>], <span class="t-num">6</span>), <span class="t-num">10</span>);</pre>
+<p>Oba rasporeda imaju tri reda, a drugi je ravnomerniji. Ovakvu ideju, sa mnogo bogatijom merom, koristi program TeX za slaganje knjiga. Pregledači podrazumevano idu red po red.</p>
+<p>Zadatak 68 traži pohlepan raspored, pa tamo ovo ne bi dalo prihvaćen odgovor.</p></div></section>
+<section><h3>Kad se širina često menja</h3><div><p>Kod promene veličine prozora isti tekst se prelama iznova. Dužine reči se tada ne sabiraju svaki put, nego se jednom naprave <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>. Kraj reda se nađe <a href="binarna-pretraga.html">binarnom pretragom</a>. Primer je rešenje <a href="../problems/leetcode_0068_text_justification/index.html#mesta">Mesta reči</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Reč duža od reda.</b> Zadatak 68 je isključuje. U stvarnom programu mora da se odluči: da viri, ili da se preseče.</li><li><b>Dužina u bajtovima.</b> <code>len()</code> za „žaba“ daje 5. Za naša slova treba <code>chars().count()</code>, a za prikaz na ekranu ni to nije uvek dovoljno, jer neki znakovi zauzimaju dva mesta.</li><li><b>Razmaci na kraju reda.</b> Nekad su deo rezultata, a nekad ih treba izostaviti. Proveri šta se traži.</li><li><b>Slova različite širine.</b> U većini fontova i nije uže od m, pa se sabiraju stvarne širine, a ne broj slova.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Pohlepno prelamanje je O(n) za n znakova teksta. Najravnomerniji raspored je O(k · n), gde je n broj reči, a k najveći broj reči u redu.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="join-i-concat.html">join and concat</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="split-whitespace.html">split_whitespace</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":47,"of":50,"prev":{"name":"Subsets","href":"podskupovi.html"},"next":{"name":"Topological sort","href":"topolosko-sortiranje.html"}}]);</script>
+</body>
+</html>

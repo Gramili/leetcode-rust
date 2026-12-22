@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trailing_zeros and count_ones</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">trailing_zeros and count_ones</h1><p>Broj nula na desnom kraju binarnog zapisa i broj jedinica u njemu; u maski su to najmanji element i veličina skupa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u16.html#method.trailing_zeros" target="_blank" rel="noopener">u16::trailing_zeros ↗</a><a href="https://doc.rust-lang.org/std/primitive.u16.html#method.count_ones" target="_blank" rel="noopener">u16::count_ones ↗</a><a href="https://doc.rust-lang.org/std/primitive.u16.html#method.wrapping_neg" target="_blank" rel="noopener">u16::wrapping_neg ↗</a></p></div></section>
+<section><h3>Šta rade</h3><div><p>Oba metoda postoje na svim celobrojnim tipovima i vraćaju <code>u32</code>:</p>
+<ul><li><code>x.count_ones()</code> je broj jedinica u binarnom zapisu;</li><li><code>x.trailing_zeros()</code> je broj nula na desnom kraju, pre prve jedinice.</li></ul>
+<div class="strip"><div class="step"><span>x = 180</span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>0</b></span></div></div></div>
+<p>Jedinica ima četiri, a na desnom kraju su dve nule:</p>
+<pre><span class="t-kw">let</span> x = 0b1011_0100_u8;
+assert_eq!(x.count_ones(), <span class="t-num">4</span>);
+assert_eq!(x.trailing_zeros(), <span class="t-num">2</span>);
+
+<span class="t-com">// Srodni metodi:</span>
+assert_eq!(x.count_zeros(), <span class="t-num">4</span>);
+assert_eq!(x.leading_zeros(), <span class="t-num">0</span>);
+assert_eq!(0b0111_u8.trailing_ones(), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Šta to znači za skup</h3><div><p>Ako je broj <a href="bitmaska.html">bitmaska</a>, dakle skup, ovi metodi odgovaraju na dva najčešća pitanja:</p>
+<ul><li><b>koliko</b> elemenata ima: <code>count_ones</code>;</li><li>koji je <b>najmanji</b> element: <code>trailing_zeros</code>.</li></ul>
+<p>Broj nula pre prve jedinice je upravo mesto te jedinice. Ako cifri d pripada bit d − 1, najmanja cifra iz maske je <code>trailing_zeros() + 1</code>. U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#sirenje_ogranicenja">Sudoku Solver</a> se odmah pravi i znak: <code>b'1' + free.trailing_zeros() as u8</code>.</p></div></section>
+<section><h3>Prolaz kroz sve jedinice</h3><div><p>Najčešća upotreba je obilazak skupa. Uzme se najmanji element, zatim se njegov bit obriše, i tako dok ne ostane nula:</p>
+<pre><span class="t-kw">fn</span> elements(<span class="t-kw">mut</span> mask: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> mask != <span class="t-num">0</span> {
+        out.push(mask.trailing_zeros());
+        mask &amp;= mask - <span class="t-num">1</span>; <span class="t-com">// briše najnižu jedinicu</span>
+    }
+    out
+}
+
+assert_eq!(elements(0b1001_0010), [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>]);
+assert_eq!(elements(<span class="t-num">0</span>), []);</pre>
+<p>Petlja se vrti onoliko puta koliko ima jedinica. Obično ispitivanje svakog bita redom vrtelo bi se uvek 32 puta, i za skup od samo jednog elementa.</p></div></section>
+<section><h3>Zašto <code>mask &amp; (mask - 1)</code> briše najnižu jedinicu</h3><div><p>Oduzimanje jedinice pozajmljuje od prve jedinice zdesna. Ona postane nula, a nule desno od nje postanu jedinice. Sve levo od nje ostaje isto:</p>
+<div class="strip"><div class="step"><span>mask</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>mask - 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>presek</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Presek zato zadrži levi deo, a od najniže jedinice nadalje ostanu nule.</p></div></section>
+<section><h3>Zašto <code>mask &amp; mask.wrapping_neg()</code> ostavlja samo nju</h3><div><p>Negacija u dvojnom komplementu je „okreni sve bitove, pa dodaj jedan“. Levo od najniže jedinice svi bitovi su okrenuti, pa je presek tu nula. Najniža jedinica ostaje jedinica:</p>
+<pre><span class="t-kw">let</span> mask = 0b10_1100_u16;
+assert_eq!(mask &amp; mask.wrapping_neg(), 0b00_0100);
+assert_eq!(mask &amp; (mask - <span class="t-num">1</span>), 0b10_1000);
+
+<span class="t-com">// Zajedno daju celu masku.</span>
+assert_eq!((mask &amp; mask.wrapping_neg()) | (mask &amp; (mask - <span class="t-num">1</span>)), mask);</pre>
+<p>Tip bez znaka nema operator <code>-</code>, pa se piše <code>wrapping_neg()</code>. Ovaj oblik je zgodan kad treba <b>bit</b>, a ne njegov redni broj, na primer da se doda u drugu masku. Tako radi drugo rešenje u zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html#najmanje_mogucnosti">Sudoku Solver</a>.</p></div></section>
+<section><h3>Zamke</h3><div><p><b>Nula nema jedinicu.</b> <code>0_u16.trailing_zeros()</code> nije greška, nego 16, dakle širina tipa. Ako maska može da bude prazna, to mora prvo da se proveri:</p>
+<pre>assert_eq!(0_u16.trailing_zeros(), <span class="t-num">16</span>);
+assert_eq!(0_u32.trailing_zeros(), <span class="t-num">32</span>);
+
+<span class="t-kw">let</span> smallest = |mask: <span class="t-ty">u16</span>| (mask != <span class="t-num">0</span>).then(|| mask.trailing_zeros());
+assert_eq!(smallest(0b1000), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(smallest(<span class="t-num">0</span>), <span class="t-ty">None</span>);</pre>
+<p><b><code>mask - 1</code> za nulu.</b> Kod tipa bez znaka je to prekoračenje, i program u razvojnom režimu puca. U petlji <code>while mask != 0</code> do toga ne može da dođe.</p>
+<p><b>Rezultat je <code>u32</code>, bez obzira na tip broja.</b> Za indeks u nizu treba <code>as usize</code>.</p>
+<p><b>Negativni brojevi.</b> <code>(-1_i32).count_ones()</code> je 32, jer su u dvojnom komplementu svi bitovi uključeni. Maske zato uvek drži u tipu bez znaka.</p></div></section>
+<section><h3>Da li je tačno jedna jedinica</h3><div><p>Pitanje „da li skup ima tačno jedan element“ isto je što i „da li je broj stepen dvojke“. Za njega postoji poseban metod:</p>
+<pre><span class="t-kw">for</span> mask <span class="t-kw">in</span> 0_u16..<span class="t-num">512</span> {
+    assert_eq!(mask.count_ones() == <span class="t-num">1</span>, mask.is_power_of_two());
+}</pre>
+<p>Kad broj predstavlja skup, <code>count_ones() == 1</code> jasnije kaže šta se pita.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Procesori imaju posebne naredbe za oba posla. Rust ih ipak ne koristi uvek: podrazumevano se prevodi za najstarije procesore te porodice, pa se <code>count_ones</code> na njima sastavlja od petnaestak prostih operacija. Kako, prikazuje <a href="../problems/leetcode_0191_number_of_1_bits/index.html#zbirovi">Number of 1 Bits</a>. I to je stalno i malo vreme, bez petlje i grananja.</p>
+<p>Ako program sme da radi samo na računaru na kome se prevodi, naredbe se dobijaju sa <code>RUSTFLAGS=&quot;-C target-cpu=native&quot;</code>. LeetCode to ne nudi, a ni merenja na ovim stranicama to ne koriste.</p></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0037_sudoku_solver/index.html">Sudoku Solver</a> <code>count_ones</code> bira polje na koje sme najmanje cifara, a <code>trailing_zeros</code> određuje koja se cifra upisuje.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="grejov-kod.html">Gray code</a><a class="tag" href="leading-zeros-i-ilog2.html">leading_zeros and ilog2</a><a class="tag" href="najmanje-mogucnosti-prvo.html">Minimum remaining values</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":105,"of":117,"prev":{"name":"to_ascii_lowercase and eq_ignore_ascii_case","href":"to-ascii-lowercase-i-eq-ignore-ascii-case.html"},"next":{"name":"trim","href":"trim.html"}}]);</script>
+</body>
+</html>

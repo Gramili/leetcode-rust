@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0028_first_occurrence"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

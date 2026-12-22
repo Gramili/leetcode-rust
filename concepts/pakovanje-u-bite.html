@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit packing</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bit packing</h1><p><b>Pakovanje u bite.</b> Nekoliko malih vrednosti zapisanih jedna do druge u jednom celom broju, pa se porede, čuvaju i pomeraju odjednom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Ceo broj od 32 ili 64 bita je često mnogo veći od podatka koji nosi. Slovo iz azbuke od četiri znaka ima samo dva bita sadržaja, dan u mesecu pet, sat pet, minut šest. Pakovanje takve vrednosti ređa jednu do druge u isti broj.</p>
+<p>Dobitak nije samo u memoriji. Spakovana grupa je <b>jedan broj</b>, pa se poredi jednom operacijom, može da bude ključ u heš tabeli, sortira se kao broj, a ako je dovoljno mala, može da bude i indeks u nizu.</p></div></section>
+<section><h3>Koliko bitova treba</h3><div><p>Za k različitih vrednosti treba najmanji b za koji je 2ᵇ bar k:</p>
+<div class="scroll"><table><thead><tr><th>Šta se čuva</th><th>Različitih</th><th>Bitova</th></tr></thead><tbody><tr><td>slovo DNK</td><td>4</td><td>2</td></tr><tr><td>dekadna cifra</td><td>10</td><td>4</td></tr><tr><td>malo slovo engleske abecede</td><td>26</td><td>5</td></tr><tr><td>minut</td><td>60</td><td>6</td></tr></tbody></table></div>
+<pre><span class="t-kw">fn</span> bits_for(values: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    (values - <span class="t-num">1</span>).checked_ilog2().map_or(<span class="t-num">0</span>, |top| top + <span class="t-num">1</span>)
+}
+
+assert_eq!(bits_for(<span class="t-num">4</span>), <span class="t-num">2</span>);
+assert_eq!(bits_for(<span class="t-num">10</span>), <span class="t-num">4</span>);
+assert_eq!(bits_for(<span class="t-num">26</span>), <span class="t-num">5</span>);
+assert_eq!(bits_for(<span class="t-num">60</span>), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Upis i čitanje</h3><div><p>Upis je pomeranje i „ili“: napravi mesto desno, pa stavi vrednost na njega. Čitanje je pomeranje i <a href="bitmaska.html">maska</a>: spusti traženu grupu na dno, pa odseci sve iznad nje.</p>
+<div class="strip"><div class="step"><span>ACTG, po dva bita</span><div class="cells"><span class="c "><b>00</b></span><span class="c "><b>01</b></span><span class="c "><b>10</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>pomeri za 2 udesno</span><div class="cells"><span class="c dim"><b>00</b></span><span class="c "><b>00</b></span><span class="c "><b>01</b></span><span class="c active"><b>10</b></span></div></div><div class="step"><span>zadrži dva bita</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c active"><b>10</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> pair(letter: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">match</span> letter {
+        <span class="t-num">b'A'</span> =&gt; <span class="t-num">0</span>,
+        <span class="t-num">b'C'</span> =&gt; <span class="t-num">1</span>,
+        <span class="t-num">b'T'</span> =&gt; <span class="t-num">2</span>,
+        <span class="t-num">b'G'</span> =&gt; <span class="t-num">3</span>,
+        _ =&gt; panic!(<span class="t-num">"nije slovo DNK"</span>),
+    }
+}
+
+<span class="t-com">/// Najviše 16 slova: toliko parova staje u u32.</span>
+<span class="t-kw">fn</span> pack(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    text.bytes().fold(<span class="t-num">0</span>, |code, letter| (code &lt;&lt; <span class="t-num">2</span>) | pair(letter))
+}
+
+<span class="t-kw">let</span> code = pack(<span class="t-num">"ACTG"</span>);
+assert_eq!(code, 0b00_01_10_11);
+<span class="t-com">// mesto 0 je krajnje desno, dakle poslednje slovo</span>
+assert_eq!(code &amp; <span class="t-num">3</span>, pair(<span class="t-num">b'G'</span>));
+assert_eq!((code &gt;&gt; <span class="t-num">2</span>) &amp; <span class="t-num">3</span>, pair(<span class="t-num">b'T'</span>));</pre>
+<p>To je isti postupak kao <a href="cifra-po-cifra.html">cifra po cifra</a>, sa osnovom 4 umesto 10. Pomeranje za dva bita je množenje sa 4.</p></div></section>
+<section><h3>Zašto je poređenje tačno</h3><div><p>Svaka grupa ima svoje, unapred poznato mesto i dovoljno bitova za svaku vrednost. Zato se iz broja sve može pročitati nazad, pa <b>dve različite grupe nikad ne daju isti broj</b>. To je razlika prema <a href="hes-tabela.html">hešu</a>: kod heša isti broj znači „verovatno isto“, a ovde „sigurno isto“.</p>
+<p>Uslov je da su dužine jednake. Ako se pakuju tekstovi različitih dužina, vodeće nule prave zabunu:</p>
+<pre><span class="t-kw">fn</span> pack(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
+    text.bytes().fold(<span class="t-num">0</span>, |code, b| (code &lt;&lt; <span class="t-num">2</span>) | <span class="t-ty">u32</span>::from(b &gt;&gt; <span class="t-num">1</span>) &amp; <span class="t-num">3</span>)
+}
+
+<span class="t-com">// A je 00, pa se na početku ne vidi</span>
+assert_eq!(pack(<span class="t-num">"AC"</span>), pack(<span class="t-num">"C"</span>));</pre>
+<p>Lek je da se dužina čuva uz broj, ili da se kodovi broje od 1.</p></div></section>
+<section><h3>Prozor koji klizi</h3><div><p>Pakovanje je posebno korisno uz <a href="klizni-prozor.html">klizni prozor</a> stalne širine. Kad prozor pređe na sledeće slovo, broj se ne pravi ispočetka:</p>
+<ol><li>pomeri ulevo, da se desno otvori mesto;</li><li>upiši novu vrednost;</li><li>maskom odseci vrednost koja je izašla levo.</li></ol>
+<pre><span class="t-com">/// Brojevi svih prozora od `width` slova, za width od 1 do 15.</span>
+<span class="t-kw">fn</span> windows(text: &amp;<span class="t-ty">str</span>, width: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> mask = (1_u32 &lt;&lt; (<span class="t-num">2</span> * width)) - <span class="t-num">1</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> code = <span class="t-num">0</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (at, letter) <span class="t-kw">in</span> text.bytes().enumerate() {
+        code = ((code &lt;&lt; <span class="t-num">2</span>) | <span class="t-ty">u32</span>::from(letter &gt;&gt; <span class="t-num">1</span>) &amp; <span class="t-num">3</span>) &amp; mask;
+        <span class="t-kw">if</span> at + <span class="t-num">1</span> &gt;= width {
+            all.push(code);
+        }
+    }
+    all
+}
+
+<span class="t-kw">let</span> all = windows(<span class="t-num">"ACTACT"</span>, <span class="t-num">3</span>);
+assert_eq!(all.len(), <span class="t-num">4</span>);
+assert_eq!(all[<span class="t-num">0</span>], all[<span class="t-num">3</span>]); <span class="t-com">// ACT na početku i na kraju</span>
+assert_ne!(all[<span class="t-num">0</span>], all[<span class="t-num">1</span>]);</pre>
+<p>Posao po slovu je stalan, ma koliko prozor bio širok. U zadatku <a href="../problems/leetcode_0187_repeated_dna_sequences/index.html#sortiranje">Repeated DNA Sequences</a> prozor od deset slova postaje broj od 20 bitova, i jednaki se nađu sortiranjem brojeva.</p>
+<p>Prevod slova u bitove ovde je <code>letter &gt;&gt; 1 &amp; 3</code>. To radi samo zato što se ASCII kodovi za A, C, G i T slučajno razlikuju baš u ta dva bita. Za drugu azbuku treba <code>match</code> ili tabela.</p></div></section>
+<section><h3>Kad broj postane indeks</h3><div><p>Ako spakovana vrednost ima malo bitova, svi mogući sadržaji staju u niz. Dvadeset bitova je 1.048.576 mesta, pa može i <a href="direktno-adresiranje.html">direktno adresiranje</a>, bez heša. Tako radi <a href="../problems/leetcode_0187_repeated_dna_sequences/index.html#tabela">izabrano rešenje istog zadatka</a>.</p>
+<p>Pakovanje pomaže i kad je odgovor po mestu samo da ili ne. U zadatku <a href="../problems/leetcode_0221_maximal_square/index.html#bitovi">Maximal Square</a> je bit „ovde počinje pun kvadrat strane s“, pa se jednom operacijom odgovara za 64 kolone.</p>
+<p>Pakovanje se tu pojavljuje i drugi put, u samoj tabeli: za svaki prozor su dovoljna dva bita, pa u jedan <code>u64</code> staju stanja 32 prozora.</p>
+<pre><span class="t-com">/// Stanje od 0 do 3 za svaki ključ, po 32 stanja u jednom broju.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Pairs</span>(<span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt;);
+
+<span class="t-kw">impl</span> <span class="t-ty">Pairs</span> {
+    <span class="t-kw">fn</span> get(&amp;<span class="t-kw">self</span>, key: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u64</span> {
+        <span class="t-kw">self</span>.<span class="t-num">0</span>[key / <span class="t-num">32</span>] &gt;&gt; (<span class="t-num">2</span> * (key % <span class="t-num">32</span>)) &amp; <span class="t-num">3</span>
+    }
+
+    <span class="t-kw">fn</span> set(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, key: <span class="t-ty">usize</span>, state: <span class="t-ty">u64</span>) {
+        <span class="t-kw">let</span> shift = <span class="t-num">2</span> * (key % <span class="t-num">32</span>);
+        <span class="t-kw">let</span> word = &amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>.<span class="t-num">0</span>[key / <span class="t-num">32</span>];
+        <span class="t-com">// prvo obriši stari par, pa upiši novi</span>
+        *word = *word &amp; !(<span class="t-num">3</span> &lt;&lt; shift) | state &lt;&lt; shift;
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> pairs = <span class="t-ty">Pairs</span>(vec![<span class="t-num">0</span>; <span class="t-num">4</span>]);
+pairs.set(<span class="t-num">70</span>, <span class="t-num">3</span>);
+pairs.set(<span class="t-num">71</span>, <span class="t-num">2</span>);
+pairs.set(<span class="t-num">70</span>, <span class="t-num">1</span>);
+assert_eq!((pairs.get(<span class="t-num">70</span>), pairs.get(<span class="t-num">71</span>), pairs.get(<span class="t-num">72</span>)), (<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>));</pre></div></section>
+<section><h3>Redosled brojeva</h3><div><p>Ako je najvažnije polje najviše levo, brojevi se porede isto kao i polja redom. Datum spakovan kao godina, mesec, dan zato može da se sortira kao običan broj:</p>
+<pre><span class="t-kw">let</span> date = |year: <span class="t-ty">u32</span>, month: <span class="t-ty">u32</span>, day: <span class="t-ty">u32</span>| year &lt;&lt; <span class="t-num">9</span> | month &lt;&lt; <span class="t-num">5</span> | day;
+
+assert!(date(<span class="t-num">2025</span>, <span class="t-num">12</span>, <span class="t-num">31</span>) &lt; date(<span class="t-num">2026</span>, <span class="t-num">1</span>, <span class="t-num">1</span>));
+assert!(date(<span class="t-num">2026</span>, <span class="t-num">3</span>, <span class="t-num">9</span>) &lt; date(<span class="t-num">2026</span>, <span class="t-num">3</span>, <span class="t-num">10</span>));</pre>
+<p>Meseca ima 12, pa staje u 4 bita, a dan u 5. Godina ide iznad njih, od bita 9.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Vrednosti nemaju gornju granicu</b>, ili skup znakova nije poznat unapred. Tada nema ni broja bitova.</li><li><b>Grupa je duža od tipa.</b> U <code>u64</code> staje 32 slova po dva bita, ili 12 slova po pet. Za duže prozore ostaje <a href="kotrljajuci-hes.html">kotrljajući heš</a>, koji dopušta sudare, pa traži proveru.</li><li><b>Podaci se retko porede.</b> Struktura sa imenovanim poljima je čitljivija, a pakovanje se isplati tek na mnogo zapisa.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Izostavljena maska.</b> Bez nje u broju ostaju i vrednosti koje su izašle iz prozora. Isti prozori tada imaju različite brojeve, i ponavljanje se ne primeti.</li><li><b>Nepotpun prozor.</b> Dok nije pročitano dovoljno vrednosti, broj postoji, ali nule na početku izgledaju kao prava vrednost.</li><li><b>Vrednost veća od svog polja</b> prelije se u susedno. Prevodilac to ne vidi, pa je treba proveriti pri upisu.</li><li><b>Maska cele širine.</b> <code>(1_u32 &lt;&lt; 32) - 1</code> nije dozvoljeno, jer pomeraj mora da bude manji od broja bitova. Za pun tip maska ne treba.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="kotrljajuci-hes.html">Rolling hash</a><a class="tag" href="klizni-prozor.html">Sliding window</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":12,"of":145,"prev":{"name":"Bitmask","href":"bitmaska.html"},"next":{"name":"Block-wise addition","href":"sabiranje-po-blokovima.html"}}]);</script>
+</body>
+</html>

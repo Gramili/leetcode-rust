@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTreeSet</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>BTreeSet</h1><p>Skup iz standardne biblioteke koji drži vrednosti uređeno; upit po opsegu i najbliži sused traju O(log n), a ne O(n).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p><code>BTreeSet&lt;T&gt;</code> čuva vrednosti bez ponavljanja, ali uređene. Iznutra je to uravnoteženo stablo (B-stablo sa više ključeva po čvoru), pa svako umetanje, brisanje i pretraga traju O(log n).</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeSet</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> set = <span class="t-ty">BTreeSet</span>::new();
+set.insert(<span class="t-num">9</span>);
+set.insert(<span class="t-num">3</span>);
+set.insert(<span class="t-num">7</span>);
+
+<span class="t-com">// Vrednosti su uvek uređene, bez ikakvog sortiranja.</span>
+assert_eq!(set.iter().copied().collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), vec![<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">9</span>]);</pre></div></section>
+<section><h3>Upit po opsegu</h3><div><p>Ono što heš skup ne može da uradi jeftino jeste pitanje „ima li vrednosti između a i b?“. Sa <code>range</code> se to radi u O(log n) do prve vrednosti u opsegu:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeSet</span>;
+
+<span class="t-kw">let</span> set: <span class="t-ty">BTreeSet</span>&lt;<span class="t-ty">i64</span>&gt; = [<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">9</span>].into_iter().collect();
+
+<span class="t-com">// Da li postoji vrednost u [6, 8]?</span>
+assert_eq!(set.range(<span class="t-num">6</span>..=<span class="t-num">8</span>).next(), <span class="t-ty">Some</span>(&amp;<span class="t-num">7</span>));
+<span class="t-com">// Da li postoji vrednost u [10, 12]?</span>
+assert_eq!(set.range(<span class="t-num">10</span>..=<span class="t-num">12</span>).next(), <span class="t-ty">None</span>);</pre>
+<p>Upit <code>range(x − t..=x + t).next().is_some()</code> je tačno ono što treba za „da li postoji broj blizu x“, kao u zadatku <a href="../problems/leetcode_0220_contains_duplicate_3/index.html#uredjen_skup">Contains Duplicate III</a>.</p></div></section>
+<section><h3>Kad je prozor u pitanju</h3><div><p>Klizni prozor sa uređenim skupom drži poslednjih k vrednosti. Za svaki novi broj se proverava upit po opsegu, pa se upisuje, a najstariji izlazi. Svaki položaj košta O(log k), a memorija je O(k).</p>
+<p>Važno pravilo: u skupu nema duplikata. Ako je vrednost već tu, skup je ne upisuje ponovo, pa brisanje po vrednosti može da obriše pogrešan položaj. U istom zadatku to nikad ne nastaje, jer bi jednaka vrednost već dala pogodak u upitu.</p></div></section>
+<section><h3>Složenost i izbor</h3><div><div class="scroll"><table><thead><tr><th>Operacija</th><th>BTreeSet</th><th>HashSet</th></tr></thead><tbody><tr><td>upis, brisanje, provera</td><td>O(log n)</td><td>O(1) u proseku</td></tr><tr><td>upit po opsegu</td><td>O(log n)</td><td>nije podržan</td></tr><tr><td>najmanji ili najveći</td><td>O(log n)</td><td>nije podržan</td></tr><tr><td>najgori slučaj</td><td>O(log n)</td><td>O(n) za jednu operaciju</td></tr></tbody></table></div>
+<p>Kad je potreban samo odgovor da/ne na jednakost, heš skup je brži. Kad treba opseg, najbliži sused ili uređen redosled, <code>BTreeSet</code> je jedini standardni izbor, i njegov najgori slučaj je siguran.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Vrednosti moraju imati <code>Ord</code>.</b> Brojevi i stringovi ga imaju; struktura sa realnim brojevima (<code>f64</code>) nema, jer NaN nije uređen.</li><li><b><code>iter()</code> je uređen, ali <code>HashSet</code> nije.</b> Ne oslanjaj se na redosled heš skupa.</li><li><b>Opseg sa nepravilnim granicama.</b> <code>range(5..3)</code> panikuje; proveri da je donja granica manja ili jednaka gornjoj.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":8,"of":21,"prev":{"name":"Bitmask","href":"bitmaska.html"},"next":{"name":"Graph","href":"graf.html"}}]);</script>
+</body>
+</html>

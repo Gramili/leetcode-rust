@@ -1,0 +1,328 @@
+{
+  "spajanje-opsega": {
+    "n": "broj opsega",
+    "ways": ["sortiraj i spoji", "ubaci jedan u uređene"],
+    "rows": [
+      [10, [121, 0], [63, 0]],
+      [1000, [22117, 0], [414, 0]],
+      [100000, [4487153, 0], [30281, 0]]
+    ]
+  },
+  "uparivanje-po-kljucu": {
+    "n": "zapisa u svakom od dva spiska",
+    "ways": ["petlja u petlji", "mapa", "uredi pa polovi"],
+    "rows": [
+      [10, [98, 240], [643, 448], [149, 160]],
+      [1000, [398216, 24000], [55443, 50832], [39069, 16000]],
+      [100000, null, [10096252, 3828240], [12418851, 1600000]]
+    ]
+  },
+  "grupisanje": {
+    "n": "broj zapisa, oko 10 po grupi",
+    "ways": ["mapa sa nizovima", "uredi u mestu", "samo broj"],
+    "rows": [
+      [10, [508, 532], [47, 0], [332, 84]],
+      [1000, [56379, 26448], [15086, 0], [30343, 3296]],
+      [100000, [7356652, 2722576], [3183420, 0], [3398032, 417824]]
+    ]
+  },
+  "opseg-u-uredjenom": {
+    "n": "broj zapisa; traženi deo ima oko 10",
+    "ways": ["prolaz kroz sve", "polovljenje"],
+    "rows": [
+      [10, [15, 0], [26, 0]],
+      [1000, [1033, 0], [65, 0]],
+      [100000, [116287, 0], [307, 0]],
+      [1000000, [1678378, 0], [560, 0]]
+    ]
+  },
+  "spajanje-uredjenih": {
+    "n": "zapisa ukupno, iz 16 izvora",
+    "ways": ["nadoveži pa sort", "hip nad tokovima"],
+    "rows": [
+      [160, [2170, 1280], [2936, 512]],
+      [16000, [256190, 256000], [400459, 512]],
+      [1600000, [32078004, 20800000], [41328240, 512]]
+    ]
+  },
+  "bez-duplikata": {
+    "n": "broj zapisa, različitih oko 43 %",
+    "ways": ["traži u rezultatu", "sort i dedup", "skup viđenih", "skup pa u niz"],
+    "rows": [
+      [10, [74, 32], [36, 0], [453, 140], [363, 192]],
+      [1000, [77681, 6144], [12232, 0], [44682, 6944], [31952, 21944]],
+      [100000, null, [2455430, 0], [5146703, 884768], [4031881, 1524776]]
+    ]
+  },
+  "najduzi-deo": {
+    "n": "broj događaja; u prozoru je oko 100",
+    "ways": ["ispočetka za svaki", "klizni prozor", "opšti oblik, zbir"],
+    "rows": [
+      [10, [53, 0], [34, 0], [26, 0]],
+      [1000, [71220, 0], [2613, 0], [2349, 0]],
+      [100000, [7528524, 0], [793516, 0], [750408, 0]]
+    ]
+  },
+  "slican-tekst": {
+    "n": "slova u svakom tekstu",
+    "ways": ["jedan red tabele", "do 3 izmene", "bitovi (zadatak 72)"],
+    "rows": [
+      [10, [771, 216], [617, 216], [173, 224]],
+      [100, [36972, 1640], [1962, 1640], [1269, 448]],
+      [1000, [3521575, 16040], [4913, 16040], [77480, 3584]],
+      [5000, [90314623, 80040], [17639, 80040], [1932938, 17696]]
+    ]
+  },
+  "tekst-u-tekstu": {
+    "n": "slova u tekstu; traži se reč od 8 slova",
+    "ways": ["na svakom mestu", "match_indices"],
+    "rows": [
+      [100, [75, 0], [60, 0]],
+      [10000, [8336, 0], [2347, 0]],
+      [1000000, [826165, 0], [618711, 0]]
+    ]
+  },
+  "tekst-u-tekstu-ponavljanja": {
+    "n": "znakova =, traži se 1.000 znakova = i tačka",
+    "ways": ["na svakom mestu", "match_indices"],
+    "rows": [
+      [2000, [36362, 0], [7855, 0]],
+      [20000, [691325, 0], [42456, 0]],
+      [200000, [7181080, 0], [387903, 0]]
+    ]
+  },
+  "ugnjezdjenost": {
+    "n": "broj zagrada",
+    "ways": ["briši parove", "stek"],
+    "rows": [
+      [10, [519, 24], [67, 64]],
+      [1000, [49884, 2816], [6460, 1536]],
+      [100000, null, [851097, 12288]]
+    ]
+  },
+  "sablon-sa-zvezdicom": {
+    "n": "slova u tekstu, šablon *e*/2024-*.csv",
+    "ways": ["poslednja zvezdica", "tabela (zadatak 44)"],
+    "rows": [
+      [20, [68, 0], [529, 15]],
+      [100, [350, 0], [2254, 15]],
+      [1000, [3477, 0], [22187, 15]]
+    ]
+  },
+  "sablon-sa-zvezdicom-najgore": {
+    "n": "slova a u tekstu, šablon * pa n/2 slova a pa b",
+    "ways": ["poslednja zvezdica", "komadi (zadatak 44)"],
+    "rows": [
+      [20, [470, 0], [60, 0]],
+      [100, [10322, 0], [147, 0]],
+      [1000, [950633, 0], [949, 0]]
+    ]
+  },
+  "sve-kombinacije": {
+    "n": "stavki; bira se po 3",
+    "ways": ["sve u niz (zadatak 77)", "jedna po jedna"],
+    "rows": [
+      [10, [5135, 4332], [1253, 48]],
+      [50, [765912, 705612], [179532, 48]],
+      [200, [76483092, 47282412], [11910850, 48]]
+    ]
+  },
+  "stablo": {
+    "n": "čvorova, do 10 dece po čvoru",
+    "ways": ["rekurzija", "walk", "levels", "first_difference, ista"],
+    "rows": [
+      [10, [31, 0], [136, 160], [113, 80], [456, 800]],
+      [1000, [3555, 0], [4436, 960], [4364, 16640], [12180, 1568]],
+      [100000, [362577, 0], [437124, 1920], [433891, 2048000], [1213852, 3104]]
+    ]
+  },
+  "stablo-iz-redova": {
+    "n": "redova (id, roditelj); zbir ispod svakog reda",
+    "ways": ["za svaki red traži decu", "mapa dece i rekurzija", "arrange i sum_up"],
+    "rows": [
+      [10, [1006, 80], [1599, 964], [1156, 1312]],
+      [1000, [21843682, 8000], [207899, 109712], [79551, 100368]],
+      [100000, null, [34239975, 7641424], [15593681, 8634384]]
+    ]
+  },
+  "najjeftiniji-put": {
+    "n": "polja u kvadratnoj mreži",
+    "ways": ["samo cena, jedan red (zadatak 64)", "forward, sa putem", "any_direction, četiri smera"],
+    "rows": [
+      [100, [345, 40], [957, 948], [4898, 2880]],
+      [10000, [15405, 400], [45681, 16944], [814606, 170240]],
+      [1000000, [1322730, 4000], [4382676, 1057152], [131675896, 16081920]]
+    ]
+  },
+  "najjeftiniji-put-koraci": {
+    "n": "koraka, po 10 mogućnosti; promena izbora košta 20",
+    "ways": ["svi nizovi izbora", "through_stages"],
+    "rows": [
+      [5, [502047, 0], [2091, 736]],
+      [100, null, [50911, 11992]],
+      [10000, null, [5058567, 1236664]]
+    ]
+  },
+  "najveci-rast": {
+    "n": "vrednosti u seriji (nasumična šetnja)",
+    "ways": ["svaki par", "biggest_rise, sa indeksima", "biggest_rise_amount", "max_drawdown"],
+    "rows": [
+      [10, [111, 0], [22, 0], [13, 0], [24, 0]],
+      [1000, [596823, 0], [2145, 0], [1005, 0], [2109, 0]],
+      [100000, null, [193280, 0], [112599, 0], [195007, 0]]
+    ]
+  },
+  "najduzi-niz-vrednosti": {
+    "n": "neuređenih vrednosti, iz opsega dvaput većeg",
+    "ways": ["longest_run_of_values, uredi pa prolaz", "HashSet, brojanje od početka niza", "longest_streak, uslov po zapisu"],
+    "rows": [
+      [10, [65, 0], [790, 160], [19, 0]],
+      [1000, [13226, 0], [81056, 18448], [1411, 0]],
+      [100000, [2773891, 0], [10112455, 1179664], [252230, 0]]
+    ]
+  },
+  "povezane-oblasti": {
+    "n": "polja u kvadratnoj mreži, 60 % otvoreno",
+    "ways": ["touching_edge, sopstveni stek", "isto, red VecDeque", "DisjointSets, spoji sve pa pitaj", "label_areas, sve oblasti"],
+    "rows": [
+      [10, [191, 41], [206, 41], [247, 89], [152, 68]],
+      [1000, [8752, 2497], [8859, 2497], [22070, 8657], [11403, 4228]],
+      [100000, [1279674, 124432], [1424274, 112144], [3161980, 898712], [2147655, 411712]]
+    ]
+  },
+  "najmanje-koraka": {
+    "n": "reči od 6 slova (azbuka od 8), sused = jedno slovo drugačije",
+    "ways": ["poređenje sa svima", "shortest_path", "shortest_path_both_ways", "all_shortest_paths"],
+    "rows": [
+      [10, [201, 98], [1281, 98], [1516, 204], [1298, 118]],
+      [1000, [7566, 172], [2726, 172], [3181, 286], [2877, 264]],
+      [100000, null, [59770329, 2293872], [488946, 79760], [21806389, 2296576]]
+    ]
+  },
+  "najnize-stanje": {
+    "n": "promena stanja (ciklus od n mesta)",
+    "ways": ["svako mesto kao početak", "niz zbirova pa najmanji", "pohlepno, iznova posle pada", "cycle_start, najniža tačka"],
+    "rows": [
+      [10, [75, 0], [172, 192], [24, 0], [22, 0]],
+      [1000, [27532, 0], [3269, 12288], [1335, 0], [1288, 0]],
+      [100000, null, [308430, 1572864], [135482, 0], [129307, 0]]
+    ]
+  },
+  "kopija-sa-vezama": {
+    "n": "zapisa, svaki sa roditeljem i dve veze",
+    "ways": ["duplicate, mapa stari → novi", "uređeni ključevi i binarna pretraga", "duplicate_indexed, veze kao indeksi"],
+    "rows": [
+      [10, [1393, 688], [482, 560], [147, 640]],
+      [1000, [130495, 74832], [116660, 56000], [8279, 64000]],
+      [100000, [22222413, 6228240], [37493443, 5600000], [1559480, 6400000]]
+    ]
+  },
+  "rastavljanje-na-reci": {
+    "n": "slova teksta, rečnik od 1.000 reči",
+    "ways": ["da ili ne, DP nad prefiksima", "split_words, najmanje reči", "split_best, cena po reči", "all_splits, najviše 100"],
+    "rows": [
+      [10, [843, 13], [1285, 536], [1321, 536], [2733, 637]],
+      [100, [8623, 106], [10958, 4208], [11163, 4208], [20607, 4202]],
+      [1000, [95318, 1002], [119935, 38256], [118829, 38256], [877304, 728826]]
+    ]
+  },
+  "krug-u-lancu": {
+    "n": "zapisa u lancu; druga polovina je krug",
+    "ways": ["cycle_members, skup viđenih", "cycle_floyd", "cycle_brent", "follow_limited, granica 2n"],
+    "rows": [
+      [10, [1836, 504], [52, 0], [70, 0], [34, 0]],
+      [1000, [108189, 60448], [4169, 0], [4660, 0], [3827, 0]],
+      [100000, [9244230, 3866656], [434907, 0], [520665, 0], [397957, 0]]
+    ]
+  },
+  "redosled-zavisnosti": {
+    "n": "broj poslova; u nasumičnom svaki čeka do tri druga, u lancu tačno jednog",
+    "ways": ["run_order, nasumično", "run_order_near_input, nasumično", "parallel_groups, nasumično", "repeated_passes, nasumično", "run_order, krug", "run_order, lanac", "repeated_passes, lanac"],
+    "rows": [
+      [10, [1772, 816], [1782, 816], [2394, 912], [3039, 352], [2053, 828], [1145, 616], [2838, 352]],
+      [1000, [145709, 95592], [171839, 95592], [174233, 95592], [1114455, 35872], [152209, 95604], [70765, 63024], [19618298, 35872]],
+      [100000, [31912698, 9319696], [35997795, 9319696], [33918022, 9319696], null, [34319730, 9319696], [17298144, 5276816], null]
+    ]
+  },
+  "pretraga-po-prefiksu": {
+    "n": "broj ključeva; „upiti“ je 1.000 upita, svaki uzme prvih 10 pogodaka; „dodavanje“ je 1.000 novih ključeva u postojeće; „obrnuto“ je 1.000 puta najduži ključ kojim tekst počinje",
+    "ways": ["prolaz kroz spisak, upiti", "PrefixIndex, upiti", "with_prefix nad BTreeMap, upiti", "PrefixTrie, upiti", "PrefixIndex, pravljenje", "BTreeMap, pravljenje", "PrefixTrie, pravljenje", "BTreeMap, dodavanje", "PrefixTrie, obrnuto", "HashMap po svim početcima, obrnuto"],
+    "rows": [
+      [10, [60214, 0], [75525, 0], [77775, 0], [144704, 40], [697, 411], [807, 779], [5971, 9536], [178201, 48952], [25645, 0], [259298, 0]],
+      [1000, [3684577, 0], [200714, 0], [201189, 0], [448193, 400], [162148, 72858], [173600, 75081], [345078, 605952], [212121, 63248], [74379, 0], [258680, 0]],
+      [100000, null, [825019, 0], [600920, 0], [1517088, 704], [28597424, 7280812], [31826797, 7280812], [47857803, 38545376], [914760, 505312], [242308, 0], [226849, 0]]
+    ]
+  },
+  "lru-kes": {
+    "n": "kapacitet keša; 10.000 naredbi po pozivu",
+    "ways": ["SmallLru, jedan niz", "LruCache, mapa i lista u nizu"],
+    "rows": [
+      [10, [177893, 160], [502193, 528]],
+      [1000, [5174637, 16000], [488935, 58832]],
+      [100000, null, [420607, 4628240]]
+    ]
+  },
+  "citanje-u-delovima": {
+    "n": "bajtova u izvoru; čita se po 100 bajtova",
+    "ways": ["read_n nad komadima od 4", "BufReader oko komada od 4", "read_n nad komadima od 4.096", "read_to_end, pa isečci"],
+    "rows": [
+      [1000, [12288, 108], [28236, 108], [636, 1100], [683, 2536]],
+      [100000, [1140382, 108], [1317526, 108], [56569, 8292], [22744, 200704]],
+      [1000000, [11554468, 108], [13099212, 108], [727955, 8292], [231834, 1576960]]
+    ]
+  },
+  "poredjenje-verzija": {
+    "n": "verzija u spisku koji se uređuje",
+    "ways": ["sort_by(compare_versions)", "sort_versions, ključ jednom", "sort_by_key, ključ pri svakom poređenju"],
+    "rows": [
+      [10, [853, 0], [1730, 960], [6605, 64]],
+      [1000, [408028, 24000], [291314, 96000], [2446561, 24064]],
+      [100000, [86689828, 2400000], [57115233, 9600000], [390077442, 2400064]]
+    ]
+  },
+  "najveci-k": {
+    "n": "zapisa od 16 bajtova; vrednosti su izmešane osim gde piše da rastu",
+    "ways": ["top_k, k = 10", "top_k_in_place, k = 10", "uredi sve", "top_k, k = 10, rastu", "top_k, k je n/2", "top_k_in_place, k je n/2", "percentile, p95"],
+    "rows": [
+      [10, [511, 768], [97, 0], [96, 0], [420, 768], [345, 384], [104, 0], [35, 0]],
+      [1000, [3621, 768], [3025, 0], [30937, 16000], [18303, 768], [54423, 24576], [13231, 0], [3125, 0]],
+      [100000, [231659, 768], [511912, 0], [5254113, 1600000], [1810128, 768], [13771820, 3145728], [1810198, 0], [374890, 0]]
+    ]
+  },
+  "prvih-k-po-grupi": {
+    "n": "broj zapisa; k je 3 osim u prvoj koloni, malo grupa je 10, mnogo je n/10",
+    "ways": ["k = 1: mapa, mnogo grupa", "gomila po grupi, malo grupa", "uredi u mestu, malo grupa", "cele grupe, malo grupa", "gomila po grupi, mnogo grupa", "uredi u mestu, mnogo grupa", "cele grupe, mnogo grupa"],
+    "rows": [
+      [10, [333, 116], [1680, 1952], [93, 0], [1284, 1272], [664, 276], [96, 0], [791, 532]],
+      [1000, [30108, 4832], [30915, 1824], [30795, 16000], [47421, 22048], [53789, 17040], [30693, 16000], [66656, 27408]],
+      [100000, [3910013, 614432], [2854204, 1824], [6506166, 1600000], [8683572, 2753056], [8880096, 1820688], [6463635, 1600000], [8840289, 2726416]]
+    ]
+  },
+  "najvece-istovremeno": {
+    "n": "zapisa (početak, kraj, vrednost); malo: traje ih oko pet odjednom, mnogo: oko četvrtine",
+    "ways": ["busiest, malo", "busiest, mnogo", "sum_over_time, malo", "highest_over_time, malo", "highest_over_time, mnogo", "assign, malo", "assign, mnogo", "svaki sa svakim, malo"],
+    "rows": [
+      [10, [635, 320], [664, 320], [761, 1088], [1165, 1088], [1120, 1088], [551, 592], [510, 592], [150, 0]],
+      [1000, [41603, 20480], [40427, 20480], [65186, 81152], [95514, 45056], [108175, 49344], [68320, 40384], [83231, 52288], [1022426, 0]],
+      [100000, [5698003, 2621440], [5575088, 2621440], [9235780, 9491456], [11790171, 5509120], [22274373, 6291648], [8455202, 4000768], [15764714, 4786432], null]
+    ]
+  },
+  "izraz-iz-teksta": {
+    "n": "brojeva ili imena u formuli; računa se u f64, a imena se traže u mapi od tri reda",
+    "ways": ["evaluate: pročitaj i izračunaj", "isto, zagrade u dubinu", "samo Formula::parse", "samo eval, brojevi", "samo eval, imena"],
+    "rows": [
+      [10, [1573, 1216], [1737, 1664], [1288, 1216], [254, 32], [520, 32]],
+      [1000, [115538, 147520], [94829, 106496], [92897, 147520], [23099, 32], [52585, 32]],
+      [100000, [12090543, 9437248], [10709779, 13631488], [9621983, 9437248], [2425959, 32], [6572722, 32]]
+    ]
+  },
+  "maksimum-u-prozoru": {
+    "n": "merenja; kratak prozor: 8 merenja (po vremenu 80 s), dugačak: pola niza; Recent daje najveće posle svakog merenja",
+    "ways": ["rolling, kratak", "rolling, dugačak", "Recent po vremenu, kratak", "Recent po vremenu, dugačak", "svaki prozor ispočetka, kratak", "svaki prozor ispočetka, dugačak"],
+    "rows": [
+      [10, [129, 88], [142, 88], [284, 192], [286, 192], [84, 24], [128, 48]],
+      [1000, [3584, 8008], [2045, 8008], [23679, 192], [23203, 384], [4911, 7944], [279990, 4008]],
+      [100000, [338714, 800008], [236352, 800008], [2308281, 384], [2318129, 768], [610278, 799944], null]
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0155_min_stack"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

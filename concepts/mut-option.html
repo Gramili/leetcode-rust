@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&amp;mut Option</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">&amp;mut Option</h1><p>Promenljiva referenca na mesto koje može biti prazno. Glavni alat za izmenu povezanih lista.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html" target="_blank" rel="noopener">Option ↗</a><a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#mutable-references" target="_blank" rel="noopener">Promenljive reference (knjiga) ↗</a></p></div></section>
+<section><h3>Referenca na mesto, a ne na čvor</h3><div><p>Kad se ide kroz listu koju treba menjati, postoje dve mogućnosti za ono što se pamti:</p>
+<ul><li><code>&amp;mut ListNode</code>: referenca na <b>čvor</b>;</li><li><code>&amp;mut Option&lt;Box&lt;ListNode&gt;&gt;</code>: referenca na <b>mesto</b> u kom čvor može, a ne mora da stoji.</li></ul>
+<p>Druga je jača. Kroz nju može da se promeni čvor, ali i da se na prazno mesto doda nov ili da se postojeći ukloni. Kroz prvu se sam čvor ne može ukloniti, jer se do mesta u kom on stoji više ne može doći.</p>
+<div class="strip"><div class="step"><span>slot je na drugom čvoru</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c active"><b>4</b><small>slot</small></span><span class="word">→</span><span class="c "><b>9</b></span></div></div><div class="step"><span>slot je na kraju</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>4</b></span><span class="word">→</span><span class="c "><b>9</b></span><span class="word">→</span><span class="c ghost"><b>&nbsp;</b><small>slot</small></span></div></div></div></div></section>
+<section><h3>Prolazak sa izmenom</h3><div><pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+<span class="t-com">/// Dodaje vrednost na kraj liste.</span>
+<span class="t-kw">fn</span> push_back(list: &amp;<span class="t-kw">mut</span> <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;, value: <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> slot = list;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = slot {
+        slot = &amp;<span class="t-kw">mut</span> node.next;
+    }
+    *slot = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(value)));
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> list = list_from(&amp;[<span class="t-num">2</span>, <span class="t-num">4</span>]);
+push_back(&amp;<span class="t-kw">mut</span> list, <span class="t-num">9</span>);
+assert_eq!(list_to_vec(&amp;list), [<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> empty = <span class="t-ty">None</span>;
+push_back(&amp;<span class="t-kw">mut</span> empty, <span class="t-num">7</span>); <span class="t-com">// prazna lista nije poseban slučaj</span>
+assert_eq!(list_to_vec(&amp;empty), [<span class="t-num">7</span>]);</pre>
+<p>Početak liste i polje <code>next</code> bilo kog čvora su istog tipa. Zato isti kod radi i za prvi čvor i za prazan ulaz, i lažni prvi čvor nije potreban.</p></div></section>
+<section><h3>Uklanjanje čvora</h3><div><p>Pošto držimo mesto, uklanjanje je samo upis drugačijeg sadržaja: umesto čvora dolazi njegov ostatak. To je izabrano rešenje zadatka <a href="../problems/leetcode_0203_remove_linked_list_elements/index.html#mesto">Remove Linked List Elements</a>, tamo napisano kraće, sa <a href="take-if.html">take_if</a>.</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+<span class="t-kw">fn</span> remove_all(<span class="t-kw">mut</span> head: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;, value: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> slot = &amp;<span class="t-kw">mut</span> head;
+    <span class="t-kw">while</span> slot.is_some() {
+        <span class="t-kw">if</span> slot.as_ref().unwrap().val == value {
+            <span class="t-com">// Preskoči čvor. slot ostaje gde je, jer je na njemu sada sledeći.</span>
+            *slot = slot.take().unwrap().next;
+        } <span class="t-kw">else</span> {
+            slot = &amp;<span class="t-kw">mut</span> slot.as_mut().unwrap().next;
+        }
+    }
+    head
+}
+
+assert_eq!(list_to_vec(&amp;remove_all(list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">4</span>]), <span class="t-num">4</span>)), [<span class="t-num">2</span>]);</pre>
+<p>Petlja ovde namerno koristi <code>is_some</code> i <code>unwrap</code>. Oblik <code>while let Some(node) = slot</code> bi držao čvor pozajmljenim, pa u istom krugu ne bi smelo da se piše u <code>*slot</code>. To je poznato ograničenje trenutne provere pozajmica.</p></div></section>
+<section><h3>Dodela referenci ili dodela kroz nju</h3><div><p>Ova dva reda liče, a rade potpuno različito:</p>
+<div class="scroll"><table><thead><tr><th>Zapis</th><th>Značenje</th></tr></thead><tbody><tr><td><code>slot = &amp;mut node.next</code></td><td>Pomeri se: referenca sada pokazuje na drugo mesto</td></tr><tr><td><code>*slot = None</code></td><td>Promeni sadržaj mesta na koje pokazuje</td></tr></tbody></table></div>
+<p>Zvezdica znači „ono na šta pokazuje“. Bez nje se menja samo to kuda se gleda, a lista ostaje ista.</p></div></section>
+<section><h3>Zašto samo jedna</h3><div><p>U svakom trenutku sme da postoji samo jedna promenljiva referenca na isto mesto. Zato se u petlji stara referenca „troši“ da bi nastala nova, za jedan čvor dalje. Deluje strogo, ali isključuje čitavu klasu grešaka u kojima dva dela programa istovremeno menjaju istu listu.</p>
+<p>Primene: <a href="../problems/leetcode_0002_add_two_numbers/index.html#u_mestu">Add Two Numbers, izmena u mestu</a>, <a href="dodavanje-na-kraj-liste.html">dodavanje na kraj liste</a>, <a href="../problems/leetcode_0019_remove_nth/index.html#dva_prolaza">uklanjanje n-tog čvora od kraja</a>, <a href="../problems/leetcode_0024_swap_pairs/index.html#u_mestu">zamena parova</a> i <a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html#u_mestu">izbacivanje cele grupe čvorova</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0019_remove_nth/index.html">19. Remove Nth Node From End of List</a>: Ukloni n-ti čvor povezane liste, brojano od kraja.</li><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0024_swap_pairs/index.html">24. Swap Nodes in Pairs</a>: Zameni mesta svaka dva susedna čvora povezane liste.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0061_rotate_list/index.html">61. Rotate List</a>: Pomeri povezanu listu za k mesta udesno.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0124_max_path_sum/index.html">124. Binary Tree Maximum Path Sum</a>: Nađi najveći zbir vrednosti na nekom putu u binarnom stablu; put ne mora da prolazi kroz koren.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html">206. Reverse Linked List</a>: Obrni povezanu listu i vrati njen novi početak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="get-or-insert-with.html">get_or_insert_with</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="option-insert.html">Option::insert</a><a class="tag" href="take-if.html">take_if</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":60,"of":117,"prev":{"name":"mem::take","href":"mem-take.html"},"next":{"name":"? operator","href":"operator-upitnik.html"}}]);</script>
+</body>
+</html>

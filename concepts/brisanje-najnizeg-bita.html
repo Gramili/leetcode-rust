@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearing the lowest set bit</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Clearing the lowest set bit</h1><p><b>Brisanje najnižeg bita.</b> Izraz n &amp; (n − 1) gasi najnižu jedinicu broja i ne dira ostale, pa se preko jedinica prelazi bez zadržavanja na nulama.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.count_ones" target="_blank" rel="noopener">u32::count_ones ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.trailing_zeros" target="_blank" rel="noopener">u32::trailing_zeros ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.is_power_of_two" target="_blank" rel="noopener">u32::is_power_of_two ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p>Broj od 32 bita često ima samo nekoliko jedinica. Petlja koja gleda mesto po mesto ipak prođe i kroz sve nule između njih. Ovaj trik skače pravo sa jedne jedinice na sledeću:</p>
+<p><code>n &amp; (n - 1)</code> je broj n bez svoje najniže jedinice.</p>
+<p>Najniža znači krajnja desna, ona sa najmanjom vrednošću. Sve ostale jedinice ostaju gde su bile.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Oduzimanje jedinice u binarnom zapisu pozajmljuje isto kao u dekadnom. Kao što je 5200 − 1 = 5199, gde se menja samo deo od poslednje cifre koja nije nula, tako se i ovde menja samo deo od najniže jedinice nadesno:</p>
+<div class="strip"><div class="step"><span>n    </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>n − 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>n &amp; (n − 1)</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span></div></div></div>
+<pre><span class="t-kw">let</span> n = 0b1011_0100_u32;
+assert_eq!(n - <span class="t-num">1</span>, 0b1011_0011);
+assert_eq!(n &amp; (n - <span class="t-num">1</span>), 0b1011_0000);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Zapis svakog broja većeg od nule ima oblik: neki početak P, zatim najniža jedinica, zatim nekoliko nula (možda nijedna). Za broj za jedan manji važi:</p>
+<div class="scroll"><table><thead><tr><th></th><th>početak</th><th>mesto najniže jedinice</th><th>ostatak</th></tr></thead><tbody><tr><td>n</td><td>P</td><td>1</td><td>0…0</td></tr><tr><td>n − 1</td><td>P</td><td>0</td><td>1…1</td></tr><tr><td>presek</td><td>P</td><td>0</td><td>0…0</td></tr></tbody></table></div>
+<p>Početak je isti u oba reda, pa ga presek zadrži. Na svakom drugom mestu bar jedan red ima nulu, pa presek tamo da nulu. Nestala je dakle samo jedna jedinica.</p></div></section>
+<section><h3>Brojanje jedinica</h3><div><p>Ako svaki potez ugasi tačno jednu, broj poteza do nule je broj jedinica:</p>
+<pre><span class="t-kw">fn</span> ones(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n != <span class="t-num">0</span> {
+        n &amp;= n - <span class="t-num">1</span>;
+        count += <span class="t-num">1</span>;
+    }
+    count
+}
+
+assert_eq!(ones(0b1011), <span class="t-num">3</span>);
+assert_eq!(ones(<span class="t-num">1</span> &lt;&lt; <span class="t-num">31</span>), <span class="t-num">1</span>); <span class="t-com">// jedan krug, a ne 32</span>
+assert_eq!(ones(<span class="t-ty">u32</span>::<span class="t-ty">MAX</span>), <span class="t-num">32</span>);
+assert_eq!(ones(<span class="t-num">0</span>), <span class="t-num">0</span>);</pre>
+<p>Korak po korak je u zadatku <a href="../problems/leetcode_0191_number_of_1_bits/index.html#brisanje">Number of 1 Bits</a>. Postupak je poznat pod imenom Brajana Kernigana, jer se javlja kao vežba u knjizi o jeziku C čiji je on koautor.</p></div></section>
+<section><h3>Obilazak skupa</h3><div><p>Kad je broj <a href="bitmaska.html">bitmaska</a>, jedinice su članovi skupa. Mesto najniže daje <code>trailing_zeros</code>, a zatim se ona ugasi:</p>
+<pre><span class="t-kw">fn</span> members(<span class="t-kw">mut</span> set: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> set != <span class="t-num">0</span> {
+        out.push(set.trailing_zeros());
+        set &amp;= set - <span class="t-num">1</span>;
+    }
+    out
+}
+
+assert_eq!(members(0b1001_0010), [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>]);</pre>
+<p>Petlja ima onoliko krugova koliko skup ima članova. Ovo je najčešća upotreba u stvarnim programima, jer za samo brojanje postoji gotova metoda.</p></div></section>
+<section><h3>Stepen dvojke</h3><div><p>Stepen dvojke ima jednu jedinicu, pa posle jednog brisanja ostaje nula. Zato je provera jedan izraz:</p>
+<pre><span class="t-kw">fn</span> power_of_two(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    n != <span class="t-num">0</span> &amp;&amp; n &amp; (n - <span class="t-num">1</span>) == <span class="t-num">0</span>
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">2_000</span> {
+    assert_eq!(power_of_two(n), n.is_power_of_two());
+}</pre>
+<p>Ispitivanje nule nije ukras: bez njega bi se od nule oduzimalo, a ona nije stepen dvojke. Tako radi izabrano rešenje u zadatku <a href="../problems/leetcode_0231_power_of_two/index.html#bit">Power of Two</a>.</p></div></section>
+<section><h3>Zajednički početak raspona</h3><div><p>Ako se od većeg broja brišu najniže jedinice dok ne padne na manji ili ispod njega, ostane zajednički početak dva zapisa. To je presek svih brojeva između njih:</p>
+<pre><span class="t-kw">fn</span> range_and(left: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> right: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">while</span> right &gt; left {
+        right &amp;= right - <span class="t-num">1</span>;
+    }
+    right
+}
+
+assert_eq!(range_and(<span class="t-num">5</span>, <span class="t-num">7</span>), <span class="t-num">4</span>); <span class="t-com">// 101, 110, 111 imaju zajedničko 1__</span>
+assert_eq!(range_and(<span class="t-num">5</span>, <span class="t-num">7</span>), <span class="t-num">5</span> &amp; <span class="t-num">6</span> &amp; <span class="t-num">7</span>);
+assert_eq!(range_and(<span class="t-num">1</span>, <span class="t-num">4</span>), <span class="t-num">0</span>);</pre>
+<p>Dok je <code>right</code> veći od <code>left</code>, u rasponu postoji i broj sa istim početkom, a sa nulom na mestu najniže jedinice broja <code>right</code>. Presek je zato ne bi ni zadržao, pa sme odmah da se obriše. Na delu: <a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html#brisanje">Bitwise AND of Numbers Range</a>.</p></div></section>
+<section><h3>Srodni izrazi</h3><div><div class="scroll"><table><thead><tr><th>Izraz</th><th>Šta daje za n = 1011 0100</th></tr></thead><tbody><tr><td><code>n &amp; (n - 1)</code></td><td>1011 0000, bez najniže jedinice</td></tr><tr><td><code>n &amp; n.wrapping_neg()</code></td><td>0000 0100, samo najniža jedinica</td></tr><tr><td><code>n | (n - 1)</code></td><td>1011 0111, nule desno od nje popunjene</td></tr><tr><td><code>n | (n + 1)</code></td><td>1011 0101, najniža <b>nula</b> postaje jedinica</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> n = 0b1011_0100_u32;
+assert_eq!(n &amp; n.wrapping_neg(), 0b0000_0100);
+assert_eq!(n | (n - <span class="t-num">1</span>), 0b1011_0111);
+assert_eq!(n | (n + <span class="t-num">1</span>), 0b1011_0101);</pre>
+<p>Zašto radi oblik sa <code>wrapping_neg</code>, piše na stranici <a href="trailing-zeros-i-count-ones.html">trailing_zeros i count_ones</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Nula.</b> <code>0_u32 - 1</code> u razvojnoj verziji prekida program. Uslov <code>n != 0</code> mora da stoji pre oduzimanja. Ako nula sme da se pojavi, može i <code>n &amp; n.wrapping_sub(1)</code>, koji za nulu daje nulu.</li><li><b>Prednost operatora.</b> U Rustu se <code>n &amp; n - 1</code> čita kao <code>n &amp; (n - 1)</code>, jer oduzimanje ide pre preseka. Zagrade ipak pomažu čitaocu. Poređenje u Rustu ide posle preseka, pa <code>n &amp; (n - 1) == 0</code> znači ono što izgleda; u jeziku C ne bi.</li><li><b>Tip sa znakom.</b> Za <code>i32::MIN</code> oduzimanje izlazi iz opsega. Broj prvo treba pretvoriti sa <code>as u32</code>.</li></ul>
+<pre>assert_eq!(0_u32 &amp; 0_u32.wrapping_sub(<span class="t-num">1</span>), <span class="t-num">0</span>);
+assert_eq!(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>.checked_sub(<span class="t-num">1</span>), <span class="t-ty">None</span>);
+<span class="t-kw">let</span> n = <span class="t-ty">i32</span>::<span class="t-ty">MIN</span> <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+assert_eq!(n &amp; (n - <span class="t-num">1</span>), <span class="t-num">0</span>); <span class="t-com">// jedna jedinica, na mestu 31</span></pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Treba samo broj jedinica.</b> Za to je <code>count_ones</code>. Izmereno u zadatku <a href="../problems/leetcode_0191_number_of_1_bits/index.html#zbirovi">191</a>, petlja sa brisanjem je brža od njega samo za broj sa nekoliko jedinica, a za gust broj je više puta sporija.</li><li><b>Jedinica ima mnogo.</b> Broj krugova je tada blizu broja bitova, i dobitka prema običnoj petlji gotovo da nema.</li><li><b>Traži se najviša jedinica.</b> Trik radi samo zdesna. Za levu stranu služi <a href="leading-zeros-i-ilog2.html">leading_zeros</a>.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Jedno brisanje su dve operacije. Petlja do nule je <b>O(k)</b>, gde je k broj jedinica, i ne troši memoriju. U najgorem slučaju k je širina broja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0231_power_of_two/index.html">231. Power of Two</a>: Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":21,"of":145,"prev":{"name":"Carry propagation","href":"prenos-cifre.html"},"next":{"name":"Complement lookup","href":"trazenje-dopune.html"}}]);</script>
+</body>
+</html>

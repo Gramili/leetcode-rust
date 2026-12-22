@@ -1,0 +1,32 @@
+{
+  "random": [
+    {"n": 1, "neighbours": 2.6, "dutch_flag": 8.2, "three_borders": 6.6, "counting": 12.0},
+    {"n": 3, "neighbours": 14.0, "dutch_flag": 18.4, "three_borders": 14.3, "counting": 16.5},
+    {"n": 10, "neighbours": 114.8, "dutch_flag": 55.5, "three_borders": 43.7, "counting": 27.3},
+    {"n": 30, "neighbours": 935.4, "dutch_flag": 158.2, "three_borders": 114.5, "counting": 42.1},
+    {"n": 100, "neighbours": 9172.5, "dutch_flag": 508.0, "three_borders": 363.7, "counting": 84.6},
+    {"n": 300, "neighbours": 64675.7, "dutch_flag": 1498.1, "three_borders": 1068.5, "counting": 217.4},
+    {"n": 1000, "neighbours": 936491.4, "dutch_flag": 4958.9, "three_borders": 3652.1, "counting": 647.2},
+    {"n": 10000, "neighbours": null, "dutch_flag": 49425.7, "three_borders": 35420.6, "counting": 6223.6}
+  ],
+  "sorted": [
+    {"n": 1, "neighbours": 2.6, "dutch_flag": 8.5, "three_borders": 6.7, "counting": 12.3},
+    {"n": 3, "neighbours": 5.3, "dutch_flag": 12.6, "three_borders": 12.2, "counting": 16.4},
+    {"n": 10, "neighbours": 9.8, "dutch_flag": 25.9, "three_borders": 26.4, "counting": 27.3},
+    {"n": 30, "neighbours": 33.5, "dutch_flag": 60.0, "three_borders": 66.9, "counting": 42.3},
+    {"n": 100, "neighbours": 89.6, "dutch_flag": 149.3, "three_borders": 193.2, "counting": 84.0},
+    {"n": 300, "neighbours": 251.1, "dutch_flag": 398.0, "three_borders": 551.1, "counting": 217.5},
+    {"n": 1000, "neighbours": 812.7, "dutch_flag": 1273.6, "three_borders": 1798.5, "counting": 644.6},
+    {"n": 10000, "neighbours": null, "dutch_flag": 12424.8, "three_borders": 17794.4, "counting": 6242.2}
+  ],
+  "reversed": [
+    {"n": 1, "neighbours": 2.6, "dutch_flag": 8.3, "three_borders": 6.6, "counting": 12.2},
+    {"n": 3, "neighbours": 14.1, "dutch_flag": 12.9, "three_borders": 11.5, "counting": 16.4},
+    {"n": 10, "neighbours": 64.3, "dutch_flag": 25.5, "three_borders": 25.5, "counting": 27.3},
+    {"n": 30, "neighbours": 481.7, "dutch_flag": 57.3, "three_borders": 67.0, "counting": 42.0},
+    {"n": 100, "neighbours": 5431.6, "dutch_flag": 147.7, "three_borders": 192.4, "counting": 84.3},
+    {"n": 300, "neighbours": 49267.7, "dutch_flag": 397.6, "three_borders": 547.8, "counting": 218.1},
+    {"n": 1000, "neighbours": 530305.4, "dutch_flag": 1272.3, "three_borders": 1792.3, "counting": 645.5},
+    {"n": 10000, "neighbours": null, "dutch_flag": 12390.7, "three_borders": 17719.3, "counting": 6231.0}
+  ]
+}

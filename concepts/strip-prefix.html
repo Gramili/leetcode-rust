@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strip_prefix</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">strip_prefix</h1><p>Proverava da li tekst počinje zadatim delom i, ako počinje, vraća ostatak bez njega.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.str.html#method.strip_prefix" target="_blank" rel="noopener">str::strip_prefix ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.strip_suffix" target="_blank" rel="noopener">str::strip_suffix ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.trim_start_matches" target="_blank" rel="noopener">str::trim_start_matches ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Jedan poziv odgovara na dva pitanja: da li tekst počinje ovim, i šta ostaje kad se to skine. Rezultat je <code>Option&lt;&amp;str&gt;</code>.</p>
+<pre>assert_eq!(<span class="t-num">"MCMXCIV"</span>.strip_prefix(<span class="t-num">"M"</span>), <span class="t-ty">Some</span>(<span class="t-num">"CMXCIV"</span>));
+assert_eq!(<span class="t-num">"MCMXCIV"</span>.strip_prefix(<span class="t-num">"CM"</span>), <span class="t-ty">None</span>); <span class="t-com">// nije na početku</span>
+assert_eq!(<span class="t-num">"X"</span>.strip_prefix(<span class="t-num">"X"</span>), <span class="t-ty">Some</span>(<span class="t-num">""</span>));    <span class="t-com">// ostaje prazan tekst</span></pre>
+<p>Razlika između poslednja dva reda je bitna. <code>None</code> znači da početak nije nađen, a <code>Some(&quot;&quot;)</code> da jeste, i da posle njega nema više ničega.</p></div></section>
+<section><h3>Ništa se ne kopira</h3><div><p>Ostatak je pogled u isti tekst, samo počinje kasnije. Zato je poziv jeftin i za veoma dugačak tekst.</p>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c active"><b>M</b><small>rest</small></span><span class="c "><b>C</b></span><span class="c "><b>M</b></span><span class="c "><b>X</b></span><span class="c "><b>C</b></span><span class="c "><b>I</b></span><span class="c "><b>V</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c dim"><b>M</b></span><span class="c active"><b>C</b><small>rest</small></span><span class="c "><b>M</b></span><span class="c "><b>X</b></span><span class="c "><b>C</b></span><span class="c "><b>I</b></span><span class="c "><b>V</b></span></div></div></div>
+<p>Pošto je to samo pogled, polazni tekst ostaje ceo i može i dalje da se koristi.</p></div></section>
+<section><h3>Skidanje u petlji</h3><div><p>Uz <a href="while-let.html">while let</a> se isti deo skida dokle god ga ima:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rest = <span class="t-num">"MMMXX"</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> thousands = <span class="t-num">0</span>;
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(shorter) = rest.strip_prefix(<span class="t-num">"M"</span>) {
+    thousands += <span class="t-num">1</span>;
+    rest = shorter;
+}
+assert_eq!(thousands, <span class="t-num">3</span>);
+assert_eq!(rest, <span class="t-num">"XX"</span>);</pre>
+<p>Na tome počiva jedno od rešenja zadatka <a href="../problems/leetcode_0013_roman_to_integer/index.html#pocetak">Roman to Integer</a>: za svaki zapis iz tabele, od najvećeg, skida se sa početka i dodaje njegova vrednost.</p></div></section>
+<section><h3>Zašto ne starts_with i sečenje</h3><div><p>Isto može i ovako:</p>
+<pre><span class="t-kw">let</span> s = <span class="t-num">"broj:42"</span>;
+<span class="t-kw">let</span> number = <span class="t-kw">if</span> s.starts_with(<span class="t-num">"broj:"</span>) { &amp;s[<span class="t-num">5</span>..] } <span class="t-kw">else</span> { s };
+assert_eq!(number, <span class="t-num">"42"</span>);</pre>
+<p>Dužina početka je ovde napisana dvaput, jednom kao tekst i jednom kao 5. Ko promeni jedno, a zaboravi drugo, dobija pogrešan ostatak ili prekid programa. Kod <code>strip_prefix</code> te mogućnosti nema:</p>
+<pre><span class="t-kw">let</span> s = <span class="t-num">"broj:42"</span>;
+<span class="t-kw">let</span> number = s.strip_prefix(<span class="t-num">"broj:"</span>).unwrap_or(s);
+assert_eq!(number, <span class="t-num">"42"</span>);</pre></div></section>
+<section><h3>Šta sve može da se traži</h3><div><p>Traženi deo može da bude tekst, jedan znak, spisak znakova ili funkcija:</p>
+<pre>assert_eq!(<span class="t-num">"-17"</span>.strip_prefix(<span class="t-num">'-'</span>), <span class="t-ty">Some</span>(<span class="t-num">"17"</span>));
+assert_eq!(<span class="t-num">"+17"</span>.strip_prefix([<span class="t-num">'+'</span>, <span class="t-num">'-'</span>]), <span class="t-ty">Some</span>(<span class="t-num">"17"</span>));
+assert_eq!(<span class="t-num">"7a"</span>.strip_prefix(|c: <span class="t-ty">char</span>| c.is_ascii_digit()), <span class="t-ty">Some</span>(<span class="t-num">"a"</span>));</pre></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta radi</th></tr></thead><tbody><tr><td><code>strip_suffix</code></td><td>Isto, ali sa kraja</td></tr><tr><td><code>trim_start_matches</code></td><td>Skida sa početka sva ponavljanja, i vraća tekst, a ne <code>Option</code></td></tr><tr><td><code>split_once</code></td><td>Deli tekst na prvom pojavljivanju razdvajača</td></tr></tbody></table></div>
+<pre>assert_eq!(<span class="t-num">"slika.png"</span>.strip_suffix(<span class="t-num">".png"</span>), <span class="t-ty">Some</span>(<span class="t-num">"slika"</span>));
+assert_eq!(<span class="t-num">"0042"</span>.trim_start_matches(<span class="t-num">'0'</span>), <span class="t-num">"42"</span>);
+assert_eq!(<span class="t-num">"ime=Ana"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">Some</span>((<span class="t-num">"ime"</span>, <span class="t-num">"Ana"</span>)));</pre>
+<p>Isečci imaju istoimenu metodu, pa isto radi i nad bajtovima: <code>b&quot;IV&quot;.strip_prefix(b&quot;I&quot;)</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><p><b>Skida se samo jednom.</b> Za sva ponavljanja treba petlja ili <code>trim_start_matches</code>.</p>
+<p><b>Prazan početak uvek odgovara.</b> <code>s.strip_prefix(&quot;&quot;)</code> vraća <code>Some(s)</code>, pa petlja <code>while let</code> sa praznim tekstom nikad ne bi stala.</p>
+<p><b>Velika i mala slova se razlikuju.</b> <code>&quot;mcm&quot;.strip_prefix(&quot;M&quot;)</code> je <code>None</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="parse.html">parse</a><a class="tag" href="split-once.html">split_once</a><a class="tag" href="string.html">String</a><a class="tag" href="trim.html">trim</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":97,"of":117,"prev":{"name":"String::from_utf8","href":"from-utf8.html"},"next":{"name":"sum and product","href":"sum-i-product.html"}}]);</script>
+</body>
+</html>

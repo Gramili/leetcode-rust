@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complement lookup</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Complement lookup</h1><p><b>Traženje dopune.</b> Umesto da tražiš par, za svaki element izračunaj šta mu tačno nedostaje i proveri da li si to već video.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnogi zadaci traže dva elementa koja zajedno zadovoljavaju neki uslov. Deluje kao da su oba nepoznata. Ali čim se jedan izabere, drugi je često <b>potpuno određen</b>. Ako je traženi zbir 22, a u ruci je 7, drugi mora da bude 15 i nijedan drugi.</p>
+<p>Taj drugi element zovemo <b>dopuna</b>. Pitanje „koji par?“ tako postaje „da li dopuna postoji?“, a na to <a href="hes-tabela.html">heš tabela</a> odgovara skoro odmah.</p></div></section>
+<section><h3>Osnovni obrazac</h3><div><p>Prolazi se kroz niz jednom. Za svaki element se prvo proveri da li je njegova dopuna već viđena, pa se tek onda on zapamti.</p>
+<div class="strip"><div class="step"><span>viđeno: 3, 8, 11, 2</span><div class="cells"><span class="c dim"><b>3</b></span><span class="c dim"><b>8</b></span><span class="c dim"><b>11</b></span><span class="c dim"><b>2</b></span><span class="c active"><b>7</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>za 15 treba 7, a 7 je viđen</span><div class="cells"><span class="c dim"><b>3</b></span><span class="c dim"><b>8</b></span><span class="c dim"><b>11</b></span><span class="c dim"><b>2</b></span><span class="c compare"><b>7</b></span><span class="c found"><b>15</b></span></div></div></div>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> find_pair(numbers: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashMap</span>::new();
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> numbers.iter().enumerate() {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;j) = seen.get(&amp;(target - x)) {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>((j, i));
+        }
+        seen.insert(x, i);
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(find_pair(&amp;[<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">15</span>], <span class="t-num">22</span>), <span class="t-ty">Some</span>((<span class="t-num">4</span>, <span class="t-num">5</span>)));
+assert_eq!(find_pair(&amp;[<span class="t-num">11</span>, <span class="t-num">4</span>], <span class="t-num">22</span>), <span class="t-ty">None</span>); <span class="t-com">// 11 se ne uparuje sam sa sobom</span></pre></div></section>
+<section><h3>Zašto je jedan prolaz dovoljan</h3><div><p>Svaki par ima levi i desni član. Kad prolaz stigne do desnog, levi je sigurno već zapamćen. Par se zato uvek otkrije kod desnog člana i ne može da se propusti.</p>
+<p>Redosled „prvo traži, pa upiši“ nije sitnica. On garantuje da element ne nađe samog sebe, i to bez ijednog dodatnog uslova.</p></div></section>
+<section><h3>Ista ideja u drugom ruhu</h3><div><p>Dopuna ne mora da bude razlika do zbira. Bitno je samo da iz jednog elementa može da se izračuna drugi.</p>
+<p><b>Razlika umesto zbira.</b> Koliko ima parova čija je razlika k? Za svaki x se traže <code>x - k</code> i <code>x + k</code>.</p>
+<p><b>Zbir neprekidnog dela niza</b> (LeetCode 560). Ako se pamte zbirovi od početka, deo sa zbirom k postoji kad god je neki raniji zbir jednak <code>trenutni - k</code>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">/// Koliko neprekidnih delova niza ima zbir k?</span>
+<span class="t-kw">fn</span> count_subarrays(numbers: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashMap</span>::from([(<span class="t-num">0</span>, <span class="t-num">1</span>)]); <span class="t-com">// prazan početak ima zbir 0</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> sum, <span class="t-kw">mut</span> count) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> numbers {
+        sum += x;
+        count += seen.get(&amp;(sum - k)).copied().unwrap_or(<span class="t-num">0</span>);
+        *seen.entry(sum).or_insert(<span class="t-num">0</span>) += <span class="t-num">1</span>;
+    }
+    count
+}
+
+assert_eq!(count_subarrays(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], <span class="t-num">3</span>), <span class="t-num">2</span>); <span class="t-com">// [1, 2] i [3]</span>
+assert_eq!(count_subarrays(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>], <span class="t-num">2</span>), <span class="t-num">2</span>);</pre>
+<p><b>Anagrami.</b> Za svaku reč se izračuna ključ, na primer njena slova po abecedi, pa se traži reč sa istim ključem. Tako radi zadatak <a href="../problems/leetcode_0049_group_anagrams/index.html#sortirana_slova">Group Anagrams</a>, a takav ključ se zove <a href="kanonski-oblik.html">kanonski oblik</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je O(n) u proseku, jer svaki element znači najviše jednu pretragu i jedan upis. Memorija je O(n). To je tipična razmena: plaća se prostorom da bi se uštedelo vreme.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Ako je uslov nejednakost, kao „zbir manji od 22“, dopuna nije jedan broj nego čitav opseg. Tada su bolji <a href="sortiranje.html">sortiranje</a> i <a href="dva-pokazivaca.html">dva pokazivača</a>.</li><li>Ako je niz već sortiran, dva pokazivača rade isto bez dodatne memorije.</li></ul>
+<p>Korak po korak: <a href="../problems/leetcode_0001_two_sum/index.html#hash_jedan_prolaz">Two Sum, rešenje sa jednim prolazom</a>.</p>
+<p>Dopuna ne mora da bude jedan broj: u zadatku <a href="../problems/leetcode_0018_four_sum/index.html#zbirovi_parova">4Sum</a> paru se traži drugi par.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0015_three_sum/index.html">15. 3Sum</a>: Nađi sve različite trojke brojeva čiji je zbir nula.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0167_two_sum_sorted/index.html">167. Two Sum II - Input Array Is Sorted</a>: U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":22,"of":145,"prev":{"name":"Clearing the lowest set bit","href":"brisanje-najnizeg-bita.html"},"next":{"name":"Complete binary tree","href":"potpuno-binarno-stablo.html"}}]);</script>
+</body>
+</html>

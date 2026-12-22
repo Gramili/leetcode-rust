@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct addressing</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Direct addressing</h1><p><b>Direktno adresiranje.</b> Vrednost je ujedno indeks u niz, pa pretraga ne traži ni heš ni poređenje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Heš tabela od ključa prvo napravi broj, pa od broja mesto u nizu. Ako je ključ <b>već mali ceo broj</b>, oba koraka su suvišna. Dovoljan je običan niz u kom je ključ indeks, a vrednost ono što stoji na tom mestu.</p>
+<div class="strip"><div class="step"><span>koliko puta se javlja</span><div class="cells"><span class="c "><b>0</b><small>a</small></span><span class="c active"><b>2</b><small>b</small></span><span class="c "><b>1</b><small>c</small></span><span class="c "><b>0</b><small>d</small></span></div></div></div>
+<p>Za ključ b se pročita jedno mesto. Nema računanja heša, nema kolizija, i nema najgoreg slučaja u kom pretraga postaje spora.</p></div></section>
+<section><h3>Primer: brojanje slova</h3><div><p>Malih engleskih slova ima 26, pa tabela ima 26 mesta. Slovo se u indeks pretvara oduzimanjem koda slova a:</p>
+<pre><span class="t-kw">fn</span> count_letters(word: &amp;<span class="t-ty">str</span>) -&gt; [<span class="t-ty">usize</span>; <span class="t-num">26</span>] {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = [<span class="t-num">0</span>; <span class="t-num">26</span>];
+    <span class="t-kw">for</span> byte <span class="t-kw">in</span> word.bytes() {
+        count[<span class="t-ty">usize</span>::from(byte - <span class="t-num">b'a'</span>)] += <span class="t-num">1</span>;
+    }
+    count
+}
+
+<span class="t-kw">let</span> count = count_letters(<span class="t-num">"banana"</span>);
+assert_eq!(count[<span class="t-num">0</span>], <span class="t-num">3</span>);  <span class="t-com">// a</span>
+assert_eq!(count[<span class="t-num">1</span>], <span class="t-num">1</span>);  <span class="t-com">// b</span>
+assert_eq!(count[<span class="t-num">25</span>], <span class="t-num">0</span>); <span class="t-com">// z</span></pre>
+<p>Ako su dozvoljeni svi ASCII znakovi, tabela od 128 mesta je i dalje mala, a oduzimanje nije potrebno.</p></div></section>
+<section><h3>Primer: da li je već viđen</h3><div><p>Vrednosti od 1 do n, i pitanje koja se ponavlja. Niz logičkih vrednosti je ovde isto što i skup:</p>
+<pre><span class="t-com">/// Svi brojevi moraju da budu između 0 i numbers.len().</span>
+<span class="t-kw">fn</span> first_repeated(numbers: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![<span class="t-kw">false</span>; numbers.len() + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> numbers {
+        <span class="t-kw">if</span> seen[x] {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>(x);
+        }
+        seen[x] = <span class="t-kw">true</span>;
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(first_repeated(&amp;[<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(first_repeated(&amp;[<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">3</span>]), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kako označiti prazno mesto</h3><div><p>U heš tabeli ključ koji nije upisan ne postoji. U nizu <b>svako</b> mesto uvek ima neku vrednost, pa treba dogovor šta znači „nema“. Uobičajena su tri rešenja:</p>
+<ul><li>nula, kad je nula prirodan odgovor, kao kod brojanja;</li><li><code>Option&lt;T&gt;</code>, najčitljivije, uz nešto više memorije za tipove kao što je <code>usize</code>;</li><li>pomerena vrednost: upiše se indeks uvećan za jedan, pa nula ostaje slobodna za „nije viđeno“.</li></ul>
+<pre><span class="t-com">// Za svaki znak: indeks iza njegovog poslednjeg pojavljivanja.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> after_last = [<span class="t-num">0</span>; <span class="t-num">128</span>];
+<span class="t-kw">for</span> (i, byte) <span class="t-kw">in</span> <span class="t-num">"abca"</span>.bytes().enumerate() {
+    after_last[<span class="t-ty">usize</span>::from(byte)] = i + <span class="t-num">1</span>;
+}
+
+assert_eq!(after_last[<span class="t-ty">usize</span>::from(<span class="t-num">b'a'</span>)], <span class="t-num">4</span>);
+assert_eq!(after_last[<span class="t-ty">usize</span>::from(<span class="t-num">b'x'</span>)], <span class="t-num">0</span>); <span class="t-com">// nije viđen</span></pre>
+<p>Treći način koristi izabrano rešenje za <a href="../problems/leetcode_0003_longest_substring/index.html#poslednji_polozaj">Longest Substring</a>.</p>
+<p>Dve takve tabele, za dva smera preslikavanja, ima <a href="../problems/leetcode_0205_isomorphic_strings/index.html#zamene">Isomorphic Strings</a>.</p>
+<p>Još tri primera: cifra kao indeks u <a href="../problems/leetcode_0012_integer_to_roman/index.html#tabela">Integer to Roman</a> i u <a href="../problems/leetcode_0017_letter_combinations/index.html#red_po_red">tasterima telefona</a>, i slovo kao indeks u <a href="../problems/leetcode_0013_roman_to_integer/index.html#zdesna">Roman to Integer</a>.</p>
+<p>Tabela može da čuva i pomak za svako slovo, kao <a href="../problems/leetcode_0028_first_occurrence/index.html#horspul">Horspul u zadatku 28</a>. Ako ključevi nisu brojevi, mogu prvo da se prevedu u redne brojeve: tako su zapisane reči u <a href="../problems/leetcode_0030_concatenation_substring/index.html#brojevi">zadatku 30</a>.</p></div></section>
+<section><h3>Poređenje sa heš tabelom</h3><div><div class="scroll"><table><thead><tr><th></th><th>Direktno adresiranje</th><th>Heš tabela</th></tr></thead><tbody><tr><td>Pretraga</td><td>O(1) uvek</td><td>O(1) u proseku</td></tr><tr><td>Memorija</td><td>Po jedno mesto za svaki <b>mogući</b> ključ</td><td>Srazmerno broju <b>upisanih</b> ključeva</td></tr><tr><td>Ključevi</td><td>Mali celi brojevi</td><td>Bilo šta što može da se hešira</td></tr><tr><td>Redosled</td><td>Po ključu</td><td>Nema ga</td></tr></tbody></table></div></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Opseg, a ne broj ključeva.</b> Tri ključa između nula i milijardu bi tražila niz od milijardu mesta. Tu je heš tabela jedini razuman izbor.</li><li><b>Ključ van opsega</b> prekida program. Ulaz mora da bude zagarantovan ili proveren.</li><li><b>Negativni brojevi</b> ne mogu da budu indeks. Ako je opseg mali, dodaje se pomeraj: za vrednosti od −100 do 100 indeks je <code>(x + 100) as usize</code>.</li></ul>
+<p>Ključ može da bude i grupa slova, ako se <a href="pakovanje-u-bite.html">spakuje u bitove</a>. Deset slova DNK je broj od 20 bitova, pa u zadatku <a href="../problems/leetcode_0187_repeated_dna_sequences/index.html#tabela">Repeated DNA Sequences</a> svaki mogući prozor ima svoje mesto. Tabela može da čuva i gotove odgovore: <a href="../problems/leetcode_0190_reverse_bits/index.html#tabela">Reverse Bits</a> ima obrnut oblik svakog od 256 bajtova.</p>
+<p>Kad za tabelu nema mesta, niz može da posluži kao sopstvena tabela: <a href="oznaka-u-znaku.html">oznakom u znaku broja</a> ili <a href="ciklicna-zamena.html">cikličnom zamenom</a>.</p>
+<p>Tabela se čita cela i kad je skoro prazna. U zadatku <a href="../problems/leetcode_0056_merge_intervals/index.html#tabela">Merge Intervals</a> je zato za nekoliko intervala mnogo sporija od sortiranja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0003_longest_substring/index.html">3. Longest Substring Without Repeating Characters</a>: Nađi dužinu najduže podniske bez ponovljenih znakova.</li><li><a href="../problems/leetcode_0012_integer_to_roman/index.html">12. Integer to Roman</a>: Napiši ceo broj od 1 do 3999 rimskim brojevima.</li><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li><li><a href="../problems/leetcode_0017_letter_combinations/index.html">17. Letter Combinations of a Phone Number</a>: Nabroj sve reči koje mogu da se otkucaju datim ciframa.</li><li><a href="../problems/leetcode_0028_first_occurrence/index.html">28. Find the Index of the First Occurrence in a String</a>: Nađi gde se data reč prvi put pojavljuje u tekstu.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0076_minimum_window/index.html">76. Minimum Window Substring</a>: Nađi najkraći deo teksta koji sadrži sva slova drugog teksta, sa ponavljanjima.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0115_distinct_subsequences/index.html">115. Distinct Subsequences</a>: Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.</li><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li><li><a href="../problems/leetcode_0133_clone_graph/index.html">133. Clone Graph</a>: Napravi duboku kopiju povezanog neusmerenog grafa.</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0170_two_sum_3/index.html">170. Two Sum III - Data structure design</a>: Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li><li><a href="../problems/leetcode_0205_isomorphic_strings/index.html">205. Isomorphic Strings</a>: Proveri da li se jedna reč može dobiti od druge zamenom slova jedan na jedan.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="const.html">const</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="oznaka-u-znaku.html">Sign as a marker</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":35,"of":145,"prev":{"name":"Dijkstra's algorithm","href":"dajkstrin-algoritam.html"},"next":{"name":"Divide and conquer","href":"podeli-pa-vladaj.html"}}]);</script>
+</body>
+</html>

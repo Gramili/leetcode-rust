@@ -1,0 +1,29 @@
+{
+  "apart": [
+    {"n": 10, "absorb": 361.6, "events": 573.3, "reach_table": 6669.0, "sort_merge": 122.0},
+    {"n": 30, "absorb": 2314.5, "events": 1870.1, "reach_table": 6874.6, "sort_merge": 439.6},
+    {"n": 100, "absorb": 16408.4, "events": 8537.8, "reach_table": 8667.3, "sort_merge": 2010.6},
+    {"n": 300, "absorb": 110142.0, "events": 25051.8, "reach_table": 12514.6, "sort_merge": 7109.8},
+    {"n": 1000, "absorb": 1146879.2, "events": 84660.9, "reach_table": 24578.4, "sort_merge": 25807.7},
+    {"n": 3000, "absorb": 10845871.2, "events": 266533.7, "reach_table": 55536.1, "sort_merge": 80394.6},
+    {"n": 10000, "absorb": 122838669.0, "events": 905797.2, "reach_table": 145352.5, "sort_merge": 302786.4}
+  ],
+  "overlap": [
+    {"n": 10, "absorb": 259.3, "events": 482.0, "reach_table": 7198.8, "sort_merge": 237.2},
+    {"n": 30, "absorb": 1025.8, "events": 1598.2, "reach_table": 8453.0, "sort_merge": 788.2},
+    {"n": 100, "absorb": 6359.1, "events": 6932.5, "reach_table": 11369.2, "sort_merge": 3077.4},
+    {"n": 300, "absorb": 38583.2, "events": 21897.4, "reach_table": 18780.4, "sort_merge": 12405.1},
+    {"n": 1000, "absorb": 270534.5, "events": 77848.3, "reach_table": 41987.1, "sort_merge": 42903.7},
+    {"n": 3000, "absorb": 2177584.7, "events": 210139.7, "reach_table": 86769.8, "sort_merge": 111719.0},
+    {"n": 10000, "absorb": 14930394.0, "events": 750189.6, "reach_table": 241038.5, "sort_merge": 373708.2}
+  ],
+  "sorted": [
+    {"n": 10, "absorb": 277.8, "events": 440.7, "reach_table": 6633.6, "sort_merge": 108.2},
+    {"n": 30, "absorb": 857.8, "events": 1780.0, "reach_table": 6864.3, "sort_merge": 249.3},
+    {"n": 100, "absorb": 5228.4, "events": 8228.3, "reach_table": 8780.3, "sort_merge": 855.4},
+    {"n": 300, "absorb": 33808.6, "events": 23951.5, "reach_table": 12645.7, "sort_merge": 3134.0},
+    {"n": 1000, "absorb": 374248.9, "events": 80421.8, "reach_table": 24483.4, "sort_merge": 10952.7},
+    {"n": 3000, "absorb": 3666987.1, "events": 256185.3, "reach_table": 54614.9, "sort_merge": 32250.1},
+    {"n": 10000, "absorb": 48361154.5, "events": 882776.9, "reach_table": 141098.7, "sort_merge": 128979.7}
+  ]
+}

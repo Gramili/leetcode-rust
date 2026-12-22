@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsets</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Subsets</h1><p><b>Podskupovi.</b> Svi izbori iz skupa od n elemenata, bez obzira na veličinu. Ima ih 2ⁿ, jer se za svaki element odlučuje posebno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Podskup je bilo koji izbor elemenata iz skupa. Redosled nije bitan, a veličina može da bude bilo koja: od praznog podskupa, u kom nema ničeg, do celog skupa.</p>
+<div class="strip"><div class="step"><span>skup        </span><div class="cells"><span class="c active"><b>2</b></span><span class="c active"><b>5</b></span><span class="c active"><b>9</b></span></div></div><div class="step"><span>jedan       </span><div class="cells"><span class="c found"><b>2</b></span><span class="c dim"><b>5</b></span><span class="c found"><b>9</b></span></div></div><div class="step"><span>prazan      </span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>5</b></span><span class="c dim"><b>9</b></span></div></div><div class="step"><span>ceo         </span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>5</b></span><span class="c found"><b>9</b></span></div></div></div>
+<p>Razlika prema <a href="kombinacije.html">kombinacijama</a> je samo u veličini. Kombinacije od k elemenata su podskupovi <b>te</b> veličine, a svi podskupovi su kombinacije svih veličina zajedno.</p></div></section>
+<section><h3>Zašto ih je 2ⁿ</h3><div><p>Za svaki element postoje dve mogućnosti, uzet ili nije, i ne zavise jedna od druge. Za n elemenata je to 2 · 2 · … · 2.</p>
+<p>Isti broj se dobija i kad se saberu po veličinama, pa važi poznata jednakost sa <a href="binomni-koeficijenti.html">binomnim koeficijentima</a>:</p>
+<pre><span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..k).fold(<span class="t-num">1</span>, |c, i| c * (n - i) / (i + <span class="t-num">1</span>))
+}
+
+<span class="t-com">// Veličine 0, 1, 2, 3 i 4: 1 + 4 + 6 + 4 + 1</span>
+<span class="t-kw">let</span> by_size: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = (<span class="t-num">0</span>..=<span class="t-num">4</span>).map(|k| choose(<span class="t-num">4</span>, k)).collect();
+assert_eq!(by_size, [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);
+assert_eq!(by_size.iter().sum::&lt;<span class="t-ty">u64</span>&gt;(), <span class="t-num">1</span> &lt;&lt; <span class="t-num">4</span>);</pre>
+<p>Broj raste brzo. Za 10 elemenata ima 1.024 podskupa, za 20 preko milion, a za 30 preko milijarde. Zato je prvo pitanje uvek koliko je n. Nabrajanje je razumno do dvadesetak elemenata.</p></div></section>
+<section><h3>Način prvi: udvostručavanje</h3><div><p>Ako su poznati podskupovi prvih nekoliko elemenata, sledeći element udvostruči spisak: svaki stari ostaje, i dobija kopiju sa novim elementom.</p>
+<div class="strip"><div class="step"><span>na početku</span><div class="cells"><span class="c found"><b>∅</b></span></div></div><div class="step"><span>posle 2   </span><div class="cells"><span class="c "><b>∅</b></span><span class="c found"><b>2</b></span></div></div><div class="step"><span>posle 5   </span><div class="cells"><span class="c "><b>∅</b></span><span class="c "><b>2</b></span><span class="c found"><b>5</b></span><span class="c found"><b>2,5</b></span></div></div><div class="step"><span>posle 9   </span><div class="cells"><span class="c "><b>∅</b></span><span class="c "><b>2</b></span><span class="c "><b>5</b></span><span class="c "><b>2,5</b></span><span class="c found"><b>9</b></span><span class="c found"><b>2,9</b></span><span class="c found"><b>5,9</b></span><span class="c found"><b>2,5,9</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> subsets(items: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> found = vec![vec![]];
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> items {
+        <span class="t-com">// Dužina se čita jednom, pre nego što spisak počne da raste.</span>
+        <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..found.len() {
+            <span class="t-kw">let</span> <span class="t-kw">mut</span> longer = found[i].clone();
+            longer.push(x);
+            found.push(longer);
+        }
+    }
+    found
+}
+
+assert_eq!(subsets(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>]), [vec![], vec![<span class="t-num">2</span>], vec![<span class="t-num">5</span>], vec![<span class="t-num">2</span>, <span class="t-num">5</span>]]);
+assert_eq!(subsets(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>]).len(), <span class="t-num">8</span>);</pre>
+<p>Ovo je izabrano rešenje u zadatku <a href="../problems/leetcode_0078_subsets/index.html#udvostrucavanje">Subsets</a>.</p></div></section>
+<section><h3>Način drugi: brojanje</h3><div><p>Odluke za n elemenata staju u n bitova, pa je podskup isto što i broj između 0 i 2ⁿ − 1. Takav broj se zove <a href="bitmaska.html">bitmaska</a>, a nabrajanje podskupova je obična petlja.</p>
+<pre><span class="t-kw">let</span> items = [<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>];
+<span class="t-kw">let</span> mask = 0b101_u32; <span class="t-com">// bit i kaže da li je uzet items[i]</span>
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> subset = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rest = mask;
+<span class="t-kw">while</span> rest != <span class="t-num">0</span> {
+    subset.push(items[rest.trailing_zeros() <span class="t-kw">as</span> <span class="t-ty">usize</span>]);
+    rest &amp;= rest - <span class="t-num">1</span>; <span class="t-com">// ugasi najnižu jedinicu</span>
+}
+assert_eq!(subset, [<span class="t-num">2</span>, <span class="t-num">9</span>]);</pre>
+<p>Prednost je što se do podskupa stiže po rednom broju, bez ostalih. Ne mora ni da se napravi: zbir ili provera mogu da se izračunaju pravo iz maske.</p></div></section>
+<section><h3>Način treći: vraćanje unazad</h3><div><p>Podskup se gradi dodavanjem elemenata koji su desno od poslednjeg dodatog. Svaki poziv je jedan podskup:</p>
+<pre><span class="t-kw">fn</span> extend(rest: &amp;[<span class="t-ty">i32</span>], chosen: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, found: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;) {
+    found.push(chosen.clone());
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> rest.iter().enumerate() {
+        chosen.push(x);
+        extend(&amp;rest[i + <span class="t-num">1</span>..], chosen, found);
+        chosen.pop();
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+extend(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>], &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>::new(), &amp;<span class="t-kw">mut</span> found);
+assert_eq!(found.len(), <span class="t-num">8</span>);
+assert_eq!(found[<span class="t-num">1</span>..<span class="t-num">4</span>], [vec![<span class="t-num">2</span>], vec![<span class="t-num">2</span>, <span class="t-num">5</span>], vec![<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>]]);</pre>
+<p>Jedino ovaj način ume da <b>preskoči</b> deo posla. Ako se traže podskupovi sa zbirom najviše 10, grana se napušta čim je zbir veći, i svi njeni nastavci otpadaju zajedno. Više na stranicama <a href="vracanje-unazad.html">Vraćanje unazad</a> i <a href="odsecanje.html">Odsecanje</a>.</p></div></section>
+<section><h3>Koji način kada</h3><div><div class="scroll"><table><thead><tr><th>Potreba</th><th>Način</th></tr></thead><tbody><tr><td>svi podskupovi, u memoriji</td><td>udvostručavanje</td></tr><tr><td>jedan po jedan, bez čuvanja</td><td>brojanje</td></tr><tr><td>podskup kao indeks u tabeli</td><td>brojanje</td></tr><tr><td>pravilo koje rano odbacuje izbor</td><td>vraćanje unazad</td></tr><tr><td>samo određena veličina</td><td><a href="gosperov-postupak.html">Gosperov postupak</a> ili sledeća kombinacija</td></tr></tbody></table></div></div></section>
+<section><h3>Kada podskupove ne treba nabrajati</h3><div><p>Mnogi zadaci pitaju „postoji li podskup za koji važi…“ ili „koliko ih ima“. To <b>nije</b> poziv na nabrajanje. Ako je odgovor određen nekim malim brojem, na primer zbirom, dovoljno je pamtiti koji su zbirovi dostižni:</p>
+<pre><span class="t-com">/// Da li neki podskup ima dati zbir? Bez pravljenja ijednog podskupa.</span>
+<span class="t-kw">fn</span> has_sum(items: &amp;[<span class="t-ty">usize</span>], target: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> reachable = vec![<span class="t-kw">false</span>; target + <span class="t-num">1</span>];
+    reachable[<span class="t-num">0</span>] = <span class="t-kw">true</span>; <span class="t-com">// prazan podskup</span>
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> items {
+        <span class="t-kw">for</span> s <span class="t-kw">in</span> (x..=target).rev() {
+            reachable[s] |= reachable[s - x];
+        }
+    }
+    reachable[target]
+}
+
+<span class="t-com">// Četrdeset elemenata: podskupova ima preko hiljadu milijardi.</span>
+<span class="t-kw">let</span> items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">40</span>).collect();
+assert!(has_sum(&amp;items, <span class="t-num">819</span>));
+assert!(!has_sum(&amp;items, <span class="t-num">821</span>)); <span class="t-com">// zbir svih je 820</span></pre>
+<p>Ovo je <a href="problem-ranca.html">problem ranca</a>. Krug po elementu ima onoliko koraka koliki je zbir, a ne koliko ima podskupova.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljen prazan podskup.</b> On postoji uvek, čak i za prazan skup, koji zato ima tačno jedan podskup. Broj podskupova nikad nije nula.</li><li><b>Jednaki elementi.</b> Iz niza 1, 1 se broj 1 može uzeti na dva načina, a rezultat je isti. Formula 2ⁿ tada broji izbore mesta, a ne različite podskupove. Lek je na stranici <a href="preskakanje-duplikata.html">Preskakanje duplikata</a>, a zadatak <a href="../problems/leetcode_0090_subsets_2/index.html#zadatak">Subsets II</a> ga primenjuje na sva tri načina odavde.</li><li><b>Spisak koji raste dok se prelazi.</b> Kod udvostručavanja se prelaze samo podskupovi koji su postojali na početku kruga.</li><li><b>Preuzak tip.</b> <code>1_u32 &lt;&lt; n</code> za n = 32 prekida program. Do toga u praksi ne dolazi, jer bi nabrajanje i pre toga trajalo predugo.</li></ul></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0078_subsets/index.html#zadatak">Subsets</a> su sva tri načina jedan pored drugog, a <a href="../problems/leetcode_0078_subsets/index.html#poredjenje">poređenje</a> pokazuje zašto su po brzini skoro jednaki. Zadatak <a href="../problems/leetcode_0077_combinations/index.html#sve_maske">Combinations</a> od svih podskupova zadržava samo one sa k članova, i vidi se koliko to košta.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="grejov-kod.html">Gray code</a><a class="tag" href="problem-ranca.html">Knapsack</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":46,"of":50,"prev":{"name":"Subarray","href":"podniz.html"},"next":{"name":"Text wrapping","href":"prelamanje-teksta.html"}}]);</script>
+</body>
+</html>

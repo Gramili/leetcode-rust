@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appending to a list tail</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Appending to a list tail</h1><p><b>Dodavanje na kraj liste.</b> Gradnja povezane liste od početka ka kraju, sa referencom na prazno mesto za sledeći čvor.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Dodavanje na <b>početak</b> povezane liste je lako: novi čvor pokazuje na dotadašnju listu. Ali tada elementi izlaze obrnutim redom. Kad rezultat nastaje redom, svaki novi čvor mora na <b>kraj</b>.</p>
+<p>Ako se do kraja svaki put ide od početka, n dodavanja košta O(n²). Zato treba zapamtiti gde je kraj.</p></div></section>
+<section><h3>Rešenje: pamti prazno mesto</h3><div><p>Najzgodnije je pamtiti ne poslednji čvor, nego <b>mesto</b> u koje dolazi sledeći. To je na početku promenljiva <code>head</code>, a kasnije polje <code>next</code> poslednjeg čvora. Oba su tipa <code>Option&lt;Box&lt;ListNode&gt;&gt;</code> i oba su prazna, pa se prema njima postupa isto.</p>
+<div class="strip"><div class="step"><span>na početku</span><div class="cells"><span class="c ghost"><b>&nbsp;</b><small>tail</small></span></div></div><div class="step"><span>posle 7</span><div class="cells"><span class="c found"><b>7</b></span><span class="word">→</span><span class="c ghost"><b>&nbsp;</b><small>tail</small></span></div></div><div class="step"><span>posle 0</span><div class="cells"><span class="c "><b>7</b></span><span class="word">→</span><span class="c found"><b>0</b></span><span class="word">→</span><span class="c ghost"><b>&nbsp;</b><small>tail</small></span></div></div></div>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_to_vec};
+
+<span class="t-kw">fn</span> build(values: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-ty">None</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tail = &amp;<span class="t-kw">mut</span> head;
+    <span class="t-kw">for</span> &amp;value <span class="t-kw">in</span> values {
+        <span class="t-com">// Upiši čvor na prazno mesto, pa pređi na njegovo polje next.</span>
+        tail = &amp;<span class="t-kw">mut</span> tail.insert(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(value))).next;
+    }
+    head
+}
+
+assert_eq!(list_to_vec(&amp;build(&amp;[<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>])), [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);
+assert_eq!(build(&amp;[]), <span class="t-ty">None</span>); <span class="t-com">// i prazan slučaj radi sam od sebe</span></pre>
+<p>Kako tačno radi <code>insert</code>, objašnjeno je na stranici <a href="option-insert.html">Option::insert</a>.</p></div></section>
+<section><h3>Varijanta sa lažnim čvorom</h3><div><p>U drugim jezicima se obično pravi lažni prvi čvor, da prvi pravi čvor ne bi bio poseban slučaj. To je <a href="cuvar-na-pocetku-liste.html">čuvar na početku liste</a>. Radi i u Rustu, i često se sreće u tuđim rešenjima:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_to_vec};
+
+<span class="t-kw">fn</span> build(values: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> dummy = <span class="t-ty">ListNode</span>::new(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> last = &amp;<span class="t-kw">mut</span> dummy;
+    <span class="t-kw">for</span> &amp;value <span class="t-kw">in</span> values {
+        last.next = <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(value)));
+        last = last.next.as_mut().unwrap();
+    }
+    dummy.next <span class="t-com">// sve osim lažnog čvora</span>
+}
+
+assert_eq!(list_to_vec(&amp;build(&amp;[<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>])), [<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">4</span>]);</pre>
+<p>Prva verzija je kraća i nema <code>unwrap</code>, pa je ovde koristimo.</p></div></section>
+<section><h3>Primena: spajanje sortiranih lista</h3><div><p>Isti obrazac rešava <a href="../problems/leetcode_0021_merge_two_lists/index.html#cvor_po_cvor">Merge Two Sorted Lists</a>. Umesto novih čvorova, na kraj se prebacuju postojeći:</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+type <span class="t-ty">List</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;;
+
+<span class="t-kw">fn</span> merge(<span class="t-kw">mut</span> a: <span class="t-ty">List</span>, <span class="t-kw">mut</span> b: <span class="t-ty">List</span>) -&gt; <span class="t-ty">List</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-ty">None</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tail = &amp;<span class="t-kw">mut</span> head;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> (<span class="t-ty">Some</span>(x), <span class="t-ty">Some</span>(y)) = (&amp;a, &amp;b) {
+        <span class="t-com">// Iz liste sa manjim prvim elementom uzmi jedan čvor.</span>
+        <span class="t-kw">let</span> source = <span class="t-kw">if</span> x.val &lt;= y.val { &amp;<span class="t-kw">mut</span> a } <span class="t-kw">else</span> { &amp;<span class="t-kw">mut</span> b };
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> node = source.take().unwrap();
+        *source = node.next.take();
+        tail = &amp;<span class="t-kw">mut</span> tail.insert(node).next;
+    }
+    <span class="t-com">// Jedna lista je prazna, a ostatak druge se kači ceo.</span>
+    *tail = a.or(b);
+    head
+}
+
+<span class="t-kw">let</span> merged = merge(list_from(&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>]), list_from(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]));
+assert_eq!(list_to_vec(&amp;merged), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]);</pre></div></section>
+<section><h3>Kada je druga strana bolja</h3><div><p>Ako vrednosti ionako stižu od poslednje ka prvoj, dodavanje na početak je jednostavnije i nikakva referenca na kraj nije potrebna. Tako radi poslednji korak u <a href="../problems/leetcode_0002_add_two_numbers/index.html#nizovi">rešenju preko nizova</a>. Gradnja sa kraja, korak po korak, vidi se u <a href="../problems/leetcode_0002_add_two_numbers/index.html#nova_lista">rešenju sa novom listom</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0117_next_right_pointers_2/index.html">117. Populating Next Right Pointers in Each Node II</a>: U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0203_remove_linked_list_elements/index.html">203. Remove Linked List Elements</a>: Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="option-insert.html">Option::insert</a><a class="tag" href="stabilna-podela.html">Stable partition</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":3,"of":145,"prev":{"name":"Algorithm X","href":"algoritam-x.html"},"next":{"name":"Auxiliary array","href":"pomocni-niz.html"}}]);</script>
+</body>
+</html>

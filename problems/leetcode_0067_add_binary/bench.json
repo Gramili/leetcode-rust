@@ -1,0 +1,29 @@
+{
+  "equal": [
+    {"n": 1, "digit_by_digit": 51.2, "xor_and": 172.4, "in_place": 60.4, "blocks": 62.8},
+    {"n": 10, "digit_by_digit": 85.7, "xor_and": 332.8, "in_place": 85.9, "blocks": 74.9},
+    {"n": 30, "digit_by_digit": 142.8, "xor_and": 876.2, "in_place": 149.1, "blocks": 125.2},
+    {"n": 100, "digit_by_digit": 278.2, "xor_and": 2276.7, "in_place": 273.7, "blocks": 152.1},
+    {"n": 300, "digit_by_digit": 723.0, "xor_and": 6803.6, "in_place": 616.3, "blocks": 254.0},
+    {"n": 1000, "digit_by_digit": 2246.8, "xor_and": 25440.4, "in_place": 1791.8, "blocks": 536.3},
+    {"n": 10000, "digit_by_digit": 20999.9, "xor_and": 319581.5, "in_place": 16291.1, "blocks": 3753.8}
+  ],
+  "short": [
+    {"n": 1, "digit_by_digit": 54.3, "xor_and": 197.3, "in_place": 62.0, "blocks": 62.4},
+    {"n": 10, "digit_by_digit": 81.5, "xor_and": 302.0, "in_place": 51.4, "blocks": 49.0},
+    {"n": 30, "digit_by_digit": 127.3, "xor_and": 572.9, "in_place": 60.5, "blocks": 58.1},
+    {"n": 100, "digit_by_digit": 271.7, "xor_and": 1588.2, "in_place": 75.9, "blocks": 66.0},
+    {"n": 300, "digit_by_digit": 710.9, "xor_and": 4805.7, "in_place": 120.1, "blocks": 85.7},
+    {"n": 1000, "digit_by_digit": 2302.6, "xor_and": 19012.9, "in_place": 274.7, "blocks": 146.6},
+    {"n": 10000, "digit_by_digit": 20838.3, "xor_and": 250714.7, "in_place": 2129.8, "blocks": 894.7}
+  ],
+  "carry": [
+    {"n": 1, "digit_by_digit": 53.7, "xor_and": 197.9, "in_place": 61.3, "blocks": 64.1},
+    {"n": 10, "digit_by_digit": 82.4, "xor_and": 559.2, "in_place": 86.2, "blocks": 78.2},
+    {"n": 30, "digit_by_digit": 128.4, "xor_and": 3087.0, "in_place": 156.8, "blocks": 130.6},
+    {"n": 100, "digit_by_digit": 271.5, "xor_and": 25584.7, "in_place": 337.9, "blocks": 228.0},
+    {"n": 300, "digit_by_digit": 696.7, "xor_and": 178719.5, "in_place": 667.9, "blocks": 388.5},
+    {"n": 1000, "digit_by_digit": 2087.4, "xor_and": 1921661.3, "in_place": 2201.6, "blocks": 1225.3},
+    {"n": 10000, "digit_by_digit": 19811.7, "xor_and": null, "in_place": 19087.7, "blocks": 9345.1}
+  ]
+}

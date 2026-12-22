@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 3, "recursive": 71.7, "explicit_stack": 107.8, "morris": 94.8},
+    {"n": 10, "recursive": 238.2, "explicit_stack": 347.6, "morris": 360.2},
+    {"n": 30, "recursive": 628.5, "explicit_stack": 836.4, "morris": 1031.3},
+    {"n": 100, "recursive": 1874.2, "explicit_stack": 2319.1, "morris": 3270.4},
+    {"n": 1000, "recursive": 15622.3, "explicit_stack": 18735.7, "morris": 29744.9}
+  ],
+  "right": [
+    {"n": 3, "recursive": 62.0, "explicit_stack": 99.5, "morris": 59.7},
+    {"n": 10, "recursive": 194.8, "explicit_stack": 249.9, "morris": 158.9},
+    {"n": 30, "recursive": 443.8, "explicit_stack": 489.9, "morris": 331.0},
+    {"n": 100, "recursive": 1205.1, "explicit_stack": 1302.7, "morris": 891.9},
+    {"n": 1000, "recursive": 11080.4, "explicit_stack": 10878.8, "morris": 7590.1}
+  ],
+  "left": [
+    {"n": 3, "recursive": 65.9, "explicit_stack": 101.8, "morris": 104.9},
+    {"n": 10, "recursive": 187.8, "explicit_stack": 340.1, "morris": 361.1},
+    {"n": 30, "recursive": 613.1, "explicit_stack": 740.0, "morris": 1047.9},
+    {"n": 100, "recursive": 1944.9, "explicit_stack": 1769.3, "morris": 3143.2},
+    {"n": 1000, "recursive": 19029.4, "explicit_stack": 13715.6, "morris": 29424.7}
+  ]
+}

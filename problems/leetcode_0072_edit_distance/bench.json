@@ -1,0 +1,29 @@
+{
+  "random": [
+    {"n": 3, "brute_force": 263.3, "one_row": 61.7, "diagonals": 101.2, "bit_columns": 79.7},
+    {"n": 5, "brute_force": 5827.9, "one_row": 91.2, "diagonals": 176.5, "bit_columns": 91.6},
+    {"n": 10, "brute_force": 19853133.8, "one_row": 225.3, "diagonals": 533.5, "bit_columns": 121.4},
+    {"n": 30, "brute_force": null, "one_row": 1686.8, "diagonals": 3514.2, "bit_columns": 242.3},
+    {"n": 100, "brute_force": null, "one_row": 18791.3, "diagonals": 33053.9, "bit_columns": 1052.2},
+    {"n": 200, "brute_force": null, "one_row": 74410.9, "diagonals": 125025.2, "bit_columns": 3626.6},
+    {"n": 500, "brute_force": null, "one_row": 463936.8, "diagonals": 753825.2, "bit_columns": 16706.1}
+  ],
+  "typos": [
+    {"n": 3, "brute_force": 52.5, "one_row": 80.4, "diagonals": 68.5, "bit_columns": 98.3},
+    {"n": 5, "brute_force": 97.9, "one_row": 110.1, "diagonals": 73.3, "bit_columns": 109.6},
+    {"n": 10, "brute_force": 37664.2, "one_row": 245.4, "diagonals": 83.5, "bit_columns": 141.2},
+    {"n": 30, "brute_force": null, "one_row": 1711.1, "diagonals": 140.7, "bit_columns": 265.6},
+    {"n": 100, "brute_force": null, "one_row": 18775.7, "diagonals": 389.8, "bit_columns": 1048.9},
+    {"n": 200, "brute_force": null, "one_row": 74246.8, "diagonals": 1019.2, "bit_columns": 3607.7},
+    {"n": 500, "brute_force": null, "one_row": 461618.1, "diagonals": 4406.6, "bit_columns": 16655.1}
+  ],
+  "short": [
+    {"n": 3, "brute_force": 72.9, "one_row": 68.6, "diagonals": 109.0, "bit_columns": 87.9},
+    {"n": 5, "brute_force": 88.3, "one_row": 74.1, "diagonals": 151.5, "bit_columns": 89.8},
+    {"n": 10, "brute_force": 160.0, "one_row": 88.9, "diagonals": 316.8, "bit_columns": 95.2},
+    {"n": 30, "brute_force": null, "one_row": 233.8, "diagonals": 1886.1, "bit_columns": 123.9},
+    {"n": 100, "brute_force": null, "one_row": 1852.2, "diagonals": 17616.6, "bit_columns": 288.4},
+    {"n": 200, "brute_force": null, "one_row": 7270.9, "diagonals": 67218.3, "bit_columns": 684.7},
+    {"n": 500, "brute_force": null, "one_row": 47424.6, "diagonals": 405939.8, "bit_columns": 2492.8}
+  ]
+}

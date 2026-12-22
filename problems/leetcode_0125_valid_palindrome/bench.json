@@ -1,0 +1,23 @@
+{
+  "sentence": [
+    {"n": 10, "cleaned_copy": 116.7, "both_ends": 100.4, "two_pointers": 53.4, "compact_in_place": 43.3},
+    {"n": 100, "cleaned_copy": 786.7, "both_ends": 875.0, "two_pointers": 417.7, "compact_in_place": 292.7},
+    {"n": 1000, "cleaned_copy": 6461.1, "both_ends": 8392.9, "two_pointers": 3946.5, "compact_in_place": 1568.3},
+    {"n": 10000, "cleaned_copy": 59295.8, "both_ends": 83601.2, "two_pointers": 39245.4, "compact_in_place": 14815.9},
+    {"n": 200000, "cleaned_copy": 1093102.5, "both_ends": 1666628.5, "two_pointers": 784785.6, "compact_in_place": 294776.9}
+  ],
+  "differ": [
+    {"n": 10, "cleaned_copy": 111.1, "both_ends": 40.8, "two_pointers": 40.1, "compact_in_place": 43.9},
+    {"n": 100, "cleaned_copy": 721.4, "both_ends": 242.0, "two_pointers": 225.3, "compact_in_place": 265.0},
+    {"n": 1000, "cleaned_copy": 5316.2, "both_ends": 2146.8, "two_pointers": 2008.5, "compact_in_place": 1315.2},
+    {"n": 10000, "cleaned_copy": 49080.9, "both_ends": 20658.0, "two_pointers": 19203.1, "compact_in_place": 12277.3},
+    {"n": 200000, "cleaned_copy": 981501.6, "both_ends": 404780.3, "two_pointers": 376356.2, "compact_in_place": 243971.7}
+  ],
+  "symbols": [
+    {"n": 10, "cleaned_copy": 72.8, "both_ends": 64.8, "two_pointers": 43.5, "compact_in_place": 38.6},
+    {"n": 100, "cleaned_copy": 424.3, "both_ends": 537.6, "two_pointers": 356.2, "compact_in_place": 242.0},
+    {"n": 1000, "cleaned_copy": 3303.4, "both_ends": 5135.0, "two_pointers": 3255.0, "compact_in_place": 1164.9},
+    {"n": 10000, "cleaned_copy": 30482.1, "both_ends": 50873.4, "two_pointers": 32225.8, "compact_in_place": 11058.0},
+    {"n": 200000, "cleaned_copy": 601356.5, "both_ends": 1016333.0, "two_pointers": 640003.0, "compact_in_place": 220314.1}
+  ]
+}

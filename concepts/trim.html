@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trim</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">trim</h1><p>Skida praznine ili zadate znakove sa krajeva teksta, bez kopiranja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.str.html#method.trim" target="_blank" rel="noopener">str::trim ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.trim_end" target="_blank" rel="noopener">str::trim_end ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.trim_ascii_end" target="_blank" rel="noopener">str::trim_ascii_end ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.trim_matches" target="_blank" rel="noopener">str::trim_matches ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>trim</code> vraća isti tekst bez praznina na početku i na kraju. One u sredini ostaju:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"  dva  dana \n"</span>;
+assert_eq!(text.trim(), <span class="t-num">"dva  dana"</span>);
+assert_eq!(text.trim_start(), <span class="t-num">"dva  dana \n"</span>);
+assert_eq!(text.trim_end(), <span class="t-num">"  dva  dana"</span>);</pre>
+<p>Rezultat je pogled u polazni tekst: druga početna adresa i kraća dužina. Ništa se ne kopira, a polazni tekst ostaje nepromenjen.</p>
+<div class="strip"><div class="step"><span>tekst      </span><div class="cells"><span class="c dim"><b>␣</b></span><span class="c dim"><b>␣</b></span><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c "><b>␣</b></span><span class="c "><b>c</b></span><span class="c dim"><b>␣</b></span></div></div><div class="step"><span>trim       </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c found"><b>␣</b></span><span class="c found"><b>c</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>trim_end   </span><div class="cells"><span class="c compare"><b>␣</b></span><span class="c compare"><b>␣</b></span><span class="c compare"><b>a</b></span><span class="c compare"><b>b</b></span><span class="c compare"><b>␣</b></span><span class="c compare"><b>c</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div></div></section>
+<section><h3>Na delu: poslednja reč</h3><div><p>Kad se razmaci sa kraja uklone, tekst se sigurno završava slovom. Pitanje o poslednjoj reči se tada svede na <a href="str-find.html">traženje</a> poslednjeg razmaka:</p>
+<pre><span class="t-kw">fn</span> last_word(s: &amp;<span class="t-ty">str</span>) -&gt; &amp;<span class="t-ty">str</span> {
+    <span class="t-kw">let</span> text = s.trim_end();
+    <span class="t-kw">let</span> start = text.rfind(<span class="t-num">' '</span>).map_or(<span class="t-num">0</span>, |space| space + <span class="t-num">1</span>);
+    &amp;text[start..]
+}
+
+assert_eq!(last_word(<span class="t-num">"   fly me   to   the moon  "</span>), <span class="t-num">"moon"</span>);
+assert_eq!(last_word(<span class="t-num">"more   "</span>), <span class="t-num">"more"</span>);
+assert_eq!(last_word(<span class="t-num">"   "</span>), <span class="t-num">""</span>);</pre>
+<p>To je izabrano rešenje u zadatku <a href="../problems/leetcode_0058_length_of_last_word/index.html#odseci">Length of Last Word</a>.</p></div></section>
+<section><h3>Unicode ili ASCII</h3><div><p><code>trim</code> prepoznaje sve vrste praznina iz Unicode-a. Zato mora da čita znak po znak. <code>trim_ascii</code>, <code>trim_ascii_start</code> i <code>trim_ascii_end</code> gledaju samo uobičajene: razmak, tabulator, novi red i još dve. Rade na bajtovima, pa su jednostavnije za procesor.</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"cena\u{00A0}"</span>; <span class="t-com">// razmak koji ne sme da se prelomi</span>
+assert_eq!(text.trim_end(), <span class="t-num">"cena"</span>);
+assert_eq!(text.trim_ascii_end(), text); <span class="t-com">// nije ASCII, pa ostaje</span></pre>
+<p>Porodica <code>trim_ascii</code> postoji od Rusta 1.80, i ima je i na isečcima bajtova.</p></div></section>
+<section><h3>Drugi znakovi</h3><div><p><code>trim_matches</code> skida bilo šta što odgovara zadatom: jedan znak, jedan od nekoliko, ili uslov.</p>
+<pre>assert_eq!(<span class="t-num">"**važno**"</span>.trim_matches(<span class="t-num">'*'</span>), <span class="t-num">"važno"</span>);
+assert_eq!(<span class="t-num">"[1, 2]"</span>.trim_matches([<span class="t-num">'['</span>, <span class="t-num">']'</span>]), <span class="t-num">"1, 2"</span>);
+assert_eq!(<span class="t-num">"12abc34"</span>.trim_matches(|c: <span class="t-ty">char</span>| c.is_ascii_digit()), <span class="t-num">"abc"</span>);
+assert_eq!(<span class="t-num">"007"</span>.trim_start_matches(<span class="t-num">'0'</span>), <span class="t-num">"7"</span>);</pre>
+<p>Skida se <b>koliko god ih ima</b>. Ako treba skinuti tačno jedan početak, i pritom znati da li je postojao, koristi se <a href="strip-prefix.html">strip_prefix</a>:</p>
+<pre>assert_eq!(<span class="t-num">"--opcija"</span>.trim_start_matches(<span class="t-num">'-'</span>), <span class="t-num">"opcija"</span>);
+assert_eq!(<span class="t-num">"--opcija"</span>.strip_prefix(<span class="t-num">'-'</span>), <span class="t-ty">Some</span>(<span class="t-num">"-opcija"</span>));
+assert_eq!(<span class="t-num">"opcija"</span>.strip_prefix(<span class="t-num">'-'</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Unos sa tastature</h3><div><p><code>read_line</code> ostavlja znak za novi red na kraju. <a href="parse.html">parse</a> ga ne trpi, pa se pre njega skoro uvek piše <code>trim</code>:</p>
+<pre><span class="t-kw">let</span> line = <span class="t-num">"42\n"</span>;
+assert!(line.parse::&lt;<span class="t-ty">i32</span>&gt;().is_err());
+assert_eq!(line.trim().parse::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-ty">Ok</span>(<span class="t-num">42</span>));</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Rezultat se ne upisuje nazad.</b> <code>s.trim();</code> bez dodele ne radi ništa.</li><li><b>Pogled zavisi od polaznog teksta.</b> Ako funkcija treba da vrati nov tekst, potrebno je <code>to_string()</code>.</li><li><b>Mesta se pomeraju.</b> Posle <code>trim_start</code> mesto 0 više nije početak polaznog teksta. Posle <code>trim_end</code> mesta ostaju ista, i zato je u zadacima zgodniji.</li><li><b><code>trim_matches</code> sa navodnicima</b> skida i više navodnika sa iste strane, ako ih ima.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(broj skinutih znakova). Sredina teksta se ne čita, pa je na dugačkom tekstu sa malo praznina ovo praktično besplatno.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0058_length_of_last_word/index.html">58. Length of Last Word</a>: Koliko slova ima poslednja reč u tekstu?</li><li><a href="../problems/leetcode_0165_compare_version/index.html">165. Compare Version Numbers</a>: Uporedi dve verzije oblika 1.02.3 revizija po revizija.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="parse.html">parse</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="split-whitespace.html">split_whitespace</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="strip-prefix.html">strip_prefix</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":106,"of":117,"prev":{"name":"trailing_zeros and count_ones","href":"trailing-zeros-i-count-ones.html"},"next":{"name":"try_from","href":"try-from.html"}}]);</script>
+</body>
+</html>

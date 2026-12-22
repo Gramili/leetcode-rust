@@ -1,0 +1,23 @@
+---
+title: Čitanje u delovima iz izvora sa sopstvenim komadima
+when: Izvor (socket, cev, fajl, stranice API-ja, paketi) daje podatke u komadima svoje veličine, a program traži tačno n bajtova, zapis po zapis ili red po red, bez gubljenja ostatka između čitanja.
+signals: čitanje u delovima, bafer, ostatak između čitanja, tačno n bajtova, paketi, stranica po stranica, stream, socket, cev, zapis sa dužinom ispred, red po red iz mreže, delimično čitanje, read4, buffered reading, read exact, partial read, chunked input, leftover bytes, framing, length-prefixed records, pagination to stream, BufReader
+code: chunked_read
+problems: 0157, 0158
+---
+**Prvo proveri**
+- Da li je izvor već `std::io::Read` (fajl, `TcpStream`, `stdin`)? Tada ništa od ovoga ne treba praviti: `read_exact` za tačno n bajtova, `BufReader` sa `read_line` ili `lines` za redove.
+- Staje li ceo izvor u memoriju? Tada `fs::read` ili `read_to_end`, pa rad nad isečkom; najbrže je i najprostije.
+- Za asinhroni kod (tokio) važe isti oblici: `AsyncReadExt::read_exact`, `BufReader` (nije mereno ovde).
+
+**Uzmi**
+- izvor daje komade preko sopstvenog API-ja (stranice, paketi, `read4`): `ChunkReader`, koji ga pretvara u `Read`. Neiskorišćen deo komada čeka u strukturi do sledećeg poziva (zadatak 158).
+- tačno n bajtova: `read_n`, preko `read_exact`.
+- zapisi sa dužinom ispred: `read_framed`, koji razlikuje čist kraj izvora od zapisa prekinutog na pola.
+
+**Drugačije ako**
+- izvor daje sitne komade (nekoliko bajtova): trošak je po komadu, ne po bajtu. Traži veće komade ako izvor to dozvoljava; `BufReader` oko takvog izvora tu ne pomaže, jer i on čeka iste komade.
+- treba red po red: `BufReader::lines` (ili `read_line` u isti `String`, da se ne zauzima memorija za svaki red).
+- izvor je ogroman, a treba samo deo: preskoči višak sa `io::copy` u `io::sink()` ili `seek`, umesto čitanja u bafer.
+
+**Zamka:** jedan `read` sme da vrati manje nego što je traženo, i to nije kraj izvora; samo 0 je kraj. Ostatak komada u lokalnoj promenljivoj nestaje između dva poziva, pa mora da bude u strukturi. Kod zapisa sa dužinom ispred, dužina iz tuđeg izvora mora da se ograniči pre zauzimanja memorije.

@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 263.9, "hash_set": 2638.4, "two_pointers": 95.9},
+    {"n": 30, "brute_force": 5940.3, "hash_set": 26769.5, "two_pointers": 709.1},
+    {"n": 100, "brute_force": 210257.2, "hash_set": 302772.3, "two_pointers": 15762.4},
+    {"n": 300, "brute_force": 4862113.0, "hash_set": 2823999.5, "two_pointers": 156981.9},
+    {"n": 1000, "brute_force": 166492612.0, "hash_set": 32446472.0, "two_pointers": 1745528.3},
+    {"n": 3000, "brute_force": null, "hash_set": 290479372.0, "two_pointers": 16414906.0}
+  ],
+  "repeat": [
+    {"n": 10, "brute_force": 428.8, "hash_set": 2963.0, "two_pointers": 217.1},
+    {"n": 30, "brute_force": 8852.5, "hash_set": 35000.0, "two_pointers": 1848.5},
+    {"n": 100, "brute_force": 316123.9, "hash_set": 383480.1, "two_pointers": 12656.9},
+    {"n": 300, "brute_force": 7386474.0, "hash_set": 3117842.5, "two_pointers": 22608.4},
+    {"n": 1000, "brute_force": 248330811.0, "hash_set": 34771166.0, "two_pointers": 51719.3},
+    {"n": 3000, "brute_force": null, "hash_set": 298256729.0, "two_pointers": 104247.5}
+  ]
+}

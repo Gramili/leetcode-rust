@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repeat</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">repeat</h1><p>Tekst ili niz ponovljen k puta, u jednom potezu. Za k = 0 je rezultat prazan, pa ivični slučajevi nestaju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.str.html#method.repeat" target="_blank" rel="noopener">str::repeat ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.repeat" target="_blank" rel="noopener">slice::repeat ↗</a><a href="https://doc.rust-lang.org/std/iter/fn.repeat_n.html" target="_blank" rel="noopener">std::iter::repeat_n ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>repeat(k)</code> pravi nov <code>String</code> u kom je tekst napisan k puta zaredom:</p>
+<pre>assert_eq!(<span class="t-num">"ab"</span>.repeat(<span class="t-num">3</span>), <span class="t-num">"ababab"</span>);
+assert_eq!(<span class="t-num">"."</span>.repeat(<span class="t-num">5</span>), <span class="t-num">"....."</span>);
+assert_eq!(<span class="t-num">"ab"</span>.repeat(<span class="t-num">0</span>), <span class="t-num">""</span>);</pre>
+<p>Dužina rezultata je unapred poznata, pa se memorija zauzme jednom. To je brže i kraće od petlje koja dodaje znak po znak.</p></div></section>
+<section><h3>Red šahovske table</h3><div><p>U zadatku <a href="../problems/leetcode_0051_n_queens/index.html#svi_redosledi">N-Queens</a> jedan red table ima damu u koloni <code>col</code>, a ostalo su tačke. Levo ih ima <code>col</code>, desno <code>n - 1 - col</code>:</p>
+<pre><span class="t-kw">fn</span> line(n: <span class="t-ty">usize</span>, col: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-num">"."</span>.repeat(col) + <span class="t-num">"Q"</span> + &amp;<span class="t-num">"."</span>.repeat(n - <span class="t-num">1</span> - col)
+}
+
+assert_eq!(line(<span class="t-num">4</span>, <span class="t-num">1</span>), <span class="t-num">".Q.."</span>);
+assert_eq!(line(<span class="t-num">4</span>, <span class="t-num">0</span>), <span class="t-num">"Q..."</span>); <span class="t-com">// levo nula tačaka</span>
+assert_eq!(line(<span class="t-num">4</span>, <span class="t-num">3</span>), <span class="t-num">"...Q"</span>); <span class="t-com">// desno nula tačaka</span></pre>
+<div class="strip"><div class="step"><span>red za kolonu 1</span><div class="cells"><span class="c dim"><b>.</b></span><span class="c found"><b>Q</b></span><span class="c dim"><b>.</b></span><span class="c dim"><b>.</b></span></div></div></div>
+<p>Ivice ne traže poseban uslov, jer je nula ponavljanja prazan tekst.</p>
+<p>Znak <code>+</code> između tekstova traži <code>String</code> levo i <code>&amp;str</code> desno. Zato ispred drugog <code>repeat</code> stoji <code>&amp;</code>. Svaki <code>repeat</code> pravi svoj tekst, pa ovaj red zauzima memoriju više puta. Kad se isti redovi koriste često, bolje je napraviti ih jednom i <a href="clone.html">kopirati</a>, kao u rešenju <a href="../problems/leetcode_0051_n_queens/index.html#bitmaske">sa bitmaskama</a>.</p>
+<p>Drugi način je da se napravi red od samih tačaka, pa zameni jedan znak:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> line = <span class="t-num">"."</span>.repeat(<span class="t-num">4</span>);
+line.replace_range(<span class="t-num">1</span>..<span class="t-num">2</span>, <span class="t-num">"Q"</span>);
+assert_eq!(line, <span class="t-num">".Q.."</span>);</pre></div></section>
+<section><h3>Niz umesto teksta</h3><div><p>Ista metoda postoji i za <a href="isecak.html">isečke</a>, i vraća <code>Vec</code>:</p>
+<pre>assert_eq!([<span class="t-num">1</span>, <span class="t-num">2</span>].repeat(<span class="t-num">3</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p>Kad se ponavlja samo <b>jedan</b> element, običnije je <code>vec!</code>:</p>
+<pre>assert_eq!(vec![<span class="t-num">0</span>; <span class="t-num">4</span>], [<span class="t-num">0</span>].repeat(<span class="t-num">4</span>));</pre></div></section>
+<section><h3>Bez nove memorije</h3><div><p><code>repeat</code> uvek pravi nov tekst. Ako se ponavljanje samo prolazi ili dodaje na nešto što već postoji, bolji je iterator:</p>
+<pre><span class="t-kw">use</span> std::iter::repeat_n;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"ime"</span>);
+text.extend(repeat_n(<span class="t-num">'.'</span>, <span class="t-num">4</span>));
+assert_eq!(text, <span class="t-num">"ime...."</span>);</pre>
+<p><code>std::iter::repeat(x)</code> bez broja ponavlja beskonačno, pa ide uz <a href="take.html">take</a>. <code>repeat_n</code> postoji od Rusta 1.82.</p>
+<p>Za poravnavanje pri ispisu ne treba ni to, jer <a href="format.html">format!</a> ume sam:</p>
+<pre>assert_eq!(format!(<span class="t-num">"{:.&lt;7}"</span>, <span class="t-num">"ime"</span>), <span class="t-num">"ime...."</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Metoda je teksta, a ne znaka.</b> <code>'.'</code> nema <code>repeat</code>, a <code>&quot;.&quot;</code> ima. Za <code>char</code> služi <code>repeat_n</code> ili <code>'.'.to_string().repeat(k)</code>.</li><li><b>Ogroman broj.</b> Ako dužina rezultata ne staje u <code>usize</code>, program se prekida.</li><li><b>Niz nizova.</b> <code>vec![vec!['.'; n]; n]</code> radi isto što i ponavljanje, i svaki red je <b>prava kopija</b>. Promena jednog ne menja ostale.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(k · m) za tekst dužine m, i za vreme i za memoriju: toliko znakova ima rezultat.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="clone.html">clone</a><a class="tag" href="format.html">format!</a><a class="tag" href="string.html">String</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":75,"of":117,"prev":{"name":"Rc and RefCell","href":"rc-i-refcell.html"},"next":{"name":"retain","href":"retain.html"}}]);</script>
+</body>
+</html>

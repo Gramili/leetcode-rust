@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomial coefficients</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Binomial coefficients</h1><p><b>Binomni koeficijenti.</b> C(n, k) je broj načina da se od n stvari izabere k; računa se sabiranjem, množenjem ili iz Paskalovog trougla.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta broji</h3><div><p>C(n, k), čita se „n nad k“, je broj načina da se od n različitih stvari izabere njih k, kad redosled izbora nije važan. Od pet slova A, B, C, D, E se dva mogu izabrati na C(5, 2) = 10 načina.</p>
+<p>Važnije od definicije je prepoznati gde se izbor krije:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje</th><th>Šta se bira</th><th>Broj</th></tr></thead><tbody><tr><td>Nizovi od n bitova sa tačno k jedinica</td><td>mesta za jedinice</td><td>C(n, k)</td></tr><tr><td>Putevi kroz tabelu m × n, samo udesno i nadole</td><td>koraci koji idu nadole</td><td>C(m + n − 2, m − 1)</td></tr><tr><td>Parovi od n ljudi</td><td>dvoje ljudi</td><td>C(n, 2)</td></tr></tbody></table></div>
+<p>Drugi red je zadatak <a href="../problems/leetcode_0062_unique_paths/index.html#formula">Unique Paths</a>. Put se zapiše kao niz strelica, i potpuno je određen mestima na kojima stoji ↓.</p></div></section>
+<section><h3>Paskalov trougao</h3><div><p>Izdvoj jednu stvar. Ili je izabrana, pa od ostalih n − 1 treba još k − 1, ili nije, pa od ostalih treba svih k:</p>
+<p><b>C(n, k) = C(n − 1, k − 1) + C(n − 1, k)</b></p>
+<p>Svaki broj je zbir dva broja iz reda iznad:</p>
+<div class="strip"><div class="step"><span>n = 0</span><div class="cells"><span class="c "><b>1</b></span></div></div><div class="step"><span>n = 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>n = 2</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>n = 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>3</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>n = 4</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c found"><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> pascal(last: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> rows = vec![vec![<span class="t-num">1</span>]];
+    <span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=last {
+        <span class="t-kw">let</span> up = &amp;rows[n - <span class="t-num">1</span>];
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> row = vec![<span class="t-num">1</span>; n + <span class="t-num">1</span>]; <span class="t-com">// na krajevima su uvek jedinice</span>
+        <span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">1</span>..n {
+            row[k] = up[k - <span class="t-num">1</span>] + up[k];
+        }
+        rows.push(row);
+    }
+    rows
+}
+
+<span class="t-kw">let</span> rows = pascal(<span class="t-num">10</span>);
+assert_eq!(rows[<span class="t-num">4</span>], [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);
+assert_eq!(rows[<span class="t-num">10</span>][<span class="t-num">5</span>], <span class="t-num">252</span>);
+assert_eq!(rows[<span class="t-num">10</span>].iter().sum::&lt;<span class="t-ty">u64</span>&gt;(), <span class="t-num">1</span> &lt;&lt; <span class="t-num">10</span>); <span class="t-com">// svi podskupovi</span></pre>
+<p>Baš ovaj trougao, red po red, traži zadatak <a href="../problems/leetcode_0118_pascals_triangle/index.html#iz_reda_iznad">Pascal's Triangle</a>. Tamo je sabiranje iz reda iznad izabrano ispred formule, jer ionako trebaju svi brojevi.</p>
+<p>Trougao se isplati kad treba <b>mnogo</b> koeficijenata. Uz to koristi samo sabiranje, pa radi i po modulu, i sa namernim prelivanjem. Tako se koristi u zadatku <a href="../problems/leetcode_0063_unique_paths_2/index.html#oduzimanje">Unique Paths II</a>.</p></div></section>
+<section><h3>Jedan red, bez ostatka trougla</h3><div><p>Kad treba samo red n, ostali redovi ne moraju da se čuvaju. Jedan niz se prepisuje preko sebe, ali <b>od kraja ka početku</b>. Tada su oba broja koja se sabiraju još iz starog reda:</p>
+<div class="strip"><div class="step"><span>red 3         </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c dim"><b>1</b></span></div></div><div class="step"><span>mesto 3       </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c compare"><b>3</b></span><span class="c active"><b>4</b></span><span class="c dim"><b>1</b></span></div></div><div class="step"><span>mesto 2       </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c active"><b>6</b></span><span class="c "><b>4</b></span><span class="c dim"><b>1</b></span></div></div><div class="step"><span>mesto 1       </span><div class="cells"><span class="c compare"><b>1</b></span><span class="c active"><b>4</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c dim"><b>1</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> row_by_adding(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> row = vec![<span class="t-num">1</span>; n + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> size <span class="t-kw">in</span> <span class="t-num">2</span>..=n {
+        <span class="t-kw">for</span> k <span class="t-kw">in</span> (<span class="t-num">1</span>..size).rev() {
+            row[k] += row[k - <span class="t-num">1</span>];
+        }
+    }
+    row
+}
+
+assert_eq!(row_by_adding(<span class="t-num">4</span>), [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);</pre>
+<p>Još kraći put ne prolazi kroz prethodne redove uopšte. Susedni brojevi u istom redu se razlikuju za jedan razlomak, a druga polovina je ogledalo prve:</p>
+<p><b>C(n, k) = C(n, k − 1) · (n − k + 1) / k</b></p>
+<pre><span class="t-kw">fn</span> row_by_ratio(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> row = vec![<span class="t-num">1</span>; n + <span class="t-num">1</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> value = 1_u64;
+    <span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">1</span>..=n / <span class="t-num">2</span> {
+        value = value * (n - k + <span class="t-num">1</span>) <span class="t-kw">as</span> <span class="t-ty">u64</span> / k <span class="t-kw">as</span> <span class="t-ty">u64</span>;
+        row[k] = value <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+        row[n - k] = value <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+    }
+    row
+}
+
+assert_eq!(row_by_ratio(<span class="t-num">6</span>), [<span class="t-num">1</span>, <span class="t-num">6</span>, <span class="t-num">15</span>, <span class="t-num">20</span>, <span class="t-num">15</span>, <span class="t-num">6</span>, <span class="t-num">1</span>]);
+assert_eq!(row_by_ratio(<span class="t-num">33</span>)[<span class="t-num">16</span>], <span class="t-num">1_166_803_110</span>);</pre>
+<p>Promenljiva <code>value</code> je <code>u64</code> iako svaki broj staje u <code>u32</code>. U redu 33 proizvod pre deljenja stigne do 18 668 849 760. Oba načina, korak po korak i sa merenjem, su u zadatku <a href="../problems/leetcode_0119_pascals_triangle_2/index.html#pola_reda">Pascal's Triangle II</a>.</p></div></section>
+<section><h3>Jedan koeficijent: množi pa deli</h3><div><p>Za jedan broj trougao nije potreban:</p>
+<pre><span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> k &gt; n {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> k = k.min(n - k); <span class="t-com">// C(n, k) = C(n, n − k), pa uzmi kraći račun</span>
+    (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |value, i| value * (n - k + i) / i)
+}
+
+assert_eq!(choose(<span class="t-num">5</span>, <span class="t-num">2</span>), <span class="t-num">10</span>);
+assert_eq!(choose(<span class="t-num">8</span>, <span class="t-num">2</span>), <span class="t-num">28</span>); <span class="t-com">// putevi kroz tabelu 3 x 7</span>
+assert_eq!(choose(<span class="t-num">32</span>, <span class="t-num">16</span>), <span class="t-num">601_080_390</span>);
+assert_eq!(choose(<span class="t-num">3</span>, <span class="t-num">5</span>), <span class="t-num">0</span>);</pre>
+<p>Posle kruga i promenljiva sadrži C(n − k + i, i), dakle uvek ceo broj. Deljenje zato nema ostatka, ali samo ako dolazi <b>posle</b> množenja:</p>
+<pre><span class="t-kw">let</span> (n, k) = (7_u64, 3_u64);
+<span class="t-kw">let</span> right = (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |value, i| value * (n - k + i) / i);
+<span class="t-kw">let</span> wrong = (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |value, i| value * ((n - k + i) / i));
+assert_eq!((right, wrong), (<span class="t-num">35</span>, <span class="t-num">30</span>)); <span class="t-com">// 5 · 6 · 7 / 6, prema 5 · 3 · 2</span></pre></div></section>
+<section><h3>Zašto ne faktorijeli</h3><div><p>Školska formula n! / (k! · (n − k)!) je tačna, ali <a href="faktorijel.html">faktorijel</a> 21! već ne staje u <code>u64</code>. Rezultat bi stao, a međurezultat ne. Postupak iznad drži brojeve blizu konačnog rezultata: najveći proizvod je rezultat puta i.</p>
+<pre><span class="t-kw">let</span> factorial = |n: <span class="t-ty">u64</span>| (<span class="t-num">1</span>..=n).try_fold(1_u64, |f, x| f.checked_mul(x));
+assert!(factorial(<span class="t-num">20</span>).is_some());
+assert!(factorial(<span class="t-num">21</span>).is_none()); <span class="t-com">// a C(21, 10) je samo 352 716</span></pre>
+<p>Faktorijeli se vraćaju kad se traži ostatak po prostom modulu i kad upita ima mnogo. Tada se oni izračunaju jednom po modulu, a deljenje se zameni množenjem inverznim brojem, koji se dobija <a href="brzo-stepenovanje.html">brzim stepenovanjem</a>.</p></div></section>
+<section><h3>Korisne osobine</h3><div><ul><li><b>Simetrija:</b> C(n, k) = C(n, n − k). Izabrati ko ide je isto što i izabrati ko ostaje.</li><li><b>Zbir reda:</b> C(n, 0) + … + C(n, n) = 2ⁿ, jer je to broj svih podskupova.</li><li><b>Najveći je u sredini:</b> C(2n, n) je nešto manje od 4ⁿ. Zato pretrage koje biraju polovinu elemenata rastu skoro kao 4ⁿ.</li></ul>
+<p>Iz njih nastaju i <a href="katalanovi-brojevi.html">Katalanovi brojevi</a>: C(2n, n) / (n + 1).</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Traži se <b>broj</b> izbora. Ako treba ispisati same izbore, to je stranica <a href="kombinacije.html">Kombinacije</a>, i vreme je srazmerno njihovom broju.</li><li>Formula važi samo kad je svaki izbor dozvoljen. Prepreke, zabranjeni parovi ili ponavljanja traže doradu, na primer <a href="ukljucivanje-i-iskljucivanje.html">oduzimanje loših</a>.</li><li>Računanje u <code>f64</code> daje približan broj. Iznad 2⁵³ ni zaokruživanje ne vraća tačan rezultat.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0062_unique_paths/index.html">62. Unique Paths</a>: Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0118_pascals_triangle/index.html">118. Pascal's Triangle</a>: Napravi prvih n redova Paskalovog trougla, gde je svaki broj zbir dva iznad njega.</li><li><a href="../problems/leetcode_0119_pascals_triangle_2/index.html">119. Pascal's Triangle II</a>: Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="katalanovi-brojevi.html">Catalan numbers</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="ukljucivanje-i-iskljucivanje.html">Inclusion-exclusion</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="podskupovi.html">Subsets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":8,"of":50,"prev":{"name":"Binary tree","href":"binarno-stablo.html"},"next":{"name":"Bit manipulation","href":"operacije-nad-bitovima.html"}}]);</script>
+</body>
+</html>

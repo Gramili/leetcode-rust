@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0186_reverse_words_in_a_string_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

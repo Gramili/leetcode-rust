@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merging sorted arrays</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Merging sorted arrays</h1><p><b>Spajanje sortiranih nizova.</b> Od dva uređena niza napravi jedan, tako što se uvek porede samo dva početka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Date su dve uređene gomile karata, najmanja je gore. Da bi se dobila jedna uređena gomila, ne treba ih mešati. Pogledaju se dve gornje karte, manja ide na novu gomilu, i tako dok se jedna ne isprazni. Ostatak druge se samo doda na kraj.</p>
+<p>Najmanji od svih elemenata je sigurno na početku jednog od dva niza, jer sve ostalo stoji iza nečeg manjeg ili jednakog. Zato kandidata ima samo <b>dva</b>, ma koliko nizovi bili dugi.</p>
+<div class="strip"><div class="step"><span>a</span><div class="cells"><span class="c compare"><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>rezultat</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<div class="strip"><div class="step"><span>a</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c compare"><b>4</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>rezultat</span><div class="cells"><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<div class="strip"><div class="step"><span>a</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c compare"><b>4</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c compare"><b>9</b></span></div></div><div class="step"><span>rezultat</span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div></div></section>
+<section><h3>Kod</h3><div><p>To su <a href="dva-pokazivaca.html">dva pokazivača</a>, samo svaki ide po svom nizu:</p>
+<pre><span class="t-kw">fn</span> merge(a: &amp;[<span class="t-ty">i32</span>], b: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::with_capacity(a.len() + b.len());
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> i &lt; a.len() &amp;&amp; j &lt; b.len() {
+        <span class="t-kw">if</span> a[i] &lt;= b[j] {
+            out.push(a[i]);
+            i += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            out.push(b[j]);
+            j += <span class="t-num">1</span>;
+        }
+    }
+    <span class="t-com">// Bar jedan ostatak je prazan, pa se stvarno dodaje samo drugi.</span>
+    out.extend_from_slice(&amp;a[i..]);
+    out.extend_from_slice(&amp;b[j..]);
+    out
+}
+
+assert_eq!(merge(&amp;[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>], &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]);
+assert_eq!(merge(&amp;[], &amp;[<span class="t-num">5</span>, <span class="t-num">7</span>]), [<span class="t-num">5</span>, <span class="t-num">7</span>]);
+assert_eq!(merge(&amp;[], &amp;[]), []);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Posle svakog koraka važe dve tvrdnje: rezultat je uređen, i ništa u njemu nije veće od onoga što je ostalo. Na početku je rezultat prazan, pa obe važe. Korak dodaje najmanji od preostalih, pa važe i posle njega.</p>
+<p>Kad se jedan niz isprazni, ostatak drugog je uređen i nije manji ni od čega u rezultatu. Zato se dodaje bez ijednog poređenja.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Svako poređenje smesti jedan element, pa ih je najviše m + n − 1. Vreme je <b>O(m + n)</b>. Nizovima treba i O(m + n) memorije za rezultat, jer se elementi negde moraju prepisati.</p>
+<p>Kod <a href="povezana-lista.html">povezanih lista</a> memorija nije potrebna: čvorovi ostaju gde jesu, a menjaju se samo veze. To je zadatak <a href="../problems/leetcode_0021_merge_two_lists/index.html#zamena">Merge Two Sorted Lists</a>.</p></div></section>
+<section><h3>Spajanje bez dodatnog niza</h3><div><p>Nekad prvi niz ima dovoljno praznog mesta na kraju za oba, kao u zadatku <a href="../problems/leetcode_0088_merge_sorted_array/index.html#od_kraja">Merge Sorted Array</a>. Ako bi se pisalo od početka, pregazili bi se elementi koji još nisu pročitani. Zato se ide <b>od kraja</b>, i uvek se upisuje veći:</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c compare"><b>6</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>&nbsp;</b></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c compare"><b>9</b></span></div></div><div class="step"><span>posle 1 koraka</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c compare"><b>6</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>&nbsp;</b></span><span class="c found"><b>9</b></span></div></div><div class="step"><span>posle 2 koraka</span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>4</b></span><span class="c dim"><b>6</b></span><span class="c active"><b>&nbsp;</b></span><span class="c found"><b>6</b></span><span class="c found"><b>9</b></span></div></div></div>
+<pre><span class="t-com">/// Prvih m mesta u a je popunjeno, a iza njih ima mesta za ceo b.</span>
+<span class="t-kw">fn</span> merge_into(a: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], <span class="t-kw">mut</span> m: <span class="t-ty">usize</span>, b: &amp;[<span class="t-ty">i32</span>]) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> n = b.len();
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        <span class="t-com">// Mesto m + n - 1 je uvek ili prazno ili već pročitano.</span>
+        <span class="t-kw">if</span> m &gt; <span class="t-num">0</span> &amp;&amp; a[m - <span class="t-num">1</span>] &gt; b[n - <span class="t-num">1</span>] {
+            a[m + n - <span class="t-num">1</span>] = a[m - <span class="t-num">1</span>];
+            m -= <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            a[m + n - <span class="t-num">1</span>] = b[n - <span class="t-num">1</span>];
+            n -= <span class="t-num">1</span>;
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>];
+merge_into(&amp;<span class="t-kw">mut</span> a, <span class="t-num">3</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]);
+assert_eq!(a, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]);</pre>
+<p>Ako se prvo potroši <code>b</code>, ostatak niza <code>a</code> je već na svom mestu, pa petlja sme da stane.</p></div></section>
+<section><h3>Više od dva niza</h3><div><p>Za k nizova postoje tri puta, i sva tri su prikazana u zadatku <a href="../problems/leetcode_0023_merge_k_lists/index.html#poredjenje">Merge k Sorted Lists</a>:</p>
+<div class="scroll"><table><thead><tr><th>Način</th><th>Vreme</th><th>Napomena</th></tr></thead><tbody><tr><td>Jedan po jedan, na isti rezultat</td><td>O(k · n)</td><td>prvi elementi se prelaze iznova</td></tr><tr><td><a href="binaryheap.html">Hip</a> sa k početaka</td><td>O(n log k)</td><td>radi i kad podaci tek stižu</td></tr><tr><td>U parovima, pa dobijene u parovima</td><td>O(n log k)</td><td>bez dodatne memorije kod lista</td></tr></tbody></table></div>
+<p>Treći način, primenjen na nizove od po jednog elementa, jeste <b>sortiranje spajanjem</b>. Opisan je na stranici <a href="podeli-pa-vladaj.html">Podeli pa vladaj</a>.</p></div></section>
+<section><h3>Isti hod, drugo pitanje</h3><div><p>Kad se po dva uređena niza ide istovremeno, ne mora da se pravi spoj. Istim hodom se nalaze:</p>
+<ul><li><b>presek</b>: zapiši samo kad su dva početka jednaka, pa pomeri oba;</li><li><b>razlika</b>: zapiši početak prvog kad je manji od početka drugog;</li><li><b>medijana</b>: broj korake i stani na pola, kao u zadatku <a href="../problems/leetcode_0004_median/index.html#dva_pokazivaca">4</a>.</li></ul>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+<span class="t-kw">fn</span> intersection(a: &amp;[<span class="t-ty">i32</span>], b: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j, <span class="t-kw">mut</span> out) = (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-ty">Vec</span>::new());
+    <span class="t-kw">while</span> i &lt; a.len() &amp;&amp; j &lt; b.len() {
+        <span class="t-kw">match</span> a[i].cmp(&amp;b[j]) {
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Less</span> =&gt; i += <span class="t-num">1</span>,
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Greater</span> =&gt; j += <span class="t-num">1</span>,
+            <span class="t-ty">Ordering</span>::<span class="t-ty">Equal</span> =&gt; {
+                out.push(a[i]);
+                i += <span class="t-num">1</span>;
+                j += <span class="t-num">1</span>;
+            }
+        }
+    }
+    out
+}
+
+assert_eq!(intersection(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">8</span>], &amp;[<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]), [<span class="t-num">3</span>, <span class="t-num">8</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Oba ulaza moraju da budu uređena istim redom.</b> Nad neuređenim se ne prijavljuje greška, samo je rezultat pogrešan.</li><li><b>Ostatak.</b> Glavna petlja staje čim se jedan niz potroši. Ako se zaboravi dodavanje ostatka, nestaju poslednji elementi.</li><li><b>Jednaki elementi.</b> Uslov <code>&lt;=</code> uzima prvo iz prvog niza, pa je spajanje stabilno. Sa <code>&lt;</code> je spisak brojeva isti, ali jednaki menjaju redosled.</li><li><b>Kad ne pomaže.</b> Ako je jedan niz vrlo kratak, a drugi dugačak, brže je za svaki kratki element naći mesto <a href="binarna-pretraga.html">binarnom pretragom</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0021_merge_two_lists/index.html">21. Merge Two Sorted Lists</a>: Spoji dve sortirane povezane liste u jednu sortiranu.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0088_merge_sorted_array/index.html">88. Merge Sorted Array</a>: Spoji dva uređena niza u prvi, koji na kraju ima dovoljno praznih mesta</li><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dodavanje-na-kraj-liste.html">Appending to a list tail</a><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":79,"of":145,"prev":{"name":"Merge sort","href":"sortiranje-spajanjem.html"},"next":{"name":"Minimum remaining values","href":"najmanje-mogucnosti-prvo.html"}}]);</script>
+</body>
+</html>

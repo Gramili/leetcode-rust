@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>max_by_key</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">max_by_key</h1><p>Nalazi element kod kog je izračunati ključ najveći, i vraća sam element, a ne ključ.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.max_by_key" target="_blank" rel="noopener">Iterator::max_by_key ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.min_by_key" target="_blank" rel="noopener">Iterator::min_by_key ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>max()</code> poredi same elemente. <code>max_by_key</code> za svaki element izračuna <b>ključ</b>, poredi ključeve, a vraća element:</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"tri"</span>, <span class="t-num">"jedanaest"</span>, <span class="t-num">"pet"</span>];
+<span class="t-kw">let</span> longest = words.iter().max_by_key(|word| word.len());
+assert_eq!(longest, <span class="t-ty">Some</span>(&amp;<span class="t-num">"jedanaest"</span>));</pre>
+<p>Rezultat je <code>Option</code>, jer prazan niz nema najveći element.</p></div></section>
+<section><h3>Gde je najveći, a ne koliki je</h3><div><p>Česta potreba je <b>mesto</b> najvećeg broja. Tada se prolazi kroz mesta, a ključ je vrednost na mestu:</p>
+<pre><span class="t-kw">let</span> height = [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> highest = (<span class="t-num">0</span>..height.len()).max_by_key(|&amp;i| height[i]);
+assert_eq!(highest, <span class="t-ty">Some</span>(<span class="t-num">3</span>));</pre>
+<p>Tako izabrano rešenje za <a href="../problems/leetcode_0042_trapping_rain_water/index.html#ka_najvisem">Trapping Rain Water</a> nalazi najviši stub. Isto može i preko <a href="enumerate.html">enumerate</a>, uz raspakivanje para:</p>
+<pre><span class="t-kw">let</span> height = [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> highest = height
+    .iter()
+    .enumerate()
+    .max_by_key(|&amp;(_, &amp;h)| h)
+    .map(|(i, _)| i);
+assert_eq!(highest, <span class="t-ty">Some</span>(<span class="t-num">3</span>));</pre></div></section>
+<section><h3>Kad ih je više jednakih</h3><div><p>Pravilo nije isto za najveći i najmanji:</p>
+<ul><li><code>max_by_key</code> vraća <b>poslednji</b> od jednakih;</li><li><code>min_by_key</code> vraća <b>prvi</b>.</li></ul>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> places = <span class="t-num">0</span>..numbers.len();
+assert_eq!(places.clone().max_by_key(|&amp;i| numbers[i]), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(places.min_by_key(|&amp;i| numbers[i]), <span class="t-ty">Some</span>(<span class="t-num">2</span>));</pre>
+<p>Ako treba prvi najveći, ključ može da se obrne sa <a href="reverse.html">Reverse</a>, pa da se traži najmanji:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+
+<span class="t-kw">let</span> numbers = [<span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> first = (<span class="t-num">0</span>..numbers.len()).min_by_key(|&amp;i| <span class="t-ty">Reverse</span>(numbers[i]));
+assert_eq!(first, <span class="t-ty">Some</span>(<span class="t-num">1</span>));</pre></div></section>
+<section><h3>Ključ od više delova</h3><div><p>Parovi se porede redom, prvo po prvom delu, pa po drugom. Najduža reč, a od jednako dugih ona koja je poslednja po abecedi:</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"mart"</span>, <span class="t-num">"maj"</span>, <span class="t-num">"juni"</span>, <span class="t-num">"april"</span>, <span class="t-num">"avgust"</span>, <span class="t-num">"oktobar"</span>, <span class="t-num">"decembar"</span>];
+<span class="t-kw">let</span> best = words.iter().max_by_key(|word| (word.len(), **word));
+assert_eq!(best, <span class="t-ty">Some</span>(&amp;<span class="t-num">"decembar"</span>));</pre></div></section>
+<section><h3>Složenost</h3><div><p>Jedan prolaz, O(n). Ključ se za svaki element izračuna jednom, i pamti se samo najbolji do sada.</p>
+<p>Sortiranje pa uzimanje poslednjeg bi dalo isti rezultat za O(n log n). Kad je potreban samo jedan element, sortiranje je suvišno. Kad treba nekoliko najvećih, pomaže <a href="binaryheap.html">BinaryHeap</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Decimalni brojevi ne mogu da budu ključ.</b> <code>f64</code> nema potpun poredak, zbog vrednosti NaN. Za njih postoji <code>max_by</code> sa <code>f64::total_cmp</code>:</li></ul>
+<pre><span class="t-kw">let</span> values = [<span class="t-num">2</span>.<span class="t-num">5</span>, <span class="t-num">7</span>.<span class="t-num">25</span>, -<span class="t-num">1</span>.<span class="t-num">0</span>];
+<span class="t-kw">let</span> top = values.iter().copied().max_by(<span class="t-ty">f64</span>::total_cmp);
+assert_eq!(top, <span class="t-ty">Some</span>(<span class="t-num">7</span>.<span class="t-num">25</span>));</pre>
+<ul><li><b>Vraća se element, a ne ključ.</b> Ako su potrebna oba, ključ se izračuna ponovo, ili se <code>map</code> napravi pre toga.</li><li><b>Ključ ne može da pozajmljuje iz elementa</b> koji iterator daje u vlasništvo. Prevodilac tada javlja grešku o životnom veku. Rešenje je prolaz kroz reference, ili <code>max_by</code> sa poređenjem dva elementa.</li><li><b>Nije uvek najbrže.</b> Za najveću vrednost, bez mesta, <code>max()</code> prevodilac ume da prevede tako da poredi više brojeva odjednom. Sa ključem i mestom to obično ne uspeva.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li><li><a href="../problems/leetcode_0162_find_peak_element/index.html">162. Find Peak Element</a>: Nađi indeks bilo kog elementa većeg od oba suseda, u vremenu O(log n).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="rposition.html">rposition</a><a class="tag" href="sort-unstable-by-key.html">sort_unstable_by_key</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":56,"of":117,"prev":{"name":"match guards","href":"match-sa-uslovom.html"},"next":{"name":"mem::replace","href":"mem-replace.html"}}]);</script>
+</body>
+</html>

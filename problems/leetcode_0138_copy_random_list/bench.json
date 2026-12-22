@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 3, "hash_map": 294.1, "recursive": 323.1, "sorted_addresses": 242.1, "interleave": 152.8},
+    {"n": 10, "hash_map": 1222.8, "recursive": 1367.0, "sorted_addresses": 812.6, "interleave": 714.3},
+    {"n": 30, "hash_map": 4447.7, "recursive": 4969.6, "sorted_addresses": 2268.0, "interleave": 2101.9},
+    {"n": 100, "hash_map": 13517.6, "recursive": 15617.3, "sorted_addresses": 8777.0, "interleave": 6935.1},
+    {"n": 300, "hash_map": 42549.3, "recursive": 50704.9, "sorted_addresses": 28796.4, "interleave": 21330.4},
+    {"n": 1000, "hash_map": 156273.9, "recursive": 178377.5, "sorted_addresses": 103306.8, "interleave": 72084.3}
+  ],
+  "none": [
+    {"n": 3, "hash_map": 242.9, "recursive": 251.4, "sorted_addresses": 218.2, "interleave": 137.4},
+    {"n": 10, "hash_map": 1051.1, "recursive": 1149.5, "sorted_addresses": 685.4, "interleave": 658.3},
+    {"n": 30, "hash_map": 3865.4, "recursive": 4386.6, "sorted_addresses": 1768.9, "interleave": 1946.2},
+    {"n": 100, "hash_map": 11572.0, "recursive": 12885.0, "sorted_addresses": 6676.2, "interleave": 6486.4},
+    {"n": 300, "hash_map": 37926.5, "recursive": 41509.4, "sorted_addresses": 20003.2, "interleave": 20563.2},
+    {"n": 1000, "hash_map": 133261.7, "recursive": 150204.6, "sorted_addresses": 71972.9, "interleave": 67637.0}
+  ]
+}

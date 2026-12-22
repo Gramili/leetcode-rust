@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sort_by</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">sort_by</h1><p>Sortira niz na mestu po poretku koji zada funkcija za dva elementa, kad redosled ne može ili ne treba da se svede na ključ.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.sort_by" target="_blank" rel="noopener">slice::sort_by ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.sort_unstable_by" target="_blank" rel="noopener">slice::sort_unstable_by ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.sort_by_cached_key" target="_blank" rel="noopener">slice::sort_by_cached_key ↗</a><a href="https://doc.rust-lang.org/std/primitive.f64.html#method.total_cmp" target="_blank" rel="noopener">f64::total_cmp ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>sort_by</code> sortira isečak na mestu. Poredak dobija kao zatvorenje koje primi dva elementa i vrati <a href="ordering.html">Ordering</a>:</p>
+<ul><li><code>Less</code>: prvi ide pre drugog;</li><li><code>Greater</code>: prvi ide posle drugog;</li><li><code>Equal</code>: svejedno je.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-num">"lopta"</span>, <span class="t-num">"som"</span>, <span class="t-num">"jabuka"</span>, <span class="t-num">"rak"</span>];
+words.sort_by(|a, b| a.len().cmp(&amp;b.len()));
+assert_eq!(words, [<span class="t-num">"som"</span>, <span class="t-num">"rak"</span>, <span class="t-num">"lopta"</span>, <span class="t-num">"jabuka"</span>]);</pre>
+<p>Argumenti su reference, jer sortiranje elemente samo gleda. Nijedan se ne kopira niti premešta dok traje poređenje. Vrednosti se dobijaju nazad u istom nizu, pa poziv ne vraća ništa.</p></div></section>
+<section><h3>Koji poziv izabrati</h3><div><div class="scroll"><table><thead><tr><th>poziv</th><th>kada</th></tr></thead><tbody><tr><td><code>sort()</code></td><td>prirodan redosled tipa je ono što treba</td></tr><tr><td><code>sort_by_key(|x| ...)</code></td><td>redosled određuje jedna osobina elementa</td></tr><tr><td><code>sort_by_cached_key(|x| ...)</code></td><td>isto, a osobina se skupo računa</td></tr><tr><td><code>sort_by(|a, b| ...)</code></td><td>redosled zavisi od para, ili tip nema svoj redosled</td></tr><tr><td><code>sort_unstable_by(|a, b| ...)</code></td><td>isto, a redosled jednakih nije bitan</td></tr></tbody></table></div>
+<p>Opštije je bolje samo kad mora. <code>sort_by_key</code> ne može da napravi nedosledan poredak, a <code>sort_by</code> može.</p></div></section>
+<section><h3>Opadajuće</h3><div><p>Zameni mesta argumentima, i to je sve:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">5</span>];
+numbers.sort_by(|a, b| b.cmp(a));
+assert_eq!(numbers, [<span class="t-num">9</span>, <span class="t-num">5</span>, <span class="t-num">3</span>]);</pre>
+<p>Isto daju <code>a.cmp(b).reverse()</code> i <code>sort_by_key(|&amp;x| Reverse(x))</code>, vidi <a href="reverse.html">Reverse</a>. Ručno okretanje posle sortiranja, <code>reverse()</code>, daje drugačiji rezultat kad ima jednakih: okrene i njih.</p></div></section>
+<section><h3>Više pravila zaredom</h3><div><p><code>then_with</code> pita drugo pravilo samo ako je prvo reklo jednako. Jedno pravilo sme da bude rastuće, a drugo opadajuće:</p>
+<pre><span class="t-com">// (ime, poeni): više poena napred, a kod istih poena po abecedi</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> table = vec![(<span class="t-num">"Mila"</span>, <span class="t-num">7</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">9</span>), (<span class="t-num">"Ivo"</span>, <span class="t-num">7</span>)];
+table.sort_by(|a, b| b.<span class="t-num">1</span>.cmp(&amp;a.<span class="t-num">1</span>).then_with(|| a.<span class="t-num">0</span>.cmp(b.<span class="t-num">0</span>)));
+assert_eq!(table, [(<span class="t-num">"Ana"</span>, <span class="t-num">9</span>), (<span class="t-num">"Ivo"</span>, <span class="t-num">7</span>), (<span class="t-num">"Mila"</span>, <span class="t-num">7</span>)]);</pre>
+<p>Ovo je čest razlog da se umesto <code>sort_by_key</code> uzme <code>sort_by</code>. Ključ bi morao da bude par <code>(Reverse(poeni), ime)</code>, a ime kao <code>String</code> iz ključa ne može da se vrati kao referenca na element, pa bi moralo da se kopira.</p></div></section>
+<section><h3>Poredak koji zavisi od para</h3><div><p>Nekad pitanje „gde je ovaj element na pravoj“ nema očigledan odgovor, ali „ko od ova dva ide prvi“ ima. Za najveći zapis od delova, a ide pre b ako je spoj ab veći od ba:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-num">"3"</span>, <span class="t-num">"30"</span>, <span class="t-num">"34"</span>, <span class="t-num">"9"</span>];
+words.sort_by(|a, b| format!(<span class="t-num">"{b}{a}"</span>).cmp(&amp;format!(<span class="t-num">"{a}{b}"</span>)));
+assert_eq!(words.concat(), <span class="t-num">"934330"</span>);</pre>
+<p>Vidi <a href="../problems/leetcode_0179_largest_number/index.html#tekst">Largest Number</a> i tehniku <a href="sortiranje-po-spoju.html">sortiranje po spoju</a>. Tamo se pokazuje i da iza ovog pravila ipak stoji ključ po elementu, samo dobro sakriven.</p></div></section>
+<section><h3>Brojevi sa zarezom</h3><div><p><code>f64</code> nema <code>Ord</code>, jer <code>NaN</code> nije ni manji ni veći ni jednak ničemu. Zato <code>sort()</code> ne može ni da se prevede:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> prices = vec![<span class="t-num">2</span>.<span class="t-num">5</span>, <span class="t-num">1</span>.<span class="t-num">0</span>];
+prices.sort();</pre>
+<p>Umesto toga ide <code>total_cmp</code>, koji i <code>NaN</code> stavlja na određeno mesto:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> prices = vec![<span class="t-num">2</span>.<span class="t-num">5</span>, <span class="t-ty">f64</span>::<span class="t-ty">NAN</span>, <span class="t-num">1</span>.<span class="t-num">0</span>];
+prices.sort_by(<span class="t-ty">f64</span>::total_cmp);
+assert_eq!(prices[..<span class="t-num">2</span>], [<span class="t-num">1</span>.<span class="t-num">0</span>, <span class="t-num">2</span>.<span class="t-num">5</span>]);
+assert!(prices[<span class="t-num">2</span>].is_nan());</pre>
+<p>Često se vidi <code>partial_cmp(...).unwrap()</code>. To radi dok se ne pojavi prvi <code>NaN</code>, i tada program padne.</p></div></section>
+<section><h3>Poredak mora da bude dosledan</h3><div><p>Zatvorenje mora da ispuni tri uslova:</p>
+<ol><li><code>cmp(a, b)</code> i <code>cmp(b, a)</code> su suprotni;</li><li>ako je a pre b i b pre c, onda je i a pre c;</li><li>ako su a i b jednaki, prema svakom trećem stoje isto.</li></ol>
+<p>Sortiranje se na to oslanja i preskače poređenja čiji ishod već zna. Ako uslovi ne važe, dokumentacija kaže da redosled posle poziva nije određen i da poziv <b>sme da izazove panic</b>. Niz i tada sadrži iste elemente, ništa se ne gubi.</p>
+<p>Najčešći prekršaji:</p>
+<ul><li><code>if a &lt; b { Less } else { Greater }</code>, koje za jednake u oba smera kaže <code>Greater</code>;</li><li>tolerancija, „jednaki su ako se razlikuju za manje od 0,1“: 1,00 i 1,08 su jednaki, 1,08 i 1,16 takođe, a 1,00 i 1,16 nisu;</li><li>slučajan odgovor, da bi se niz „promešao“.</li></ul>
+<p>Siguran način je sastaviti zatvorenje od <code>cmp</code>, <code>total_cmp</code>, <code>then_with</code> i <code>reverse</code>. Takav poredak je uvek dosledan.</p></div></section>
+<section><h3>Stabilnost i cena</h3><div><p><code>sort_by</code> je <b>stabilan</b>: jednaki elementi ostaju u prvobitnom redosledu. Zato se po dve osobine može sortirati i u dva poziva, prvo po sporednoj, pa po glavnoj:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> table = vec![(<span class="t-num">"Mila"</span>, <span class="t-num">7</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">9</span>), (<span class="t-num">"Ivo"</span>, <span class="t-num">7</span>)];
+table.sort_by(|a, b| a.<span class="t-num">0</span>.cmp(b.<span class="t-num">0</span>));
+table.sort_by(|a, b| b.<span class="t-num">1</span>.cmp(&amp;a.<span class="t-num">1</span>));
+assert_eq!(table, [(<span class="t-num">"Ana"</span>, <span class="t-num">9</span>), (<span class="t-num">"Ivo"</span>, <span class="t-num">7</span>), (<span class="t-num">"Mila"</span>, <span class="t-num">7</span>)]);</pre>
+<p>Za duže nizove stabilno sortiranje zauzima pomoćni niz. <code>sort_unstable_by</code> radi u mestu, bez zauzimanja memorije, i ne čuva redosled jednakih.</p>
+<p>Oba prave O(n log n) poređenja u najgorem slučaju. Zatvorenje se dakle zove mnogo više puta nego što ima elemenata, pa je skupo zatvorenje glavni trošak:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">Cell</span>;
+
+<span class="t-kw">let</span> calls = <span class="t-ty">Cell</span>::new(<span class="t-num">0</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">100</span>).map(|i| i * <span class="t-num">37</span> % <span class="t-num">101</span>).collect();
+numbers.sort_by(|a, b| {
+    calls.set(calls.get() + <span class="t-num">1</span>);
+    a.cmp(b)
+});
+assert!(numbers.is_sorted());
+assert!(calls.get() &gt; <span class="t-num">300</span>); <span class="t-com">// za 100 elemenata</span>
+
+<span class="t-kw">let</span> made = <span class="t-ty">Cell</span>::new(<span class="t-num">0</span>);
+numbers.sort_by_cached_key(|&amp;x| {
+    made.set(made.get() + <span class="t-num">1</span>);
+    x
+});
+assert_eq!(made.get(), <span class="t-num">100</span>); <span class="t-com">// ključ tačno jednom po elementu</span></pre>
+<p>Kad zatvorenje pravi tekst ili računa nešto dugačko, potraži ključ i uzmi <code>sort_by_cached_key</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Smer.</b> <code>a.cmp(b)</code> je rastuće, <code>b.cmp(a)</code> opadajuće. Lako se pomeša, pa neka bar jedan test proveri prvi element.</li><li><b>Tekst nije azbuka.</b> <code>cmp</code> nad <code>str</code> poredi bajtove. Velika slova su pre malih, a č, ć, š i ž posle z.</li><li><b>Ceo niz kad treba samo deo.</b> Za najveći element dovoljan je <code>max_by</code>, a za k najvećih <a href="izbor-k-tog-elementa.html">izbor k-tog elementa</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="max-by-key.html">max_by_key</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="sortiranje-po-spoju.html">Sorting by concatenation</a><a class="tag" href="sort-unstable-by-key.html">sort_unstable_by_key</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":85,"of":117,"prev":{"name":"Slice patterns","href":"sabloni-isecaka.html"},"next":{"name":"sort_unstable_by_key","href":"sort-unstable-by-key.html"}}]);</script>
+</body>
+</html>

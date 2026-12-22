@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0159_longest_two_distinct"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

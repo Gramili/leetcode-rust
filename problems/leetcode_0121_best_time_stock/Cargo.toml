@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0121_best_time_stock"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

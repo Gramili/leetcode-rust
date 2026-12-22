@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 3, "brute_force": 147.3, "slope_sort": 163.9, "slope_hash": 263.3},
+    {"n": 10, "brute_force": 1016.7, "slope_sort": 663.7, "slope_hash": 2639.2},
+    {"n": 30, "brute_force": 20691.6, "slope_sort": 8313.4, "slope_hash": 26897.2},
+    {"n": 100, "brute_force": 779809.7, "slope_sort": 120323.7, "slope_hash": 307175.3},
+    {"n": 300, "brute_force": 20569658.1, "slope_sort": 1211956.6, "slope_hash": 2750215.4},
+    {"n": 1000, "brute_force": null, "slope_sort": 15020404.0, "slope_hash": 30692372.0}
+  ],
+  "lines": [
+    {"n": 3, "brute_force": 149.4, "slope_sort": 206.9, "slope_hash": 254.7},
+    {"n": 10, "brute_force": 1031.4, "slope_sort": 678.1, "slope_hash": 2336.8},
+    {"n": 30, "brute_force": 20726.1, "slope_sort": 7944.8, "slope_hash": 23146.3},
+    {"n": 100, "brute_force": 779866.4, "slope_sort": 113919.6, "slope_hash": 255628.4},
+    {"n": 300, "brute_force": 20577968.9, "slope_sort": 1055479.7, "slope_hash": 2246824.1},
+    {"n": 1000, "brute_force": null, "slope_sort": 12602081.3, "slope_hash": 25043745.0}
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palindrome</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Palindrome</h1><p><b>Palindrom.</b> Niz koji se isto čita sleva nadesno i zdesna nalevo.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je palindrom</h3><div><p>Reč „kapak“ se sa obe strane čita isto. Isto važi i za broj 12321. Takav niz se zove palindrom. Prvi element je jednak poslednjem, drugi pretposlednjem, i tako do sredine.</p>
+<div class="strip"><div class="step"><span>neparna dužina</span><div class="cells"><span class="c active"><b>k</b></span><span class="c compare"><b>a</b></span><span class="c found"><b>p</b></span><span class="c compare"><b>a</b></span><span class="c active"><b>k</b></span></div></div><div class="step"><span>parna dužina</span><div class="cells"><span class="c active"><b>a</b></span><span class="c compare"><b>b</b></span><span class="c compare"><b>b</b></span><span class="c active"><b>a</b></span></div></div></div>
+<p>Kod neparne dužine postoji srednji element, koji nema para i može da bude bilo šta. Kod parne dužine sredina je <b>između</b> dva elementa. Na tu razliku se lako zaboravi, a oba slučaja moraju da rade.</p></div></section>
+<section><h3>Provera</h3><div><p>Porede se krajevi, pa se ide ka sredini. Čim se jedan par razlikuje, odgovor je poznat:</p>
+<pre><span class="t-kw">fn</span> is_palindrome(s: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> n = s.len();
+    (<span class="t-num">0</span>..n / <span class="t-num">2</span>).all(|i| s[i] == s[n - <span class="t-num">1</span> - i])
+}
+
+assert!(is_palindrome(b<span class="t-num">"kapak"</span>));
+assert!(is_palindrome(b<span class="t-num">"abba"</span>));
+assert!(!is_palindrome(b<span class="t-num">"kaput"</span>));
+assert!(is_palindrome(b<span class="t-num">""</span>)); <span class="t-com">// nema para koji bi se razlikovao</span></pre>
+<p>Provera traje O(n), a dodatna memorija nije potrebna. <a href="povezana-lista.html">Povezana lista</a> ne može da se čita od kraja, pa se tu jedna polovina <a href="../problems/leetcode_0234_palindrome_linked_list/index.html#polovina">okrene u mestu</a>. Obrtanje celog niza i poređenje sa originalom je kraće za pisanje, ali pravi kopiju:</p>
+<pre><span class="t-kw">let</span> word = <span class="t-num">"kapak"</span>;
+<span class="t-kw">let</span> reversed: <span class="t-ty">String</span> = word.chars().rev().collect();
+assert_eq!(word, reversed);</pre></div></section>
+<section><h3>Osobina na kojoj se sve zasniva</h3><div><p>Kad se palindromu skinu oba kraja, i ostatak je palindrom. Važi i obrnuto: ako se palindromu na oba kraja doda <b>isti</b> element, opet se dobija palindrom.</p>
+<div class="strip"><div class="step"><span>sredina</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>p</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>dodat par a</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>a</b></span><span class="c found"><b>p</b></span><span class="c compare"><b>a</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>dodat par k</span><div class="cells"><span class="c active"><b>k</b></span><span class="c compare"><b>a</b></span><span class="c found"><b>p</b></span><span class="c compare"><b>a</b></span><span class="c active"><b>k</b></span></div></div></div>
+<p>Iz prvog smera se dobija provera od krajeva ka sredini. Iz drugog se dobija traženje od sredine ka krajevima, koje odjednom nalazi sve palindrome sa istom sredinom.</p></div></section>
+<section><h3>Broj kao palindrom</h3><div><p>Broj se može pretvoriti u tekst, ali i ne mora. Cifre se skidaju sa kraja deljenjem sa 10, pa se od njih gradi obrnut broj. Dovoljno je obrnuti polovinu cifara i uporediti je sa drugom polovinom.</p>
+<p>Negativan broj po dogovoru nije palindrom, jer se znak minus nalazi samo sa jedne strane. To se vidi u zadatku sa LeetCode-a broj 9.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Podniska ili podniz.</b> „Najduža palindromska podniska“ mora da bude neprekidna, a podniz ne mora. To su dva različita zadatka, sa različitim rešenjima.</li><li><b>Velika i mala slova, razmaci i znaci.</b> Neki zadaci traže da se zanemare. Tada se preskaču tokom poređenja.</li><li><b>Prazan niz i jedan element</b> jesu palindromi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0005_longest_palindrome/index.html">5. Longest Palindromic Substring</a>: Nađi najduži deo teksta koji se isto čita sa obe strane.</li><li><a href="../problems/leetcode_0009_palindrome_number/index.html">9. Palindrome Number</a>: Proveri da li se broj isto čita sleva nadesno i zdesna nalevo.</li><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0132_palindrome_partitioning_2/index.html">132. Palindrome Partitioning II</a>: Najmanji broj rezova tako da je svaki deo teksta palindrom.</li><li><a href="../problems/leetcode_0214_shortest_palindrome/index.html">214. Shortest Palindrome</a>: Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.</li><li><a href="../problems/leetcode_0234_palindrome_linked_list/index.html">234. Palindrome Linked List</a>: Da li se povezana lista isto čita od početka i od kraja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dp-po-intervalima.html">Interval DP</a><a class="tag" href="manacherov-algoritam.html">Manacher's algorithm</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":33,"of":50,"prev":{"name":"N-Queens","href":"n-dama.html"},"next":{"name":"Permutations","href":"permutacije.html"}}]);</script>
+</body>
+</html>

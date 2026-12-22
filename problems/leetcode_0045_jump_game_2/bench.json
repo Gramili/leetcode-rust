@@ -1,0 +1,32 @@
+{
+  "short": [
+    {"n": 10, "brute_force": 967.5, "jump_table": 111.3, "backwards": 33.9, "queue": 188.1, "layers": 35.7},
+    {"n": 20, "brute_force": 205639.5, "jump_table": 215.5, "backwards": 70.3, "queue": 300.6, "layers": 46.2},
+    {"n": 30, "brute_force": null, "jump_table": 312.4, "backwards": 125.4, "queue": 414.5, "layers": 61.4},
+    {"n": 100, "brute_force": null, "jump_table": 979.6, "backwards": 930.5, "queue": 1136.9, "layers": 182.9},
+    {"n": 300, "brute_force": null, "jump_table": 2926.6, "backwards": 7327.2, "queue": 3014.3, "layers": 502.1},
+    {"n": 1000, "brute_force": null, "jump_table": 9527.6, "backwards": 77865.8, "queue": 9482.2, "layers": 1618.9},
+    {"n": 3000, "brute_force": null, "jump_table": 28413.4, "backwards": 694448.9, "queue": 28234.0, "layers": 4810.6},
+    {"n": 10000, "brute_force": null, "jump_table": 94596.8, "backwards": 7650600.7, "queue": 93589.7, "layers": 15985.6}
+  ],
+  "long": [
+    {"n": 10, "brute_force": 1784.9, "jump_table": 82.9, "backwards": 14.4, "queue": 223.8, "layers": 14.7},
+    {"n": 20, "brute_force": 1853933.5, "jump_table": 166.9, "backwards": 14.7, "queue": 310.8, "layers": 14.9},
+    {"n": 30, "brute_force": null, "jump_table": 268.8, "backwards": 14.9, "queue": 347.6, "layers": 15.0},
+    {"n": 100, "brute_force": null, "jump_table": 1509.4, "backwards": 23.1, "queue": 851.4, "layers": 22.9},
+    {"n": 300, "brute_force": null, "jump_table": 10891.9, "backwards": 29.2, "queue": 1881.1, "layers": 29.2},
+    {"n": 1000, "brute_force": null, "jump_table": 69670.3, "backwards": 62.9, "queue": 4805.7, "layers": 99.5},
+    {"n": 3000, "brute_force": null, "jump_table": 274297.8, "backwards": 1788.6, "queue": 14380.0, "layers": 3289.5},
+    {"n": 10000, "brute_force": null, "jump_table": 982605.1, "backwards": 26426.7, "queue": 47164.6, "layers": 15867.2}
+  ],
+  "ones": [
+    {"n": 10, "brute_force": 58.1, "jump_table": 59.8, "backwards": 39.6, "queue": 70.9, "layers": 26.9},
+    {"n": 20, "brute_force": 126.2, "jump_table": 92.9, "backwards": 119.4, "queue": 117.1, "layers": 42.9},
+    {"n": 30, "brute_force": 173.5, "jump_table": 126.8, "backwards": 257.8, "queue": 164.4, "layers": 59.0},
+    {"n": 100, "brute_force": 509.0, "jump_table": 364.6, "backwards": 3077.1, "queue": 488.6, "layers": 188.8},
+    {"n": 300, "brute_force": 1496.6, "jump_table": 1071.8, "backwards": 25282.4, "queue": 1386.7, "layers": 507.8},
+    {"n": 1000, "brute_force": 6510.5, "jump_table": 3345.9, "backwards": 269080.5, "queue": 4531.2, "layers": 1623.7},
+    {"n": 3000, "brute_force": 23810.8, "jump_table": 9839.2, "backwards": 2392506.3, "queue": 13409.3, "layers": 4815.7},
+    {"n": 10000, "brute_force": 99809.5, "jump_table": 35326.3, "backwards": 26442725.6, "queue": 46003.0, "layers": 17366.1}
+  ]
+}

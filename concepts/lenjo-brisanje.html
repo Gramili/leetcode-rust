@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy deletion</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Lazy deletion</h1><p><b>Lenjo brisanje.</b> Zastareo zapis se ne briše odmah iz sredine, nego se prepozna i baci tek kad dođe na red.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Neke strukture brzo rade samo na krajevima: <a href="vecdeque.html">red</a> skida sa početka, <a href="binaryheap.html">hip</a> daje najmanji element. Brisanje iz sredine im je skupo ili ga uopšte nemaju. A ponekad zapis u njima zastari: vrednost se promenila, ključ je izbačen, put je pronađen kraći.</p>
+<p>Lenjo brisanje kaže: ne traži zapis da ga obrišeš. Ostavi ga, a uz njega dodaj nov. Kad stari zapis jednom dođe na red, prepoznaj da je zastareo i samo ga baci.</p>
+<p>Za prepoznavanje treba nešto što se može proveriti brzo: oznaka vremena, verzija, ili trenutna najbolja vrednost u mapi. Zapis važi samo ako se slaže sa njom.</p></div></section>
+<section><h3>Primer: red korišćenja u LRU kešu</h3><div><p>Svako korišćenje ključa dobija novu oznaku i dopisuje (ključ, oznaka) na kraj reda. Mapa zna poslednju oznaku svakog ključa. Najdavnije korišćen ključ je prvi zapis sa početka reda koji se slaže sa mapom:</p>
+<pre><span class="t-kw">use</span> std::collections::{<span class="t-ty">HashMap</span>, <span class="t-ty">VecDeque</span>};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> last: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">u32</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> uses: <span class="t-ty">VecDeque</span>&lt;(<span class="t-ty">char</span>, <span class="t-ty">u32</span>)&gt; = <span class="t-ty">VecDeque</span>::new();
+<span class="t-kw">for</span> (t, k) <span class="t-kw">in</span> [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'a'</span>, <span class="t-num">'c'</span>, <span class="t-num">'b'</span>].into_iter().enumerate() {
+    last.insert(k, t <span class="t-kw">as</span> <span class="t-ty">u32</span>);
+    uses.push_back((k, t <span class="t-kw">as</span> <span class="t-ty">u32</span>));
+}
+<span class="t-com">// Najdavniji važeći: zapisi (a, 0) i (b, 1) su zastareli i bacaju se.</span>
+<span class="t-kw">let</span> oldest = <span class="t-kw">loop</span> {
+    <span class="t-kw">let</span> (k, t) = uses.pop_front().unwrap();
+    <span class="t-kw">if</span> last[&amp;k] == t {
+        <span class="t-kw">break</span> k;
+    }
+};
+assert_eq!(oldest, <span class="t-num">'a'</span>); <span class="t-com">// a je poslednji put korišćen u trenutku 2</span></pre>
+<div class="strip"><div class="step"><span>uses</span><div class="cells"><span class="c dim"><b>a</b><small>t0</small></span><span class="c dim"><b>b</b><small>t1</small></span><span class="c compare"><b>a</b><small>t2</small></span><span class="c "><b>c</b><small>t3</small></span><span class="c "><b>b</b><small>t4</small></span></div></div></div></div></section>
+<section><h3>Primer: Dajkstrin algoritam</h3><div><p>Kad se nađe kraći put do čvora, <a href="binaryheap.html">BinaryHeap</a> nema način da smanji postojeći zapis. Zato se doda nov zapis sa manjim rastojanjem, a stari ostane. Kad se stari jednom izvadi, rastojanje u njemu je veće od zapamćenog najboljeg, i preskače se. To je najčešći oblik <a href="dajkstrin-algoritam.html">Dajkstrinog algoritma</a> u praksi.</p></div></section>
+<section><h3>Primer: zgrade koje su prošle</h3><div><p>U zadatku <a href="../problems/leetcode_0218_the_skyline_problem/index.html#gomila">The Skyline Problem</a> hip drži zgrade po visini, a potrebna je najviša od onih koje još traju. Završena zgrada ispod vrha ne utiče ni na šta, pa ostaje. Baci se tek kad dođe na vrh. Ovde oznaka nije potrebna: da li je zapis zastareo vidi se iz njega samog, po desnoj ivici.</p>
+<p>Isto radi i <a href="../problems/leetcode_0239_sliding_window_maximum/index.html#gomila">gomila nad kliznim prozorom</a>: uz vrednost stoji njeno mesto, pa se iz samog zapisa vidi da li je još u prozoru. Tamo se vidi i cena lenjosti. Kad brojevi rastu, zastareo nikad ne stigne na vrh, i u gomili ostanu svi.</p></div></section>
+<section><h3>Zašto je brzo</h3><div><p>Svaki zapis se doda jednom i skine najviše jednom. Ukupan posao je zato srazmeran broju dodavanja, iako jedno skidanje ume da baci mnogo zastarelih zapisa odjednom. Po operaciji je to O(1) u proseku (amortizovano).</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad zastarelih zapisa ima mnogo više nego važećih.</b> Struktura tada raste bez granice. Rešenje je povremeno čišćenje: kad naraste preko, recimo, dvostruke veličine važećih, <a href="retain.html">retain</a> ostavi samo važeće. Čišćenje košta O(n), ali je sledeće tek posle bar n novih zapisa, pa prosek ostaje O(1).</li><li><b>Kad se meri najgori trenutak, a ne prosek.</b> Jedna operacija koja pokrene čišćenje traje dugo. U igri ili zvuku to je primetan trzaj.</li><li><b>Kad se zastareo zapis ne može brzo prepoznati.</b> Bez oznake ili mape za poređenje nema ni ove tehnike.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li>Provera mora da bude i za ključ koji više ne postoji. <code>map[&amp;k]</code> bi tada prekinuo program; <code>map.get(&amp;k)</code> vraća <code>None</code>.</li><li>Oznake moraju biti jedinstvene. Ako se dve oznake ponove, star zapis može da izgleda kao važeći.</li></ul>
+<p>Na delu: <a href="../problems/leetcode_0146_lru_cache/index.html#vecdeque">LRU Cache</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="dajkstrin-algoritam.html">Dijkstra's algorithm</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="retain.html">retain</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":68,"of":145,"prev":{"name":"Lagrangian relaxation","href":"kazna-umesto-ogranicenja.html"},"next":{"name":"Legendre's formula","href":"legendrova-formula.html"}}]);</script>
+</body>
+</html>

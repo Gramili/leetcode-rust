@@ -1,0 +1,35 @@
+{
+  "repeat": [
+    {"n": 10, "brute_force": 48.1, "rolling_hash": 98.3, "horspool": 86.8, "kmp": 88.9, "built_in": 91.5},
+    {"n": 30, "brute_force": 88.9, "rolling_hash": 282.1, "horspool": 136.9, "kmp": 221.7, "built_in": 160.0},
+    {"n": 100, "brute_force": 301.1, "rolling_hash": 907.2, "horspool": 381.9, "kmp": 628.1, "built_in": 448.1},
+    {"n": 300, "brute_force": 1319.9, "rolling_hash": 2700.7, "horspool": 1536.1, "kmp": 1763.9, "built_in": 1225.7},
+    {"n": 1000, "brute_force": 9467.6, "rolling_hash": 8969.1, "horspool": 9729.3, "kmp": 5462.7, "built_in": 3891.0},
+    {"n": 3000, "brute_force": 67588.3, "rolling_hash": 26612.5, "horspool": 69648.5, "kmp": 16284.7, "built_in": 11478.4},
+    {"n": 10000, "brute_force": 719253.4, "rolling_hash": 89764.0, "horspool": 720398.8, "kmp": 55808.3, "built_in": 38814.0},
+    {"n": 30000, "brute_force": 6149435.3, "rolling_hash": 270700.9, "horspool": 6165335.0, "kmp": 187538.0, "built_in": 117965.9},
+    {"n": 100000, "brute_force": 101155847.0, "rolling_hash": 901788.6, "horspool": 101339450.0, "kmp": 528393.5, "built_in": 380108.5}
+  ],
+  "random": [
+    {"n": 10, "brute_force": 47.6, "rolling_hash": 98.3, "horspool": 74.2, "kmp": 75.9, "built_in": 62.9},
+    {"n": 30, "brute_force": 95.8, "rolling_hash": 253.6, "horspool": 77.6, "kmp": 118.6, "built_in": 88.9},
+    {"n": 100, "brute_force": 300.4, "rolling_hash": 758.0, "horspool": 107.2, "kmp": 216.6, "built_in": 106.9},
+    {"n": 300, "brute_force": 888.9, "rolling_hash": 2162.7, "horspool": 215.0, "kmp": 504.2, "built_in": 158.8},
+    {"n": 1000, "brute_force": 2948.5, "rolling_hash": 7086.9, "horspool": 531.8, "kmp": 1528.6, "built_in": 247.6},
+    {"n": 3000, "brute_force": 8797.2, "rolling_hash": 21109.4, "horspool": 1345.0, "kmp": 4374.5, "built_in": 686.4},
+    {"n": 10000, "brute_force": 29430.7, "rolling_hash": 70130.0, "horspool": 4366.1, "kmp": 14362.7, "built_in": 1945.1},
+    {"n": 30000, "brute_force": 88209.7, "rolling_hash": 210278.5, "horspool": 12738.0, "kmp": 43949.8, "built_in": 7311.5},
+    {"n": 100000, "brute_force": 292451.3, "rolling_hash": 701475.2, "horspool": 42544.5, "kmp": 148594.3, "built_in": 42543.8}
+  ],
+  "two_letters": [
+    {"n": 10, "brute_force": 47.5, "rolling_hash": 98.3, "horspool": 80.0, "kmp": 80.8, "built_in": 86.6},
+    {"n": 30, "brute_force": 75.4, "rolling_hash": 274.4, "horspool": 104.4, "kmp": 136.7, "built_in": 137.2},
+    {"n": 100, "brute_force": 272.6, "rolling_hash": 798.2, "horspool": 227.5, "kmp": 312.8, "built_in": 252.4},
+    {"n": 300, "brute_force": 864.4, "rolling_hash": 2208.6, "horspool": 767.0, "kmp": 767.8, "built_in": 582.2},
+    {"n": 1000, "brute_force": 2936.6, "rolling_hash": 7221.2, "horspool": 1480.6, "kmp": 2262.7, "built_in": 1742.4},
+    {"n": 3000, "brute_force": 8837.7, "rolling_hash": 21226.8, "horspool": 7164.8, "kmp": 6521.8, "built_in": 5344.9},
+    {"n": 10000, "brute_force": 29521.0, "rolling_hash": 70432.7, "horspool": 24075.6, "kmp": 46445.3, "built_in": 38283.8},
+    {"n": 30000, "brute_force": 88679.5, "rolling_hash": 212101.0, "horspool": 72122.9, "kmp": 157644.8, "built_in": 128161.0},
+    {"n": 100000, "brute_force": 298073.1, "rolling_hash": 702650.5, "horspool": 142750.9, "kmp": 513256.1, "built_in": 447032.3}
+  ]
+}

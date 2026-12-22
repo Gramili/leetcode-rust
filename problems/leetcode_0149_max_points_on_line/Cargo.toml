@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0149_max_points_on_line"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

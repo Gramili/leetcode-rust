@@ -1,0 +1,11 @@
+{
+  "rotated": [
+    {"n": 10, "linear_scan": 12.3, "halves": 26.5, "compare_last": 24.5, "first_break": 14.2},
+    {"n": 30, "linear_scan": 18.1, "halves": 36.9, "compare_last": 32.6, "first_break": 16.2},
+    {"n": 100, "linear_scan": 35.2, "halves": 51.7, "compare_last": 43.2, "first_break": 23.6},
+    {"n": 300, "linear_scan": 91.5, "halves": 71.9, "compare_last": 59.7, "first_break": 37.3},
+    {"n": 1000, "linear_scan": 272.0, "halves": 112.3, "compare_last": 99.9, "first_break": 65.2},
+    {"n": 3000, "linear_scan": 784.6, "halves": 189.3, "compare_last": 174.6, "first_break": 141.2},
+    {"n": 5000, "linear_scan": 1296.2, "halves": 262.9, "compare_last": 246.5, "first_break": 213.8}
+  ]
+}

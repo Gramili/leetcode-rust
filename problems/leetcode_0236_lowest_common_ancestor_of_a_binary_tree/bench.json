@@ -1,0 +1,30 @@
+{
+  "left": [
+    {"n": 10, "two_reports": 68.8, "parent_map": 620.5, "one_path": 127.4},
+    {"n": 100, "two_reports": 827.0, "parent_map": 1473.5, "one_path": 343.2},
+    {"n": 1000, "two_reports": 9178.9, "parent_map": 6152.1, "one_path": 1121.5},
+    {"n": 10000, "two_reports": 157942.5, "parent_map": 52119.3, "one_path": 7691.9},
+    {"n": 100000, "two_reports": 2480486.6, "parent_map": 521397.7, "one_path": 96367.6}
+  ],
+  "apart": [
+    {"n": 10, "two_reports": 95.9, "parent_map": 922.9, "one_path": 163.6},
+    {"n": 100, "two_reports": 808.6, "parent_map": 6248.0, "one_path": 974.9},
+    {"n": 1000, "two_reports": 9201.7, "parent_map": 51297.2, "one_path": 8509.6},
+    {"n": 10000, "two_reports": 155437.4, "parent_map": 637113.9, "one_path": 109322.1},
+    {"n": 100000, "two_reports": 2741433.4, "parent_map": 10699302.0, "one_path": 1919597.9}
+  ],
+  "under": [
+    {"n": 10, "two_reports": 67.5, "parent_map": 776.2, "one_path": 137.8},
+    {"n": 100, "two_reports": 772.0, "parent_map": 4201.5, "one_path": 726.0},
+    {"n": 1000, "two_reports": 9147.8, "parent_map": 34630.0, "one_path": 5731.5},
+    {"n": 10000, "two_reports": 153938.7, "parent_map": 424703.5, "one_path": 73032.0},
+    {"n": 100000, "two_reports": 2495122.3, "parent_map": 6601059.1, "one_path": 1178932.7}
+  ],
+  "chain": [
+    {"n": 10, "two_reports": 46.8, "parent_map": 906.4, "one_path": 203.0},
+    {"n": 100, "two_reports": 287.4, "parent_map": 8415.2, "one_path": 789.3},
+    {"n": 1000, "two_reports": 3014.4, "parent_map": 89715.9, "one_path": 6524.5},
+    {"n": 10000, "two_reports": 57791.3, "parent_map": 1095493.9, "one_path": 113747.7},
+    {"n": 100000, "two_reports": 852138.1, "parent_map": 19521304.9, "one_path": 2301524.8}
+  ]
+}

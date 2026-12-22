@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0204_count_primes"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,26 @@
+{
+  "pola": [
+    { "n": 10, "plain": 8.54, "prefix": 8.92, "fenwick": 10.69, "segment": 15.16 },
+    { "n": 100, "plain": 12.13, "prefix": 14.48, "fenwick": 14.75, "segment": 27.01 },
+    { "n": 1000, "plain": 39.63, "prefix": 70.15, "fenwick": 17.71, "segment": 39.35 },
+    { "n": 10000, "plain": 360.40, "prefix": 721.74, "fenwick": 21.47, "segment": 57.09 },
+    { "n": 100000, "plain": 4844.83, "prefix": 10614.80, "fenwick": 29.37, "segment": 71.87 },
+    { "n": 1000000, "plain": 53208.36, "prefix": 117050.86, "fenwick": 65.13, "segment": 148.52 }
+  ],
+  "citanje": [
+    { "n": 10, "plain": 13.42, "prefix": 3.65, "fenwick": 11.96, "segment": 19.81 },
+    { "n": 100, "plain": 20.57, "prefix": 3.81, "fenwick": 17.16, "segment": 41.28 },
+    { "n": 1000, "plain": 75.50, "prefix": 4.90, "fenwick": 20.83, "segment": 64.18 },
+    { "n": 10000, "plain": 712.71, "prefix": 18.31, "fenwick": 24.36, "segment": 88.62 },
+    { "n": 100000, "plain": 9771.99, "prefix": 220.06, "fenwick": 31.89, "segment": 113.73 },
+    { "n": 1000000, "plain": 110659.72, "prefix": 2652.27, "fenwick": 105.78, "segment": 199.77 }
+  ],
+  "pravljenje": [
+    { "n": 10, "plain": 3.70, "prefix": 28.14, "fenwick": 11.68, "segment": 24.79 },
+    { "n": 100, "plain": 4.77, "prefix": 6.60, "fenwick": 4.94, "segment": 10.15 },
+    { "n": 1000, "plain": 3.66, "prefix": 4.71, "fenwick": 4.28, "segment": 6.88 },
+    { "n": 10000, "plain": 3.33, "prefix": 5.42, "fenwick": 4.06, "segment": 6.43 },
+    { "n": 100000, "plain": 4.72, "prefix": 3.72, "fenwick": 6.17, "segment": 9.06 },
+    { "n": 1000000, "plain": 5.36, "prefix": 3.35, "fenwick": 5.89, "segment": 5.12 }
+  ]
+}

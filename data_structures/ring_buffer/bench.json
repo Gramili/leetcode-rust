@@ -1,0 +1,25 @@
+{
+  "stalno": [
+    {"n": 10, "shifting": 9078.6, "two_stacks": 4061.5, "ring": 4327.4, "modulo": 11608.2, "std": 4427.4},
+    {"n": 100, "shifting": 31573.8, "two_stacks": 4514.9, "ring": 4411.2, "modulo": 11622.3, "std": 6262.4},
+    {"n": 1000, "shifting": 249845.0, "two_stacks": 4763.8, "ring": 4975.3, "modulo": 11966.4, "std": 5312.9},
+    {"n": 10000, "shifting": 2920567.2, "two_stacks": 4617.1, "ring": 4706.7, "modulo": 11455.0, "std": 4709.2},
+    {"n": 100000, "shifting": 44144375.0, "two_stacks": 4606.2, "ring": 4660.8, "modulo": 11615.1, "std": 4864.4},
+    {"n": 1000000, "shifting": 466054962.0, "two_stacks": 4946.2, "ring": 5143.6, "modulo": 11971.4, "std": 4773.1}
+  ],
+  "talas": [
+    {"n": 10, "shifting": 16035.9, "two_stacks": 27041.3, "ring": 14442.2, "modulo": 8266.1, "std": 14763.4},
+    {"n": 100, "shifting": 26080.4, "two_stacks": 9419.8, "ring": 7598.0, "modulo": 6806.7, "std": 6157.7},
+    {"n": 1000, "shifting": 124898.5, "two_stacks": 5817.9, "ring": 4002.1, "modulo": 6369.2, "std": 4751.7},
+    {"n": 10000, "shifting": 1420634.8, "two_stacks": 5698.2, "ring": 4474.1, "modulo": 6533.3, "std": 4476.3},
+    {"n": 100000, "shifting": 20069392.5, "two_stacks": 10606.1, "ring": 5006.3, "modulo": 6770.4, "std": 4465.3},
+    {"n": 1000000, "shifting": null, "two_stacks": 10040.9, "ring": 6756.4, "modulo": 8386.3, "std": 4479.9}
+  ],
+  "zastoj": [
+    {"n": 10, "shifting": 19.4, "two_stacks": 185.2, "ring": 25.1, "modulo": 26.1, "std": 18.1},
+    {"n": 100, "shifting": 161.7, "two_stacks": 1004.0, "ring": 25.8, "modulo": 29.4, "std": 19.9},
+    {"n": 1000, "shifting": 1185.6, "two_stacks": 6467.7, "ring": 36.3, "modulo": 40.6, "std": 31.6},
+    {"n": 10000, "shifting": 11152.8, "two_stacks": 57681.5, "ring": 60.3, "modulo": 67.3, "std": 56.2},
+    {"n": 100000, "shifting": 110021.9, "two_stacks": 545544.8, "ring": 88.7, "modulo": 84.5, "std": 69.8}
+  ]
+}

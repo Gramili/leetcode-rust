@@ -1,0 +1,26 @@
+{
+  "lanac": [
+    {"n": 10, "reach": 893.5, "recursive": 292.7, "stack": 329.7},
+    {"n": 100, "reach": 35315.1, "recursive": 1578.2, "stack": 1669.6},
+    {"n": 1000, "reach": 3980504.5, "recursive": 18174.0, "stack": 17936.4},
+    {"n": 10000, "reach": 840146099.0, "recursive": 261263.5, "stack": 223814.0},
+    {"n": 100000, "reach": null, "recursive": 8517288.0, "stack": 4807605.0}
+  ],
+  "redak": [
+    {"n": 10, "reach": 1867.3, "recursive": 310.6, "stack": 373.8},
+    {"n": 100, "reach": 42570.4, "recursive": 3331.7, "stack": 3719.8},
+    {"n": 1000, "reach": 780913.2, "recursive": 33962.2, "stack": 36120.8},
+    {"n": 10000, "reach": 16035371.5, "recursive": 448704.0, "stack": 444321.7},
+    {"n": 100000, "reach": null, "recursive": 9191852.5, "stack": 9261621.0}
+  ],
+  "gust": [
+    {"n": 10, "reach": 1803.9, "recursive": 329.1, "stack": 400.1},
+    {"n": 100, "reach": 212774.0, "recursive": 8670.7, "stack": 8509.7},
+    {"n": 1000, "reach": 127083502.0, "recursive": 524674.6, "stack": 446117.4},
+    {"n": 3000, "reach": null, "recursive": 3986229.8, "stack": 3303040.8}
+  ],
+  "dubina": [
+    {"n": 2, "recursive": 21730},
+    {"n": 8, "recursive": 86851}
+  ]
+}

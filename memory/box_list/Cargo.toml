@@ -1,0 +1,5 @@
+[package]
+name = "mem_box_list"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjacent rows</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Adjacent rows</h1><p><b>Susedni redovi.</b> Poređenje reda sa prethodnim ili sledećim, gde „sledeći“ postoji tek kad se zada redosled.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Dnevnici, merenja i cene se čitaju redom. Pitanja su zato često o susedima: da li je danas toplije nego juče, koliko je prošlo od prethodne prijave, da li se ista greška javila tri puta zaredom.</p>
+<p>Nad nizom je to <code>a[i]</code> i <code>a[i + 1]</code>. U tabeli nema mesta <code>i</code>: ona je skup redova <b>bez redosleda</b>. Sused nastaje tek kad se kaže po čemu se redovi ređaju.</p>
+<p>Primeri rade nad tabelom <code>Logs</code>. Red sa <code>id = 7</code> je obrisan:</p>
+<div class="scroll"><table><thead><tr><th>id</th><th>num</th></tr></thead><tbody><tr><td>4</td><td>7</td></tr><tr><td>5</td><td>5</td></tr><tr><td>6</td><td>5</td></tr><tr><td>8</td><td>5</td></tr></tbody></table></div></div></section>
+<section><h3>LAG i LEAD</h3><div><p><code>LAG(x, k)</code> donosi vrednost iz reda koji je k mesta <b>pre</b>, a <code>LEAD(x, k)</code> iz reda k mesta <b>posle</b>. Bez broja, k je 1.</p>
+<pre>SELECT id, num,
+  LAG(num)  OVER (ORDER BY id) AS pre,
+  LEAD(num) OVER (ORDER BY id) AS posle
+FROM Logs
+ORDER BY id;
+-- 4 7 NULL 5
+-- 5 5 7    5
+-- 6 5 5    5
+-- 8 5 5    NULL</pre>
+<p>Posle toga su obe vrednosti u istom redu, pa se porede kao i bilo koje dve kolone. U tome je cela zamisao: pitanje o više redova se pretvori u pitanje o jednom. Na delu je u zadatku <a href="../problems/leetcode_0180_consecutive_numbers/index.html#prozor">Consecutive Numbers</a>, a sa datumima u zadatku <a href="../problems/leetcode_0197_rising_temperature/index.html#lag">Rising Temperature</a>.</p></div></section>
+<section><h3>Sledeći red nije isto što i id + 1</h3><div><p>Pre prozorskih funkcija sused se tražio spojem tabele sa samom sobom (<a href="samospajanje.html">samospajanje</a>):</p>
+<pre>SELECT a.id, b.id AS sledeci
+FROM Logs AS a
+JOIN Logs AS b ON b.id = a.id + 1
+ORDER BY a.id;
+-- 4 5
+-- 5 6</pre>
+<p>Par 6 i 8 nedostaje, iako su to susedni redovi. Uslov je pitao za <b>vrednost</b> 7, a ne za sledeći red.</p>
+<div class="strip"><div class="step"><span>po redovima</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>6</b></span><span class="word">→</span><span class="c active"><b>8</b></span></div></div><div class="step"><span>po vrednosti</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>6</b></span><span class="c compare"><b>7?</b></span><span class="c dim"><b>8</b></span></div></div></div>
+<p>Nijedno od ta dva čitanja nije uvek pravo. Autoinkrement nema značenje, pa obrisan red ne treba da prekine niz. Ali ako je kolona datum, preskočen dan je važan: „dva dana zaredom“ nije isto što i „dva merenja zaredom“. Tada se uz <code>LAG</code> proverava i razlika datuma.</p></div></section>
+<section><h3>Niz bilo koje dužine</h3><div><p><code>LEAD</code> gleda unapred zadat broj redova. Kad je dužina velika ili nepoznata, koristi se postupak poznat kao <b>gaps and islands</b>: svaki neprekidan niz dobije oznaku, pa se grupiše po njoj.</p>
+<p>Oznaka je razlika dva redna broja: mesta u celoj tabeli i mesta među istim vrednostima. Ta razlika kaže koliko redova iznad nosi neku <b>drugu</b> vrednost. Unutar niza se zato ne menja, a posle svakog prekida poraste.</p>
+<div class="strip"><div class="step"><span>num</span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>5</b></span><span class="c "><b>7</b></span><span class="c "><b>7</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>mesto u tabeli</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>koji put taj broj</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>razlika</span><div class="cells"><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span></div></div></div>
+<p>Razlika 1 se javlja i kod petice i kod sedmica, pa se grupiše po paru (broj, razlika), a ne samo po razlici.</p>
+<pre>WITH numbered AS (
+  SELECT id, num,
+    ROW_NUMBER() OVER (ORDER BY id) AS place,
+    ROW_NUMBER() OVER (PARTITION BY num ORDER BY id) AS nth
+  FROM Logs
+)
+SELECT num, MIN(id) AS od, MAX(id) AS do_id, COUNT(*) AS redova
+FROM numbered
+GROUP BY num, place - nth
+ORDER BY od;
+-- 7 4 4 1
+-- 5 5 8 3</pre>
+<p>Isti upit daje i početak, i kraj, i dužinu. Korak po korak: <a href="../problems/leetcode_0180_consecutive_numbers/index.html#ostrva">Ostrva</a>. Nad nizom u memoriji je to <a href="grupisanje-uzastopnih.html">grupisanje uzastopnih</a>, gde je dovoljan jedan prolaz i poređenje sa prethodnim.</p></div></section>
+<section><h3>Složenost</h3><div><p><code>LAG</code> i <code>LEAD</code> traže da se redovi urede, O(n log n), pa jedan prolaz. Ako postoji ključ ili indeks po koloni iz <code>ORDER BY</code>, baza redove može da čita već uređene. Spoj po <code>id + 1</code> uz indeks radi jedno traženje po redu, ukupno O(n log n). Podupit koji za svaki red traži „najveći manji id“ je uz indeks isto toliko, a bez njega O(n²).</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Krajevi su <code>NULL</code>.</b> Prvi red nema prethodni, a poslednji nema sledeći. Poređenje sa <a href="null-u-sql.html">NULL</a> nije tačno, pa takav red ispadne iz <code>WHERE</code>. To je obično dobro, ali pri računanju razlike cela razlika postane <code>NULL</code>. Treći argument daje zamenu: <code>LAG(num, 1, 0)</code>.</li><li><b>Bez <code>PARTITION BY</code> se mešaju grupe.</b> Kod više korisnika u istoj tabeli, prethodni red je možda tuđ. Treba <code>PARTITION BY korisnik ORDER BY vreme</code>.</li><li><b>Redosled koji nije jednoznačan.</b> Ako dva reda imaju isto vreme, nije određeno koji je prvi. Dodaj <code>id</code> kao drugu kolonu.</li><li><b>Uslov u <code>WHERE</code> istog upita.</b> Prozor se računa kasnije, pa se filtrira u spoljnom upitu. A redovi izbačeni pre prozora više nisu ničiji susedi.</li><li><b>Niz od tri traži dva suseda.</b> Jedno poređenje nalazi samo parove.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Kad se ne pita za susedni red, nego za <b>neki</b> raniji koji ispunjava uslov, na primer za poslednju uspešnu prijavu pre ove. Broj mesta unazad tada nije poznat, pa <code>LAG</code> ne ume da ga nađe; treba spoj ili podupit. Za prosek ili zbir poslednjih nekoliko redova služi okvir <a href="prozorska-funkcija.html">prozorske funkcije</a>, što je isto što i <a href="klizni-prozor.html">klizni prozor</a> nad nizom.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0180_consecutive_numbers/index.html">180. Consecutive Numbers</a>: Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.</li><li><a href="../problems/leetcode_0197_rising_temperature/index.html">197. Rising Temperature</a>: Koji su dani bili topliji od jučerašnjeg. Juče je datum za jedan manji, a ne prethodni red ni prethodni id.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="rangiranje.html">Ranking</a><a class="tag" href="samospajanje.html">Self join</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="prozorska-funkcija.html">Window function</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":1,"of":145,"next":{"name":"Algorithm X","href":"algoritam-x.html"}}]);</script>
+</body>
+</html>

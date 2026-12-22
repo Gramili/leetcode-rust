@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-color DFS</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Three-color DFS</h1><p><b>DFS sa tri boje.</b> Obilazak u dubinu u kom je svaki čvor nov, na putu ili gotov. Strelica ka čvoru koji je još na putu zatvara krug.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p>Obična <a href="pretraga-u-dubinu.html">pretraga u dubinu</a> pamti samo jedno: da li je čvor već viđen. To je dovoljno da se obilazak ne vrti zauvek, ali nije dovoljno da se prepozna <b>krug u usmerenom grafu</b>. Na već viđen čvor se naiđe iz dva sasvim različita razloga:</p>
+<ul><li>vodi do njega još jedan put (0 → 1 → 3 i 0 → 2 → 3), i tu nema ničeg lošeg;</li><li>vratili smo se na mesto od kog smo krenuli (4 → 5 → 4), i to je krug.</li></ul>
+<p>Zato „viđen“ treba podeliti na dva: <b>na putu</b> i <b>gotov</b>.</p>
+<div class="scroll"><table><thead><tr><th>Boja</th><th>Znači</th><th>Strelica ka njemu</th></tr></thead><tbody><tr><td>bela, nov</td><td>obilazak još nije ušao</td><td>uđi</td></tr><tr><td>siva, na putu</td><td>ušao je, i još nije izašao</td><td>krug</td></tr><tr><td>crna, gotov</td><td>sve iza njega je pregledano</td><td>preskoči</td></tr></tbody></table></div>
+<div class="strip"><div class="step"><span>put 0, 1, 3                 </span><div class="cells"><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>3 i 1 su gotovi             </span><div class="cells"><span class="c active"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c "><b>2</b></span><span class="c dim"><b>3</b></span></div></div><div class="step"><span>put 0, 2; strelica ka 3     </span><div class="cells"><span class="c active"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c active"><b>2</b></span><span class="c compare"><b>3</b></span></div></div></div>
+<p>U poslednjem redu je 3 viđen, ali je gotov, a ne na putu. Sa samo dve boje bi ovde bio prijavljen krug kog nema. Isti slučaj je u <a href="../problems/leetcode_0207_course_schedule/index.html#tri-boje">zadatku 207</a>.</p></div></section>
+<section><h3>Kod</h3><div><p>Uz odgovor se ovde dobija i sam krug, što je u praksi obično ono što treba.</p>
+<pre>#[derive(<span class="t-ty">Clone</span>, <span class="t-ty">Copy</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">enum</span> <span class="t-ty">Color</span> { <span class="t-ty">New</span>, <span class="t-ty">OnPath</span>, <span class="t-ty">Done</span> }
+
+<span class="t-com">/// Vraća krug, svaki član otključava sledećeg, a poslednji prvog.</span>
+<span class="t-kw">fn</span> find_cycle(graph: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+    <span class="t-kw">fn</span> visit(
+        v: <span class="t-ty">usize</span>, graph: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], color: &amp;<span class="t-kw">mut</span> [<span class="t-ty">Color</span>], path: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,
+    ) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+        color[v] = <span class="t-ty">Color</span>::<span class="t-ty">OnPath</span>;
+        path.push(v);
+        <span class="t-kw">for</span> &amp;w <span class="t-kw">in</span> &amp;graph[v] {
+            <span class="t-kw">match</span> color[w] {
+                <span class="t-ty">Color</span>::<span class="t-ty">Done</span> =&gt; {}
+                <span class="t-ty">Color</span>::<span class="t-ty">New</span> =&gt; {
+                    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(cycle) = visit(w, graph, color, path) {
+                        <span class="t-kw">return</span> <span class="t-ty">Some</span>(cycle);
+                    }
+                }
+                <span class="t-ty">Color</span>::<span class="t-ty">OnPath</span> =&gt; {
+                    <span class="t-com">// Krug je deo puta od w do kraja.</span>
+                    <span class="t-kw">let</span> from = path.iter().position(|&amp;x| x == w)?;
+                    <span class="t-kw">return</span> <span class="t-ty">Some</span>(path[from..].to_vec());
+                }
+            }
+        }
+        path.pop();
+        color[v] = <span class="t-ty">Color</span>::<span class="t-ty">Done</span>;
+        <span class="t-ty">None</span>
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> color = vec![<span class="t-ty">Color</span>::<span class="t-ty">New</span>; graph.len()];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> path = <span class="t-ty">Vec</span>::new();
+    (<span class="t-num">0</span>..graph.len()).find_map(|v| <span class="t-kw">match</span> color[v] {
+        <span class="t-ty">Color</span>::<span class="t-ty">New</span> =&gt; visit(v, graph, &amp;<span class="t-kw">mut</span> color, &amp;<span class="t-kw">mut</span> path),
+        _ =&gt; <span class="t-ty">None</span>,
+    })
+}
+
+<span class="t-com">// Dijamant: do 3 vode dva puta, a kruga nema.</span>
+assert_eq!(find_cycle(&amp;[vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>], vec![<span class="t-num">3</span>], vec![]]), <span class="t-ty">None</span>);
+<span class="t-com">// 0 samo vodi do kruga, i nije u njemu.</span>
+assert_eq!(find_cycle(&amp;[vec![<span class="t-num">1</span>], vec![<span class="t-num">2</span>], vec![<span class="t-num">1</span>]]), <span class="t-ty">Some</span>(vec![<span class="t-num">1</span>, <span class="t-num">2</span>]));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p><b>Prijavljen krug postoji.</b> Čvorovi na putu su redom povezani strelicama. Strelica sa kraja puta na neki raniji čvor zatvara krug od njega do kraja.</p>
+<p><b>Krug ne promakne.</b> Neka je v prvi član kruga u koji obilazak uđe. Ostali članovi su tada novi, pa će do svih stići pre nego što v bude gotov. Među njima je i onaj iz kog strelica vodi u v. Kad se ona pogleda, v je još na putu.</p>
+<p><b>Gotov je gotov zauvek.</b> Kad obilazak izađe iz čvora bez kruga, od tog čvora se ni do kakvog kruga ne stiže. Zato sme da se preskoči, i zato je ukupan posao linearan.</p></div></section>
+<section><h3>Završni red je redosled, okrenut</h3><div><p>Zapisuj čvorove u trenutku kad postaju gotovi. Za svaku strelicu b → a, čvor a je završen pre b: ili je bio gotov kad je b naišao na njega, ili je b ušao u njega i čekao ga. Okrenut zapis zato ima b ispred a za svaku strelicu, a to je <a href="topolosko-sortiranje.html">topološki redosled</a>.</p>
+<p>Zapis pri <b>ulasku</b> ne valja. Do čvora se može stići preko jednog prethodnika dok drugi još nije ni viđen. Oba zapisa, i mesto gde drugi pogreši, su u <a href="../problems/leetcode_0210_course_schedule_2/index.html#zavrsni-red">zadatku 210</a>.</p></div></section>
+<section><h3>Dubina</h3><div><p>Dubina poziva je dužina najdužeg puta kojim se ide. U lancu od n čvorova je to n. Za 2.000 je to na ovom računaru, u rešenju zadatka 207, tražilo 160 KB steka sa optimizacijom i 768 KB bez nje. Sa stotinama hiljada čvorova nit od 2 MB ne bi izdržala.</p>
+<p>Tada se uzme sopstveni <a href="stek.html">stek</a>. Nije dovoljno na njega staviti čvorove, kao kod obične pretrage: mora da se zna i dokle se stiglo u susedima svakog, jer se čvor oboji u gotov tek kad su svi pregledani. Takav oblik je takođe u zadatku 210.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je O(n + e): u svaki čvor se uđe jednom, i svaka strelica se pogleda jednom. Memorija je O(n + e) za graf, jedan bajt po čvoru za boju, i put.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Kreni od svakog čvora.</b> Graf ne mora da bude u jednom komadu, a krug može da bude u delu do kog se od prvog čvora ne stiže.</li><li><b>Boja „gotov“ se postavlja na izlasku</b>, posle petlje kroz susede, nikad na ulasku.</li><li><b>Samo put, bez gotovih</b>, daje tačan odgovor, ali se deo grafa iza svakog dijamanta obilazi ponovo. Posao tako može da raste eksponencijalno.</li><li><b>Neusmeren graf</b> je drugi problem. Tamo svaka grana vodi i nazad, pa bi svaka izgledala kao krug od dva čvora. Za njega su pogodniji <a href="disjunktni-skupovi.html">disjunktni skupovi</a>.</li><li><b>Kad iz svakog čvora izlazi najviše jedna strelica</b>, kao kod preusmeravanja, ne treba ni graf ni boje: dovoljan je <a href="spori-i-brzi-pokazivac.html">spori i brzi pokazivač</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="spori-i-brzi-pokazivac.html">Slow and fast pointers</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="topolosko-sortiranje.html">Topological sort</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":133,"of":145,"prev":{"name":"Table join","href":"spajanje-tabela.html"},"next":{"name":"Tree from traversals","href":"stablo-iz-obilazaka.html"}}]);</script>
+</body>
+</html>

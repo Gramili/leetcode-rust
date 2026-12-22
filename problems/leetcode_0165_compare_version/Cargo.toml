@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0165_compare_version"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

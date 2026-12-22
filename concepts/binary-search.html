@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>binary_search</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">binary_search</h1><p>Metoda isečka koja polovljenjem nađe element, ili mesto na kom bi stajao.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search" target="_blank" rel="noopener">slice::binary_search ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search_by" target="_blank" rel="noopener">slice::binary_search_by ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search_by_key" target="_blank" rel="noopener">slice::binary_search_by_key ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p><code>binary_search</code> je <a href="binarna-pretraga.html">binarna pretraga</a> iz standardne biblioteke. Poziva se nad svakim <a href="isecak.html">isečkom</a>, pa i nad <code>Vec</code> i nizom, a vraća <code>Result</code>:</p>
+<ul><li><code>Ok(i)</code>: element postoji, i nalazi se na mestu <code>i</code>;</li><li><code>Err(i)</code>: elementa nema, a <code>i</code> je mesto na koje bi mogao da se umetne da niz ostane uređen.</li></ul>
+<div class="strip"><div class="step"><span>traži se 8</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c found"><b>8</b></span><span class="c "><b>11</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>traži se 9</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c active"><b>11</b></span><span class="c "><b>15</b></span></div></div></div>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">15</span>];
+
+assert_eq!(nums.binary_search(&amp;<span class="t-num">8</span>), <span class="t-ty">Ok</span>(<span class="t-num">3</span>));
+assert_eq!(nums.binary_search(&amp;<span class="t-num">9</span>), <span class="t-ty">Err</span>(<span class="t-num">4</span>)); <span class="t-com">// stao bi ispred 11</span></pre>
+<p><code>Err</code> ovde nije greška u uobičajenom smislu. To je drugi koristan odgovor, samo na drugo pitanje.</p></div></section>
+<section><h3>Oba ishoda odjednom</h3><div><p>Kad je svejedno da li element postoji, mesto može da se izvuče iz oba ishoda istim obrascem:</p>
+<pre><span class="t-kw">fn</span> search_insert(nums: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">match</span> nums.binary_search(&amp;target) {
+        <span class="t-ty">Ok</span>(i) | <span class="t-ty">Err</span>(i) =&gt; i,
+    }
+}
+
+assert_eq!(search_insert(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], <span class="t-num">5</span>), <span class="t-num">2</span>);
+assert_eq!(search_insert(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], <span class="t-num">2</span>), <span class="t-num">1</span>);
+assert_eq!(search_insert(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], <span class="t-num">7</span>), <span class="t-num">4</span>);</pre>
+<p>To je ceo zadatak <a href="../problems/leetcode_0035_search_insert/index.html#bez_grananja">Search Insert Position</a>. Isto može i kraće: <code>unwrap_or_else(|i| i)</code>.</p>
+<p>Čest posao u stvarnom programu je „ubaci ako ga nema“, tako da spisak ostane uređen:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> names = vec![<span class="t-num">"Ana"</span>, <span class="t-num">"Iva"</span>, <span class="t-num">"Mina"</span>];
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Err</span>(i) = names.binary_search(&amp;<span class="t-num">"Goran"</span>) {
+    names.insert(i, <span class="t-num">"Goran"</span>);
+}
+assert_eq!(names, [<span class="t-num">"Ana"</span>, <span class="t-num">"Goran"</span>, <span class="t-num">"Iva"</span>, <span class="t-num">"Mina"</span>]);</pre>
+<p>Mesto se nađe u O(log n), ali <code>insert</code> pomera sve iza njega, pa je ceo posao O(n).</p></div></section>
+<section><h3>Šta mora da važi</h3><div><p>Isečak mora da bude uređen rastuće. Metoda to <b>ne proverava</b>, jer bi provera trajala duže od same pretrage. Nad neuređenim isečkom rezultat nema značenje, iako program radi dalje:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">5</span>];
+
+<span class="t-com">// Devetka postoji, ali pretraga ne gleda na pravu stranu.</span>
+assert!(nums.binary_search(&amp;<span class="t-num">9</span>).is_err());
+assert!(nums.contains(&amp;<span class="t-num">9</span>));</pre>
+<p>Opadajući niz takođe nije uređen rastuće. Za njega se koristi <code>binary_search_by</code> sa obrnutim poređenjem.</p></div></section>
+<section><h3>Pretraga po nečem drugom</h3><div><p>Uređenje ne mora da bude po samoj vrednosti. Postoje dva opštija oblika.</p>
+<p><code>binary_search_by_key</code> za svaki element izračuna <b>ključ</b> i poredi ključeve. Ključ se računa samo za mesta koja se pogledaju:</p>
+<pre><span class="t-kw">let</span> people = [(<span class="t-num">"Iva"</span>, <span class="t-num">19</span>), (<span class="t-num">"Ana"</span>, <span class="t-num">25</span>), (<span class="t-num">"Mina"</span>, <span class="t-num">31</span>)];
+
+<span class="t-com">// Uređeno je po godinama, ne po imenu.</span>
+assert_eq!(people.binary_search_by_key(&amp;<span class="t-num">25</span>, |&amp;(_, age)| age), <span class="t-ty">Ok</span>(<span class="t-num">1</span>));</pre>
+<p><code>binary_search_by</code> dobija funkciju koja za element kaže gde je <b>on</b> u odnosu na traženo: <code>Less</code> ako je pre, <code>Greater</code> ako je posle.</p>
+<pre><span class="t-kw">let</span> falling = [<span class="t-num">15</span>, <span class="t-num">11</span>, <span class="t-num">8</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> target = <span class="t-num">8</span>;
+
+<span class="t-com">// Obrnuto poređenje, jer niz opada.</span>
+assert_eq!(falling.binary_search_by(|x| target.cmp(x)), <span class="t-ty">Ok</span>(<span class="t-num">2</span>));</pre>
+<p>Tu se najlakše pogreši: redosled je <code>element.cmp(&amp;traženo)</code>, a ne obrnuto. Ako se zameni, pretraga nad rastućim nizom ide na pogrešnu stranu.</p>
+<p>Oblik sa ključem rešava <a href="../problems/leetcode_0033_search_rotated/index.html#redosled">Search in Rotated Sorted Array</a>. Niz tamo nije uređen po vrednosti, ali jeste po paru „da li je iza prekida, vrednost“:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>];
+<span class="t-kw">let</span> key = |x: <span class="t-ty">i32</span>| (x &lt; nums[<span class="t-num">0</span>], x);
+
+assert_eq!(nums.binary_search_by_key(&amp;key(<span class="t-num">1</span>), |&amp;x| key(x)), <span class="t-ty">Ok</span>(<span class="t-num">5</span>));
+assert!(nums.binary_search_by_key(&amp;key(<span class="t-num">3</span>), |&amp;x| key(x)).is_err());</pre></div></section>
+<section><h3>Kad ima više jednakih</h3><div><p>Dokumentacija kaže da tada može da bude vraćeno <b>bilo koje</b> od njih. Šta se dobije zavisi od dužine isečka i od verzije biblioteke, pa na to ne treba računati:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">9</span>];
+
+<span class="t-kw">let</span> i = nums.binary_search(&amp;<span class="t-num">4</span>).unwrap();
+assert!((<span class="t-num">1</span>..=<span class="t-num">3</span>).contains(&amp;i)); <span class="t-com">// jedno od tri, ne zna se koje</span></pre>
+<p>Za prvi ili poslednji se koristi <a href="partition-point.html">partition_point</a>. Zadatak <a href="../problems/leetcode_0034_first_last_position/index.html#sirenje">Find First and Last Position</a> pokazuje šta se desi kad se od nađenog mesta krene peške: ako je grupa duga, izgubi se sve što je polovljenje dobilo.</p></div></section>
+<section><h3>Kako radi iznutra</h3><div><p>Očekivalo bi se da metoda stane čim naiđe na traženi element. Današnja verzija to ne radi. Uvek napravi isti broj koraka, pa tek na kraju proveri jednakost. Razlog je brzina: krug bez dodatne provere i bez nepredvidivog grananja je jeftiniji. Zašto je tako, piše na stranici <a href="pretraga-bez-grananja.html">Pretraga bez grananja</a>.</p>
+<p>Broj poređenja zato zavisi samo od dužine:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">Cell</span>;
+
+<span class="t-kw">let</span> nums: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">1000</span>).collect();
+<span class="t-kw">let</span> count = <span class="t-ty">Cell</span>::new(<span class="t-num">0</span>);
+
+<span class="t-kw">let</span> found = nums.binary_search_by(|x| {
+    count.set(count.get() + <span class="t-num">1</span>);
+    x.cmp(&amp;<span class="t-num">500</span>)
+});
+
+assert_eq!(found, <span class="t-ty">Ok</span>(<span class="t-num">500</span>));
+assert!(count.get() &lt;= <span class="t-num">11</span>); <span class="t-com">// za hiljadu elemenata</span></pre>
+<p>To je unutrašnja stvar biblioteke i sme da se promeni. Obećana je samo složenost, O(log n).</p></div></section>
+<section><h3>binary_search ili partition_point</h3><div><ul><li><b>Pitanje je „gde je ovaj element“</b> ili „da li postoji“: <code>binary_search</code>.</li><li><b>Pitanje je „gde je granica“</b>, „koliko ih je manje“, „koji je prvi od jednakih“: <code>partition_point</code>.</li><li><b>Treba samo da ili ne, i to često, a redosled nije važan:</b> <code>HashSet</code> odgovara u prosečno O(1).</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Argument je referenca.</b> Piše se <code>binary_search(&amp;8)</code>, a ne <code>binary_search(8)</code>.</li><li><b>Decimalni brojevi.</b> <code>f64</code> nema potpun redosled, pa <code>binary_search</code> nad njima ne može da se prevede. Koristi se <code>binary_search_by(|x| x.total_cmp(&amp;target))</code>.</li><li><b>Mesto u isečku.</b> Ako se pretražuje <code>&amp;nums[5..]</code>, rezultat se broji od početka isečka, pa mu treba dodati 5.</li><li><b>Sortiranje zbog jedne pretrage.</b> Sortiranje je O(n log n), a <code>contains</code> samo O(n). Isplati se tek kad je pretraga mnogo.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0033_search_rotated/index.html">33. Search in Rotated Sorted Array</a>: Nađi mesto broja u rastućem nizu čiji je početak prebačen na kraj.</li><li><a href="../problems/leetcode_0034_first_last_position/index.html">34. Find First and Last Position of Element in Sorted Array</a>: Nađi prvo i poslednje mesto broja u sortiranom nizu sa ponavljanjima.</li><li><a href="../problems/leetcode_0074_search_2d_matrix/index.html">74. Search a 2D Matrix</a>: Da li je broj u tabeli čiji redovi, nalepljeni jedan na drugi, čine uređen niz?</li><li><a href="../problems/leetcode_0081_search_rotated_2/index.html">81. Search in Rotated Sorted Array II</a>: Da li broj postoji u uređenom, pa zarotiranom nizu u kom brojevi smeju da se ponavljaju</li><li><a href="../problems/leetcode_0163_missing_ranges/index.html">163. Missing Ranges</a>: Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.</li><li><a href="../problems/leetcode_0167_two_sum_sorted/index.html">167. Two Sum II - Input Array Is Sorted</a>: U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.</li><li><a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html">240. Search a 2D Matrix II</a>: Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="pretraga-bez-grananja.html">Branchless search</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="rotiran-niz.html">Rotated array</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":7,"of":117,"prev":{"name":"BinaryHeap","href":"binaryheap.html"},"next":{"name":"Bit shifts","href":"pomeranje-bitova.html"}}]);</script>
+</body>
+</html>

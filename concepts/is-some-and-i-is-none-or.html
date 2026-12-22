@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>is_some_and and is_none_or</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">is_some_and and is_none_or</h1><p>Uslov nad vrednošću u Option, bez vađenja: „postoji i važi“ ili „ne postoji ili važi“.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.is_some_and" target="_blank" rel="noopener">Option::is_some_and ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.is_none_or" target="_blank" rel="noopener">Option::is_none_or ↗</a><a href="https://doc.rust-lang.org/std/primitive.usize.html#method.checked_sub" target="_blank" rel="noopener">usize::checked_sub ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Često nije dovoljno znati da li <code>Option</code> ima vrednost, nego i da li ta vrednost ispunjava uslov. Dve metode to pitaju odjednom. Razlikuju se samo u odgovoru kad vrednosti <b>nema</b>:</p>
+<div class="scroll"><table><thead><tr><th>Vrednost</th><th><code>is_some_and(uslov)</code></th><th><code>is_none_or(uslov)</code></th></tr></thead><tbody><tr><td><code>Some(x)</code>, uslov važi</td><td><code>true</code></td><td><code>true</code></td></tr><tr><td><code>Some(x)</code>, uslov ne važi</td><td><code>false</code></td><td><code>false</code></td></tr><tr><td><code>None</code></td><td><code>false</code></td><td><code>true</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> age: <span class="t-ty">Option</span>&lt;<span class="t-ty">u32</span>&gt; = <span class="t-ty">Some</span>(<span class="t-num">20</span>);
+assert!(age.is_some_and(|a| a &gt;= <span class="t-num">18</span>));
+assert!(!<span class="t-ty">None</span>.is_some_and(|a: <span class="t-ty">u32</span>| a &gt;= <span class="t-num">18</span>)); <span class="t-com">// nepoznato nije punoletno</span>
+
+assert!(age.is_none_or(|a| a &lt; <span class="t-num">100</span>));
+assert!(<span class="t-ty">None</span>.is_none_or(|a: <span class="t-ty">u32</span>| a &lt; <span class="t-num">100</span>)); <span class="t-com">// nema vrednosti, nema ni prigovora</span></pre>
+<p>Imena se čitaju kao rečenica: „ima je <b>i</b> važi“, „nema je <b>ili</b> važi“.</p></div></section>
+<section><h3>Najbolji do sada</h3><div><p>Najčešća upotreba <code>is_none_or</code> je traženje najmanjeg ili najvećeg. Prvi kandidat je uvek najbolji, jer nema sa čim da se poredi. Svaki sledeći mora da bude bolji od zapamćenog:</p>
+<pre><span class="t-kw">let</span> parts = [<span class="t-num">"abcd"</span>, <span class="t-num">"ab"</span>, <span class="t-num">"xy"</span>, <span class="t-num">"abc"</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> best: <span class="t-ty">Option</span>&lt;&amp;<span class="t-ty">str</span>&gt; = <span class="t-ty">None</span>;
+<span class="t-kw">for</span> part <span class="t-kw">in</span> parts {
+    <span class="t-kw">if</span> best.is_none_or(|b| part.len() &lt; b.len()) {
+        best = <span class="t-ty">Some</span>(part);
+    }
+}
+assert_eq!(best, <span class="t-ty">Some</span>(<span class="t-num">"ab"</span>)); <span class="t-com">// strogo manje, pa ostaje prvi od jednakih</span></pre>
+<p>Bez <code>Option</code> se najbolja dužina obično postavi na ogroman broj, na primer <code>usize::MAX</code>. I to radi, ali se na kraju mora posebno proveriti da li je takva vrednost ostala. Ovde je „ništa nije nađeno“ deo tipa, i kompajler ne dozvoljava da se zaboravi.</p></div></section>
+<section><h3>Umesto čega stoji</h3><div><pre><span class="t-kw">let</span> last: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Some</span>(<span class="t-num">7</span>);
+<span class="t-kw">let</span> x = <span class="t-num">5</span>;
+
+<span class="t-com">// Isti uslov, četiri zapisa.</span>
+assert!(last.is_some_and(|t| t &gt; x));
+assert!(last.map_or(<span class="t-kw">false</span>, |t| t &gt; x));
+assert!(matches!(last, <span class="t-ty">Some</span>(t) <span class="t-kw">if</span> t &gt; x));
+assert!(<span class="t-kw">match</span> last {
+    <span class="t-ty">Some</span>(t) =&gt; t &gt; x,
+    <span class="t-ty">None</span> =&gt; <span class="t-kw">false</span>,
+});</pre>
+<p><code>map_or(true, …)</code> je stariji zapis za <code>is_none_or</code>. Nova imena su jasnija, jer se ne mora pamtiti šta znači <code>true</code> na prvom mestu.</p></div></section>
+<section><h3>Uz račun koji može da ne uspe</h3><div><p>Posebno je korisna uz <code>checked_sub</code>, koji za oduzimanje ispod nule vraća <code>None</code> umesto da prekine program:</p>
+<pre><span class="t-kw">let</span> starts = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>];
+
+<span class="t-com">/// Da li je broj najviše pet iza početka svog odeljka?</span>
+<span class="t-kw">fn</span> near_start(starts: &amp;[<span class="t-ty">i32</span>], x: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> after = starts.partition_point(|&amp;s| s &lt;= x);
+    after.checked_sub(<span class="t-num">1</span>).is_some_and(|i| x - starts[i] &lt;= <span class="t-num">5</span>)
+}
+
+assert!(near_start(&amp;starts, <span class="t-num">23</span>)); <span class="t-com">// odeljak počinje sa 20</span>
+assert!(!near_start(&amp;starts, <span class="t-num">28</span>));
+assert!(!near_start(&amp;starts, <span class="t-num">4</span>)); <span class="t-com">// pre svih odeljaka</span></pre>
+<div class="strip"><div class="step"><span>x = 23</span><div class="cells"><span class="c "><b>10</b></span><span class="c found"><b>20</b><small>after-1</small></span><span class="c active"><b>30</b><small>after</small></span></div></div><div class="step"><span>x = 4 </span><div class="cells"><span class="c active"><b>10</b><small>after</small></span><span class="c "><b>20</b></span><span class="c "><b>30</b></span></div></div></div>
+<p>Za x = 4 <a href="partition-point.html">granica</a> je nula, pa odeljka pre nje nema. <code>checked_sub</code> to pretvori u <code>None</code>, a <code>is_some_and</code> u <code>false</code>. Isti obrazac je srce zadatka <a href="../problems/leetcode_0074_search_2d_matrix/index.html#red_pa_kolona">Search a 2D Matrix</a>: prvo se nađe red, pa se pita da li broj postoji u njemu.</p></div></section>
+<section><h3>Kad vrednost posle treba</h3><div><p>Obe metode vraćaju samo <code>bool</code>. Ako se vrednost koristi i posle uslova, bolji su <a href="if-let.html">if let</a> ili <a href="let-else.html">let else</a>, jer je odmah i izdvoje.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Obe uzimaju <code>Option</code> u vlasništvo.</b> Za male tipove koji se kopiraju to nije bitno. Za <code>Option&lt;String&gt;</code> prvo pozovi <code>as_ref</code>, inače se vrednost potroši:</li></ul>
+<pre><span class="t-kw">let</span> name = <span class="t-ty">Some</span>(<span class="t-ty">String</span>::from(<span class="t-num">"Ana"</span>));
+assert!(name.as_ref().is_some_and(|n| n.starts_with(<span class="t-num">'A'</span>)));
+assert_eq!(name.as_deref(), <span class="t-ty">Some</span>(<span class="t-num">"Ana"</span>)); <span class="t-com">// i dalje je tu</span></pre>
+<ul><li><b>Verzija Rusta.</b> <code>is_some_and</code> postoji od verzije 1.70, a <code>is_none_or</code> od 1.82.</li></ul>
+<p>U zadatku <a href="../problems/leetcode_0076_minimum_window/index.html#prozor">Minimum Window Substring</a> se tako pamti najkraći do sada nađen deo.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0074_search_2d_matrix/index.html">74. Search a 2D Matrix</a>: Da li je broj u tabeli čiji redovi, nalepljeni jedan na drugi, čine uređen niz?</li><li><a href="../problems/leetcode_0076_minimum_window/index.html">76. Minimum Window Substring</a>: Nađi najkraći deo teksta koji sadrži sva slova drugog teksta, sa ponavljanjima.</li><li><a href="../problems/leetcode_0082_remove_duplicates_list_2/index.html">82. Remove Duplicates from Sorted List II</a>: Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.</li><li><a href="../problems/leetcode_0083_remove_duplicates_list/index.html">83. Remove Duplicates from Sorted List</a>: U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0098_validate_bst/index.html">98. Validate Binary Search Tree</a>: Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0143_reorder_list/index.html">143. Reorder List</a>: Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.</li><li><a href="../problems/leetcode_0147_insertion_sort_list/index.html">147. Insertion Sort List</a>: Uredi povezanu listu rastuće, sortiranjem umetanjem.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li><li><a href="../problems/leetcode_0240_search_a_2d_matrix_2/index.html">240. Search a 2D Matrix II</a>: Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="checked-add-signed.html">checked_add_signed</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="matches.html">matches!</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="operator-upitnik.html">? operator</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="take-if.html">take_if</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":46,"of":117,"prev":{"name":"is_ascii_alphanumeric","href":"is-ascii-alphanumeric.html"},"next":{"name":"join and concat","href":"join-i-concat.html"}}]);</script>
+</body>
+</html>

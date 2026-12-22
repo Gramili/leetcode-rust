@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "sort_nodes": 177.1, "recursive": 48.1, "node_by_node": 61.4, "swap_tails": 46.3},
+    {"n": 30, "sort_nodes": 399.2, "recursive": 190.3, "node_by_node": 186.8, "swap_tails": 186.8},
+    {"n": 100, "sort_nodes": 1164.1, "recursive": 915.8, "node_by_node": 673.5, "swap_tails": 617.3},
+    {"n": 300, "sort_nodes": 3232.0, "recursive": 3210.6, "node_by_node": 2319.1, "swap_tails": 2007.3},
+    {"n": 1000, "sort_nodes": 12524.1, "recursive": 11240.4, "node_by_node": 8237.4, "swap_tails": 6162.4},
+    {"n": 3000, "sort_nodes": 48105.8, "recursive": 42894.0, "node_by_node": 33614.2, "swap_tails": 24850.1},
+    {"n": 10000, "sort_nodes": 271757.9, "recursive": 167474.2, "node_by_node": 132158.7, "swap_tails": 94892.6}
+  ],
+  "blocks": [
+    {"n": 10, "sort_nodes": 151.9, "recursive": 36.3, "node_by_node": 44.8, "swap_tails": 25.7},
+    {"n": 30, "sort_nodes": 377.2, "recursive": 138.9, "node_by_node": 138.0, "swap_tails": 64.8},
+    {"n": 100, "sort_nodes": 1143.8, "recursive": 723.6, "node_by_node": 644.8, "swap_tails": 382.6},
+    {"n": 300, "sort_nodes": 3322.0, "recursive": 2773.0, "node_by_node": 2410.7, "swap_tails": 1651.0},
+    {"n": 1000, "sort_nodes": 13064.1, "recursive": 10109.3, "node_by_node": 8213.0, "swap_tails": 5635.1},
+    {"n": 3000, "sort_nodes": 50643.3, "recursive": 37113.2, "node_by_node": 33895.5, "swap_tails": 25618.8},
+    {"n": 10000, "sort_nodes": 260766.9, "recursive": 137925.2, "node_by_node": 127422.4, "swap_tails": 99685.3}
+  ]
+}

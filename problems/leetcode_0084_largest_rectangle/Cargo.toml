@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0084_largest_rectangle"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

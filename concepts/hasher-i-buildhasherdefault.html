@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasher and BuildHasherDefault</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Hasher and BuildHasherDefault</h1><p>Sopstvena heš funkcija za HashMap i HashSet. Brža od podrazumevane za kratke ključeve, ali bez zaštite od napada.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/hash/trait.Hasher.html" target="_blank" rel="noopener">std::hash::Hasher ↗</a><a href="https://doc.rust-lang.org/std/hash/struct.BuildHasherDefault.html" target="_blank" rel="noopener">std::hash::BuildHasherDefault ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.with_hasher" target="_blank" rel="noopener">HashSet::with_hasher ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p><a href="hashmap.html">HashMap</a> i <a href="hashset.html">HashSet</a> svaki ključ pretvaraju u broj, heš, i po njemu biraju mesto u tabeli. Podrazumevana funkcija je SipHash sa slučajnim ključem. Izabrana je zbog bezbednosti: ko šalje podatke spolja ne može da pogodi ključeve koji padaju na isto mesto i tako uspori program.</p>
+<p>Ta zaštita ima cenu. Za kratak ključ, kao broj ili reč od pet slova, heširanje traje duže od svega ostalog. Kad podaci ne dolaze od napadača, nego ih program sam pravi, može se uzeti jednostavnija funkcija.</p></div></section>
+<section><h3>Kako se zadaje</h3><div><p>Heš funkcija je tip koji ostvaruje <code>Hasher</code>: prima delove ključa kroz <code>write…</code> metode, a <code>finish</code> vraća rezultat. Tabela pravi novi <code>Hasher</code> za svaki ključ, i za to joj treba „graditelj“. <code>BuildHasherDefault&lt;H&gt;</code> je gotov graditelj koji samo pozove <code>H::default()</code>.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+<span class="t-kw">use</span> std::hash::{<span class="t-ty">BuildHasherDefault</span>, <span class="t-ty">Hasher</span>};
+
+<span class="t-com">/// Za ključeve koji su samo u64: množenje neparnim brojem.</span>
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Mix</span>(<span class="t-ty">u64</span>);
+
+<span class="t-kw">impl</span> <span class="t-ty">Hasher</span> <span class="t-kw">for</span> <span class="t-ty">Mix</span> {
+    <span class="t-kw">fn</span> finish(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">u64</span> {
+        <span class="t-kw">self</span>.<span class="t-num">0</span>
+    }
+    <span class="t-kw">fn</span> write(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, _: &amp;[<span class="t-ty">u8</span>]) {
+        unreachable!(<span class="t-num">"ključevi su samo u64"</span>)
+    }
+    <span class="t-kw">fn</span> write_u64(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, x: <span class="t-ty">u64</span>) {
+        <span class="t-kw">let</span> h = x.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        <span class="t-kw">self</span>.<span class="t-num">0</span> = h ^ (h &gt;&gt; <span class="t-num">29</span>); <span class="t-com">// gornji bitovi siđu u indeks tabele</span>
+    }
+}
+
+type <span class="t-ty">Set</span> = <span class="t-ty">HashSet</span>&lt;<span class="t-ty">u64</span>, <span class="t-ty">BuildHasherDefault</span>&lt;<span class="t-ty">Mix</span>&gt;&gt;;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">Set</span>::default();
+assert!(seen.insert(<span class="t-num">42</span>));
+assert!(!seen.insert(<span class="t-num">42</span>));
+assert!(seen.contains(&amp;<span class="t-num">42</span>));
+assert_eq!(seen.len(), <span class="t-num">1</span>);</pre>
+<p>Tip <code>Set</code> se pravi sa <code>Set::default()</code>, a ne sa <code>HashSet::new()</code>: <code>new</code> postoji samo za podrazumevani heš.</p></div></section>
+<section><h3>Zašto <code>h ^ (h &gt;&gt; 29)</code></h3><div><p>Tabela bira mesto po <b>donjim</b> bitovima heša. Množenje meša bitove samo naviše: donjih k bitova proizvoda zavisi samo od donjih k bitova ključa. Kad bi se uzeo goli proizvod, ključevi koji se razlikuju samo u gornjim bitovima (na primer reči koje se razlikuju u poslednjem slovu, ako je ono gore) padali bi na isto mesto. Pomeranje udesno spusti izmešane gornje bitove dole. Vidi <a href="pomeranje-bitova.html">Pomeranje bitova</a>.</p></div></section>
+<section><h3>Kada se isplati</h3><div><p>U zadatku <a href="../problems/leetcode_0127_word_ladder/index.html#dvosmerna">Word Ladder</a> je reč spakovana u jedan <code>u64</code>, pet bitova po slovu, pa se svaki kandidat hešira jednim množenjem. Ostala rešenja istog zadatka heširaju niz slova SipHash-om.</p>
+<p>Najčistije poređenje je u zadatku <a href="../problems/leetcode_0217_contains_duplicate/index.html#mnozenje">Contains Duplicate</a>: isti skup i ista petlja, jednom sa podrazumevanim hešom, jednom sa množenjem i tabelom napravljenom unapred. Na nizu bez duplikata prvi gubi i od sortiranja, a drugi je za hiljadu brojeva i više brži i od njega. Brojke su u <a href="../problems/leetcode_0217_contains_duplicate/index.html#poredjenje">poređenju</a>.</p></div></section>
+<section><h3>Kada ne</h3><div><ul><li><b>Ključevi dolaze spolja</b>: zahtevi preko mreže, fajlovi korisnika. Tada je slaba heš funkcija otvorena vrata za napad koji tabelu pretvori u spisak.</li><li><b>Ključ nije broj.</b> Za nizove i strukture treba pravilno obraditi svaki <code>write</code>, a to je posao za proverene pakete (na primer <code>rustc-hash</code> ili <code>ahash</code>, nisu mereni ovde), ne za ručno pisanje.</li><li><b>Tabela nije usko grlo.</b> Bez merenja je ovo samo dodatni kod.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><code>write</code> mora nešto da radi ako ključ može da bude bilo šta drugo osim <code>u64</code>. Ovde <code>unreachable!</code> odmah kaže ako se to desi, umesto da svi ključevi tiho dobiju isti heš.</li><li>Isti ključ mora uvek dati isti heš. Zato <code>Mix</code> ne sme da ima slučajno početno stanje između dva poziva <code>default()</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0217_contains_duplicate/index.html">217. Contains Duplicate</a>: Da li se neka vrednost u nizu javlja bar dva puta.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0220_contains_duplicate_3/index.html">220. Contains Duplicate III</a>: Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dvosmerna-pretraga-u-sirinu.html">Bidirectional BFS</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="hes-tabela.html">Hash table</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":37,"of":117,"prev":{"name":"get_or_insert_with","href":"get-or-insert-with.html"},"next":{"name":"i32::MIN and i32::MAX","href":"min-max.html"}}]);</script>
+</body>
+</html>

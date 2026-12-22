@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinations</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Combinations</h1><p><b>Kombinacije.</b> Izbor u kom nije bitno kojim redom su elementi uzeti. Većina grešaka dolazi od toga što se isti izbor prebroji više puta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Kombinacija je izbor elemenata kod kog <b>redosled nije bitan</b>. Ako od 2, 3 i 5 izabereš 2 i 5, dobio si isto kao da si izabrao 5 i 2.</p>
+<p>Kad je redosled bitan, reč je o <b>nizu</b> ili o <b>permutaciji</b>. Razlika je jednostavna, ali od nje zavisi i broj rezultata i način na koji se oni prave.</p>
+<div class="strip"><div class="step"><span>kombinacija  </span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>5</b></span></div></div><div class="step"><span>ista         </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>druga        </span><div class="cells"><span class="c active"><b>3</b></span><span class="c active"><b>5</b></span></div></div></div>
+<p>U zadacima se to obično prepozna po jednoj rečenici: „redosled u rezultatu nije bitan“ i „rezultat ne sme da sadrži ponovljene kombinacije“.</p></div></section>
+<section><h3>Četiri vrste izbora</h3><div><p>Pre pisanja koda treba odgovoriti na dva pitanja: da li je redosled bitan, i da li isti element sme da se uzme više puta. Za izbor <code>k</code> od <code>n</code> elemenata:</p>
+<ul><li><b>redosled bitan, ponavljanje dozvoljeno</b>: <code>n</code> na stepen <code>k</code>. Tako nastaju šifre i registarski brojevi.</li><li><b>redosled bitan, bez ponavljanja</b>: <code>n · (n−1) · …</code>, ukupno <code>k</code> činilaca.</li><li><b>redosled nije bitan, bez ponavljanja</b>: prethodni broj podeljen sa <code>k!</code>. To se čita „n nad k“.</li><li><b>redosled nije bitan, ponavljanje dozvoljeno</b>: isto što i „n + k − 1 nad k“.</li></ul>
+<pre><span class="t-com">/// Broj kombinacija k od n elemenata, bez ponavljanja.</span>
+<span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-com">// Posle svakog koraka je rezultat ceo broj: to je „n−k+i nad i“.</span>
+    (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |acc, i| acc * (n - k + i) / i)
+}
+
+assert_eq!(choose(<span class="t-num">5</span>, <span class="t-num">2</span>), <span class="t-num">10</span>);
+assert_eq!(<span class="t-num">5</span> * <span class="t-num">4</span> / <span class="t-num">2</span>, <span class="t-num">10</span>); <span class="t-com">// isto: parovi sa redosledom, podeljeni sa 2!</span>
+assert_eq!(choose(<span class="t-num">5</span> + <span class="t-num">2</span> - <span class="t-num">1</span>, <span class="t-num">2</span>), <span class="t-num">15</span>); <span class="t-com">// isti element sme i dvaput</span>
+assert_eq!(5_u64.pow(<span class="t-num">2</span>), <span class="t-num">25</span>); <span class="t-com">// bitan je i redosled</span></pre></div></section>
+<section><h3>Glavno pravilo: biraj samo unapred</h3><div><p>Kako napraviti sve kombinacije, a nijednu dvaput? Dogovori se o jednom obliku u kom se kombinacija piše, na primer redom kojim elementi stoje u nizu. Svaki izbor tada ima samo jedan ispravan zapis.</p>
+<p>U kodu to znači: posle elementa na mestu <code>i</code> bira se samo između onih desno od njega.</p>
+<pre><span class="t-com">/// Sve kombinacije od tačno k elemenata.</span>
+<span class="t-kw">fn</span> combinations(items: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">fn</span> extend(
+        rest: &amp;[<span class="t-ty">i32</span>],
+        k: <span class="t-ty">usize</span>,
+        chosen: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+        found: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;,
+    ) {
+        <span class="t-kw">if</span> k == <span class="t-num">0</span> {
+            found.push(chosen.clone());
+            <span class="t-kw">return</span>;
+        }
+        <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> rest.iter().enumerate() {
+            chosen.push(x);
+            <span class="t-com">// Samo desno od izabranog, zato nema ni ponavljanja.</span>
+            extend(&amp;rest[i + <span class="t-num">1</span>..], k - <span class="t-num">1</span>, chosen, found);
+            chosen.pop();
+        }
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+    extend(items, k, &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>::new(), &amp;<span class="t-kw">mut</span> found);
+    found
+}
+
+assert_eq!(
+    combinations(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>], <span class="t-num">2</span>),
+    [[<span class="t-num">1</span>, <span class="t-num">2</span>], [<span class="t-num">1</span>, <span class="t-num">3</span>], [<span class="t-num">1</span>, <span class="t-num">4</span>], [<span class="t-num">2</span>, <span class="t-num">3</span>], [<span class="t-num">2</span>, <span class="t-num">4</span>], [<span class="t-num">3</span>, <span class="t-num">4</span>]]
+);</pre>
+<p>Na delu je u zadatku <a href="../problems/leetcode_0077_combinations/index.html#vracanje">Combinations</a>, gde petlja uz to ranije staje kad nema dovoljno brojeva. Ovo je <a href="vracanje-unazad.html">vraćanje unazad</a>, a granica <code>i + 1</code> je sve što kombinacije razlikuje od nizova.</p></div></section>
+<section><h3>Jedan znak menja zadatak</h3><div><p>Početak sledećeg izbora određuje šta se tačno nabraja:</p>
+<ul><li><code>&amp;rest[i + 1..]</code>: svaki element najviše jednom. Primer je <a href="../problems/leetcode_0040_combination_sum_2/index.html#vracanje">Combination Sum II</a>.</li><li><code>&amp;rest[i..]</code>: isti element sme više puta. Primer je <a href="../problems/leetcode_0039_combination_sum/index.html#vracanje">Combination Sum</a>.</li><li>ceo niz, od početka: redosled postaje bitan i nastaju svi nizovi. To radi <a href="../problems/leetcode_0039_combination_sum/index.html#gruba_sila">gruba sila</a>, pa mora naknadno da spaja iste.</li></ul>
+<p>Ako program vraća previše rezultata, ovo je prvo mesto koje treba pogledati.</p></div></section>
+<section><h3>Podskupovi kao binarni brojevi</h3><div><p>Kad se svaki element uzima najviše jednom, izbor je isto što i podskup. Za svaki element postoji jedno da ili ne, pa je podskup isto što i binarni broj:</p>
+<pre><span class="t-kw">let</span> items = [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> subsets = <span class="t-ty">Vec</span>::new();
+
+<span class="t-kw">for</span> mask <span class="t-kw">in</span> <span class="t-num">0</span>..1_u32 &lt;&lt; items.len() {
+    <span class="t-com">// Bit i kaže da li je uzet element na mestu i.</span>
+    <span class="t-kw">let</span> subset: <span class="t-ty">String</span> = (<span class="t-num">0</span>..items.len())
+        .filter(|i| (mask &gt;&gt; i) &amp; <span class="t-num">1</span> == <span class="t-num">1</span>)
+        .map(|i| items[i])
+        .collect();
+    subsets.push(subset);
+}
+assert_eq!(subsets, [<span class="t-num">""</span>, <span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"ab"</span>, <span class="t-num">"c"</span>, <span class="t-num">"ac"</span>, <span class="t-num">"bc"</span>, <span class="t-num">"abc"</span>]);</pre>
+<p>Ovo je najkraći način da se nabroje svi podskupovi, ali ne ume da preskoči deo posla. Zato je upotrebljiv do dvadesetak elemenata. Na delu se vidi u <a href="../problems/leetcode_0040_combination_sum_2/index.html#gruba_sila">gruboj sili zadatka 40</a>.</p></div></section>
+<section><h3>Kad u ulazu ima jednakih vrednosti</h3><div><p>Biranje unapred sprečava da se <b>ista mesta</b> iskoriste dvaput. Ne sprečava da se ista <b>vrednost</b> uzme sa dva različita mesta:</p>
+<div class="strip"><div class="step"><span>niz        </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>jedan izbor</span><div class="cells"><span class="c found"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c found"><b>7</b></span><span class="word">→</span><span class="c "><b>2</b><small>1+7</small></span></div></div><div class="step"><span>drugi izbor</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c found"><b>1</b></span><span class="c found"><b>7</b></span><span class="word">→</span><span class="c "><b>2</b><small>1+7</small></span></div></div></div>
+<p>Postoje tri rešenja:</p>
+<ol><li>skup koji odbacuje ponovljeno, uz sortiranje svake kombinacije;</li><li>uslov koji jednaku vrednost na istom mestu preskače, opisan na stranici <a href="preskakanje-duplikata.html">Preskakanje duplikata</a>;</li><li>grupisanje: umesto „koji primerak“ pita se „koliko primeraka“.</li></ol>
+<p>Prvo je najjednostavnije, ali se ponovljeno ipak pravi. Druga dva ga nikad ne naprave.</p></div></section>
+<section><h3>Koliko ih ima</h3><div><p>Broj kombinacija brzo raste, i to treba proveriti pre pisanja koda. Od 30 elemenata se 15 može izabrati na više od 155 miliona načina, a svih podskupova od 30 elemenata je preko milijarde.</p>
+<pre><span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |acc, i| acc * (n - k + i) / i)
+}
+assert_eq!(choose(<span class="t-num">30</span>, <span class="t-num">15</span>), <span class="t-num">155_117_520</span>);
+assert_eq!((<span class="t-num">0</span>..=<span class="t-num">30</span>).map(|k| choose(<span class="t-num">30</span>, k)).sum::&lt;<span class="t-ty">u64</span>&gt;(), <span class="t-num">1</span> &lt;&lt; <span class="t-num">30</span>);</pre>
+<p>Kad se traže sve kombinacije, ispod tog broja se ne može. Može se, međutim, izbeći sve ono što u rezultat ne ulazi, a o tome govori <a href="odsecanje.html">odsecanje</a>.</p>
+<p>Kad se traži samo <b>koliko</b> ih ima, nabrajanje je pogrešan put. Tada pomaže formula ili tabela, kao kod <a href="problem-ranca.html">problema ranca</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Poređenje bez sortiranja.</b> <code>[2, 5]</code> i <code>[5, 2]</code> su za Rust različiti vektori. Pre stavljanja u skup ili poređenja u testu treba ih sortirati.</li><li><b>Brisanje duplikata iz ulaza.</b> Ako je dozvoljeno potrošiti obe jedinice, one moraju da ostanu u nizu.</li><li><b>Prazna kombinacija.</b> Postoji tačno jedan način da se ne izabere ništa. Zato se rekurzija završava sa jednim praznim rezultatom, a ne bez ijednog.</li><li><b>Prekoračenje pri računanju.</b> Faktorijeli brzo izađu iz opsega: <code>21!</code> ne staje u <code>u64</code>. Zato <code>choose</code> množi i deli naizmenično.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0062_unique_paths/index.html">62. Unique Paths</a>: Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0093_restore_ip_addresses/index.html">93. Restore IP Addresses</a>: Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="katalanovi-brojevi.html">Catalan numbers</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="problem-ranca.html">Knapsack</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a><a class="tag" href="podskupovi.html">Subsets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":12,"of":50,"prev":{"name":"Chunked reading","href":"citanje-u-delovima.html"},"next":{"name":"Databases","href":"baze-podataka.html"}}]);</script>
+</body>
+</html>

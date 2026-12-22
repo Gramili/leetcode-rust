@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knuth-Morris-Pratt</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Knuth-Morris-Pratt</h1><p><b>Knut-Moris-Pratov algoritam.</b> Traži reč u tekstu bez vraćanja unazad, jer unapred zna kako se reč preklapa sama sa sobom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Nalazi reč dužine m u tekstu dužine n za O(m + n), i u najgorem slučaju. <a href="gruba-sila.html">Gruba sila</a> za isto može da potroši m · n koraka. Skraćeno se zove <b>KMP</b>.</p>
+<p>Njegova pomoćna tabela je korisna i sama za sebe. Odgovara na pitanja o ponavljanju u tekstu: koliki mu je period, da li je sastavljen od istih delova, koliko se početak poklapa sa krajem.</p></div></section>
+<section><h3>Šta se zna posle neuspeha</h3><div><p>Reč <code>aabaaf</code> je postavljena ispod teksta. Pet slova se poklopilo, šesto nije:</p>
+<div class="strip"><div class="step"><span>tekst</span><div class="cells"><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c compare"><b>b</b></span><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>f</b></span></div></div><div class="step"><span>reč</span><div class="cells"><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c compare"><b>f</b></span></div></div></div>
+<p>Pročitanih pet slova nije nepoznat tekst. To je <code>aabaa</code>, početak same reči. Zato se bez gledanja u tekst zna gde reč sme da se pomeri: tamo gde se njen početak poklapa sa krajem pročitanog.</p>
+<div class="strip"><div class="step"><span>tekst</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c active"><b>b</b></span><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>f</b></span></div></div><div class="step"><span>reč</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>a</b></span><span class="c found"><b>a</b></span><span class="c active"><b>b</b></span><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>f</b></span></div></div></div>
+<p>Dva slova su već potvrđena, i nastavlja se od istog mesta u tekstu.</p></div></section>
+<section><h3>Granica</h3><div><p><b>Granica</b> teksta je deo koji je istovremeno i njegov početak i njegov kraj, a nije ceo tekst. Tekst <code>aabaa</code> ima dve: <code>aa</code> i <code>a</code>. Tabela za svaki početak reči čuva dužinu <b>najduže</b>:</p>
+<div class="strip"><div class="step"><span>reč</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c "><b>a</b></span><span class="c "><b>a</b></span><span class="c "><b>f</b></span></div></div><div class="step"><span>border</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Najduža granica znači najmanje pomeranje. Ako bi se uzela kraća, reč bi se pomerila dalje i mogla bi da preskoči pogodak.</p></div></section>
+<section><h3>Pravljenje tabele</h3><div><p>Ako je poznata najduža granica dela pre slova <code>i</code>, dužine <code>len</code>, za deo sa tim slovom postoje dve mogućnosti:</p>
+<ul><li>sledeće slovo produžava granicu, pa je nova dužina <code>len + 1</code>;</li><li>ne produžava je, pa se proba sledeća kraća granica.</li></ul>
+<p>Sledeća kraća je <b>granica granice</b>, a ona je već upisana: <code>border[len - 1]</code>.</p>
+<pre><span class="t-com">/// border[i] je dužina najduže granice dela word[..=i].</span>
+<span class="t-kw">fn</span> borders(word: &amp;[<span class="t-ty">u8</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> border = vec![<span class="t-num">0</span>; word.len()];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> len = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">1</span>..word.len() {
+        <span class="t-kw">while</span> len &gt; <span class="t-num">0</span> &amp;&amp; word[i] != word[len] {
+            len = border[len - <span class="t-num">1</span>];
+        }
+        <span class="t-kw">if</span> word[i] == word[len] {
+            len += <span class="t-num">1</span>;
+        }
+        border[i] = len;
+    }
+    border
+}
+
+assert_eq!(borders(b<span class="t-num">"aabaaf"</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>]);
+assert_eq!(borders(b<span class="t-num">"ababab"</span>), [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(borders(b<span class="t-num">"abc"</span>), [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre></div></section>
+<section><h3>Pretraga</h3><div><p>Ista petlja, samo se reč poredi sa tekstom umesto sa sobom. Sva pojavljivanja, uključujući i preklopljena:</p>
+<pre><span class="t-kw">fn</span> find_all(text: &amp;<span class="t-ty">str</span>, word: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> word = word.as_bytes();
+    <span class="t-kw">let</span> border = borders(word);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> found = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> matched = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> (i, byte) <span class="t-kw">in</span> text.bytes().enumerate() {
+        <span class="t-kw">while</span> matched &gt; <span class="t-num">0</span> &amp;&amp; byte != word[matched] {
+            matched = border[matched - <span class="t-num">1</span>];
+        }
+        <span class="t-kw">if</span> byte == word[matched] {
+            matched += <span class="t-num">1</span>;
+        }
+        <span class="t-kw">if</span> matched == word.len() {
+            found.push(i + <span class="t-num">1</span> - matched);
+            <span class="t-com">// Kraj pogotka može da bude početak sledećeg.</span>
+            matched = border[matched - <span class="t-num">1</span>];
+        }
+    }
+    found
+}
+
+assert_eq!(find_all(<span class="t-num">"aabaabaaf"</span>, <span class="t-num">"aabaaf"</span>), [<span class="t-num">3</span>]);
+assert_eq!(find_all(<span class="t-num">"aaaa"</span>, <span class="t-num">"aa"</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(find_all(<span class="t-num">"abc"</span>, <span class="t-num">"x"</span>), []);</pre></div></section>
+<section><h3>Poklapanje na samom kraju</h3><div><p>Pretraga gleda kada <code>matched</code> dostigne dužinu reči. Nekad je korisnija njegova vrednost <b>posle poslednjeg slova</b>: to je najduži kraj teksta koji je početak reči. Tako se nalazi koliko se dva izvoda iz istog dnevnika preklapaju.</p>
+<p>U zadatku <a href="../problems/leetcode_0214_shortest_palindrome/index.html#kmp">Shortest Palindrome</a> je tekst isti kao reč, samo obrnut. Poklapanje na kraju je tada najduži početak koji je palindrom. Tu je objašnjen i poznatiji zapis sa spojenim tekstom, i zašto mu je potreban razdvajač.</p></div></section>
+<section><h3>Zašto je linearno</h3><div><p>Petlja <code>while</code> može za jedno slovo da napravi više koraka. Ali svaki od njih <b>smanjuje</b> <code>matched</code>, a on poraste najviše za jedan po slovu teksta. Ne može se potrošiti više nego što je skupljeno, pa svih smanjenja zajedno ima najviše n.</p>
+<p>Isti način računanja se koristi kod <a href="klizni-prozor.html">kliznog prozora</a>: ne gleda se koliko traje jedan krug, nego koliko svi zajedno.</p></div></section>
+<section><h3>Period teksta</h3><div><p>Ako tekst dužine n ima najdužu granicu dužine b, njegov najmanji period je n − b. Pomeren za toliko, poklapa se sam sa sobom:</p>
+<div class="strip"><div class="step"><span>ababab</span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span></div></div><div class="step"><span>pomeren za 2</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span></div></div></div>
+<p>Ako period deli dužinu, tekst je sastavljen od ponovljenih jednakih delova: <code>ababab</code> ima n = 6 i b = 4, pa je period 2 i tekst je <code>ab</code> tri puta.</p></div></section>
+<section><h3>Veza sa automatom</h3><div><p>Broj <code>matched</code> je stanje, a svako slovo teksta ga menja po unapred poznatom pravilu. To je <a href="konacni-automat.html">konačni automat</a> u kom se prelazi ne upisuju svi, nego se računaju pomoću tabele granica.</p></div></section>
+<section><h3>Kada ga ne koristiti</h3><div><ul><li><b>Za običnu pretragu</b> u programu služi <a href="str-find.html">str::find</a>. Takođe je linearan, ne traži tabelu i često preskače slova.</li><li><b>Na običnom tekstu</b> nema prednost nad jednostavnijim postupcima, jer se delimična poklapanja retko dešavaju. KMP uvek pročita svako slovo.</li></ul>
+<p>Prednost mu je kad tekst <b>stiže deo po deo</b>: nikad ne traži slovo koje je već prošlo.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Ceo deo nije svoja granica.</b> Zato petlja za tabelu kreće od 1, a <code>border[0]</code> je 0.</li><li><b>Uslov <code>matched &gt; 0</code> ide prvi</b>, jer bi inače <code>matched - 1</code> otišlo ispod nule.</li><li><b>Posle neuspeha se ostaje na istom slovu teksta.</b> Pomera se samo reč.</li></ul>
+<p>Korak po korak, sa pravljenjem tabele: <a href="../problems/leetcode_0028_first_occurrence/index.html#kmp">rešenje u zadatku 28</a>.</p>
+<p>Kad reč sadrži džokere, ovaj postupak ne važi. Tada pomaže <a href="shift-and.html">Shift-And</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0028_first_occurrence/index.html">28. Find the Index of the First Occurrence in a String</a>: Nađi gde se data reč prvi put pojavljuje u tekstu.</li><li><a href="../problems/leetcode_0214_shortest_palindrome/index.html">214. Shortest Palindrome</a>: Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="kotrljajuci-hes.html">Rolling hash</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":66,"of":145,"prev":{"name":"Knapsack","href":"problem-ranca.html"},"next":{"name":"Lagrangian relaxation","href":"kazna-umesto-ogranicenja.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling hash</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Rolling hash</h1><p><b>Kotrljajući heš.</b> Heš prozora koji se pri pomeranju popravi u stalnom broju koraka, umesto da se računa iznova.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Treba uporediti mnogo delova teksta iste dužine sa jednom reči, ili međusobno. Svako poređenje ide slovo po slovo i može da bude skupo. Ako se svaki deo zameni <b>jednim brojem</b>, poređenje postaje jedan korak.</p>
+<p>Običan heš ne pomaže, jer bi se za svaki deo računao od početka. Kotrljajući heš koristi to što se susedni delovi razlikuju samo u dva slova: jedno izađe, jedno uđe. Pretraga teksta na ovaj način zove se <b>Rabin-Karpov algoritam</b>.</p></div></section>
+<section><h3>Tekst kao broj</h3><div><p>Slova se gledaju kao cifre broja. Sa običnim ciframa i osnovom 10 prozor od tri cifre klizi preko <code>31415</code> ovako:</p>
+<div class="strip"><div class="step"><span>314</span><div class="cells"><span class="c active"><b>3</b></span><span class="c active"><b>1</b></span><span class="c active"><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>141</span><div class="cells"><span class="c dim"><b>3</b></span><span class="c active"><b>1</b></span><span class="c active"><b>4</b></span><span class="c active"><b>1</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>415</span><div class="cells"><span class="c dim"><b>3</b></span><span class="c dim"><b>1</b></span><span class="c active"><b>4</b></span><span class="c active"><b>1</b></span><span class="c active"><b>5</b></span></div></div></div>
+<p>Od 314 do 141 se stiže u dva koraka: oduzmi 3 · 100, pa pomnoži sa 10 i dodaj 1. Broj cifara u prozoru nije bitan, uvek su to ista dva koraka.</p></div></section>
+<section><h3>Zašto ostatak</h3><div><p>Za reč od sto slova broj bi bio ogroman. Zato se posle svakog koraka pamti samo ostatak pri deljenju nekim velikim brojem. Sabiranje i množenje se slažu sa ostatkom, pa račun i dalje važi.</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">BASE</span>: <span class="t-ty">u64</span> = <span class="t-num">31</span>;
+<span class="t-kw">const</span> <span class="t-ty">MOD</span>: <span class="t-ty">u64</span> = <span class="t-num">1_000_000_007</span>;
+
+<span class="t-kw">fn</span> add(hash: <span class="t-ty">u64</span>, byte: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">u64</span> {
+    (hash * <span class="t-ty">BASE</span> + <span class="t-ty">u64</span>::from(byte)) % <span class="t-ty">MOD</span>
+}
+
+<span class="t-com">/// Heš svakog dela dužine m. Pretpostavlja 1 &lt;= m &lt;= text.len().</span>
+<span class="t-kw">fn</span> hashes(text: &amp;[<span class="t-ty">u8</span>], m: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; {
+    <span class="t-kw">let</span> top = (<span class="t-num">1</span>..m).fold(<span class="t-num">1</span>, |power, _| power * <span class="t-ty">BASE</span> % <span class="t-ty">MOD</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> hash = text[..m].iter().fold(<span class="t-num">0</span>, |h, &amp;b| add(h, b));
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = vec![hash];
+    <span class="t-kw">for</span> (out, &amp;new) <span class="t-kw">in</span> text.iter().zip(&amp;text[m..]) {
+        <span class="t-com">// + MOD čuva razliku od odlaska ispod nule.</span>
+        <span class="t-kw">let</span> without = (hash + <span class="t-ty">MOD</span> - <span class="t-ty">u64</span>::from(*out) * top % <span class="t-ty">MOD</span>) % <span class="t-ty">MOD</span>;
+        hash = add(without, new);
+        all.push(hash);
+    }
+    all
+}
+
+<span class="t-kw">let</span> all = hashes(b<span class="t-num">"abcab"</span>, <span class="t-num">2</span>);
+assert_eq!(all.len(), <span class="t-num">4</span>);
+assert_eq!(all[<span class="t-num">0</span>], all[<span class="t-num">3</span>]);   <span class="t-com">// "ab" na početku i na kraju</span>
+assert_ne!(all[<span class="t-num">0</span>], all[<span class="t-num">1</span>]);   <span class="t-com">// "ab" i "bc"</span></pre>
+<p><code>top</code> je vrednost prvog mesta u prozoru, kao stotina u primeru iznad. Računa se jednom.</p></div></section>
+<section><h3>Isti heš ne znači isti tekst</h3><div><p>Mogućih tekstova ima više nego ostataka, pa neki moraju da dele isti. To se zove <b>sudar</b>:</p>
+<pre><span class="t-kw">let</span> hash = |word: &amp;<span class="t-ty">str</span>| {
+    word.bytes()
+        .fold(0_u64, |h, b| (h * <span class="t-num">31</span> + <span class="t-ty">u64</span>::from(b)) % <span class="t-num">1_000_000_007</span>)
+};
+assert_eq!(hash(<span class="t-num">"telosak"</span>), hash(<span class="t-num">"sanumis"</span>));</pre>
+<p>Zaključak je siguran samo u jednom smeru:</p>
+<div class="scroll"><table><thead><tr><th>Heševi</th><th>Tekstovi</th></tr></thead><tbody><tr><td>različiti</td><td>sigurno različiti</td></tr><tr><td>isti</td><td>verovatno isti, <b>mora da se proveri</b></td></tr></tbody></table></div>
+<p>Provera se radi samo kad se heševi poklope, pa retko košta. Bez nje bi rešenje bilo samo verovatno tačno.</p></div></section>
+<section><h3>Izbor osnove i modula</h3><div><ul><li><b>Osnova</b> treba da bude veća od broja različitih slova, da dve kratke reči ne bi dobile isti broj. Za mala engleska slova se često uzima 31.</li><li><b>Modul</b> treba da bude velik i prost, a da proizvod dva ostatka staje u tip. Sa modulom oko milijarde proizvod staje u <code>u64</code>.</li><li><b>Modul 2⁶⁴</b>, odnosno samo prelivanje, je najbrži, jer nema deljenja. Ali za njega postoje poznati tekstovi koji prave sudare za svaku osnovu.</li><li>Kad tekst šalje neko kome se ne veruje, osnova se bira <b>nasumično</b> pri pokretanju.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Priprema i pomeranja zajedno su O(m + n) u proseku. Ako bi se heš lažno poklapao na svakom mestu, svaki put bi se proveravalo m slova, pa je najgore O(m · n). Dodatna memorija je O(1), ako se heševi ne čuvaju.</p></div></section>
+<section><h3>Kada se isplati</h3><div><p>Za jednu reč postoje brža rešenja, što se vidi u <a href="../problems/leetcode_0028_first_occurrence/index.html#poredjenje">poređenju uz zadatak 28</a>. Prednost dolazi kad se <b>mnogo</b> delova poredi:</p>
+<ul><li>više reči iste dužine traži se jednim prolazom, sa skupom njihovih heševa;</li><li>najduži deo koji se ponavlja nalazi se <a href="binarna-pretraga.html">binarnom pretragom</a> dužine, gde se za svaku dužinu heševi svih delova stave u skup;</li><li>isti delovi se pronalaze u dva velika dokumenta.</li></ul></div></section>
+<section><h3>Kotrljanje preko reči</h3><div><p>Isti princip radi i kad elementi nisu slova. U zadatku <a href="../problems/leetcode_0030_concatenation_substring/index.html#otisci">Substring with Concatenation</a> prozor se pomera za celu reč, a heš prozora je <b>zbir</b> otisaka. Zbir ne zavisi od redosleda, što je tamo baš potrebno. Ovde bi to bila greška: <code>ab</code> i <code>ba</code> ne smeju da imaju isti heš, pa se svako mesto množi drugim stepenom osnove.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Oduzimanje bez znaka.</b> Razlika dva ostatka može da bude negativna. Zato se prvo doda modul.</li><li><b>Zaboravljen ostatak</b> posle množenja dovodi do prekoračenja tek na dužim tekstovima, pa mali primeri prođu.</li><li><b>Dužina prozora je stalna.</b> Za reči različitih dužina potreban je poseban prolaz za svaku dužinu.</li></ul>
+<p>Korak po korak, uključujući i sudar: <a href="../problems/leetcode_0028_first_occurrence/index.html#hes">rešenje u zadatku 28</a>.</p>
+<p>Tekst može da se čita i sa oba kraja: ako su heš unapred i heš unazad jednaki, verovatno je palindrom. Oba se produže jednim slovom u stalnom broju koraka, kao u <a href="../problems/leetcode_0214_shortest_palindrome/index.html#hes">zadatku 214</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0028_first_occurrence/index.html">28. Find the Index of the First Occurrence in a String</a>: Nađi gde se data reč prvi put pojavljuje u tekstu.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0214_shortest_palindrome/index.html">214. Shortest Palindrome</a>: Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="kmp.html">Knuth-Morris-Pratt</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":109,"of":145,"prev":{"name":"Rolling array","href":"jedan-red-tabele.html"},"next":{"name":"Root-to-leaf path","href":"put-od-korena-do-lista.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "group": "Rust",
+  "title": "Threads",
+  "serbian": "Niti",
+  "summary": "Kako vrednost pređe u drugu nit, kako je dele dve, i kako se čeka.",
+  "intro": "Pravila su ista kao bez niti: jedan vlasnik, i ili mnogo čitalaca ili jedan koji menja. Novo je samo to što sada dve strane rade u isto vreme. Ako ti move ili Rc nisu poznati, prvo prođi putanju Ownership and memory.",
+  "steps": [
+    { "page": "memory/closures", "scene": "poseduje", "why": "Nit dobija zatvorenje. Zato prvo obnovi šta zatvorenje pamti i šta menja reč move." },
+    { "page": "memory/rc_counts", "scene": "deljenje", "why": "Zajedničko vlasništvo pomoću brojača. Kroz niti ide isti oblik, samo sa brojačem koji podnosi dve strane odjednom." },
+    { "page": "memory/threads", "why": "Svaka nit ima svoj stack, a heap je zajednički. Tri načina da vrednost stigne u nit: predaja, Arc i scope." },
+    { "page": "rust_patterns/interior_mutability", "scene": "kratka", "why": "Arc daje samo pogled, a kroz pogled se ne menja. Ovde vidiš kako se to rešava u jednoj niti, i zašto pozajmica treba da bude kratka." },
+    { "page": "memory/refcell_runtime", "scene": "greska", "why": "Šta je ispod RefCell-a: brojač pozajmica. Prvo pogledaj tab „borrow_mut“, pa ovaj, gde se vidi zašto takav brojač ne valja kad ga diraju dve niti." },
+    { "page": "rust_patterns/raii_guard", "scene": "cuvar", "why": "Nešto što je uzeto mora da se vrati na svakom izlazu iz funkcije. Brava u sledećoj stanici radi baš tako." },
+    { "page": "memory/shared_state", "why": "Sve zajedno: Arc kaže ko je vlasnik, a Mutex ko sme sada. Najvažniji je treći tab, gde se zajedničko dira što ređe." },
+    { "page": "rust_patterns/channels", "scene": "kanal", "why": "Drugi pristup: umesto deljenja, niti šalju rezultate. Pogledaj i tab „Brava tokom posla“, jer je to česta greška." },
+    { "page": "memory/thread_functions", "why": "Završna stanica je pregled svega iz std::thread. Ne mora odjednom; tri primera pri kraju pokazuju kako funkcije rade zajedno." }
+  ]
+}

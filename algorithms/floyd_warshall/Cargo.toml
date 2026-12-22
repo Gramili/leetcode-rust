@@ -1,0 +1,5 @@
+[package]
+name = "algo_floyd_warshall"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>as_deref_mut</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">as_deref_mut</h1><p>Iz Option&lt;Box&lt;T&gt;&gt; pravi Option&lt;&amp;mut T&gt;, pa se kroz listu ide preko reference bez preuzimanja vlasništva.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.as_deref_mut" target="_blank" rel="noopener">Option::as_deref_mut ↗</a><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.as_deref" target="_blank" rel="noopener">Option::as_deref ↗</a></p></div></section>
+<section><h3>Problem koji rešava</h3><div><p>Čvor liste ima polje <code>next: Option&lt;Box&lt;ListNode&gt;&gt;</code>. Kad se kroz listu ide preko reference, a treba da se menja sledeći čvor, potreban je <code>Option&lt;&amp;mut ListNode&gt;</code>. Ako se radi <code>as_mut()</code>, dobija se <code>Option&lt;&amp;mut Box&lt;ListNode&gt;&gt;</code>, pa je tip Box u sredini i ponekad smeta. <code>as_deref_mut</code> skida taj <code>Box</code> i daje referencu na sam čvor.</p>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list_from(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-com">// Referenca na drugi čvor, bez preuzimanja vlasništva.</span>
+<span class="t-kw">let</span> first: &amp;<span class="t-kw">mut</span> <span class="t-ty">ListNode</span> = head.as_deref_mut().unwrap();
+<span class="t-kw">let</span> second = first.next.as_deref_mut().unwrap();
+second.val = <span class="t-num">20</span>;
+assert_eq!(list_to_vec(&amp;head), vec![<span class="t-num">1</span>, <span class="t-num">20</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Kako radi</h3><div><ul><li><code>as_deref</code> i <code>as_deref_mut</code> prolaze kroz <code>Option&lt;T&gt;</code> gde je <code>T</code> pokazivač (<code>Box</code>, <code>Rc</code>, <code>&amp;</code>) i daju <code>Option</code> sa referencom na sadržaj.</li><li>Vlasništvo ostaje u listi. Samo se dobija privremena referenca koja važi dok je lista tu.</li></ul></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Tip <code>Option&lt;Box&lt;T&gt;&gt;</code> se preko <code>as_deref_mut</code> pretvara u <code>Option&lt;&amp;mut T&gt;</code>, što je isto što bi <code>Option::as_mut</code> dao, ali bez dodatnog nivoa <code>&amp;mut Box&lt;T&gt;</code>. Zato se ista funkcija može pisati za čvor i za <code>&amp;mut</code>, bez prebacivanja tipova.</p></div></section>
+<section><h3>Složenost</h3><div><p>Nema troška u vremenu ni memoriji: poziv je preoblikovanje referenci, bez kopiranja.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Kad treba sam <code>Box</code> (na primer da se preuzme vlasništvo). Tada su <code>take</code> ili <code>as_mut</code> pravi izbor.</li><li>Kad se u jednom izrazu drže dve reference iz istog čvora: borrow checker to ne dozvoljava.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><code>as_deref_mut</code> na <code>None</code> daje <code>None</code>; posle <code>unwrap</code> treba biti siguran da lista ima čvor.</li><li>Pri hodanju u petlji (<code>cur = cur.next.as_deref_mut().unwrap()</code>) referenca se pomera, pa se kasniji pristup prethodnom čvoru ne može.</li></ul></div></section>
+<section><h3>Gde se vidi</h3><div><p>U zadatku 237, <a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html#pomeranje">pomeranje vrednosti</a> prolazi kroz listu upravo ovako. Ista ideja, sa <code>as_mut</code>, stoji i u <a href="as-mut-i-as-ref.html">Option::as_mut i as_ref</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0206_reverse_linked_list/index.html">206. Reverse Linked List</a>: Obrni povezanu listu i vrati njen novi početak.</li><li><a href="../problems/leetcode_0237_delete_node_in_a_linked_list/index.html">237. Delete Node in a Linked List</a>: Izbriši čvor iz povezane liste kad je dat samo on, bez početka liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="preskakanje-cvora.html">Node skipping</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":4,"of":117,"prev":{"name":"as_bytes","href":"as-bytes.html"},"next":{"name":"as_mut and as_ref","href":"as-mut-i-as-ref.html"}}]);</script>
+</body>
+</html>

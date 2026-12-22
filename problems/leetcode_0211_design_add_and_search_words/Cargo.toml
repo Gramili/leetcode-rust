@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0211_design_add_and_search_words"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

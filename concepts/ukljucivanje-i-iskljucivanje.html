@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclusion-exclusion</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Inclusion-exclusion</h1><p><b>Uključivanje i isključivanje.</b> Izbroj sve, oduzmi loše, pa ispravi ono što je oduzeto više puta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Nekad je teško izbrojati ono što valja, a lako izbrojati sve i lako izbrojati ono što ne valja. Tada je</p>
+<p><b>dobri = svi − loši</b></p>
+<p>Teškoća je u tome što „loši“ obično dolaze iz više grupa, a grupe se <b>preklapaju</b>. Ko je u dve grupe, oduzet je dvaput, i mora jednom da se vrati.</p></div></section>
+<section><h3>Dve i tri grupe</h3><div><p>Koliko brojeva od 1 do 30 nije deljivo ni sa 2, ni sa 3, ni sa 5?</p>
+<div class="scroll"><table><thead><tr><th>Korak</th><th>Računa se</th><th>Zbir</th></tr></thead><tbody><tr><td>Svi</td><td>30</td><td>30</td></tr><tr><td>Oduzmi deljive sa 2, 3, 5</td><td>−15 −10 −6</td><td>−1</td></tr><tr><td>Vrati deljive sa 6, 10, 15</td><td>+5 +3 +2</td><td>9</td></tr><tr><td>Oduzmi deljive sa 30</td><td>−1</td><td>8</td></tr></tbody></table></div>
+<p>Pravilo: presek neparnog broja grupa se oduzima, a parnog dodaje. Tako se svaki loš element na kraju izbroji tačno nula puta.</p>
+<p>Najmanji primer, sa samo dve grupe, je površina koju pokrivaju dva pravougaonika: <a href="../problems/leetcode_0223_rectangle_area/index.html#presek">zbir manje presek</a>.</p>
+<pre><span class="t-com">/// Koliko brojeva od 1 do n nije deljivo nijednim od datih prostih.</span>
+<span class="t-kw">fn</span> untouched(n: <span class="t-ty">u32</span>, primes: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">i64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> total = 0_i64;
+    <span class="t-kw">for</span> group <span class="t-kw">in</span> <span class="t-num">0</span>..1_u32 &lt;&lt; primes.len() {
+        <span class="t-kw">let</span> product: <span class="t-ty">u32</span> = primes
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| group &gt;&gt; i &amp; <span class="t-num">1</span> == <span class="t-num">1</span>)
+            .map(|(_, p)| p)
+            .product();
+        <span class="t-kw">let</span> sign = <span class="t-kw">if</span> group.count_ones() % <span class="t-num">2</span> == <span class="t-num">0</span> { <span class="t-num">1</span> } <span class="t-kw">else</span> { -<span class="t-num">1</span> };
+        total += sign * <span class="t-ty">i64</span>::from(n / product);
+    }
+    total
+}
+
+assert_eq!(untouched(<span class="t-num">30</span>, &amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]), <span class="t-num">8</span>); <span class="t-com">// 1 7 11 13 17 19 23 29</span>
+assert_eq!(untouched(<span class="t-num">30</span>, &amp;[]), <span class="t-num">30</span>);</pre>
+<p>Svaki podskup grupa je jedna <a href="bitmaska.html">bitmaska</a>. Za k grupa ih je 2ᵏ, pa je ovo upotrebljivo do dvadesetak grupa.</p></div></section>
+<section><h3>Podela po prvoj grešci</h3><div><p>Često postoji prirodan redosled, i tada ima mnogo jeftiniji način. Umesto da se preklapanja ispravljaju, loši se podele tako da se <b>ne preklapaju</b>: svaki ide u grupu po prvoj grešci koju napravi.</p>
+<p>U zadatku <a href="../problems/leetcode_0063_unique_paths_2/index.html#oduzimanje">Unique Paths II</a> se broje putevi koji ne staju ni na jednu prepreku. Svaki loš put ima tačno jednu prvu prepreku P:</p>
+<p><b>čisti(X) = svi(start → X) − Σ čisti(P) · svi(P → X)</b>, gde zbir ide po svim preprekama P pre X.</p>
+<p>Činilac „čisti(P)“ kaže da put do P nije udario ni u šta ranije, pa nema dvostrukog brojanja. Umesto 2ᵏ podskupova se radi oko k² / 2 oduzimanja.</p>
+<pre><span class="t-kw">fn</span> choose(n: <span class="t-ty">u64</span>, k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=k).fold(<span class="t-num">1</span>, |value, i| value * (n - k + i) / i)
+}
+<span class="t-com">/// Putevi između dva polja, samo udesno i nadole.</span>
+<span class="t-kw">fn</span> free(a: (<span class="t-ty">u64</span>, <span class="t-ty">u64</span>), b: (<span class="t-ty">u64</span>, <span class="t-ty">u64</span>)) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> b.<span class="t-num">0</span> &lt; a.<span class="t-num">0</span> || b.<span class="t-num">1</span> &lt; a.<span class="t-num">1</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    choose(b.<span class="t-num">0</span> - a.<span class="t-num">0</span> + b.<span class="t-num">1</span> - a.<span class="t-num">1</span>, b.<span class="t-num">0</span> - a.<span class="t-num">0</span>)
+}
+
+<span class="t-com">// Tabela 4 x 4 sa preprekama, poređanim red po red; poslednji je cilj.</span>
+<span class="t-kw">let</span> points = [(<span class="t-num">1</span>, <span class="t-num">1</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">3</span>)];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> clean: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> (i, &amp;p) <span class="t-kw">in</span> points.iter().enumerate() {
+    <span class="t-kw">let</span> bad: <span class="t-ty">u64</span> = (<span class="t-num">0</span>..i).map(|j| clean[j] * free(points[j], p)).sum();
+    clean.push(free((<span class="t-num">0</span>, <span class="t-num">0</span>), p) - bad);
+}
+assert_eq!(clean, [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]);</pre>
+<p>Za cilj: svih puteva je 20. Preko (1, 1) kao prve ih ide 2 · 6 = 12, a preko (2, 2) kao prve 2 · 2 = 4. Ostaju 4, i to su oni koji zaobilaze celu dijagonalu.</p></div></section>
+<section><h3>Najjednostavniji oblik</h3><div><p>Kad je samo jedna grupa loša, ništa ne treba ispravljati. Broj nizova od n bacanja novčića sa <b>bar jednim</b> pismom je 2ⁿ − 1, jer je loš samo niz bez pisma. Reči „bar jedan“ u tekstu zadatka su dobar znak da treba brojati suprotno.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Kad se i loši teško broje. Cela ušteda dolazi iz toga što je za njih formula poznata.</li><li>Kad je grupa mnogo, a redosleda nema. Tada ostaje 2ᵏ podskupova.</li><li>Kad je obično brojanje već dovoljno jeftino. U zadatku 63 tabela ima najviše 10.000 polja, pa je <a href="../problems/leetcode_0063_unique_paths_2/index.html#jedan_red">jedan red</a> uvek brži od oduzimanja.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Znak.</b> Međuzbir ume da ode ispod nule, kao −1 u tabeli gore. Neoznačen tip bi se tu prelio. Treba označen broj, ili prvo sabrati sve što se dodaje.</li><li><b>Modul.</b> Ako se računa ostatak, oduzimanje može da da negativan broj, pa se pre ostatka doda modul.</li><li><b>Presek nije uvek proizvod.</b> „Deljiv sa 4 i sa 6“ znači deljiv sa 12, a ne sa 24. Primer iznad radi zato što su brojevi prosti.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0223_rectangle_area/index.html">223. Rectangle Area</a>: Površina koju zajedno pokrivaju dva pravougaonika sa stranama uporednim sa osama.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="sazimanje-koordinata.html">Coordinate compression</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="matematika.html">Math</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":55,"of":145,"prev":{"name":"Heap's algorithm","href":"hipov-algoritam.html"},"next":{"name":"In-place modification","href":"izmena-u-mestu.html"}}]);</script>
+</body>
+</html>

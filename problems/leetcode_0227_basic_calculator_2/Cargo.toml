@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0227_basic_calculator_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,28 @@
+---
+name: izbor-metode
+description: Proverena zbirka metoda sa izmerenim vremenom i memorijom. Koristi PRE pisanja koda koji traži, uparuje, spaja, grupiše, uređuje ili nabraja podatke, ili obilazi stablo - petlja u petlji, duplikati, preklapanje termina, opseg u uređenim podacima, spajanje dnevnika, klizni prozor, najveća ili najmanja vrednost u poslednjih N minuta ili merenja, sličan tekst, šabloni sa zvezdicom, zagrade, sve kombinacije, hijerarhija (folderi, kategorije, id i roditelj), najjeftiniji put ili plan po koracima, najmanje koraka između stanja, povezane oblasti u mreži, najveći rast ili pad u vremenskoj seriji, redosled poslova sa zavisnostima i kružna zavisnost, dopunjavanje pri kucanju (svi ključevi sa istim početkom), najboljih k, medijana ili percentil (p95), najviše istovremenih (potreban broj sala ili vozila), najnoviji ili najboljih k zapisa po grupi, najniže stanje salda ili zaliha, kopija zapisa sa vezama, tekst bez razmaka rastavljen na reči, krug u lancu preusmeravanja, poređenje ili uređivanje brojeva verzija (1.10 posle 1.9), keš ograničene veličine (LRU), čitanje u delovima iz mreže ili toka, vrednost izraza zadatog tekstom (formula, kalkulator, zagrade, prioritet) - i kad je takav kod spor ili troši mnogo memorije. Use BEFORE writing code that searches, joins, merges, deduplicates, groups or enumerates data, or walks a tree, or when such code is slow or memory-hungry (nested loops, overlapping ranges, sliding window, rolling max or min over a time window, fuzzy match, k-way merge, glob, combinations, parent_id hierarchies, cheapest path or staged plan, fewest steps between states, connected regions in a grid, biggest rise or drawdown in a time series, dependency order and circular dependency, autocomplete and prefix search, top k, median or percentile, peak concurrency and number of rooms needed, latest or top n per group, lowest running balance, deep copy with remapped references, splitting text without spaces into words, redirect or parent loop detection, version number compare or sort, bounded LRU cache, chunked or framed stream reading, arithmetic expression given as text: formula, calculator, precedence, parentheses).
+---
+
+# Izbor metode
+
+Zbirka je u `/data/n/10P/2026/leetcode`. Ne čitaj je celu: pitaj skriptu, pa otvori jednu karticu.
+
+1. Opiši problem **opštim** rečima, a ne rečima iz svoje oblasti: šta je ulaz i šta se traži. Skripta poredi reči, pa „sestre kucaju lekove“ ne pogađa ništa, a „greške u kucanju, najsličniji naziv“ pogađa:
+
+   ```
+   node /data/n/10P/2026/leetcode/scripts/nadji.mjs "zauzeti termini koji se preklapaju, spojiti opsege od do"
+   ```
+
+2. Izaberi karticu čiji opis stvarno odgovara. Redosled je samo pogodak po rečima, pa pogledaj i naslove ispod „Ostale“. Otvori je:
+
+   ```
+   node /data/n/10P/2026/leetcode/scripts/nadji.mjs --kartica spajanje-opsega
+   ```
+
+3. Odluči po kartici: prvo „Prvo proveri“ (često je rešenje baza ili gotova biblioteka), zatim „Uzmi“, pa „Drugačije ako“. Veličinu podataka uporedi sa tabelom merenja. Ako su podaci mali, uzmi najprostije.
+
+4. Kod pročitaj samo ako ti treba. Rust modul može da se prekopira. U drugom jeziku prenesi ideju i zamke, a brojke uzmi samo kao odnos među načinima, jer su merene u Rustu.
+
+Korisniku reci jednom rečenicom šta je izabrano i zašto.
+
+**Kad nijedna kartica ne odgovara, zbirka to ne pokriva.** Nemoj da silom uklapaš najbližu: reci da nema kartice i reši problem kao i inače. Nema, na primer, grafova i redosleda zavisnosti, keša, geografskih upita, pakovanja i raspoređivanja uz ograničenja, slučajnog izbora po težini, obrade signala, novca i zaokruživanja, ni rada sa bazom.

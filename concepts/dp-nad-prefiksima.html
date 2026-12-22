@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP over prefixes</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>DP over prefixes</h1><p><b>DP nad prefiksima.</b> Dinamičko programiranje nad tekstom ili nizom u kom je stanje dužina početka: „da li se (ili na koliko načina) prvih i znakova može rastaviti“.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Mnogi zadaci traže da se tekst ili niz <b>iseče na komade</b> koji ispunjavaju neki uslov: svaki komad je reč iz rečnika, broj od 1 do 26, palindrom. Broj mogućih rezova raste kao 2ⁿ, jer između svaka dva susedna znaka rez može, a ne mora da stoji.</p>
+<p>Ključno zapažanje: kad se zna gde je <b>poslednji</b> rez, ono što je ispred njega je opet isti problem, samo za kraći početak. Zato se za svaku dužinu i računa jedna vrednost:</p>
+<ul><li><code>ok[i]</code> kaže da li prvih i znakova može da se rastavi.</li><li><code>ok[0]</code> je <code>true</code>: prazan početak je rastavljen bez ijednog komada.</li><li><code>ok[i]</code> je <code>true</code> ako postoji j &lt; i takvo da je <code>ok[j]</code> tačno, a <code>s[j..i]</code> dozvoljen komad.</li></ul>
+<p>Takvih stanja ima samo n + 1. Umesto 2ⁿ rasporeda rezova računa se n + 1 odgovor, a svaki se dobija iz već poznatih, kraćih. To je oblik <a href="dinamicko-programiranje.html">dinamičkog programiranja</a> u kom je stanje jedan broj: dužina početka.</p>
+<div class="strip"><div class="step"><span>tekst      </span><div class="cells"><span class="c "><b>c</b></span><span class="c "><b>a</b></span><span class="c "><b>t</b></span><span class="c "><b>s</b></span><span class="c "><b>a</b></span><span class="c "><b>n</b></span><span class="c "><b>d</b></span><span class="c "><b>o</b></span><span class="c "><b>g</b></span></div></div><div class="step"><span>ok[i]      </span><div class="cells"><span class="c found"><b>da</b></span><span class="c "><b>ne</b></span><span class="c "><b>ne</b></span><span class="c active"><b>da</b></span><span class="c active"><b>da</b></span><span class="c "><b>ne</b></span><span class="c "><b>ne</b></span><span class="c found"><b>da</b></span><span class="c "><b>ne</b></span><span class="c "><b>ne</b></span></div></div></div>
+<p>Za <code>catsandog</code> sa rečima <code>cat, cats, and, sand, dog</code>: do mesta 3 se stiže sa <code>cat</code>, do 4 sa <code>cats</code>, do 7 sa <code>cat sand</code> i sa <code>cats and</code>. Ali od 7 do kraja ostaje <code>og</code>, a toga u rečniku nema, pa je poslednje polje <code>ne</code>.</p></div></section>
+<section><h3>Kod</h3><div><p>Rastavljanje na reči iz rečnika, kao u zadatku <a href="../problems/leetcode_0139_word_break/index.html#prefiksi">Word Break</a>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">fn</span> can_split(s: &amp;<span class="t-ty">str</span>, words: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> set: <span class="t-ty">HashSet</span>&lt;&amp;<span class="t-ty">str</span>&gt; = words.iter().copied().collect();
+    <span class="t-kw">let</span> longest = words.iter().map(|w| w.len()).max().unwrap_or(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> ok = vec![<span class="t-kw">false</span>; s.len() + <span class="t-num">1</span>];
+    ok[<span class="t-num">0</span>] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> end <span class="t-kw">in</span> <span class="t-num">1</span>..=s.len() {
+        <span class="t-com">// Poslednja reč nije duža od najduže u rečniku.</span>
+        <span class="t-kw">let</span> first = end.saturating_sub(longest);
+        ok[end] = (first..end).any(|j| ok[j] &amp;&amp; set.contains(&amp;s[j..end]));
+    }
+    ok[s.len()]
+}
+
+assert!(can_split(<span class="t-num">"leetcode"</span>, &amp;[<span class="t-num">"leet"</span>, <span class="t-num">"code"</span>]));
+assert!(can_split(<span class="t-num">"applepenapple"</span>, &amp;[<span class="t-num">"apple"</span>, <span class="t-num">"pen"</span>]));
+assert!(!can_split(<span class="t-num">"catsandog"</span>, &amp;[<span class="t-num">"cats"</span>, <span class="t-num">"dog"</span>, <span class="t-num">"sand"</span>, <span class="t-num">"and"</span>, <span class="t-num">"cat"</span>]));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Svaki ispravan raspored prvih i znakova ima poslednji komad, recimo <code>s[j..i]</code>. Sve ispred njega je ispravan raspored prvih j znakova, pa je <code>ok[j]</code> tačno. Petlja proba svako j, pa takav raspored ne može da promakne. Obrnuto, ako su <code>ok[j]</code> i komad <code>s[j..i]</code> ispravni, njihov spoj je raspored prvih i znakova. Dakle <code>ok[i]</code> je tačno onda i samo onda kad raspored postoji.</p>
+<p>Redosled je bitan samo u jednom: <code>ok[j]</code> mora da bude izračunat pre <code>ok[i]</code> za svako j &lt; i. Petlja po rastućem i to obezbeđuje sama.</p></div></section>
+<section><h3>Isto stanje, druga pitanja</h3><div><p>Stanje ostaje isto, a menja se samo šta se o prefiksu pamti:</p>
+<ul><li><b>Da li može:</b> <code>bool</code>, i <code>ili</code> preko svih j. Zadatak <a href="../problems/leetcode_0139_word_break/index.html#prefiksi">Word Break</a>.</li><li><b>Koliko najviše vredi:</b> broj, i <code>max</code> preko mogućih poslednjih odluka. U zadatku <a href="../problems/leetcode_0198_house_robber/index.html#dva_zbira">House Robber</a> se poslednja kuća ili preskoči ili uzme, pa se gledaju samo dva prethodna prefiksa, i umesto niza su dovoljne dve promenljive.</li><li><b>Na koliko načina:</b> broj, i zbir preko svih j. Zadatak <a href="../problems/leetcode_0091_decode_ways/index.html#dve">Decode Ways</a>, gde su komadi brojevi od 1 do 26, pa j može da bude samo i − 1 ili i − 2.</li><li><b>Najmanje komada:</b> broj, i najmanji preko svih j, plus jedan.</li><li><b>Svi rasporedi:</b> za svako i se pamte sva j iz kojih se stiže. To je graf unazad, i rasporedi se čitaju hodom od n do 0, kao u <a href="../problems/leetcode_0140_word_break_2/index.html#veze">Word Break II</a>.</li></ul>
+<p>Kad komad može da bude dugačak najviše L znakova, j ide samo od i − L do i − 1. U Word Break je L dužina najduže reči, a u Decode Ways 2, pa je tamo dovoljno <a href="jedan-red-tabele.html">pamtiti samo dve poslednje vrednosti</a>.</p></div></section>
+<section><h3>Napred ili nazad</h3><div><p>Ista tabela može da se puni i „guranjem“: iz svakog dostižnog mesta j se upišu sva mesta i do kojih vodi neki komad koji počinje u j. Tako radi <a href="../problems/leetcode_0139_word_break/index.html#trie">trie u zadatku Word Break</a>. Prednost je što se svi komadi iz istog početka nađu jednim hodom kroz <a href="trie.html">trie</a>, slovo po slovo, umesto da se svaki hešira posebno.</p>
+<p>Simetrično, može se računati <b>ostatak</b> umesto početka: <code>finish[i]</code> kaže da li se tekst od mesta i do kraja rastavlja. To je isto što i <a href="memoizacija.html">memoizacija</a> rekurzije koja seče prvu reč. U <a href="../problems/leetcode_0140_word_break_2/index.html#odsecanje">Word Break II</a> se baš ta tabela koristi za <a href="odsecanje.html">odsecanje</a>: pretraga ne ulazi u mesto iz kog se ne stiže do kraja.</p></div></section>
+<section><h3>Složenost</h3><div><p>Za n znakova i komade do L znakova: n · L kandidata. Koliko košta jedan kandidat zavisi od provere:</p>
+<div class="scroll"><table><thead><tr><th>provera komada</th><th>cena</th><th>ukupno</th></tr></thead><tbody><tr><td>heš skup, komad se hešira ceo</td><td>L</td><td>O(n · L²)</td></tr><tr><td>hod kroz trie iz istog početka</td><td>1</td><td>O(n · L)</td></tr><tr><td>uslov nad jednim ili dva znaka</td><td>1</td><td>O(n)</td></tr></tbody></table></div>
+<p>Memorija je O(n) za tabelu, plus ono što drži rečnik.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Kad komad zavisi od <b>više</b> od svog položaja, na primer od toga koji je komad bio pre njega, stanje „dužina početka“ nije dovoljno. Treba <a href="dp-sa-stanjima.html">DP sa stanjima</a>, gde se uz dužinu pamti i poslednji izbor.</li><li>Kad se traže <b>svi</b> rasporedi, tabela ne smanjuje posao ispod veličine odgovora: rasporeda može da bude 2ⁿ⁻¹, i svaki se mora ispisati. Tabela tada služi da pretraga ne gubi vreme na slepe ulice.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><code>ok[0]</code> je <code>true</code>. Sa <code>false</code> nijedan prefiks nikad ne postane tačan.</li><li>Indeksi su dužine, ne mesta znakova: <code>ok</code> ima n + 1 polja, a komad koji se završava u i je <code>s[j..i]</code>, bez znaka i.</li><li>Pohlepno uzimanje najduže (ili najkraće) reči ne radi: <code>cars</code> sa <code>car, ca, rs</code> se rastavlja samo kao <code>ca rs</code>.</li><li>„Ne može“ je odgovor kao i svaki drugi. Kod rekurzije sa pamćenjem mora da se zapiše, inače se zamka <code>aaa…ab</code> opet rešava eksponencijalno.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0198_house_robber/index.html">198. House Robber</a>: Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="trie.html">Trie</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":38,"of":145,"prev":{"name":"Doubling","href":"udvostrucavanje.html"},"next":{"name":"Dummy head node","href":"cuvar-na-pocetku-liste.html"}}]);</script>
+</body>
+</html>

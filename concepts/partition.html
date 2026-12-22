@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>partition</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">partition</h1><p>Metoda iteratora koja elemente deli u dve zbirke prema uslovu i čuva njihov redosled.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.partition" target="_blank" rel="noopener">Iterator::partition ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.filter" target="_blank" rel="noopener">Iterator::filter ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Prolazi kroz iterator i svaki element stavi u jednu od dve zbirke. U prvu idu oni za koje uslov važi, u drugu ostali:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">0</span>];
+<span class="t-kw">let</span> (small, large): (<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) = nums.into_iter().partition(|&amp;x| x &lt; <span class="t-num">3</span>);
+
+assert_eq!(small, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>]);
+assert_eq!(large, [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre>
+<div class="strip"><div class="step"><span>ulaz</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c active"><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>5</b></span><span class="c active"><b>2</b></span><span class="c active"><b>0</b></span></div></div><div class="step"><span>prva</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>0</b></span></div></div><div class="step"><span>druga</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>5</b></span></div></div></div>
+<p>Redosled u obe je isti kao u ulazu, dakle podela je <a href="stabilna-podela.html">stabilna</a>.</p></div></section>
+<section><h3>Tip mora da se navede</h3><div><p>Rezultat može da bude u <code>Vec</code>, <code>HashSet</code>, <code>String</code> i drugim zbirkama, pa kompajler ne zna šta se želi. Kaže mu se na jedan od dva načina:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-com">// Uz promenljive.</span>
+<span class="t-kw">let</span> (even, odd): (<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) = (<span class="t-num">1</span>..=<span class="t-num">5</span>).partition(|n| n % <span class="t-num">2</span> == <span class="t-num">0</span>);
+assert_eq!((even, odd), (vec![<span class="t-num">2</span>, <span class="t-num">4</span>], vec![<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]));
+
+<span class="t-com">// Uz poziv. Drugi parametar je tip uslova, i njega kompajler zna sam.</span>
+<span class="t-kw">let</span> (vowels, rest) = <span class="t-num">"banana"</span>.chars().partition::&lt;<span class="t-ty">HashSet</span>&lt;_&gt;, _&gt;(|&amp;c| c == <span class="t-num">'a'</span>);
+assert_eq!((vowels.len(), rest.len()), (<span class="t-num">1</span>, <span class="t-num">2</span>));</pre>
+<p>Obe zbirke su uvek istog tipa.</p></div></section>
+<section><h3>Zašto ne dva filtera</h3><div><pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> small: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.iter().copied().filter(|&amp;x| x &lt; <span class="t-num">3</span>).collect();
+<span class="t-kw">let</span> large: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.iter().copied().filter(|&amp;x| x &gt;= <span class="t-num">3</span>).collect();
+assert_eq!((small, large), (vec![<span class="t-num">1</span>], vec![<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]));</pre>
+<p>To su dva prolaza, i uslov se piše dvaput, jednom obrnut. Ako se kasnije promeni samo jedan, neki element završi u obe grupe ili ni u jednoj. Još važnije, kad iterator <b>predaje vlasništvo</b>, drugi prolaz ni ne postoji: elementi su već potrošeni. <code>partition</code> tada premesti svaki na pravo mesto, bez ijedne kopije.</p>
+<p>Tako radi prvo rešenje zadatka <a href="../problems/leetcode_0086_partition_list/index.html#nizovi">Partition List</a>, gde su elementi sami čvorovi liste, a oni se ne mogu kopirati.</p></div></section>
+<section><h3>Spajanje nazad</h3><div><p>Ako treba jedan niz sa prvom grupom napred, druga se doda sa <a href="extend.html">extend</a>:</p>
+<pre><span class="t-kw">let</span> words = vec![<span class="t-num">"ana"</span>, <span class="t-num">"Beograd"</span>, <span class="t-num">"ivan"</span>, <span class="t-num">"Niš"</span>];
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> sorted, rest): (<span class="t-ty">Vec</span>&lt;_&gt;, <span class="t-ty">Vec</span>&lt;_&gt;) = words
+    .into_iter()
+    .partition(|word| word.starts_with(<span class="t-ty">char</span>::is_uppercase));
+sorted.extend(rest);
+assert_eq!(sorted, [<span class="t-num">"Beograd"</span>, <span class="t-num">"Niš"</span>, <span class="t-num">"ana"</span>, <span class="t-num">"ivan"</span>]);</pre></div></section>
+<section><h3>Uslov dobija referencu</h3><div><p>Zatvorenje prima <code>&amp;T</code>, jer element još nije premešten. Kad se prolazi kroz <code>iter()</code>, element je i sam referenca, pa je argument <code>&amp;&amp;T</code>. Otuda česti oblici <code>|&amp;x|</code> i <code>|&amp;&amp;x|</code>.</p></div></section>
+<section><h3>Kada nešto drugo</h3><div><ul><li><b>Druga grupa ne treba.</b> Dovoljan je <code>filter</code>, a za niz koji se menja na mestu <a href="retain.html">retain</a>.</li><li><b>Niz je već podeljen, traži se granica.</b> To radi <a href="partition-point.html">partition_point</a>, binarnom pretragom. Imena liče, ali ta metoda ništa ne premešta.</li><li><b>Više od dve grupe.</b> Običnom petljom, ili sortiranjem po ključu pa <a href="chunk-by.html">chunk_by</a>.</li><li><b>Dodatna memorija nije poželjna.</b> <code>sort_by_key</code> sa uslovom kao ključem daje isti redosled u istom nizu, uz nešto više koraka.</li><li><b><code>Result</code> elementi.</b> <code>partition(Result::is_ok)</code> razdvoji uspehe i greške, ali i jedni i drugi ostaju umotani u <code>Result</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0086_partition_list/index.html">86. Partition List</a>: Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="extend.html">extend</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="retain.html">retain</a><a class="tag" href="stabilna-podela.html">Stable partition</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="drain.html">Vec::drain</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":69,"of":117,"prev":{"name":"parse","href":"parse.html"},"next":{"name":"partition_point","href":"partition-point.html"}}]);</script>
+</body>
+</html>

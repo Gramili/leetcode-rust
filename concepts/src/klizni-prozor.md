@@ -1,0 +1,98 @@
+---
+title: Sliding window
+serbian: Klizni prozor
+summary: Dva indeksa drže početak i kraj neprekidnog dela niza i pomeraju se samo napred.
+related: dva-pokazivaca, hashset, direktno-adresiranje, tekst, prebrojavanje, kotrljajuci-hes, vecdeque, is-some-and-i-is-none-or, monotoni-red
+---
+## Ideja
+
+Mnogi zadaci traže najduži, najkraći ili najbolji **neprekidan** deo niza ili teksta. Takvih delova ima oko n²/2. Klizni prozor ih ne nabraja. Pamti samo jedan deo, od L do R, i menja ga korak po korak: desni kraj dodaje elemente, a levi ih izbacuje.
+
+```niz
+prozor se širi | [2]:L [1] [5]:R 1 3 2
+širi se dalje | [2]:L [1] [5] [1]:R 3 2
+skraćuje se sleva | ~2 [1]:L [5] [1]:R 3 2
+```
+
+Sve što je potrebno znati o prozoru, zbir, broj različitih elemenata ili nešto treće, održava se usput. Kad element uđe, doda se; kad izađe, oduzme se. Ništa se ne računa ispočetka.
+
+## Prozor stalne dužine
+
+Najjednostavniji oblik. Traži se najveći zbir k uzastopnih brojeva. Susedni prozori se razlikuju u samo dva elementa:
+
+```rust
+fn best_sum(numbers: &[i32], k: usize) -> Option<i32> {
+    if k == 0 || numbers.len() < k {
+        return None;
+    }
+    let mut sum: i32 = numbers[..k].iter().sum();
+    let mut best = sum;
+    for right in k..numbers.len() {
+        // Uđe desni element, izađe levi.
+        sum += numbers[right] - numbers[right - k];
+        best = best.max(sum);
+    }
+    Some(best)
+}
+
+assert_eq!(best_sum(&[2, 1, 5, 1, 3, 2], 3), Some(9)); // 5 + 1 + 3
+assert_eq!(best_sum(&[2, 1], 3), None);
+```
+
+Zbir se održava lako jer sabiranje ima obrnutu operaciju: ko izađe, oduzme se. Najveći broj to nema. Kad on izađe iz prozora, iz njega se ne vidi ko je sledeći. Za to služi [monotoni red](pojam:monotoni-red), a kad je ceo niz poznat i podela na [blokove](problem:0239#blokovi).
+
+## Prozor promenljive dužine
+
+Ovde se levi kraj pomera samo kad prozor prestane da ispunjava uslov. Kostur je uvek isti:
+
+1. Desni kraj doda jedan element.
+2. **Dok** prozor nije ispravan, levi kraj izbacuje elemente.
+3. Prozor je ispravan, pa se uporedi sa najboljim.
+
+Najduži deo čiji zbir nije veći od granice, za brojeve koji nisu negativni:
+
+```rust
+fn longest_within(numbers: &[u32], limit: u32) -> usize {
+    let (mut left, mut sum, mut best) = (0, 0, 0);
+    for (right, &x) in numbers.iter().enumerate() {
+        sum += x;
+        while sum > limit {
+            sum -= numbers[left];
+            left += 1;
+        }
+        best = best.max(right + 1 - left);
+    }
+    best
+}
+
+assert_eq!(longest_within(&[2, 1, 5, 1, 3, 2], 7), 3); // 1 + 5 + 1
+assert_eq!(longest_within(&[9, 9], 5), 0); // prozor sme da bude prazan
+```
+
+## Zašto levi kraj ne mora nazad
+
+Tehnika se oslanja na jednu osobinu: ako neki deo **nije** ispravan, nije ispravan ni kad se produži udesno. Kod nenegativnih brojeva je to očigledno, jer zbir dodavanjem ne opada.
+
+Zato početak koji je jednom odbačen ostaje odbačen za svaki sledeći desni kraj. Pre upotrebe prozora vredi naglas izgovoriti to obrazloženje. Ako u nizu ima negativnih brojeva, ono ne važi: dodavanjem elementa zbir može i da padne. Tada se koriste zbirovi od početka, kao na stranici [traženje dopune](pojam:trazenje-dopune).
+
+## Složenost
+
+Petlja je unutar petlje, a ipak je vreme **O(n)**. Desni kraj napravi n koraka, a levi **ukupno** najviše n, jer nikad ne prelazi desni i ne vraća se. Dodatna memorija zavisi od toga šta se o prozoru pamti.
+
+## Skok umesto koraka
+
+Nekad se unapred zna gde levi kraj treba da stane. Kod podniske bez ponavljanja to je mesto iza ranijeg primerka istog znaka. Tada petlja `while` nestaje, a ostaje `left = left.max(...)`. Oba oblika se vide u zadatku [Longest Substring](problem:0003#prozor_skup): prozor sa skupom se skraćuje korak po korak, a [prozor sa mapom](problem:0003#mapa) skače.
+
+Obrnut slučaj, najkraći deo koji ispunjava uslov, vidi se u zadatku [Minimum Window Substring](problem:0076#prozor): tu se levi kraj pomera dok prozor **jeste** ispravan. Isto je i u zadatku [Minimum Size Subarray Sum](problem:0209#prozor), gde je uslov zbir. Scena [Zadatak](problem:0209#zadatak) tamo slikom pokazuje zašto kraj nikad ne ide unazad.
+
+## Na šta paziti
+
+- **Dužina prozora** je `right + 1 - left`, a ne `right - left`.
+- **Kada se beleži rezultat.** Za najduži deo posle skraćivanja, a za najkraći tokom skraćivanja, dok je prozor još ispravan.
+- **Podniz nije prozor.** Ako elementi smeju da se preskaču, ova tehnika ne pomaže.
+
+Prozor može da bude i skup bez redosleda: u zadatku [Contains Duplicate II](problem:0219#prozor) se pre svakog novog broja izbaci onaj koji je postao predaleko, pa „nalazi se u skupu“ samo po sebi znači „dovoljno je blizu“.
+
+Kad je prozor stalne širine, a slova ima malo različitih, ceo njegov sadržaj može da bude jedan broj koji se pomera zajedno sa prozorom: [Pakovanje u bite](pojam:pakovanje-u-bite), na delu u zadatku [Repeated DNA Sequences](problem:0187#sortiranje).
+
+Element prozora ne mora da bude jedno slovo. U zadatku [Substring with Concatenation](problem:0030#prozor) prozor se pomera za celu reč, posebno za svaki ostatak.

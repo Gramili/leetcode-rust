@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Simulation</h1><p><b>Simulacija.</b> Uradi tačno ono što je u zadatku opisano, korak po korak, i prati stanje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Neki zadaci ne traže pametnu ideju, nego tačno izvođenje opisanog postupka: robot se kreće po tabli, voda puni posude, slova se upisuju određenim redom. Simulacija taj postupak prevede u kod. Pamti se <b>stanje</b>, recimo položaj i smer, a svaki krug petlje je jedan korak opisa.</p>
+<p>Teškoća nije u algoritmu, nego u tome da se ništa ne preskoči: šta se dešava na ivici, na samom početku i na kraju.</p></div></section>
+<section><h3>Primer: lopta između dva zida</h3><div><p>Položaj se menja za jedan, a na zidu se smer obrne. Stanje su dva broja.</p>
+<div class="strip"><div class="step"><span>ide desno</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>kod zida</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>ide levo</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<pre><span class="t-com">/// Položaji lopte na stazi od `width` polja, počev od nule.</span>
+<span class="t-kw">fn</span> bounce(width: <span class="t-ty">i32</span>, steps: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> position, <span class="t-kw">mut</span> direction) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> path = vec![position];
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..steps {
+        <span class="t-com">// Prvo proveri da li bi korak izašao, pa tek onda kreni.</span>
+        <span class="t-kw">if</span> !(<span class="t-num">0</span>..width).contains(&amp;(position + direction)) {
+            direction = -direction;
+        }
+        position += direction;
+        path.push(position);
+    }
+    path
+}
+
+assert_eq!(bounce(<span class="t-num">4</span>, <span class="t-num">7</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);</pre>
+<p>Isto kretanje, samo između gornjeg i donjeg reda, rešava <a href="../problems/leetcode_0006_zigzag/index.html#redovi">Zigzag Conversion</a>.</p></div></section>
+<section><h3>Smerovi kao podaci</h3><div><p>Kad ima više smerova, četiri grane sa <code>if</code> lako postanu izvor grešaka. Preglednije je smer zapisati kao pomak i držati sve pomake u nizu. Skretanje je tada samo sledeći indeks:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">MOVES</span>: [(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>); <span class="t-num">4</span>] = [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, -<span class="t-num">1</span>), (-<span class="t-num">1</span>, <span class="t-num">0</span>)];
+
+<span class="t-com">/// Robot: 'F' je korak napred, 'R' okret udesno.</span>
+<span class="t-kw">fn</span> walk(commands: &amp;<span class="t-ty">str</span>) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> row, <span class="t-kw">mut</span> col, <span class="t-kw">mut</span> facing) = (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> command <span class="t-kw">in</span> commands.chars() {
+        <span class="t-kw">match</span> command {
+            <span class="t-num">'F'</span> =&gt; {
+                row += <span class="t-ty">MOVES</span>[facing].<span class="t-num">0</span>;
+                col += <span class="t-ty">MOVES</span>[facing].<span class="t-num">1</span>;
+            }
+            <span class="t-num">'R'</span> =&gt; facing = (facing + <span class="t-num">1</span>) % <span class="t-ty">MOVES</span>.len(),
+            other =&gt; panic!(<span class="t-num">"nepoznata komanda {other}"</span>),
+        }
+    }
+    (row, col)
+}
+
+assert_eq!(walk(<span class="t-num">"FFRF"</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>));       <span class="t-com">// dva udesno, pa jedan nadole</span>
+assert_eq!(walk(<span class="t-num">"FRFRFRFR"</span>), (<span class="t-num">0</span>, <span class="t-num">0</span>));   <span class="t-com">// pun krug vraća na početak</span></pre>
+<p>Isti raspored pomaka se koristi i za spiralni obilazak matrice (LeetCode 54).</p></div></section>
+<section><h3>Šta izabrati za stanje</h3><div><p>Najkorisnije pitanje je: <b>šta moram da znam da bih uradio sledeći korak?</b> Sve ostalo je višak.</p>
+<p>U <a href="../problems/leetcode_0006_zigzag/index.html#matrica">Zigzag Conversion</a> prvo rešenje pamti celu tabelu, i praznine između slova. Sledeći korak zavisi samo od reda i smera, pa je dovoljno pamtiti to dvoje i slova po redovima. Još jedan korak dalje, praćenje se zameni računom: to je tema stranice <a href="ciklus-i-korak.html">ciklus i korak</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je broj koraka puta cena jednog koraka. Zato treba pogledati ograničenja: hiljadu koraka je ništa, a milijardu traje sekundama. Kad je koraka previše, obično postoji jedno od dva:</p>
+<ul><li>postupak se <b>ponavlja</b>, pa dugačak deo može da se preskoči;</li><li>rezultat ima <b>formulu</b>, pa koraci nisu ni potrebni.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled unutar koraka.</b> „Upiši, pa pomeri“ i „pomeri, pa upiši“ daju različite rezultate. Prati tačno kako piše u zadatku.</li><li><b>Istovremene promene.</b> Ako se sva polja menjaju odjednom, kao u igri života (LeetCode 289), nove vrednosti ne smeju da utiču na račun ostalih u istom koraku. Najlakše je pisati u drugu tabelu.</li><li><b>Najmanji slučajevi.</b> Tabla sa jednim redom ili nula koraka otkriva pogrešnu proveru ivice.</li><li><b>Ispisuj međukorake.</b> Simulacija se lako proverava poređenjem sa primerom, korak po korak.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0006_zigzag/index.html">6. Zigzag Conversion</a>: Upiši tekst cik-cak u redove, pa ga pročitaj red po red.</li><li><a href="../problems/leetcode_0020_valid_parentheses/index.html">20. Valid Parentheses</a>: Proveri da li se sve zagrade zatvaraju ispravnim redom.</li><li><a href="../problems/leetcode_0038_count_and_say/index.html">38. Count and Say</a>: Svaki član niza opisuje prethodni: koliko istih cifara zaredom, pa koja cifra.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0054_spiral_matrix/index.html">54. Spiral Matrix</a>: Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.</li><li><a href="../problems/leetcode_0059_spiral_matrix_2/index.html">59. Spiral Matrix II</a>: Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.</li><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li><li><a href="../problems/leetcode_0157_read_n_chars_read4/index.html">157. Read N Characters Given Read4</a>: Od komada po 4 znaka sastavi tačno n znakova fajla. Premium zadatak.</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li><li><a href="../problems/leetcode_0168_excel_column_title/index.html">168. Excel Sheet Column Title</a>: Naziv kolone u tabeli (A, Z, AA, ...) za dati redni broj.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="obilazak-po-spirali.html">Spiral traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":116,"of":145,"prev":{"name":"Sign as a marker","href":"oznaka-u-znaku.html"},"next":{"name":"Skipping duplicates","href":"preskakanje-duplikata.html"}}]);</script>
+</body>
+</html>

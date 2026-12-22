@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0162_find_peak_element"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mem::take</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">mem::take</h1><p>Uzima vrednost iz reference u vlasništvo, a na njenom mestu ostavlja praznu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/mem/fn.take.html" target="_blank" rel="noopener">std::mem::take ↗</a><a href="https://doc.rust-lang.org/std/mem/fn.replace.html" target="_blank" rel="noopener">std::mem::replace ↗</a><a href="https://doc.rust-lang.org/std/default/trait.Default.html" target="_blank" rel="noopener">Default ↗</a></p></div></section>
+<section><h3>Problem</h3><div><p>Kroz referencu vrednost može da se čita i menja, ali ne i da se <b>odnese</b>. Na njenom mestu bi ostala rupa, a vlasnik bi i dalje mislio da tu nešto ima. Zato se ovo ne prevodi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rows = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>]];
+<span class="t-kw">let</span> first = rows[<span class="t-num">0</span>]; <span class="t-com">// greška: vrednost se ne može izneti iz niza</span>
+rows[<span class="t-num">0</span>] = first;</pre></div></section>
+<section><h3>Rešenje</h3><div><p><code>mem::take</code> rupu odmah popuni. Vrati ono što je bilo unutra, a ostavi podrazumevanu vrednost tipa: prazan <code>Vec</code>, prazan <code>String</code>, nulu, <code>None</code>.</p>
+<pre><span class="t-kw">use</span> std::mem;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rows = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>]];
+<span class="t-kw">let</span> first = mem::take(&amp;<span class="t-kw">mut</span> rows[<span class="t-num">0</span>]);
+
+assert_eq!(first, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(rows, [vec![], vec![<span class="t-num">3</span>, <span class="t-num">4</span>]]);</pre>
+<div class="strip"><div class="step"><span>pre  </span><div class="cells"><span class="c active"><b>1,2</b></span><span class="c "><b>3,4</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>3,4</b></span><span class="word">→</span><span class="c found"><b>1,2</b><small>first</small></span></div></div></div></div></section>
+<section><h3>Cena</h3><div><p>Sadržaj se <b>ne kopira</b>. <code>Vec</code> je mali zapis od tri broja: adresa, dužina i kapacitet. Samo on se premesti. Novi prazan <code>Vec</code> ne zauzima memoriju na heap-u dok se u njega nešto ne doda. Zato <code>take</code> nad nizom od milion elemenata traje isto koliko i nad praznim.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> big = vec![7_u8; <span class="t-num">1_000_000</span>];
+<span class="t-kw">let</span> address = big.as_ptr();
+<span class="t-kw">let</span> moved = std::mem::take(&amp;<span class="t-kw">mut</span> big);
+
+assert_eq!(moved.as_ptr(), address); <span class="t-com">// isti blok memorije</span>
+assert_eq!(big.capacity(), <span class="t-num">0</span>); <span class="t-com">// na starom mestu nije zauzeto ništa</span></pre>
+<p>Uobičajena zamena za ovo je <code>clone</code>, kojim se kompajler takođe umiri. On međutim kopira ceo sadržaj.</p></div></section>
+<section><h3>Čitanje jednog dok se menja drugo</h3><div><p>Rust ne dozvoljava da se jedan red tabele menja dok se kroz celu tabelu prolazi. Ako se red iznese, on više nije deo tabele, pa sukoba nema:</p>
+<pre><span class="t-kw">use</span> std::mem;
+
+<span class="t-com">// Na svaki red dodaj srednji.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">10</span>, <span class="t-num">20</span>], vec![<span class="t-num">5</span>, <span class="t-num">5</span>]];
+<span class="t-kw">let</span> middle = mem::take(&amp;<span class="t-kw">mut</span> grid[<span class="t-num">1</span>]);
+<span class="t-kw">for</span> row <span class="t-kw">in</span> grid.iter_mut() {
+    <span class="t-kw">for</span> (value, add) <span class="t-kw">in</span> row.iter_mut().zip(&amp;middle) {
+        *value += add;
+    }
+}
+grid[<span class="t-num">1</span>] = middle; <span class="t-com">// vrati ga na mesto</span>
+assert_eq!(grid, [[<span class="t-num">11</span>, <span class="t-num">22</span>], [<span class="t-num">10</span>, <span class="t-num">20</span>], [<span class="t-num">15</span>, <span class="t-num">25</span>]]);</pre>
+<p>Za vreme petlje je na mestu srednjeg reda prazan <code>Vec</code>, pa unutrašnja petlja nad njim ne radi ništa. Tako radi izabrano rešenje zadatka <a href="../problems/leetcode_0073_set_matrix_zeroes/index.html#red_koji_nestaje">Set Matrix Zeroes</a>, gde izneti red služi kao beležnica.</p>
+<p>Kad su potrebna dva dela istog niza istovremeno, bez iznošenja, služi i <a href="split-at-mut.html">split_at_mut</a>.</p></div></section>
+<section><h3>Pražnjenje uz nastavak rada</h3><div><p>Čest obrazac je da se nešto skuplja, pa preda dalje, i da skupljanje krene ispočetka:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> current = <span class="t-ty">String</span>::new();
+<span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">"rust i vec"</span>.chars() {
+    <span class="t-kw">if</span> c == <span class="t-num">' '</span> {
+        <span class="t-com">// current se preda, a na njegovom mestu ostane prazan String.</span>
+        words.push(std::mem::take(&amp;<span class="t-kw">mut</span> current));
+    } <span class="t-kw">else</span> {
+        current.push(c);
+    }
+}
+words.push(current);
+assert_eq!(words, [<span class="t-num">"rust"</span>, <span class="t-num">"i"</span>, <span class="t-num">"vec"</span>]);</pre></div></section>
+<section><h3>Srodne funkcije</h3><div><div class="scroll"><table><thead><tr><th>Funkcija</th><th>Šta ostavi na mestu</th></tr></thead><tbody><tr><td><code>mem::take(&amp;mut x)</code></td><td>podrazumevanu vrednost</td></tr><tr><td><code>mem::replace(&amp;mut x, v)</code></td><td>vrednost <code>v</code> koju zadaš</td></tr><tr><td><a href="mem-swap.html">mem::swap</a><code>(&amp;mut x, &amp;mut y)</code></td><td>ono što je bilo u drugoj</td></tr><tr><td><a href="take.html">Option::take</a></td><td><code>None</code>; isto što i <code>mem::take</code> nad <code>Option</code></td></tr></tbody></table></div>
+<p><code>mem::replace</code> je potreban kad tip nema podrazumevanu vrednost, ili kad prazna nije ono što treba da ostane:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> state = <span class="t-num">5</span>;
+<span class="t-kw">let</span> old = std::mem::replace(&amp;<span class="t-kw">mut</span> state, <span class="t-num">9</span>);
+assert_eq!((old, state), (<span class="t-num">5</span>, <span class="t-num">9</span>));</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zaboravljeno vraćanje.</b> Program se uredno prevede, a na mestu ostane prazan niz. Kompajler tu ne pomaže.</li><li><b>Izlazak pre vraćanja.</b> <code>return</code> ili <code>?</code> između iznošenja i vraćanja ostavi podatke oštećene. Zato neka to dvoje bude što bliže.</li><li><b>Kapacitet se ne zadržava.</b> Novi <code>Vec</code> kreće od nule. Ako se isti prostor puni iznova u petlji, bolje je <code>clear()</code>, koji sadržaj odbaci, a memoriju zadrži.</li><li><b>Tip mora da ima <code>Default</code>.</b> Za sopstvene tipove se dodaje sa <code>#[derive(Default)]</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="clone.html">clone</a><a class="tag" href="oznake-u-prvom-redu-i-koloni.html">First row and column as markers</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="split-at-mut.html">split_at_mut</a><a class="tag" href="string.html">String</a><a class="tag" href="take.html">take</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":59,"of":117,"prev":{"name":"mem::swap","href":"mem-swap.html"},"next":{"name":"&mut Option","href":"mut-option.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "replace": [
+    {"n": 10, "edit_distance_dp": 359.9, "every_position": 34.2, "prefix_suffix": 33.2, "first_mismatch": 30.3},
+    {"n": 30, "edit_distance_dp": 2516.5, "every_position": 60.2, "prefix_suffix": 56.6, "first_mismatch": 36.3},
+    {"n": 100, "edit_distance_dp": 27019.1, "every_position": 153.8, "prefix_suffix": 114.9, "first_mismatch": 61.3},
+    {"n": 300, "edit_distance_dp": 243951.4, "every_position": 406.0, "prefix_suffix": 263.4, "first_mismatch": 127.9},
+    {"n": 1000, "edit_distance_dp": 2598969.9, "every_position": 1258.3, "prefix_suffix": 764.1, "first_mismatch": 355.7},
+    {"n": 3000, "edit_distance_dp": 23406714.8, "every_position": 3724.0, "prefix_suffix": 2222.1, "first_mismatch": 999.4},
+    {"n": 10000, "edit_distance_dp": null, "every_position": 12303.8, "prefix_suffix": 7315.0, "first_mismatch": 3233.3}
+  ],
+  "delete": [
+    {"n": 10, "edit_distance_dp": 332.5, "every_position": 49.0, "prefix_suffix": 30.3, "first_mismatch": 30.0},
+    {"n": 30, "edit_distance_dp": 2382.8, "every_position": 190.3, "prefix_suffix": 52.3, "first_mismatch": 36.4},
+    {"n": 100, "edit_distance_dp": 26960.7, "every_position": 1637.8, "prefix_suffix": 99.6, "first_mismatch": 59.5},
+    {"n": 300, "edit_distance_dp": 235663.7, "every_position": 13223.1, "prefix_suffix": 244.1, "first_mismatch": 127.0},
+    {"n": 1000, "edit_distance_dp": 2589411.4, "every_position": 128664.6, "prefix_suffix": 743.1, "first_mismatch": 351.2},
+    {"n": 3000, "edit_distance_dp": 23306078.4, "every_position": 1229502.7, "prefix_suffix": 2146.5, "first_mismatch": 1001.6},
+    {"n": 10000, "edit_distance_dp": null, "every_position": 14591483.0, "prefix_suffix": 7060.7, "first_mismatch": 3241.8}
+  ],
+  "two": [
+    {"n": 10, "edit_distance_dp": 355.9, "every_position": 47.1, "prefix_suffix": 34.8, "first_mismatch": 30.4},
+    {"n": 30, "edit_distance_dp": 2458.2, "every_position": 95.5, "prefix_suffix": 47.4, "first_mismatch": 36.2},
+    {"n": 100, "edit_distance_dp": 27107.8, "every_position": 211.3, "prefix_suffix": 88.1, "first_mismatch": 54.2},
+    {"n": 300, "edit_distance_dp": 235653.2, "every_position": 546.6, "prefix_suffix": 194.7, "first_mismatch": 103.2},
+    {"n": 1000, "edit_distance_dp": 2599752.1, "every_position": 1668.3, "prefix_suffix": 546.7, "first_mismatch": 262.4},
+    {"n": 3000, "edit_distance_dp": 23324515.6, "every_position": 4925.8, "prefix_suffix": 1537.2, "first_mismatch": 718.6},
+    {"n": 10000, "edit_distance_dp": null, "every_position": 16325.6, "prefix_suffix": 5008.4, "first_mismatch": 2306.1}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Backtracking",
+  "serbian": "Vraćanje unazad",
+  "summary": "Izaberi, reši ostatak, povuci izbor: od podskupova do dama na tabli.",
+  "intro": "Kostur koda je na svim stanicama isti. Menjaju se samo tri stvari: šta se bira, od čega se bira i kada se odustaje.",
+  "steps": [
+    { "page": "concepts/vracanje-unazad", "why": "Kostur i stablo izbora. Nacrtaj to stablo za tri broja, jer se sve ostale stanice čitaju preko njega." },
+    { "page": 78, "scene": "vracanje", "why": "Najprostije stablo: svaki čvor je već jedan odgovor. Sledeći broj se uzima samo desno od prethodnog. Izabrano rešenje na stranici je drugo, bez vraćanja." },
+    { "page": 77, "scene": "vracanje", "why": "Dodaje se uslov za kraj, tačno k brojeva, i prvo odustajanje: ne počinji izbor koji nema od čega da se dovrši." },
+    { "page": 39, "scene": "vracanje", "why": "Isti broj sme ponovo, pa se sledeći izbor ne pomera udesno. U kodu je to mala razlika, a menja celo stablo." },
+    { "page": "concepts/preskakanje-duplikata", "why": "Kad u ulazu ima jednakih brojeva, isti odgovor nastaje više puta. Uredi ih i preskoči ponovljen izbor za isto mesto." },
+    { "page": 90, "scene": "vracanje", "why": "Zadatak 78 sa uređenim ulazom i tim jednim uslovom. Uporedi dva koda red po red." },
+    { "page": 46, "scene": "oznake", "why": "Sada je redosled bitan, pa se ne bira samo desno, nego od svih koji nisu uzeti. Zato se uz svaki broj pamti da li je zauzet." },
+    { "page": 47, "scene": "oznake", "why": "Oznake i preskakanje jednakih zajedno. Pazi na uslov: jednak levi sused smeta samo ako nije uzet." },
+    { "page": "concepts/odsecanje", "why": "Do sada su skoro sve grane vodile do odgovora. Ovde je pitanje kako da se loša grana prepozna pre ulaska." },
+    { "page": 22, "scene": "vracanje", "why": "Dva kratka pravila o broju zagrada uklone sve neispravne tekstove, pa nijedna grana ne propadne." },
+    { "page": 79, "scene": "oznaka", "why": "Izbor je sada sledeće polje na tabli. Povlačenje izbora je vraćanje slova na mesto, i lako se zaboravi." },
+    { "page": 51, "scene": "oznake", "why": "Završna stanica: izbor po redovima, oznake za kolone i dijagonale, i odustajanje čim u redu nema slobodnog polja." }
+  ]
+}

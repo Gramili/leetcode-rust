@@ -1,0 +1,13 @@
+{
+  "all": [
+    {"n": 4, "compare_queens": 254.1, "bitmask": 83.6, "memo": 1210.9, "mirror": 47.8},
+    {"n": 5, "compare_queens": 922.7, "bitmask": 227.0, "memo": 3137.7, "mirror": 125.6},
+    {"n": 6, "compare_queens": 3759.3, "bitmask": 743.0, "memo": 10544.8, "mirror": 388.6},
+    {"n": 7, "compare_queens": 23670.3, "bitmask": 2700.1, "memo": 43832.7, "mirror": 1376.6},
+    {"n": 8, "compare_queens": 161834.0, "bitmask": 10224.4, "memo": 123190.7, "mirror": 5191.0},
+    {"n": 9, "compare_queens": 870822.8, "bitmask": 67955.7, "memo": 709785.3, "mirror": 35540.1},
+    {"n": 10, "compare_queens": 4480798.0, "bitmask": 319916.8, "memo": 3200530.0, "mirror": 174865.0},
+    {"n": 11, "compare_queens": 23247979.0, "bitmask": 1556453.0, "memo": 14895230.0, "mirror": 854955.6},
+    {"n": 12, "compare_queens": 110373375.0, "bitmask": 6788171.0, "memo": 64364257.0, "mirror": 4106257.0}
+  ]
+}

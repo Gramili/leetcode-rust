@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sieve</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Sieve</h1><p><b>Sito.</b> Umesto da se svaki broj ispituje, redom se precrtavaju umnošci prostih brojeva. Ono što ostane neprecrtano je prosto.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kad treba znati da li je <b>jedan</b> broj prost, isprobaju se delioci do njegovog korena. Kad treba znati za <b>sve</b> brojeve do neke granice, to je loš put: svaki broj se ispituje ispočetka, a o njegovim susedima se već mnogo zna.</p>
+<p>Sito okreće pitanje. Umesto „šta deli ovaj broj“, pita „koje sve brojeve deli ovaj prost“. Na to pitanje se odgovara bez ijednog deljenja, samo skakanjem za isti korak.</p>
+<p>Postupak je star preko dve hiljade godina i zove se Eratostenovo sito.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Na početku nijedan broj nije precrtan. Ide se od 2 naviše. Ako broj p nije precrtan, prost je, i precrtaju se svi njegovi umnošci od p · p nadalje. Ako jeste, preskače se.</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>10</b></span><span class="c "><b>11</b></span><span class="c "><b>12</b></span><span class="c "><b>13</b></span><span class="c "><b>14</b></span><span class="c "><b>15</b></span><span class="c "><b>16</b></span></div></div><div class="step"><span>p = 2  </span><div class="cells"><span class="c found"><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>6</b></span><span class="c "><b>7</b></span><span class="c active"><b>8</b></span><span class="c "><b>9</b></span><span class="c active"><b>10</b></span><span class="c "><b>11</b></span><span class="c active"><b>12</b></span><span class="c "><b>13</b></span><span class="c active"><b>14</b></span><span class="c "><b>15</b></span><span class="c active"><b>16</b></span></div></div><div class="step"><span>p = 3  </span><div class="cells"><span class="c "><b>2</b></span><span class="c found"><b>3</b></span><span class="c dim"><b>4</b></span><span class="c "><b>5</b></span><span class="c dim"><b>6</b></span><span class="c "><b>7</b></span><span class="c dim"><b>8</b></span><span class="c active"><b>9</b></span><span class="c dim"><b>10</b></span><span class="c "><b>11</b></span><span class="c active"><b>12</b></span><span class="c "><b>13</b></span><span class="c dim"><b>14</b></span><span class="c active"><b>15</b></span><span class="c dim"><b>16</b></span></div></div><div class="step"><span>ostalo </span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c dim"><b>4</b></span><span class="c found"><b>5</b></span><span class="c dim"><b>6</b></span><span class="c found"><b>7</b></span><span class="c dim"><b>8</b></span><span class="c dim"><b>9</b></span><span class="c dim"><b>10</b></span><span class="c found"><b>11</b></span><span class="c dim"><b>12</b></span><span class="c found"><b>13</b></span><span class="c dim"><b>14</b></span><span class="c dim"><b>15</b></span><span class="c dim"><b>16</b></span></div></div></div>
+<p>Broj 4 je precrtan, pa se preskače. Za p = 5 bi se krenulo od 25, a to je već van opsega.</p>
+<pre><span class="t-com">/// Tabela za brojeve od 0 do n - 1: da li je broj prost.</span>
+<span class="t-kw">fn</span> sieve(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> prime = vec![<span class="t-kw">true</span>; n];
+    <span class="t-com">// 0 i 1 nisu prosti; za n ispod 2 ta mesta ne postoje</span>
+    <span class="t-kw">for</span> small <span class="t-kw">in</span> prime.iter_mut().take(<span class="t-num">2</span>) {
+        *small = <span class="t-kw">false</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> p = <span class="t-num">2</span>;
+    <span class="t-kw">while</span> p * p &lt; n {
+        <span class="t-kw">if</span> prime[p] {
+            <span class="t-kw">for</span> multiple <span class="t-kw">in</span> (p * p..n).step_by(p) {
+                prime[multiple] = <span class="t-kw">false</span>;
+            }
+        }
+        p += <span class="t-num">1</span>;
+    }
+    prime
+}
+
+<span class="t-kw">let</span> prime = sieve(<span class="t-num">17</span>);
+<span class="t-kw">let</span> found: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">17</span>).filter(|&amp;m| prime[m]).collect();
+assert_eq!(found, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">11</span>, <span class="t-num">13</span>]);
+assert_eq!(sieve(<span class="t-num">1</span>), [<span class="t-kw">false</span>]);
+assert!(sieve(<span class="t-num">0</span>).is_empty());</pre>
+<p>Na delu, sa precrtavanjem korak po korak: <a href="../problems/leetcode_0204_count_primes/index.html#sito">Count Primes</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Treba pokazati dve stvari.</p>
+<p><b>Prost broj se ne precrta nikad.</b> Precrtava se samo p · q, gde je q bar 2, a takav broj je složen.</p>
+<p><b>Svaki složen broj se precrta, i to na vreme.</b> Neka je m složen, a p njegov najmanji činilac veći od 1. Tada je p prost, jer bi inače i sam imao manji činilac. Zato p u svom trenutku nije precrtan, i njegovi umnošci se precrtavaju. Pošto je m = p · q i q nije manje od p, važi p · p ≤ m, pa je i m među njima.</p>
+<p>Iz drugog dela sledi i zašto petlja sme da stane: kad je p · p ≥ n, složenog broja sa najmanjim činiocem p ispod n nema.</p></div></section>
+<section><h3>Zašto se kreće od p · p</h3><div><p>Umnošci 2p, 3p, …, (p − 1)p imaju činilac manji od p. Svaki od njih je precrtan ranije. Za p = 7 je prvi nov broj 49, a 14, 21, 28, 35 i 42 su već otišli.</p>
+<p>Ko krene od 2p, dobije isti odgovor uz više upisa. Ko krene od p, precrta i sam prost broj.</p></div></section>
+<section><h3>Složenost</h3><div><p>Za svaki prost p ima oko n / p upisa. Ukupno je to n puta zbir recipročnih vrednosti prostih brojeva do korena, a taj zbir raste kao log log n, izuzetno sporo. Za n = 5.000.000 je oko 2,3.</p>
+<ul><li><b>Vreme: O(n log log n)</b>, u praksi nekoliko upisa po broju.</li><li><b>Memorija: O(n)</b>, jedan bajt po broju, ili jedan bit.</li></ul></div></section>
+<section><h3>Samo neparni brojevi</h3><div><p>Jedini paran prost broj je 2. Ako se parni izostave, niz je upola kraći, a nestane i petlja za p = 2, u kojoj je najviše upisa. Mesto i tada znači broj 2i + 1, a broj m stoji na mestu m / 2.</p>
+<pre><span class="t-com">/// Koliko ima prostih brojeva manjih od n.</span>
+<span class="t-kw">fn</span> count_primes(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">if</span> n &lt; <span class="t-num">3</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> crossed = vec![<span class="t-kw">false</span>; n / <span class="t-num">2</span>];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> p = <span class="t-num">3</span>;
+    <span class="t-kw">while</span> p * p &lt; n {
+        <span class="t-kw">if</span> !crossed[p / <span class="t-num">2</span>] {
+            <span class="t-com">// skok za p mesta je skok za 2p brojeva: opet neparan</span>
+            <span class="t-kw">for</span> slot <span class="t-kw">in</span> crossed[p * p / <span class="t-num">2</span>..].iter_mut().step_by(p) {
+                *slot = <span class="t-kw">true</span>;
+            }
+        }
+        p += <span class="t-num">2</span>;
+    }
+    <span class="t-com">// broj 1 na mestu 0 se broji umesto broja 2, koji nema mesto</span>
+    crossed.iter().filter(|&amp;&amp;gone| !gone).count()
+}
+
+assert_eq!(count_primes(<span class="t-num">10</span>), <span class="t-num">4</span>);
+assert_eq!(count_primes(<span class="t-num">53</span>), <span class="t-num">15</span>); <span class="t-com">// 53 je prost, ali nije ispod 53</span>
+assert_eq!(count_primes(<span class="t-num">100</span>), <span class="t-num">25</span>);
+assert_eq!(count_primes(<span class="t-num">2</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Po blokovima</h3><div><p>Kad niz ne staje u brzu memoriju procesora, svaki prolaz ga ponovo dovlači. Isti posao se zato uradi deo po deo: prvo se preseje jedan blok do kraja, za sve proste brojeve, pa tek onda sledeći. Za svaki prost broj se pamti samo dokle je stigao.</p>
+<p>Potrebni su jedino prosti brojevi do korena iz granice. Memorije tako treba <b>O(√n)</b> i jedan blok, a ne O(n).</p>
+<pre><span class="t-com">/// Prosti brojevi od `low` do `high` (bez `high`), za low bar 2.</span>
+<span class="t-kw">fn</span> primes_between(low: <span class="t-ty">usize</span>, high: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> crossed = vec![<span class="t-kw">false</span>; high.saturating_sub(low)];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> p = <span class="t-num">2</span>;
+    <span class="t-kw">while</span> p * p &lt; high {
+        <span class="t-com">// prvi umnožak u bloku, ali ne manji od p · p</span>
+        <span class="t-kw">let</span> first = low.div_ceil(p).max(p) * p;
+        <span class="t-kw">for</span> multiple <span class="t-kw">in</span> (first..high).step_by(p) {
+            crossed[multiple - low] = <span class="t-kw">true</span>;
+        }
+        p += <span class="t-num">1</span>;
+    }
+    (low..high).filter(|&amp;m| !crossed[m - low]).collect()
+}
+
+assert_eq!(primes_between(<span class="t-num">90</span>, <span class="t-num">110</span>), [<span class="t-num">97</span>, <span class="t-num">101</span>, <span class="t-num">103</span>, <span class="t-num">107</span>, <span class="t-num">109</span>]);
+assert_eq!(primes_between(<span class="t-num">2</span>, <span class="t-num">12</span>), [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">11</span>]);
+<span class="t-com">// daleko od nule, a bez niza od milijardu mesta</span>
+<span class="t-kw">let</span> far = primes_between(<span class="t-num">1_000_000_000</span>, <span class="t-num">1_000_000_010</span>);
+assert_eq!(far, [<span class="t-num">1_000_000_007</span>, <span class="t-num">1_000_000_009</span>]);</pre>
+<p>Radi kratkoće ovde p prolazi kroz sve brojeve do korena, i složene. Njihovi umnošci su ionako precrtani, pa je odgovor isti, uz suvišan posao. U pravom programu se prvo prosejaju prosti do korena.</p>
+<p>Izmereno u zadatku <a href="../problems/leetcode_0204_count_primes/index.html#blokovi">204</a>: na najvećem ulazu, gde niz neparnih ima 2,5 MB, blokovi od 32 KB su osetno brži od običnog sita, a na malim ulazima razlike nema ili su malo sporiji.</p></div></section>
+<section><h3>Najmanji činilac svakog broja</h3><div><p>U niz se može upisati više od „precrtan“: broj koji ga je precrtao. Ako se upisuje samo prvi put, to je <b>najmanji činilac</b>. Tada se svaki broj do granice rastavlja na činioce sa nekoliko čitanja, bez probanja delilaca.</p>
+<pre><span class="t-kw">fn</span> least_factors(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> least: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).collect(); <span class="t-com">// prost je svoj činilac</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> p = <span class="t-num">2</span>;
+    <span class="t-kw">while</span> p * p &lt; n {
+        <span class="t-kw">if</span> least[p] == p {
+            <span class="t-kw">for</span> multiple <span class="t-kw">in</span> (p * p..n).step_by(p) {
+                <span class="t-kw">if</span> least[multiple] == multiple {
+                    least[multiple] = p;
+                }
+            }
+        }
+        p += <span class="t-num">1</span>;
+    }
+    least
+}
+
+<span class="t-kw">fn</span> factors(<span class="t-kw">mut</span> m: <span class="t-ty">usize</span>, least: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> m &gt; <span class="t-num">1</span> {
+        out.push(least[m]);
+        m /= least[m];
+    }
+    out
+}
+
+<span class="t-kw">let</span> least = least_factors(<span class="t-num">1000</span>);
+assert_eq!(factors(<span class="t-num">360</span>, &amp;least), [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);
+assert_eq!(factors(<span class="t-num">997</span>, &amp;least), [<span class="t-num">997</span>]);</pre></div></section>
+<section><h3>Linearno sito</h3><div><p>Obično sito precrta 45 dvaput, jer je umnožak i broja 3 i broja 5. Linearno sito dozvoljava da broj precrta samo njegov najmanji činilac. Svaki broj i precrta i · p za proste p redom, i stane čim p podeli i. Složenost je tada O(n).</p>
+<p>Korak po korak je u <a href="../problems/leetcode_0204_count_primes/index.html#linearno">istom zadatku</a>. Tamo je i izmereno da je u Rustu na svim veličinama do 5.000.000 <b>sporije</b> od običnog sita: upisa je manje, ali svaki traži i deljenje, i skače po memoriji. Vredi kad se usput beleže najmanji činioci, a ne radi same brzine.</p></div></section>
+<section><h3>Druge upotrebe</h3><div><p>Isti obrazac, „za svako p obiđi umnoške“, radi i kad se ne traže prosti brojevi. Broj delilaca svakog broja do n dobija se tako što svaki d doda jedan svim svojim umnošcima:</p>
+<pre><span class="t-kw">fn</span> divisor_counts(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">for</span> d <span class="t-kw">in</span> <span class="t-num">1</span>..n {
+        <span class="t-kw">for</span> multiple <span class="t-kw">in</span> (d..n).step_by(d) {
+            count[multiple] += <span class="t-num">1</span>;
+        }
+    }
+    count
+}
+
+<span class="t-kw">let</span> count = divisor_counts(<span class="t-num">13</span>);
+assert_eq!(count[<span class="t-num">12</span>], <span class="t-num">6</span>); <span class="t-com">// 1, 2, 3, 4, 6, 12</span>
+assert_eq!(count[<span class="t-num">7</span>], <span class="t-num">2</span>); <span class="t-com">// prost</span></pre>
+<p>Ovde se umnošci obilaze za svaki broj, a ne samo za proste, pa je posla n/1 + n/2 + n/3 + …, što je O(n log n).</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Jedan broj.</b> Deljenje do korena traži √n koraka i nimalo memorije, a sito n. Za brojeve od dvadeset cifara ni to nije dovoljno, i koriste se posebni testovi prostosti iz biblioteka.</li><li><b>Granica nije poznata unapred.</b> Sito mora da zna dokle ide. Može da se produžava blok po blok, ili da se granica udvostruči i sve uradi ponovo.</li><li><b>Traži se „k-ti prost broj“.</b> Prvo treba proceniti granicu ispod koje ih ima bar k.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Da li se granica broji.</b> „Manji od n“ i „do n“ se razlikuju baš kad je n prost. Niz za „do n“ ima n + 1 mesto.</li><li><b>Mali n.</b> Za n = 0 i n = 1 mesta 0 i 1 ne postoje, pa upis <code>prime[1] = false</code> prekida program.</li><li><b>Uslov <code>p * p &lt; n</code>.</b> Za niz dužine n+1 uslov je <code>p * p &lt;= n</code>. Sa pogrešnim znakom kvadrat prostog broja, kao 49, ostane neprecrtan.</li><li><b>Prekoračenje.</b> <code>p * p</code> u tipu <code>i32</code> izlazi iz opsega već za p = 46.341. Ako petlja po p ide do n, a ne do korena, to se lako desi. Sa <code>usize</code> na 64-bitnom računaru nema tog problema.</li><li><b>Niz na stack-u.</b> Veliki niz treba da bude <code>Vec</code>, a ne <code>[bool; 5_000_000]</code>.</li></ul>
+<pre>assert_eq!(46_341_i32.checked_mul(<span class="t-num">46_341</span>), <span class="t-ty">None</span>);
+assert_eq!(46_340_i32.checked_mul(<span class="t-num">46_340</span>), <span class="t-ty">Some</span>(<span class="t-num">2_147_395_600</span>));</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0204_count_primes/index.html">204. Count Primes</a>: Koliko ima prostih brojeva strogo manjih od n?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="fill.html">fill</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="step-by.html">step_by</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":114,"of":145,"prev":{"name":"Shifting values","href":"pomeranje-vrednosti.html"},"next":{"name":"Sign as a marker","href":"oznaka-u-znaku.html"}}]);</script>
+</body>
+</html>

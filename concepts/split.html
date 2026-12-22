@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">split</h1><p>Deli isečak ili tekst na delove na mestu razdvajača, bez kopiranja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.split" target="_blank" rel="noopener">slice::split ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split" target="_blank" rel="noopener">str::split ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_once" target="_blank" rel="noopener">str::split_once ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_whitespace" target="_blank" rel="noopener">str::split_whitespace ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>split</code> seče na svakom razdvajaču i vraća delove između. Sam razdvajač ne ulazi ni u jedan:</p>
+<pre><span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = <span class="t-num">"ab*cd*e"</span>.split(<span class="t-num">'*'</span>).collect();
+assert_eq!(parts, [<span class="t-num">"ab"</span>, <span class="t-num">"cd"</span>, <span class="t-num">"e"</span>]);</pre>
+<div class="strip"><div class="step"><span>tekst </span><div class="cells"><span class="c "><b>a</b></span><span class="c "><b>b</b></span><span class="c dim"><b>*</b></span><span class="c "><b>c</b></span><span class="c "><b>d</b></span><span class="c dim"><b>*</b></span><span class="c "><b>e</b></span></div></div><div class="step"><span>delovi</span><div class="cells"><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>c</b></span><span class="c compare"><b>d</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>e</b></span></div></div></div>
+<p>Postoji i za <a href="isecak.html">isečke</a>. Tamo se umesto razdvajača daje uslov:</p>
+<pre><span class="t-kw">let</span> pattern = b<span class="t-num">"ab*cd*e"</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> parts = pattern.split(|&amp;x| x == <span class="t-num">b'*'</span>);
+assert_eq!(parts.next(), <span class="t-ty">Some</span>(&amp;b<span class="t-num">"ab"</span>[..]));
+assert_eq!(parts.next(), <span class="t-ty">Some</span>(&amp;b<span class="t-num">"cd"</span>[..]));
+assert_eq!(parts.next(), <span class="t-ty">Some</span>(&amp;b<span class="t-num">"e"</span>[..]));
+assert_eq!(parts.next(), <span class="t-ty">None</span>);</pre>
+<p>Delovi su pogledi u početni niz. Ništa se ne kopira i ne zauzima se memorija. Sledeći deo se traži tek kad ga neko zatraži.</p></div></section>
+<section><h3>Prazni delovi</h3><div><p>Delova ima uvek <b>jedan više</b> nego razdvajača. Zato dva razdvajača zaredom, ili razdvajač na kraju, daju prazan deo:</p>
+<pre><span class="t-kw">let</span> count = |text: &amp;<span class="t-ty">str</span>| text.split(<span class="t-num">'*'</span>).count();
+assert_eq!(count(<span class="t-num">"a*b"</span>), <span class="t-num">2</span>);
+assert_eq!(count(<span class="t-num">"a**b"</span>), <span class="t-num">3</span>); <span class="t-com">// "a", "", "b"</span>
+assert_eq!(count(<span class="t-num">"*"</span>), <span class="t-num">2</span>);    <span class="t-com">// "", ""</span>
+assert_eq!(count(<span class="t-num">""</span>), <span class="t-num">1</span>);     <span class="t-com">// ""</span></pre>
+<p>Poslednji red iznenađuje najčešće: prazan tekst ima jedan deo, i on je prazan. Ako prazni ne trebaju, izostave se:</p>
+<pre><span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = <span class="t-num">"**a**b*"</span>.split(<span class="t-num">'*'</span>).filter(|x| !x.is_empty()).collect();
+assert_eq!(parts, [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>]);</pre></div></section>
+<section><h3>Za reči odvojene razmacima</h3><div><p><code>split(' ')</code> na dva razmaka daje prazan deo. <code>split_whitespace</code> sve uzastopne razmake računa kao jedan, i preskače one na krajevima:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"  jedan  dva "</span>;
+assert_eq!(text.split_whitespace().collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), [<span class="t-num">"jedan"</span>, <span class="t-num">"dva"</span>]);
+assert_eq!(text.split(<span class="t-num">' '</span>).count(), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Samo prvi razdvajač</h3><div><p><code>split_once</code> vraća dva dela, ili <code>None</code> ako razdvajača nema. Zgodan je za parove kao što su <code>ime=vrednost</code>:</p>
+<pre>assert_eq!(<span class="t-num">"a=b=c"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">Some</span>((<span class="t-num">"a"</span>, <span class="t-num">"b=c"</span>)));
+assert_eq!(<span class="t-num">"abc"</span>.split_once(<span class="t-num">'='</span>), <span class="t-ty">None</span>);</pre>
+<p>Više o njoj je na stranici <a href="split-once.html">split_once</a>.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0044_wildcard_matching/index.html#komadi">Wildcard Matching</a> zvezdice dele obrazac na komade, i svaki se traži posebno. Dve zvezdice zaredom daju prazan komad, a on ne traži ništa, pa se preskače.</p></div></section>
+<section><h3>Slične metode</h3><div><ul><li><a href="chunks.html">chunks</a> seče na delove iste dužine, bez obzira na sadržaj.</li><li><a href="chunk-by.html">chunk_by</a> seče <b>između</b> elemenata i ništa ne izbacuje.</li><li><code>split_at(k)</code> seče na jednom mestu, po indeksu.</li><li><code>rsplit</code> ide od kraja, a <code>splitn(k, …)</code> staje posle k delova.</li><li><code>split_mut</code> daje delove koji smeju da se menjaju, svaki na svom mestu u nizu:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> text = *b<span class="t-num">"ot jark"</span>;
+<span class="t-kw">for</span> word <span class="t-kw">in</span> text.split_mut(|&amp;x| x == <span class="t-num">b' '</span>) {
+    word.reverse();
+}
+assert_eq!(&amp;text, b<span class="t-num">"to kraj"</span>);</pre>
+<p>Pošto vraća i poslednji deo, iza kog razdvajača nema, ne treba poseban uslov za kraj. Tako se ispravljaju reči u zadatku <a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html#dva_obrtanja">Reverse Words in a String II</a>.</p>
+<ul><li><code>split_inclusive</code> ostavlja razdvajač na kraju dela.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Isečak traži funkciju, a tekst ne mora.</b> Kod <code>&amp;str</code> razdvajač može biti znak, tekst ili uslov. Kod <code>&amp;[u8]</code> je uvek uslov.</li><li><b>Rezultat je iterator.</b> Za broj delova ili pristup po indeksu treba <code>count()</code> ili <code>collect()</code>.</li><li><b>Delovi zavise od početnog teksta.</b> Dok oni postoje, tekst ne sme da se menja ni da se oslobodi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0165_compare_version/index.html">165. Compare Version Numbers</a>: Uporedi dve verzije oblika 1.02.3 revizija po revizija.</li><li><a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html">186. Reverse Words in a String II</a>: Obrni redosled reči u nizu znakova, bez drugog niza.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="chunks.html">chunks</a><a class="tag" href="join-i-concat.html">join and concat</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="split-at.html">split_at</a><a class="tag" href="split-once.html">split_once</a><a class="tag" href="split-whitespace.html">split_whitespace</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="strip-prefix.html">strip_prefix</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":88,"of":117,"prev":{"name":"splice","href":"splice.html"},"next":{"name":"split_at","href":"split-at.html"}}]);</script>
+</body>
+</html>

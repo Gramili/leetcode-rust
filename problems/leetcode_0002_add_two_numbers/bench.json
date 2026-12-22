@@ -1,0 +1,29 @@
+{
+  "equal": [
+    {"n": 10, "digit_vectors": 585.5, "recursive": 308.2, "new_list": 289.6, "in_place": 136.1},
+    {"n": 30, "digit_vectors": 1356.2, "recursive": 945.0, "new_list": 821.9, "in_place": 373.1},
+    {"n": 100, "digit_vectors": 4426.2, "recursive": 3354.6, "new_list": 2974.2, "in_place": 1413.8},
+    {"n": 300, "digit_vectors": 21112.9, "recursive": 9729.8, "new_list": 8635.2, "in_place": 4311.3},
+    {"n": 1000, "digit_vectors": 64776.3, "recursive": 31332.0, "new_list": 26698.5, "in_place": 12168.2},
+    {"n": 3000, "digit_vectors": 189133.5, "recursive": 95268.9, "new_list": 79741.1, "in_place": 35700.1},
+    {"n": 10000, "digit_vectors": 622682.4, "recursive": 324089.7, "new_list": 266105.6, "in_place": 117956.2}
+  ],
+  "second_short": [
+    {"n": 10, "digit_vectors": 426.1, "recursive": 230.2, "new_list": 205.8, "in_place": 32.3},
+    {"n": 30, "digit_vectors": 937.1, "recursive": 612.1, "new_list": 536.7, "in_place": 32.2},
+    {"n": 100, "digit_vectors": 2747.6, "recursive": 2036.4, "new_list": 1725.2, "in_place": 33.4},
+    {"n": 300, "digit_vectors": 14721.0, "recursive": 6404.2, "new_list": 5317.6, "in_place": 38.1},
+    {"n": 1000, "digit_vectors": 46396.3, "recursive": 21090.0, "new_list": 16972.3, "in_place": 72.9},
+    {"n": 3000, "digit_vectors": 131682.3, "recursive": 63642.3, "new_list": 50673.2, "in_place": 172.4},
+    {"n": 10000, "digit_vectors": 432901.8, "recursive": 221742.0, "new_list": 169025.2, "in_place": 405.2}
+  ],
+  "first_short": [
+    {"n": 10, "digit_vectors": 426.9, "recursive": 293.8, "new_list": 265.6, "in_place": 230.8},
+    {"n": 30, "digit_vectors": 1116.7, "recursive": 778.1, "new_list": 684.2, "in_place": 663.9},
+    {"n": 100, "digit_vectors": 3279.9, "recursive": 2466.7, "new_list": 2214.5, "in_place": 2106.3},
+    {"n": 300, "digit_vectors": 17540.8, "recursive": 7648.6, "new_list": 6626.4, "in_place": 6446.1},
+    {"n": 1000, "digit_vectors": 46752.1, "recursive": 21395.5, "new_list": 18290.9, "in_place": 17789.6},
+    {"n": 3000, "digit_vectors": 131347.1, "recursive": 66466.8, "new_list": 54420.0, "in_place": 52781.1},
+    {"n": 10000, "digit_vectors": 435712.8, "recursive": 224412.5, "new_list": 180917.9, "in_place": 178188.5}
+  ]
+}

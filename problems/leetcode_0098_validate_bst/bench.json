@@ -1,0 +1,26 @@
+{
+  "valid": [
+    {"n": 3, "check_subtrees": 67.8, "sorted_list": 71.2, "previous_value": 37.1, "bounds": 36.2},
+    {"n": 10, "check_subtrees": 433.7, "sorted_list": 271.8, "previous_value": 127.6, "bounds": 129.2},
+    {"n": 100, "check_subtrees": 8655.7, "sorted_list": 1906.9, "previous_value": 1482.7, "bounds": 1371.1},
+    {"n": 1000, "check_subtrees": 129704.5, "sorted_list": 16979.2, "previous_value": 14548.9, "bounds": 13478.1},
+    {"n": 3000, "check_subtrees": 477052.6, "sorted_list": 51205.8, "previous_value": 43232.1, "bounds": 40748.1},
+    {"n": 10000, "check_subtrees": 1942598.8, "sorted_list": 167221.0, "previous_value": 146428.5, "bounds": 136697.6}
+  ],
+  "chain": [
+    {"n": 3, "check_subtrees": 58.9, "sorted_list": 59.7, "previous_value": 29.0, "bounds": 28.9},
+    {"n": 10, "check_subtrees": 377.5, "sorted_list": 199.2, "previous_value": 68.6, "bounds": 72.0},
+    {"n": 100, "check_subtrees": 28618.6, "sorted_list": 1238.9, "previous_value": 940.9, "bounds": 941.8},
+    {"n": 1000, "check_subtrees": 3495163.2, "sorted_list": 12297.0, "previous_value": 9554.0, "bounds": 9430.0},
+    {"n": 3000, "check_subtrees": 36509668.9, "sorted_list": 41990.6, "previous_value": 30648.9, "bounds": 30147.9},
+    {"n": 10000, "check_subtrees": null, "sorted_list": 142264.4, "previous_value": 103979.3, "bounds": 104002.5}
+  ],
+  "broken": [
+    {"n": 3, "check_subtrees": 34.8, "sorted_list": 70.7, "previous_value": 36.3, "bounds": 30.9},
+    {"n": 10, "check_subtrees": 163.1, "sorted_list": 276.9, "previous_value": 88.3, "bounds": 66.1},
+    {"n": 100, "check_subtrees": 2649.9, "sorted_list": 1813.1, "previous_value": 610.0, "bounds": 526.1},
+    {"n": 1000, "check_subtrees": 36217.2, "sorted_list": 16215.1, "previous_value": 4991.7, "bounds": 4650.0},
+    {"n": 3000, "check_subtrees": 129088.9, "sorted_list": 49507.3, "previous_value": 14922.3, "bounds": 14008.3},
+    {"n": 10000, "check_subtrees": 458709.1, "sorted_list": 163651.7, "previous_value": 51302.2, "bounds": 46909.4}
+  ]
+}

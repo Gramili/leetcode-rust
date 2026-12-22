@@ -1,0 +1,26 @@
+{
+  "same": [
+    {"n": 2, "shrink_prefix": 210.3, "column_scan": 424.4, "binary_search": 159.9, "trie": 4590.0, "min_max": 238.3},
+    {"n": 10, "shrink_prefix": 1533.2, "column_scan": 2202.6, "binary_search": 934.1, "trie": 11844.5, "min_max": 613.2},
+    {"n": 30, "shrink_prefix": 4813.4, "column_scan": 6417.4, "binary_search": 2958.8, "trie": 29293.1, "min_max": 1517.5},
+    {"n": 100, "shrink_prefix": 16489.2, "column_scan": 22758.1, "binary_search": 9652.1, "trie": 82853.1, "min_max": 4638.1},
+    {"n": 200, "shrink_prefix": 32861.2, "column_scan": 44089.4, "binary_search": 19794.6, "trie": 161957.5, "min_max": 9124.0},
+    {"n": 1000, "shrink_prefix": 165136.6, "column_scan": 309678.7, "binary_search": 103197.6, "trie": 789857.6, "min_max": 45712.9}
+  ],
+  "late": [
+    {"n": 2, "shrink_prefix": 62.6, "column_scan": 63.7, "binary_search": 95.0, "trie": 11435.7, "min_max": 73.2},
+    {"n": 10, "shrink_prefix": 1390.3, "column_scan": 256.4, "binary_search": 565.1, "trie": 17440.4, "min_max": 458.0},
+    {"n": 30, "shrink_prefix": 4754.4, "column_scan": 766.2, "binary_search": 1649.1, "trie": 35290.7, "min_max": 1373.9},
+    {"n": 100, "shrink_prefix": 16044.8, "column_scan": 2372.0, "binary_search": 5066.3, "trie": 96003.5, "min_max": 4472.6},
+    {"n": 200, "shrink_prefix": 32933.6, "column_scan": 4904.8, "binary_search": 10207.9, "trie": 184630.4, "min_max": 9122.3},
+    {"n": 1000, "shrink_prefix": 170567.4, "column_scan": 28954.8, "binary_search": 58461.1, "trie": 1212508.0, "min_max": 48939.7}
+  ],
+  "random": [
+    {"n": 2, "shrink_prefix": 117.3, "column_scan": 122.4, "binary_search": 164.0, "trie": 11473.1, "min_max": 128.7},
+    {"n": 10, "shrink_prefix": 357.5, "column_scan": 345.4, "binary_search": 395.0, "trie": 62676.8, "min_max": 399.4},
+    {"n": 30, "shrink_prefix": 885.3, "column_scan": 857.3, "binary_search": 898.3, "trie": 134238.4, "min_max": 1034.4},
+    {"n": 100, "shrink_prefix": 2779.6, "column_scan": 2610.4, "binary_search": 2656.0, "trie": 417920.4, "min_max": 3193.1},
+    {"n": 200, "shrink_prefix": 5410.6, "column_scan": 5242.7, "binary_search": 5248.9, "trie": 929461.9, "min_max": 6144.5},
+    {"n": 1000, "shrink_prefix": 27654.8, "column_scan": 28257.2, "binary_search": 25831.9, "trie": 15730407.5, "min_max": 31269.9}
+  ]
+}

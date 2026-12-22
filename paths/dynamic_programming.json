@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Dynamic programming",
+  "serbian": "Dinamičko programiranje",
+  "summary": "Od jednog broja po koraku do tabela nad dva teksta.",
+  "intro": "Na svakoj stanici prvo rečima napiši šta znači jedno polje: „najbolji zbir za prvih i kuća“. Tek onda traži iz kojih se polja računa.",
+  "steps": [
+    { "page": "concepts/dinamicko-programiranje", "why": "Kako se od rekurzije stiže do tabele, u koracima. Vraćaj se na odeljak „Kako se dolazi do rešenja“ kad zapneš." },
+    { "page": 70, "scene": "pamcenje", "why": "Ista pitanja se ponavljaju, pa se odgovor zapiše. Posle pogledaj i izabrano rešenje, u kom od cele tabele ostanu dva broja." },
+    { "page": 198, "scene": "dva_zbira", "why": "Prva prava odluka: uzmi ili preskoči. Opet su dovoljna dva prethodna odgovora, ali se sada bira bolji." },
+    { "page": 213, "scene": "dva_reza", "why": "Ulica postaje krug. Ne traži se novo pravilo, nego način da se nov zadatak svede na prethodni." },
+    { "page": 53, "scene": "kadane", "why": "Ovde je sve u izboru pitanja: ne „najbolji deo do sada“, nego „najbolji deo koji se završava baš ovde“." },
+    { "page": 139, "scene": "prefiksi", "why": "Polje više ne zavisi od jednog ili dva prethodna, nego od bilo kog ranijeg početka, a odgovor je da ili ne." },
+    { "page": 62, "scene": "pamcenje", "why": "Pitanje sada ima dva broja, red i kolonu, pa je tabela prvi put prava tabela." },
+    { "page": "concepts/jedan-red-tabele", "why": "Kad polje gleda samo red iznad i svoj red, cela tabela nije potrebna. Važno je znati šta je u nizu staro, a šta novo." },
+    { "page": 64, "scene": "jedan_red", "why": "Primena toga: umesto broja puteva računa se najjeftiniji, i to u jednom redu." },
+    { "page": "algorithms/knapsack", "scene": "tabela", "why": "Uzmi ili preskoči iz 198, ali sa ograničenim mestom. Preostalo mesto zato postaje druga strana tabele." },
+    { "page": 221, "scene": "tabela", "why": "Prvi put trebaju tri suseda, i onaj ukoso. Razlog zašto je odgovor najmanji od njih vredi nacrtati." },
+    { "page": 72, "scene": "jedan_red", "why": "Završna stanica: dva teksta, tri suseda i po jedno značenje za svakog, dodavanje, brisanje i zamena. Izabrano rešenje na stranici je brže, ali se oslanja na ovu tabelu." }
+  ]
+}

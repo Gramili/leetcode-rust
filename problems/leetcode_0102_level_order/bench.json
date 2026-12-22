@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 3, "from_the_root": 192.4, "sort_by_depth": 193.8, "queue": 217.1, "recursive": 164.6, "current_and_next": 224.5},
+    {"n": 10, "from_the_root": 686.6, "sort_by_depth": 667.7, "queue": 593.8, "recursive": 429.6, "current_and_next": 589.8},
+    {"n": 30, "from_the_root": 2320.1, "sort_by_depth": 1954.3, "queue": 1462.5, "recursive": 1114.1, "current_and_next": 1276.9},
+    {"n": 100, "from_the_root": 8903.6, "sort_by_depth": 5196.6, "queue": 3684.7, "recursive": 3224.6, "current_and_next": 3032.6},
+    {"n": 1000, "from_the_root": 127615.5, "sort_by_depth": 31682.3, "queue": 27342.1, "recursive": 23741.0, "current_and_next": 17062.5},
+    {"n": 2000, "from_the_root": 314194.4, "sort_by_depth": 61237.5, "queue": 50777.8, "recursive": 42956.1, "current_and_next": 32691.4}
+  ],
+  "full": [
+    {"n": 3, "from_the_root": 148.3, "sort_by_depth": 166.0, "queue": 225.3, "recursive": 133.1, "current_and_next": 188.1},
+    {"n": 10, "from_the_root": 338.0, "sort_by_depth": 429.4, "queue": 390.5, "recursive": 263.7, "current_and_next": 367.7},
+    {"n": 30, "from_the_root": 754.1, "sort_by_depth": 991.3, "queue": 949.0, "recursive": 756.6, "current_and_next": 858.6},
+    {"n": 100, "from_the_root": 2288.6, "sort_by_depth": 3965.9, "queue": 2464.4, "recursive": 2042.5, "current_and_next": 1870.7},
+    {"n": 1000, "from_the_root": 20339.7, "sort_by_depth": 21588.5, "queue": 19404.5, "recursive": 14670.3, "current_and_next": 12182.4},
+    {"n": 2000, "from_the_root": 39928.8, "sort_by_depth": 43481.3, "queue": 38487.0, "recursive": 28129.0, "current_and_next": 23948.4}
+  ],
+  "chain": [
+    {"n": 3, "from_the_root": 202.9, "sort_by_depth": 204.0, "queue": 208.2, "recursive": 172.7, "current_and_next": 232.5},
+    {"n": 10, "from_the_root": 1140.5, "sort_by_depth": 910.3, "queue": 810.3, "recursive": 724.5, "current_and_next": 791.8},
+    {"n": 30, "from_the_root": 6320.9, "sort_by_depth": 2424.2, "queue": 2369.9, "recursive": 2212.3, "current_and_next": 2317.7},
+    {"n": 100, "from_the_root": 55326.9, "sort_by_depth": 7796.0, "queue": 7752.9, "recursive": 7367.8, "current_and_next": 7201.4},
+    {"n": 1000, "from_the_root": 5413346.0, "sort_by_depth": 62586.4, "queue": 62731.9, "recursive": 63314.7, "current_and_next": 59231.2},
+    {"n": 2000, "from_the_root": 23595182.4, "sort_by_depth": 115883.3, "queue": 114669.1, "recursive": 112894.9, "current_and_next": 107240.6}
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Queue</h1><p><b>Red.</b> Zbirka u kojoj prvi ušao prvi izlazi. Dodaje se na kraj, skida sa čela, pa je to suprotnost steku.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je red</h3><div><p>Red (engleski: <i>queue</i>) je zbirka sa dva kraja: na jednom se dodaje, na drugom se skida. Ko prvi uđe, prvi izlazi, pa se red zove FIFO (<i>first in, first out</i>). Najbliža slika je šalter: ko je prvi stao u red, prvi se opslužuje, a novi stoje iza.</p>
+<div class="strip"><div class="step"><span>push 3</span><div class="cells"><span class="c active"><b>3</b></span></div></div><div class="step"><span>push 5</span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>pop vraća 3</span><div class="cells"><span class="c active"><b>5</b></span></div></div></div>
+<p>Osnovne radnje su tri, i sve traju O(1) u amortizovanom smislu:</p>
+<div class="scroll"><table><thead><tr><th>Radnja</th><th>U Rustu (<code>VecDeque</code>)</th><th>Vraća</th></tr></thead><tbody><tr><td>Dodaj na kraj</td><td><code>queue.push_back(x)</code></td><td>ništa</td></tr><tr><td>Skini sa čela</td><td><code>queue.pop_front()</code></td><td><code>Option&lt;T&gt;</code></td></tr><tr><td>Pogledaj čelo</td><td><code>queue.front()</code></td><td><code>Option&lt;&amp;T&gt;</code></td></tr></tbody></table></div></div></section>
+<section><h3>Zašto ne <code>Vec</code></h3><div><p>Dodavanje na kraj niza je brzo, ali skidanje sa početka mora da pomeri sve ostale. Zato se za red koristi <a href="vecdeque.html">VecDeque</a>, koji ima bafer sa dva kraja i skida sa čela u O(1). Kad bi se red pravio od običnog <code>Vec</code>-a, <code>remove(0)</code> bi bio O(n) i ceo program bi polako usporavao.</p></div></section>
+<section><h3>Gde se red javlja</h3><div><ul><li><b>Obilazak po nivoima</b> u stablu: čvorovi jednog nivoa čekaju u redu da se obrade, pa idu sledeći (vidi <a href="obilazak-po-nivoima.html">obilazak po nivoima</a>).</li><li><b>Pretraga u širinu</b> u grafu i mreži: najbliža polja se obrađuju prva, a njihovi susedi stanu u red iza njih (vidi <a href="pretraga-u-sirinu.html">pretraga u širinu</a>).</li><li><b>Čekanje poslova</b> u programu: zahtevi se obrađuju redom kojim su stigli.</li></ul></div></section>
+<section><h3>Kada red nije pravi izbor</h3><div><p>Ako se traži poslednje dodato, a ne prvo, red je pogrešan: to je <a href="stek.html">stek</a>. Može i od reda da se napravi, uz premeštanje pri svakom upisu: <a href="stek-preko-reda.html">stek preko reda</a>. Ako treba brz pristup bilo kom elementu, red ne pomaže, jer se do sredine ne dolazi bez prolaza kroz sve.</p></div></section>
+<section><h3>Zamka</h3><div><p>Skidanje sa čela uvek vraća <code>Option</code>: red može da bude prazan. Pozivi <code>pop_front().unwrap()</code> su ispravni samo ako je prethodno proveren uslov, inače program staje na panici.</p></div></section>
+<section><h3>Primer</h3><div><pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">VecDeque</span>::new();
+queue.push_back(<span class="t-num">1</span>);
+queue.push_back(<span class="t-num">2</span>);
+queue.push_back(<span class="t-num">3</span>);
+assert_eq!(queue.pop_front(), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// prvi ušao, prvi izašao</span>
+assert_eq!(queue.front(), <span class="t-ty">Some</span>(&amp;<span class="t-num">2</span>));</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html">232. Implement Queue using Stacks</a>: Red sa push, pop, peek i empty, napravljen od samo dva steka.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="stek-preko-reda.html">Stack using a queue</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":35,"of":50,"prev":{"name":"Permutations","href":"permutacije.html"},"next":{"name":"Recursion","href":"rekurzija.html"}}]);</script>
+</body>
+</html>

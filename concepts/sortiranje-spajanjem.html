@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge sort</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Merge sort</h1><p><b>Sortiranje spajanjem.</b> Podeli podatke na delove od po jednog elementa, pa spajaj uređene delove u sve duže, dok ne ostane jedan.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Dve uređene gomile karata se lako spoje u jednu: uvek se uzme manja od dve gornje. To je <a href="spajanje-sortiranih-nizova.html">spajanje sortiranih nizova</a>, i košta onoliko koraka koliko ima karata. Sortiranje spajanjem koristi samo to:</p>
+<ol><li>Gomila od jedne karte je uređena.</li><li>Dve uređene gomile se spoje u jednu, duplo veću.</li><li>Ponavlja se dok ne ostane jedna gomila.</li></ol>
+<div class="strip"><div class="step"><span>delovi od 1</span><div class="cells"><span class="c compare"><b>6</b></span><span class="c compare"><b>2</b></span><span class="c active"><b>9</b></span><span class="c active"><b>1</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>3</b></span></div></div><div class="step"><span>delovi od 2</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c compare"><b>6</b></span><span class="c active"><b>1</b></span><span class="c active"><b>9</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>7</b></span></div></div><div class="step"><span>delovi od 4</span><div class="cells"><span class="c compare"><b>1</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>6</b></span><span class="c compare"><b>9</b></span><span class="c active"><b>3</b></span><span class="c active"><b>7</b></span></div></div><div class="step"><span>jedan deo</span><div class="cells"><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span><span class="c found"><b>6</b></span><span class="c found"><b>7</b></span><span class="c found"><b>9</b></span></div></div></div></div></section>
+<section><h3>Zašto O(n log n)</h3><div><p>Na svakom nivou spajanja svaki element prođe kroz tačno jedno spajanje, pa nivo košta n koraka. Delovi se svaki put dupliraju, pa nivoa ima log₂ n. Za 50.000 elemenata to je 16 nivoa, oko 800.000 koraka, umesto stotina miliona koliko bi tražilo <a href="sortiranje-umetanjem.html">sortiranje umetanjem</a>.</p>
+<p>Cena je ista za svaki ulaz: i uređen i obrnut prolaze kroz sve nivoe. Zato nema loših slučajeva, za razliku od brzog sortiranja (quicksort), koje na lošem ulazu postaje O(n²).</p>
+<p>Spajanje uzima levi element kad su jednaki, pa je sortiranje <b>stabilno</b>.</p></div></section>
+<section><h3>Odozgo: rekurzija</h3><div><p>Prirodan zapis je <a href="podeli-pa-vladaj.html">podeli pa vladaj</a>: uredi levu polovinu, uredi desnu, spoji ih.</p>
+<pre><span class="t-kw">fn</span> merge(a: &amp;[<span class="t-ty">i32</span>], b: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::with_capacity(a.len() + b.len());
+    <span class="t-kw">while</span> i &lt; a.len() &amp;&amp; j &lt; b.len() {
+        <span class="t-com">// Kod jednakih ide levi: tako ostaje stabilno.</span>
+        <span class="t-kw">if</span> a[i] &lt;= b[j] {
+            out.push(a[i]);
+            i += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            out.push(b[j]);
+            j += <span class="t-num">1</span>;
+        }
+    }
+    out.extend_from_slice(&amp;a[i..]);
+    out.extend_from_slice(&amp;b[j..]);
+    out
+}
+
+<span class="t-kw">fn</span> merge_sort(v: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">if</span> v.len() &lt;= <span class="t-num">1</span> {
+        <span class="t-kw">return</span> v.to_vec();
+    }
+    <span class="t-kw">let</span> (left, right) = v.split_at(v.len() / <span class="t-num">2</span>);
+    merge(&amp;merge_sort(left), &amp;merge_sort(right))
+}
+
+assert_eq!(merge_sort(&amp;[<span class="t-num">6</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">3</span>]), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">9</span>]);</pre>
+<p><a href="rekurzija.html">Rekurzija</a> drži log n otvorenih poziva. To je malo, ali nije O(1).</p></div></section>
+<section><h3>Odozdo: petlja</h3><div><p>Isti posao bez rekurzije: prvo se spoje susedni delovi dužine 1, pa 2, pa 4, dok širina ne obuhvati sve.</p>
+<pre><span class="t-kw">fn</span> merge_sort_bottom_up(v: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) {
+    <span class="t-kw">let</span> n = v.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> width = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> width &lt; n {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::with_capacity(n);
+        <span class="t-kw">for</span> start <span class="t-kw">in</span> (<span class="t-num">0</span>..n).step_by(<span class="t-num">2</span> * width) {
+            <span class="t-kw">let</span> mid = (start + width).min(n);
+            <span class="t-kw">let</span> end = (start + <span class="t-num">2</span> * width).min(n);
+            <span class="t-com">// Dva susedna uređena dela u jedan.</span>
+            <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (start, mid);
+            <span class="t-kw">while</span> i &lt; mid &amp;&amp; j &lt; end {
+                <span class="t-kw">if</span> v[i] &lt;= v[j] {
+                    out.push(v[i]);
+                    i += <span class="t-num">1</span>;
+                } <span class="t-kw">else</span> {
+                    out.push(v[j]);
+                    j += <span class="t-num">1</span>;
+                }
+            }
+            out.extend_from_slice(&amp;v[i..mid]);
+            out.extend_from_slice(&amp;v[j..end]);
+        }
+        *v = out;
+        width *= <span class="t-num">2</span>;
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> v = vec![<span class="t-num">6</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+merge_sort_bottom_up(&amp;<span class="t-kw">mut</span> v);
+assert_eq!(v, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>, <span class="t-num">9</span>]);</pre>
+<p>Kod niza spajanje ipak traži pomoćni niz od n mesta. Kod povezane liste ne traži: čvorovi se samo prevezuju.</p></div></section>
+<section><h3>Povezana lista</h3><div><p>Za <a href="povezana-lista.html">povezanu listu</a> je ovo prirodno sortiranje. Spajanje dve liste ne pomera podatke i ne zauzima memoriju, a do sredine liste ne treba skakati, jer se oba dela čitaju samo unapred. Zato zadatak <a href="../problems/leetcode_0148_sort_list/index.html#zadatak">Sort List</a> traži O(n log n) vremena i, kao dodatak, O(1) memorije.</p>
+<p>Tri oblika, sva viđena u tom zadatku:</p>
+<ul><li><b>Odozgo, sa brojem čvorova.</b> Funkcija <code>sort(rest, count)</code> skine prvih <code>count</code> čvorova kao dve polovine i spoji ih. Seći listu ne treba, jer se troši redom sa početka. Memorija O(log n) za pozive. Scena <a href="../problems/leetcode_0148_sort_list/index.html#odozgo">Odozgo</a>.</li><li><b>Odozdo, prolaz po prolaz.</b> Iseku se parovi delova širine 1, 2, 4... i spoje na kraj nove liste. O(1) memorije, ali svaki prolaz ide kroz celu listu, pa memorija procesora pomaže manje. Scena <a href="../problems/leetcode_0148_sort_list/index.html#odozdo">Odozdo</a>.</li><li><b>Binarni brojač.</b> Čvorovi ulaze jedan po jedan, a na mestu i stoji uređena lista od 2ⁱ čvorova. Dve iste dužine se spajaju kao prenos pri sabiranju jedinice u <a href="binarni-zapis.html">binarnom zapisu</a>. Mesta ima 64 za bilo koje n, pa je memorija O(1), a spaja se dok su čvorovi još u kešu. Scena <a href="../problems/leetcode_0148_sort_list/index.html#brojac">Binarni brojač</a>.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Mali ulaz.</b> Za desetak elemenata priprema i rekurzija koštaju više od samog posla. Zato se kratki delovi u praksi sortiraju umetanjem.</li><li><b>Niz u memoriji.</b> Za niz brojeva je gotov <code>sort_unstable</code> brži i ne traži pomoćni niz. U zadatku 148 je prepisivanje vrednosti u niz, sortiranje i upis nazad bilo i nekoliko puta brže od svakog spajanja čvorova.</li><li><b>Podaci koji ne staju u memoriju.</b> Tada se sortiraju delovi koji staju, pa se delovi spajaju sa diska. To je spajanje više izvora, kao u zadatku <a href="../problems/leetcode_0023_merge_k_lists/index.html#poredjenje">Merge k Sorted Lists</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Polovina od dva.</b> Kod deljenja na <code>n / 2</code> i <code>n - n / 2</code> deo od dva mora da se podeli na 1 i 1. Ako se ide do dužine 0, rekurzija se ne završava.</li><li><b>Ostatak posle spajanja.</b> Kad se jedan deo isprazni, ostatak drugog se doda ceo. Zaboraviti ga znači izgubiti elemente.</li><li><b><code>&lt;</code> umesto <code>&lt;=</code>.</b> Sortiranje i dalje radi, ali više nije stabilno.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0148_sort_list/index.html">148. Sort List</a>: Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="sortiranje-umetanjem.html">Insertion sort</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":78,"of":145,"prev":{"name":"Memoization","href":"memoizacija.html"},"next":{"name":"Merging sorted arrays","href":"spajanje-sortiranih-nizova.html"}}]);</script>
+</body>
+</html>

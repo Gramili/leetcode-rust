@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0035_search_insert"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

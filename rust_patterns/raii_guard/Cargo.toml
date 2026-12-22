@@ -1,0 +1,5 @@
+[package]
+name = "pat_raii_guard"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

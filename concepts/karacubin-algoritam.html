@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karatsuba algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Karatsuba algorithm</h1><p><b>Karacubin algoritam.</b> Množi dugačke brojeve sa tri manja množenja umesto četiri, pa je brži od školskog postupka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Presecimo dva broja na pola. Na primer, 1234 = 12 · 100 + 34 i 5678 = 56 · 100 + 78. Proizvod je tada:</p>
+<p><b>12·56</b> · 10000 + (<b>12·78</b> + <b>34·56</b>) · 100 + <b>34·78</b></p>
+<p>To su četiri množenja upola kraćih brojeva, dakle isti posao kao bez podele. Ali srednji zbir može da se dobije i bez dva nova množenja:</p>
+<ul><li>12·78 + 34·56 = (12 + 34) · (56 + 78) − 12·56 − 34·78</li><li>to je 46·134 − 672 − 2652</li><li>dakle 6164 − 672 − 2652 = 2840</li></ul>
+<p>Proizvodi 12 · 56 i 34 · 78 su već izračunati. Ostaju <b>tri</b> množenja i nekoliko sabiranja.</p>
+<pre><span class="t-kw">let</span> (a1, a0, b1, b0) = (<span class="t-num">12</span>, <span class="t-num">34</span>, <span class="t-num">56</span>, <span class="t-num">78</span>);
+
+<span class="t-kw">let</span> high = a1 * b1;
+<span class="t-kw">let</span> low = a0 * b0;
+<span class="t-kw">let</span> middle = (a1 + a0) * (b1 + b0) - high - low;
+
+assert_eq!(middle, a1 * b0 + a0 * b1);
+assert_eq!(high * <span class="t-num">10_000</span> + middle * <span class="t-num">100</span> + low, <span class="t-num">1234</span> * <span class="t-num">5678</span>);</pre></div></section>
+<section><h3>Zašto je to mnogo</h3><div><p>Ušteda od jedne četvrtine zvuči skromno, ali se ponavlja na svakom nivou. Svaka od polovina se seče na isti način:</p>
+<div class="scroll"><table><thead><tr><th>Dužina</th><th>Školski</th><th>Karacuba</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>4</td><td>3</td></tr><tr><td>4</td><td>16</td><td>9</td></tr><tr><td>8</td><td>64</td><td>27</td></tr><tr><td>1.024</td><td>1.048.576</td><td>59.049</td></tr></tbody></table></div>
+<p>Za dvostruko duže brojeve školski postupak ima četiri puta više posla, a ovaj tri puta. Otuda složenost O(n^log₂ 3), što je približno O(n^1,59).</p>
+<p>Do 1960. se verovalo da je O(n²) najbolje moguće. Anatolij Karacuba, tada student, opovrgao je to za nedelju dana pošto je pretpostavku čuo na seminaru.</p></div></section>
+<section><h3>Kod</h3><div><p>Najlakše je raditi sa nizovima mesta bez prenosa, a prenos ostaviti za kraj. Tada su sabiranje i oduzimanje samo petlje po mestima, a mesta smeju da budu i veća od osnove.</p>
+<pre><span class="t-com">/// Proizvod dva niza iste dužine; mesta idu od najnižeg.</span>
+<span class="t-kw">fn</span> product(a: &amp;[<span class="t-ty">i64</span>], b: &amp;[<span class="t-ty">i64</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> n = a.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = vec![<span class="t-num">0</span>; <span class="t-num">2</span> * n];
+    <span class="t-kw">if</span> n &lt;= <span class="t-num">16</span> {
+        <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> a.iter().enumerate() {
+            <span class="t-kw">for</span> (j, y) <span class="t-kw">in</span> b.iter().enumerate() {
+                out[i + j] += x * y;
+            }
+        }
+        <span class="t-kw">return</span> out;
+    }
+
+    <span class="t-kw">let</span> half = n / <span class="t-num">2</span>;
+    <span class="t-com">// Zbir nižeg i višeg dela; viši može da bude duži za jedno mesto.</span>
+    <span class="t-kw">let</span> both = |v: &amp;[<span class="t-ty">i64</span>]| -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = v[half..].to_vec();
+        <span class="t-kw">for</span> (cell, x) <span class="t-kw">in</span> sum.iter_mut().zip(&amp;v[..half]) {
+            *cell += x;
+        }
+        sum
+    };
+
+    <span class="t-kw">let</span> low = product(&amp;a[..half], &amp;b[..half]);
+    <span class="t-kw">let</span> high = product(&amp;a[half..], &amp;b[half..]);
+    <span class="t-kw">let</span> mixed = product(&amp;both(a), &amp;both(b));
+
+    <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> low.iter().enumerate() {
+        out[i] += x;
+        out[i + half] -= x;
+    }
+    <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> high.iter().enumerate() {
+        out[i + <span class="t-num">2</span> * half] += x;
+        out[i + half] -= x;
+    }
+    <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> mixed.iter().enumerate() {
+        out[i + half] += x;
+    }
+    out
+}
+
+<span class="t-com">// 111…1 (40 jedinica) na kvadrat, bez prenosa: 1, 2, 3, ... 40, ... 2, 1</span>
+<span class="t-kw">let</span> ones = vec![<span class="t-num">1</span>; <span class="t-num">40</span>];
+<span class="t-kw">let</span> square = product(&amp;ones, &amp;ones);
+assert_eq!(&amp;square[..<span class="t-num">4</span>], [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(square[<span class="t-num">39</span>], <span class="t-num">40</span>);
+assert_eq!(square[<span class="t-num">78</span>], <span class="t-num">1</span>);</pre>
+<p>Isto množi i polinome: mesto k je koeficijent uz x na k. Broj je samo polinom u kom je x jednako osnovi.</p></div></section>
+<section><h3>Kada se isplati</h3><div><p>Svaki nivo pravi nove nizove, dva zbira i tri prolaza za sastavljanje. Za kratke brojeve to košta više od množenja koje se uštedi. Zato svaki ozbiljan program ispod neke dužine prelazi na <a href="mnozenje-na-papiru.html">školski postupak</a>.</p>
+<p>U zadatku <a href="../problems/leetcode_0043_multiply_strings/index.html#karacuba">Multiply Strings</a> je granica 200 cifara, i tamo je obično množenje u blokovima brže. Karacubin postupak ga u merenju stigne tek na nekoliko hiljada cifara. To je dobar primer da <b>bolja složenost ne znači i brži program</b> kad ulaz ima malu gornju granicu.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Različite dužine.</b> Kratak broj dopunjen nulama do dužine dugog daje mnogo uzaludnog posla. Bolje je duži podeliti na delove veličine kraćeg.</li><li><b>Neparna dužina.</b> Viši deo je duži za jedno mesto, pa zbirove treba praviti prema dužem.</li><li><b>Rast međurezultata.</b> Zbir polovina može da bude dvostruko veći od ulaza, i to na svakom nivou. Tip mora da ima prostora za to.</li><li><b>Negativni brojevi.</b> U nizu bez prenosa mesto privremeno može da bude negativno, pa tip treba da bude označen.</li></ul></div></section>
+<section><h3>Srodno</h3><div><p>Isti trik, manje množenja po cenu više sabiranja, postoji i za matrice: Štrasenov algoritam množi dve matrice 2 × 2 sa sedam množenja umesto osam. Oba su primer za <a href="podeli-pa-vladaj.html">Podeli pa vladaj</a> kod kog dobitak ne dolazi od same podele, nego od manjeg broja delova.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme O(n^1,59), dodatna memorija O(n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":64,"of":145,"prev":{"name":"Kahn's algorithm","href":"kanov-algoritam.html"},"next":{"name":"Knapsack","href":"problem-ranca.html"}}]);</script>
+</body>
+</html>

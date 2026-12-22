@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0174_dungeon_game"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

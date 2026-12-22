@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0201_bitwise_and_of_numbers_range"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

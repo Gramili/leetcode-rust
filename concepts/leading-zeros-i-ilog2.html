@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leading_zeros and ilog2</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">leading_zeros and ilog2</h1><p>Koliko binarnih cifara ima broj i gde mu je najviši bit, obično jednom instrukcijom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.ilog2" target="_blank" rel="noopener">u32::ilog2 ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.checked_ilog2" target="_blank" rel="noopener">u32::checked_ilog2 ↗</a><a href="https://doc.rust-lang.org/std/primitive.u32.html#method.leading_zeros" target="_blank" rel="noopener">u32::leading_zeros ↗</a></p></div></section>
+<section><h3>Šta rade</h3><div><ul><li><code>x.ilog2()</code> je položaj najviše jedinice, odnosno logaritam za osnovu 2 zaokružen naniže;</li><li><code>x.leading_zeros()</code> je broj nula ispred nje, do pune širine tipa.</li></ul>
+<div class="strip"><div class="step"><span>99 kao u8</span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>1</b><small>6</small></span><span class="c "><b>1</b><small>5</small></span><span class="c "><b>0</b><small>4</small></span><span class="c "><b>0</b><small>3</small></span><span class="c "><b>0</b><small>2</small></span><span class="c "><b>1</b><small>1</small></span><span class="c "><b>1</b><small>0</small></span></div></div></div>
+<p>Ispod svake cifre je njen položaj. Najviša jedinica je na mestu 6, jer je 2⁶ = 64 najveći stepen dvojke koji nije veći od 99. Ispred nje je jedna nula:</p>
+<pre><span class="t-kw">let</span> x = 99_u8;
+assert_eq!(x.ilog2(), <span class="t-num">6</span>);
+assert_eq!(x.leading_zeros(), <span class="t-num">1</span>);
+
+<span class="t-com">// Isti broj u širem tipu ima više nula ispred, a logaritam je isti.</span>
+assert_eq!(99_u32.leading_zeros(), <span class="t-num">25</span>);
+assert_eq!(99_u32.ilog2(), <span class="t-num">6</span>);</pre>
+<p>Oba vraćaju <code>u32</code>, ma kog tipa broj bio. Za pozitivan <code>u32</code> važi <code>x.ilog2() == 31 - x.leading_zeros()</code>.</p></div></section>
+<section><h3>Koliko binarnih cifara ima broj</h3><div><p>To je jedan više od položaja najvišeg bita. Verzija sa <code>leading_zeros</code> radi i za nulu:</p>
+<pre><span class="t-kw">fn</span> digits(x: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-num">32</span> - x.leading_zeros()
+}
+
+assert_eq!(digits(<span class="t-num">99</span>), <span class="t-num">7</span>);
+assert_eq!(digits(<span class="t-num">64</span>), <span class="t-num">7</span>);
+assert_eq!(digits(<span class="t-num">63</span>), <span class="t-num">6</span>);
+assert_eq!(digits(<span class="t-num">1</span>), <span class="t-num">1</span>);
+assert_eq!(digits(<span class="t-num">0</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Nula</h3><div><p>Logaritam nule ne postoji, i <code>ilog2</code> tada <b>prekida program</b>. <code>leading_zeros</code> nema taj problem, jer nula jednostavno ima sve nule:</p>
+<pre>assert_eq!(0_u32.leading_zeros(), <span class="t-num">32</span>);
+assert_eq!(0_u32.checked_ilog2(), <span class="t-ty">None</span>);
+assert_eq!(8_u32.checked_ilog2(), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+
+assert!(std::panic::catch_unwind(|| std::hint::black_box(0_u32).ilog2()).is_err());</pre>
+<p>Isto važi i za negativne brojeve kod tipova sa znakom: <code>ilog2</code> prekida program, <code>checked_ilog2</code> vraća <code>None</code>. Metod <code>leading_zeros</code> za njih vraća 0, jer je najviši bit baš onaj za znak.</p></div></section>
+<section><h3>Prolaz od najvišeg bita</h3><div><p>Kad se bitovi čitaju redom od najvišeg, prvo treba znati gde početi:</p>
+<pre><span class="t-kw">let</span> n = 13_u32;
+<span class="t-kw">let</span> bits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..=n.ilog2()).rev().map(|place| n &gt;&gt; place &amp; <span class="t-num">1</span>).collect();
+assert_eq!(bits, [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);</pre>
+<p>Tako se sa <code>k = 2k + bit</code> broj gradi spreda: 1, 3, 6, 13. Na tome počiva <a href="stepenovanje-matrice.html">stepenovanje matrice</a> u zadatku <a href="../problems/leetcode_0070_climbing_stairs/index.html#matrica">Climbing Stairs</a>.</p></div></section>
+<section><h3>Procena veličine rezultata</h3><div><p>Broj cifara je gruba, ali skoro besplatna mera veličine. Koren ima upola manje cifara od broja, pa odmah daje dobru početnu pretpostavku:</p>
+<pre><span class="t-kw">let</span> x = 1_000_000_u32;
+<span class="t-kw">let</span> guess = 1_u32 &lt;&lt; (x.ilog2() + <span class="t-num">1</span>).div_ceil(<span class="t-num">2</span>);
+assert_eq!(guess, <span class="t-num">1024</span>); <span class="t-com">// pravi koren je 1000</span></pre>
+<p>Pretpostavka nikad nije više od dvaput veća od korena. Zadatak <a href="../problems/leetcode_0069_sqrt/index.html#njutn">Sqrt(x)</a> od nje stiže do tačnog odgovora za četiri koraka <a href="njutnova-metoda.html">Njutnove metode</a>, od kojih prvi nema ni deljenje.</p></div></section>
+<section><h3>Zajednički početak dva broja</h3><div><p><a href="xor.html">XOR</a> ima jedinicu tamo gde se brojevi razlikuju. Nule ispred prve takve jedinice su zato dužina zajedničkog početka:</p>
+<pre><span class="t-kw">let</span> (a, b) = (0b0010_1101_u8, 0b0011_0101_u8);
+assert_eq!((a ^ b).leading_zeros(), <span class="t-num">3</span>); <span class="t-com">// oba počinju sa 001</span></pre>
+<p>Kad su brojevi jednaki, XOR je nula i <code>leading_zeros</code> vrati punu širinu, što je i tačan odgovor. Na tome počiva rešenje zadatka <a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html#razlika">Bitwise AND of Numbers Range</a>.</p></div></section>
+<section><h3>Stepeni dvojke</h3><div><pre><span class="t-com">// Najveći stepen dvojke koji nije veći od x.</span>
+assert_eq!(1_u32 &lt;&lt; 99_u32.ilog2(), <span class="t-num">64</span>);
+
+<span class="t-com">// Najmanji koji nije manji od x ima gotovu metodu.</span>
+assert_eq!(99_u32.next_power_of_two(), <span class="t-num">128</span>);
+assert_eq!(64_u32.next_power_of_two(), <span class="t-num">64</span>);
+assert!(64_u32.is_power_of_two());</pre>
+<p>Isto se koristi i kad treba znati koliko polovljenja ima binarna pretraga. Za n mogućih odgovora je to najviše <code>n.ilog2() + 1</code>.</p></div></section>
+<section><h3>Druge osnove</h3><div><p>Postoje i <code>ilog10</code> i opšti <code>ilog</code>. Broj decimalnih cifara je tako jedan red:</p>
+<pre>assert_eq!(12_345_u32.ilog10() + <span class="t-num">1</span>, <span class="t-num">5</span>);
+assert_eq!(1_000_u32.ilog10(), <span class="t-num">3</span>);
+assert_eq!(81_u32.ilog(<span class="t-num">3</span>), <span class="t-num">4</span>);</pre></div></section>
+<section><h3>Zašto ne preko f64</h3><div><p>Izraz <code>(x as f64).log2() as u32</code> izgleda isto, ali računa sa zaokruživanjem. Za velike brojeve tik ispod stepena dvojke vrednost se zaokruži naviše:</p>
+<pre><span class="t-kw">let</span> x = (1_u64 &lt;&lt; <span class="t-num">60</span>) - <span class="t-num">1</span>;
+assert_eq!(x.ilog2(), <span class="t-num">59</span>);
+assert_eq!((x <span class="t-kw">as</span> <span class="t-ty">f64</span>).log2() <span class="t-kw">as</span> <span class="t-ty">u32</span>, <span class="t-num">60</span>); <span class="t-com">// pogrešno</span></pre>
+<p>Već samo pretvaranje u <a href="f64.html">f64</a> od tog broja napravi tačno 2⁶⁰, pa ni tačan logaritam više ne može da pomogne. Celobrojni metodi nemaju taj problem, a uz to su i brži.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Širina tipa.</b> <code>leading_zeros</code> zavisi od tipa, a <code>ilog2</code> ne. Kad se pretvara iz jednog tipa u drugi, prvi daje drugačiji broj.</li><li><b>Nula.</b> Obradi je pre poziva <code>ilog2</code>, ili koristi <code>checked_ilog2</code>.</li><li><b>Druga strana broja.</b> Za najnižu jedinicu služi <code>trailing_zeros</code>, opisan na stranici <a href="trailing-zeros-i-count-ones.html">trailing_zeros i count_ones</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0233_number_of_digit_one/index.html">233. Number of Digit One</a>: Koliko se puta cifra 1 javlja u zapisu svih brojeva od 0 do n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="stepenovanje-matrice.html">Matrix exponentiation</a><a class="tag" href="njutnova-metoda.html">Newton's method</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":49,"of":117,"prev":{"name":"last_mut","href":"last-mut.html"},"next":{"name":"let else","href":"let-else.html"}}]);</script>
+</body>
+</html>

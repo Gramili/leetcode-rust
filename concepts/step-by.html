@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>step_by</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">step_by</h1><p>Prolazak koji uzima svaki n-ti element, počev od prvog.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.step_by" target="_blank" rel="noopener">Iterator::step_by ↗</a><a href="https://doc.rust-lang.org/std/ops/struct.Range.html" target="_blank" rel="noopener">Range ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Opseg <code>0..10</code> daje svaki broj. Sa <code>step_by(3)</code> uzima se prvi, pa se svaki put preskače na treći sledeći.</p>
+<div class="strip"><div class="step"><span>0..10</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>step_by(3)</span><div class="cells"><span class="c found"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c found"><b>3</b></span><span class="c dim"><b>4</b></span><span class="c dim"><b>5</b></span><span class="c found"><b>6</b></span><span class="c dim"><b>7</b></span><span class="c dim"><b>8</b></span><span class="c found"><b>9</b></span></div></div></div>
+<pre><span class="t-kw">let</span> numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">10</span>).step_by(<span class="t-num">3</span>).collect();
+assert_eq!(numbers, [<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]);
+
+<span class="t-com">// Početak opsega određuje i ostatak: ovde su brojevi oblika 3k + 1.</span>
+<span class="t-kw">let</span> shifted: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..<span class="t-num">10</span>).step_by(<span class="t-num">3</span>).collect();
+assert_eq!(shifted, [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>]);</pre>
+<p>To je zamena za petlju <code>for (i = 1; i &lt; 10; i += 3)</code> iz drugih jezika. U Rustu takva petlja ne postoji, a uz <code>step_by</code> se ne može zaboraviti uvećanje brojača.</p></div></section>
+<section><h3>Kraj ne mora da se pogodi</h3><div><p>Opseg se završava pre gornje granice, kao i uvek. Ako poslednji skok pređe preko nje, petlja jednostavno staje:</p>
+<pre>assert_eq!((<span class="t-num">0</span>..<span class="t-num">10</span>).step_by(<span class="t-num">4</span>).collect::&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;(), [<span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">8</span>]);
+assert_eq!((<span class="t-num">0</span>..<span class="t-num">8</span>).step_by(<span class="t-num">4</span>).collect::&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;(), [<span class="t-num">0</span>, <span class="t-num">4</span>]);   <span class="t-com">// 8 ne ulazi</span>
+assert_eq!((<span class="t-num">0</span>..=<span class="t-num">8</span>).step_by(<span class="t-num">4</span>).collect::&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt;(), [<span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">8</span>]); <span class="t-com">// sa = ulazi</span></pre>
+<p>Prazan opseg daje prazan prolazak, pa poseban slučaj nije potreban.</p></div></section>
+<section><h3>Radi i nad drugim iteratorima</h3><div><p><code>step_by</code> nije metoda opsega, nego svakog iteratora. Može da preskače i elemente niza ili znakove teksta:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">15</span>];
+<span class="t-kw">let</span> even_places: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.iter().copied().step_by(<span class="t-num">2</span>).collect();
+assert_eq!(even_places, [<span class="t-num">3</span>, <span class="t-num">11</span>, <span class="t-num">7</span>]);
+
+<span class="t-kw">let</span> letters: <span class="t-ty">String</span> = <span class="t-num">"PAYPALISHIRING"</span>.chars().skip(<span class="t-num">1</span>).step_by(<span class="t-num">6</span>).collect();
+assert_eq!(letters, <span class="t-num">"ASG"</span>); <span class="t-com">// indeksi 1, 7 i 13</span></pre>
+<p><code>skip(1)</code> ovde bira od kog elementa se kreće. Redosled je bitan: <code>step_by(6).skip(1)</code> bi izbacio prvi <b>izabrani</b> element.</p>
+<p>Iterator preko opsega ume da skoči direktno, jer se sledeći broj izračuna sabiranjem. Kod znakova teksta preskočeni elementi se ipak moraju pročitati. Ako se do elemenata dolazi indeksom, skakanje po opsegu je zato bolji izbor.</p></div></section>
+<section><h3>Primer: Eratostenovo sito</h3><div><p>Za svaki prost broj p se precrtavaju njegovi umnošci, dakle brojevi na razmaku p:</p>
+<pre><span class="t-kw">fn</span> primes_below(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> prime = vec![<span class="t-kw">true</span>; n];
+    <span class="t-kw">for</span> p <span class="t-kw">in</span> <span class="t-num">2</span>..n {
+        <span class="t-kw">if</span> prime[p] {
+            <span class="t-kw">for</span> multiple <span class="t-kw">in</span> (p * p..n).step_by(p) {
+                prime[multiple] = <span class="t-kw">false</span>;
+            }
+        }
+    }
+    (<span class="t-num">2</span>..n).filter(|&amp;i| prime[i]).collect()
+}
+
+assert_eq!(primes_below(<span class="t-num">30</span>), [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">11</span>, <span class="t-num">13</span>, <span class="t-num">17</span>, <span class="t-num">19</span>, <span class="t-num">23</span>, <span class="t-num">29</span>]);</pre>
+<p>U zadatku <a href="../problems/leetcode_0006_zigzag/index.html#indeksi">Zigzag Conversion</a> se istim oblikom, <code>(row..n).step_by(cycle)</code>, nabrajaju slova koja pripadaju jednom redu.</p></div></section>
+<section><h3>Korak mora da bude pozitivan</h3><div><p><code>step_by(0)</code> bi bila beskonačna petlja na istom mestu, pa poziv odmah prekida program:</p>
+<pre><span class="t-kw">let</span> _ = (<span class="t-num">0</span>..<span class="t-num">10</span>).step_by(<span class="t-num">0</span>); <span class="t-com">// prekida program</span></pre>
+<p>Ako se korak računa, kao 2k − 2 za k redova, proveri pre petlje da nije nula.</p>
+<p>Korak je tipa <code>usize</code>, pa ni negativan nije moguć. Za prolazak unazad se opseg prvo obrne:</p>
+<pre><span class="t-kw">let</span> down: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">10</span>).rev().step_by(<span class="t-num">3</span>).collect();
+assert_eq!(down, [<span class="t-num">9</span>, <span class="t-num">6</span>, <span class="t-num">3</span>, <span class="t-num">0</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><code>(0..10).rev().step_by(3)</code> i <code>(0..10).step_by(3).rev()</code> ne moraju da daju iste brojeve. Prvi kreće od 9, a drugi obrće niz 0, 3, 6, 9.</li><li>Za uzastopne grupe elemenata, a ne pojedinačne, bolji je <a href="chunks.html">chunks(n)</a>: on daje isečke od po n elemenata.</li></ul>
+<p>Korak može i da raste: u zadatku <a href="../problems/leetcode_0023_merge_k_lists/index.html#parovi">Merge k Sorted Lists</a> se posle svakog kruga udvostruči.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0006_zigzag/index.html">6. Zigzag Conversion</a>: Upiši tekst cik-cak u redove, pa ga pročitaj red po red.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0030_concatenation_substring/index.html">30. Substring with Concatenation of All Words</a>: Nađi delove teksta koji su nastali spajanjem svih datih reči.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0172_factorial_trailing_zeroes/index.html">172. Factorial Trailing Zeroes</a>: Koliko nula ima na kraju broja n!, bez računanja samog n!.</li><li><a href="../problems/leetcode_0204_count_primes/index.html">204. Count Primes</a>: Koliko ima prostih brojeva strogo manjih od n?</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="chunks.html">chunks</a><a class="tag" href="chunks-exact.html">chunks_exact</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="enumerate.html">enumerate</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":94,"of":117,"prev":{"name":"split_whitespace","href":"split-whitespace.html"},"next":{"name":"str::find","href":"str-find.html"}}]);</script>
+</body>
+</html>

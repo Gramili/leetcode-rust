@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two stacks</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Two stacks</h1><p><b>Dva steka.</b> Red od dva steka: jedan samo prima, drugi samo daje, a presipa se tek kad drugi ostane prazan. Isti raspored daje i red koji stalno zna svoj maksimum ili NZD.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p><a href="stek.html">Stek</a> i dodaje i uzima na istom kraju. <a href="red.html">Red</a> dodaje na jednom, a uzima sa drugog. Ako su na raspolaganju samo stekovi, element koji treba izdati stoji na dnu, ispod svih ostalih.</p>
+<p>Presipanje iz jednog steka u drugi obrne redosled: prvi skinut prvi legne na dno. Stek je već jednom obrnuo redosled upisa, pa ga presipanje ispravi. To je cela ideja. Ostaje pitanje <b>kada</b> presipati.</p></div></section>
+<section><h3>Slika: dva steka i zid</h3><div><p>Zamisli oba steka položena, sa dnom uz isti zid. Levom je vrh levo, a desnom desno. Upisuje se u desni, čita se iz levog:</p>
+<div class="strip"><div class="step"><span>upisano 1, 2, 3</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>0</b><small>zid</small></span><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>posle presipanja</span><div class="cells"><span class="c found"><b>1</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b><small>zid</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>upisano 4</span><div class="cells"><span class="c found"><b>1</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b><small>zid</small></span><span class="c active"><b>4</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Sleva nadesno je redosled u sva tri reda isti, i to je redosled reda. Presipanje nije ništa premestilo, samo je zid prešao na drugi kraj. Zato važi jedno pravilo, i dovoljno je da ga svaka radnja sačuva:</p>
+<p>&gt; Red je levi stek od vrha ka dnu, pa desni od dna ka vrhu.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Queue</span>&lt;<span class="t-ty">T</span>&gt; {
+    inbox: <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;,  <span class="t-com">// samo prima; najnoviji je na vrhu</span>
+    outbox: <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;, <span class="t-com">// samo daje; najstariji je na vrhu</span>
+}
+
+<span class="t-kw">impl</span>&lt;<span class="t-ty">T</span>&gt; <span class="t-ty">Queue</span>&lt;<span class="t-ty">T</span>&gt; {
+    <span class="t-kw">fn</span> push(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, x: <span class="t-ty">T</span>) {
+        <span class="t-kw">self</span>.inbox.push(x);
+    }
+
+    <span class="t-kw">fn</span> pop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">T</span>&gt; {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.outbox.is_empty() {
+            <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = <span class="t-kw">self</span>.inbox.pop() {
+                <span class="t-kw">self</span>.outbox.push(x);
+            }
+        }
+        <span class="t-kw">self</span>.outbox.pop()
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = <span class="t-ty">Queue</span> { inbox: vec![], outbox: vec![] };
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>] {
+    queue.push(x);
+}
+assert_eq!(queue.pop(), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+queue.push(<span class="t-num">4</span>); <span class="t-com">// 2 i 3 još čekaju u levom steku, i ne diraju se</span>
+assert_eq!((&amp;queue.outbox[..], &amp;queue.inbox[..]), (&amp;[<span class="t-num">3</span>, <span class="t-num">2</span>][..], &amp;[<span class="t-num">4</span>][..]));
+assert_eq!([queue.pop(), queue.pop(), queue.pop()], [<span class="t-ty">Some</span>(<span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>)]);
+assert_eq!(queue.pop(), <span class="t-ty">None</span>);</pre>
+<p>Korak po korak, sa brojanjem prelazaka: <a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html#lenjo">Implement Queue using Stacks</a>.</p></div></section>
+<section><h3>Zašto samo kad je levi prazan</h3><div><p>Presipanje stavlja elemente na <b>vrh</b> levog steka, dakle ispred svih koji su već tamo. Ako neko još čeka, noviji ga preskoče:</p>
+<div class="strip"><div class="step"><span>čekaju 2 i 3, upisano 4</span><div class="cells"><span class="c found"><b>2</b><small>čelo</small></span><span class="c "><b>3</b></span><span class="c "><b>0</b><small>zid</small></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>presuto prerano</span><div class="cells"><span class="c active"><b>4</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b><small>zid</small></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Red bi sada izdao 4 pre 2. Greška se ne vidi ako se prvo sve upiše pa sve pročita. Test zato mora da meša upise i čitanja.</p>
+<p>Iz istog razloga se presipa <b>sve</b>, a ne samo koliko treba. Što ostane u desnom steku, ostane sa dna, a to su najstariji.</p></div></section>
+<section><h3>Zašto je to O(1) u proseku</h3><div><p>Jedno čitanje može da presipe ceo red, pa izgleda kao da je cena O(n). Ali ne broji se po čitanjima, nego <b>po elementima</b>. Svaki element pređe zid jednom i nikad se ne vrati. Njegov ceo život su četiri radnje: ulaz desno, izlaz desno, ulaz levo, izlaz levo. Zato n elemenata košta najviše 4n radnji, kako god da su naredbe raspoređene.</p>
+<pre><span class="t-com">/// Izvrši naredbe (true je upis, false čitanje) i vrati ukupan broj</span>
+<span class="t-com">/// prelazaka preko zida i najveći broj u jednoj naredbi.</span>
+<span class="t-kw">fn</span> crossings(ops: <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">bool</span>&gt;) -&gt; (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> inbox, <span class="t-kw">mut</span> outbox, <span class="t-kw">mut</span> total, <span class="t-kw">mut</span> worst) = (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> push <span class="t-kw">in</span> ops {
+        <span class="t-kw">if</span> push {
+            inbox += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            <span class="t-kw">if</span> outbox == <span class="t-num">0</span> {
+                total += inbox;
+                worst = worst.max(inbox);
+                outbox = std::mem::take(&amp;<span class="t-kw">mut</span> inbox);
+            }
+            outbox -= <span class="t-num">1</span>;
+        }
+    }
+    (total, worst)
+}
+
+<span class="t-com">// 1.000 upisa pa 1.000 čitanja: jedan skup poziv, ostali besplatni.</span>
+assert_eq!(crossings((<span class="t-num">0</span>..<span class="t-num">2_000</span>).map(|i| i &lt; <span class="t-num">1_000</span>)), (<span class="t-num">1_000</span>, <span class="t-num">1_000</span>));
+<span class="t-com">// Naizmenično: isto ukupno, a nijedan poziv nije skup.</span>
+assert_eq!(crossings((<span class="t-num">0</span>..<span class="t-num">2_000</span>).map(|i| i % <span class="t-num">2</span> == <span class="t-num">0</span>)), (<span class="t-num">1_000</span>, <span class="t-num">1</span>));</pre>
+<p>Oba broja su važna. Ukupno je uvek najviše koliko i upisa, a najskuplja pojedinačna naredba može da bude cela dužina reda. Takva cena se zove <b>amortizovana</b>: garantovana je za svaki niz naredbi, ali ne i za svaku naredbu posebno. Koliko to traje u stvarnosti, izmereno je u poređenju zadatka 232, u prikazu „najskuplja pojedinačna naredba“.</p></div></section>
+<section><h3>Gde stvarno vredi: red koji zna svoj zbir, NZD, maksimum</h3><div><p>U programu niko ne pravi običan red od dva steka. Ali raspored rešava jedan pravi problem: <b><a href="klizni-prozor.html">klizni prozor</a> nad kojim se traži nešto što ne može da se oduzme.</b> Prosek poslednjih 100 merenja je lak, jer se od zbira oduzme ono što izlazi. Za <a href="najveci-zajednicki-delilac.html">najveći zajednički delilac</a>, maksimum ili proizvod matrica takvo oduzimanje ne postoji.</p>
+<p>Stek to rešava lako: uz svaki element se zapamti rezultat za sve od njega do dna, i skidanje samo vrati prethodni. Red od dva takva steka onda zna rezultat za oba dela, i treba ih samo spojiti.</p>
+<pre><span class="t-com">/// Red koji u svakom trenutku zna spoj svih svojih elemenata, redom.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Window</span>&lt;<span class="t-ty">T</span>&gt; {
+    join: <span class="t-kw">fn</span>(&amp;<span class="t-ty">T</span>, &amp;<span class="t-ty">T</span>) -&gt; <span class="t-ty">T</span>,
+    inbox: <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;,
+    inbox_all: <span class="t-ty">Option</span>&lt;<span class="t-ty">T</span>&gt;,   <span class="t-com">// spoj celog desnog steka</span>
+    outbox: <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;,         <span class="t-com">// spoj od ovog elementa do zida</span>
+}
+
+<span class="t-kw">impl</span>&lt;<span class="t-ty">T</span>: <span class="t-ty">Clone</span>&gt; <span class="t-ty">Window</span>&lt;<span class="t-ty">T</span>&gt; {
+    <span class="t-kw">fn</span> push(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, x: <span class="t-ty">T</span>) {
+        <span class="t-kw">self</span>.inbox_all = <span class="t-ty">Some</span>(<span class="t-kw">match</span> &amp;<span class="t-kw">self</span>.inbox_all {
+            <span class="t-ty">Some</span>(all) =&gt; (<span class="t-kw">self</span>.join)(all, &amp;x),
+            <span class="t-ty">None</span> =&gt; x.clone(),
+        });
+        <span class="t-kw">self</span>.inbox.push(x);
+    }
+
+    <span class="t-kw">fn</span> drop_oldest(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.outbox.is_empty() {
+            <span class="t-kw">self</span>.inbox_all = <span class="t-ty">None</span>;
+            <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = <span class="t-kw">self</span>.inbox.pop() {
+                <span class="t-com">// Stariji se spaja sa leve strane: redosled ostaje.</span>
+                <span class="t-kw">let</span> all = <span class="t-kw">self</span>.outbox.last().map(|rest| (<span class="t-kw">self</span>.join)(&amp;x, rest));
+                <span class="t-kw">self</span>.outbox.push(all.unwrap_or(x));
+            }
+        }
+        <span class="t-kw">self</span>.outbox.pop();
+    }
+
+    <span class="t-kw">fn</span> all(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">T</span>&gt; {
+        <span class="t-kw">match</span> (<span class="t-kw">self</span>.outbox.last(), &amp;<span class="t-kw">self</span>.inbox_all) {
+            (<span class="t-ty">Some</span>(a), <span class="t-ty">Some</span>(b)) =&gt; <span class="t-ty">Some</span>((<span class="t-kw">self</span>.join)(a, b)),
+            (a, b) =&gt; a.or(b.as_ref()).cloned(),
+        }
+    }
+}
+
+<span class="t-kw">fn</span> gcd(a: &amp;<span class="t-ty">u32</span>, b: &amp;<span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> *b == <span class="t-num">0</span> { *a } <span class="t-kw">else</span> { gcd(b, &amp;(a % b)) }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> window = <span class="t-ty">Window</span> { join: gcd, inbox: vec![], inbox_all: <span class="t-ty">None</span>, outbox: vec![] };
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">12</span>, <span class="t-num">18</span>, <span class="t-num">24</span>] {
+    window.push(x);
+}
+assert_eq!(window.all(), <span class="t-ty">Some</span>(<span class="t-num">6</span>));
+window.drop_oldest(); <span class="t-com">// izlazi 12</span>
+window.drop_oldest(); <span class="t-com">// izlazi 18</span>
+assert_eq!(window.all(), <span class="t-ty">Some</span>(<span class="t-num">24</span>));
+window.push(<span class="t-num">36</span>);
+assert_eq!(window.all(), <span class="t-ty">Some</span>(<span class="t-num">12</span>));
+
+<span class="t-com">// Spajanje teksta zavisi od redosleda, pa proverava da strane nisu zamenjene.</span>
+<span class="t-kw">let</span> text = |a: &amp;<span class="t-ty">String</span>, b: &amp;<span class="t-ty">String</span>| format!(<span class="t-num">"{a}{b}"</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> window = <span class="t-ty">Window</span> { join: text, inbox: vec![], inbox_all: <span class="t-ty">None</span>, outbox: vec![] };
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>] {
+    window.push(x.to_string());
+}
+window.drop_oldest();
+window.push(<span class="t-num">"d"</span>.to_string());
+assert_eq!(window.all().as_deref(), <span class="t-ty">Some</span>(<span class="t-num">"bcd"</span>));</pre>
+<p>Jedini uslov je da spajanje sme da se grupiše kako bilo: (a ⊕ b) ⊕ c isto je što i a ⊕ (b ⊕ c). Ako se traži baš maksimum ili minimum, <a href="monotoni-red.html">monotoni red</a> je kraći. Ako može da se oduzme, dovoljan je jedan broj.</p></div></section>
+<section><h3>Ista misao između dve niti</h3><div><p>Jedan prima, drugi daje, a prazni se <b>sve odjednom i samo kad zatreba</b>. Tako se smanjuje čekanje na bravu: nit koja obrađuje ne uzima poslove jedan po jedan, nego zameni ceo pun spisak praznim, i bravu odmah pusti.</p>
+<pre><span class="t-kw">use</span> std::sync::<span class="t-ty">Mutex</span>;
+
+<span class="t-kw">let</span> inbox = <span class="t-ty">Mutex</span>::new(vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]); <span class="t-com">// ovde druge niti dodaju</span>
+<span class="t-kw">let</span> batch = std::mem::take(&amp;<span class="t-kw">mut</span> *inbox.lock().unwrap()); <span class="t-com">// brava je već puštena</span>
+inbox.lock().unwrap().push(<span class="t-num">4</span>); <span class="t-com">// pisac ne čeka obradu</span>
+assert_eq!(batch, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(*inbox.lock().unwrap(), [<span class="t-num">4</span>]);</pre>
+<p>Ovde okretanje ne treba, jer se <code>Vec</code> čita od početka. Pravilo je isto: sledeći spisak se uzima tek kad je prethodni potrošen, inače bi noviji poslovi prestigli starije. Vidi <a href="mem-take.html">mem::take</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Običan red.</b> <a href="vecdeque.html">VecDeque</a> ima oba kraja, bez presipanja, i u merenju zadatka 232 je bio brži. U ograničenim okruženjima, gde postoji samo stek, ovo je zamena.</li><li><b>Svaka naredba ima rok.</b> Zvuk, igra ili upravljanje uređajem ne smeju da naiđu na naredbu koja presipa ceo red. Prosek tu nije uteha.</li><li><b>Stare verzije ostaju u upotrebi.</b> Račun počiva na tome da se presuti red koristi dalje. Ako program sačuva red od <i>pre</i> presipanja i čita iz njega više puta, svako čitanje presipa ponovo. To se dešava sa nepromenljivim strukturama u funkcionalnim jezicima.</li><li><b>Pristup sredini</b> ili brisanje odatle.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Gledanje čela takođe presipa.</b> Ako <code>peek</code> samo pogleda levi stek, na praznom vrati „nema ničega“ iako red ima elemente. U Rustu zato traži <code>&amp;mut self</code>.</li><li><b>Red je prazan tek kad su prazna oba steka.</b> Isto važi i za dužinu: to je zbir.</li><li><b>Vraćanje nazad.</b> Presipanje tamo pa nazad pri <a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html#tamo-i-nazad">svakom čitanju</a> daje tačan odgovor, i zato se provuče, ali je svako čitanje O(n).</li><li><b>Posao pri upisu.</b> Može i <a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html#pri-upisu">obrnuto</a>, da upis drži čelo na vrhu. Onda svaki upis dvaput presipa ceo red.</li></ul></div></section>
+<section><h3>Druga dva steka</h3><div><p>Isti naziv se sreće i kod drugih poslova, gde se stekovi ne presipaju u celini. „Poništi“ i „ponovi“ u editoru su dva steka: poništena izmena prelazi iz jednog u drugi. Tekst oko kursora može da se drži kao stek levo i stek desno od njega, pa je pomeranje kursora prebacivanje jednog znaka. Račun izraza sa zagradama koristi stek brojeva i stek znakova.</p>
+<p>Obrnut zadatak, stek od redova, znatno je nezgodniji. Razlog je na stranici <a href="stek-preko-reda.html">Stek preko reda</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html">232. Implement Queue using Stacks</a>: Red sa push, pop, peek i empty, napravljen od samo dva steka.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="monotoni-red.html">Monotonic queue</a><a class="tag" href="red.html">Queue</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="stek-preko-reda.html">Stack using a queue</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":140,"of":145,"prev":{"name":"Two pointers","href":"dva-pokazivaca.html"},"next":{"name":"Union-Find","href":"disjunktni-skupovi.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "many": [
+    {"n": 4, "brute_force": 39.5, "memo": 178.3, "one_row": 80.9, "letter_places": 153.4},
+    {"n": 10, "brute_force": 49.4, "memo": 404.9, "one_row": 146.8, "letter_places": 171.2},
+    {"n": 20, "brute_force": 175.5, "memo": 711.3, "one_row": 348.3, "letter_places": 236.5},
+    {"n": 50, "brute_force": null, "memo": 3085.7, "one_row": 1796.0, "letter_places": 485.6},
+    {"n": 100, "brute_force": null, "memo": 6909.0, "one_row": 6861.6, "letter_places": 1134.6},
+    {"n": 300, "brute_force": null, "memo": 79872.3, "one_row": 52982.6, "letter_places": 4976.9},
+    {"n": 1000, "brute_force": null, "memo": 1663144.3, "one_row": 556388.2, "letter_places": 30279.2}
+  ],
+  "few": [
+    {"n": 4, "brute_force": 96.2, "memo": 246.1, "one_row": 120.9, "letter_places": 186.5},
+    {"n": 10, "brute_force": 659.5, "memo": 631.4, "one_row": 209.2, "letter_places": 256.7},
+    {"n": 20, "brute_force": 19308.5, "memo": 1638.9, "one_row": 738.2, "letter_places": 439.9},
+    {"n": 50, "brute_force": null, "memo": 8547.2, "one_row": 2461.3, "letter_places": 1335.5},
+    {"n": 100, "brute_force": null, "memo": 28145.9, "one_row": 6690.2, "letter_places": 3846.4},
+    {"n": 300, "brute_force": null, "memo": 274773.0, "one_row": 47835.8, "letter_places": 25986.3},
+    {"n": 1000, "brute_force": null, "memo": 3773321.0, "one_row": 519178.5, "letter_places": 261955.0}
+  ],
+  "same": [
+    {"n": 4, "brute_force": 101.6, "memo": 240.5, "one_row": 100.9, "letter_places": 175.5},
+    {"n": 10, "brute_force": 3135.4, "memo": 690.4, "one_row": 157.1, "letter_places": 225.4},
+    {"n": 20, "brute_force": 3101243.0, "memo": 2346.5, "one_row": 360.1, "letter_places": 390.2},
+    {"n": 50, "brute_force": null, "memo": 10911.1, "one_row": 1680.1, "letter_places": 1599.9},
+    {"n": 100, "brute_force": null, "memo": 37910.5, "one_row": 7257.8, "letter_places": 6048.7},
+    {"n": 300, "brute_force": null, "memo": 377131.0, "one_row": 59285.7, "letter_places": 48225.5},
+    {"n": 1000, "brute_force": null, "memo": 5161806.8, "one_row": 638974.9, "letter_places": 511946.8}
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahn's algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Kahn's algorithm</h1><p><b>Kanov algoritam.</b> Za svaku stavku se broji koliko ih još čeka. Na red ide ko padne na nulu, i time smanjuje broj onima iza sebe.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Kanov algoritam (Arthur Kahn, 1962) pravi <a href="topolosko-sortiranje.html">topološki redosled</a> od početka ka kraju. Prva sme da bude svaka stavka koja nikoga ne čeka. Kad se ona obradi, nekima iza nje je to bio poslednji uslov, pa sad i one smeju.</p>
+<p>Ključna ušteda je u tome šta se pamti. Nije potrebno znati <b>koga</b> stavka čeka, nego samo <b>koliko</b> ih još čeka.</p>
+<p>Za strelice 0 → 1, 0 → 2, 1 → 3, 2 → 3:</p>
+<div class="strip"><div class="step"><span>čekaju na početku  </span><div class="cells"><span class="c found"><b>0</b><small>0</small></span><span class="c "><b>1</b><small>1</small></span><span class="c "><b>1</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span></div></div><div class="step"><span>obrađena 0         </span><div class="cells"><span class="c dim"><b>0</b><small>0</small></span><span class="c found"><b>0</b><small>1</small></span><span class="c found"><b>0</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span></div></div><div class="step"><span>obrađena 1         </span><div class="cells"><span class="c dim"><b>0</b><small>0</small></span><span class="c dim"><b>0</b><small>1</small></span><span class="c "><b>0</b><small>2</small></span><span class="c compare"><b>1</b><small>3</small></span></div></div><div class="step"><span>obrađena 2         </span><div class="cells"><span class="c dim"><b>0</b><small>0</small></span><span class="c dim"><b>0</b><small>1</small></span><span class="c dim"><b>0</b><small>2</small></span><span class="c found"><b>0</b><small>3</small></span></div></div></div>
+<p>Gore je broj onih koje stavka još čeka, a ispod njena oznaka. Stavka 3 posle prve strelice padne na jedan, i još ne sme na red.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-com">/// `pairs` su (kasnija, ranija). Vraća redosled, ili None ako postoji krug.</span>
+<span class="t-kw">fn</span> order(n: <span class="t-ty">usize</span>, pairs: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> unlocks = vec![<span class="t-ty">Vec</span>::new(); n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">for</span> &amp;(after, before) <span class="t-kw">in</span> pairs {
+        unlocks[before].push(after);
+        waiting[after] += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> order: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).filter(|&amp;v| waiting[v] == <span class="t-num">0</span>).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> head &lt; order.len() {
+        <span class="t-kw">let</span> done = order[head];
+        head += <span class="t-num">1</span>;
+        <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> &amp;unlocks[done] {
+            waiting[v] -= <span class="t-num">1</span>;
+            <span class="t-kw">if</span> waiting[v] == <span class="t-num">0</span> {
+                order.push(v);
+            }
+        }
+    }
+    (order.len() == n).then_some(order)
+}
+
+assert_eq!(order(<span class="t-num">4</span>, &amp;[(<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>), (<span class="t-num">3</span>, <span class="t-num">2</span>)]), <span class="t-ty">Some</span>(vec![<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]));
+assert_eq!(order(<span class="t-num">3</span>, &amp;[(<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>)]), <span class="t-ty">None</span>); <span class="t-com">// 1 i 2 čekaju jedno drugo</span>
+assert_eq!(order(<span class="t-num">2</span>, &amp;[]), <span class="t-ty">Some</span>(vec![<span class="t-num">0</span>, <span class="t-num">1</span>]));</pre>
+<p>Posebnog reda nema. Stavka iz reda izlazi istim redom kojim je ušla, i odmah bi se prepisala u rezultat, pa je rezultat ujedno i <a href="red.html">red</a>: levo od <code>head</code> su obrađene, a desno one koje čekaju obradu.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p><b>Redosled je ispravan.</b> Uzmi strelicu b → a. Zbog nje je broj uz a uvećan, a smanji se tek kad se b obradi. Stavka a uđe u redosled tek na nuli, dakle posle toga. A b je obrađena tek pošto je i sama bila u redosledu, pa stoji levo.</p>
+<p><b>Ko ostane, ostao je zbog kruga.</b> Stavka koja nikad ne padne na nulu čeka bar jednu koja takođe nije obrađena. Ta opet čeka neku takvu, i tako dalje. Stavki je konačno mnogo, pa se neka mora ponoviti, i to je krug.</p></div></section>
+<section><h3>Preostale stavke nisu krug</h3><div><p>Ovo je najčešća pogrešna upotreba. Ostanu članovi kruga, ali i <b>sve stavke koje na krug samo čekaju</b>. U <a href="../problems/leetcode_0207_course_schedule/index.html#skidanje">zadatku 207</a> ostanu 3, 4, 5 i 6, a krug čine samo 4, 5 i 6. Poruka „krug: 3, 4, 5, 6“ korisnika šalje da popravlja pogrešnu stvar.</p>
+<p>Krug se iz preostalih dobije lako: kreni od bilo koje i idi ka nekoj preostaloj koju ona čeka, dok se neka ne ponovi. Ili odmah upotrebi <a href="dfs-sa-tri-boje.html">DFS sa tri boje</a>.</p></div></section>
+<section><h3>Šta može uporedo</h3><div><p>Umesto jedne po jedne, obrađuj celu grupu: sve što je u redu na početku kruga. Članovi iste grupe ne čekaju jedni druge, pa mogu istovremeno. Broj grupa je dužina najdužeg lanca, i manje od toga ne može. To je isto ono što radi <a href="obilazak-po-nivoima.html">obilazak po nivoima</a> kod stabla.</p>
+<p>Ako trajanje koraka nije jednako, grupe nisu najbrži raspored: brz korak iz druge grupe čeka najsporiji iz prve bez razloga. Tada se svaka stavka pokreće čim joj broj padne na nulu.</p></div></section>
+<section><h3>Složenost</h3><div><p>Svaka stavka jednom uđe u red, a svaka strelica jednom smanji jedan broj. Vreme je O(n + e), a memorija O(n + e) zbog spiska suseda. Rekurzije nema, pa dužina lanca nije važna.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>U red pri svakom smanjenju.</b> Stavka ide u red samo kad broj padne tačno na nulu. Inače uđe pre nego što je spremna, i to više puta.</li><li><b>Isti uslov dvaput u ulazu</b> ne smeta, ako se dvaput broji i dvaput stoji u spisku suseda. Ako se spisak suseda čuva kao skup, a brojevi ne, stavka nikad ne padne na nulu i prijavi se krug kog nema.</li><li><b>Nepotpun rezultat.</b> Ako se ne proveri dužina, deo redosleda izgleda kao sasvim uredan odgovor.</li></ul></div></section>
+<section><h3>Drugačiji izbor sledeće stavke</h3><div><p>Kad ih je slobodno više, svejedno je koja ide prva. Red uzima najstariju, stek najnoviju, a <a href="binaryheap.html">BinaryHeap</a> najmanju, pa se dobije leksikografski najmanji redosled, uz O(log n) po stavci. Za samo pitanje „ima li kruga“ dovoljno je brojati obrađene, kao u <a href="../problems/leetcode_0207_course_schedule/index.html#skidanje">zadatku 207</a>. Ceo redosled, korak po korak, je u <a href="../problems/leetcode_0210_course_schedule_2/index.html#kan">zadatku 210</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="red.html">Queue</a><a class="tag" href="ponavljanje-prolaza.html">Repeated passes</a><a class="tag" href="dfs-sa-tri-boje.html">Three-color DFS</a><a class="tag" href="topolosko-sortiranje.html">Topological sort</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":63,"of":145,"prev":{"name":"Kadane's algorithm","href":"kadaneov-algoritam.html"},"next":{"name":"Karatsuba algorithm","href":"karacubin-algoritam.html"}}]);</script>
+</body>
+</html>

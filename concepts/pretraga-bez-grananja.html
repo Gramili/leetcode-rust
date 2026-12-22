@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branchless search</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Branchless search</h1><p><b>Pretraga bez grananja.</b> Binarna pretraga u kojoj ishod poređenja ne bira put kroz kod, nego samo broj koji se sabira.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem koji rešava</h3><div><p>Procesor radi na više naredbi odjednom. Kad naiđe na uslov, ne čeka da se on izračuna, nego <b>pogodi</b> ishod i nastavi. Ako je pogodio, ništa nije izgubljeno. Ako nije, urađeno se baca i počinje se ispočetka, što košta petnaestak taktova.</p>
+<p>Većina uslova u programu je predvidiva. Petlja od hiljadu krugova se 999 puta nastavi i jednom stane. Ali u <a href="binarna-pretraga.html">binarnoj pretrazi</a> je pitanje „levo ili desno“ namerno takvo da su oba ishoda jednako verovatna. Upravo zato se svakim korakom odbaci polovina, i upravo zato procesor greši otprilike svaki drugi put.</p></div></section>
+<section><h3>Ideja</h3><div><p>Ishod poređenja se pretvori u broj, 0 ili 1, i njime se računa:</p>
+<pre><span class="t-kw">fn</span> lower_bound(nums: &amp;[<span class="t-ty">i32</span>], target: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">if</span> nums.is_empty() {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> start, <span class="t-kw">mut</span> size) = (<span class="t-num">0</span>, nums.len());
+    <span class="t-kw">while</span> size &gt; <span class="t-num">1</span> {
+        <span class="t-kw">let</span> half = size / <span class="t-num">2</span>;
+        <span class="t-com">// Uslov vredi 0 ili 1, pa se dodaje nula ili cela polovina.</span>
+        start += <span class="t-ty">usize</span>::from(nums[start + half - <span class="t-num">1</span>] &lt; target) * half;
+        size -= half;
+    }
+    start + <span class="t-ty">usize</span>::from(nums[start] &lt; target)
+}
+
+<span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">15</span>];
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">8</span>), <span class="t-num">3</span>);
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">9</span>), <span class="t-num">4</span>);
+assert_eq!(lower_bound(&amp;nums, <span class="t-num">99</span>), <span class="t-num">6</span>);
+assert_eq!(lower_bound(&amp;[], <span class="t-num">5</span>), <span class="t-num">0</span>);</pre>
+<p>Jedini uslov koji je ostao je onaj u <code>while</code>, a on zavisi samo od dužine, pa je predvidiv.</p>
+<div class="strip"><div class="step"><span>traži se 9</span><div class="cells"><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c compare"><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>11</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>7 &lt; 9, preskoči 3</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>7</b></span><span class="c compare"><b>8</b></span><span class="c "><b>11</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>8 &lt; 9, preskoči 1</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>7</b></span><span class="c dim"><b>8</b></span><span class="c compare"><b>11</b></span><span class="c "><b>15</b></span></div></div><div class="step"><span>11 nije manje</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>7</b></span><span class="c dim"><b>8</b></span><span class="c found"><b>11</b></span><span class="c dim"><b>15</b></span></div></div></div></div></section>
+<section><h3>Zašto je tačno</h3><div><p>U svakom krugu važi ista rečenica: sve pre <code>start</code> je manje od traženog, a odgovor je između <code>start</code> i <code>start + size</code>, uključujući oba kraja.</p>
+<p>Ako je poslednji broj prve polovine manji od traženog, manji su i svi pre njega, pa sme da se preskoči cela polovina. Ako nije, odgovor je najkasnije na njegovom mestu, pa je skraćivanje sa desne strane bezbedno.</p>
+<p>Za neparnu dužinu se uvek zadrži veći deo. U jednom od dva ishoda je to jedno mesto više nego što mora, ali zato nova dužina ne zavisi od ishoda. Bez toga bi se uslov vratio na mala vrata.</p></div></section>
+<section><h3>Cena</h3><div><p>Ovakva pretraga <b>ne staje ranije</b>. I kad odmah naiđe na traženi broj, ide do kraja. To je manji gubitak nego što izgleda: polovina svih brojeva se i u običnoj pretrazi nalazi tek u poslednjem krugu, pa rano zaustavljanje u proseku uštedi oko jedan krug.</p>
+<p>Druga cena je manje vidljiva. Kad procesor pogađa, on unapred i <b>čita</b> iz memorije sa strane na koju misli da će ići. Kod bez grananja mora da sačeka jedno čitanje da bi znao koje je sledeće. Dok je niz u kešu, to je nevažno. Na nizu koji je mnogo veći od keša, gde jedno čitanje traje kao stotinak običnih naredbi, pretraga sa grananjem ume da bude brža.</p></div></section>
+<section><h3>Da li je zaista bez grananja</h3><div><p>U Rustu se to ne može narediti, samo predložiti. Prevodilac od <code>if</code> sme da napravi kod bez grananja, a od množenja sa 0 ili 1 kod sa grananjem. Ishod zavisi od verzije i od okoline u kojoj se funkcija koristi.</p>
+<p>Zato važi pravilo: <b>izmeri</b>. I to sa drugačijim pitanjem u svakom pozivu. Ako se hiljadu puta traži isti broj u istom nizu, procesor nauči ceo niz ishoda napamet, i razlika nestane. U zadatku <a href="../problems/leetcode_0035_search_insert/index.html#bez_grananja">Search Insert Position</a> je baš tako mereno.</p>
+<p>Standardna biblioteka ima i funkciju <code>std::hint::select_unpredictable</code>, kojom se prevodiocu kaže da ishod nije predvidiv. I ona je savet, a ne naredba.</p></div></section>
+<section><h3>U praksi</h3><div><p>Ne mora da se piše ručno. Današnji <a href="partition-point.html">partition_point</a> i <a href="binary-search.html">binary_search</a> iznutra rade na isti način:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">15</span>];
+assert_eq!(nums.partition_point(|&amp;x| x &lt; <span class="t-num">9</span>), <span class="t-num">4</span>);</pre>
+<p>Ručna verzija je korisna da se razume zašto je ta metoda brza, i kao obrazac za slučajeve koje biblioteka ne pokriva.</p></div></section>
+<section><h3>Ista ideja drugde</h3><div><ul><li><b>Brojanje.</b> <code>count += usize::from(x &gt; limit)</code> umesto <code>if</code>.</li><li><b>Čitanje i pisanje.</b> Broj se uvek upiše, a mesto upisa se pomeri za 0 ili 1. Vidi <a href="../problems/leetcode_0026_remove_duplicates/index.html#citanje_i_pisanje">Remove Duplicates</a>.</li><li><b>Veći od dva.</b> <code>a.max(b)</code> se prevodi u jednu naredbu, bez skoka.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ishod je predvidiv.</b> Ako se stalno traže brojevi blizu početka, procesor pogađa dobro, i obično grananje je jednako brzo ili brže.</li><li><b>Jedna strana ima mnogo posla.</b> Bez grananja se uvek plati posao obe strane. Isplati se samo kad je on sitan.</li><li><b>Vrlo kratak niz.</b> Za desetak brojeva je običan prolaz redom brži od svake binarne pretrage.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0035_search_insert/index.html">35. Search Insert Position</a>: Nađi mesto broja u rastućem nizu, ili mesto na kom bi stajao.</li><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="binary-search.html">binary_search</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="interpolaciona-pretraga.html">Interpolation search</a><a class="tag" href="partition-point.html">partition_point</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":16,"of":145,"prev":{"name":"Boyer-Moore voting","href":"bojer-murovo-glasanje.html"},"next":{"name":"Breadth-first search","href":"pretraga-u-sirinu.html"}}]);</script>
+</body>
+</html>

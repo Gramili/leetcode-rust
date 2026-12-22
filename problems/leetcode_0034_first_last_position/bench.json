@@ -1,0 +1,35 @@
+{
+  "short": [
+    {"n": 10, "linear_scan": 49.3, "expand": 53.0, "gallop": 55.5, "two_boundaries": 52.3},
+    {"n": 30, "linear_scan": 70.9, "expand": 56.9, "gallop": 59.4, "two_boundaries": 58.7},
+    {"n": 100, "linear_scan": 149.6, "expand": 67.2, "gallop": 70.7, "two_boundaries": 74.3},
+    {"n": 300, "linear_scan": 357.1, "expand": 86.8, "gallop": 87.0, "two_boundaries": 95.1},
+    {"n": 1000, "linear_scan": 1081.0, "expand": 115.3, "gallop": 115.2, "two_boundaries": 128.0},
+    {"n": 3000, "linear_scan": 3149.8, "expand": 182.7, "gallop": 182.7, "two_boundaries": 202.4},
+    {"n": 10000, "linear_scan": 10406.5, "expand": 363.2, "gallop": 360.0, "two_boundaries": 393.0},
+    {"n": 30000, "linear_scan": 30590.0, "expand": 420.0, "gallop": 416.5, "two_boundaries": 498.1},
+    {"n": 100000, "linear_scan": 101722.4, "expand": 469.6, "gallop": 466.2, "two_boundaries": 586.7}
+  ],
+  "long": [
+    {"n": 10, "linear_scan": 48.7, "expand": 48.6, "gallop": 56.1, "two_boundaries": 49.3},
+    {"n": 30, "linear_scan": 69.3, "expand": 57.7, "gallop": 57.4, "two_boundaries": 57.9},
+    {"n": 100, "linear_scan": 153.0, "expand": 95.7, "gallop": 74.4, "two_boundaries": 75.0},
+    {"n": 300, "linear_scan": 365.5, "expand": 164.7, "gallop": 98.6, "two_boundaries": 96.4},
+    {"n": 1000, "linear_scan": 1108.1, "expand": 380.6, "gallop": 131.8, "two_boundaries": 134.0},
+    {"n": 3000, "linear_scan": 3226.3, "expand": 985.9, "gallop": 211.1, "two_boundaries": 208.8},
+    {"n": 10000, "linear_scan": 10576.8, "expand": 3008.1, "gallop": 385.3, "two_boundaries": 379.9},
+    {"n": 30000, "linear_scan": 31379.0, "expand": 8483.8, "gallop": 497.6, "two_boundaries": 488.3},
+    {"n": 100000, "linear_scan": 103957.2, "expand": 27327.5, "gallop": 625.0, "two_boundaries": 616.3}
+  ],
+  "miss": [
+    {"n": 10, "linear_scan": 41.3, "expand": 35.2, "gallop": 41.1, "two_boundaries": 40.8},
+    {"n": 30, "linear_scan": 60.2, "expand": 40.6, "gallop": 43.1, "two_boundaries": 43.0},
+    {"n": 100, "linear_scan": 137.6, "expand": 50.7, "gallop": 51.5, "two_boundaries": 51.7},
+    {"n": 300, "linear_scan": 333.2, "expand": 66.2, "gallop": 67.3, "two_boundaries": 66.4},
+    {"n": 1000, "linear_scan": 1019.8, "expand": 92.8, "gallop": 92.0, "two_boundaries": 91.1},
+    {"n": 3000, "linear_scan": 2977.7, "expand": 160.5, "gallop": 160.5, "two_boundaries": 161.2},
+    {"n": 10000, "linear_scan": 9768.3, "expand": 323.9, "gallop": 321.3, "two_boundaries": 322.0},
+    {"n": 30000, "linear_scan": 28890.6, "expand": 379.5, "gallop": 376.9, "two_boundaries": 376.4},
+    {"n": 100000, "linear_scan": 96003.8, "expand": 443.5, "gallop": 438.2, "two_boundaries": 433.0}
+  ]
+}

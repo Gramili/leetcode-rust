@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural sharing</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Structural sharing</h1><p><b>Zajednički delovi.</b> Nova struktura se ne pravi od kopija, nego pokazuje na već postojeće delove. Štedi vreme i memoriju, ali samo dok se ništa ne menja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Nekad treba napraviti mnogo struktura koje se međusobno malo razlikuju: sva stabla sa istim brojevima, sve verzije jednog spiska, svaki korak neke igre. Ako se svaka napravi cela, najveći deo posla je prepisivanje onoga što već postoji.</p>
+<p>Drugi način je da se nov deo napravi samo tamo gde se nešto razlikuje, a za ostalo se pokaže na <b>postojeće</b> delove. Dve strukture tada imaju zajednički rep, ili zajedničko podstablo. U knjigama se to zove <i>structural sharing</i>.</p></div></section>
+<section><h3>Najprostiji primer: zajednički rep</h3><div><p>Lista je čvor i ostatak liste. Ostatku je svejedno ko sve pokazuje na njega:</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> to_vec(<span class="t-kw">mut</span> at: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = at {
+        out.push(node.val);
+        at = &amp;node.next;
+    }
+    out
+}
+
+<span class="t-kw">let</span> tail = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">3</span>, next: <span class="t-ty">None</span> }));
+<span class="t-kw">let</span> tail = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">2</span>, next: tail }));
+
+<span class="t-com">// Dve liste, a čvorovi 2 i 3 postoje samo jednom.</span>
+<span class="t-kw">let</span> one = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">1</span>, next: tail.clone() }));
+<span class="t-kw">let</span> nine = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { val: <span class="t-num">9</span>, next: tail.clone() }));
+
+assert_eq!(to_vec(&amp;one), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(to_vec(&amp;nine), [<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-com">// Vlasnika čvora 2 je troje: tail, one i nine.</span>
+assert_eq!(<span class="t-ty">Rc</span>::strong_count(tail.as_ref().unwrap()), <span class="t-num">3</span>);</pre>
+<p>Ukupno ima šest mesta u listama, a čvorova je četiri. Da je rep imao milion čvorova, druga lista bi i dalje koštala samo jedan.</p>
+<p>Deljenje ide <b>samo od kraja</b>. Dve liste ne mogu da dele početak, a da im se krajevi razlikuju, jer čvor ima jednu vezu ka sledećem. Kod stabla važi isto: deli se celo podstablo, od nekog čvora pa naniže.</p></div></section>
+<section><h3>Stabla od gotovih podstabala</h3><div><p>Kod stabla se najviše dobija kad se svako levo podstablo spaja sa svakim desnim. Od dva leva i tri desna nastaje šest stabala, a novih čvorova je samo šest, po jedan koren:</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+#[derive(<span class="t-ty">Clone</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Tree</span>(<span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;(<span class="t-ty">Tree</span>, <span class="t-ty">i32</span>, <span class="t-ty">Tree</span>)&gt;&gt;);
+
+<span class="t-kw">fn</span> size(tree: &amp;<span class="t-ty">Tree</span>) -&gt; <span class="t-ty">usize</span> {
+    tree.<span class="t-num">0</span>.as_ref().map_or(<span class="t-num">0</span>, |node| <span class="t-num">1</span> + size(&amp;node.<span class="t-num">0</span>) + size(&amp;node.<span class="t-num">2</span>))
+}
+<span class="t-kw">fn</span> join(left: &amp;<span class="t-ty">Tree</span>, val: <span class="t-ty">i32</span>, right: &amp;<span class="t-ty">Tree</span>) -&gt; <span class="t-ty">Tree</span> {
+    <span class="t-ty">Tree</span>(<span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new((left.clone(), val, right.clone()))))
+}
+
+<span class="t-kw">let</span> empty = <span class="t-ty">Tree</span>(<span class="t-ty">None</span>);
+<span class="t-kw">let</span> one = join(&amp;empty, <span class="t-num">1</span>, &amp;empty);
+<span class="t-kw">let</span> lefts = [join(&amp;one, <span class="t-num">2</span>, &amp;empty), join(&amp;empty, <span class="t-num">1</span>, &amp;join(&amp;empty, <span class="t-num">2</span>, &amp;empty))];
+<span class="t-kw">let</span> rights = [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>].map(|val| join(&amp;empty, val, &amp;empty));
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> all = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> left <span class="t-kw">in</span> &amp;lefts {
+    <span class="t-kw">for</span> right <span class="t-kw">in</span> &amp;rights {
+        all.push(join(left, <span class="t-num">4</span>, right));
+    }
+}
+
+assert_eq!(all.len(), <span class="t-num">6</span>);
+<span class="t-com">// Svako izgleda kao celo stablo od četiri čvora...</span>
+assert!(all.iter().all(|tree| size(tree) == <span class="t-num">4</span>));
+<span class="t-com">// ...ali prva tri imaju isto levo podstablo, a ne jednaka.</span>
+<span class="t-kw">let</span> left_of = |i: <span class="t-ty">usize</span>| all[i].<span class="t-num">0</span>.as_ref().unwrap().<span class="t-num">0</span>.<span class="t-num">0</span>.as_ref().unwrap();
+assert!(<span class="t-ty">Rc</span>::ptr_eq(left_of(<span class="t-num">0</span>), left_of(<span class="t-num">1</span>)));
+assert!(!<span class="t-ty">Rc</span>::ptr_eq(left_of(<span class="t-num">0</span>), left_of(<span class="t-num">3</span>)));</pre>
+<p>Na tome počiva <a href="../problems/leetcode_0095_unique_bst_2/index.html#deljenje">izabrano rešenje</a> zadatka <a href="../problems/leetcode_0095_unique_bst_2/index.html">Unique Binary Search Trees II</a>. Za n = 8 je u rezultatu 1430 stabala od po osam čvorova, dakle 11.440 mesta, a različitih čvorova je samo 2974.</p></div></section>
+<section><h3>Veza sa pamćenjem</h3><div><p>Tabela u <a href="dinamicko-programiranje.html">dinamičkom programiranju</a> obično čuva brojeve, i pročitan broj se jednostavno prepiše. Kad su u tabeli cele strukture, postavlja se pitanje šta znači „pročitati“ ih:</p>
+<ul><li>ako se pri svakom čitanju kopiraju, pamćenje štedi računanje, ali ne i prepisivanje;</li><li>ako se dele, čitanje je besplatno, ma koliko struktura bila velika.</li></ul>
+<p>Drugi oblik radi samo ako je zapamćeni deo <b>baš isti</b>. Stabla sa brojevima 4–6 i 1–3 imaju isti oblik, ali različite brojeve, pa ne mogu da se dele. Zato <a href="../problems/leetcode_0095_unique_bst_2/index.html#broj_cvorova">rešenje koje pamti samo oblike</a> mora da kopira.</p></div></section>
+<section><h3>Cena: izmena se vidi svuda</h3><div><p>Dok se strukture samo čitaju, niko ne može da primeti da su im delovi zajednički. Čim se jedna promeni, promene se i sve ostale koje taj deo sadrže:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+<span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">let</span> leaf = <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-num">1</span>));
+<span class="t-kw">let</span> first = vec![leaf.clone()];
+<span class="t-kw">let</span> second = vec![leaf.clone()];
+
+*first[<span class="t-num">0</span>].borrow_mut() = <span class="t-num">99</span>;
+assert_eq!(*second[<span class="t-num">0</span>].borrow(), <span class="t-num">99</span>); <span class="t-com">// a menjano je samo prvo</span></pre>
+<p>U Rustu ovo mora da se traži: potreban je <code>RefCell</code> ili nešto slično. Sa samim <code>Rc</code> izmena deljene vrednosti ne može da se prevede:</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> shared = <span class="t-ty">Rc</span>::new(vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-kw">let</span> other = shared.clone();
+shared.push(<span class="t-num">4</span>); <span class="t-com">// greška: kroz Rc se vrednost samo čita</span></pre>
+<p>Kod LeetCode zadataka je tip čvora unapred zadat i sadrži <code>RefCell</code>, pa prevodilac na ovu zamku ne upozorava.</p></div></section>
+<section><h3>Kopija tek pri izmeni</h3><div><p>Postoji i sredina: deliti dok se čita, a kopirati kad neko zatraži izmenu. To radi <code>Rc::make_mut</code>. Ako je vlasnik samo jedan, menja na mestu, a ako ih je više, prvo napravi kopiju za onoga ko menja:</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> mine = <span class="t-ty">Rc</span>::new(vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-kw">let</span> yours = mine.clone(); <span class="t-com">// samo još jedan vlasnik</span>
+
+<span class="t-ty">Rc</span>::make_mut(&amp;<span class="t-kw">mut</span> mine).push(<span class="t-num">4</span>); <span class="t-com">// tek ovde se kopira</span>
+assert_eq!(*mine, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(*yours, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+
+<span class="t-kw">let</span> before = <span class="t-ty">Rc</span>::as_ptr(&amp;mine);
+<span class="t-ty">Rc</span>::make_mut(&amp;<span class="t-kw">mut</span> mine).push(<span class="t-num">5</span>); <span class="t-com">// sada je vlasnik jedan, nema kopije</span>
+assert_eq!(<span class="t-ty">Rc</span>::as_ptr(&amp;mine), before);</pre>
+<p>Kod stabla se pri takvoj izmeni kopiraju samo čvorovi od korena do izmenjenog mesta, a sve sa strane ostaje zajedničko. Tako rade strukture koje čuvaju sve svoje ranije verzije.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Rezultat će se menjati.</b> Tada svako treba da ima svoju kopiju, i ušteda nestaje.</li><li><b>Delovi su mali.</b> Za <code>i32</code> je pokazivač veći od samog broja. Kopija je jeftinija od brojanja vlasnika.</li><li><b>Struktura ima veze ka roditelju.</b> Čvor sa jednim poljem za roditelja ne može da visi u dva stabla.</li><li><b>Podaci su u jednom komadu memorije.</b> <code>Vec</code> se ne može sastaviti od dva postojeća bez prepisivanja.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Brojanje čvorova.</b> Obilazak strukture sa zajedničkim delovima prolazi isti čvor više puta. Vreme obilaska zavisi od broja mesta, a ne od broja čvorova u memoriji.</li><li><b>Jednako nije isto.</b> <code>==</code> poredi sadržaj, a <code>Rc::ptr_eq</code> adresu. Tek druga provera kaže da li je deo zaista zajednički.</li><li><b>Krug.</b> Ako deo pokaže na nešto što ga sadrži, brojač vlasnika nikad ne padne na nulu i memorija se ne oslobodi. Kod struktura koje se grade samo odozdo naviše to ne može da se dogodi.</li><li><b>Prećutano deljenje.</b> Funkcija koja vraća strukture sa zajedničkim delovima treba to da kaže u opisu. Onaj ko je poziva to iz tipa ne vidi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0095_unique_bst_2/index.html">95. Unique Binary Search Trees II</a>: Sva različita stabla pretrage sa brojevima od 1 do n</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="clone.html">clone</a><a class="tag" href="dp-po-intervalima.html">Interval DP</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":127,"of":145,"prev":{"name":"State machine DP","href":"dp-sa-stanjima.html"},"next":{"name":"Subquery","href":"podupit.html"}}]);</script>
+</body>
+</html>

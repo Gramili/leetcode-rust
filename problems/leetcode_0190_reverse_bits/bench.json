@@ -1,0 +1,16 @@
+{
+  "array": [
+    {"n": 1, "bit_by_bit": 4.10, "byte_table": 4.37, "swap_blocks": 4.10, "library": 4.10},
+    {"n": 10, "bit_by_bit": 29.88, "byte_table": 31.23, "swap_blocks": 29.90, "library": 29.91},
+    {"n": 100, "bit_by_bit": 293.98, "byte_table": 307.95, "swap_blocks": 294.85, "library": 295.61},
+    {"n": 1000, "bit_by_bit": 2931.54, "byte_table": 3016.35, "swap_blocks": 2864.25, "library": 2941.72},
+    {"n": 10000, "bit_by_bit": 28543.21, "byte_table": 30078.69, "swap_blocks": 28632.03, "library": 28649.99}
+  ],
+  "chain": [
+    {"n": 1, "bit_by_bit": 4.21, "byte_table": 4.74, "swap_blocks": 4.20, "library": 4.24},
+    {"n": 10, "bit_by_bit": 45.69, "byte_table": 55.85, "swap_blocks": 45.66, "library": 45.68},
+    {"n": 100, "bit_by_bit": 463.44, "byte_table": 562.68, "swap_blocks": 463.48, "library": 463.27},
+    {"n": 1000, "bit_by_bit": 4646.00, "byte_table": 5634.95, "swap_blocks": 4647.40, "library": 4643.44},
+    {"n": 10000, "bit_by_bit": 46477.88, "byte_table": 56409.79, "swap_blocks": 46778.98, "library": 46512.79}
+  ]
+}

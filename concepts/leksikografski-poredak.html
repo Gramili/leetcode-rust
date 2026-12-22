@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexicographic order</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Lexicographic order</h1><p><b>Leksikografski poredak.</b> Poređenje nizova kao reči u rečniku: odlučuje prvo mesto na kom se razlikuju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Pravilo</h3><div><p>Dva niza se porede od početka, mesto po mesto. Prvo mesto na kom se razlikuju odlučuje koji je manji, a sve iza njega nije važno. Ako se jedan niz završi pre nego što se nađe razlika, kraći je manji.</p>
+<div class="strip"><div class="step"><span>a</span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>2</b></span><span class="c found"><b>3</b></span><span class="c "><b>9</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c active"><b>4</b></span><span class="c active"><b>2</b></span><span class="c found"><b>5</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Ovde je <code>a</code> manji, zbog trojke i petice. Devetke iza njih ništa ne menjaju.</p>
+<p>Tako se slažu reči u rečniku, odakle i ime: <i>leksikon</i> je rečnik. Isto pravilo važi za brojeve sa istim brojem cifara, datume u obliku godina, mesec, dan, i verzije programa.</p></div></section>
+<section><h3>U Rustu</h3><div><p>Isečci, nizovi, <code>Vec</code>, tekstovi i torke se operatorima <code>&lt;</code>, <code>&gt;</code> i metodom <code>cmp</code> porede baš ovako. Nije potrebna nikakva petlja:</p>
+<pre>assert!([<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">9</span>] &lt; [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);
+assert!(vec![<span class="t-num">1</span>, <span class="t-num">2</span>] &lt; vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>]); <span class="t-com">// kraći je manji</span>
+assert!(<span class="t-num">"marka"</span> &lt; <span class="t-num">"marko"</span>);
+assert!((<span class="t-num">2026</span>, <span class="t-num">12</span>, <span class="t-num">31</span>) &lt; (<span class="t-num">2027</span>, <span class="t-num">1</span>, <span class="t-num">1</span>));</pre>
+<p>Zato i sortiranje niza nizova daje rečnički redosled, bez ikakvog dodatka:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rows = vec![vec![<span class="t-num">2</span>, <span class="t-num">1</span>], vec![<span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>], vec![<span class="t-num">1</span>]];
+rows.sort_unstable();
+assert_eq!(rows, [vec![<span class="t-num">1</span>], vec![<span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>], vec![<span class="t-num">2</span>, <span class="t-num">1</span>]]);</pre></div></section>
+<section><h3>Zašto su prva mesta najvažnija</h3><div><p>Promena na ranijem mestu je jača od svih promena iza njega zajedno. Iz toga slede dva pravila koja se stalno koriste:</p>
+<ul><li>Da niz postane <b>što manje veći</b>, promeni mesto koje je što bliže kraju.</li><li>Da ceo niz bude <b>najmanji</b>, na svako mesto redom stavi najmanje što može. To je <a href="pohlepni-izbor.html">pohlepni izbor</a> i ovde je uvek ispravan, jer nijedna kasnija dobit ne može da nadoknadi lošije ranije mesto.</li></ul>
+<p>Među svim redosledima istih brojeva je zato najmanji onaj koji raste, a najveći onaj koji opada.</p></div></section>
+<section><h3>Sledeći po redu</h3><div><p>Zadatak <a href="../problems/leetcode_0031_next_permutation/index.html#zadatak">Next Permutation</a> traži prvi redosled veći od datog. Pravila iznad daju ceo postupak:</p>
+<ol><li>Nađi mesto najbliže kraju koje može da poraste, dakle ono iza kog postoji veći broj.</li><li>Stavi na njega najmanji od većih brojeva iza njega.</li><li>Sve iza tog mesta složi da bude najmanje, dakle rastuće.</li></ol>
+<div class="strip"><div class="step"><span>polazni</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>2</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c compare"><b>3</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>posle zamene</span><div class="cells"><span class="c "><b>4</b></span><span class="c found"><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>kraj rastuće</span><div class="cells"><span class="c "><b>4</b></span><span class="c found"><b>3</b></span><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c active"><b>5</b></span></div></div></div>
+<p>Oba poređenja može da proveri i sam Rust:</p>
+<pre><span class="t-kw">let</span> start = [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> next = [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+assert!(start &lt; next);
+<span class="t-com">// Svaki drugi redosled koji počinje sa 4, 3 je veći od ovog.</span>
+assert!(next &lt; [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Brojevi kao tekst.</b> Tekst <code>&quot;10&quot;</code> je manji od <code>&quot;9&quot;</code>, jer se prvo porede znakovi <code>1</code> i <code>9</code>. Dužina ne igra ulogu dok postoji razlika. Pomaže dopuna nulama: <code>&quot;09&quot;</code> je manje od <code>&quot;10&quot;</code>.</li></ul>
+<pre>assert!(<span class="t-num">"10"</span> &lt; <span class="t-num">"9"</span>);
+assert!(<span class="t-num">"09"</span> &lt; <span class="t-num">"10"</span>);
+assert!(<span class="t-num">10</span> &gt; <span class="t-num">9</span>);</pre>
+<ul><li><b>Velika i mala slova.</b> Tekst se poredi po kodovima znakova, a sva velika engleska slova su pre malih. Zato je <code>&quot;Zora&quot; &lt; &quot;ana&quot;</code>.</li><li><b>Naša slova.</b> Č, ć, đ, š i ž imaju veće kodove od z, pa bi „čaj“ došao posle „zub“. Pravi abecedni red traži posebna pravila, koja standardna biblioteka nema.</li></ul>
+<pre>assert!(<span class="t-num">"Zora"</span> &lt; <span class="t-num">"ana"</span>);
+assert!(<span class="t-num">"čaj"</span> &gt; <span class="t-num">"zub"</span>);</pre></div></section>
+<section><h3>Koliko košta</h3><div><p>Poređenje staje na prvoj razlici. Kod nasumičnih podataka je to obično prvo ili drugo mesto. U najgorem slučaju, kad su nizovi jednaki ili imaju dug zajednički početak, čitaju se celi, pa je to O(dužina). Sortiranje n tekstova dužine m zato u najgorem slučaju nije O(n log n), nego O(m · n log n).</p>
+<p>Obilazak svih redosleda po veličini rešava zadatak <a href="../problems/leetcode_0047_permutations_2/index.html#sledeci">Permutations II</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0031_next_permutation/index.html">31. Next Permutation</a>: Preuredi niz u sledeći redosled istih brojeva.</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0165_compare_version/index.html">165. Compare Version Numbers</a>: Uporedi dve verzije oblika 1.02.3 revizija po revizija.</li><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="faktorijelni-brojni-sistem.html">Factorial number system</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":27,"of":50,"prev":{"name":"Intervals","href":"intervali.html"},"next":{"name":"Linked list","href":"povezana-lista.html"}}]);</script>
+</body>
+</html>

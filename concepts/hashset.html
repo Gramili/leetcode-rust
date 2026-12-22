@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashSet</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>HashSet</h1><p>Skup bez ponavljanja, koji u proseku u O(1) odgovara na pitanje „da li je ovo već viđeno?“.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p><code>HashSet&lt;T&gt;</code> čuva vrednosti bez ponavljanja i bez redosleda. Iznutra je to <a href="hes-tabela.html">heš tabela</a> u kojoj postoje samo ključevi, a vrednosti nema. Služi kad je bitno jedino da li je nešto prisutno, a ne i podatak uz to.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashSet</span>::new();
+assert!(seen.insert(<span class="t-num">7</span>));  <span class="t-com">// nov element</span>
+assert!(seen.insert(<span class="t-num">3</span>));
+assert!(!seen.insert(<span class="t-num">7</span>)); <span class="t-com">// već postoji, ništa se ne menja</span>
+
+assert_eq!(seen.len(), <span class="t-num">2</span>);
+assert!(seen.contains(&amp;<span class="t-num">3</span>));
+assert!(!seen.contains(&amp;<span class="t-num">99</span>));</pre></div></section>
+<section><h3>insert je i provera</h3><div><p><code>insert</code> vraća <code>true</code> ako element ranije nije postojao. Zato za pitanje „da li se nešto ponavlja?“ nije potrebno prvo pitati, pa upisati:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">fn</span> has_duplicate(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashSet</span>::new();
+    !numbers.iter().all(|x| seen.insert(x))
+}
+
+assert!(has_duplicate(&amp;[<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">8</span>]));
+assert!(!has_duplicate(&amp;[<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>]));</pre>
+<p><code>all</code> staje na prvom <code>false</code>, pa se ostatak niza i ne gleda. Na isti način unutrašnja petlja staje u <a href="../problems/leetcode_0003_longest_substring/index.html#gruba_sila">gruboj sili za Longest Substring</a>.</p></div></section>
+<section><h3>Pravljenje od niza</h3><div><p><code>collect</code> ume da napravi skup, i ponavljanja pritom nestaju:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> letters: <span class="t-ty">HashSet</span>&lt;<span class="t-ty">char</span>&gt; = <span class="t-num">"banana"</span>.chars().collect();
+assert_eq!(letters.len(), <span class="t-num">3</span>); <span class="t-com">// a, b, n</span>
+
+<span class="t-kw">let</span> small = <span class="t-ty">HashSet</span>::from([<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">6</span>]);
+assert!(small.contains(&amp;<span class="t-num">4</span>));</pre></div></section>
+<section><h3>Operacije nad dva skupa</h3><div><pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> a = <span class="t-ty">HashSet</span>::from([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-kw">let</span> b = <span class="t-ty">HashSet</span>::from([<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+
+<span class="t-com">// Rezultati su iteratori sa referencama; redosled nije određen.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> common: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = a.intersection(&amp;b).copied().collect();
+common.sort();
+assert_eq!(common, [<span class="t-num">2</span>, <span class="t-num">3</span>]);
+
+assert_eq!(a.union(&amp;b).count(), <span class="t-num">4</span>);
+assert_eq!(a.difference(&amp;b).count(), <span class="t-num">1</span>); <span class="t-com">// samo broj 1</span>
+assert!(<span class="t-ty">HashSet</span>::from([<span class="t-num">2</span>]).is_subset(&amp;a));</pre></div></section>
+<section><h3>Uklanjanje</h3><div><p><code>remove</code> vraća <code>true</code> ako je element postojao. Uz <code>insert</code> i <code>contains</code> je to sve što je potrebno da skup prati šta je trenutno u kliznom prozoru:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> window = <span class="t-ty">HashSet</span>::from([<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>]);
+assert!(window.remove(&amp;<span class="t-num">'a'</span>));
+assert!(!window.remove(&amp;<span class="t-num">'x'</span>));
+assert_eq!(window.len(), <span class="t-num">2</span>);</pre></div></section>
+<section><h3>Kada ima boljeg izbora</h3><div><div class="scroll"><table><thead><tr><th>Potreba</th><th>Izbor</th></tr></thead><tbody><tr><td>Uz element ide i podatak, na primer njegov položaj</td><td><code>HashMap</code></td></tr><tr><td>Elementi moraju da budu uređeni</td><td><code>BTreeSet</code></td></tr><tr><td>Elementi su mali celi brojevi ili slova</td><td>Niz logičkih vrednosti</td></tr><tr><td>Elemenata je samo nekoliko</td><td><code>Vec</code> i <code>contains</code></td></tr></tbody></table></div>
+<p>Treći slučaj je čest u zadacima sa tekstom. Objašnjen je na stranici <a href="direktno-adresiranje.html">direktno adresiranje</a>.</p>
+<p>Stalno vreme po pitanju nije isto što i malo vreme: svako pitanje računa heš i skače na nasumično mesto u memoriji. U zadatku <a href="../problems/leetcode_0128_longest_consecutive/index.html#pocetci">Longest Consecutive Sequence</a> skup sa poznatim trikom (niz se broji samo od broja čiji prethodnik ne postoji, pa se svaki niz broji jednom) ima O(n), a ipak je u merenju nekoliko puta sporiji od uređivanja niza.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled prolaska nije određen</b> i može da bude drugačiji pri svakom pokretanju. Ako rezultat zavisi od redosleda, prvo ga sortiraj.</li><li><b>Tip mora da ima <code>Eq</code> i <code>Hash</code>.</b> Brojevi, znakovi, <code>String</code> i torke od njih to imaju, a <code>f64</code> nema.</li><li><b>Skup ne broji.</b> Ako se isti element doda dvaput i jednom ukloni, više ga nema. Za brojanje je potreban <code>HashMap</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0003_longest_substring/index.html">3. Longest Substring Without Repeating Characters</a>: Nađi dužinu najduže podniske bez ponovljenih znakova.</li><li><a href="../problems/leetcode_0015_three_sum/index.html">15. 3Sum</a>: Nađi sve različite trojke brojeva čiji je zbir nula.</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0047_permutations_2/index.html">47. Permutations II</a>: Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0128_longest_consecutive/index.html">128. Longest Consecutive Sequence</a>: Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).</li><li><a href="../problems/leetcode_0136_single_number/index.html">136. Single Number</a>: Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0141_linked_list_cycle/index.html">141. Linked List Cycle</a>: Da li povezana lista ima krug, bez dodatne memorije.</li><li><a href="../problems/leetcode_0142_linked_list_cycle_2/index.html">142. Linked List Cycle II</a>: Nađi čvor u kom počinje krug povezane liste, bez dodatne memorije.</li><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li><li><a href="../problems/leetcode_0217_contains_duplicate/index.html">217. Contains Duplicate</a>: Da li se neka vrednost u nizu javlja bar dva puta.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="preskakanje-duplikata.html">Skipping duplicates</a><a class="tag" href="klizni-prozor.html">Sliding window</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":11,"of":21,"prev":{"name":"HashMap","href":"hashmap.html"},"next":{"name":"Linked list","href":"povezana-lista.html"}}]);</script>
+</body>
+</html>

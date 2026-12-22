@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>impl Iterator</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">impl Iterator</h1><p>Sopstveni tip postaje iterator čim dobije next koji vraća Option. Petlja for i svi gotovi adapteri dolaze uz to.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html" target="_blank" rel="noopener">Iterator ↗</a><a href="https://doc.rust-lang.org/std/iter/index.html#implementing-iterator" target="_blank" rel="noopener">std::iter, kako se piše sopstveni ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.IntoIterator.html" target="_blank" rel="noopener">IntoIterator ↗</a></p></div></section>
+<section><h3>Čemu služi</h3><div><p>Iterator je dogovor između onoga ko daje vrednosti i onoga ko ih troši. Dogovor ima jednu obaveznu funkciju: <code>next</code>, koja vraća <code>Some(vrednost)</code> dok ih ima, i <code>None</code> kad ih više nema. Ko je napiše za svoj tip, dobija petlju <code>for</code> i sve adaptere standardne biblioteke.</p>
+<p>Najkorisniji je kad vrednosti <b>ne postoje kao gotov niz</b>: stablo koje se obilazi, strane koje stižu sa servera, brojevi koji se računaju. Potrošač uzme koliko mu treba, a posao za ostatak se nikad ne uradi.</p></div></section>
+<section><h3>Kako se piše</h3><div><p>Treba struktura koja pamti dokle se stiglo, i <code>impl</code> blok:</p>
+<pre><span class="t-com">/// Brojevi koji se dobijaju deljenjem sa 2, sve do jedinice.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Halves</span> {
+    current: <span class="t-ty">u32</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Iterator</span> <span class="t-kw">for</span> <span class="t-ty">Halves</span> {
+    type <span class="t-ty">Item</span> = <span class="t-ty">u32</span>;
+
+    <span class="t-kw">fn</span> next(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">u32</span>&gt; {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.current == <span class="t-num">0</span> {
+            <span class="t-kw">return</span> <span class="t-ty">None</span>;
+        }
+        <span class="t-kw">let</span> value = <span class="t-kw">self</span>.current;
+        <span class="t-kw">self</span>.current /= <span class="t-num">2</span>;
+        <span class="t-ty">Some</span>(value)
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> halves = <span class="t-ty">Halves</span> { current: <span class="t-num">20</span> };
+assert_eq!(halves.next(), <span class="t-ty">Some</span>(<span class="t-num">20</span>));
+assert_eq!(halves.next(), <span class="t-ty">Some</span>(<span class="t-num">10</span>));
+
+<span class="t-com">// Ostatak: for, collect, sum... nastavljaju odatle gde je next stao.</span>
+assert_eq!(halves.collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);
+
+<span class="t-kw">let</span> sum: <span class="t-ty">u32</span> = <span class="t-ty">Halves</span> { current: <span class="t-num">20</span> }.filter(|x| x % <span class="t-num">2</span> == <span class="t-num">0</span>).sum();
+assert_eq!(sum, <span class="t-num">32</span>); <span class="t-com">// 20 + 10 + 2</span></pre>
+<p><code>type Item</code> kaže šta izlazi. <code>next</code> uzima <code>&amp;mut self</code>, jer svaki poziv pomera stanje.</p></div></section>
+<section><h3>Stanje je ono što obično pamti petlja</h3><div><p>Najčešći put do sopstvenog iteratora je već napisana petlja koja treba da stane na pola. Sve promenljive koje žive kroz krugove postaju polja, a ono što petlja ispiše postaje povratna vrednost.</p>
+<p>Tako je u zadatku <a href="../problems/leetcode_0173_bst_iterator/index.html#stek">173</a> nastao iterator nad stablom. Obilazak iz zadatka <a href="../problems/leetcode_0094_inorder_traversal/index.html#stek">94</a> drži stek u lokalnoj promenljivoj. Kad stek postane polje, <code>next</code> odradi jedan krug i vrati se, a obilazak čeka sledeći poziv. Sam tekst zadatka pita baš to: šta iterator mora da zapamti između dva poziva.</p></div></section>
+<section><h3>Lenjost</h3><div><p>Adapteri kao <code>map</code> i <code>filter</code> ne rade ništa dok ih neko ne povuče. Zato i iterator bez kraja ima smisla:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Squares</span>(<span class="t-ty">u64</span>);
+
+<span class="t-kw">impl</span> <span class="t-ty">Iterator</span> <span class="t-kw">for</span> <span class="t-ty">Squares</span> {
+    type <span class="t-ty">Item</span> = <span class="t-ty">u64</span>;
+
+    <span class="t-kw">fn</span> next(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">u64</span>&gt; {
+        <span class="t-kw">self</span>.<span class="t-num">0</span> += <span class="t-num">1</span>;
+        <span class="t-ty">Some</span>(<span class="t-kw">self</span>.<span class="t-num">0</span> * <span class="t-kw">self</span>.<span class="t-num">0</span>) <span class="t-com">// nikad None</span>
+    }
+}
+
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = <span class="t-ty">Squares</span>(<span class="t-num">0</span>).filter(|x| x % <span class="t-num">2</span> == <span class="t-num">1</span>).take(<span class="t-num">4</span>).collect();
+assert_eq!(first, [<span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">25</span>, <span class="t-num">49</span>]);</pre>
+<p>Bez <code>take</code> bi se <code>collect</code> vrteo dok ne ponestane memorije.</p></div></section>
+<section><h3>Upitnik u next</h3><div><p><code>next</code> vraća <code>Option</code>, pa <a href="operator-upitnik.html">operator ?</a> radi: ako unutrašnji izvor nema više, nema ni ovaj.</p>
+<pre><span class="t-com">/// Daje parove iz bilo kog iteratora brojeva; neparan ostatak se odbacuje.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Pairs</span>&lt;<span class="t-ty">I</span>&gt;(<span class="t-ty">I</span>);
+
+<span class="t-kw">impl</span>&lt;<span class="t-ty">I</span>: <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt;&gt; <span class="t-ty">Iterator</span> <span class="t-kw">for</span> <span class="t-ty">Pairs</span>&lt;<span class="t-ty">I</span>&gt; {
+    type <span class="t-ty">Item</span> = (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>);
+
+    <span class="t-kw">fn</span> next(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+        <span class="t-ty">Some</span>((<span class="t-kw">self</span>.<span class="t-num">0</span>.next()?, <span class="t-kw">self</span>.<span class="t-num">0</span>.next()?))
+    }
+}
+
+<span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;_&gt; = <span class="t-ty">Pairs</span>([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>].into_iter()).collect();
+assert_eq!(pairs, [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>)]);</pre></div></section>
+<section><h3>for, iter i into_iter</h3><div><p><code>for x in value</code> traži da <code>value</code> bude <code>IntoIterator</code>. Svaki iterator to već jeste, pa radi bez dodatnog koda. Petlja ga pri tom <b>potroši</b>. Kad treba uzeti nekoliko vrednosti, a iterator zadržati, pomaže <code>by_ref</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = <span class="t-num">1</span>..=<span class="t-num">6</span>;
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = numbers.by_ref().take(<span class="t-num">2</span>).collect();
+<span class="t-kw">let</span> rest: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = numbers.collect();
+assert_eq!((first, rest), (vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]));</pre>
+<p>Za tip koji <i>sadrži</i> vrednosti (sopstvena lista, tabela) iterator nije sama struktura, nego poseban tip koji vraća metoda <code>iter</code>. Ako on drži reference na strukturu, potreban mu je <a href="zivotni-vek.html">životni vek</a>.</p></div></section>
+<section><h3>Kada nije potreban</h3><div><ul><li><b>Postoji gotov način.</b> <code>std::iter::from_fn</code> pravi iterator od zatvorene funkcije, a <code>successors</code> od pravila „sledeći iz prethodnog“. Prvi primer odozgo staje u jedan red:</li></ul>
+<pre><span class="t-kw">let</span> halves = std::iter::successors(<span class="t-ty">Some</span>(<span class="t-num">20</span>), |x| (*x &gt; <span class="t-num">1</span>).then_some(x / <span class="t-num">2</span>));
+assert_eq!(halves.collect::&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;&gt;(), [<span class="t-num">20</span>, <span class="t-num">10</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<ul><li><b>Vraća se samo rezultat adaptera.</b> Funkcija čiji je povratni tip <code>impl Iterator&lt;Item = i32&gt;</code> ne traži nikakvu novu strukturu.</li><li><b>Vrednosti su ionako sve u nizu.</b> Tada je <code>Vec</code> prostiji, i sme da se čita više puta.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Posle None.</b> Dogovor ne obećava da će i sledeći poziv vratiti <code>None</code>. Kome to treba, zove <code>fuse()</code>. U sopstvenom tipu je najbolje da prazno stanje ostane prazno, kao stek u zadatku 173.</li><li><b>Dva next u istom tipu.</b> LeetCode traži <code>next</code> koji vraća goli broj, a <code>Iterator</code> isti naziv sa <code>Option</code>. Oba mogu da postoje, ali <code>x.next()</code> tada zove onaj iz samog tipa, pa se drugi zove punim imenom, <code>Iterator::next(&amp;mut x)</code>. U svom programu to ne pravi: dovoljan je onaj iz <code>Iterator</code>.</li><li><b>has_next ne postoji.</b> U Javi je to posebna funkcija, a ovde je odgovor već u <code>Option</code>. Kad vrednost treba pogledati bez trošenja, služi <a href="peekable.html">peekable</a>.</li><li><b>Posao koji zavisi od kraja.</b> Potrošač sme da odustane kad god hoće. Ako iterator mora nešto da vrati u prvobitno stanje, to radi <a href="drop.html">Drop</a>, a ne poslednji <code>next</code>.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Struktura sa <code>next</code> se prevodi u isti oblik kao ručna petlja: poziv je običan, poznat pri prevođenju, i obično se ugradi na mesto poziva. Posrednik se plaća tek sa <code>Box&lt;dyn Iterator&gt;</code>. Prava cena je ono što <code>next</code> radi i ono što struktura pamti.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chain.html">chain</a><a class="tag" href="enum.html">enum</a><a class="tag" href="flat-map.html">flat_map</a><a class="tag" href="fold.html">fold</a><a class="tag" href="impl-i-metode.html">impl and methods</a><a class="tag" href="impl-fn.html">impl Fn</a><a class="tag" href="zivotni-vek.html">Lifetimes</a><a class="tag" href="operator-upitnik.html">? operator</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="peekable.html">peekable</a><a class="tag" href="scan.html">scan</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":43,"of":117,"prev":{"name":"impl Fn","href":"impl-fn.html"},"next":{"name":"into_values","href":"into-values.html"}}]);</script>
+</body>
+</html>

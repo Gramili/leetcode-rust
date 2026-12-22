@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>or_default</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">or_default</h1><p>Upiše podrazumevanu vrednost ako ključa nema, i u oba slučaja vrati referencu na vrednost.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.or_default" target="_blank" rel="noopener">Entry::or_default ↗</a><a href="https://doc.rust-lang.org/std/default/trait.Default.html" target="_blank" rel="noopener">Default ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>or_default</code> se poziva posle <a href="entry.html">entry</a>. Ako ključ postoji, vrati <code>&amp;mut</code> na njegovu vrednost. Ako ne postoji, prvo upiše podrazumevanu vrednost, pa vrati referencu na nju:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> groups: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"kos"</span>, <span class="t-num">"lav"</span>, <span class="t-num">"kit"</span>] {
+    <span class="t-kw">let</span> first = word.chars().next().unwrap();
+    groups.entry(first).or_default().push(word);
+}
+assert_eq!(groups[&amp;<span class="t-num">'k'</span>], [<span class="t-num">"kos"</span>, <span class="t-num">"kit"</span>]);
+assert_eq!(groups[&amp;<span class="t-num">'l'</span>], [<span class="t-num">"lav"</span>]);</pre>
+<p>Kod koji koristi vrednost ne mora da zna da li je ključ nov. To je cela korist: nema grananja, pa nema ni grane koja se zaboravi.</p></div></section>
+<section><h3>Odakle podrazumevana vrednost</h3><div><p>Iz osobine <code>Default</code>. Tip kaže koja je njegova „prazna“ vrednost:</p>
+<div class="scroll"><table><thead><tr><th>Tip</th><th>Podrazumevano</th></tr></thead><tbody><tr><td>brojevi</td><td><code>0</code></td></tr><tr><td><code>bool</code></td><td><code>false</code></td></tr><tr><td><code>String</code></td><td><code>&quot;&quot;</code></td></tr><tr><td><code>Vec</code>, <code>HashMap</code>, <code>HashSet</code></td><td>prazno</td></tr><tr><td><code>Option</code></td><td><code>None</code></td></tr><tr><td>par <code>(A, B)</code></td><td>podrazumevano za oba</td></tr></tbody></table></div>
+<pre>assert_eq!(<span class="t-ty">i32</span>::default(), <span class="t-num">0</span>);
+assert_eq!(&lt;(<span class="t-ty">u8</span>, <span class="t-ty">Option</span>&lt;<span class="t-ty">char</span>&gt;)&gt;::default(), (<span class="t-num">0</span>, <span class="t-ty">None</span>));
+assert!(<span class="t-ty">Vec</span>::&lt;<span class="t-ty">String</span>&gt;::default().is_empty());</pre>
+<p>Prazan <code>Vec</code> ne zauzima memoriju dok se u njega nešto ne doda, pa je ovo jeftino i kad je novih ključeva mnogo.</p>
+<p>Za sopstveni tip je dovoljan jedan red:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Stats</span> {
+    games: <span class="t-ty">u32</span>,
+    points: <span class="t-ty">i64</span>,
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> table: <span class="t-ty">HashMap</span>&lt;&amp;<span class="t-ty">str</span>, <span class="t-ty">Stats</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> (name, points) <span class="t-kw">in</span> [(<span class="t-num">"ana"</span>, <span class="t-num">3</span>), (<span class="t-num">"iva"</span>, <span class="t-num">1</span>), (<span class="t-num">"ana"</span>, <span class="t-num">2</span>)] {
+    <span class="t-kw">let</span> stats = table.entry(name).or_default();
+    stats.games += <span class="t-num">1</span>;
+    stats.points += points;
+}
+assert_eq!(table[<span class="t-num">"ana"</span>].games, <span class="t-num">2</span>);
+assert_eq!(table[<span class="t-num">"ana"</span>].points, <span class="t-num">5</span>);</pre></div></section>
+<section><h3>Brojanje</h3><div><p>Podrazumevani broj je nula, pa <code>or_default</code> može da zameni <code>or_insert(0)</code>:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> count: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">u32</span>&gt; = <span class="t-ty">HashMap</span>::new();
+<span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">"banana"</span>.chars() {
+    *count.entry(c).or_default() += <span class="t-num">1</span>;
+}
+assert_eq!(count[&amp;<span class="t-num">'a'</span>], <span class="t-num">3</span>);</pre>
+<p>Oba su ispravna. <code>or_insert(0)</code> otvoreno pokazuje početnu vrednost, pa se kod brojanja češće sreće. <code>or_default</code> je kraći kad je vrednost spisak ili mapa.</p></div></section>
+<section><h3>Kada nije dovoljan</h3><div><ul><li>Početna vrednost nije ona iz <code>Default</code>, na primer najmanji broj do sada: <code>or_insert(i32::MAX)</code>.</li><li>Početna vrednost se računa: <code>or_insert_with(|| ...)</code>.</li><li>Tip nema <code>Default</code>.</li></ul></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0049_group_anagrams/index.html#sortirana_slova">Group Anagrams</a> je ceo posao sa mapom jedan red: <code>groups.entry(key).or_default().push(word)</code>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Čitanje koje upisuje.</b> Ako samo treba saznati da li ključ postoji, <code>entry(x).or_default()</code> ostavlja prazan zapis u mapi. Za čitanje služi <code>get</code>.</li><li><b>Tip mora da bude poznat.</b> Iz samog <code>or_default()</code> se ne vidi šta treba napraviti. Zato se tip mape navede, ili se zaključi iz onoga što sledi.</li><li><b>Zvezdica kod brojeva.</b> Vraća se referenca, pa se piše <code>*… += 1</code>. Kod <code>push</code> nije potrebna, jer pozivi metoda sami prate referencu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="entry.html">entry</a><a class="tag" href="get-or-insert-with.html">get_or_insert_with</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="into-values.html">into_values</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":65,"of":117,"prev":{"name":"Option::replace","href":"option-replace.html"},"next":{"name":"Ordering","href":"ordering.html"}}]);</script>
+</body>
+</html>

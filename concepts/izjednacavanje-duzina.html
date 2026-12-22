@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Length alignment</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Length alignment</h1><p><b>Izjednačavanje dužina.</b> Dva puta različite dužine koji se negde spajaju svode se na puteve jednake dužine, pa dva pokazivača do spoja stižu u istom koraku.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Dve povezane liste se od nekog čvora spajaju i dalje dele isti rep, kao slovo Y. Treba naći čvor spajanja, bez dodatne memorije. Dva pokazivača koja kreću sa dve glave i idu korak po korak sreli bi se na spoju samo kad bi krakovi pre spoja bili jednako dugi. U opštem slučaju nisu.</p>
+<p><b>Izjednačavanje dužina</b> je ideja da se pokazivači postave tako da im do spoja ostane isti broj koraka. Onda je dovoljno ići zajedno i stati na prvom zajedničkom čvoru.</p></div></section>
+<section><h3>Prvi način: odmakni duži</h3><div><p>Neka A ima a čvorova pre spoja, B ima b, a zajednički rep c. Dužine su m = a + c i n = b + c, pa je m − n = a − b: razlika dužina potiče samo iz krakova. Kad pokazivač duže liste prvo sam odmakne |m − n| koraka, oba imaju po min(a, b) čvorova do spoja.</p>
+<div class="strip"><div class="step"><span>A               </span><div class="cells"><span class="c active"><b>4</b></span><span class="c "><b>1</b></span><span class="c found"><b>8</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>B, odmaknut za 1</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c compare"><b>6</b></span><span class="c "><b>1</b></span><span class="c found"><b>8</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div></div>
+<p>U oba reda je do kraja pet čvorova. Zatim idu zajedno i porede adrese: 4 i 6, pa 1 i 1 (ista vrednost, ali različiti čvorovi), pa 8 i 8, isti čvor. Cena je brojanje obe liste do kraja pre prvog koraka.</p></div></section>
+<section><h3>Drugi način: pređi na drugu listu</h3><div><p>Brojanje može da se izbegne. Pokazivač koji stigne do kraja svoje liste nastavlja od glave druge. Prvi tako pređe a + c + 1 + b koraka do spoja u drugom krugu (jedan korak je na <code>None</code>), a drugi b + c + 1 + a. To je isti broj, pa stignu zajedno.</p>
+<pre><span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> same(a: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, b: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">match</span> (a, b) {
+        (<span class="t-ty">Some</span>(a), <span class="t-ty">Some</span>(b)) =&gt; <span class="t-ty">Rc</span>::ptr_eq(a, b),
+        (<span class="t-ty">None</span>, <span class="t-ty">None</span>) =&gt; <span class="t-kw">true</span>,
+        _ =&gt; <span class="t-kw">false</span>,
+    }
+}
+
+type <span class="t-ty">Link</span> = <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">Node</span>&gt;&gt;;
+
+<span class="t-kw">fn</span> meeting(head_a: &amp;<span class="t-ty">Link</span>, head_b: &amp;<span class="t-ty">Link</span>) -&gt; <span class="t-ty">Link</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = (head_a.clone(), head_b.clone());
+    <span class="t-kw">while</span> !same(&amp;a, &amp;b) {
+        <span class="t-com">// Sa kraja svoje liste na glavu druge.</span>
+        a = <span class="t-kw">match</span> a { <span class="t-ty">Some</span>(n) =&gt; n.next.clone(), <span class="t-ty">None</span> =&gt; head_b.clone() };
+        b = <span class="t-kw">match</span> b { <span class="t-ty">Some</span>(n) =&gt; n.next.clone(), <span class="t-ty">None</span> =&gt; head_a.clone() };
+    }
+    a
+}
+
+<span class="t-com">// Zajednički rep od dva čvora; A ima još tri svoja, B jedan.</span>
+<span class="t-kw">let</span> tail = <span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">None</span> })) });
+<span class="t-kw">let</span> <span class="t-kw">mut</span> a = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::clone(&amp;tail));
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    a = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { next: a }));
+}
+<span class="t-kw">let</span> b = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::clone(&amp;tail)) }));
+<span class="t-kw">let</span> found = meeting(&amp;a, &amp;b).unwrap();
+assert!(<span class="t-ty">Rc</span>::ptr_eq(&amp;found, &amp;tail));
+
+<span class="t-com">// Bez spoja oba stignu do None u istom koraku.</span>
+<span class="t-kw">let</span> c = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">None</span> }));
+assert!(meeting(&amp;a, &amp;c).is_none());</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Pre spoja su pokazivači u različitim krakovima, ili u istom kraku na različitim mestima, pa ne mogu da budu na istom čvoru. Kad oba imaju isti broj koraka do spoja, na spoj stižu u istom koraku, i to je njihov prvi zajednički čvor. Ako spoja nema, oba posle m + n + 1 koraka stoje na <code>None</code>, i to se računa kao susret sa odgovorom „nema“.</p></div></section>
+<section><h3>Gde se koristi</h3><div><ul><li>Presek dve liste, zadatak <a href="../problems/leetcode_0160_intersection_lists/index.html#prelazak">160</a>, i isto sa brojanjem u <a href="../problems/leetcode_0160_intersection_lists/index.html#duzine">trećem rešenju</a>.</li><li>Najbliži zajednički predak u stablu kad čvor zna samo roditelja: dva lanca do korena su dve liste sa zajedničkim repom. Ako je dubina upisana u čvor, prvi način ne mora ni da broji.</li><li>Isti trik sa razmakom: kod <a href="spori-i-brzi-pokazivac.html">n-tog od kraja</a> prednji pokazivač odmakne n koraka, pa kad on stigne do kraja, zadnji je tamo gde treba.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Kad lanci imaju krug, kraj ne postoji, pa ni dužina. Prvo treba proveriti krug.</li><li>Kad čvor može da ima više sledećih (graf, git sa spajanjima), lanac nije lista i spoj nije jedan.</li><li>Kad je svaki korak skup (upit u bazu), prelazak na drugu listu čita čvorove dvaput; skup viđenih ih čita jednom.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Preskočen <code>None</code>.</b> Ko sa poslednjeg čvora skoči pravo na glavu druge liste, ima put kraći za jedan. Sa spojem i dalje radi, ali bez spoja se pokazivači nikad ne poklope i petlja se vrti zauvek.</li><li><b>Odmiče kraća lista.</b> Tada razlika raste umesto da nestane.</li><li><b>Poređenje vrednosti.</b> Spoj je isti čvor, a ne čvor iste vrednosti; porede se adrese (<code>Rc::ptr_eq</code>).</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="spori-i-brzi-pokazivac.html">Slow and fast pointers</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":70,"of":145,"prev":{"name":"Legendre's formula","href":"legendrova-formula.html"},"next":{"name":"Level-order traversal","href":"obilazak-po-nivoima.html"}}]);</script>
+</body>
+</html>

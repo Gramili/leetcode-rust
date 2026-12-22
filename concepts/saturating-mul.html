@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>saturating_mul</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">saturating_mul</h1><p>Množenje koje se, umesto da prekorači tip, zadrži na njegovoj najbližoj granici.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.saturating_mul" target="_blank" rel="noopener">i32::saturating_mul ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.saturating_add" target="_blank" rel="noopener">i32::saturating_add ↗</a><a href="https://doc.rust-lang.org/std/primitive.i32.html#method.saturating_sub" target="_blank" rel="noopener">i32::saturating_sub ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Svaki celobrojni tip ima najmanju i najveću vrednost. Kad tačan rezultat ne staje, <code>saturating_mul</code> vraća granicu na toj strani. Taj postupak se zove <b>zasićenje</b>.</p>
+<pre>assert_eq!(1_000_i32.saturating_mul(<span class="t-num">1_000</span>), <span class="t-num">1_000_000</span>);          <span class="t-com">// staje</span>
+assert_eq!(1_000_000_i32.saturating_mul(<span class="t-num">1_000_000</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);   <span class="t-com">// ne staje</span>
+assert_eq!((-1_000_000_i32).saturating_mul(<span class="t-num">1_000_000</span>), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);</pre>
+<p>Rezultat je uvek običan broj, pa se u izrazima koristi bez dodatne provere. Isto postoji i za druge operacije: <code>saturating_add</code>, <code>saturating_sub</code> i <code>saturating_pow</code>.</p></div></section>
+<section><h3>Četiri načina da se reši prekoračenje</h3><div><div class="scroll"><table><thead><tr><th>Oblik</th><th>Kad rezultat ne staje</th><th>Primer za <code>200_u8</code> i <code>100_u8</code></th></tr></thead><tbody><tr><td><code>a + b</code></td><td>Prekid u razvojnoj verziji, inače podrazumevano premotavanje</td><td>Prekid ili 44</td></tr><tr><td><code>saturating_add</code></td><td>Ostaje na granici</td><td>255</td></tr><tr><td><code>checked_add</code></td><td><code>None</code></td><td><code>None</code></td></tr><tr><td><code>wrapping_add</code></td><td>Premotava se od početka</td><td>44</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> (a, b) = (200_u8, 100_u8);
+assert_eq!(a.saturating_add(b), <span class="t-num">255</span>);
+assert_eq!(a.checked_add(b), <span class="t-ty">None</span>);
+assert_eq!(a.wrapping_add(b), <span class="t-num">44</span>); <span class="t-com">// 300 - 256</span></pre>
+<p>Izbor zavisi od toga šta prekoračenje znači. Ako je granica smislen odgovor, uzmi zasićenje. Ako je prekoračenje greška o kojoj neko treba da zna, uzmi <a href="checked-mul.html">checked_mul</a>.</p></div></section>
+<section><h3>Čitanje broja bez ijedne provere</h3><div><p>Broj se gradi množenjem sa 10 i dodavanjem cifre. Sa zasićenjem predugačak broj sam stane na granici:</p>
+<div class="strip"><div class="step"><span>posle 9 cifara</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c "><b>4</b></span><span class="c "><b>8</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>·10 + 8 ne staje</span><div class="cells"><span class="c active"><b>2</b></span><span class="c active"><b>1</b></span><span class="c active"><b>4</b></span><span class="c active"><b>7</b></span><span class="c active"><b>4</b></span><span class="c active"><b>8</b></span><span class="c active"><b>3</b></span><span class="c active"><b>6</b></span><span class="c active"><b>4</b></span><span class="c active"><b>7</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> read_digits(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">i32</span> {
+    text.bytes()
+        .take_while(<span class="t-ty">u8</span>::is_ascii_digit)
+        .fold(0_i32, |value, byte| {
+            value
+                .saturating_mul(<span class="t-num">10</span>)
+                .saturating_add(<span class="t-ty">i32</span>::from(byte - <span class="t-num">b'0'</span>))
+        })
+}
+
+assert_eq!(read_digits(<span class="t-num">"1337c0d3"</span>), <span class="t-num">1337</span>);
+assert_eq!(read_digits(<span class="t-num">"2147483647"</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>); <span class="t-com">// staje tačno</span>
+assert_eq!(read_digits(<span class="t-num">"2147483648"</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>); <span class="t-com">// za jedan preveliko</span>
+assert_eq!(read_digits(<span class="t-num">"99999999999999999999"</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);</pre>
+<p>Bitno je da granica ostane i posle nje: <code>i32::MAX</code> puta 10 je opet prekoračenje, pa nove cifre ne mogu da pokvare rezultat. Tako radi <a href="../problems/leetcode_0008_atoi/index.html#jedan_prolaz">String to Integer (atoi)</a>.</p></div></section>
+<section><h3>Negativna granica</h3><div><p>Donja granica je za jedan dalje od nule: -2147483648 postoji, a 2147483648 ne. Zato promena znaka na kraju može da promaši:</p>
+<pre><span class="t-com">// Pogrešno: prvo pozitivan broj, pa minus.</span>
+<span class="t-kw">let</span> late = -214_748_364_i32.saturating_mul(<span class="t-num">10</span>).saturating_add(<span class="t-num">8</span>);
+assert_eq!(late, -<span class="t-num">2_147_483_647</span>);
+
+<span class="t-com">// Ispravno: sve vreme na negativnoj strani.</span>
+<span class="t-kw">let</span> early = (-214_748_364_i32).saturating_mul(<span class="t-num">10</span>).saturating_sub(<span class="t-num">8</span>);
+assert_eq!(early, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);</pre>
+<p>U prvom primeru se vidi i zamka sa prioritetom: poziv metode je jači od znaka minus, pa se minus primeni tek na kraju.</p></div></section>
+<section><h3>Oduzimanje bez odlaska ispod nule</h3><div><p>Kod tipova bez znaka donja granica je nula. <code>saturating_sub</code> je zato kratak zapis za „oduzmi, ali ne ispod nule“:</p>
+<pre><span class="t-kw">let</span> nums: [<span class="t-ty">i32</span>; <span class="t-num">0</span>] = [];
+assert_eq!(nums.len().saturating_sub(<span class="t-num">1</span>), <span class="t-num">0</span>); <span class="t-com">// len() - 1 bi ovde pukao</span>
+
+<span class="t-kw">let</span> stock = 3_u32;
+assert_eq!(stock.saturating_sub(<span class="t-num">5</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tiho skriva prekoračenje.</b> Iz rezultata <code>i32::MAX</code> se ne vidi da li je tačan ili zasićen. Novac i brojači obično traže <code>checked_</code> oblik.</li><li><b>Redosled utiče na rezultat.</b> Kad se jednom dođe do granice, oduzimanje kreće od nje, a ne od tačne vrednosti:</li></ul>
+<pre><span class="t-kw">let</span> value = <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>.saturating_add(<span class="t-num">100</span>).saturating_sub(<span class="t-num">100</span>);
+assert_eq!(value, <span class="t-ty">i32</span>::<span class="t-ty">MAX</span> - <span class="t-num">100</span>); <span class="t-com">// a ne i32::MAX</span></pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="wrapping-add.html">wrapping_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":81,"of":117,"prev":{"name":"rposition","href":"rposition.html"},"next":{"name":"scan","href":"scan.html"}}]);</script>
+</body>
+</html>

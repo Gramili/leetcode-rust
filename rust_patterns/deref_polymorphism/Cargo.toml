@@ -1,0 +1,5 @@
+[package]
+name = "pat_deref_polymorphism"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

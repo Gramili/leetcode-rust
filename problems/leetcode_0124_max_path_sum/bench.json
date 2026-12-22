@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "every_top": 444.7, "levels_backward": 661.5, "recursive": 146.9},
+    {"n": 100, "every_top": 8611.8, "levels_backward": 2961.8, "recursive": 1677.2},
+    {"n": 1000, "every_top": 130825.8, "levels_backward": 24265.8, "recursive": 16426.8},
+    {"n": 30000, "every_top": 6879450.0, "levels_backward": 1425914.8, "recursive": 494760.6}
+  ],
+  "full": [
+    {"n": 10, "every_top": 232.2, "levels_backward": 508.7, "recursive": 84.3},
+    {"n": 100, "every_top": 3963.0, "levels_backward": 2555.3, "recursive": 1005.7},
+    {"n": 1000, "every_top": 58196.1, "levels_backward": 18705.6, "recursive": 10111.9},
+    {"n": 30000, "every_top": 2922273.0, "levels_backward": 1211722.0, "recursive": 304186.6}
+  ],
+  "deep": [
+    {"n": 10, "every_top": 563.9, "levels_backward": 643.4, "recursive": 139.0},
+    {"n": 100, "every_top": 32996.5, "levels_backward": 3040.4, "recursive": 1695.9},
+    {"n": 1000, "every_top": 3169376.9, "levels_backward": 22333.5, "recursive": 16915.9},
+    {"n": 30000, "every_top": null, "levels_backward": 1214236.2, "recursive": 525111.0}
+  ]
+}

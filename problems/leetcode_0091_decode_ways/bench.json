@@ -1,0 +1,29 @@
+{
+  "mixed": [
+    {"n": 1, "brute_force": 19.7, "memo": 54.0, "two_variables": 17.3, "independent_runs": 19.3},
+    {"n": 3, "brute_force": 33.4, "memo": 70.6, "two_variables": 24.1, "independent_runs": 33.4},
+    {"n": 10, "brute_force": 108.7, "memo": 124.9, "two_variables": 41.2, "independent_runs": 76.2},
+    {"n": 20, "brute_force": 475.9, "memo": 255.4, "two_variables": 75.6, "independent_runs": 138.5},
+    {"n": 30, "brute_force": 1411.7, "memo": 358.6, "two_variables": 107.6, "independent_runs": 199.2},
+    {"n": 50, "brute_force": null, "memo": 558.7, "two_variables": 170.1, "independent_runs": 319.3},
+    {"n": 100, "brute_force": null, "memo": 1150.4, "two_variables": 318.3, "independent_runs": 630.7}
+  ],
+  "dense": [
+    {"n": 1, "brute_force": 19.8, "memo": 54.5, "two_variables": 17.4, "independent_runs": 19.2},
+    {"n": 3, "brute_force": 30.9, "memo": 71.6, "two_variables": 25.5, "independent_runs": 30.5},
+    {"n": 10, "brute_force": 486.7, "memo": 136.1, "two_variables": 53.7, "independent_runs": 54.6},
+    {"n": 20, "brute_force": 59490.4, "memo": 315.3, "two_variables": 96.6, "independent_runs": 100.3},
+    {"n": 30, "brute_force": 7661128.4, "memo": 483.8, "two_variables": 135.4, "independent_runs": 145.7},
+    {"n": 50, "brute_force": null, "memo": 704.9, "two_variables": 190.7, "independent_runs": 240.5},
+    {"n": 100, "brute_force": null, "memo": 953.0, "two_variables": 251.3, "independent_runs": 464.6}
+  ],
+  "zeros": [
+    {"n": 1, "brute_force": 19.7, "memo": 53.7, "two_variables": 17.3, "independent_runs": 19.1},
+    {"n": 3, "brute_force": 33.3, "memo": 70.8, "two_variables": 25.1, "independent_runs": 32.8},
+    {"n": 10, "brute_force": 81.7, "memo": 122.1, "two_variables": 49.4, "independent_runs": 74.1},
+    {"n": 20, "brute_force": 183.9, "memo": 271.1, "two_variables": 91.5, "independent_runs": 131.9},
+    {"n": 30, "brute_force": 314.0, "memo": 364.1, "two_variables": 131.4, "independent_runs": 188.8},
+    {"n": 50, "brute_force": null, "memo": 556.6, "two_variables": 208.0, "independent_runs": 301.1},
+    {"n": 100, "brute_force": null, "memo": 1053.7, "two_variables": 399.6, "independent_runs": 579.8}
+  ]
+}

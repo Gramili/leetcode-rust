@@ -1,0 +1,29 @@
+{
+  "common": [
+    {"n": 10, "brute_force": 235.5, "search_length": 61.8, "sliding_window": 58.9, "needed_only": 104.6},
+    {"n": 100, "brute_force": 7528.8, "search_length": 855.3, "sliding_window": 238.5, "needed_only": 671.7},
+    {"n": 300, "brute_force": 34663.5, "search_length": 3791.9, "sliding_window": 1068.3, "needed_only": 1806.7},
+    {"n": 1000, "brute_force": 133524.0, "search_length": 10643.2, "sliding_window": 3911.1, "needed_only": 5006.3},
+    {"n": 3000, "brute_force": 417479.5, "search_length": 28178.0, "sliding_window": 12074.2, "needed_only": 14472.0},
+    {"n": 10000, "brute_force": 1398652.5, "search_length": 83917.2, "sliding_window": 40602.6, "needed_only": 46341.3},
+    {"n": 100000, "brute_force": null, "search_length": 682251.4, "sliding_window": 403160.3, "needed_only": 450160.0}
+  ],
+  "rare": [
+    {"n": 10, "brute_force": 234.9, "search_length": 61.7, "sliding_window": 59.1, "needed_only": 60.4},
+    {"n": 100, "brute_force": 7774.7, "search_length": 207.5, "sliding_window": 182.6, "needed_only": 169.5},
+    {"n": 300, "brute_force": 56172.2, "search_length": 470.4, "sliding_window": 398.7, "needed_only": 348.1},
+    {"n": 1000, "brute_force": 567967.2, "search_length": 1450.9, "sliding_window": 1205.9, "needed_only": 1036.1},
+    {"n": 3000, "brute_force": 4930207.0, "search_length": 16204.2, "sliding_window": 3886.4, "needed_only": 3004.6},
+    {"n": 10000, "brute_force": 32579244.0, "search_length": 199661.2, "sliding_window": 25002.8, "needed_only": 9690.4},
+    {"n": 100000, "brute_force": null, "search_length": 1863345.3, "sliding_window": 338567.2, "needed_only": 89534.7}
+  ],
+  "late": [
+    {"n": 10, "brute_force": 241.3, "search_length": 83.6, "sliding_window": 63.5, "needed_only": 157.8},
+    {"n": 100, "brute_force": 8017.0, "search_length": 952.5, "sliding_window": 407.1, "needed_only": 945.2},
+    {"n": 300, "brute_force": 58419.8, "search_length": 2379.2, "sliding_window": 1115.0, "needed_only": 2231.9},
+    {"n": 1000, "brute_force": 589047.8, "search_length": 7397.7, "sliding_window": 3580.8, "needed_only": 6448.4},
+    {"n": 3000, "brute_force": 5133016.2, "search_length": 21248.0, "sliding_window": 10617.1, "needed_only": 18534.9},
+    {"n": 10000, "brute_force": 56622200.0, "search_length": 69277.3, "sliding_window": 35217.0, "needed_only": 62899.9},
+    {"n": 100000, "brute_force": null, "search_length": 682687.3, "sliding_window": 348864.5, "needed_only": 587115.7}
+  ]
+}

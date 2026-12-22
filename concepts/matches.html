@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matches!</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">matches!</h1><p>Pita da li vrednost odgovara obrascu i vraća true ili false, bez pisanja celog match.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/macro.matches.html" target="_blank" rel="noopener">matches! ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>matches!(vrednost, obrazac)</code> je <code>true</code> ako vrednost odgovara obrascu, a inače <code>false</code>. Uzvičnik znači da je to makro.</p>
+<pre><span class="t-kw">let</span> byte = <span class="t-num">b'E'</span>;
+assert!(matches!(byte, <span class="t-num">b'e'</span> | <span class="t-num">b'E'</span>));
+assert!(!matches!(byte, <span class="t-num">b'0'</span>..=<span class="t-num">b'9'</span>));</pre>
+<p>To je skraćen zapis za <a href="match.html">match</a> sa dve grane:</p>
+<pre><span class="t-kw">let</span> byte = <span class="t-num">b'E'</span>;
+<span class="t-kw">let</span> long = <span class="t-kw">match</span> byte {
+    <span class="t-num">b'e'</span> | <span class="t-num">b'E'</span> =&gt; <span class="t-kw">true</span>,
+    _ =&gt; <span class="t-kw">false</span>,
+};
+assert_eq!(long, matches!(byte, <span class="t-num">b'e'</span> | <span class="t-num">b'E'</span>));</pre>
+<p>Sve što sme u grani <code>match</code>, sme i ovde: više mogućnosti odvojenih sa <code>|</code>, opsezi, <code>_</code> i ugnežđeni oblici.</p></div></section>
+<section><h3>Umesto niza poređenja</h3><div><p>Uslov sa više jednakosti ponavlja ime promenljive, a u zagradama se lako pogreši:</p>
+<pre><span class="t-kw">let</span> previous = <span class="t-num">b'e'</span>;
+<span class="t-kw">let</span> a = previous == <span class="t-num">b'e'</span> || previous == <span class="t-num">b'E'</span>;
+<span class="t-kw">let</span> b = matches!(previous, <span class="t-num">b'e'</span> | <span class="t-num">b'E'</span>);
+assert_eq!(a, b);</pre>
+<p>U zadatku <a href="../problems/leetcode_0065_valid_number/index.html#zastavice">Valid Number</a> se tako pita da li je ispred znaka plus ili minus stajalo slovo e. U <a href="../problems/leetcode_0065_valid_number/index.html#biblioteka">prvom rešenju</a> ista provera stoji u funkciji koju zove <a href="any-i-all.html">all</a>.</p></div></section>
+<section><h3>Da li je enum baš ta mogućnost</h3><div><p>Za <code>enum</code> bez izvedenog poređenja <code>==</code> ne postoji, a <code>matches!</code> uvek radi. Uz to ume da preskoči podatke:</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Shape</span> {
+    <span class="t-ty">Circle</span>(<span class="t-ty">f64</span>),
+    <span class="t-ty">Rect</span> { w: <span class="t-ty">f64</span>, h: <span class="t-ty">f64</span> },
+}
+
+<span class="t-kw">let</span> shapes = [
+    <span class="t-ty">Shape</span>::<span class="t-ty">Circle</span>(<span class="t-num">1</span>.<span class="t-num">0</span>),
+    <span class="t-ty">Shape</span>::<span class="t-ty">Rect</span> { w: <span class="t-num">2</span>.<span class="t-num">0</span>, h: <span class="t-num">2</span>.<span class="t-num">0</span> },
+    <span class="t-ty">Shape</span>::<span class="t-ty">Rect</span> { w: <span class="t-num">2</span>.<span class="t-num">0</span>, h: <span class="t-num">3</span>.<span class="t-num">0</span> },
+];
+<span class="t-kw">let</span> circles = shapes.iter().filter(|s| matches!(s, <span class="t-ty">Shape</span>::<span class="t-ty">Circle</span>(_)));
+assert_eq!(circles.count(), <span class="t-num">1</span>);</pre>
+<p>Za <code>Option</code> i <code>Result</code> već postoje kraće metode: <code>is_some()</code>, <code>is_none()</code>, <code>is_ok()</code>, <code>is_err()</code>.</p></div></section>
+<section><h3>Dodatni uslov</h3><div><p>Iza obrasca sme da stoji <code>if</code>, kao kod <a href="match-sa-uslovom.html">match sa uslovom</a>. U njemu se koriste imena iz obrasca:</p>
+<pre><span class="t-kw">let</span> found: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Some</span>(<span class="t-num">12</span>);
+assert!(matches!(found, <span class="t-ty">Some</span>(x) <span class="t-kw">if</span> x &gt; <span class="t-num">10</span>));
+assert!(!matches!(found, <span class="t-ty">Some</span>(x) <span class="t-kw">if</span> x &gt; <span class="t-num">20</span>));
+
+<span class="t-kw">let</span> square = |w: <span class="t-ty">f64</span>, h: <span class="t-ty">f64</span>| matches!((w, h), (a, b) <span class="t-kw">if</span> a == b);
+assert!(square(<span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">2</span>.<span class="t-num">0</span>));</pre></div></section>
+<section><h3>Kada je bolje nešto drugo</h3><div><div class="scroll"><table><thead><tr><th>Treba ti</th><th>Koristi</th></tr></thead><tbody><tr><td>samo da ili ne</td><td><code>matches!</code></td></tr><tr><td>i vrednost iz obrasca</td><td><a href="if-let.html">if let</a></td></tr><tr><td>različit posao za svaku mogućnost</td><td><a href="match.html">match</a></td></tr><tr><td>jednostavna jednakost</td><td><code>==</code></td></tr></tbody></table></div></div></section>
+<section><h3>Zamke</h3><div><p><b>Ime u obrascu nije poređenje.</b> Malo slovo na mestu obrasca je nova promenljiva i odgovara svemu:</p>
+<pre><span class="t-kw">let</span> limit = <span class="t-num">5</span>;
+<span class="t-kw">let</span> x = <span class="t-num">9</span>;
+assert!(matches!(x, _y)); <span class="t-com">// odgovara uvek</span>
+assert!(matches!(x, y <span class="t-kw">if</span> y != limit)); <span class="t-com">// ovako se poredi sa promenljivom</span></pre>
+<p>Sa <a href="const.html">konstantom</a> je drugačije. Njeno ime u obrascu znači poređenje sa njenom vrednošću.</p>
+<p><b>Nova mogućnost u enum-u se ne primeti.</b> Kod <code>match</code> bez grane <code>_</code> prevodilac prijavi da nešto nedostaje. <code>matches!</code> za sve ostalo ćutke vraća <code>false</code>. Kad je bitno da se odluka donese za svaku mogućnost, piši pun <code>match</code>.</p>
+<p><b>U testovima ide uz assert!.</b> Poruka o grešci tada ne kaže koja je vrednost bila, pa je dobro dodati je: <code>assert!(matches!(x, Some(_)), &quot;{x:?}&quot;)</code>.</p></div></section>
+<section><h3>Cena</h3><div><p>Nikakva. Makro se pri prevođenju zameni istim onim <code>match</code> izrazom.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li><li><a href="../problems/leetcode_0142_linked_list_cycle_2/index.html">142. Linked List Cycle II</a>: Nađi čvor u kom počinje krug povezane liste, bez dodatne memorije.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="any-i-all.html">any and all</a><a class="tag" href="enum.html">enum</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="match.html">match</a><a class="tag" href="match-sa-uslovom.html">match guards</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":54,"of":117,"prev":{"name":"match","href":"match.html"},"next":{"name":"match guards","href":"match-sa-uslovom.html"}}]);</script>
+</body>
+</html>

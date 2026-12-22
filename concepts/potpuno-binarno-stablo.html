@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete binary tree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Complete binary tree</h1><p><b>Potpuno binarno stablo.</b> Svi nivoi su puni, osim možda poslednjeg, a on je popunjen sleva bez rupa. Zato broj čvorova određuje ceo oblik, a redni broj čvora je put do njega.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p><a href="binarno-stablo.html">Binarno stablo</a> je <b>potpuno</b> (engleski: <i>complete</i>) ako su mu svi nivoi puni, osim možda poslednjeg, a poslednji je popunjen sleva nadesno, bez rupa.</p>
+<p>Zamisli da se stablo puni red po red, kao sedišta u bioskopu: novi red se otvara tek kad je prethodni pun, i u redu se uvek seda na prvo slobodno mesto sleva. Zato za dati broj čvorova postoji tačno jedan potpun oblik.</p>
+<p>Slični nazivi znače različite stvari:</p>
+<div class="scroll"><table><thead><tr><th>Naziv</th><th>Šta važi</th></tr></thead><tbody><tr><td>puno do dna (engl. <i>perfect</i>)</td><td>svi nivoi su puni, i poslednji</td></tr><tr><td>potpuno (engl. <i>complete</i>)</td><td>poslednji nivo sme da bude nepotpun, ali popunjen sleva</td></tr><tr><td><a href="uravnotezeno-stablo.html">uravnoteženo</a></td><td>visine dve strane se u svakom čvoru razlikuju najviše za 1</td></tr></tbody></table></div>
+<p>Svako puno je i potpuno, a svako potpuno je i uravnoteženo. Obrnuto ne važi. Na ovim stranicama „puno podstablo“ znači puno do dna.</p></div></section>
+<section><h3>Redni broj je adresa</h3><div><p>Ako se čvorovi broje red po red, od 1 za koren, deca čvora <code>i</code> su uvek <code>2i</code> i <code>2i + 1</code>, a roditelj je <code>i / 2</code>. Pošto rupa nema, stablo staje u običan niz i veze nisu potrebne:</p>
+<div class="strip"><div class="step"><span>čvor       </span><div class="cells"><span class="c compare"><b>1</b><small>koren</small></span><span class="c "><b>2</b><small>levo</small></span><span class="c "><b>3</b><small>desno</small></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>deca od 2  </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>deca od 3  </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c active"><b>6</b></span><span class="c ghost"><b>&nbsp;</b><small>nema</small></span></div></div></div>
+<p>Binarni zapis tog broja je i put do čvora. Najviša jedinica je koren, a svaki sledeći bit kaže kuda dalje: 0 levo, 1 desno. Čvor 6 je <code>110</code>: od korena desno, pa levo.</p>
+<pre><span class="t-com">/// Put od korena do čvora `i`: true znači desno.</span>
+<span class="t-kw">fn</span> path_to(i: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt; {
+    <span class="t-kw">let</span> depth = i.ilog2();
+    (<span class="t-num">0</span>..depth).rev().map(|bit| (i &gt;&gt; bit) &amp; <span class="t-num">1</span> == <span class="t-num">1</span>).collect()
+}
+
+assert_eq!(path_to(<span class="t-num">1</span>), []); <span class="t-com">// koren</span>
+assert_eq!(path_to(<span class="t-num">6</span>), [<span class="t-kw">true</span>, <span class="t-kw">false</span>]); <span class="t-com">// desno, pa levo</span>
+<span class="t-com">// Pomeranje udesno briše poslednji korak, dakle vodi roditelju.</span>
+assert_eq!(<span class="t-num">6</span> &gt;&gt; <span class="t-num">1</span>, <span class="t-num">3</span>);</pre>
+<p>Tako je uređena gomila iza <a href="binaryheap.html">BinaryHeap</a>. U Rustu ona broji od 0, pa su deca na <code>2i + 1</code> i <code>2i + 2</code>.</p></div></section>
+<section><h3>Koliko čvorova ima</h3><div><p>Puno stablo sa <code>h</code> nivoa ima 1 + 2 + 4 + ... = 2ʰ − 1 čvorova. Kod potpunog je nepoznat samo poslednji nivo: iznad njega je sve puno, a na njemu je od 1 do 2ʰ⁻¹ čvorova.</p>
+<pre><span class="t-com">/// Broj nivoa potpunog stabla sa `n` čvorova.</span>
+<span class="t-kw">fn</span> levels(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    n.checked_ilog2().map_or(<span class="t-num">0</span>, |depth| depth + <span class="t-num">1</span>)
+}
+
+assert_eq!(levels(<span class="t-num">0</span>), <span class="t-num">0</span>);
+assert_eq!(levels(<span class="t-num">7</span>), <span class="t-num">3</span>); <span class="t-com">// pun poslednji nivo</span>
+assert_eq!(levels(<span class="t-num">8</span>), <span class="t-num">4</span>); <span class="t-com">// jedan čvor više otvara nov nivo</span>
+assert_eq!(levels(<span class="t-num">50_000</span>), <span class="t-num">16</span>);</pre>
+<p>Visina je zato najviše oko log₂ n. Rekurzija po potpunom stablu nikad nije duboka, i stack programa nije u opasnosti.</p></div></section>
+<section><h3>Bar jedna strana je puna</h3><div><p>Ovo je svojstvo na kome počivaju brzi postupci. Poslednji nivo se puni sleva, pa se popunjeni deo završava na jednom od dva mesta:</p>
+<ul><li><b>najkasnije na sredini:</b> desno podstablo na poslednjem nivou nema ništa, a nivoi iznad su mu puni. Desno je puno, samo je za nivo niže;</li><li><b>iza sredine:</b> da bi se tamo stiglo, leva polovina se morala popuniti do kraja. Levo je puno.</li></ul>
+<div class="strip"><div class="step"><span>granica levo od sredine </span><div class="cells"><span class="c found"><b>x</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="word">:</span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>tačno na sredini        </span><div class="cells"><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="word">:</span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>desno od sredine        </span><div class="cells"><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="c found"><b>x</b></span><span class="word">:</span><span class="c found"><b>x</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Koje je puno, kažu visine, a visina se meri silaskom <b>samo ulevo</b>, jer je skroz leva grana uvek najduža. Iste visine znače da je levo puno; niža desna znači da je desno puno. Pošto je i preostala strana potpuno stablo, postupak se ponavlja na njoj.</p>
+<p>Isto na brojevima, bez pravljenja stabla. Čvor postoji ako mu je redni broj najviše <code>n</code>:</p>
+<pre><span class="t-com">/// Broj nivoa ispod čvora `i`, računajući i njega, samo levom granom.</span>
+<span class="t-kw">fn</span> height(i: <span class="t-ty">u32</span>, n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> i &gt; n { <span class="t-num">0</span> } <span class="t-kw">else</span> { <span class="t-num">1</span> + height(<span class="t-num">2</span> * i, n) }
+}
+
+<span class="t-com">/// Ima li podstablo čvora `i` sve nivoe pune: i desna grana je jednako duga.</span>
+<span class="t-kw">fn</span> is_perfect(i: <span class="t-ty">u32</span>, n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> right = i;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> depth = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> right &lt;= n {
+        depth += <span class="t-num">1</span>;
+        right = <span class="t-num">2</span> * right + <span class="t-num">1</span>;
+    }
+    depth == height(i, n)
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=<span class="t-num">1_000</span> {
+    <span class="t-kw">let</span> (left, right) = (height(<span class="t-num">2</span>, n), height(<span class="t-num">3</span>, n));
+    <span class="t-com">// Visine se razlikuju najviše za 1, i kažu koja strana je puna.</span>
+    assert!(left == right || left == right + <span class="t-num">1</span>);
+    assert!(is_perfect(<span class="t-kw">if</span> left == right { <span class="t-num">2</span> } <span class="t-kw">else</span> { <span class="t-num">3</span> }, n));
+}</pre>
+<p>Zadatak <a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html#zadatak">222</a> to pokazuje na slici, za svaki položaj granice, a <a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html#visine">rešenje preko visina</a> od toga pravi brojanje u O(log² n).</p></div></section>
+<section><h3>Granica se može i tražiti</h3><div><p>Mesta na poslednjem nivou su red u kom su prvo sva popunjena, pa sva prazna. To je tačno ono što traži <a href="binarna-pretraga.html">binarna pretraga</a>, a put do svakog mesta se čita iz bitova njegovog broja. Tako radi <a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html#mesta">treće rešenje</a> istog zadatka.</p></div></section>
+<section><h3>Da li je stablo potpuno</h3><div><p>Obilazak po nivoima, u kom se upisuju i prazna mesta, odgovara odmah: posle prvog praznog ne sme više da bude čvorova.</p>
+<pre><span class="t-com">/// `nodes` je zapis po nivoima, a None je prazno mesto.</span>
+<span class="t-kw">fn</span> is_complete(nodes: &amp;[<span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">bool</span> {
+    nodes.iter().skip_while(|node| node.is_some()).all(|node| node.is_none())
+}
+
+assert!(is_complete(&amp;[<span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>)]));
+assert!(!is_complete(&amp;[<span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>), <span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">4</span>)]));</pre>
+<p>Ova provera je O(n), pa nema svrhe pre postupka koji baš O(n) izbegava. Potpunost mora da sledi iz toga kako je stablo napravljeno.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Stablo nije potpuno.</b> Postupci preko visina tada vrate pogrešan broj, bez greške i bez upozorenja. Za proizvoljno stablo ostaje <a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html#obilazak">obilazak svih</a>.</li><li><b>Stablo je ionako u nizu.</b> Tada je broj čvorova dužina niza, i nema šta da se traži.</li><li><b>Stablo pretrage koje se menja.</b> Dodavanje u sredinu bi pomerilo skoro sve vrednosti da bi oblik ostao potpun. Zato se tamo traži samo uravnoteženost.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>2ʰ − 1 za celo stablo.</b> Formula važi samo kad je i poslednji nivo pun. Sa jednim čvorom na dnu promaši skoro za polovinu.</li><li><b>Visina desnom granom.</b> U potpunom stablu desna grana sme da bude za jedan kraća, pa meri pogrešnu visinu. Meri se levom.</li><li><b>Brojanje od 0 i od 1.</b> Formule za decu se razlikuju. Pravilo da je zapis broja put od korena važi za brojanje od 1.</li><li><b>Granica tačno na sredini.</b> Obe strane su pune, ali različitih visina, pa se ne sme uzeti bilo koja visina.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0222_count_complete_tree_nodes/index.html">222. Count Complete Tree Nodes</a>: Broj čvorova potpunog binarnog stabla, bez obilaska svih: u svakom čvoru je bar jedna strana puna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":23,"of":145,"prev":{"name":"Complement lookup","href":"trazenje-dopune.html"},"next":{"name":"Constraint propagation","href":"sirenje-ogranicenja.html"}}]);</script>
+</body>
+</html>

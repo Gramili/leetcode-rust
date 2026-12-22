@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trie</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Trie</h1><p>Stablo u kom je svaki korak jedno slovo, pa reči sa istim početkom dele isti deo puta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Trie (čita se „traj“) je stablo za čuvanje reči. Zove se i <b>prefiksno stablo</b>. Koren predstavlja prazan početak, a svaki korak nadole dodaje jedno slovo. Put od korena do nekog čvora je početak jedne ili više reči.</p>
+<div class="strip"><div class="step"><span>sat</span><div class="cells"><span class="c active"><b>koren</b></span><span class="word">→</span><span class="c "><b>s</b></span><span class="word">→</span><span class="c "><b>a</b></span><span class="word">→</span><span class="c found"><b>t</b></span></div></div><div class="step"><span>sam</span><div class="cells"><span class="c active"><b>koren</b></span><span class="word">→</span><span class="c "><b>s</b></span><span class="word">→</span><span class="c "><b>a</b></span><span class="word">→</span><span class="c found"><b>m</b></span></div></div><div class="step"><span>so</span><div class="cells"><span class="c active"><b>koren</b></span><span class="word">→</span><span class="c "><b>s</b></span><span class="word">→</span><span class="c found"><b>o</b></span></div></div></div>
+<p>Ovde su tri reči, a početak <code>s</code> se čuva samo jednom. Na njemu se put grana na <code>a</code> i <code>o</code>, a posle <code>sa</code> na <code>t</code> i <code>m</code>. Umesto osam slova, stablo ima pet čvorova.</p></div></section>
+<section><h3>Na koja pitanja odgovara</h3><div><ul><li>Da li je reč u skupu?</li><li>Da li <b>neka</b> reč počinje ovako, i koliko ih je?</li><li>Koje sve reči počinju ovako? To je dopunjavanje pri kucanju.</li><li>Dokle je početak svih reči isti?</li></ul>
+<p><a href="hes-tabela.html">Heš tabela</a> odgovara samo na prvo. Ona reč vidi kao celinu, pa ne zna ništa o njenom početku.</p></div></section>
+<section><h3>Kako se čuva u Rustu</h3><div><p>Najjednostavnije je da svi čvorovi budu u jednom <a href="vec.html">nizu</a>, a da veze budu indeksi u njemu. Tada nema ni pokazivača ni pitanja vlasništva:</p>
+<pre>#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    children: [<span class="t-ty">usize</span>; <span class="t-num">26</span>], <span class="t-com">// 0 znači da deteta nema</span>
+    is_word: <span class="t-ty">bool</span>,
+}
+
+<span class="t-kw">struct</span> <span class="t-ty">Trie</span> {
+    nodes: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Trie</span> {
+    <span class="t-kw">fn</span> new() -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">Trie</span> { nodes: vec![<span class="t-ty">Node</span>::default()] } <span class="t-com">// samo koren</span>
+    }
+
+    <span class="t-kw">fn</span> insert(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, word: &amp;<span class="t-ty">str</span>) {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> at = <span class="t-num">0</span>;
+        <span class="t-kw">for</span> letter <span class="t-kw">in</span> word.bytes() {
+            <span class="t-kw">let</span> slot = <span class="t-ty">usize</span>::from(letter - <span class="t-num">b'a'</span>);
+            <span class="t-kw">if</span> <span class="t-kw">self</span>.nodes[at].children[slot] == <span class="t-num">0</span> {
+                <span class="t-kw">let</span> new = <span class="t-kw">self</span>.nodes.len();
+                <span class="t-kw">self</span>.nodes.push(<span class="t-ty">Node</span>::default());
+                <span class="t-kw">self</span>.nodes[at].children[slot] = new;
+            }
+            at = <span class="t-kw">self</span>.nodes[at].children[slot];
+        }
+        <span class="t-kw">self</span>.nodes[at].is_word = <span class="t-kw">true</span>;
+    }
+
+    <span class="t-com">/// Čvor do kog vodi ovaj početak, ako postoji.</span>
+    <span class="t-kw">fn</span> find(&amp;<span class="t-kw">self</span>, start: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Option</span>&lt;&amp;<span class="t-ty">Node</span>&gt; {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> at = <span class="t-num">0</span>;
+        <span class="t-kw">for</span> letter <span class="t-kw">in</span> start.bytes() {
+            at = <span class="t-kw">self</span>.nodes[at].children[<span class="t-ty">usize</span>::from(letter - <span class="t-num">b'a'</span>)];
+            <span class="t-kw">if</span> at == <span class="t-num">0</span> {
+                <span class="t-kw">return</span> <span class="t-ty">None</span>;
+            }
+        }
+        <span class="t-ty">Some</span>(&amp;<span class="t-kw">self</span>.nodes[at])
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> trie = <span class="t-ty">Trie</span>::new();
+<span class="t-kw">for</span> word <span class="t-kw">in</span> [<span class="t-num">"sat"</span>, <span class="t-num">"sam"</span>, <span class="t-num">"so"</span>] {
+    trie.insert(word);
+}
+
+assert_eq!(trie.nodes.len(), <span class="t-num">6</span>); <span class="t-com">// pet slova i koren</span>
+assert!(trie.find(<span class="t-num">"sa"</span>).is_some()); <span class="t-com">// neka reč tako počinje</span>
+assert!(!trie.find(<span class="t-num">"sa"</span>).unwrap().is_word); <span class="t-com">// ali "sa" nije ubačena</span>
+assert!(trie.find(<span class="t-num">"sam"</span>).unwrap().is_word);
+assert!(trie.find(<span class="t-num">"sto"</span>).is_none());</pre>
+<p>Nula može da znači „nema“ zato što je na mestu 0 koren, a on nije ničije dete. Isto ovo, korak po korak i sa brojevima ispod čvorova, prikazuje <a href="../problems/leetcode_0208_implement_trie/index.html#niz_cvorova">stablo u jednom nizu</a>.</p></div></section>
+<section><h3>Zašto je potrebna oznaka kraja reči</h3><div><p>Reč ne mora da se završi u listu. Ako su ubačene <code>so</code> i <code>sok</code>, kraj prve je usred puta druge. Bez oznake bi se videlo samo da neka reč tako počinje, ali ne i da je <code>so</code> sama u skupu. Zaboravljena oznaka je najčešća greška u ovoj strukturi. Početni primer zadatka <a href="../problems/leetcode_0208_implement_trie/index.html">Implement Trie</a> pita za <code>app</code> i pre i posle ubacivanja te reči, baš zbog toga.</p></div></section>
+<section><h3>Brojevi u čvorovima</h3><div><p>U čvor može da se upiše i nešto drugo. Ako se broji koliko reči kroz njega prolazi, odmah se zna koliko ih ima taj početak. Na tome počiva <a href="../problems/leetcode_0014_longest_common_prefix/index.html#trie">rešenje sa stablom</a> u zadatku Longest Common Prefix: dok je broj jednak ukupnom broju reči, početak je zajednički.</p></div></section>
+<section><h3>Stablo kao vodič za pretragu</h3><div><p>Stablo ne mora da odgovara samo na gotova pitanja. Kad se tekst gradi slovo po slovo, pamti se čvor do kog se stiglo, i on odmah kaže koja slova smeju da slede. U zadatku <a href="../problems/leetcode_0212_word_search_2/index.html#stablo">Word Search II</a> put po tabli i put kroz stablo idu zajedno, pa se tabla obiđe jednom za sve reči. Kad je reč nađena, njena grana može i da se <a href="../problems/leetcode_0212_word_search_2/index.html#skracivanje">skine</a>.</p></div></section>
+<section><h3>Složenost</h3><div><div class="scroll"><table><thead><tr><th>Posao</th><th>Vreme</th></tr></thead><tbody><tr><td>Upis reči od m slova</td><td>O(m)</td></tr><tr><td>Traženje reči ili početka od m slova</td><td>O(m)</td></tr><tr><td>Pravljenje za sve reči</td><td>O(ukupan broj slova)</td></tr></tbody></table></div>
+<p>Vreme traženja ne zavisi od <b>broja reči</b>. Isto je za sto i za milion.</p>
+<p>Cena je memorija. Čvor sa 26 mesta po 8 bajtova zauzima preko 200 bajtova, a čuva jedno slovo. Uz to su čvorovi razbacani, pa procesor često čeka na memoriju.</p></div></section>
+<section><h3>Niz ili mapa za decu</h3><div><p>Niz od 26 mesta je najbrži, jer je slovo odmah indeks (<a href="direktno-adresiranje.html">direktno adresiranje</a>). Kad znakovi mogu da budu bilo koji, deca se čuvaju u mapi. Ona prima svaki znak, ali je sporija. Ne štedi ni memoriju: i najmanja <code>HashMap</code> zauzme mesto za nekoliko zapisa, a većina čvorova ima jedno dete. U <a href="../problems/leetcode_0208_implement_trie/index.html#mapa_dece">zadatku 208</a> je takvo stablo bilo veće od onog sa 26 mesta.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    children: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">char</span>, <span class="t-ty">Node</span>&gt;,
+    is_word: <span class="t-ty">bool</span>,
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> root = <span class="t-ty">Node</span>::default();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> at = &amp;<span class="t-kw">mut</span> root;
+<span class="t-kw">for</span> letter <span class="t-kw">in</span> <span class="t-num">"čaj"</span>.chars() {
+    at = at.children.entry(letter).or_default();
+}
+at.is_word = <span class="t-kw">true</span>;
+
+assert!(root.children.contains_key(&amp;<span class="t-num">'č'</span>));</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Jedno jedino pitanje.</b> Pravljenje stabla pročita sve reči i zauzme memoriju, a isto bi se saznalo jednim prolazom. Merenje u <a href="../problems/leetcode_0014_longest_common_prefix/index.html#poredjenje">zadatku 14</a> to jasno pokazuje.</li><li><b>Samo „da li postoji“.</b> Dovoljan je <a href="hashset.html">HashSet</a>.</li><li><b>Nepoznato slovo na početku.</b> Kad u upitu na nekom mestu sme da stoji bilo koje slovo, mora da se uđe u svu decu. Na kraju reči to malo košta, a na početku otvori ceo vrh stabla. Vidi <a href="../problems/leetcode_0211_design_add_and_search_words/index.html#grananje">grananje na tački</a> i <a href="../problems/leetcode_0211_design_add_and_search_words/index.html#skupovi">skupove po mestu i slovu</a>, koji taj problem nemaju.</li><li><b>Reči se ne menjaju, a pita se za početak.</b> Sortiran niz i <a href="binarna-pretraga.html">binarna pretraga</a> daju isti odgovor uz mnogo manje memorije. Kad se reči dodaju i usput, isto radi <a href="../problems/leetcode_0208_implement_trie/index.html#uredjen_skup">uređen skup</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0014_longest_common_prefix/index.html">14. Longest Common Prefix</a>: Nađi najduži početak koji imaju sve reči.</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="btreeset.html">BTreeSet</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/tehnike.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":49,"of":50,"prev":{"name":"Topological sort","href":"topolosko-sortiranje.html"},"next":{"name":"Wildcard matching","href":"dzokeri-u-obrascu.html"}},{"label":"Tehnike","href":"tehnike.html","at":138,"of":145,"prev":{"name":"Tree traversal","href":"obilazak-stabla.html"},"next":{"name":"Two pointers","href":"dva-pokazivaca.html"}},{"label":"Strukture podataka","href":"strukture.html","at":18,"of":21,"prev":{"name":"String","href":"string.html"},"next":{"name":"Union-Find","href":"disjunktni-skupovi.html"}}]);</script>
+</body>
+</html>

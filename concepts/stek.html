@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Stack</h1><p><b>Stek.</b> Zbirka iz koje uvek prvo izlazi ono što je poslednje ušlo. Pamti šta je započeto, a nije završeno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je stek</h3><div><p>Stek (engleski: <i>stack</i>) je zbirka sa samo jednim krajem za rad. Nov element se stavlja na <b>vrh</b>, i sa vrha se i skida. Sve ispod njega čeka. Najbliža slika je gomila tanjira: donji se ne može izvući dok se ne sklone oni iznad.</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>8</b><small>vrh</small></span></div></div><div class="step"><span>push 5</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>8</b></span><span class="c active"><b>5</b><small>vrh</small></span></div></div><div class="step"><span>pop vraća 5</span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>8</b><small>vrh</small></span></div></div></div>
+<p>Takav redosled se zove „poslednji unutra, prvi napolje“, skraćeno <b>LIFO</b> (<i>last in, first out</i>). Suprotan je red, gde izlazi onaj ko je prvi došao.</p>
+<p>Stek ima samo tri osnovne radnje, i svaka je O(1):</p>
+<div class="scroll"><table><thead><tr><th>Radnja</th><th>U Rustu</th><th>Vraća</th></tr></thead><tbody><tr><td>Stavi na vrh</td><td><code>stack.push(x)</code></td><td>ništa</td></tr><tr><td>Skini sa vrha</td><td><code>stack.pop()</code></td><td><code>Option&lt;T&gt;</code>, jer stek može biti prazan</td></tr><tr><td>Pogledaj vrh</td><td><code>stack.last()</code></td><td><code>Option&lt;&amp;T&gt;</code></td></tr></tbody></table></div>
+<p>Ograničenje deluje kao mana, ali baš ono daje korist. Kad se sme dirati samo vrh, nema dileme koji je element na redu, i ne može se greškom poremetiti ono ispod.</p></div></section>
+<section><h3>U Rustu je to Vec</h3><div><p>Posebna struktura ne postoji. <a href="vec.html">Vec</a> dodaje i skida sa kraja u O(1), pa se kraj niza koristi kao vrh steka:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> stack = <span class="t-ty">Vec</span>::new();
+stack.push(<span class="t-num">'a'</span>);
+stack.push(<span class="t-num">'b'</span>);
+assert_eq!(stack.last(), <span class="t-ty">Some</span>(&amp;<span class="t-num">'b'</span>)); <span class="t-com">// samo pogled, ništa se ne skida</span>
+assert_eq!(stack.pop(), <span class="t-ty">Some</span>(<span class="t-num">'b'</span>));
+assert_eq!(stack.pop(), <span class="t-ty">Some</span>(<span class="t-num">'a'</span>));
+assert_eq!(stack.pop(), <span class="t-ty">None</span>); <span class="t-com">// prazan stek nije greška</span></pre>
+<p>Vrh mora da bude na <b>kraju</b>. Skidanje sa početka, <code>remove(0)</code>, pomera sve ostale elemente i košta O(n).</p></div></section>
+<section><h3>Kako prepoznati zadatak za stek</h3><div><p>Stek pomaže kad se u toku rada nešto započne, pa odloži dok se ne završi nešto novije. Uobičajeni znaci:</p>
+<ul><li><b>Otvaranje i zatvaranje</b>: zagrade, oznake u HTML-u, blokovi u programu.</li><li><b>Vraćanje na prethodno</b>: dugme za poništavanje, povratak u folder iznad, putanja sa <code>..</code>.</li><li><b>Računanje izraza</b>: međurezultat čeka dok se ne izračuna deo u zagradi.</li><li><b>Prvi sledeći veći ili manji element</b>: na steku čekaju oni koji ga još nisu dočekali.</li></ul>
+<p>Rečenica koju treba tražiti u zadatku je: „ovo se odnosi na <b>poslednje</b> koje još nije rešeno“.</p></div></section>
+<section><h3>Primer: zagrade</h3><div><p>Najpoznatiji primer je LeetCode 20. Za svaku otvorenu zagradu se na stek stavi njen par. Zatvorena mora da bude jednaka vrhu.</p>
+<div class="strip"><div class="step"><span>čita (</span><div class="cells"><span class="c active"><b>)</b><small>vrh</small></span></div></div><div class="step"><span>čita [</span><div class="cells"><span class="c "><b>)</b></span><span class="c active"><b>]</b><small>vrh</small></span></div></div><div class="step"><span>čita ]</span><div class="cells"><span class="c found"><b>)</b><small>vrh</small></span></div></div><div class="step"><span>čita )</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> balanced(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> expected = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> text.chars() {
+        <span class="t-kw">match</span> c {
+            <span class="t-num">'('</span> =&gt; expected.push(<span class="t-num">')'</span>),
+            <span class="t-num">'['</span> =&gt; expected.push(<span class="t-num">']'</span>),
+            _ =&gt; {
+                <span class="t-kw">if</span> expected.pop() != <span class="t-ty">Some</span>(c) {
+                    <span class="t-kw">return</span> <span class="t-kw">false</span>;
+                }
+            }
+        }
+    }
+    expected.is_empty()
+}
+
+assert!(balanced(<span class="t-num">"([])"</span>));
+assert!(!balanced(<span class="t-num">"([)]"</span>)); <span class="t-com">// isti broj, pogrešan red</span>
+assert!(!balanced(<span class="t-num">"())"</span>)); <span class="t-com">// skidanje sa praznog steka daje None</span>
+assert!(!balanced(<span class="t-num">"(("</span>)); <span class="t-com">// ostalo je nešto na steku</span></pre>
+<p>Sve korake pokazuje scena <a href="../problems/leetcode_0020_valid_parentheses/index.html#stek">Stek</a>.</p></div></section>
+<section><h3>Primer: računanje izraza</h3><div><p>U zapisu gde znak operacije dolazi <b>iza</b> brojeva, zagrade nisu potrebne (LeetCode 150). Broj ide na stek, a operacija skida dva poslednja i vraća rezultat:</p>
+<pre><span class="t-kw">fn</span> evaluate(tokens: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> stack = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;token <span class="t-kw">in</span> tokens {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Ok</span>(number) = token.parse::&lt;<span class="t-ty">i32</span>&gt;() {
+            stack.push(number);
+            <span class="t-kw">continue</span>;
+        }
+        <span class="t-com">// Prvi skinut je desni broj, jer je stavljen poslednji.</span>
+        <span class="t-kw">let</span> right = stack.pop().unwrap();
+        <span class="t-kw">let</span> left = stack.pop().unwrap();
+        stack.push(<span class="t-kw">match</span> token {
+            <span class="t-num">"+"</span> =&gt; left + right,
+            <span class="t-num">"-"</span> =&gt; left - right,
+            _ =&gt; left * right,
+        });
+    }
+    stack.pop().unwrap()
+}
+
+<span class="t-com">// (7 - 2) * 3</span>
+assert_eq!(evaluate(&amp;[<span class="t-num">"7"</span>, <span class="t-num">"2"</span>, <span class="t-num">"-"</span>, <span class="t-num">"3"</span>, <span class="t-num">"*"</span>]), <span class="t-num">15</span>);</pre></div></section>
+<section><h3>Stack poziva</h3><div><p>I sam program ima stek. Kad funkcija pozove drugu, njene lokalne promenljive ostaju da čekaju, a nova dobija mesto iznad njih. Kad se završi, skida se, i nastavlja se ona ispod. Zato <a href="rekurzija.html">rekurzija</a> radi bez ikakve vidljive zbirke: podatke koje bi trebalo staviti na stek čuvaju pozivi koji čekaju.</p>
+<p>Iz toga sledi da se svaka rekurzija može prepisati u petlju sa sopstvenim stekom. Razlog za to je najčešće dubina:</p>
+<ul><li>stack poziva je ograničen, obično na nekoliko megabajta, i kad se prepuni, program se prekida;</li><li><code>Vec</code> živi na heap-u i može da poraste mnogo više.</li></ul>
+<p>Oba oblika istog postupka stoje jedan pored drugog u zadatku 20: <a href="../problems/leetcode_0020_valid_parentheses/index.html#rekurzija">rekurzija</a> i <a href="../problems/leetcode_0020_valid_parentheses/index.html#stek">stek</a>.</p></div></section>
+<section><h3>Stek u već potrošenom delu ulaza</h3><div><p>Ako se na stek po pročitanom elementu stavi najviše jedan, on nikad nije duži od pročitanog dela. Tada može da stane baš tamo, na početak ulaza, pa dodatni niz nije potreban. Vrh je u tom slučaju običan broj. Posle prva tri znaka teksta <code>([]())</code> na steku je samo jedna zagrada:</p>
+<div class="strip"><div class="step"><span>pročitano 3 od 6</span><div class="cells"><span class="c active"><b>)</b><small>vrh</small></span><span class="c dim"><b>]</b></span><span class="c dim"><b>]</b></span><span class="c "><b>(</b></span><span class="c "><b>)</b></span><span class="c "><b>)</b></span></div></div></div>
+<p>Skidanje je samo smanjenje tog broja: stara vrednost ostane zapisana, ali se više ne računa. Postupak je objašnjen u sceni <a href="../problems/leetcode_0020_valid_parentheses/index.html#u_mestu">Stek u samom ulazu</a>, a opšta ideja na stranici <a href="izmena-u-mestu.html">Izmena u mestu</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prazan stek.</b> <code>pop</code> vraća <code>None</code>, i taj slučaj mora nešto da znači. <code>unwrap</code> je u redu samo kad zadatak garantuje da je na steku nešto.</li><li><b>Ostatak na kraju.</b> Kad se ulaz pročita, stek ne mora da bude prazan. Ponekad je to greška, kao kod zagrada, a ponekad elementi koji nisu dočekali ono što traže.</li><li><b>Redosled pri skidanju.</b> Dva uzastopna <code>pop</code> daju elemente obrnuto. Kod oduzimanja i deljenja je to važno.</li><li><b>Stek kad treba red.</b> Ako se obrađuje redom dolaska, potreban je <code>VecDeque</code>, sa <code>push_back</code> i <code>pop_front</code>.</li></ul>
+<p>Stek obrće redosled, pa njime mogu da se obrnu i grupe čvorova: <a href="../problems/leetcode_0025_reverse_k_group/index.html#stek">zadatak 25</a>.</p>
+<p>U zadatku <a href="../problems/leetcode_0032_longest_valid_parentheses/index.html#stek">Longest Valid Parentheses</a> se na steku čuvaju mesta zagrada, a ne same zagrade, pa se iz njih odmah dobija dužina.</p>
+<p>Kad se na steku drže samo poređane vrednosti, dobija se <a href="monotoni-stek.html">monotoni stek</a>, koji za svaki element nalazi prvi veći sa strane.</p>
+<p>U zadatku <a href="../problems/leetcode_0071_simplify_path/index.html#stek">Simplify Path</a> su na steku folderi od korena do trenutnog mesta, a dve tačke skidaju poslednji.</p>
+<p>U zadatku <a href="../problems/leetcode_0224_basic_calculator/index.html#znakovi">Basic Calculator</a> je na steku samo znak oko svake otvorene zagrade, jedan bajt, jer vrednost zagrade nikome ne treba.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0020_valid_parentheses/index.html">20. Valid Parentheses</a>: Proveri da li se sve zagrade zatvaraju ispravnim redom.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0029_divide_integers/index.html">29. Divide Two Integers</a>: Podeli dva cela broja bez množenja, deljenja i ostatka.</li><li><a href="../problems/leetcode_0032_longest_valid_parentheses/index.html">32. Longest Valid Parentheses</a>: Nađi dužinu najdužeg dela teksta sa ispravno zatvorenim zagradama.</li><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0094_inorder_traversal/index.html">94. Binary Tree Inorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.</li><li><a href="../problems/leetcode_0100_same_tree/index.html">100. Same Tree</a>: Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.</li><li><a href="../problems/leetcode_0101_symmetric_tree/index.html">101. Symmetric Tree</a>: Proveri da li je binarno stablo simetrično oko svog korena.</li><li><a href="../problems/leetcode_0103_zigzag_level_order/index.html">103. Binary Tree Zigzag Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.</li><li><a href="../problems/leetcode_0104_max_depth/index.html">104. Maximum Depth of Binary Tree</a>: Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0112_path_sum/index.html">112. Path Sum</a>: Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0114_flatten_tree/index.html">114. Flatten Binary Tree to Linked List</a>: Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.</li><li><a href="../problems/leetcode_0129_sum_root_to_leaf/index.html">129. Sum Root to Leaf Numbers</a>: Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0144_preorder_traversal/index.html">144. Binary Tree Preorder Traversal</a>: Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.</li><li><a href="../problems/leetcode_0145_postorder_traversal/index.html">145. Binary Tree Postorder Traversal</a>: Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0173_bst_iterator/index.html">173. Binary Search Tree Iterator</a>: Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li><li><a href="../problems/leetcode_0224_basic_calculator/index.html">224. Basic Calculator</a>: Vrednost izraza zadatog tekstom, sa sabiranjem, oduzimanjem i zagradama.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0226_invert_binary_tree/index.html">226. Invert Binary Tree</a>: Odraz binarnog stabla u ogledalu: u svakom čvoru se zamene levo i desno dete.</li><li><a href="../problems/leetcode_0227_basic_calculator_2/index.html">227. Basic Calculator II</a>: Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.</li><li><a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html">232. Implement Queue using Stacks</a>: Red sa push, pop, peek i empty, napravljen od samo dva steka.</li><li><a href="../problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html">236. Lowest Common Ancestor of a Binary Tree</a>: Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="histogram.html">Histogram</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="najblizi-manji.html">Nearest smaller element</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="obrtanje-povezane-liste.html">Reversing a linked list</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":43,"of":50,"prev":{"name":"Sorting","href":"sortiranje.html"},"next":{"name":"Strings","href":"tekst.html"}},{"label":"Strukture podataka","href":"strukture.html","at":16,"of":21,"prev":{"name":"Relational table","href":"relaciona-tabela.html"},"next":{"name":"String","href":"string.html"}}]);</script>
+</body>
+</html>

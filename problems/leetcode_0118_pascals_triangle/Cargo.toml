@@ -1,0 +1,6 @@
+[package]
+name = "leetcode_0118_pascals_triangle"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+

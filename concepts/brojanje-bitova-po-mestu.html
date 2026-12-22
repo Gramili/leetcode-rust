@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting bits by position</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Counting bits by position</h1><p><b>Brojanje bitova po mestu.</b> Za svako od 32 mesta se posebno broji koliko brojeva tu ima jedinicu; ostatak deljenja otkriva bitove traženog broja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kad se svaki broj u nizu javlja tačno k puta, osim jednog, taj jedan može da se nađe bez tabele. Ne broje se brojevi, nego <b>jedinice na svakom mestu</b> u binarnom zapisu. Mesta ima 32, pa je i brojača 32, bez obzira na dužinu niza.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Na jednom mestu, recimo bitu 2, svaki broj ima 0 ili 1. Saberu se ti bitovi za ceo niz. Brojevi koji se javljaju k puta donose 0 ili k jedinica, dakle višekratnik od k. Ostatak pri deljenju sa k je zato bit traženog broja na tom mestu.</p>
+<div class="strip"><div class="step"><span>nums 2 2 3 2, bit 0</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>0</b></span><span class="word">→</span><span class="c "><b>1</b><small>zbir</small></span></div></div><div class="step"><span>nums 2 2 3 2, bit 1</span><div class="cells"><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="word">→</span><span class="c "><b>4</b><small>zbir</small></span></div></div></div>
+<p>Bit 0: zbir 1, ostatak pri deljenju sa 3 je 1. Bit 1: zbir 4, ostatak 1. Traženi broj je <code>0b11 = 3</code>.</p>
+<pre><span class="t-kw">fn</span> single(nums: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> answer = 0_u32;
+    <span class="t-kw">for</span> bit <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">32</span> {
+        <span class="t-kw">let</span> ones: <span class="t-ty">u32</span> = nums.iter().map(|&amp;x| (x <span class="t-kw">as</span> <span class="t-ty">u32</span> &gt;&gt; bit) &amp; <span class="t-num">1</span>).sum();
+        answer |= (ones % k) &lt;&lt; bit;
+    }
+    answer <span class="t-kw">as</span> <span class="t-ty">i32</span>
+}
+
+assert_eq!(single(&amp;[<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">2</span>], <span class="t-num">3</span>), <span class="t-num">3</span>);
+assert_eq!(single(&amp;[<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">99</span>], <span class="t-num">3</span>), <span class="t-num">99</span>);
+assert_eq!(single(&amp;[-<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">7</span>], <span class="t-num">3</span>), -<span class="t-num">4</span>);
+assert_eq!(single(&amp;[<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>], <span class="t-num">2</span>), <span class="t-num">4</span>); <span class="t-com">// za k = 2 isto što i XOR</span></pre>
+<p>Na delu: <a href="../problems/leetcode_0137_single_number_2/index.html#bitovi">Single Number II</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Mesta su nezavisna: zbir jedinica na bitu 5 ne zavisi od bita 6. Za svako mesto posebno važi gornji račun, pa se traženi broj sastavi mesto po mesto. Ništa se ne pretpostavlja o vrednostima: rade i negativni brojevi, jer se gledaju samo bitovi.</p></div></section>
+<section><h3>Negativni brojevi</h3><div><p>Pretvaranje <code>x as u32</code> ne menja bitove, samo način čitanja. Bit 31 je kod <code>i32</code> znak. Ako ga traženi broj ima, on se upiše u <code>answer</code> kao i svaki drugi, a <code>answer as i32</code> ga na kraju čita opet kao znak. Pomeranje se radi nad <code>u32</code>, da bi <code>&gt;&gt;</code> uvek uvlačio nule; kod <code>i32</code> bi uvlačio kopije znaka, što ovde ne smeta zbog <code>&amp; 1</code>, ali je lakše o tome ne misliti.</p></div></section>
+<section><h3>Cena</h3><div><p>Vreme je O(32 · n): niz se pročita 32 puta. Za 30.000 brojeva to je oko milion koraka, što je i dalje linearno, ali konstanta je velika. Isto se može uraditi u jednom prolazu, ako se za svako mesto umesto broja pamti samo ostatak, i to u dva bita, za sva mesta odjednom. To je <a href="konacni-automat.html">konačni automat</a> sa tri stanja, prikazan u sceni <a href="../problems/leetcode_0137_single_number_2/index.html#dva_bita">Dva bita</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ponavljanja nisu ista za sve.</b> Ako se neki broj javlja dvaput a drugi triput, ostaci se mešaju.</li><li><b>Traži se više brojeva.</b> Ostaci tada opisuju zbir njihovih bitova, a ne svaki posebno.</li><li><b>Za k = 2</b> je ovo samo sporiji <a href="xor.html">XOR</a>: ostatak pri deljenju sa 2 je neparnost, a nju XOR računa za sva mesta odjednom.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>1 &lt;&lt; 31</code> kod <code>i32</code></b> je negativan broj. Sa <code>u32</code> i pretvaranjem na kraju zabune nema.</li><li><b>Petlja do 31 umesto do 32</b> zaboravi znak, pa negativan rezultat izađe pozitivan.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":27,"of":145,"prev":{"name":"Counting","href":"prebrojavanje.html"},"next":{"name":"Cycle and stride","href":"ciklus-i-korak.html"}}]);</script>
+</body>
+</html>

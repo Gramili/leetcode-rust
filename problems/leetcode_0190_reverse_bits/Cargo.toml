@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0190_reverse_bits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

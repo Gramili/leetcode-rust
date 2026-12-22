@@ -1,0 +1,21 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Stack",
+  "serbian": "Stek",
+  "summary": "Od zagrada, preko računanja izraza, do monotonog steka.",
+  "intro": "Stek pamti ono što je započeto, a nije završeno. Na svakoj stanici pitaj šta je to i šta ga završava.",
+  "steps": [
+    { "page": "concepts/stek", "why": "Šta je stek, zašto je u Rustu to običan Vec, i po čemu se zadatak za stek prepoznaje." },
+    { "page": 20, "scene": "stek", "why": "Najčistiji primer: na steku su otvorene zagrade, a zatvorena sme da odgovara samo poslednjoj." },
+    { "page": 155, "scene": "par", "why": "Uz svaku vrednost stoji i najmanja do nje. Radi zato što se ono ispod vrha ne menja dok vrh ne ode." },
+    { "page": 71, "scene": "stek", "why": "Stek kao trenutno mesto: ulazak u folder dodaje ime, a dve tačke ga skidaju." },
+    { "page": 232, "scene": "lenjo", "why": "Dva steka zajedno daju red. Presipa se samo kad mora, pa je cena po naredbi u proseku stalna." },
+    { "page": 150, "scene": "stek", "why": "Računanje počinje ovde, jer je zapis već složen za stek: operator uzima dva broja sa vrha." },
+    { "page": 227, "scene": "dva_steka", "why": "Običan zapis izraza. Operator mora da čeka dok se ne vidi da li je sledeći jači, pa i on ide na stek." },
+    { "page": 224, "scene": "zbirovi", "why": "Dolaze zagrade. Na stek se odlaže ceo započet račun, zbir i znak, a unutrašnji kreće od nule." },
+    { "page": "concepts/monotoni-stek", "why": "Novo pravilo: na steku ostaju samo vrednosti po redu. Ko skine element, taj je za njega prvi veći ili prvi manji." },
+    { "page": 42, "scene": "stek", "why": "Voda se deli na vodoravne slojeve. Kad stigne viši stub, udubina ispod njega je zatvorena i može da se izračuna. Izabrano rešenje je bez steka, ali se ideja ovde najbolje vidi." },
+    { "page": 84, "scene": "stek", "why": "Obrnut uslov: skida se kad stigne niži stub. U tom trenutku su poznate i leva i desna granica pravougaonika." },
+    { "page": 85, "scene": "histogrami", "why": "Završna stanica: svaki red tabele je jedan histogram, pa se prethodni zadatak reši po jednom za svaki red." }
+  ]
+}

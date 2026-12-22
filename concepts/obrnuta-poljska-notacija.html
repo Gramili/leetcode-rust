@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Polish notation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Reverse Polish notation</h1><p><b>Obrnuta poljska notacija.</b> Zapis izraza u kom operator stoji iza svojih operanada, pa nisu potrebne ni zagrade ni pravila prednosti.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je to</h3><div><p>U uobičajenom zapisu operator stoji <b>između</b> operanada: <code>3 + 4</code>. U obrnutoj poljskoj notaciji (engleski: <i>reverse Polish notation</i>, skraćeno RPN, ili <i>postfix</i>) stoji <b>iza</b> njih: <code>3 4 +</code>. Ime dolazi od poljskog logičara Jana Lukašijeviča, koji je smislio zapis sa operatorom ispred (<code>+ 3 4</code>); ovde je obrnuto.</p>
+<p>Isti izraz u oba zapisa:</p>
+<div class="scroll"><table><thead><tr><th>Običan zapis</th><th>Obrnuta poljska notacija</th></tr></thead><tbody><tr><td><code>3 + 4</code></td><td><code>3 4 +</code></td></tr><tr><td><code>(2 + 1) * 3</code></td><td><code>2 1 + 3 *</code></td></tr><tr><td><code>2 + 1 * 3</code></td><td><code>2 1 3 * +</code></td></tr><tr><td><code>4 + 13 / 5</code></td><td><code>4 13 5 / +</code></td></tr><tr><td><code>(5 - 2) - 1</code></td><td><code>5 2 - 1 -</code></td></tr><tr><td><code>5 - (2 - 1)</code></td><td><code>5 2 1 - -</code></td></tr></tbody></table></div>
+<p>Druga i treća vrsta pokazuju glavnu prednost: u običnom zapisu razliku prave zagrade i pravilo da množenje ide pre sabiranja. U obrnutoj poljskoj notaciji redosled računanja je zapisan <b>samim redosledom znakova</b>, pa zagrade i pravila prednosti ne postoje.</p></div></section>
+<section><h3>Kako se računa</h3><div><p>Čita se sleva nadesno, uz jedan <a href="stek.html">stek</a> brojeva:</p>
+<ul><li>broj ide na stek;</li><li>operator skida dva broja sa vrha, primeni se na njih, i rezultat vrati na stek.</li></ul>
+<p>Na kraju ispravnog izraza na steku je tačno jedan broj, i to je vrednost. Za <code>2 1 + 3 *</code>:</p>
+<div class="strip"><div class="step"><span>pročitano 2</span><div class="cells"><span class="c active"><b>2</b></span></div></div><div class="step"><span>pročitano 1</span><div class="cells"><span class="c "><b>2</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>pročitano +</span><div class="cells"><span class="c active"><b>3</b></span></div></div><div class="step"><span>pročitano 3</span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>pročitano *</span><div class="cells"><span class="c found"><b>9</b></span></div></div></div>
+<p>Svaki znak se obradi jednom, pa je vreme O(n), a stek je najviše oko n/2 brojeva.</p>
+<pre><span class="t-kw">fn</span> eval(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> stack: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> token <span class="t-kw">in</span> text.split_whitespace() {
+        <span class="t-kw">let</span> value = <span class="t-kw">match</span> token {
+            <span class="t-num">"+"</span> | <span class="t-num">"-"</span> | <span class="t-num">"*"</span> | <span class="t-num">"/"</span> =&gt; {
+                <span class="t-com">// Gornji broj je napisan kasnije, pa je desni operand.</span>
+                <span class="t-kw">let</span> right = stack.pop().unwrap();
+                <span class="t-kw">let</span> left = stack.pop().unwrap();
+                <span class="t-kw">match</span> token {
+                    <span class="t-num">"+"</span> =&gt; left + right,
+                    <span class="t-num">"-"</span> =&gt; left - right,
+                    <span class="t-num">"*"</span> =&gt; left * right,
+                    _ =&gt; left / right,
+                }
+            }
+            number =&gt; number.parse().unwrap(),
+        };
+        stack.push(value);
+    }
+    stack[<span class="t-num">0</span>]
+}
+
+assert_eq!(eval(<span class="t-num">"2 1 + 3 *"</span>), <span class="t-num">9</span>);
+assert_eq!(eval(<span class="t-num">"4 13 5 / +"</span>), <span class="t-num">6</span>);
+assert_eq!(eval(<span class="t-num">"5 2 1 - -"</span>), <span class="t-num">4</span>);
+<span class="t-com">// Broj sa minusom nije operator.</span>
+assert_eq!(eval(<span class="t-num">"-3 4 *"</span>), -<span class="t-num">12</span>);</pre></div></section>
+<section><h3>Zašto stek radi</h3><div><p>Operator uvek deluje na <b>dva poslednja završena</b> podizraza ispred sebe. Kad se pročita <code>*</code> u <code>2 1 + 3 *</code>, ispred njega su završeni podizrazi <code>2 1 +</code> i <code>3</code>, a njihove vrednosti su baš dva broja na vrhu steka. To važi zato što svaki završen podizraz na steku ostavi tačno jedan broj: broj ostavi sebe, a operator od dva napravi jedan.</p>
+<p>Ista misao daje i proveru ispravnosti. Neka brojač raste za jedan kod broja, a pada za jedan kod operatora. Izraz je ispravan ako brojač pre svakog operatora iznosi bar 2, a na kraju tačno 1.</p></div></section>
+<section><h3>Izraz kao stablo</h3><div><p>Svaki izraz je <a href="binarno-stablo.html">binarno stablo</a>: operator je čvor, a operandi su njegova deca. Obrnuta poljska notacija je zapis tog stabla redom <b>levo, desno, čvor</b>, dakle <a href="obilazak-stabla.html">obilazak</a> postorder. Računanje je zato tehnika <a href="od-dece-ka-roditelju.html">od dece ka roditelju</a>: čvor dobija vrednost tek kad su obe dece gotova.</p>
+<p>Odatle i drugi način računanja: poslednji znak je koren. Ako je broj, to je ceo izraz. Ako je operator, ispred njega je zapisan desni operand, a ispred desnog levi. <a href="rekurzija.html">Rekurzija</a> koja čita od kraja izračuna desni, pa levi, pa primeni operator. To je <a href="rastavljanje-po-gramatici.html">rastavljanje po gramatici</a> sa jednim pravilom: izraz je broj, ili izraz, izraz, operator.</p>
+<pre><span class="t-kw">fn</span> eval(tokens: &amp;[&amp;<span class="t-ty">str</span>], end: &amp;<span class="t-kw">mut</span> <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i64</span> {
+    *end -= <span class="t-num">1</span>;
+    <span class="t-kw">let</span> token = tokens[*end];
+    <span class="t-kw">let</span> <span class="t-ty">Ok</span>(number) = token.parse() <span class="t-kw">else</span> {
+        <span class="t-kw">let</span> right = eval(tokens, end);
+        <span class="t-kw">let</span> left = eval(tokens, end);
+        <span class="t-kw">return</span> <span class="t-kw">if</span> token == <span class="t-num">"+"</span> { left + right } <span class="t-kw">else</span> { left * right };
+    };
+    number
+}
+
+<span class="t-kw">let</span> tokens = [<span class="t-num">"2"</span>, <span class="t-num">"1"</span>, <span class="t-num">"3"</span>, <span class="t-num">"*"</span>, <span class="t-num">"+"</span>];
+assert_eq!(eval(&amp;tokens, &amp;<span class="t-kw">mut</span> tokens.len()), <span class="t-num">5</span>);</pre>
+<p>Ovo je kraće za opis, ali dubina rekurzije je dubina stabla. Kod <code>1 1 + 1 + 1 + ...</code> sa 10.000 znakova to je 5.000 poziva, dok stek brojeva sve vreme ima dva.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Kalkulatori.</b> HP kalkulatori decenijama rade u ovom zapisu: nema tastera za zagrade, a međurezultat se vidi odmah.</li><li><b>Programski jezici.</b> Forth i PostScript se pišu ovako. Bajtkod Jave, Pythona i WebAssembly-ja je u suštini isto: instrukcije skidaju operande sa steka i vraćaju rezultat.</li><li><b>Formule u programima.</b> Kad korisnik upiše <code>(a + b) * c</code>, program ga obično prvo prevede u obrnutu poljsku notaciju (Dijkstrin algoritam ranžirne stanice, <i>shunting yard</i>), pa tek onda računa. Prevođenje se uradi jednom, a računanje mnogo puta, za različite vrednosti promenljivih.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled operanada.</b> Sa steka prvo izlazi <b>desni</b> operand. <code>5 2 -</code> je 3, a ne −3. Kod sabiranja i množenja greška se ne vidi, pa je testovi sa samo tim operatorima ne otkriju.</li><li><b>Negativni brojevi.</b> <code>-11</code> je broj, a <code>-</code> operator. Provera prvog znaka (<code>starts_with('-')</code>) ih meša; porede se celi znakovi.</li><li><b>Deljenje.</b> Rust <code>/</code> nad celim brojevima odseca ka nuli: <code>-7 / 2</code> je −3. Ako zapis traži zaokruživanje naniže, treba <code>div_euclid</code> ili ručna ispravka.</li><li><b>Prekoračenje.</b> <code>i32::MIN / -1</code> i veliki proizvodi prekidaju program u probnom prevođenju. Kad ulaz dolazi od korisnika, koristi se <code>checked_*</code> i vraća greška.</li><li><b>Neispravan izraz.</b> Operator bez dva broja, ili više brojeva na kraju. Program koji čita tuđ unos to proverava, umesto da pozove <code>unwrap</code>.</li></ul>
+<p>Na delu: <a href="../problems/leetcode_0150_evaluate_rpn/index.html#stek">zadatak 150, rešenje sa stekom</a>. Kako dva steka iz običnog zapisa dobiju redosled računanja, uz prednost množenja, pokazuje <a href="../problems/leetcode_0227_basic_calculator_2/index.html#dva_steka">zadatak 227</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="match.html">match</a><a class="tag" href="parse.html">parse</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":37,"of":50,"prev":{"name":"Recursion","href":"rekurzija.html"},"next":{"name":"Roman numerals","href":"rimski-brojevi.html"}}]);</script>
+</body>
+</html>

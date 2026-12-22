@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gosper's hack</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Gosper's hack</h1><p><b>Gosperov postupak.</b> Nekoliko operacija nad bitovima koje sa jedne maske prelaze pravo na sledeću veću sa istim brojem jedinica.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Podskup je <a href="bitmaska.html">bitmaska</a>, a podskupovi od tačno k elemenata su maske sa tačno k jedinica. Kako ih nabrojati?</p>
+<p>Najjednostavnije je proći kroz sve maske i proveriti svaku. Za 20 bitova i k = 2 to je preko milion provera zbog 190 pogodaka. Gosperov postupak pravi samo prave maske, od najmanje ka najvećoj:</p>
+<div class="strip"><div class="step"><span>k = 2, četiri bita</span><div class="cells"><span class="c "><b>0011</b><small>3</small></span><span class="word">→</span><span class="c "><b>0101</b><small>5</small></span><span class="word">→</span><span class="c "><b>0110</b><small>6</small></span><span class="word">→</span><span class="c "><b>1001</b><small>9</small></span><span class="word">→</span><span class="c "><b>1010</b><small>10</small></span><span class="word">→</span><span class="c "><b>1100</b><small>12</small></span></div></div></div>
+<p>Ime je dobio po Bilu Gosperu. Opisan je u zbirci trikova HAKMEM iz 1972. godine.</p></div></section>
+<section><h3>Postupak</h3><div><pre><span class="t-com">/// Najmanji broj veći od `mask` sa isto toliko jedinica.</span>
+<span class="t-kw">fn</span> next_same_count(mask: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> shift = mask.trailing_zeros();
+    <span class="t-kw">let</span> moved = mask + (<span class="t-num">1</span> &lt;&lt; shift);
+    moved | (mask ^ moved) &gt;&gt; (shift + <span class="t-num">2</span>)
+}
+
+assert_eq!(next_same_count(0b0011), 0b0101);
+assert_eq!(next_same_count(0b0110), 0b1001);
+assert_eq!(next_same_count(0b0101_1100), 0b0110_0011);</pre>
+<p>Petlje nema. Korak traje isto za svaku masku, bez obzira na to koliko ima bitova i koliko jedinica.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Gledaju se uzastopne jedinice na najnižem kraju maske. U maski <code>0101 1100</code> to su tri jedinice, a desno od njih su dve nule, pa je <code>shift = 2</code>.</p>
+<div class="strip"><div class="step"><span>mask        </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>mask + 100  </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>razlika     </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>spušteno    </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div><div class="step"><span>sledeća     </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div></div>
+<ol><li><b>Sabiranje najniže jedinice.</b> Prenos prođe kroz celu grupu, ugasi je, i upali prvu nulu iznad nje. Jedna jedinica je time otišla za mesto uvis, a ostale iz grupe su nestale.</li><li><b>Razlika.</b> <code>mask ^ moved</code> su tačno bitovi koji su se promenili: cela grupa i nula iznad nje. Ako je grupa imala g jedinica, ovde ih je g + 1.</li><li><b>Vraćanje.</b> Nazad treba g − 1 jedinica, i to na sam desni kraj. Pomeranje za <code>shift</code> spusti ih do kraja, a još za 2 izbaci dve suvišne.</li><li><b>Spajanje.</b> Operacija <code>|</code> spaja gornji i donji deo.</li></ol>
+<pre><span class="t-kw">let</span> mask = 0b0101_1100_u32;
+<span class="t-kw">let</span> moved = mask + 0b100;
+assert_eq!(moved, 0b0110_0000);
+assert_eq!(mask ^ moved, 0b0011_1100);
+assert_eq!((mask ^ moved) &gt;&gt; <span class="t-num">4</span>, 0b0000_0011);
+assert_eq!(moved | 0b0000_0011, 0b0110_0011);</pre></div></section>
+<section><h3>Zašto je to baš sledeća</h3><div><p>Sledeći veći broj nastaje tako što se neka nula pretvori u jedinicu, a sve levo od nje ostane isto. Da broj bude što manji, ta nula treba da bude što niže.</p>
+<p>Ne može svaka. Broj jedinica mora da ostane isti, pa desno od te nule mora da bude bar jedna jedinica koja će nestati. Najniža nula sa tom osobinom je baš prva iznad najniže grupe.</p>
+<p>Kad je gornji deo određen, preostalih g − 1 jedinica treba rasporediti desno tako da broj bude najmanji. To znači sve na desni kraj. Između stare i nove maske zato nema nijedne sa istim brojem jedinica.</p>
+<p>Možeš i da proveriš, poređenjem sa prolazom kroz sve maske:</p>
+<pre><span class="t-kw">fn</span> next_same_count(mask: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> shift = mask.trailing_zeros();
+    <span class="t-kw">let</span> moved = mask + (<span class="t-num">1</span> &lt;&lt; shift);
+    moved | (mask ^ moved) &gt;&gt; (shift + <span class="t-num">2</span>)
+}
+
+<span class="t-kw">for</span> k <span class="t-kw">in</span> <span class="t-num">1</span>..=10_u32 {
+    <span class="t-kw">let</span> slow: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">1</span> &lt;&lt; <span class="t-num">10</span>)
+        .filter(|mask: &amp;<span class="t-ty">u32</span>| mask.count_ones() == k)
+        .collect();
+    <span class="t-kw">let</span> first = (<span class="t-num">1</span> &lt;&lt; k) - <span class="t-num">1</span>;
+    <span class="t-kw">let</span> fast: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; =
+        std::iter::successors(<span class="t-ty">Some</span>(first), |&amp;m| <span class="t-ty">Some</span>(next_same_count(m)))
+            .take_while(|&amp;m| m &lt; <span class="t-num">1</span> &lt;&lt; <span class="t-num">10</span>)
+            .collect();
+    assert_eq!(fast, slow);
+}</pre></div></section>
+<section><h3>Cela petlja</h3><div><p>Prva maska ima k jedinica na desnom kraju, a petlja staje kad maska pređe n bitova:</p>
+<pre><span class="t-kw">let</span> (n, k) = (<span class="t-num">4</span>, <span class="t-num">2</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> masks = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> mask = (1_u32 &lt;&lt; k) - <span class="t-num">1</span>;
+<span class="t-kw">while</span> mask &lt; <span class="t-num">1</span> &lt;&lt; n {
+    masks.push(mask);
+    <span class="t-kw">let</span> shift = mask.trailing_zeros();
+    <span class="t-kw">let</span> moved = mask + (<span class="t-num">1</span> &lt;&lt; shift);
+    mask = moved | (mask ^ moved) &gt;&gt; (shift + <span class="t-num">2</span>);
+}
+assert_eq!(masks, [0b0011, 0b0101, 0b0110, 0b1001, 0b1010, 0b1100]);</pre></div></section>
+<section><h3>Drugi zapis: sa deljenjem</h3><div><p>Na mnogim mestima postupak izgleda ovako:</p>
+<pre><span class="t-kw">let</span> mask = 0b0101_1100_u32;
+<span class="t-kw">let</span> low = mask &amp; mask.wrapping_neg(); <span class="t-com">// samo najniža jedinica</span>
+<span class="t-kw">let</span> moved = mask + low;
+<span class="t-kw">let</span> next = (((moved ^ mask) &gt;&gt; <span class="t-num">2</span>) / low) | moved;
+assert_eq!(next, 0b0110_0011);</pre>
+<p>Deljenje stepenom dvojke <code>low</code> je isto što i pomeranje za <code>shift</code>. Pošto procesor ume brzo da izbroji nule na kraju, pomeranje je bolji izbor: deljenje je među najsporijim operacijama.</p></div></section>
+<section><h3>Kada pomaže</h3><div><ul><li><b>Dinamičko programiranje po podskupovima</b>, kad se prvo rešavaju svi manji pa svi veći. Veličina po veličina, bez sortiranja maski.</li><li><b>Skup je već maska</b>, i dalje se tako koristi: za proveru preseka, kao indeks u tabeli.</li><li><b>Potrebne su kombinacije mesta</b>, a obrađuju se jedna po jedna.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kombinacija treba kao niz.</b> Tada se svaka maska mora raspakovati, bit po bit. U zadatku <a href="../problems/leetcode_0077_combinations/index.html#poredjenje">Combinations</a> je zato za duže kombinacije brži postupak koji radi pravo na nizu.</li><li><b>Postoje pravila koja rano odbacuju izbor.</b> Postupak ne ume da preskoči grupu maski. To ume <a href="vracanje-unazad.html">vraćanje unazad</a>.</li><li><b>Elemenata ima više od 64, odnosno 128.</b> Maska mora da stane u jedan broj.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Maska nula.</b> Za k = 0 je <code>trailing_zeros</code> jednako širini tipa, pa pomeranje za toliko prekida program. Prazan podskup treba obraditi posebno.</li><li><b>Nema mesta iznad.</b> Ako su jedinice na samom vrhu tipa, <code>mask + (1 &lt;&lt; shift)</code> prekorači opseg. Tip mora da ima bar jedan bit više od n.</li><li><b>Redosled nije rečnički.</b> Maske rastu kao brojevi, pa prvo odlučuje najveći element. Za n = 4 i k = 2 redosled je 12, 13, 23, 14, a ne 12, 13, 14, 23.</li><li><b>Broj 2 u pomeranju.</b> Lako se zaboravi, a rezultat tada ima previše jedinica. Provera sa <code>count_ones</code> odmah otkrije grešku.</li></ul></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>Scena <a href="../problems/leetcode_0077_combinations/index.html#gosper">Gosperov postupak</a> u zadatku Combinations prikazuje sva četiri reda bitova, za svaku masku posebno.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":48,"of":145,"prev":{"name":"Forward and backward passes","href":"dva-prolaza-u-suprotnim-smerovima.html"},"next":{"name":"Greatest common divisor","href":"najveci-zajednicki-delilac.html"}}]);</script>
+</body>
+</html>

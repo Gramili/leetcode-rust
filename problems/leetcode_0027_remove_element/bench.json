@@ -1,0 +1,29 @@
+{
+  "half": [
+    {"n": 10, "shift_left": 54.8, "filtered_copy": 85.7, "swap_with_last": 39.9, "read_write": 11.4},
+    {"n": 30, "shift_left": 184.9, "filtered_copy": 226.9, "swap_with_last": 116.0, "read_write": 27.3},
+    {"n": 100, "shift_left": 814.2, "filtered_copy": 578.1, "swap_with_last": 371.0, "read_write": 88.9},
+    {"n": 300, "shift_left": 3931.4, "filtered_copy": 1491.2, "swap_with_last": 1075.7, "read_write": 251.7},
+    {"n": 1000, "shift_left": 30918.3, "filtered_copy": 3742.2, "swap_with_last": 3563.1, "read_write": 823.1},
+    {"n": 3000, "shift_left": 238625.5, "filtered_copy": 10390.9, "swap_with_last": 10641.3, "read_write": 2516.6},
+    {"n": 10000, "shift_left": 2677214.4, "filtered_copy": 34663.4, "swap_with_last": 35493.3, "read_write": 8241.7}
+  ],
+  "rare": [
+    {"n": 10, "shift_left": 10.7, "filtered_copy": 148.8, "swap_with_last": 11.3, "read_write": 11.8},
+    {"n": 30, "shift_left": 28.0, "filtered_copy": 294.4, "swap_with_last": 29.9, "read_write": 27.7},
+    {"n": 100, "shift_left": 95.2, "filtered_copy": 470.7, "swap_with_last": 87.8, "read_write": 90.2},
+    {"n": 300, "shift_left": 328.0, "filtered_copy": 939.9, "swap_with_last": 239.5, "read_write": 252.4},
+    {"n": 1000, "shift_left": 1808.8, "filtered_copy": 1873.7, "swap_with_last": 790.8, "read_write": 827.4},
+    {"n": 3000, "shift_left": 11232.5, "filtered_copy": 5144.3, "swap_with_last": 2342.9, "read_write": 2459.8},
+    {"n": 10000, "shift_left": 110846.7, "filtered_copy": 17261.6, "swap_with_last": 7692.6, "read_write": 8173.9}
+  ],
+  "most": [
+    {"n": 10, "shift_left": 36.6, "filtered_copy": 14.4, "swap_with_last": 12.1, "read_write": 11.3},
+    {"n": 30, "shift_left": 178.9, "filtered_copy": 36.9, "swap_with_last": 35.4, "read_write": 27.3},
+    {"n": 100, "shift_left": 1016.6, "filtered_copy": 98.1, "swap_with_last": 101.0, "read_write": 89.5},
+    {"n": 300, "shift_left": 5902.2, "filtered_copy": 264.0, "swap_with_last": 283.2, "read_write": 252.2},
+    {"n": 1000, "shift_left": 53191.3, "filtered_copy": 831.7, "swap_with_last": 914.8, "read_write": 824.0},
+    {"n": 3000, "shift_left": 450272.3, "filtered_copy": 2265.9, "swap_with_last": 2713.8, "read_write": 2467.4},
+    {"n": 10000, "shift_left": 5209906.2, "filtered_copy": 7161.9, "swap_with_last": 9031.7, "read_write": 8215.4}
+  ]
+}

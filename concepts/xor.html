@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOR</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>XOR</h1><p>Isključivo ili: bit je 1 kad su dva bita različita. Broj sam sa sobom daje nulu, pa se parovi poništavaju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>XOR (isključivo ili, u Rustu <code>^</code>) poredi dva broja bit po bit. Bit rezultata je 1 kad su bitovi <b>različiti</b>, a 0 kad su isti. Na prvi pogled je to samo još jedna operacija nad bitovima. Ali ima osobine koje nema nijedna druga, i zbog njih rešava zadatke koji bi inače tražili tabelu:</p>
+<ul><li>naći jedini broj bez para, bez ikakve dodatne memorije;</li><li>zameniti ili obrnuti odabrane bitove jednom naredbom;</li><li>uporediti dva stanja i dobiti tačno mesta na kojima se razlikuju.</li></ul>
+<div class="strip"><div class="step"><span>a      </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>b      </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>a ^ b  </span><div class="cells"><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>0</b></span></div></div></div></div></section>
+<section><h3>Četiri osobine</h3><div><pre><span class="t-kw">let</span> (a, b, c) = (0b1100_u8, 0b1010_u8, 0b0110_u8);
+
+assert_eq!(a ^ a, <span class="t-num">0</span>);               <span class="t-com">// broj sam sa sobom se poništi</span>
+assert_eq!(a ^ <span class="t-num">0</span>, a);               <span class="t-com">// nula ne menja ništa</span>
+assert_eq!(a ^ b, b ^ a);           <span class="t-com">// redosled nije bitan</span>
+assert_eq!((a ^ b) ^ c, a ^ (b ^ c)); <span class="t-com">// ni grupisanje</span></pre>
+<p>Iz poslednje dve sledi da XOR celog niza ne zavisi od redosleda brojeva. Niz sme u mislima da se preuredi kako god je zgodno, na primer tako da članovi svakog para stoje zajedno. Iz prve dve onda sledi da svaki par nestane.</p>
+<p>Još jedna posledica: XOR je <b>sam svoj inverz</b>. Ako je <code>c = a ^ b</code>, onda je <code>c ^ b = a</code>. Isti korak i dodaje i uklanja.</p>
+<pre><span class="t-kw">let</span> secret = 0b1011_0110_u8;
+<span class="t-kw">let</span> key = 0b0101_1100_u8;
+<span class="t-kw">let</span> hidden = secret ^ key;
+assert_eq!(hidden ^ key, secret); <span class="t-com">// ponovo isti ključ vraća original</span></pre></div></section>
+<section><h3>Usamljen broj</h3><div><p>Ako se svaki broj u nizu javlja dvaput, osim jednog, XOR svih brojeva je baš taj jedan. To je rešenje zadatka <a href="../problems/leetcode_0136_single_number/index.html#xor">Single Number</a>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">0</span>, -<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, -<span class="t-num">3</span>, <span class="t-num">0</span>];
+assert_eq!(nums.iter().fold(<span class="t-num">0</span>, |acc, &amp;x| acc ^ x), <span class="t-num">7</span>);</pre>
+<p><b>Zašto je tačno, bit po bit.</b> Uzmi jedno mesto, na primer bit 3. Bit 3 rezultata je 1 tačno kad je broj jedinica na tom mestu, u celom nizu, <b>neparan</b>. Svaki par donosi na to mesto 0 ili 2 jedinice, dakle paran broj. Neparnost zato zavisi samo od usamljenog broja. To važi za svako mesto, pa se rezultat i usamljen broj slažu u svim bitovima.</p>
+<p>Drugim rečima: XOR je sabiranje bez prenosa, sabiranje po modulu 2 na svakom mestu posebno. Kad se brojevi ponavljaju triput, isti postupak se radi po modulu 3; vidi <a href="brojanje-bitova-po-mestu.html">Brojanje bitova po mestu</a>.</p></div></section>
+<section><h3>Obrtanje odabranih bitova</h3><div><p><code>x ^ maska</code> obrne tačno bitove gde maska ima jedinicu, a ostale ostavi:</p>
+<pre><span class="t-kw">let</span> flags = 0b0000_1111_u8;
+assert_eq!(flags ^ 0b0000_0101, 0b0000_1010); <span class="t-com">// obrnuti bitovi 0 i 2</span>
+assert_eq!(flags ^ 0b1111_1111, !flags);      <span class="t-com">// sve jedinice: isto što i !</span></pre>
+<p>U skupu zapisanom kao <a href="bitmaska.html">bitmaska</a> to znači „ako je unutra izbaci, inače dodaj“.</p></div></section>
+<section><h3>Gde se razlikuju</h3><div><p><code>a ^ b</code> ima jedinice tačno na mestima gde se a i b razlikuju. Broj tih jedinica je Hemingovo rastojanje, a najniža od njih je prvo mesto razlike:</p>
+<pre><span class="t-kw">let</span> (a, b) = (0b1011_0010_u8, 0b1001_0110_u8);
+<span class="t-kw">let</span> diff = a ^ b;
+assert_eq!(diff, 0b0010_0100);
+assert_eq!(diff.count_ones(), <span class="t-num">2</span>);      <span class="t-com">// razlikuju se na dva mesta</span>
+assert_eq!(diff.trailing_zeros(), <span class="t-num">2</span>);  <span class="t-com">// prvo mesto razlike je bit 2</span></pre>
+<p>Najviša jedinica je prvo mesto razlike gledano <b>sleva</b>. Iznad nje je početak koji je obojici zajednički, i na tome stoji izabrano rešenje zadatka <a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html#razlika">Bitwise AND of Numbers Range</a>.</p>
+<p>Susedni brojevi u <a href="grejov-kod.html">Grejovom kodu</a> se razlikuju u jednom bitu, a nalaze se baš ovako: <code>i ^ (i &gt;&gt; 1)</code>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Broj se javlja triput.</b> Neparan broj ponavljanja se ne poništava. Tri jednaka broja daju taj broj, pa XOR celog niza meša usamljen broj sa svim trojkama.</li><li><b>Dva usamljena broja.</b> Rezultat je njihov XOR, a ne jedan od njih. Treba još jedan korak: podeliti niz po bitu u kom se razlikuju.</li><li><b>Stavke nisu brojevi.</b> Za tekst ili zapise treba skup ili mapa.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled operacija.</b> U Rustu operatori nad bitovima imaju prednost pred poređenjem, pa se <code>a ^ b == 0</code> čita kao <code>(a ^ b) == 0</code>. U C-u je obrnuto, pa prepisan kod vredi dopuniti zagradama.</li><li><b><code>^</code> nije stepen.</b> <code>2 ^ 3</code> je 1, a ne 8. Stepen je <code>2_i32.pow(3)</code>.</li><li><b>Zamena bez pomoćne promenljive</b> (<code>a ^= b; b ^= a; a ^= b;</code>) je poznata caka, ali pokvari vrednost kad su a i b ista promenljiva, i nije brža. U Rustu se piše <code>std::mem::swap</code>.</li></ul>
+<pre>assert_eq!(<span class="t-num">2</span> ^ <span class="t-num">3</span>, <span class="t-num">1</span>);
+assert_eq!(2_i32.pow(<span class="t-num">3</span>), <span class="t-num">8</span>);
+assert!(0b0110 ^ 0b0110 == <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0136_single_number/index.html">136. Single Number</a>: Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="brojanje-bitova-po-mestu.html">Counting bits by position</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="fold.html">fold</a><a class="tag" href="grejov-kod.html">Gray code</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":145,"of":145,"prev":{"name":"Window function","href":"prozorska-funkcija.html"}}]);</script>
+</body>
+</html>

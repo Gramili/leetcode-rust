@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split_whitespace</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">split_whitespace</h1><p>Deli tekst na reči. Više razmaka zaredom računa kao jedan, a one na krajevima preskače.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_whitespace" target="_blank" rel="noopener">str::split_whitespace ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_ascii_whitespace" target="_blank" rel="noopener">str::split_ascii_whitespace ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Vraća iterator kroz reči. Reč je najduži deo teksta bez praznina:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"  fly me   to the moon "</span>;
+<span class="t-kw">let</span> words: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = text.split_whitespace().collect();
+assert_eq!(words, [<span class="t-num">"fly"</span>, <span class="t-num">"me"</span>, <span class="t-num">"to"</span>, <span class="t-num">"the"</span>, <span class="t-num">"moon"</span>]);</pre>
+<p>Svaka reč je pogled u polazni tekst, dakle adresa i dužina. Slova se ne kopiraju. Ako ti ne treba ceo spisak, nemoj ni da ga praviš: iterator daje reči jednu po jednu.</p>
+<pre>assert_eq!(<span class="t-num">"jedan dva tri"</span>.split_whitespace().count(), <span class="t-num">3</span>);
+assert_eq!(<span class="t-num">"jedan dva tri"</span>.split_whitespace().nth(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">"dva"</span>));</pre></div></section>
+<section><h3>Razlika od split(' ')</h3><div><p><a href="split.html">split</a> seče na <b>svakom</b> razdvajaču, pa između dva razmaka zaredom stoji prazan deo. Isto važi i za razmak na početku i na kraju.</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"a  b "</span>;
+assert_eq!(text.split(<span class="t-num">' '</span>).collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), [<span class="t-num">"a"</span>, <span class="t-num">""</span>, <span class="t-num">"b"</span>, <span class="t-num">""</span>]);
+assert_eq!(text.split_whitespace().collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>]);</pre>
+<div class="scroll"><table><thead><tr><th>Ulaz</th><th><code>split(' ')</code></th><th><code>split_whitespace()</code></th></tr></thead><tbody><tr><td>prazan tekst</td><td>jedan prazan deo</td><td>ništa</td></tr><tr><td>samo razmaci</td><td>samo prazni delovi</td><td>ništa</td></tr><tr><td>dva razmaka između reči</td><td>prazan deo između</td><td>ništa između</td></tr><tr><td>novi red između reči</td><td>ne seče</td><td>seče</td></tr></tbody></table></div>
+<p>Prazna reč iz <code>split_whitespace</code> ne može da izađe. Zato je prvo slovo svake reči uvek bezbedno pročitati.</p></div></section>
+<section><h3>Šta se računa kao praznina</h3><div><p>Ne samo običan razmak, nego i tabulator, novi red i druge praznine iz Unicode-a:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"ime\tprezime\n  grad"</span>;
+<span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = text.split_whitespace().collect();
+assert_eq!(parts, [<span class="t-num">"ime"</span>, <span class="t-num">"prezime"</span>, <span class="t-num">"grad"</span>]);</pre>
+<p><code>split_ascii_whitespace</code> prepoznaje samo uobičajene, jednobajtne praznine. Radi na bajtovima, pa ima manje posla, a za običan tekst daje isto.</p></div></section>
+<section><h3>Od kraja</h3><div><p>Iterator ume da ide i unazad, i pritom ne čita početak teksta. Poslednja reč se zato dobija i bez spiska:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"   fly me   to   the moon  "</span>;
+assert_eq!(text.split_whitespace().next_back(), <span class="t-ty">Some</span>(<span class="t-num">"moon"</span>));
+
+<span class="t-kw">let</span> back: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = <span class="t-num">"plavo nebo iznad"</span>.split_whitespace().rev().collect();
+assert_eq!(back, [<span class="t-num">"iznad"</span>, <span class="t-num">"nebo"</span>, <span class="t-num">"plavo"</span>]);</pre>
+<p>U zadatku <a href="../problems/leetcode_0058_length_of_last_word/index.html#sve_reci">Length of Last Word</a> se vidi koliko košta suprotan put: kad se prvo skupe sve reči, pa se iskoristi jedna.</p></div></section>
+<section><h3>Čitanje brojeva</h3><div><p>Najčešća upotreba van zadataka sa tekstom je red sa više brojeva. Svaka reč se pretvori sa <a href="parse.html">parse</a>:</p>
+<pre><span class="t-kw">let</span> line = <span class="t-num">" 3  14 -5 "</span>;
+<span class="t-kw">let</span> nums: <span class="t-ty">Result</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, _&gt; = line.split_whitespace().map(<span class="t-ty">str</span>::parse).collect();
+assert_eq!(nums, <span class="t-ty">Ok</span>(vec![<span class="t-num">3</span>, <span class="t-num">14</span>, -<span class="t-num">5</span>]));</pre>
+<p><code>collect</code> u <code>Result</code> staje na prvoj reči koja nije broj i vraća njenu grešku.</p></div></section>
+<section><h3>Skupljanje razmaka u jedan</h3><div><pre><span class="t-kw">let</span> text = <span class="t-num">"  previše   praznina ovde  "</span>;
+<span class="t-kw">let</span> clean = text.split_whitespace().collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;().join(<span class="t-num">" "</span>);
+assert_eq!(clean, <span class="t-num">"previše praznina ovde"</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Početni raspored se gubi.</b> Iz reči se ne vidi koliko je razmaka bilo između njih. Ako je to važno, koristi <code>split(' ')</code>.</li><li><b>Interpunkcija ostaje uz reč.</b> <code>&quot;Zdravo, svete!&quot;</code> daje <code>&quot;Zdravo,&quot;</code> i <code>&quot;svete!&quot;</code>.</li><li><b>Dužina reči.</b> <code>len()</code> broji bajtove. Za tekst sa slovima kao što je š treba <code>chars().count()</code>.</li></ul>
+<pre><span class="t-kw">let</span> word = <span class="t-num">"kiša"</span>;
+assert_eq!(word.len(), <span class="t-num">5</span>);
+assert_eq!(word.chars().count(), <span class="t-num">4</span>);</pre></div></section>
+<section><h3>Složenost</h3><div><p>Ceo prolaz je O(n). Prva reč se nađe čim se završi, a poslednja, preko <code>next_back</code>, čitanjem samo kraja teksta.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0058_length_of_last_word/index.html">58. Length of Last Word</a>: Koliko slova ima poslednja reč u tekstu?</li><li><a href="../problems/leetcode_0151_reverse_words/index.html">151. Reverse Words in a String</a>: Reči teksta obrnutim redom, sa po jednim razmakom između.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="parse.html">parse</a><a class="tag" href="split.html">split</a><a class="tag" href="str-find.html">str::find</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="trim.html">trim</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":93,"of":117,"prev":{"name":"split_once","href":"split-once.html"},"next":{"name":"step_by","href":"step-by.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0058_length_of_last_word"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

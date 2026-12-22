@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chunks</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">chunks</h1><p>Deli niz na uzastopne komade iste veličine, bez kopiranja i bez računanja indeksa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunks" target="_blank" rel="noopener">slice::chunks ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact" target="_blank" rel="noopener">slice::chunks_exact ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact_mut" target="_blank" rel="noopener">slice::chunks_exact_mut ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.windows" target="_blank" rel="noopener">slice::windows ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>chunks(k)</code> prolazi kroz niz u koracima od po k elemenata i svaki put daje <a href="isecak.html">isečak</a> na sledeći komad. Komadi se ne preklapaju, a ako dužina nije deljiva sa k, poslednji je kraći.</p>
+<div class="strip"><div class="step"><span>chunks(3)</span><div class="cells"><span class="c active"><b>5</b></span><span class="c active"><b>2</b></span><span class="c active"><b>9</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>1</b></span><span class="c found"><b>8</b></span></div></div></div>
+<pre><span class="t-kw">let</span> v = [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> parts: <span class="t-ty">Vec</span>&lt;&amp;[<span class="t-ty">i32</span>]&gt; = v.chunks(<span class="t-num">3</span>).collect();
+
+assert_eq!(parts, [&amp;[<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">9</span>][..], &amp;[<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>], &amp;[<span class="t-num">8</span>]]);</pre>
+<p>Ništa se ne kopira. Svaki komad je samo pogled na deo istog niza: početak i dužina.</p></div></section>
+<section><h3>Porodica metoda</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Kraći komad na kraju</th><th>Sme da menja elemente</th></tr></thead><tbody><tr><td><code>chunks(k)</code></td><td>daje ga</td><td>ne</td></tr><tr><td><code>chunks_mut(k)</code></td><td>daje ga</td><td>da</td></tr><tr><td><code>chunks_exact(k)</code></td><td>izostavlja ga</td><td>ne</td></tr><tr><td><code>chunks_exact_mut(k)</code></td><td>izostavlja ga</td><td>da</td></tr></tbody></table></div>
+<p>Postoje i <code>rchunks</code> i njegove varijante, koje broje od kraja niza, pa je kraći komad na početku. Tako se u zadatku <a href="../problems/leetcode_0043_multiply_strings/index.html#blokovi">Multiply Strings</a> broj seče na blokove od osam cifara, počevši od jedinica.</p></div></section>
+<section><h3>Kad je poslednji komad nepotpun</h3><div><p>Izbor između običnog i <code>exact</code> oblika je pitanje šta treba uraditi sa viškom. U zadatku <a href="../problems/leetcode_0025_reverse_k_group/index.html#niz">Reverse Nodes in k-Group</a> se obrću samo <b>potpune</b> grupe, a ostatak se ne dira. To je tačno ponašanje metode <code>chunks_exact_mut</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">8</span>];
+<span class="t-kw">for</span> group <span class="t-kw">in</span> v.chunks_exact_mut(<span class="t-num">3</span>) {
+    group.reverse();
+}
+assert_eq!(v, [<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">4</span>, <span class="t-num">8</span>]); <span class="t-com">// 8 je ostalo na mestu</span></pre>
+<p>Da je tu <code>chunks_mut</code>, i poslednji komad bi bio obrnut. Kad je u njemu jedan element, greška se ne vidi, a kad su dva, vidi se:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">for</span> group <span class="t-kw">in</span> v.chunks_mut(<span class="t-num">3</span>) {
+    group.reverse();
+}
+assert_eq!(v, [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">4</span>]); <span class="t-com">// i nepotpuna grupa je obrnuta</span></pre>
+<p>Izostavljeni deo nije izgubljen. Daje ga <code>remainder</code>:</p>
+<pre><span class="t-kw">let</span> v = [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> chunks = v.chunks_exact(<span class="t-num">3</span>);
+assert_eq!(chunks.remainder(), [<span class="t-num">8</span>]);
+assert_eq!(chunks.len(), <span class="t-num">2</span>); <span class="t-com">// broj potpunih komada</span></pre></div></section>
+<section><h3>Zamena suseda</h3><div><p>Sa komadima od dva elementa se susedi zamene bez ijednog indeksa iz spoljnog niza. Tako radi <a href="../problems/leetcode_0024_swap_pairs/index.html#niz">prvo rešenje</a> zadatka Swap Nodes in Pairs:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>, <span class="t-num">'c'</span>, <span class="t-num">'d'</span>, <span class="t-num">'e'</span>];
+<span class="t-kw">for</span> pair <span class="t-kw">in</span> v.chunks_exact_mut(<span class="t-num">2</span>) {
+    pair.swap(<span class="t-num">0</span>, <span class="t-num">1</span>);
+}
+assert_eq!(v, [<span class="t-num">'b'</span>, <span class="t-num">'a'</span>, <span class="t-num">'d'</span>, <span class="t-num">'c'</span>, <span class="t-num">'e'</span>]);</pre>
+<p>Indeksi 0 i 1 ovde sigurno postoje, jer svaki komad ima tačno dva elementa. Sa <code>chunks_mut(2)</code> bi poslednji komad imao samo jedan, pa bi <code>swap(0, 1)</code> prekinuo program.</p></div></section>
+<section><h3>Zašto ne petlja sa indeksima</h3><div><p>Isto bi moglo i ovako:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> i = <span class="t-num">0</span>;
+<span class="t-kw">while</span> i + <span class="t-num">1</span> &lt; v.len() {
+    v.swap(i, i + <span class="t-num">1</span>);
+    i += <span class="t-num">2</span>;
+}
+assert_eq!(v, [<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre>
+<p>Radi, ali uslov petlje mora da se smisli, i tu se lako pogreši za jedan. <code>chunks_exact_mut</code> ga ima u sebi. Uz to kompajler zna dužinu svakog komada, pa često izostavi provere granica.</p></div></section>
+<section><h3>Više promenljivih komada odjednom</h3><div><p>Dve promenljive reference na isti niz nisu dozvoljene, ali komadi se ne preklapaju, pa ih može postojati više u isto vreme:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> halves = v.chunks_mut(<span class="t-num">2</span>);
+<span class="t-kw">let</span> a = halves.next().unwrap();
+<span class="t-kw">let</span> b = halves.next().unwrap();
+a.swap_with_slice(b); <span class="t-com">// obe polovine se menjaju odjednom</span>
+assert_eq!(v, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);</pre>
+<p>Zato je to i uobičajen način da se posao podeli na više jezgara: svako dobije svoj komad.</p></div></section>
+<section><h3>chunks ili windows</h3><div><p><code>windows(k)</code> takođe daje isečke dužine k, ali se oni <b>preklapaju</b>: svaki sledeći kreće jedno mesto dalje.</p>
+<pre><span class="t-kw">let</span> v = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+assert_eq!(v.chunks(<span class="t-num">2</span>).count(), <span class="t-num">2</span>); <span class="t-com">// 1 2 | 3 4</span>
+assert_eq!(v.windows(<span class="t-num">2</span>).count(), <span class="t-num">3</span>); <span class="t-com">// 1 2 | 2 3 | 3 4</span>
+
+<span class="t-kw">let</span> rising = v.windows(<span class="t-num">2</span>).all(|w| w[<span class="t-num">0</span>] &lt; w[<span class="t-num">1</span>]);
+assert!(rising);</pre>
+<p>Za poređenje suseda treba <code>windows</code>, a za podelu na grupe <code>chunks</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Veličina 0 prekida program.</b> Komad bez elemenata nema smisla, pa metoda to odbija. Ako veličina dolazi spolja, proveri je.</li><li><b>Radi samo nad nizovima.</b> Povezana lista i običan iterator nemaju <code>chunks</code>, jer elementi nisu jedan do drugog u memoriji. Zato se u zadacima 24 i 25 čvorovi prvo prebace u <code>Vec</code>.</li><li><b>Kod teksta radi nad bajtovima.</b> <code>s.as_bytes().chunks(k)</code> može da preseče slovo koje zauzima dva bajta.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0024_swap_pairs/index.html">24. Swap Nodes in Pairs</a>: Zameni mesta svaka dva susedna čvora povezane liste.</li><li><a href="../problems/leetcode_0025_reverse_k_group/index.html">25. Reverse Nodes in k-Group</a>: Obrni svaku grupu od k uzastopnih čvorova povezane liste.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="chunks-exact.html">chunks_exact</a><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="step-by.html">step_by</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":15,"of":117,"prev":{"name":"chunk_by","href":"chunk-by.html"},"next":{"name":"chunks_exact","href":"chunks-exact.html"}}]);</script>
+</body>
+</html>

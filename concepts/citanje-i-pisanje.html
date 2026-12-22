@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read and write pointers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Read and write pointers</h1><p>Dva indeksa kroz isti niz: jedan čita svaki element, a drugi upisuje samo ono što ostaje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Iz niza treba ukloniti neke elemente, ali bez drugog niza. Uklanjanje jednog po jednog pomera ceo ostatak svaki put, pa vreme raste sa kvadratom dužine.</p>
+<p>Ova tehnika to rešava u jednom prolazu. Jedan indeks, <code>read</code>, ide redom kroz ceo niz. Drugi, <code>write</code>, pokazuje gde ide sledeći element koji ostaje. Svaki se premesti najviše jednom, i to pravo na konačno mesto.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Uklanja se broj 3 iz niza <code>[3, 7, 3, 3, 5]</code>:</p>
+<div class="strip"><div class="step"><span>početak           </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>7 ide na mesto 0  </span><div class="cells"><span class="c found"><b>7</b></span><span class="c active"><b>7</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>5 ide na mesto 1  </span><div class="cells"><span class="c "><b>7</b></span><span class="c found"><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>važi prvih k = 2  </span><div class="cells"><span class="c found"><b>7</b></span><span class="c found"><b>5</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>5</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> remove_all(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], val: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> write = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> read <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+        <span class="t-kw">if</span> nums[read] != val {
+            nums[write] = nums[read];
+            write += <span class="t-num">1</span>;
+        }
+    }
+    write
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> k = remove_all(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">3</span>);
+
+assert_eq!(k, <span class="t-num">2</span>);
+assert_eq!(nums[..k], [<span class="t-num">7</span>, <span class="t-num">5</span>]);</pre>
+<p>Niz se ne skraćuje. Funkcija vraća dužinu dela koji važi, a iza njega ostaje stari sadržaj.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>U svakom trenutku niz ima tri dela:</p>
+<div class="scroll"><table><thead><tr><th>Deo</th><th>Šta je u njemu</th></tr></thead><tbody><tr><td><code>0..write</code></td><td>gotov rezultat, po redu</td></tr><tr><td><code>write..read</code></td><td>sadržaj koji više nikome ne treba</td></tr><tr><td><code>read..</code></td><td>elementi koji još nisu pročitani</td></tr></tbody></table></div>
+<p><code>read</code> se uveća u svakom krugu, a <code>write</code> samo ponekad. Zato <code>write</code> nikad ne prestigne <code>read</code>, i upis nikad ne dira nešto nepročitano. To je cela bezbednost postupka.</p>
+<p>Redosled ostaje isti: elementi se upisuju onim redom kojim se čitaju.</p></div></section>
+<section><h3>Isti kod, drugi uslov</h3><div><p>Petlja se ne menja, samo pitanje „da li ovaj ostaje“:</p>
+<div class="scroll"><table><thead><tr><th>Zadatak</th><th>Uslov</th></tr></thead><tbody><tr><td><a href="../problems/leetcode_0026_remove_duplicates/index.html#citanje_i_pisanje">26. Remove Duplicates</a></td><td>različit je od prethodnog</td></tr><tr><td><a href="../problems/leetcode_0027_remove_element/index.html#citanje_i_pisanje">27. Remove Element</a></td><td>različit je od zadatog broja</td></tr><tr><td>nule na kraj</td><td>različit je od nule, pa se ostatak popuni nulama</td></tr><tr><td><a href="../problems/leetcode_0080_remove_duplicates_2/index.html#dva_unazad">80. Remove Duplicates II</a></td><td>različit je od broja dva mesta ranije</td></tr><tr><td>najviše k istih</td><td>različit je od <code>nums[write - k]</code></td></tr></tbody></table></div>
+<p>Poslednji red je koristan obrazac. Upoređuje se sa <b>već upisanim</b> delom, a ne sa onim što se čita:</p>
+<pre><span class="t-com">/// U sortiranom nizu ostavlja najviše dva primerka svake vrednosti.</span>
+<span class="t-kw">fn</span> at_most_two(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> write = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> read <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+        <span class="t-kw">if</span> write &lt; <span class="t-num">2</span> || nums[read] != nums[write - <span class="t-num">2</span>] {
+            nums[write] = nums[read];
+            write += <span class="t-num">1</span>;
+        }
+    }
+    write
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> k = at_most_two(&amp;<span class="t-kw">mut</span> nums);
+assert_eq!(nums[..k], [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Upis bez pitanja</h3><div><p>Uslov u petlji ima skrivenu cenu. Procesor pogađa njegov ishod unapred, a kad pogreši, odbaci započet posao. Ako elementi odlaze nasumično, to se dešava često.</p>
+<p>Pošto mesto <code>write</code> sme da se prebriše u svakom slučaju, upis može da bude bezuslovan. Od uslova tada zavisi samo da li se mesto potvrđuje:</p>
+<pre><span class="t-kw">fn</span> remove_all(nums: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], val: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> write = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> read <span class="t-kw">in</span> <span class="t-num">0</span>..nums.len() {
+        <span class="t-kw">let</span> value = nums[read];
+        nums[write] = value;
+        write += <span class="t-ty">usize</span>::from(value != val); <span class="t-com">// true je 1, false je 0</span>
+    }
+    write
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> k = remove_all(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">3</span>);
+assert_eq!(nums[..k], [<span class="t-num">7</span>, <span class="t-num">5</span>]);</pre>
+<p>Ako broj ne ostaje, <code>write</code> stoji, pa sledeći upis ide preko njega. Oba zadatka iz tabele koriste ovaj oblik, jer mu vreme ne zavisi od rasporeda elemenata. Za velike elemente, čiji je upis skup, ili kad je ishod skoro uvek isti, <code>if</code> ume da bude bolji.</p>
+<p>Treba paziti na redosled. Kad se poredi sa prethodnim elementom, on se mora zapamtiti u promenljivoj <b>pre</b> upisa, jer ga upis može prebrisati.</p></div></section>
+<section><h3>Elementi koji se ne kopiraju</h3><div><p><code>nums[write] = nums[read]</code> radi za brojeve, jer se oni kopiraju. Za <code>String</code> se ne prevodi: vrednost ne može da se iznese iz niza i ostavi rupa.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-ty">String</span>::from(<span class="t-num">"a"</span>), <span class="t-ty">String</span>::from(<span class="t-num">"b"</span>)];
+words[<span class="t-num">0</span>] = words[<span class="t-num">1</span>];</pre>
+<p>Umesto upisa se tada radi zamena. Ništa se ne kopira, a nepotrebni elementi završe na kraju:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; = [<span class="t-num">""</span>, <span class="t-num">"kosa"</span>, <span class="t-num">""</span>, <span class="t-num">"rosa"</span>].map(<span class="t-ty">String</span>::from).to_vec();
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> write = <span class="t-num">0</span>;
+<span class="t-kw">for</span> read <span class="t-kw">in</span> <span class="t-num">0</span>..words.len() {
+    <span class="t-kw">if</span> !words[read].is_empty() {
+        words.swap(write, read);
+        write += <span class="t-num">1</span>;
+    }
+}
+words.truncate(write);
+assert_eq!(words, [<span class="t-num">"kosa"</span>, <span class="t-num">"rosa"</span>]);</pre></div></section>
+<section><h3>U standardnoj biblioteci</h3><div><p>Za najčešće uslove petlja ne mora da se piše. <a href="retain.html">retain</a> zadržava elemente koji ispunjavaju uslov, a <a href="dedup.html">dedup</a> uklanja uzastopne jednake. Obe skraćuju <code>Vec</code> i rade u jednom prolazu.</p>
+<p>Ručna petlja ostaje za slučajeve koje one ne pokrivaju: kad je na raspolaganju samo isečak, kad uslov gleda već upisani deo, ili kad se uz uklanjanje računa još nešto.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad se elementi dodaju.</b> Ako je rezultat duži od ulaza, <code>write</code> bi prestigao <code>read</code>. Tada se ide unazad, od kraja, u niz koji je prethodno produžen.</li><li><b>Kad stari sadržaj i dalje treba.</b> Ovde se on gubi.</li><li><b>Kad je već poznato jedno mesto za uklanjanje.</b> Za to postoje <code>remove</code> i <a href="swap-remove.html">swap_remove</a>.</li></ul></div></section>
+<section><h3>Razlika prema dva pokazivača sa krajeva</h3><div><p>Oba postupka koriste dva indeksa, pa se često zovu isto. Kod <a href="dva-pokazivaca.html">dva pokazivača</a> sa krajeva indeksi idu jedan ka drugom i odbacuju mogućnosti. Ovde idu u istom smeru, i jedan gradi rezultat dok ga drugi hrani.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0026_remove_duplicates/index.html">26. Remove Duplicates from Sorted Array</a>: U sortiranom nizu ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0027_remove_element/index.html">27. Remove Element</a>: Ukloni iz niza svako pojavljivanje datog broja, u istom nizu.</li><li><a href="../problems/leetcode_0071_simplify_path/index.html">71. Simplify Path</a>: Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="copy-within.html">copy_within</a><a class="tag" href="dedup.html">dedup</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="retain.html">retain</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":102,"of":145,"prev":{"name":"Ranking","href":"rangiranje.html"},"next":{"name":"Recursion","href":"rekurzija.html"}}]);</script>
+</body>
+</html>

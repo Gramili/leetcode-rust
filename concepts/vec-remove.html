@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vec::remove</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Vec::remove</h1><p>Vadi element sa zadatog mesta i pomera sve iza njega za jedno ulevo, pa redosled ostaje isti.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.remove" target="_blank" rel="noopener">Vec::remove ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain" target="_blank" rel="noopener">Vec::drain ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>remove(i)</code> izvadi element sa mesta <code>i</code>, vrati ga, i zatvori rupu. Svi iza njega se pomere za jedno mesto ulevo.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rest = vec![<span class="t-num">'1'</span>, <span class="t-num">'2'</span>, <span class="t-num">'3'</span>, <span class="t-num">'4'</span>];
+<span class="t-kw">let</span> taken = rest.remove(<span class="t-num">1</span>);
+
+assert_eq!(taken, <span class="t-num">'2'</span>);
+assert_eq!(rest, [<span class="t-num">'1'</span>, <span class="t-num">'3'</span>, <span class="t-num">'4'</span>]);</pre>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Element se vraća <b>u vlasništvo</b>. Za <code>String</code> ili <code>Vec</code> to znači da se ništa ne kopira, samo se premešta zapis o njemu.</p></div></section>
+<section><h3>Zašto je redosled važan</h3><div><p>Postoji i brža metoda, <a href="swap-remove.html">swap_remove</a>, koja na upražnjeno mesto dovede poslednji element. Ona kvari redosled. Kad je spisak sortiran i mora da ostane takav, <code>remove</code> je pravi izbor.</p>
+<p>Primer je zadatak <a href="../problems/leetcode_0060_permutation_sequence/index.html#blokovi">Permutation Sequence</a>. Iz spiska neupotrebljenih cifara se stalno uzima „i-ta po veličini“. To je cifra na mestu i samo dok je spisak sortiran:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rest = vec![<span class="t-num">'1'</span>, <span class="t-num">'2'</span>, <span class="t-num">'3'</span>, <span class="t-num">'4'</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> order = <span class="t-ty">String</span>::new();
+<span class="t-kw">for</span> at <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>] {
+    order.push(rest.remove(at));
+}
+
+assert_eq!(order, <span class="t-num">"2431"</span>);
+assert!(rest.is_empty());</pre>
+<p>Sa <code>swap_remove</code> bi posle prvog koraka spisak bio 1, 4, 3, i sledeće mesto 2 bi dalo trojku umesto četvorke.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Pomera se sve iza mesta <code>i</code>, pa je cena O(n − i). Vađenje poslednjeg je skoro besplatno, a prvog najskuplje.</p>
+<p>Pomeranje je samo prepisivanje memorije u komadu, pa za nekoliko desetina elemenata traje nanosekunde. Problem nastaje tek u petlji nad dugim nizom:</p>
+<pre><span class="t-com">// Sporo: svako vađenje sa početka pomera sve ostale, ukupno O(n²).</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> queue = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> !queue.is_empty() {
+    seen.push(queue.remove(<span class="t-num">0</span>));
+}
+assert_eq!(seen, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<p>Šta uzeti umesto toga:</p>
+<div class="scroll"><table><thead><tr><th>Potrebno je</th><th>Bolje od <code>remove</code> u petlji</th></tr></thead><tbody><tr><td>uzimanje sa početka</td><td><a href="vecdeque.html">VecDeque</a> i <code>pop_front</code>, ili obična petlja <code>for</code></td></tr><tr><td>izbacivanje svih koji ispunjavaju uslov</td><td><a href="retain.html">retain</a></td></tr><tr><td>izbacivanje celog dela</td><td><code>drain(od..do)</code></td></tr><tr><td>izbacivanje kad redosled nije bitan</td><td><a href="swap-remove.html">swap_remove</a></td></tr><tr><td>uzimanje sa kraja</td><td><code>pop</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">10</span>, <span class="t-num">11</span>, <span class="t-num">12</span>, <span class="t-num">13</span>, <span class="t-num">14</span>];
+<span class="t-kw">let</span> middle: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.drain(<span class="t-num">1</span>..<span class="t-num">3</span>).collect();
+
+assert_eq!(middle, [<span class="t-num">11</span>, <span class="t-num">12</span>]);
+assert_eq!(nums, [<span class="t-num">10</span>, <span class="t-num">13</span>, <span class="t-num">14</span>]);</pre>
+<p><code>drain</code> sve preostale pomeri <b>jednom</b>, ma koliko elemenata izbacio.</p></div></section>
+<section><h3>Kad su elementi veliki</h3><div><p>Kod <code>Vec&lt;Vec&lt;i32&gt;&gt;</code> se ne pomeraju brojevi, nego zapisi o redovima: gde je red, koliko je dug i koliko ima mesta. Zato u zadatku <a href="../problems/leetcode_0054_spiral_matrix/index.html#skini_okreni">Spiral Matrix</a> skidanje gornjeg reda sa <code>remove(0)</code> košta malo, ma koliko kolona bilo:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]];
+<span class="t-kw">let</span> top = grid.remove(<span class="t-num">0</span>);
+
+assert_eq!(top, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(grid, [[<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]]);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Mesto mora da postoji.</b> Inače program staje. Ne vraća se <code>Option</code>, za razliku od <code>pop</code>:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">1</span>, <span class="t-num">2</span>];
+nums.remove(<span class="t-num">2</span>); <span class="t-com">// dužina je 2, poslednje mesto je 1</span></pre>
+<ul><li><b>Preskočen element.</b> U petlji sa indeksom, posle <code>remove(i)</code> na mestu <code>i</code> stoji sledeći element. Ako se <code>i</code> ipak uveća, taj se nikad ne pogleda. Isto važi i za <code>swap_remove</code>.</li><li><b>Mesto, a ne vrednost.</b> <code>nums.remove(3)</code> vadi element <b>na mestu</b> 3, a ne broj 3. Kad se zna samo vrednost, prvo ide <code>position</code>:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">8</span>];
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(at) = nums.iter().position(|&amp;x| x == <span class="t-num">3</span>) {
+    nums.remove(at);
+}
+assert_eq!(nums, [<span class="t-num">5</span>, <span class="t-num">8</span>]);</pre>
+<ul><li><b>HashMap::remove je nešto drugo.</b> Tamo se zadaje ključ, i vraća se <code>Option</code>.</li></ul></div></section>
+<section><h3>Suprotan smer</h3><div><p><a href="vec-insert.html">Vec::insert</a> ubacuje element i pomera ostale udesno. <code>insert(i, x)</code> pa <code>remove(i)</code> vraća niz na staro.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0054_spiral_matrix/index.html">54. Spiral Matrix</a>: Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="retain.html">retain</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="vecdeque.html">VecDeque</a><a class="tag" href="drain.html">Vec::drain</a><a class="tag" href="vec-insert.html">Vec::insert</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":111,"of":117,"prev":{"name":"Vec::insert","href":"vec-insert.html"},"next":{"name":"Weak","href":"weak.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "prime": [
+    {"n": 10, "linear_search": 969.6, "hash_map": 1926.1, "floyd": 870.4, "number_theory": 468.2},
+    {"n": 30, "linear_search": 3189.4, "hash_map": 4673.7, "floyd": 1983.3, "number_theory": 915.6},
+    {"n": 100, "linear_search": 7584.9, "hash_map": 7744.8, "floyd": 3411.3, "number_theory": 1491.5},
+    {"n": 300, "linear_search": 39209.3, "hash_map": 17911.7, "floyd": 8359.9, "number_theory": 3381.1},
+    {"n": 1000, "linear_search": 303681.2, "hash_map": 59697.8, "floyd": 24068.3, "number_theory": 9384.1},
+    {"n": 3000, "linear_search": 2637392.2, "hash_map": 159348.2, "floyd": 69624.0, "number_theory": 25766.7},
+    {"n": 9000, "linear_search": 22219216.0, "hash_map": 624001.2, "floyd": 198944.9, "number_theory": 74454.6}
+  ],
+  "random": [
+    {"n": 10, "linear_search": 160.2, "hash_map": 217.2, "floyd": 154.1, "number_theory": 152.6},
+    {"n": 30, "linear_search": 312.1, "hash_map": 590.8, "floyd": 307.5, "number_theory": 231.6},
+    {"n": 100, "linear_search": 666.8, "hash_map": 1160.0, "floyd": 560.3, "number_theory": 364.0},
+    {"n": 300, "linear_search": 2535.3, "hash_map": 2777.9, "floyd": 1301.3, "number_theory": 719.9},
+    {"n": 1000, "linear_search": 17305.9, "hash_map": 7794.4, "floyd": 3606.4, "number_theory": 1722.1},
+    {"n": 3000, "linear_search": 171094.0, "hash_map": 21327.5, "floyd": 9150.6, "number_theory": 3790.2},
+    {"n": 9000, "linear_search": 1033513.2, "hash_map": 53289.5, "floyd": 24126.6, "number_theory": 9115.1}
+  ]
+}

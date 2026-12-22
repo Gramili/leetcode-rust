@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zip</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">zip</h1><p>Spaja dva iteratora u parove i staje čim se kraći potroši.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.zip" target="_blank" rel="noopener">Iterator::zip ↗</a><a href="https://doc.rust-lang.org/std/iter/fn.zip.html" target="_blank" rel="noopener">std::iter::zip ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>a.zip(b)</code> daje parove: prvi element iz <code>a</code> sa prvim iz <code>b</code>, drugi sa drugim, i tako dalje. Ime dolazi od rajsferšlusa, koji spaja zupce sa dve strane.</p>
+<div class="strip"><div class="step"><span>a</span><div class="cells"><span class="c "><b>1</b><small>1.</small></span><span class="c "><b>2</b><small>2.</small></span><span class="c "><b>3</b><small>3.</small></span></div></div><div class="step"><span>b</span><div class="cells"><span class="c "><b>x</b><small>1.</small></span><span class="c "><b>y</b><small>2.</small></span><span class="c "><b>z</b><small>3.</small></span></div></div></div>
+<pre><span class="t-kw">let</span> a = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> b = [<span class="t-num">'x'</span>, <span class="t-num">'y'</span>, <span class="t-num">'z'</span>];
+<span class="t-kw">let</span> pairs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">char</span>)&gt; = a.into_iter().zip(b).collect();
+
+assert_eq!(pairs, [(<span class="t-num">1</span>, <span class="t-num">'x'</span>), (<span class="t-num">2</span>, <span class="t-num">'y'</span>), (<span class="t-num">3</span>, <span class="t-num">'z'</span>)]);</pre>
+<p>Ništa se ne kopira unapred. Par nastaje tek kad ga neko zatraži.</p></div></section>
+<section><h3>Staje kod kraćeg</h3><div><p>Ako dužine nisu iste, višak se prećutno preskače:</p>
+<pre><span class="t-kw">let</span> count = <span class="t-num">"kosa"</span>.chars().zip(<span class="t-num">"kosilica"</span>.chars()).count();
+assert_eq!(count, <span class="t-num">4</span>);</pre>
+<p>Često je baš to potrebno. Kad se traži zajednički početak dve reči, kraća reč sama zaustavlja poređenje, bez ijedne provere dužine:</p>
+<pre><span class="t-kw">fn</span> common_prefix_len(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">usize</span> {
+    a.bytes()
+        .zip(b.bytes())
+        .take_while(|(x, y)| x == y)
+        .count()
+}
+
+assert_eq!(common_prefix_len(<span class="t-num">"kosa"</span>, <span class="t-num">"kosilica"</span>), <span class="t-num">3</span>);
+assert_eq!(common_prefix_len(<span class="t-num">"kos"</span>, <span class="t-num">"kosa"</span>), <span class="t-num">3</span>);
+assert_eq!(common_prefix_len(<span class="t-num">""</span>, <span class="t-num">"kosa"</span>), <span class="t-num">0</span>);</pre>
+<p>Tako rade dva rešenja zadatka <a href="../problems/leetcode_0014_longest_common_prefix/index.html#rec_po_rec">Longest Common Prefix</a>.</p>
+<p>Isto ponašanje može da sakrije grešku. Ako dužine <b>moraju</b> da budu iste, to treba proveriti posebno, na primer sa <code>assert_eq!(a.len(), b.len())</code>.</p></div></section>
+<section><h3>Umesto indeksa</h3><div><p>Petlja <code>for i in 0..a.len()</code> koja čita <code>a[i]</code> i <code>b[i]</code> proverava granice dvaput po koraku, i prekida program ako je <code>b</code> kraći. <code>zip</code> nema ni jedno ni drugo:</p>
+<pre><span class="t-kw">let</span> prices = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">5</span>];
+<span class="t-kw">let</span> counts = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> total: <span class="t-ty">i32</span> = prices.iter().zip(&amp;counts).map(|(p, c)| p * c).sum();
+
+assert_eq!(total, <span class="t-num">70</span>);</pre>
+<p><code>zip</code> prima sve kroz šta može da se prođe petljom <code>for</code>, pa je dovoljno napisati <code>&amp;counts</code>.</p></div></section>
+<section><h3>Element i njegov sused</h3><div><p>Niz može da se spoji i sam sa sobom, pomeren za jedan:</p>
+<pre><span class="t-kw">let</span> n = [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> growth: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = n.iter().zip(&amp;n[<span class="t-num">1</span>..]).map(|(a, b)| b - a).collect();
+
+assert_eq!(growth, [<span class="t-num">2</span>, <span class="t-num">4</span>, -<span class="t-num">5</span>]);</pre>
+<p>Za nizove isto daje i <code>windows(2)</code>. Oblik sa <code>zip</code> radi i kad pomeraj nije jedan.</p></div></section>
+<section><h3>Upis u jedan niz na osnovu drugog</h3><div><p>Jedna strana sme da bude promenljiva:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> sum = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> add = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>];
+<span class="t-kw">for</span> (s, a) <span class="t-kw">in</span> sum.iter_mut().zip(&amp;add) {
+    *s += a;
+}
+assert_eq!(sum, [<span class="t-num">11</span>, <span class="t-num">22</span>, <span class="t-num">33</span>]);</pre></div></section>
+<section><h3>unzip</h3><div><p>Obrnuti posao, od parova do dve zbirke, radi <code>unzip</code>:</p>
+<pre><span class="t-kw">let</span> pairs = [(<span class="t-num">1</span>, <span class="t-num">'a'</span>), (<span class="t-num">2</span>, <span class="t-num">'b'</span>)];
+<span class="t-kw">let</span> (numbers, letters): (<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, <span class="t-ty">Vec</span>&lt;<span class="t-ty">char</span>&gt;) = pairs.into_iter().unzip();
+
+assert_eq!(numbers, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(letters, [<span class="t-num">'a'</span>, <span class="t-num">'b'</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Kraća strana odlučuje.</b> Kod sabiranja brojeva različite dužine se zato višak cifara izgubi, i <code>zip</code> nije dovoljan.</li><li><b>Tri iteratora</b> se spajaju sa dva poziva, a element je tada ugnežđen par: <code>((a, b), c)</code>.</li><li><b>Redni brojevi.</b> <code>(0..).zip(list)</code> radi, ali je za to čitljiviji <a href="enumerate.html">enumerate</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0014_longest_common_prefix/index.html">14. Longest Common Prefix</a>: Nađi najduži početak koji imaju sve reči.</li><li><a href="../problems/leetcode_0026_remove_duplicates/index.html">26. Remove Duplicates from Sorted Array</a>: U sortiranom nizu ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0032_longest_valid_parentheses/index.html">32. Longest Valid Parentheses</a>: Nađi dužinu najdužeg dela teksta sa ispravno zatvorenim zagradama.</li><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0048_rotate_image/index.html">48. Rotate Image</a>: Okreni kvadratnu matricu za 90 stepeni udesno, bez druge matrice.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0084_largest_rectangle/index.html">84. Largest Rectangle in Histogram</a>: Nađi površinu najvećeg pravougaonika koji staje unutar stubova.</li><li><a href="../problems/leetcode_0085_maximal_rectangle/index.html">85. Maximal Rectangle</a>: Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0127_word_ladder/index.html">127. Word Ladder</a>: Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li><li><a href="../problems/leetcode_0134_gas_station/index.html">134. Gas Station</a>: Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?</li><li><a href="../problems/leetcode_0152_max_product_subarray/index.html">152. Maximum Product Subarray</a>: Nađi neprekidan deo niza sa najvećim proizvodom, uz negativne brojeve i nule.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0205_isomorphic_strings/index.html">205. Isomorphic Strings</a>: Proveri da li se jedna reč može dobiti od druge zamenom slova jedan na jedan.</li><li><a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html">209. Minimum Size Subarray Sum</a>: Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0219_contains_duplicate_2/index.html">219. Contains Duplicate II</a>: Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li><li><a href="../problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html">235. Lowest Common Ancestor of a Binary Search Tree</a>: Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.</li><li><a href="../problems/leetcode_0238_product_of_array_except_self/index.html">238. Product of Array Except Self</a>: Za svako mesto niza proizvod svih ostalih brojeva, u O(n) i bez deljenja.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="chain.html">chain</a><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="take-while.html">take_while</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":117,"of":117,"prev":{"name":"wrapping_add","href":"wrapping-add.html"}}]);</script>
+</body>
+</html>

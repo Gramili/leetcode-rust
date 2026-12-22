@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "first_descent": 14.1, "global_max": 19.1, "binary_slope": 24.0},
+    {"n": 30, "first_descent": 14.4, "global_max": 32.9, "binary_slope": 34.6},
+    {"n": 100, "first_descent": 16.1, "global_max": 73.8, "binary_slope": 43.9},
+    {"n": 300, "first_descent": 23.8, "global_max": 185.8, "binary_slope": 64.0},
+    {"n": 1000, "first_descent": 48.9, "global_max": 554.0, "binary_slope": 101.5}
+  ],
+  "mountain": [
+    {"n": 10, "first_descent": 16.4, "global_max": 18.7, "binary_slope": 25.9},
+    {"n": 30, "first_descent": 24.1, "global_max": 30.8, "binary_slope": 34.0},
+    {"n": 100, "first_descent": 48.8, "global_max": 71.9, "binary_slope": 45.7},
+    {"n": 300, "first_descent": 110.9, "global_max": 185.3, "binary_slope": 65.3},
+    {"n": 1000, "first_descent": 330.2, "global_max": 560.8, "binary_slope": 102.1}
+  ],
+  "rising": [
+    {"n": 10, "first_descent": 13.2, "global_max": 13.4, "binary_slope": 10.6},
+    {"n": 30, "first_descent": 29.0, "global_max": 23.8, "binary_slope": 12.3},
+    {"n": 100, "first_descent": 77.8, "global_max": 63.2, "binary_slope": 17.1},
+    {"n": 300, "first_descent": 190.1, "global_max": 176.9, "binary_slope": 26.9},
+    {"n": 1000, "first_descent": 590.3, "global_max": 559.7, "binary_slope": 52.5}
+  ]
+}

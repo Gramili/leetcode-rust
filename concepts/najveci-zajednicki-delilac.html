@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greatest common divisor</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Greatest common divisor</h1><p><b>Najveći zajednički delilac.</b> Najveći broj koji deli oba broja; njime se razlomak, smer ili razmera skraćuju na jedan zapis.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Najveći zajednički delilac (NZD, engleski <i>gcd</i>, <i>greatest common divisor</i>) dva cela broja je najveći broj koji deli oba bez ostatka. nzd(12, 18) = 6, nzd(7, 5) = 1, a nzd(0, 5) = 5, jer nula je deljiva svakim brojem.</p>
+<p>U programima se NZD najčešće koristi za <b>skraćivanje</b>: razlomak 6/4 i 3/2 su isti broj, razmera ekrana 1920×1080 i 16×9 su ista razmera, smer (4, 2) i (2, 1) je isti smer. Kad se oba broja podele njihovim NZD, dobije se najkraći zapis, isti za sve jednakovredne. To je <a href="kanonski-oblik.html">kanonski oblik</a>, i posle njega se poredi običnom jednakošću ili ključem u <a href="hes-tabela.html">heš mapi</a>.</p>
+<div class="strip"><div class="step"><span>smer ka tački</span><div class="cells"><span class="c "><b>4,2</b></span><span class="word">→</span><span class="c found"><b>2,1</b><small>nzd=2</small></span></div></div><div class="step"><span>drugi smer</span><div class="cells"><span class="c "><b>6,3</b></span><span class="word">→</span><span class="c found"><b>2,1</b><small>nzd=3</small></span></div></div><div class="step"><span>suprotan smer</span><div class="cells"><span class="c "><b>-2,-1</b></span><span class="word">→</span><span class="c found"><b>2,1</b><small>znak</small></span></div></div></div></div></section>
+<section><h3>Euklidov algoritam</h3><div><p>Zajednički delilac brojeva a i b deli i njihovu razliku, pa i ostatak a mod b. Zato je nzd(a, b) = nzd(b, a mod b), a kad drugi broj postane nula, prvi je odgovor:</p>
+<pre><span class="t-kw">fn</span> gcd(a: <span class="t-ty">u32</span>, b: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> b == <span class="t-num">0</span> { a } <span class="t-kw">else</span> { gcd(b, a % b) }
+}
+
+assert_eq!(gcd(<span class="t-num">12</span>, <span class="t-num">18</span>), <span class="t-num">6</span>);
+assert_eq!(gcd(<span class="t-num">1920</span>, <span class="t-num">1080</span>), <span class="t-num">120</span>); <span class="t-com">// 1920×1080 je 16:9</span>
+assert_eq!(gcd(<span class="t-num">0</span>, <span class="t-num">5</span>), <span class="t-num">5</span>);
+assert_eq!(gcd(<span class="t-num">17</span>, <span class="t-num">5</span>), <span class="t-num">1</span>);</pre>
+<p>Koraka ima malo: posle dva koraka veći broj je bar dvaput manji, pa je broj koraka O(log min(a, b)). Za brojeve do 2 · 10⁴ najviše oko 20.</p></div></section>
+<section><h3>Binarni postupak (Stein)</h3><div><p>Deljenje je najsporija celobrojna operacija na procesoru. Binarni postupak ga izbegava: zajednički činioci 2 se izdvoje brojanjem nula na kraju (<a href="trailing-zeros-i-count-ones.html">trailing_zeros</a>), a dalje se koristi nzd(a, b) = nzd(a, b − a) za neparne a ≤ b.</p>
+<pre><span class="t-kw">fn</span> gcd(<span class="t-kw">mut</span> a: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> b: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> a == <span class="t-num">0</span> || b == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> a | b;
+    }
+    <span class="t-kw">let</span> shift = (a | b).trailing_zeros(); <span class="t-com">// zajedničke dvojke</span>
+    a &gt;&gt;= a.trailing_zeros();
+    <span class="t-kw">loop</span> {
+        b &gt;&gt;= b.trailing_zeros(); <span class="t-com">// b je sada neparan</span>
+        <span class="t-kw">if</span> a &gt; b {
+            std::mem::swap(&amp;<span class="t-kw">mut</span> a, &amp;<span class="t-kw">mut</span> b);
+        }
+        b -= a; <span class="t-com">// razlika dva neparna je parna</span>
+        <span class="t-kw">if</span> b == <span class="t-num">0</span> {
+            <span class="t-kw">return</span> a &lt;&lt; shift;
+        }
+    }
+}
+
+assert_eq!(gcd(<span class="t-num">12</span>, <span class="t-num">18</span>), <span class="t-num">6</span>);
+assert_eq!(gcd(<span class="t-num">1920</span>, <span class="t-num">1080</span>), <span class="t-num">120</span>);
+assert_eq!(gcd(<span class="t-num">0</span>, <span class="t-num">5</span>), <span class="t-num">5</span>);
+assert_eq!(gcd(<span class="t-num">1</span> &lt;&lt; <span class="t-num">20</span>, <span class="t-num">3</span> &lt;&lt; <span class="t-num">18</span>), <span class="t-num">1</span> &lt;&lt; <span class="t-num">18</span>);</pre>
+<p>Oba postupka su O(log C) koraka; binarni ima jeftiniji korak, ali grananje u svakom koraku procesor teško predviđa. Koji je brži zavisi od procesora; meri se.</p></div></section>
+<section><h3>Skraćivanje sa znakom</h3><div><p>Za ključ nije dovoljno samo deliti: (2, 1) i (−2, −1) su ista prava, a (1, −2) i (−1, 2) isti razlomak. Posle deljenja se dogovori znak, na primer: prvi broj pozitivan, a ako je nula, drugi pozitivan.</p>
+<pre><span class="t-kw">fn</span> gcd(a: <span class="t-ty">i32</span>, b: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">if</span> b == <span class="t-num">0</span> { a.abs() } <span class="t-kw">else</span> { gcd(b, a % b) }
+}
+<span class="t-kw">fn</span> canonical(dx: <span class="t-ty">i32</span>, dy: <span class="t-ty">i32</span>) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> g = gcd(dx, dy);
+    <span class="t-kw">let</span> (x, y) = (dx / g, dy / g);
+    <span class="t-kw">if</span> x &lt; <span class="t-num">0</span> || (x == <span class="t-num">0</span> &amp;&amp; y &lt; <span class="t-num">0</span>) { (-x, -y) } <span class="t-kw">else</span> { (x, y) }
+}
+
+assert_eq!(canonical(<span class="t-num">4</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>));
+assert_eq!(canonical(-<span class="t-num">6</span>, -<span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>));
+assert_eq!(canonical(<span class="t-num">0</span>, -<span class="t-num">7</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>)); <span class="t-com">// uspravna prava</span>
+assert_eq!(canonical(-<span class="t-num">5</span>, <span class="t-num">0</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)); <span class="t-com">// vodoravna</span></pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad se samo poredi par sa parom.</b> Da li su a/b i c/d isti broj, proverava se unakrsnim množenjem, a·d == b·c, bez ikakvog NZD. NZD treba tek kad zapis mora da bude ključ (mapa, skup, grupisanje).</li><li><b>Kad se može urediti.</b> Umesto ključa, parovi se urede poređenjem unakrsnih proizvoda, pa su jednaki susedni. U zadatku <a href="../problems/leetcode_0149_max_points_on_line/index.html#uredjivanje">Max Points on a Line</a> je to brže od NZD i mape.</li><li><b>Za <code>f64</code>.</b> NZD postoji samo za cele brojeve. Razlomak u <code>f64</code> se ne može tačno skratiti.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li>nzd(0, 0) je 0, i deljenje njime prekida program. Kod smera između dve tačke to znači iste tačke; proveri da ih ne može biti.</li><li><code>i32::MIN.abs()</code> se preliva. <code>unsigned_abs</code> daje <code>u32</code> bez prelivanja.</li><li>Proizvodi pri unakrsnom poređenju lako izađu iz <code>i32</code>: za brojeve do 10⁵ treba <code>i64</code>.</li></ul>
+<p>Na delu: <a href="../problems/leetcode_0149_max_points_on_line/index.html#nzd_mapa">Max Points on a Line</a>, gde skraćen smer postaje ključ heš mape.</p>
+<p>U zadatku <a href="../problems/leetcode_0189_rotate_array/index.html#blokovi">Rotate Array</a> se pojavljuje i bez računanja: od dužeg dela se oduzima kraći, baš kao u Euklidovom algoritmu, a broj <a href="../problems/leetcode_0189_rotate_array/index.html#krugovi">krugova</a> kod pomeranja za k je nzd(n, k).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":49,"of":145,"prev":{"name":"Gosper's hack","href":"gosperov-postupak.html"},"next":{"name":"Greedy","href":"pohlepni-izbor.html"}}]);</script>
+</body>
+</html>

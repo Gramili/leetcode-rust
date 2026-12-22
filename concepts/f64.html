@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f64</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">f64</h1><p>Decimalan broj sa oko 16 značajnih cifara. Računa brzo, ali zaokružuje posle svake operacije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.f64.html" target="_blank" rel="noopener">f64 ↗</a><a href="https://doc.rust-lang.org/std/primitive.f64.html#method.powi" target="_blank" rel="noopener">f64::powi ↗</a><a href="https://doc.rust-lang.org/std/primitive.f64.html#method.powf" target="_blank" rel="noopener">f64::powf ↗</a><a href="https://doc.rust-lang.org/std/primitive.f64.html#method.total_cmp" target="_blank" rel="noopener">f64::total_cmp ↗</a></p></div></section>
+<section><h3>Šta je u njemu</h3><div><p><code>f64</code> je broj sa pokretnim zarezom od 64 bita: jedan bit za znak, 11 za veličinu i 53 značajna bita za cifre (prvi se podrazumeva, pa se čuvaju 52). To je oko 16 decimalnih cifara, ma koliko broj bio velik ili mali.</p>
+<p>Posledica je da susedni brojevi nisu jednako udaljeni. Oko jedinice ih je veoma mnogo, a oko 10¹⁶ već nema ni svakog celog:</p>
+<pre><span class="t-kw">let</span> big = <span class="t-num">9_007_199_254_740_992</span>.0_f64; <span class="t-com">// 2 na 53</span>
+assert_eq!(big + <span class="t-num">1</span>.<span class="t-num">0</span>, big); <span class="t-com">// sledeći ceo broj ne postoji</span>
+assert_eq!(big + <span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">9_007_199_254_740_994</span>.<span class="t-num">0</span>);</pre>
+<p>Do te granice su <b>celi brojevi potpuno tačni</b>, i njihovi zbirovi, razlike i proizvodi takođe.</p></div></section>
+<section><h3>Zašto 0.1 + 0.2 nije 0.3</h3><div><p>Broj 0.1 u binarnom zapisu nema kraja, kao što 1/3 nema u decimalnom. Čuva se najbliža vrednost koja staje, i mala razlika postaje vidljiva:</p>
+<pre>assert_ne!(<span class="t-num">0</span>.<span class="t-num">1</span> + <span class="t-num">0</span>.<span class="t-num">2</span>, <span class="t-num">0</span>.<span class="t-num">3</span>);
+assert_eq!(<span class="t-num">0</span>.<span class="t-num">1</span> + <span class="t-num">0</span>.<span class="t-num">2</span>, <span class="t-num">0</span>.<span class="t-num">30000000000000004</span>);
+assert_eq!(<span class="t-num">0</span>.<span class="t-num">25</span> + <span class="t-num">0</span>.<span class="t-num">5</span>, <span class="t-num">0</span>.<span class="t-num">75</span>); <span class="t-com">// ovi jesu tačni: četvrtina i polovina</span></pre>
+<p>Tačni su samo razlomci čiji je imenilac stepen dvojke.</p></div></section>
+<section><h3>Poređenje</h3><div><p>Rezultat računa se zato retko poredi sa <code>==</code>. Uobičajeno je da se dozvoli mala razlika, i to u odnosu na veličinu brojeva:</p>
+<pre><span class="t-kw">fn</span> close(a: <span class="t-ty">f64</span>, b: <span class="t-ty">f64</span>) -&gt; <span class="t-ty">bool</span> {
+    (a - b).abs() &lt;= 1e-<span class="t-num">9</span> * a.abs().max(b.abs())
+}
+
+assert!(close(<span class="t-num">0</span>.<span class="t-num">1</span> + <span class="t-num">0</span>.<span class="t-num">2</span>, <span class="t-num">0</span>.<span class="t-num">3</span>));
+assert!(!close(<span class="t-num">1</span>.<span class="t-num">0</span>, <span class="t-num">1</span>.<span class="t-num">001</span>));</pre>
+<p>Stalna dozvoljena razlika, na primer <code>1e-9</code>, ne valja za sve veličine: za milijarde je prestroga, a za milijarditi deo preblaga.</p></div></section>
+<section><h3>Sortiranje</h3><div><p><code>f64</code> nema potpun redosled, jer postoji vrednost <code>NaN</code>, koja nije ni manja ni veća ni jednaka bilo čemu, pa ni samoj sebi. Zato obično sortiranje ne prolazi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = vec![<span class="t-num">2</span>.<span class="t-num">5</span>, <span class="t-num">1</span>.<span class="t-num">5</span>];
+v.sort();</pre>
+<p>Za redosled koji uvek postoji služi <code>total_cmp</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v = vec![<span class="t-num">2</span>.<span class="t-num">5</span>, -<span class="t-num">1</span>.<span class="t-num">0</span>, <span class="t-num">1</span>.<span class="t-num">5</span>];
+v.sort_by(<span class="t-ty">f64</span>::total_cmp);
+assert_eq!(v, [-<span class="t-num">1</span>.<span class="t-num">0</span>, <span class="t-num">1</span>.<span class="t-num">5</span>, <span class="t-num">2</span>.<span class="t-num">5</span>]);
+
+assert!(<span class="t-ty">f64</span>::<span class="t-ty">NAN</span> != <span class="t-ty">f64</span>::<span class="t-ty">NAN</span>);
+assert!(<span class="t-ty">f64</span>::<span class="t-ty">NAN</span>.is_nan());</pre></div></section>
+<section><h3>Beskonačno umesto greške</h3><div><p>Prekoračenje i deljenje nulom ne prekidaju program, nego daju beskonačno. Sa njim se i dalje računa:</p>
+<pre>assert_eq!(1e300 * 1e300, <span class="t-ty">f64</span>::<span class="t-ty">INFINITY</span>);
+assert_eq!(<span class="t-num">1</span>.<span class="t-num">0</span> / <span class="t-num">0</span>.<span class="t-num">0</span>, <span class="t-ty">f64</span>::<span class="t-ty">INFINITY</span>);
+assert_eq!(<span class="t-num">1</span>.<span class="t-num">0</span> / <span class="t-ty">f64</span>::<span class="t-ty">INFINITY</span>, <span class="t-num">0</span>.<span class="t-num">0</span>);
+assert!((<span class="t-ty">f64</span>::<span class="t-ty">INFINITY</span> * <span class="t-num">0</span>.<span class="t-num">0</span>).is_nan()); <span class="t-com">// ovde smisla više nema</span></pre>
+<p>To je drugačije od celih brojeva, kod kojih deljenje nulom uvek prekida program.</p></div></section>
+<section><h3>Gotove funkcije za stepen</h3><div><div class="scroll"><table><thead><tr><th>Poziv</th><th>Izložilac</th><th>Napomena</th></tr></thead><tbody><tr><td><code>x.powi(n)</code></td><td><code>i32</code></td><td>brz, zaokružuje kroz više množenja</td></tr><tr><td><code>x.powf(y)</code></td><td><code>f64</code></td><td>radi i za razlomke, obično tačniji i sporiji</td></tr><tr><td><code>x.exp()</code></td><td></td><td>e na x</td></tr><tr><td><code>x.ln()</code></td><td></td><td>prirodni logaritam</td></tr><tr><td><code>x.sqrt()</code></td><td></td><td>kvadratni koren, uvek najbliža moguća vrednost</td></tr></tbody></table></div>
+<pre>assert_eq!(<span class="t-num">2</span>.0_f64.powi(<span class="t-num">10</span>), <span class="t-num">1024</span>.<span class="t-num">0</span>);
+assert_eq!(<span class="t-num">2</span>.0_f64.powi(-<span class="t-num">2</span>), <span class="t-num">0</span>.<span class="t-num">25</span>);
+assert_eq!(<span class="t-num">9</span>.0_f64.sqrt(), <span class="t-num">3</span>.<span class="t-num">0</span>);
+assert!((<span class="t-num">2</span>.0_f64.powf(<span class="t-num">0</span>.<span class="t-num">5</span>) - <span class="t-num">2</span>.0_f64.sqrt()).abs() &lt; 1e-<span class="t-num">15</span>);</pre>
+<p>Zadatak <a href="../problems/leetcode_0050_pow/index.html#kvadriranje">Pow(x, n)</a> traži da se <code>powi</code> napiše. Tamo se vidi i da dva ispravna postupka daju rezultate koji se razlikuju na poslednjim ciframa: množenjem je 10³ tačno 1000, a <a href="../problems/leetcode_0050_pow/index.html#logaritam">preko logaritma</a> nije.</p></div></section>
+<section><h3>Pretvaranje</h3><div><pre>assert_eq!(<span class="t-ty">f64</span>::from(7_i32), <span class="t-num">7</span>.<span class="t-num">0</span>);       <span class="t-com">// uvek tačno</span>
+assert_eq!(<span class="t-num">7</span>.9_f64 <span class="t-kw">as</span> <span class="t-ty">i32</span>, <span class="t-num">7</span>);           <span class="t-com">// odbacuje razlomljeni deo</span>
+assert_eq!(-<span class="t-num">7</span>.9_f64 <span class="t-kw">as</span> <span class="t-ty">i32</span>, -<span class="t-num">7</span>);
+assert_eq!(1e20_f64 <span class="t-kw">as</span> <span class="t-ty">i32</span>, <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);   <span class="t-com">// zaustavi se na granici</span>
+assert_eq!(<span class="t-ty">f64</span>::<span class="t-ty">NAN</span> <span class="t-kw">as</span> <span class="t-ty">i32</span>, <span class="t-num">0</span>);
+assert_eq!(<span class="t-num">7</span>.5_f64.round() <span class="t-kw">as</span> <span class="t-ty">i32</span>, <span class="t-num">8</span>);</pre>
+<p><code>f64::from</code> postoji za <code>i32</code>, ali ne i za <code>i64</code>, jer veliki <code>i64</code> ne može tačno da se zapiše. Tada se piše <code>as f64</code>, uz svest o zaokruživanju. Slična pravila su na stranici <a href="i64-from.html">i64::from</a>.</p></div></section>
+<section><h3>Kad ga ne koristiti</h3><div><ul><li><b>Novac.</b> Računaj u najmanjim jedinicama, celim brojem.</li><li><b>Veliki celi brojevi.</b> Iznad 2⁵³ cifre nestaju bez upozorenja.</li><li><b>Ključ heš tabele.</b> <code>f64</code> ne ispunjava <code>Eq</code> ni <code>Hash</code>, upravo zbog <code>NaN</code>.</li><li><b>Deljivost i ostatak.</b> Koristi cele brojeve.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Oduzimanje bliskih brojeva</b> briše tačne cifre i ostavlja pogrešne: razlika dva broja tačna na 16 cifara može da ima samo dve.</li><li><b>Redosled sabiranja je bitan.</b> Mali broj dodat ogromnom nestane, a kad se prvo saberu mali, ostane.</li><li><b>Tip literala.</b> Metoda na golom broju, kao <code>2.0.powi(3)</code>, ne prolazi, jer prevodilac ne zna da li je to <code>f32</code> ili <code>f64</code>. Piši <code>2.0_f64.powi(3)</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0050_pow/index.html">50. Pow(x, n)</a>: Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.</li><li><a href="../problems/leetcode_0065_valid_number/index.html">65. Valid Number</a>: Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="parse.html">parse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":29,"of":117,"prev":{"name":"extend","href":"extend.html"},"next":{"name":"fill","href":"fill.html"}}]);</script>
+</body>
+</html>

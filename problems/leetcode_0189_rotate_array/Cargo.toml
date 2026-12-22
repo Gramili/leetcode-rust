@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0189_rotate_array"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

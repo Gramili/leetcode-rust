@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block-wise addition</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Block-wise addition</h1><p><b>Sabiranje po blokovima.</b> Više cifara se obradi jednom operacijom, tako što ceo blok stane u jedan mašinski broj.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Sabiranje cifru po cifru troši jednu operaciju procesora na račun tipa 1 + 1. Isti taj sabirač može da sabere brojeve od 64 bita, i to za isto vreme. Zato se više susednih cifara spoji u jedan <b>blok</b>, i blokovi se sabiraju kao da su krupne cifre.</p>
+<div class="strip"><div class="step"><span>cifre</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>3</b></span><span class="c active"><b>4</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>6</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>8</b></span><span class="c found"><b>9</b></span><span class="c found"><b>9</b></span><span class="c found"><b>9</b></span><span class="c found"><b>9</b></span></div></div><div class="step"><span>blokovi od četiri</span><div class="cells"><span class="c active"><b>1234</b></span><span class="c compare"><b>5678</b></span><span class="c found"><b>9999</b></span></div></div></div>
+<p>Postupak je ostao isti kao kod <a href="prenos-cifre.html">prenosa cifre</a>: kreće se od najnižeg bloka, a ono što ne stane prenosi se u sledeći. Promenila se samo osnova, sa 10 na 10.000.</p></div></section>
+<section><h3>Tri načina da se napravi blok</h3><div><p><b>Decimalni blok.</b> Osam ili devet decimalnih cifara se pročita kao broj. Osnova je 10⁸, pa se prenos dobija deljenjem:</p>
+<pre><span class="t-com">/// Brojevi su podeljeni u blokove od po osam cifara, najniži je prvi.</span>
+<span class="t-kw">fn</span> add(a: &amp;[<span class="t-ty">u32</span>], b: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">const</span> <span class="t-ty">BASE</span>: <span class="t-ty">u32</span> = <span class="t-num">100_000_000</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> carry = <span class="t-num">0</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..a.len().max(b.len()) {
+        <span class="t-kw">let</span> sum = a.get(i).unwrap_or(&amp;<span class="t-num">0</span>) + b.get(i).unwrap_or(&amp;<span class="t-num">0</span>) + carry;
+        result.push(sum % <span class="t-ty">BASE</span>);
+        carry = sum / <span class="t-ty">BASE</span>;
+    }
+    <span class="t-kw">if</span> carry &gt; <span class="t-num">0</span> {
+        result.push(carry);
+    }
+    result
+}
+
+<span class="t-com">// 199.999.999 + 1 = 200.000.000</span>
+assert_eq!(add(&amp;[<span class="t-num">99_999_999</span>, <span class="t-num">1</span>], &amp;[<span class="t-num">1</span>]), [<span class="t-num">0</span>, <span class="t-num">2</span>]);</pre>
+<p>Iste blokove, samo za množenje, koristi <a href="../problems/leetcode_0043_multiply_strings/index.html#blokovi">Multiply Strings</a>.</p>
+<p><b>Pun mašinski broj.</b> Osnova je 2⁶⁴, i nijedan bit se ne baca. Prenos je prelivanje tipa, i daje ga <a href="overflowing-add.html">overflowing_add</a>. Tako rade biblioteke za velike brojeve.</p>
+<p><b>Cifre ostaju kakve jesu.</b> Znakovi iz teksta se ne prevode, nego se osam bajtova uzme kao jedan <code>u64</code>. Trik je u tome da se prenos natera da pređe iz jednog bajta u drugi. Njega objašnjava ostatak stranice.</p></div></section>
+<section><h3>Prenos kroz bajtove</h3><div><p>U tekstu <code>&quot;0111&quot;</code> svaka cifra zauzima ceo bajt. Kad se saberu dva bajta sa jedinicama, dobije se 2, i tu stane: do susednog bajta se stiže tek kod 256. Zato se na svaki bajt doda još 254:</p>
+<div class="scroll"><table><thead><tr><th>cifre i prenos</th><th>+ 254</th><th>ostaje u bajtu</th><th>poslednji bit</th><th>prenos</th></tr></thead><tbody><tr><td>0</td><td>254</td><td>254</td><td>0</td><td>0</td></tr><tr><td>1</td><td>255</td><td>255</td><td>1</td><td>0</td></tr><tr><td>2</td><td>256</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>257</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>Poslednje dve kolone su tačno pravilo binarnog sabiranja. Prenos pravi sam procesor, u toku jednog sabiranja:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">ONES</span>: <span class="t-ty">u64</span> = 0x0101_0101_0101_0101;
+<span class="t-kw">const</span> <span class="t-ty">FILL</span>: <span class="t-ty">u64</span> = 0xFEFE_FEFE_FEFE_FEFE; <span class="t-com">// 254 u svakom bajtu</span>
+
+<span class="t-com">/// Osam binarnih cifara, po jedna u bajtu. Vraća zbir i prenos iz bloka.</span>
+<span class="t-kw">fn</span> add_block(x: <span class="t-ty">u64</span>, y: <span class="t-ty">u64</span>, carry: <span class="t-ty">bool</span>) -&gt; (<span class="t-ty">u64</span>, <span class="t-ty">bool</span>) {
+    <span class="t-kw">let</span> (sum, over) = (x + <span class="t-ty">u64</span>::from(carry)).overflowing_add(y + <span class="t-ty">FILL</span>);
+    (sum &amp; <span class="t-ty">ONES</span>, over)
+}
+
+<span class="t-kw">let</span> load = |text: &amp;[<span class="t-ty">u8</span>; <span class="t-num">8</span>]| <span class="t-ty">u64</span>::from_be_bytes(*text) &amp; <span class="t-ty">ONES</span>;
+
+<span class="t-kw">let</span> (sum, carry) = add_block(load(b<span class="t-num">"00001011"</span>), load(b<span class="t-num">"00000111"</span>), <span class="t-kw">false</span>);
+assert_eq!(sum, load(b<span class="t-num">"00010010"</span>)); <span class="t-com">// 11 + 7 = 18</span>
+assert!(!carry);
+
+<span class="t-kw">let</span> (sum, carry) = add_block(load(b<span class="t-num">"11111111"</span>), load(b<span class="t-num">"00000001"</span>), <span class="t-kw">false</span>);
+assert_eq!(sum, <span class="t-num">0</span>); <span class="t-com">// 255 + 1 = 256, sve cifre su nule</span>
+assert!(carry); <span class="t-com">// a jedinica ide u sledeći blok</span></pre>
+<p>Na delu, sa ostatkom manjim od osam cifara i ranim zaustavljanjem: <a href="../problems/leetcode_0067_add_binary/index.html#blokovi">Add Binary</a>.</p></div></section>
+<section><h3>Isto za decimalne cifre</h3><div><p>Granica je tada 10 umesto 2, pa se dodaje 246. Bajt iz kog prenos <b>nije</b> izašao ostaje uvećan za tih 246, i to mora da se skine:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">FILL</span>: <span class="t-ty">u64</span> = 0xF6F6_F6F6_F6F6_F6F6; <span class="t-com">// 246 u svakom bajtu</span>
+
+<span class="t-com">/// Osam decimalnih cifara, po jedna u bajtu, bez prenosa iz najvišeg.</span>
+<span class="t-kw">fn</span> add_digits(x: <span class="t-ty">u64</span>, y: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> sum = x + y + <span class="t-ty">FILL</span>;
+    <span class="t-com">// Bajt bez prenosa je 246 ili više, pa mu je najviši bit jedinica.</span>
+    <span class="t-kw">let</span> kept = (sum &gt;&gt; <span class="t-num">7</span>) &amp; 0x0101_0101_0101_0101;
+    sum - kept * <span class="t-num">246</span>
+}
+
+<span class="t-kw">let</span> digits = <span class="t-ty">u64</span>::from_be_bytes;
+assert_eq!(
+    add_digits(digits([<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>, <span class="t-num">5</span>]), digits([<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">7</span>])),
+    digits([<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]) <span class="t-com">// 1995 + 7 = 2002</span>
+);</pre></div></section>
+<section><h3>Zašto je brže</h3><div><ul><li>Krugova petlje je osam puta manje.</li><li>Prenos nije grananje, nego deo sabiranja. Kod nasumičnih cifara procesor ne može da pogodi hoće li ga biti, a ovde nema ni šta da pogađa.</li></ul>
+<p>Klasa složenosti se ne menja. Blok ima stalnu veličinu, pa je O(n) / 8 i dalje O(n). Menja se konstanta.</p></div></section>
+<section><h3>Srodne tehnike</h3><div><p>Kad se u jednom registru nalazi više malih vrednosti i obrađuju se zajedno, to se zove <b>SWAR</b> (na engleskom: <i>SIMD within a register</i>). Procesori imaju i posebne naredbe, SIMD, sa registrima od 16, 32 ili 64 bajta. Njih kompajler često sam upotrebi kad petlja nema prenos među elementima. Baš zbog prenosa ovde to ne može, pa se trik piše ručno.</p>
+<p>Sličnu zamisao, više odgovora u jednom broju, koriste <a href="shift-and.html">Shift-And</a> i <a href="bitmaska.html">bitmaska</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Ostatak.</b> Dužina retko bude deljiva sa veličinom bloka. Cifre koje pretiču se rade posebno, ili se blok dopuni nulama.</li><li><b>Blokovi se seku od kraja.</b> Sabiranje kreće od jedinica, pa nepotpun blok mora da bude na početku broja. Zato se koristi <code>rchunks</code>, a ne <code>chunks</code>. Vidi <a href="chunks.html">chunks</a>.</li><li><b>Redosled bajtova.</b> Poslednja cifra mora da bude u najnižem bajtu. Za to služi <a href="from-be-bytes-i-to-be-bytes.html">from_be_bytes</a>.</li><li><b>Prelivanje usput.</b> Pre svakog sabiranja proveri koliko najviše može da bude u bloku. U primeru iznad samo jedno sabiranje sme da se prelije, i baš ono to javlja.</li><li><b>Kratki brojevi.</b> Za nekoliko cifara je priprema skuplja od uštede. Običan postupak je tada jednako dobar, a mnogo čitljiviji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="prenos-cifre.html">Carry propagation</a><a class="tag" href="chunks.html">chunks</a><a class="tag" href="from-be-bytes-i-to-be-bytes.html">from_be_bytes and to_be_bytes</a><a class="tag" href="mnozenje-na-papiru.html">Long multiplication</a><a class="tag" href="majersov-postupak.html">Myers' bit-parallel algorithm</a><a class="tag" href="overflowing-add.html">overflowing_add</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":13,"of":145,"prev":{"name":"Bit packing","href":"pakovanje-u-bite.html"},"next":{"name":"Bottom-up tree recursion","href":"od-dece-ka-roditelju.html"}}]);</script>
+</body>
+</html>

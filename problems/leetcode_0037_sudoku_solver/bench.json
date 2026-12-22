@@ -1,0 +1,23 @@
+{
+  "usual": [
+    {"n": 10, "in_order": 968.5, "fewest_first": 897.4, "exact_cover": 14867.1, "propagation": 730.5},
+    {"n": 20, "in_order": 2086.4, "fewest_first": 2052.4, "exact_cover": 20633.6, "propagation": 986.4},
+    {"n": 30, "in_order": 3839.9, "fewest_first": 3770.7, "exact_cover": 27777.0, "propagation": 1326.4},
+    {"n": 40, "in_order": 13341.4, "fewest_first": 5973.2, "exact_cover": 35622.6, "propagation": 1983.4},
+    {"n": 50, "in_order": 379133.2, "fewest_first": 11553.8, "exact_cover": 45036.4, "propagation": 3846.1},
+    {"n": 54, "in_order": 2353835.3, "fewest_first": 24974.7, "exact_cover": 51537.6, "propagation": 6742.3}
+  ],
+  "hard": [
+    {"n": 58, "in_order": 7050886.3, "fewest_first": 224432.8, "exact_cover": 479928.9, "propagation": 107949.0},
+    {"n": 60, "in_order": 78270882.4, "fewest_first": 1308965.9, "exact_cover": 1487401.7, "propagation": 420898.5},
+    {"n": 64, "in_order": 4669411667.7, "fewest_first": 880204.8, "exact_cover": 203592.0, "propagation": 66115.1}
+  ],
+  "against": [
+    {"n": 28, "in_order": 6574.7, "fewest_first": 4184.4, "exact_cover": 14706.0, "propagation": 1952.2},
+    {"n": 35, "in_order": 9059.0, "fewest_first": 5626.4, "exact_cover": 16441.1, "propagation": 2634.0},
+    {"n": 42, "in_order": 49691.0, "fewest_first": 32970.4, "exact_cover": 18646.1, "propagation": 3729.8},
+    {"n": 49, "in_order": 1019773.0, "fewest_first": 117267.9, "exact_cover": 20746.2, "propagation": 4546.1},
+    {"n": 55, "in_order": 1021274.5, "fewest_first": 219849.7, "exact_cover": 23161.9, "propagation": 5698.3},
+    {"n": 64, "in_order": 6195846652.0, "fewest_first": 669943.3, "exact_cover": 27127.3, "propagation": 8476.7}
+  ]
+}

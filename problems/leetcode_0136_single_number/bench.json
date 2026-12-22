@@ -1,0 +1,20 @@
+{
+  "shuffled": [
+    {"n": 3, "brute_force": 22.1, "sorting": 24.7, "hash_set": 132.0, "xor": 10.9},
+    {"n": 11, "brute_force": 55.6, "sorting": 118.5, "hash_set": 378.0, "xor": 13.2},
+    {"n": 101, "brute_force": 1590.8, "sorting": 1039.0, "hash_set": 3242.2, "xor": 26.3},
+    {"n": 1001, "brute_force": 145922.6, "sorting": 13426.9, "hash_set": 31997.0, "xor": 161.0},
+    {"n": 3001, "brute_force": 1246140.2, "sorting": 44835.9, "hash_set": 94702.7, "xor": 468.1},
+    {"n": 10001, "brute_force": null, "sorting": 167052.2, "hash_set": 315527.4, "xor": 1648.0},
+    {"n": 30001, "brute_force": null, "sorting": 550374.5, "hash_set": 1020052.0, "xor": 4847.5}
+  ],
+  "adjacent": [
+    {"n": 3, "brute_force": 20.9, "sorting": 21.2, "hash_set": 131.0, "xor": 10.9},
+    {"n": 11, "brute_force": 54.6, "sorting": 87.1, "hash_set": 374.9, "xor": 13.2},
+    {"n": 101, "brute_force": 1589.9, "sorting": 1022.6, "hash_set": 2935.2, "xor": 25.9},
+    {"n": 1001, "brute_force": 141628.8, "sorting": 13349.9, "hash_set": 28760.4, "xor": 159.5},
+    {"n": 3001, "brute_force": 1268216.7, "sorting": 44666.7, "hash_set": 86873.1, "xor": 460.8},
+    {"n": 10001, "brute_force": null, "sorting": 166658.1, "hash_set": 286867.6, "xor": 1584.8},
+    {"n": 30001, "brute_force": null, "sorting": 547144.8, "hash_set": 906460.5, "xor": 5181.5}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {"n": 1, "brute_force": 68.1, "each_cell": 62.0, "along_row": 61.5, "from_previous": 59.4},
+    {"n": 2, "brute_force": 102.2, "each_cell": 99.3, "along_row": 95.1, "from_previous": 95.9},
+    {"n": 5, "brute_force": 281.7, "each_cell": 218.3, "along_row": 217.8, "from_previous": 192.4},
+    {"n": 10, "brute_force": 4327.1, "each_cell": 693.5, "along_row": 611.9, "from_previous": 371.1},
+    {"n": 15, "brute_force": 123303.4, "each_cell": 1449.4, "along_row": 947.7, "from_previous": 386.2},
+    {"n": 20, "brute_force": 3985182.5, "each_cell": 3298.7, "along_row": 1663.5, "from_previous": 534.5},
+    {"n": 25, "brute_force": null, "each_cell": 6530.0, "along_row": 2562.0, "from_previous": 691.4},
+    {"n": 30, "brute_force": null, "each_cell": 11605.5, "along_row": 3767.0, "from_previous": 817.4}
+  ]
+}

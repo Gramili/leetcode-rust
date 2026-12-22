@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>copy_from_slice</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">copy_from_slice</h1><p>Prepisuje ceo isečak preko drugog iste dužine, u jednom potezu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.copy_from_slice" target="_blank" rel="noopener">slice::copy_from_slice ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.clone_from_slice" target="_blank" rel="noopener">slice::clone_from_slice ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.copy_within" target="_blank" rel="noopener">slice::copy_within ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Levo je mesto u koje se upisuje, a u zagradi ono što se prepisuje:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> line = [<span class="t-num">b' '</span>; <span class="t-num">8</span>];
+line[<span class="t-num">2</span>..<span class="t-num">5</span>].copy_from_slice(b<span class="t-num">"abc"</span>);
+assert_eq!(&amp;line, b<span class="t-num">"  abc   "</span>);</pre>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>a</b></span><span class="c found"><b>b</b></span><span class="c found"><b>c</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Ništa se ne pomera i niz ne menja dužinu. Stari sadržaj na tim mestima se prepiše. Po tome se razlikuje od <a href="splice.html">splice</a>, koji može da umetne više ili manje elemenata nego što izbaci.</p></div></section>
+<section><h3>Dužine moraju biti iste</h3><div><p>Ako nisu, program se prekida:</p>
+<pre><span class="t-kw">let</span> result = std::panic::catch_unwind(|| {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">0</span>; <span class="t-num">3</span>];
+    a.copy_from_slice(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>]);
+});
+assert!(result.is_err());</pre>
+<p>Zato se levi isečak obično pravi od dužine desnog:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> line = vec![<span class="t-num">b' '</span>; <span class="t-num">10</span>];
+<span class="t-kw">let</span> word = <span class="t-num">"reka"</span>;
+<span class="t-kw">let</span> at = <span class="t-num">3</span>;
+line[at..at + word.len()].copy_from_slice(word.as_bytes());
+assert_eq!(line, b<span class="t-num">"   reka   "</span>);</pre>
+<p>Prekid je koristan. Pogrešna formula za mesto se tako otkrije odmah, a ne tek u pogrešnom rezultatu.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0068_text_justification/index.html#mesta">Text Justification</a> se red napravi odmah pun razmaka, a zatim se svaka reč prepiše na izračunato mesto. Praznine se ne upisuju, nego ostanu tamo gde reči nisu pale:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> line = vec![<span class="t-num">b' '</span>; <span class="t-num">9</span>];
+<span class="t-kw">for</span> (at, word) <span class="t-kw">in</span> [(<span class="t-num">0</span>, <span class="t-num">"a"</span>), (<span class="t-num">4</span>, <span class="t-num">"red"</span>), (<span class="t-num">8</span>, <span class="t-num">"b"</span>)] {
+    line[at..at + word.len()].copy_from_slice(word.as_bytes());
+}
+assert_eq!(<span class="t-ty">String</span>::from_utf8(line).unwrap(), <span class="t-num">"a   red b"</span>);</pre></div></section>
+<section><h3>Zašto ne petlja</h3><div><pre><span class="t-kw">let</span> source = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> target = [<span class="t-num">0</span>; <span class="t-num">3</span>];
+<span class="t-kw">for</span> (to, from) <span class="t-kw">in</span> target.iter_mut().zip(&amp;source) {
+    *to = *from;
+}
+assert_eq!(target, source);</pre>
+<p>Rezultat je isti, i prevodilac često napravi isti program. Prednost metode je što se namera vidi iz imena, što je provera dužine samo jedna, i što <a href="zip.html">zip</a> kod različitih dužina ćutke stane ranije.</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Metoda</th><th>Kada</th></tr></thead><tbody><tr><td><code>copy_from_slice</code></td><td>elementi se kopiraju prosto, kao brojevi i bajtovi (<code>Copy</code>)</td></tr><tr><td><code>clone_from_slice</code></td><td>elementi imaju samo <code>Clone</code>, kao <code>String</code></td></tr><tr><td><code>copy_within</code></td><td>izvor i cilj su u istom nizu</td></tr><tr><td><code>fill</code></td><td>sva mesta dobijaju istu vrednost</td></tr><tr><td><code>extend_from_slice</code></td><td>dodavanje na kraj vektora</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>];
+a.copy_within(<span class="t-num">0</span>..<span class="t-num">3</span>, <span class="t-num">2</span>); <span class="t-com">// delovi smeju i da se preklapaju</span>
+assert_eq!(a, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+a[..<span class="t-num">2</span>].fill(<span class="t-num">9</span>);
+assert_eq!(a, [<span class="t-num">9</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Isti niz sa obe strane</h3><div><p>Cilj se menja, a izvor čita, pa ne mogu oba da budu iz istog niza:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+a[..<span class="t-num">2</span>].copy_from_slice(&amp;a[<span class="t-num">2</span>..]);</pre>
+<p>Rešenja su <code>copy_within</code>, ili <a href="split-at-mut.html">split_at_mut</a> kad su delovi razdvojeni:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> (left, right) = a.split_at_mut(<span class="t-num">2</span>);
+left.copy_from_slice(right);
+assert_eq!(a, [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tekst se ne menja direktno.</b> <code>String</code> ne daje izmenjive bajtove bez <code>unsafe</code>, jer bi mogao da nastane neispravan tekst. Radi se nad <code>Vec&lt;u8&gt;</code>, pa se na kraju pretvori sa <code>String::from_utf8</code>.</li><li><b>Prazan vektor sa kapacitetom nema mesta za upis.</b> <code>Vec::with_capacity(8)</code> ima dužinu 0. Treba <code>vec![0; 8]</code>.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(n) za n elemenata, bez nove memorije. Za bajtove i brojeve se prepisuje ceo blok odjednom, pa je cena po elementu veoma mala.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0068_text_justification/index.html">68. Text Justification</a>: Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.</li><li><a href="../problems/leetcode_0088_merge_sorted_array/index.html">88. Merge Sorted Array</a>: Spoji dva uređena niza u prvi, koji na kraju ima dovoljno praznih mesta</li><li><a href="../problems/leetcode_0157_read_n_chars_read4/index.html">157. Read N Characters Given Read4</a>: Od komada po 4 znaka sastavi tačno n znakova fajla. Premium zadatak.</li><li><a href="../problems/leetcode_0158_read_n_chars_read4_2/index.html">158. Read N Characters Given read4 II - Call Multiple Times</a>: Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.</li><li><a href="../problems/leetcode_0186_reverse_words_in_a_string_2/index.html">186. Reverse Words in a String II</a>: Obrni redosled reči u nizu znakova, bez drugog niza.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="copy-within.html">copy_within</a><a class="tag" href="extend.html">extend</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="splice.html">splice</a><a class="tag" href="split-at-mut.html">split_at_mut</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":19,"of":117,"prev":{"name":"const","href":"const.html"},"next":{"name":"copy_within","href":"copy-within.html"}}]);</script>
+</body>
+</html>

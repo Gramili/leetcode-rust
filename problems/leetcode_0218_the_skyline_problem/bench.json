@@ -1,0 +1,20 @@
+{
+  "few": [
+    {"n": 10, "brute_force": 1220.1, "ordered_set": 1432.2, "merge_halves": 973.1, "heap_sweep": 772.6},
+    {"n": 100, "brute_force": 33400.7, "ordered_set": 15656.7, "merge_halves": 10815.3, "heap_sweep": 7451.5},
+    {"n": 1000, "brute_force": 2378782.7, "ordered_set": 158040.8, "merge_halves": 118062.7, "heap_sweep": 76076.7},
+    {"n": 10000, "brute_force": null, "ordered_set": 1747250.3, "merge_halves": 1271730.5, "heap_sweep": 771487.0}
+  ],
+  "many": [
+    {"n": 10, "brute_force": 1451.8, "ordered_set": 1423.7, "merge_halves": 1060.6, "heap_sweep": 803.6},
+    {"n": 100, "brute_force": 41457.9, "ordered_set": 17662.5, "merge_halves": 9389.4, "heap_sweep": 7180.6},
+    {"n": 1000, "brute_force": 2767158.1, "ordered_set": 213463.0, "merge_halves": 92937.4, "heap_sweep": 74210.9},
+    {"n": 10000, "brute_force": null, "ordered_set": 2719975.5, "merge_halves": 996963.8, "heap_sweep": 932810.4}
+  ],
+  "pyramid": [
+    {"n": 10, "brute_force": 1202.7, "ordered_set": 1635.1, "merge_halves": 1149.8, "heap_sweep": 1086.5},
+    {"n": 100, "brute_force": 41360.8, "ordered_set": 22049.6, "merge_halves": 16632.6, "heap_sweep": 11049.6},
+    {"n": 1000, "brute_force": 2920703.7, "ordered_set": 258110.3, "merge_halves": 191961.0, "heap_sweep": 128966.1},
+    {"n": 10000, "brute_force": null, "ordered_set": 2991330.5, "merge_halves": 2362860.0, "heap_sweep": 1638489.7}
+  ]
+}

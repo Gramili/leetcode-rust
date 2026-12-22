@@ -1,0 +1,37 @@
+{
+  "malo_k": [
+    {"n": 100, "save_all": 71.1, "algorithm_r": 450.3, "algorithm_l": 1884.7},
+    {"n": 1000, "save_all": 212.7, "algorithm_r": 3013.3, "algorithm_l": 3578.0},
+    {"n": 10000, "save_all": 2982.7, "algorithm_r": 26897.8, "algorithm_l": 5302.5},
+    {"n": 100000, "save_all": 48955.5, "algorithm_r": 265320.6, "algorithm_l": 6999.8},
+    {"n": 1000000, "save_all": 1215502.0, "algorithm_r": 2649422.0, "algorithm_l": 9030.2}
+  ],
+  "desetina": [
+    {"n": 100, "save_all": 70.6, "algorithm_r": 449.1, "algorithm_l": 1879.9},
+    {"n": 1000, "save_all": 510.6, "algorithm_r": 4321.1, "algorithm_l": 17783.7},
+    {"n": 10000, "save_all": 6540.6, "algorithm_r": 42080.9, "algorithm_l": 176029.6},
+    {"n": 100000, "save_all": 98609.4, "algorithm_r": 419295.7, "algorithm_l": 1763729.2},
+    {"n": 1000000, "save_all": 2264370.8, "algorithm_r": 4196977.0, "algorithm_l": 17866134.0}
+  ],
+  "pola": [
+    {"n": 100, "save_all": 210.9, "algorithm_r": 330.1, "algorithm_l": 2875.1},
+    {"n": 1000, "save_all": 1822.2, "algorithm_r": 2982.9, "algorithm_l": 27372.8},
+    {"n": 10000, "save_all": 20164.9, "algorithm_r": 29478.9, "algorithm_l": 271649.7},
+    {"n": 100000, "save_all": 289875.2, "algorithm_r": 304514.9, "algorithm_l": 2742620.8},
+    {"n": 1000000, "save_all": 4569177.5, "algorithm_r": 3282484.8, "algorithm_l": 32223334.0}
+  ],
+  "skup": [
+    {"n": 100, "save_all": 1548.2, "algorithm_r": 13589.5, "algorithm_l": 12162.1},
+    {"n": 1000, "save_all": 1690.1, "algorithm_r": 148071.6, "algorithm_l": 24129.3},
+    {"n": 10000, "save_all": 4617.8, "algorithm_r": 1488594.2, "algorithm_l": 35985.9},
+    {"n": 100000, "save_all": 54753.4, "algorithm_r": 16101052.0, "algorithm_l": 51149.4},
+    {"n": 1000000, "save_all": 1245252.9, "algorithm_r": 158235928.0, "algorithm_l": 67119.7}
+  ],
+  "redovi": [
+    {"n": 100, "save_all": 2665.0, "algorithm_r": 2544.6, "algorithm_l": 4484.3},
+    {"n": 1000, "save_all": 25001.1, "algorithm_r": 23020.9, "algorithm_l": 24104.7},
+    {"n": 10000, "save_all": 264222.9, "algorithm_r": 242704.1, "algorithm_l": 213616.6},
+    {"n": 100000, "save_all": 2615637.8, "algorithm_r": 2406281.5, "algorithm_l": 2017074.9},
+    {"n": 1000000, "save_all": 27525410.0, "algorithm_r": 25851606.0, "algorithm_l": 22444914.0}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 10, "flood": 1426.0, "union_find": 1562.6, "two_rows": 2264.4},
+    {"n": 30, "flood": 9850.7, "union_find": 13377.6, "two_rows": 16748.9},
+    {"n": 100, "flood": 100899.1, "union_find": 139084.9, "two_rows": 179258.3},
+    {"n": 300, "flood": 909545.1, "union_find": 1415986.0, "two_rows": 1570141.3}
+  ],
+  "land": [
+    {"n": 10, "flood": 1317.8, "union_find": 1879.4, "two_rows": 1496.7},
+    {"n": 30, "flood": 7689.2, "union_find": 16456.1, "two_rows": 11092.4},
+    {"n": 100, "flood": 70980.2, "union_find": 176512.4, "two_rows": 115917.5},
+    {"n": 300, "flood": 621012.3, "union_find": 1839075.5, "two_rows": 1027540.1}
+  ],
+  "comb": [
+    {"n": 10, "flood": 848.0, "union_find": 968.2, "two_rows": 1194.6},
+    {"n": 30, "flood": 5225.0, "union_find": 6963.7, "two_rows": 7598.6},
+    {"n": 100, "flood": 44821.1, "union_find": 77285.2, "two_rows": 80674.7},
+    {"n": 300, "flood": 383788.2, "union_find": 844397.9, "two_rows": 704489.4}
+  ],
+  "checker": [
+    {"n": 10, "flood": 827.2, "union_find": 487.3, "two_rows": 905.2},
+    {"n": 30, "flood": 5040.5, "union_find": 3165.1, "two_rows": 5429.1},
+    {"n": 100, "flood": 49069.8, "union_find": 27003.5, "two_rows": 56494.1},
+    {"n": 300, "flood": 429516.1, "union_find": 420676.7, "two_rows": 480608.7}
+  ]
+}

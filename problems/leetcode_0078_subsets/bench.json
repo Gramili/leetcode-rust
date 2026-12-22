@@ -1,0 +1,12 @@
+{
+  "any": [
+    {"n": 1, "backtracking": 74.8, "bitmasks": 49.1, "doubling": 51.0},
+    {"n": 2, "backtracking": 152.1, "bitmasks": 100.9, "doubling": 110.4},
+    {"n": 3, "backtracking": 269.3, "bitmasks": 215.0, "doubling": 228.5},
+    {"n": 4, "backtracking": 526.6, "bitmasks": 436.2, "doubling": 465.0},
+    {"n": 6, "backtracking": 2067.1, "bitmasks": 1837.1, "doubling": 1882.8},
+    {"n": 8, "backtracking": 9603.8, "bitmasks": 8858.7, "doubling": 8810.7},
+    {"n": 10, "backtracking": 39177.4, "bitmasks": 38115.2, "doubling": 36427.7},
+    {"n": 14, "backtracking": 520970.0, "bitmasks": 540615.3, "doubling": 454708.6}
+  ]
+}

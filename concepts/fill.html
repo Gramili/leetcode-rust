@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fill</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">fill</h1><p>Upisuje istu vrednost u ceo isečak, jednim pozivom umesto petlje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.fill" target="_blank" rel="noopener">slice::fill ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.fill_with" target="_blank" rel="noopener">slice::fill_with ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.copy_from_slice" target="_blank" rel="noopener">slice::copy_from_slice ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>fill</code> upisuje zadatu vrednost u svaki element <a href="isecak.html">isečka</a>. Dužina se ne menja:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> digits = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>];
+digits.fill(<span class="t-num">0</span>);
+assert_eq!(digits, [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre>
+<p>Pošto radi nad isečkom, može i nad delom niza:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> digits = vec![<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>];
+digits[<span class="t-num">2</span>..].fill(<span class="t-num">0</span>);
+assert_eq!(digits, [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c compare"><b>9</b></span><span class="c compare"><b>9</b></span></div></div><div class="step"><span>posle fill nad [2..]</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c found"><b>0</b></span><span class="c found"><b>0</b></span></div></div></div></div></section>
+<section><h3>Prazan isečak</h3><div><p>Opseg koji počinje tačno na kraju niza je ispravan i prazan, pa <code>fill</code> tada ne radi ništa. Zato „sve iza i-tog mesta“ ne traži poseban slučaj za poslednje mesto:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> digits = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> i = <span class="t-num">2</span>; <span class="t-com">// poslednje mesto</span>
+digits[i + <span class="t-num">1</span>..].fill(<span class="t-num">0</span>);
+assert_eq!(digits, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);</pre>
+<p>Na ovome počiva rešenje zadatka <a href="../problems/leetcode_0066_plus_one/index.html#nije_devetka">Plus One</a>: cifra i poraste, a devetke iza nje postanu nule.</p></div></section>
+<section><h3>Zašto ne petlja</h3><div><p>Isto bi uradilo i ovo:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> digits = vec![<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">9</span>, <span class="t-num">9</span>];
+<span class="t-kw">for</span> digit <span class="t-kw">in</span> &amp;<span class="t-kw">mut</span> digits[<span class="t-num">2</span>..] {
+    *digit = <span class="t-num">0</span>;
+}
+assert_eq!(digits, [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);</pre>
+<p>Za brojeve kompajler obično od oba oblika napravi isti, brz kod. Prednost je u čitanju: <code>fill</code> kaže <i>šta</i> se dešava, a petlja <i>kako</i>.</p></div></section>
+<section><h3>Kopiranje iz drugog isečka</h3><div><p>Kad se ne upisuje ista vrednost, nego sadržaj drugog isečka, služi <code>copy_from_slice</code>:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> block = [<span class="t-num">b'0'</span>; <span class="t-num">8</span>];
+<span class="t-kw">let</span> digits = b<span class="t-num">"101"</span>;
+block[<span class="t-num">8</span> - digits.len()..].copy_from_slice(digits);
+assert_eq!(&amp;block, b<span class="t-num">"00000101"</span>);</pre>
+<p>Tako se kratak broj dopuni nulama sleva. Dužine moraju da budu <b>jednake</b>, inače se program prekida:</p>
+<pre><span class="t-kw">let</span> result = std::panic::catch_unwind(|| {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> block = [<span class="t-num">0</span>; <span class="t-num">8</span>];
+    block.copy_from_slice(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+});
+assert!(result.is_err());</pre>
+<p>Primer iz zadatka: <a href="../problems/leetcode_0067_add_binary/index.html#blokovi">Add Binary</a>, gde se poslednji deo kraćeg broja dopunjuje do osam cifara.</p></div></section>
+<section><h3>Kad vrednost nije jednostavna</h3><div><p><code>fill</code> traži da tip ima <a href="clone.html">clone</a>. Svaki element dobija svoju kopiju, pa kasnija promena jednog ne utiče na druge:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> rows = vec![vec![<span class="t-num">1</span>], vec![<span class="t-num">2</span>], vec![<span class="t-num">3</span>]];
+rows.fill(vec![]);
+rows[<span class="t-num">0</span>].push(<span class="t-num">7</span>);
+assert_eq!(rows, [vec![<span class="t-num">7</span>], vec![], vec![]]);</pre>
+<p>Ako vrednost treba svaki put izračunati, postoji <code>fill_with</code>, koji za svako mesto poziva funkciju:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-num">0</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ids = [<span class="t-num">0</span>; <span class="t-num">4</span>];
+ids.fill_with(|| {
+    next += <span class="t-num">10</span>;
+    next
+});
+assert_eq!(ids, [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>]);</pre></div></section>
+<section><h3>Nov niz ili stari</h3><div><p><code>vec![0; n]</code> pravi nov niz nula, a <code>fill(0)</code> čisti postojeći. Kad isti pomoćni niz treba u svakom krugu petlje, <code>fill</code> štedi zauzimanje memorije:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![<span class="t-kw">false</span>; <span class="t-num">5</span>];
+<span class="t-kw">for</span> group <span class="t-kw">in</span> [[<span class="t-num">1</span>, <span class="t-num">3</span>], [<span class="t-num">0</span>, <span class="t-num">4</span>]] {
+    seen.fill(<span class="t-kw">false</span>); <span class="t-com">// isti niz, ispočetka</span>
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> group {
+        seen[i] = <span class="t-kw">true</span>;
+    }
+}
+assert_eq!(seen, [<span class="t-kw">true</span>, <span class="t-kw">false</span>, <span class="t-kw">false</span>, <span class="t-kw">false</span>, <span class="t-kw">true</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b><code>fill</code> ne produžava niz.</b> Nad praznim <code>Vec</code> ne radi ništa, i kad ima dovoljno zauzetog mesta. Za produžavanje služi <code>resize</code>:</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> v: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::with_capacity(<span class="t-num">10</span>);
+v.fill(<span class="t-num">5</span>);
+assert!(v.is_empty());
+v.resize(<span class="t-num">3</span>, <span class="t-num">5</span>);
+assert_eq!(v, [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>]);</pre>
+<ul><li><b>Opseg iza kraja</b> prekida program: <code>v[4..]</code> nad nizom od tri elementa nije prazan isečak, nego greška.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Vreme je O(n) po dužini isečka, a dodatne memorije nema.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0066_plus_one/index.html">66. Plus One</a>: Dodaj jedan broju koji je zapisan kao niz cifara.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li><li><a href="../problems/leetcode_0075_sort_colors/index.html">75. Sort Colors</a>: Uredi niz koji sadrži samo 0, 1 i 2, u mestu i bez ugrađenog sortiranja.</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li><li><a href="../problems/leetcode_0204_count_primes/index.html">204. Count Primes</a>: Koliko ima prostih brojeva strogo manjih od n?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="clone.html">clone</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="rotate-left-i-rotate-right.html">rotate_left and rotate_right</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":30,"of":117,"prev":{"name":"f64","href":"f64.html"},"next":{"name":"flat_map","href":"flat-map.html"}}]);</script>
+</body>
+</html>

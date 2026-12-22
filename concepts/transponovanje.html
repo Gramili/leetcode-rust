@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix transpose</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Matrix transpose</h1><p><b>Transponovanje matrice.</b> Redovi postaju kolone. Zajedno sa obrtanjem redosleda daje svako okretanje tabele.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Transponovana matrica ima na mestu (r, c) broj koji je bio na mestu (c, r). Prvi red postaje prva kolona, drugi red druga kolona:</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c active"><b>9</b></span></div></div></div>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>2</b></span><span class="c active"><b>5</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c active"><b>9</b></span></div></div></div>
+<p>Označena je glavna dijagonala. Na njoj su red i kolona isti, pa ti brojevi ostaju gde su. Transponovanje je zapravo ogledanje tabele oko dijagonale.</p></div></section>
+<section><h3>U novu matricu</h3><div><p>Najkraće se piše direktno iz definicije. Radi i za pravougaonu tabelu, kojoj se oblik pri tome promeni:</p>
+<pre><span class="t-kw">fn</span> transposed(grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> cols = grid.first().map_or(<span class="t-num">0</span>, <span class="t-ty">Vec</span>::len);
+    (<span class="t-num">0</span>..cols)
+        .map(|c| grid.iter().map(|row| row[c]).collect())
+        .collect()
+}
+
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]];
+assert_eq!(transposed(&amp;grid), [[<span class="t-num">1</span>, <span class="t-num">4</span>], [<span class="t-num">2</span>, <span class="t-num">5</span>], [<span class="t-num">3</span>, <span class="t-num">6</span>]]);</pre></div></section>
+<section><h3>U mestu</h3><div><p>Kvadratna matrica ne menja oblik, pa druga nije potrebna. Dovoljno je zameniti svaki broj iznad dijagonale sa njegovim parom ispod nje:</p>
+<pre><span class="t-kw">fn</span> transpose(grid: &amp;<span class="t-kw">mut</span> [<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) {
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..grid.len() {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> r + <span class="t-num">1</span>..grid.len() {
+            <span class="t-kw">let</span> kept = grid[r][c];
+            grid[r][c] = grid[c][r];
+            grid[c][r] = kept;
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], vec![<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]];
+transpose(&amp;<span class="t-kw">mut</span> grid);
+assert_eq!(grid, [[<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>], [<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>], [<span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">9</span>]]);</pre>
+<p>Unutrašnja petlja počinje od <code>r + 1</code>, a ne od nule. Zamena (r, c) sa (c, r) sredi oba polja. Kad bi se prošlo kroz celu tabelu, svaki par bi se zamenio dvaput, i tabela bi ostala ista kao na početku.</p>
+<p>Za tipove koji ne mogu da se kopiraju, kao <code>String</code>, zamena ide preko <a href="split-at-mut.html">split_at_mut</a> i <a href="mem-swap.html">mem::swap</a>.</p></div></section>
+<section><h3>U jednom nizu</h3><div><p>Kad je tabela m × n zapisana kao jedan niz, red po red, polje (r, c) je na mestu r · n + c, računato od nule. Kolona je zato svaki n-ti element, počev od c. Tako se tekstualna tabela okreće i bez ijedne pomoćne tabele, u <a href="../problems/leetcode_0194_transpose_file/index.html#niz">Transpose File</a>.</p></div></section>
+<section><h3>Od dva ogledanja do okretanja</h3><div><p>Samo po sebi transponovanje nije okretanje. Ali dva ogledanja zaredom jesu:</p>
+<div class="scroll"><table><thead><tr><th>Okretanje</th><th>Prvi korak</th><th>Drugi korak</th></tr></thead><tbody><tr><td>udesno za 90°</td><td>obrni redosled redova</td><td>transponuj</td></tr><tr><td>udesno za 90°</td><td>transponuj</td><td>obrni svaki red</td></tr><tr><td>ulevo za 90°</td><td>transponuj</td><td>obrni redosled redova</td></tr><tr><td>za 180°</td><td>obrni redosled redova</td><td>obrni svaki red</td></tr></tbody></table></div>
+<pre><span class="t-kw">fn</span> transposed(grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    (<span class="t-num">0</span>..grid.len())
+        .map(|c| grid.iter().map(|row| row[c]).collect())
+        .collect()
+}
+
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>, <span class="t-num">4</span>]];
+
+<span class="t-com">// Udesno: prvo redovi, pa transponovanje.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> flipped = grid.clone();
+flipped.reverse();
+assert_eq!(transposed(&amp;flipped), [[<span class="t-num">3</span>, <span class="t-num">1</span>], [<span class="t-num">4</span>, <span class="t-num">2</span>]]);
+
+<span class="t-com">// Ulevo: isti koraci obrnutim redom.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> left = transposed(&amp;grid);
+left.reverse();
+assert_eq!(left, [[<span class="t-num">2</span>, <span class="t-num">4</span>], [<span class="t-num">1</span>, <span class="t-num">3</span>]]);</pre>
+<p>Lako se proveri na jednom polju. Obrtanje redova šalje (r, c) na (n − 1 − r, c), a transponovanje zameni brojeve. Zajedno je to (c, n − 1 − r), što je pravilo za okretanje udesno.</p>
+<p>Prvi red tabele koristi izabrano rešenje za <a href="../problems/leetcode_0048_rotate_image/index.html#obrni_transponuj">Rotate Image</a>. Kad je svaki red zaseban <code>Vec</code>, obrtanje redosleda redova je skoro besplatno, jer se brojevi ne pomeraju.</p></div></section>
+<section><h3>Čemu još služi</h3><div><ul><li><b>Rad po kolonama.</b> Ako je operacija već napisana za redove, transponuj, primeni je, pa transponuj nazad.</li><li><b>Množenje matrica.</b> Kolone druge matrice se čitaju preko skokova kroz memoriju. Kad se ona prvo transponuje, čita se redom, i to se za velike matrice više nego isplati.</li><li><b>Tekst u stupcima.</b> Spajanje slova na istim mestima više reči je čitanje transponovane tabele.</li></ul></div></section>
+<section><h3>Keš</h3><div><p>Transponovanje u istom koraku ide kroz jedan red i kroz jednu kolonu. Kolona je u memoriji raštrkana: svaki sledeći broj je u drugom redu. Dok cela tabela staje u keš, to se ne vidi. Za hiljade redova je čitanje po koloni višestruko sporije.</p>
+<p>Rešenje je rad u blokovima. Tabela se podeli na male kvadrate, recimo 16 × 16, i svaki se završi pre nego što se pređe na sledeći. Broj zamena je isti, a redovi koji se koriste ostaju u kešu.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Dvostruka zamena</b> kad unutrašnja petlja počinje od nule.</li><li><b>Pravougaona tabela u mestu.</b> Za m × n se oblik menja, pa je najjednostavnije napraviti novu.</li><li><b>Pogrešan smer.</b> Isti koraci obrnutim redom okreću na drugu stranu. Proveri na tabeli 2 × 2 sa četiri različita broja.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(m · n) vremena, jer se svako polje dodirne. U mestu je dodatna memorija O(1), a za novu tabelu O(m · n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0048_rotate_image/index.html">48. Rotate Image</a>: Okreni kvadratnu matricu za 90 stepeni udesno, bez druge matrice.</li><li><a href="../problems/leetcode_0054_spiral_matrix/index.html">54. Spiral Matrix</a>: Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.</li><li><a href="../problems/leetcode_0059_spiral_matrix_2/index.html">59. Spiral Matrix II</a>: Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.</li><li><a href="../problems/leetcode_0194_transpose_file/index.html">194. Transpose File</a>: Okreni tabelu iz tekstualnog fajla. Prvi red izlaza čeka poslednji red ulaza, pa se nešto mora pamtiti ili čitati ponovo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="obilazak-po-spirali.html">Spiral traversal</a><a class="tag" href="split-at-mut.html">split_at_mut</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":76,"of":145,"prev":{"name":"Matrix exponentiation","href":"stepenovanje-matrice.html"},"next":{"name":"Memoization","href":"memoizacija.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 3, "level_by_level": 93.8, "depth_stack": 72.3, "morris": 54.6, "recursive": 31.7},
+    {"n": 10, "level_by_level": 256.7, "depth_stack": 173.7, "morris": 237.0, "recursive": 111.7},
+    {"n": 30, "level_by_level": 733.7, "depth_stack": 531.8, "morris": 836.6, "recursive": 383.5},
+    {"n": 100, "level_by_level": 2211.7, "depth_stack": 1581.0, "morris": 2790.3, "recursive": 1264.4},
+    {"n": 1000, "level_by_level": 18846.3, "depth_stack": 15495.5, "morris": 28196.8, "recursive": 12452.8},
+    {"n": 10000, "level_by_level": 216148.4, "depth_stack": 153505.7, "morris": 274763.3, "recursive": 124098.8}
+  ],
+  "even": [
+    {"n": 3, "level_by_level": 111.2, "depth_stack": 64.4, "morris": 44.5, "recursive": 21.4},
+    {"n": 10, "level_by_level": 214.0, "depth_stack": 135.4, "morris": 201.3, "recursive": 78.4},
+    {"n": 30, "level_by_level": 566.7, "depth_stack": 378.6, "morris": 651.9, "recursive": 213.0},
+    {"n": 100, "level_by_level": 1683.4, "depth_stack": 1267.0, "morris": 2268.4, "recursive": 854.8},
+    {"n": 1000, "level_by_level": 14016.4, "depth_stack": 10131.1, "morris": 22949.7, "recursive": 7960.0},
+    {"n": 10000, "level_by_level": 178780.4, "depth_stack": 115071.2, "morris": 252216.1, "recursive": 91706.5}
+  ],
+  "chain": [
+    {"n": 3, "level_by_level": 74.2, "depth_stack": 73.0, "morris": 57.0, "recursive": 33.4},
+    {"n": 10, "level_by_level": 205.1, "depth_stack": 166.0, "morris": 250.8, "recursive": 103.2},
+    {"n": 30, "level_by_level": 551.0, "depth_stack": 424.7, "morris": 790.9, "recursive": 407.7},
+    {"n": 100, "level_by_level": 1658.3, "depth_stack": 1281.1, "morris": 2575.0, "recursive": 1352.1},
+    {"n": 1000, "level_by_level": 16892.7, "depth_stack": 12784.6, "morris": 25193.1, "recursive": 12802.0},
+    {"n": 10000, "level_by_level": 167115.1, "depth_stack": 120332.3, "morris": 259632.9, "recursive": 137586.0}
+  ]
+}

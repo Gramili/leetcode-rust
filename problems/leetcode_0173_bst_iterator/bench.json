@@ -1,0 +1,30 @@
+{
+  "all": [
+    {"n": 10, "all_first": 348.0, "left_path": 244.7, "morris": 288.4, "from_root": 327.6},
+    {"n": 100, "all_first": 2246.6, "left_path": 2251.5, "morris": 3374.8, "from_root": 6292.6},
+    {"n": 1000, "all_first": 18754.0, "left_path": 21539.7, "morris": 33362.6, "from_root": 78030.6},
+    {"n": 10000, "all_first": 183205.8, "left_path": 209353.7, "morris": 330927.0, "from_root": 922349.5},
+    {"n": 100000, "all_first": 1930971.7, "left_path": 2130708.3, "morris": 3395659.5, "from_root": 10724312.0}
+  ],
+  "first": [
+    {"n": 10, "all_first": 327.7, "left_path": 183.8, "morris": 290.0, "from_root": 194.9},
+    {"n": 100, "all_first": 1978.5, "left_path": 313.6, "morris": 3109.9, "from_root": 360.5},
+    {"n": 1000, "all_first": 15794.5, "left_path": 437.9, "morris": 31356.4, "from_root": 481.1},
+    {"n": 10000, "all_first": 151696.5, "left_path": 989.3, "morris": 317072.0, "from_root": 956.4},
+    {"n": 100000, "all_first": 1619646.5, "left_path": 2688.8, "morris": 3219493.5, "from_root": 2298.8}
+  ],
+  "new": [
+    {"n": 10, "all_first": 306.3, "left_path": 71.3, "morris": 279.3, "from_root": 36.1},
+    {"n": 100, "all_first": 1909.3, "left_path": 144.1, "morris": 3094.3, "from_root": 84.1},
+    {"n": 1000, "all_first": 15734.9, "left_path": 277.1, "morris": 31217.6, "from_root": 180.4},
+    {"n": 10000, "all_first": 150541.4, "left_path": 799.2, "morris": 310728.2, "from_root": 636.3},
+    {"n": 100000, "all_first": 1619209.8, "left_path": 2485.2, "morris": 3230039.0, "from_root": 1844.8}
+  ],
+  "chain": [
+    {"n": 10, "all_first": 288.6, "left_path": 304.0, "morris": 323.0, "from_root": 341.1},
+    {"n": 100, "all_first": 2510.3, "left_path": 1785.4, "morris": 3281.4, "from_root": 17639.8},
+    {"n": 1000, "all_first": 22321.8, "left_path": 13402.8, "morris": 32490.8, "from_root": 1731774.3},
+    {"n": 10000, "all_first": 256917.1, "left_path": 164872.5, "morris": 318817.9, "from_root": 306474693.7},
+    {"n": 100000, "all_first": 2857244.5, "left_path": 1483008.2, "morris": 2982987.0, "from_root": null}
+  ]
+}

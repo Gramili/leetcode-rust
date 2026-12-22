@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>char::from</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">char::from</h1><p>Pretvara bajt u znak. Zajedno sa to_digit i from_digit pokriva put između cifre i njenog zapisa.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.char.html#impl-From%3Cu8%3E-for-char" target="_blank" rel="noopener">char::from ↗</a><a href="https://doc.rust-lang.org/std/primitive.char.html#method.from_digit" target="_blank" rel="noopener">char::from_digit ↗</a><a href="https://doc.rust-lang.org/std/primitive.char.html#method.to_digit" target="_blank" rel="noopener">char::to_digit ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>char::from</code> od bajta pravi znak sa istim kodom:</p>
+<pre>assert_eq!(<span class="t-ty">char</span>::from(<span class="t-num">65</span>), <span class="t-num">'A'</span>);
+assert_eq!(<span class="t-ty">char</span>::from(<span class="t-num">b'7'</span>), <span class="t-num">'7'</span>);</pre>
+<p>Zapis <code>b'7'</code> je bajt, tip <code>u8</code> sa vrednošću 55. Zapis <code>'7'</code> je znak, tip <code>char</code>. Bajt zauzima jedan bajt, a znak uvek četiri, jer <code>char</code> može da bude bilo koje slovo bilo kog pisma.</p>
+<p>Svaki <code>u8</code> odgovara nekom znaku, pa pretvaranje uvek uspe. Zato je dostupno kroz <code>from</code>, bez <code>Option</code>.</p></div></section>
+<section><h3>Cifra i njen znak</h3><div><p>Vrednost 7 i znak <code>'7'</code> nisu isto: kod znaka <code>'7'</code> je 55. Kodovi cifara su uzastopni, pa se između njih ide sabiranjem i oduzimanjem koda nule:</p>
+<pre><span class="t-kw">let</span> digit = 7_u8;
+assert_eq!(<span class="t-ty">char</span>::from(<span class="t-num">b'0'</span> + digit), <span class="t-num">'7'</span>);
+assert_eq!(<span class="t-num">b'7'</span> - <span class="t-num">b'0'</span>, <span class="t-num">7</span>);</pre>
+<p>Isto važi za slova, dok se ne pređe kraj abecede:</p>
+<pre><span class="t-kw">let</span> third = <span class="t-ty">char</span>::from(<span class="t-num">b'a'</span> + <span class="t-num">2</span>);
+assert_eq!(third, <span class="t-num">'c'</span>);</pre>
+<p>Najčešća greška je <code>char::from(digit)</code> bez dodavanja nule. Prevodi se, ali daje znak sa kodom 7, koji se i ne vidi:</p>
+<pre>assert_eq!(<span class="t-ty">char</span>::from(<span class="t-num">7</span>), '\u{<span class="t-num">7</span>}');
+assert_ne!(<span class="t-ty">char</span>::from(<span class="t-num">7</span>), <span class="t-num">'7'</span>);</pre></div></section>
+<section><h3>from_digit i to_digit</h3><div><p>Biblioteka ima i metode koje rade sa samom vrednošću, u bilo kojoj osnovi do 36. Vraćaju <code>Option</code>, jer cifra može da ne postoji:</p>
+<pre>assert_eq!(<span class="t-ty">char</span>::from_digit(<span class="t-num">7</span>, <span class="t-num">10</span>), <span class="t-ty">Some</span>(<span class="t-num">'7'</span>));
+assert_eq!(<span class="t-ty">char</span>::from_digit(<span class="t-num">11</span>, <span class="t-num">16</span>), <span class="t-ty">Some</span>(<span class="t-num">'b'</span>));
+assert_eq!(<span class="t-ty">char</span>::from_digit(<span class="t-num">11</span>, <span class="t-num">10</span>), <span class="t-ty">None</span>);
+
+assert_eq!(<span class="t-num">'7'</span>.to_digit(<span class="t-num">10</span>), <span class="t-ty">Some</span>(<span class="t-num">7</span>));
+assert_eq!(<span class="t-num">'x'</span>.to_digit(<span class="t-num">10</span>), <span class="t-ty">None</span>);</pre>
+<p>Sigurnije su, a <code>b'0' + digit</code> je kraće kad je cifra već proverena. Za vrednost veću od 9 drugi način tiho daje pogrešan znak: posle <code>'9'</code> dolazi <code>':'</code>.</p></div></section>
+<section><h3>Od cifara do teksta</h3><div><p>Iterator znakova se skuplja pravo u <a href="string.html">String</a>. Tako se završavaju rešenja zadatka <a href="../problems/leetcode_0043_multiply_strings/index.html#mesto_i_j">Multiply Strings</a>:</p>
+<pre><span class="t-kw">let</span> digits = [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">0</span>, <span class="t-num">8</span>, <span class="t-num">8</span>];
+<span class="t-kw">let</span> text: <span class="t-ty">String</span> = digits.iter().map(|&amp;d| <span class="t-ty">char</span>::from(<span class="t-num">b'0'</span> + d)).collect();
+assert_eq!(text, <span class="t-num">"56088"</span>);</pre>
+<p>Obrnuti smer, od teksta ka ciframa, ide preko <a href="as-bytes.html">as_bytes</a> ili <code>bytes</code>:</p>
+<pre><span class="t-kw">let</span> digits: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt; = <span class="t-num">"56088"</span>.bytes().map(|c| c - <span class="t-num">b'0'</span>).collect();
+assert_eq!(digits, [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">0</span>, <span class="t-num">8</span>, <span class="t-num">8</span>]);</pre></div></section>
+<section><h3>Sa većim brojevima</h3><div><p>Za <code>u32</code> ne postoji <code>char::from</code>, jer nije svaki broj znak. Postoji <code>char::from_u32</code>, koji vraća <code>Option</code>:</p>
+<pre>assert_eq!(<span class="t-ty">char</span>::from_u32(0x010D), <span class="t-ty">Some</span>(<span class="t-num">'č'</span>));
+assert_eq!(<span class="t-ty">char</span>::from_u32(0xD800), <span class="t-ty">None</span>); <span class="t-com">// ovaj kod nije dodeljen znaku</span></pre>
+<p>U suprotnom smeru uspeva uvek:</p>
+<pre>assert_eq!(<span class="t-ty">u32</span>::from(<span class="t-num">'č'</span>), 0x010D);
+assert_eq!(<span class="t-num">'č'</span> <span class="t-kw">as</span> <span class="t-ty">u32</span>, <span class="t-num">269</span>);</pre></div></section>
+<section><h3>from ili as</h3><div><p><code>b'7' as char</code> radi isto što i <code>char::from(b'7')</code>. Razlika je u tome šta se desi kad se promeni tip: <code>as</code> će ćutke odseći višak bitova, a <code>from</code> će javiti grešku pri prevođenju. Isto pravilo je objašnjeno na stranici <a href="i64-from.html">i64::from</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Bajt nije uvek znak.</b> U tekstu <code>&quot;č&quot;</code> su dva bajta. <code>char::from</code> nad svakim od njih daje dva pogrešna znaka. Za takav tekst koristi <code>chars()</code>.</li><li><b>Kodovi od 128 do 255.</b> <code>char::from(232)</code> je <code>'è'</code>, po tabeli Unicode, a ne ono što taj bajt znači u UTF-8 zapisu.</li></ul>
+<pre>assert_eq!(<span class="t-ty">char</span>::from(<span class="t-num">232</span>), <span class="t-num">'è'</span>);
+assert_eq!(<span class="t-num">"č"</span>.len(), <span class="t-num">2</span>);
+assert_eq!(<span class="t-num">"č"</span>.chars().count(), <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Cena</h3><div><p>Nikakva: bajt se samo proširi na četiri bajta.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="parse.html">parse</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":11,"of":117,"prev":{"name":"chain","href":"chain.html"},"next":{"name":"checked_add_signed","href":"checked-add-signed.html"}}]);</script>
+</body>
+</html>

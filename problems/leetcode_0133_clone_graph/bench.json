@@ -1,0 +1,24 @@
+{
+  "ring": [
+    {"n": 4, "dfs_map": 641.0, "bfs_map": 760.8, "two_passes": 598.6},
+    {"n": 10, "dfs_map": 1580.8, "bfs_map": 1771.4, "two_passes": 1524.9},
+    {"n": 30, "dfs_map": 5098.8, "bfs_map": 5834.0, "two_passes": 3993.4},
+    {"n": 100, "dfs_map": 15332.9, "bfs_map": 17213.6, "two_passes": 11514.7},
+    {"n": 300, "dfs_map": 60340.9, "bfs_map": 63697.9, "two_passes": 32787.3},
+    {"n": 1000, "dfs_map": 189145.9, "bfs_map": 186457.1, "two_passes": 110553.3}
+  ],
+  "sparse": [
+    {"n": 4, "dfs_map": 645.4, "bfs_map": 802.7, "two_passes": 618.5},
+    {"n": 10, "dfs_map": 1955.9, "bfs_map": 2262.1, "two_passes": 1882.9},
+    {"n": 30, "dfs_map": 7467.3, "bfs_map": 7675.5, "two_passes": 4956.2},
+    {"n": 100, "dfs_map": 20902.7, "bfs_map": 23640.1, "two_passes": 15274.0},
+    {"n": 300, "dfs_map": 66795.2, "bfs_map": 72579.3, "two_passes": 44776.5},
+    {"n": 1000, "dfs_map": 255180.9, "bfs_map": 260285.7, "two_passes": 159887.1}
+  ],
+  "dense": [
+    {"n": 4, "dfs_map": 693.2, "bfs_map": 823.0, "two_passes": 660.7},
+    {"n": 10, "dfs_map": 3032.3, "bfs_map": 3333.1, "two_passes": 2071.5},
+    {"n": 30, "dfs_map": 22398.3, "bfs_map": 23627.3, "two_passes": 11158.1},
+    {"n": 100, "dfs_map": 227879.9, "bfs_map": 232649.4, "two_passes": 102466.0}
+  ]
+}

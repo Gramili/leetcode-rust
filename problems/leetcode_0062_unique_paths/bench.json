@@ -1,0 +1,19 @@
+{
+  "low": [
+    {"n": 2, "brute_force": 15.2, "memo": 151.0, "one_row": 27.7, "binomial": 5.7},
+    {"n": 4, "brute_force": 176.2, "memo": 251.4, "one_row": 34.4, "binomial": 13.8},
+    {"n": 8, "brute_force": 3760.1, "memo": 480.2, "one_row": 42.6, "binomial": 29.1},
+    {"n": 12, "brute_force": 27854.4, "memo": 738.2, "one_row": 51.1, "binomial": 29.0},
+    {"n": 17, "brute_force": 172274.8, "memo": 1035.5, "one_row": 61.8, "binomial": 29.1},
+    {"n": 30, "brute_force": 3806967.5, "memo": 1881.1, "one_row": 93.0, "binomial": 29.3},
+    {"n": 50, "brute_force": null, "memo": 3559.2, "one_row": 143.9, "binomial": 29.7},
+    {"n": 100, "brute_force": null, "memo": 7078.9, "one_row": 267.3, "binomial": 34.9}
+  ],
+  "square": [
+    {"n": 2, "brute_force": 4.8, "memo": 74.0, "one_row": 21.7, "binomial": 5.7},
+    {"n": 4, "brute_force": 41.0, "memo": 163.7, "one_row": 29.4, "binomial": 13.8},
+    {"n": 8, "brute_force": 7557.5, "memo": 558.3, "one_row": 45.5, "binomial": 33.8},
+    {"n": 12, "brute_force": 1566219.5, "memo": 1261.7, "one_row": 70.3, "binomial": 63.2},
+    {"n": 17, "brute_force": null, "memo": 2504.5, "one_row": 110.9, "binomial": 116.7}
+  ]
+}

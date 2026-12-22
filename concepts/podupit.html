@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subquery</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Subquery</h1><p><b>Podupit.</b> SELECT u zagradi unutar drugog upita; daje jednu vrednost, spisak ili tabelu, a korelisan se računa za svaki red.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Rezultat upita je tabela, a tabela može da posluži kao ulaz drugom upitu. Podupit je <code>SELECT</code> u zagradi, upotrebljen na mestu gde se očekuje vrednost, spisak ili tabela.</p>
+<p>Njime se pitanje rastavlja na dva. „Ko prima više od proseka?“ ne može u jednom koraku, jer prosek mora da bude poznat pre nego što se redovi uporede. Podupit izračuna prosek, a spoljni upit ga koristi kao da je broj.</p></div></section>
+<section><h3>Gde sme da stoji</h3><div><p>Mesto određuje koliko redova podupit sme da vrati:</p>
+<div class="scroll"><table><thead><tr><th>mesto</th><th>šta se očekuje</th><th>primer</th></tr></thead><tbody><tr><td>umesto jedne vrednosti</td><td>najviše jedan red, jedna kolona</td><td><code>salary &gt; (SELECT AVG(salary) ...)</code></td></tr><tr><td>iza <code>IN</code></td><td>jedna kolona, koliko god redova</td><td><code>id IN (SELECT customerId ...)</code></td></tr><tr><td>iza <code>EXISTS</code></td><td>bilo šta; gleda se samo ima li redova</td><td><code>EXISTS (SELECT 1 ...)</code></td></tr><tr><td>u <code>FROM</code></td><td>cela tabela, sa imenom</td><td><code>FROM (SELECT ...) AS ranked</code></td></tr></tbody></table></div>
+<pre>CREATE TABLE Employee (id INTEGER, salary INTEGER);
+INSERT INTO Employee VALUES (1, 300), (2, 200), (3, 300), (4, 100);
+
+SELECT id FROM Employee
+WHERE salary &gt; (SELECT AVG(salary) FROM Employee);   -- 1, 3</pre></div></section>
+<section><h3>Podupit kao jedna vrednost</h3><div><p>Na mestu jedne vrednosti moguća su tri ishoda, i treba znati sva tri:</p>
+<ul><li><b>jedan red:</b> to je vrednost;</li><li><b>nijedan red:</b> vrednost je <a href="null-u-sql.html">NULL</a>;</li><li><b>više redova:</b> MySQL prekida upit greškom 1242, „Subquery returns more than 1 row“. SQLite uzme prvi i ništa ne kaže.</li></ul>
+<p>Drugi ishod ume da bude koristan. U <a href="../problems/leetcode_0176_second_highest_salary/index.html#preskoci_jednu">zadatku 176</a> se od „nema drugog reda“ pravi traženi <code>NULL</code> baš tako što se upit stavi u zagradu iza spoljnog <code>SELECT</code>. Treći ishod je opasan, jer zavisi od podataka, a ne od upita.</p>
+<p>Agregat bez <code>GROUP BY</code>, na primer <code>(SELECT MAX(...) ...)</code>, uvek vraća tačno jedan red, pa je na tom mestu bezbedan.</p></div></section>
+<section><h3>Nezavisan i korelisan</h3><div><p><b>Nezavisan</b> podupit ne pominje spoljni upit. Može da se pusti i sam, ima jednu vrednost, i baza ga izračuna jednom. Takav je <code>(SELECT MAX(salary) FROM Employee)</code> u sceni <a href="../problems/leetcode_0176_second_highest_salary/index.html#max_ispod_max">MAX ispod MAX</a>.</p>
+<p><b>Korelisan</b> pominje kolonu spoljnog reda. Sam ne može da se pusti, jer bez tog reda nema smisla. Njegova vrednost je drugačija za svaki red:</p>
+<pre>CREATE TABLE Employee (id INTEGER, salary INTEGER);
+INSERT INTO Employee VALUES (1, 300), (2, 200), (3, 300), (4, 100);
+
+SELECT e.id, (SELECT COUNT(DISTINCT d.salary)
+              FROM Employee AS d
+              WHERE d.salary &gt; e.salary) AS above
+FROM Employee AS e
+ORDER BY e.id;                        -- 1 0, 2 1, 3 0, 4 2</pre>
+<p>Čita se kao petlja: za svaki red <code>e</code>, prođi kroz <code>d</code> i prebroj. Ovaj upit, red po red, prikazuje scena <a href="../problems/leetcode_0177_nth_highest_salary/index.html#veca_od_nje">Prebroj veće</a>.</p></div></section>
+<section><h3>Koliko košta</h3><div><p>Nezavisan podupit se računa jednom, pa dodaje samo svoju cenu. Korelisan koji zavisi od <b>odeljenja</b>, a ne od zaposlenog, dovoljno je izračunati jednom po odeljenju; kako to izgleda, i kad baza ipak računa više puta, pokazuje scena <a href="../problems/leetcode_0185_department_top_three_salaries/index.html#prag">Prag po odeljenju</a>.</p>
+<p>Korelisan se, u najgorem slučaju, računa za svaki spoljni red. Bez indeksa to je čitanje cele tabele n puta, O(n · m). Sa indeksom na koloni iz uslova svako računanje je kratka pretraga, i razlika prema spajanju se uglavnom izgubi. Neke baze korelisan podupit same pretvore u spoj, ali na to ne treba računati; pogledaj plan.</p>
+<p>Primer sa brojkama je u <a href="../problems/leetcode_0175_combine_two_tables/index.html#podupit">zadatku 175</a>: dva podupita po osobi su bez indeksa dva čitanja tabele adresa po osobi.</p></div></section>
+<section><h3>Podupit u FROM</h3><div><p>Izvedena tabela služi kad nešto mora da se izračuna pre filtriranja. <code>WHERE</code> se izvršava pre <a href="prozorska-funkcija.html">prozorskih funkcija</a>, pa se mesto prvo izračuna unutra, a filtrira spolja, kao u sceni <a href="../problems/leetcode_0177_nth_highest_salary/index.html#stepenice">Stepenice</a>.</p>
+<p>Isto može da se napiše ispred upita, sa <code>WITH ranked AS (...)</code>. Značenje je isto, a kod više koraka se lakše čita, jer ide odozgo nadole. MySQL to ima od verzije 8.</p></div></section>
+<section><h3>Podupit ili spajanje</h3><div><ul><li>Trebaju ti <b>kolone</b> iz druge tabele: <a href="spajanje-tabela.html">spajanje</a>. Podupit vraća samo jednu, pa bi za svaku bio potreban novi.</li><li>Treba ti <b>jedna vrednost</b> po redu, naročito agregat: podupit. Ne umnožava redove.</li><li>Treba ti <b>samo da li postoji</b>: <code>EXISTS</code>. Sa <code>NOT</code> ispred daje i najveći red u grupi, jer iznad njega nema nikoga: <a href="../problems/leetcode_0184_department_highest_salary/index.html#niko_nema_vise">zadatak 184</a>.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljen prefiks.</b> Ime kolone se prvo traži u unutrašnjem upitu. U <code>WHERE personId = personId</code> obe strane su zato unutrašnja kolona, i uslov je tačan za svaki red u kom je ona poznata.</li><li><b><code>NOT IN</code> i <code>NULL</code>.</b> Ako podupit vrati makar jedan <code>NULL</code>, <code>NOT IN</code> ne propušta nijedan red. <code>NOT EXISTS</code> nema tu osobinu. Lek je <code>WHERE kolona IS NOT NULL</code> u podupitu. Vidi <a href="../problems/leetcode_0183_customers_who_never_order/index.html#ne_u_listi">zadatak 183</a>.</li><li><b>Ime izvedene tabele.</b> MySQL traži <code>AS nesto</code> iza podupita u <code>FROM</code>; SQLite ne.</li><li><b><code>LIMIT</code> unutar <code>IN</code>.</b> MySQL ga ne prima. Na mestu jedne vrednosti ga prima.</li><li><b><code>LIMIT 1</code> kao lek za grešku 1242.</b> Greška nestane, ali se vraća proizvoljan red. Prvo odluči koji je red pravi, pa dodaj i <code>ORDER BY</code>.</li><li><b>Menjanje tabele koja se čita.</b> MySQL ne da da <code>DELETE</code> čita istu tabelu u podupitu, osim kroz izvedenu tabelu. To je tema <a href="../problems/leetcode_0196_delete_duplicate_emails/index.html#izvedena">zadatka 196</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0175_combine_two_tables/index.html">175. Combine Two Tables</a>: Ime i adresa svake osobe iz dve tabele, i kad adrese nema. Običan JOIN takve osobe ćutke izgubi.</li><li><a href="../problems/leetcode_0176_second_highest_salary/index.html">176. Second Highest Salary</a>: Druga najveća različita plata, ili NULL kad je nema. Drugi red nije isto što i druga plata.</li><li><a href="../problems/leetcode_0177_nth_highest_salary/index.html">177. Nth Highest Salary</a>: N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.</li><li><a href="../problems/leetcode_0178_rank_scores/index.html">178. Rank Scores</a>: Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.</li><li><a href="../problems/leetcode_0181_employees_earning_more_than_their_managers/index.html">181. Employees Earning More Than Their Managers</a>: Ko zarađuje više od svog šefa, kad je i šef red iste tabele. Dve uloge, jedna tabela.</li><li><a href="../problems/leetcode_0183_customers_who_never_order/index.html">183. Customers Who Never Order</a>: Kupci bez ijedne narudžbine. Odsustvo se nigde ne zapisuje, pa se do njega dolazi oduzimanjem.</li><li><a href="../problems/leetcode_0184_department_highest_salary/index.html">184. Department Highest Salary</a>: Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.</li><li><a href="../problems/leetcode_0185_department_top_three_salaries/index.html">185. Department Top Three Salaries</a>: Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.</li><li><a href="../problems/leetcode_0196_delete_duplicate_emails/index.html">196. Delete Duplicate Emails</a>: Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="baze-podataka.html">Databases</a><a class="tag" href="group-by-i-agregati.html">GROUP BY and aggregates</a><a class="tag" href="null-u-sql.html">NULL in SQL</a><a class="tag" href="rangiranje.html">Ranking</a><a class="tag" href="relaciona-tabela.html">Relational table</a><a class="tag" href="spajanje-tabela.html">Table join</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":128,"of":145,"prev":{"name":"Structural sharing","href":"zajednicki-delovi.html"},"next":{"name":"Swapping bit groups","href":"zamena-grupa-bitova.html"}}]);</script>
+</body>
+</html>

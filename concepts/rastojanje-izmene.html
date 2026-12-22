@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit distance</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Edit distance</h1><p><b>Rastojanje izmene.</b> Najmanji broj dodavanja, brisanja i zamena slova od jednog teksta do drugog; mera sličnosti dva teksta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta meri</h3><div><p>Koliko se razlikuju dva teksta? Poređenje slova na istim mestima je loša mera. Reči <code>programer</code> i <code>pogramer</code> se razlikuju za jedno ispušteno slovo, a skoro sva mesta iza njega su drugačija.</p>
+<p>Rastojanje izmene zato broji <b>izmene</b>: koliko najmanje puta treba dodati, obrisati ili zameniti jedno slovo da prvi tekst postane drugi. Zove se i Levenštajnovo rastojanje, po Vladimiru Levenštajnu, koji ga je opisao 1965. godine.</p>
+<div class="strip"><div class="step"><span>prva reč</span><div class="cells"><span class="c "><b>p</b></span><span class="c compare"><b>r</b></span><span class="c "><b>o</b></span><span class="c "><b>g</b></span><span class="c "><b>r</b></span><span class="c "><b>a</b></span><span class="c "><b>m</b></span><span class="c "><b>e</b></span><span class="c "><b>r</b></span></div></div><div class="step"><span>druga reč</span><div class="cells"><span class="c "><b>p</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>o</b></span><span class="c "><b>g</b></span><span class="c "><b>r</b></span><span class="c "><b>a</b></span><span class="c "><b>m</b></span><span class="c "><b>e</b></span><span class="c "><b>r</b></span></div></div></div>
+<p>Ovde je dovoljno jedno brisanje, pa je rastojanje 1.</p></div></section>
+<section><h3>Kao prava udaljenost</h3><div><p>Ima sve osobine koje očekujemo od udaljenosti:</p>
+<ul><li>nula je samo kad su tekstovi isti;</li><li>ista je u oba smera, jer se dodavanje unazad čita kao brisanje;</li><li>obilazak preko trećeg teksta nije kraći: od a do c ne treba više izmena nego od a do b pa od b do c.</li></ul>
+<p>Uz to važe i dve granice. Rastojanje nije veće od dužine dužeg teksta, a nije manje od razlike dužina. Druga je korisna u praksi: ako se dužine razlikuju za 10, a zanimaju nas samo tekstovi na rastojanju do 2, tabela se i ne računa.</p></div></section>
+<section><h3>Kako se računa</h3><div><p>Gledaju se poslednja slova dva početka. Postoje tri mogućnosti, i svaka vodi na manji par početaka:</p>
+<div class="scroll"><table><thead><tr><th>Šta se uradi</th><th>Odakle se dolazi</th><th>Cena</th></tr></thead><tbody><tr><td>upare se poslednja slova</td><td>oba početka kraća za jedno</td><td>0 ako su ista, inače 1</td></tr><tr><td>obriše se slovo prve reči</td><td>prvi početak kraći za jedno</td><td>1</td></tr><tr><td>doda se slovo druge reči</td><td>drugi početak kraći za jedno</td><td>1</td></tr></tbody></table></div>
+<p>Svih parova početaka je (m + 1) · (n + 1), pa se rešenja upišu u tabelu. To je <a href="dinamicko-programiranje.html">dinamičko programiranje</a>:</p>
+<pre><span class="t-kw">fn</span> table(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+    <span class="t-kw">let</span> (a, b) = (a.as_bytes(), b.as_bytes());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> t = vec![vec![<span class="t-num">0</span>; b.len() + <span class="t-num">1</span>]; a.len() + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..=a.len() {
+        <span class="t-kw">for</span> j <span class="t-kw">in</span> <span class="t-num">0</span>..=b.len() {
+            t[i][j] = <span class="t-kw">if</span> i == <span class="t-num">0</span> || j == <span class="t-num">0</span> {
+                i + j <span class="t-com">// jedna strana je prazna</span>
+            } <span class="t-kw">else</span> {
+                <span class="t-kw">let</span> pair = t[i - <span class="t-num">1</span>][j - <span class="t-num">1</span>] + <span class="t-ty">usize</span>::from(a[i - <span class="t-num">1</span>] != b[j - <span class="t-num">1</span>]);
+                pair.min(t[i - <span class="t-num">1</span>][j] + <span class="t-num">1</span>).min(t[i][j - <span class="t-num">1</span>] + <span class="t-num">1</span>)
+            };
+        }
+    }
+    t
+}
+
+assert_eq!(table(<span class="t-num">"horse"</span>, <span class="t-num">"ros"</span>)[<span class="t-num">5</span>][<span class="t-num">3</span>], <span class="t-num">3</span>);
+assert_eq!(table(<span class="t-num">"obala"</span>, <span class="t-num">"balon"</span>)[<span class="t-num">5</span>][<span class="t-num">5</span>], <span class="t-num">3</span>);
+assert_eq!(table(<span class="t-num">""</span>, <span class="t-num">"abc"</span>)[<span class="t-num">0</span>][<span class="t-num">3</span>], <span class="t-num">3</span>);</pre>
+<p>Za sam broj je dovoljan <a href="jedan-red-tabele.html">jedan red tabele</a>. Na delu: <a href="../problems/leetcode_0072_edit_distance/index.html#jedan_red">Edit Distance</a>.</p></div></section>
+<section><h3>Koje su to izmene</h3><div><p>Ako treba i spisak izmena, od donjeg desnog ugla se ide unazad, svaki put na suseda iz kog je polje dobijeno. Ovako je potrebna cela tabela (Hiršbergov postupak isti spisak dobija i uz O(n) memorije, ali računa oko dvaput više polja):</p>
+<pre><span class="t-kw">fn</span> edits(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; {
+    <span class="t-kw">let</span> t = table(a, b);
+    <span class="t-kw">let</span> (x, y) = (a.as_bytes(), b.as_bytes());
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (x.len(), y.len());
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> i &gt; <span class="t-num">0</span> || j &gt; <span class="t-num">0</span> {
+        <span class="t-kw">let</span> same = i &gt; <span class="t-num">0</span> &amp;&amp; j &gt; <span class="t-num">0</span> &amp;&amp; x[i - <span class="t-num">1</span>] == y[j - <span class="t-num">1</span>];
+        <span class="t-kw">if</span> same &amp;&amp; t[i][j] == t[i - <span class="t-num">1</span>][j - <span class="t-num">1</span>] {
+            (i, j) = (i - <span class="t-num">1</span>, j - <span class="t-num">1</span>);
+        } <span class="t-kw">else</span> <span class="t-kw">if</span> i &gt; <span class="t-num">0</span> &amp;&amp; j &gt; <span class="t-num">0</span> &amp;&amp; t[i][j] == t[i - <span class="t-num">1</span>][j - <span class="t-num">1</span>] + <span class="t-num">1</span> {
+            (i, j) = (i - <span class="t-num">1</span>, j - <span class="t-num">1</span>);
+            out.push(format!(<span class="t-num">"{} u {}"</span>, x[i] <span class="t-kw">as</span> <span class="t-ty">char</span>, y[j] <span class="t-kw">as</span> <span class="t-ty">char</span>));
+        } <span class="t-kw">else</span> <span class="t-kw">if</span> i &gt; <span class="t-num">0</span> &amp;&amp; t[i][j] == t[i - <span class="t-num">1</span>][j] + <span class="t-num">1</span> {
+            i -= <span class="t-num">1</span>;
+            out.push(format!(<span class="t-num">"obriši {}"</span>, x[i] <span class="t-kw">as</span> <span class="t-ty">char</span>));
+        } <span class="t-kw">else</span> {
+            j -= <span class="t-num">1</span>;
+            out.push(format!(<span class="t-num">"dodaj {}"</span>, y[j] <span class="t-kw">as</span> <span class="t-ty">char</span>));
+        }
+    }
+    out.reverse(); <span class="t-com">// skupljano je od kraja</span>
+    out
+}
+
+assert_eq!(edits(<span class="t-num">"mast"</span>, <span class="t-num">"most"</span>), [<span class="t-num">"a u o"</span>]);
+assert_eq!(edits(<span class="t-num">"programer"</span>, <span class="t-num">"pogramer"</span>), [<span class="t-num">"obriši r"</span>]);</pre>
+<p>Najkraćih spiskova obično ima više. Koji će ispasti, zavisi od redosleda provera.</p></div></section>
+<section><h3>Kad može brže</h3><div><ul><li><b>Tekstovi su slični.</b> Ako je rastojanje d malo, dovoljno je gledati uzak pojas oko dijagonale, ili talase po dijagonalama. Vreme je O(n · d). Na delu: <a href="../problems/leetcode_0072_edit_distance/index.html#dijagonale">talasi po dijagonalama</a>.</li><li><b>Bilo kakvi tekstovi, jednake cene.</b> <a href="majersov-postupak.html">Majersov postupak</a> računa 64 polja tabele odjednom.</li><li><b>Pitanje je samo „da li je rastojanje najviše k“.</b> Tada se staje čim ceo red pređe k.</li></ul></div></section>
+<section><h3>Srodne mere</h3><div><div class="scroll"><table><thead><tr><th>Mera</th><th>Dozvoljene izmene</th></tr></thead><tbody><tr><td>Hemingovo rastojanje</td><td>samo zamena, pa dužine moraju da budu iste</td></tr><tr><td>najduži zajednički podniz</td><td>samo dodavanje i brisanje</td></tr><tr><td>Damerau-Levenštajn</td><td>još i zamena mesta dva susedna slova</td></tr></tbody></table></div>
+<p>Za poslednju je <code>ab</code> od <code>ba</code> na rastojanju 1, a za Levenštajnovu na 2. Kod grešaka u kucanju to ima smisla, jer se susedna slova često zamene.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Bajt nije slovo.</b> Za tekst sa č, š ili ć poredi <code>chars</code>, a ne bajtove. Inače se jedno slovo broji kao dva.</li><li><b>Dužina utiče na značenje.</b> Rastojanje 2 je malo za rečenicu, a ogromno za reč od tri slova. Za poređenje različitih parova se zato često deli sa dužinom dužeg teksta.</li><li><b>Sličan zapis nije slično značenje.</b> Reči <code>most</code> i <code>post</code> su na rastojanju 1.</li><li>Za traženje najbliže reči u velikom rečniku računanje sa svakom rečju je sporo. Pomaže <a href="trie.html">trie</a>, kroz koji se prenosi jedan red tabele.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0161_one_edit_distance/index.html">161. One Edit Distance</a>: Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="majersov-postupak.html">Myers' bit-parallel algorithm</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="dzokeri-u-obrascu.html">Wildcard matching</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":16,"of":50,"prev":{"name":"Dynamic programming","href":"dinamicko-programiranje.html"},"next":{"name":"Factorial","href":"faktorijel.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0124_max_path_sum"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

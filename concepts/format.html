@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>format!</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">format!</h1><p>Pravi tekst po šablonu. Isti šabloni važe i za println! i write!, a umeju da dopune nulama i poravnaju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/macro.format.html" target="_blank" rel="noopener">format! ↗</a><a href="https://doc.rust-lang.org/std/fmt/index.html" target="_blank" rel="noopener">std::fmt, opis šablona ↗</a><a href="https://doc.rust-lang.org/std/macro.write.html" target="_blank" rel="noopener">write! ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>format!</code> popuni šablon vrednostima i vrati nov <a href="string.html">String</a>. Uzvičnik znači da je to makro, pa prevodilac proverava šablon: broj vrednosti i to da li svaka ume da se ispiše.</p>
+<pre><span class="t-kw">let</span> (name, count) = (<span class="t-num">"rok"</span>, <span class="t-num">3</span>);
+assert_eq!(format!(<span class="t-num">"{} {}"</span>, name, count), <span class="t-num">"rok 3"</span>);
+assert_eq!(format!(<span class="t-num">"{name} {count}"</span>), <span class="t-num">"rok 3"</span>); <span class="t-com">// ime pravo u šablonu</span>
+assert_eq!(format!(<span class="t-num">"{} je {}"</span>, <span class="t-num">2</span> + <span class="t-num">2</span>, <span class="t-num">"četiri"</span>), <span class="t-num">"4 je četiri"</span>);</pre>
+<p>U vitičaste zagrade sme samo ime promenljive, a ne i izraz. Za izraz se koristi prazno <code>{}</code> i vrednost posle zareza.</p></div></section>
+<section><h3>Dopunjavanje i poravnanje</h3><div><p>Iza dvotačke ide kako se vrednost ispisuje:</p>
+<div class="scroll"><table><thead><tr><th>Šablon</th><th>Značenje</th><th>Rezultat za 42</th></tr></thead><tbody><tr><td><code>{:5}</code></td><td>širina 5, brojevi desno</td><td><code>···42</code></td></tr><tr><td><code>{:&lt;5}</code></td><td>levo</td><td><code>42···</code></td></tr><tr><td><code>{:^6}</code></td><td>na sredini</td><td><code>··42··</code></td></tr><tr><td><code>{:05}</code></td><td>dopuni nulama</td><td><code>00042</code></td></tr><tr><td><code>{:+}</code></td><td>uvek sa znakom</td><td><code>+42</code></td></tr><tr><td><code>{:b}</code></td><td>binarno</td><td><code>101010</code></td></tr><tr><td><code>{:x}</code></td><td>heksadecimalno</td><td><code>2a</code></td></tr></tbody></table></div>
+<p>Tačka u tabeli označava razmak.</p>
+<pre>assert_eq!(format!(<span class="t-num">"{:05}"</span>, <span class="t-num">42</span>), <span class="t-num">"00042"</span>);
+assert_eq!(format!(<span class="t-num">"{:&lt;5}|"</span>, <span class="t-num">42</span>), <span class="t-num">"42   |"</span>);
+assert_eq!(format!(<span class="t-num">"{:b}"</span>, <span class="t-num">42</span>), <span class="t-num">"101010"</span>);
+assert_eq!(format!(<span class="t-num">"{:.2}"</span>, <span class="t-num">3</span>.<span class="t-num">14159</span>), <span class="t-num">"3.14"</span>); <span class="t-com">// dve decimale</span>
+assert_eq!(format!(<span class="t-num">"{:02}:{:02}"</span>, <span class="t-num">7</span>, <span class="t-num">5</span>), <span class="t-num">"07:05"</span>);</pre>
+<p>Širina je <b>najmanja</b> širina. Duži broj se ne seče: <code>format!(&quot;{:02}&quot;, 123)</code> je <code>123</code>.</p></div></section>
+<section><h3>Širina iz promenljive</h3><div><p>Znak dolara posle imena znači da je širina vrednost te promenljive:</p>
+<pre><span class="t-kw">let</span> width = <span class="t-num">8</span>;
+assert_eq!(format!(<span class="t-num">"{:0width$}"</span>, <span class="t-num">49</span>), <span class="t-num">"00000049"</span>);
+assert_eq!(format!(<span class="t-num">"{:0width$}"</span>, <span class="t-num">49</span>, width = <span class="t-num">4</span>), <span class="t-num">"0049"</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0043_multiply_strings/index.html#blokovi">Multiply Strings</a> se broj čuva u blokovima od osam cifara. Najviši se ispisuje sa širinom 1, dakle bez dopune, a ostali sa širinom 8. Blok 49 u sredini mora da bude <code>00000049</code>, inače rezultat izgubi šest cifara.</p></div></section>
+<section><h3><code>{}</code> i <code>{:?}</code></h3><div><p>Prvi je za korisnika, a drugi za onog ko traži grešku. Drugi postoji i za nizove, <code>Option</code> i sve tipove sa <code>#[derive(Debug)]</code>:</p>
+<pre>assert_eq!(format!(<span class="t-num">"{:?}"</span>, vec![<span class="t-num">1</span>, <span class="t-num">2</span>]), <span class="t-num">"[1, 2]"</span>);
+assert_eq!(format!(<span class="t-num">"{:?}"</span>, <span class="t-ty">Some</span>(<span class="t-num">"a"</span>)), <span class="t-num">"Some(\"a\")"</span>);
+assert_eq!(format!(<span class="t-num">"{}"</span>, <span class="t-num">"a"</span>), <span class="t-num">"a"</span>);
+assert_eq!(format!(<span class="t-num">"{:?}"</span>, <span class="t-num">"a"</span>), <span class="t-num">"\"a\""</span>);</pre>
+<p><code>{:#?}</code> isto ispiše u više redova, što je zgodno za ugnežđene strukture.</p></div></section>
+<section><h3>write! umesto format!</h3><div><p><code>format!</code> svaki put zauzme memoriju za nov <code>String</code>. Kad se tekst sastavlja deo po deo, bolje je dopisivati u jedan:</p>
+<pre><span class="t-kw">use</span> std::fmt::<span class="t-ty">Write</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::with_capacity(<span class="t-num">16</span>);
+<span class="t-kw">for</span> (i, cell) <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">49</span>, <span class="t-num">7</span>].iter().enumerate() {
+    <span class="t-kw">let</span> width = <span class="t-kw">if</span> i == <span class="t-num">0</span> { <span class="t-num">1</span> } <span class="t-kw">else</span> { <span class="t-num">4</span> };
+    write!(text, <span class="t-num">"{cell:0width$}"</span>).unwrap();
+}
+assert_eq!(text, <span class="t-num">"100490007"</span>);</pre>
+<p><code>write!</code> vraća <code>Result</code>, jer isti makro služi i za fajlove, gde pisanje može da ne uspe. Upis u <code>String</code> uvek uspe, pa je <code>unwrap</code> ovde bezbedan. Bez reda <code>use std::fmt::Write;</code> se kod ne prevodi.</p></div></section>
+<section><h3>Porodica makroa</h3><div><div class="scroll"><table><thead><tr><th>Makro</th><th>Gde ide tekst</th></tr></thead><tbody><tr><td><code>format!</code></td><td>u nov <code>String</code></td></tr><tr><td><code>print!</code>, <code>println!</code></td><td>na ekran</td></tr><tr><td><code>eprintln!</code></td><td>na izlaz za greške</td></tr><tr><td><code>write!</code>, <code>writeln!</code></td><td>u postojeći tekst ili fajl</td></tr><tr><td><code>panic!</code>, <code>assert!</code></td><td>u poruku o grešci</td></tr></tbody></table></div></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Vitičasta zagrada u tekstu</b> se piše dvaput: <code>{{</code> i <code>}}</code>.</li><li><b>Spajanje u petlji.</b> <code>text = format!(&quot;{text}{c}&quot;)</code> svaki put prepiše ceo tekst, pa je petlja O(n²). Koristi <code>push</code>, <code>push_str</code> ili <code>write!</code>.</li><li><b>Jedan znak ili gotov tekst.</b> Za njih je <code>push</code> ili <code>to_string</code> jednostavnije.</li></ul>
+<pre>assert_eq!(format!(<span class="t-num">"{{{}}}"</span>, <span class="t-num">5</span>), <span class="t-num">"{5}"</span>);</pre></div></section>
+<section><h3>Cena</h3><div><p>Šablon se obrađuje pri prevođenju, ali ispis broja i dalje traži deljenje za svaki par cifara, a nov <code>String</code> traži zauzimanje memorije. U petlji koja se izvršava milion puta to je često najskuplji deo.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0043_multiply_strings/index.html">43. Multiply Strings</a>: Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.</li><li><a href="../problems/leetcode_0093_restore_ip_addresses/index.html">93. Restore IP Addresses</a>: Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.</li><li><a href="../problems/leetcode_0100_same_tree/index.html">100. Same Tree</a>: Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.</li><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="char-from.html">char::from</a><a class="tag" href="enum.html">enum</a><a class="tag" href="parse.html">parse</a><a class="tag" href="string.html">String</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":33,"of":117,"prev":{"name":"fold","href":"fold.html"},"next":{"name":"from_be_bytes and to_be_bytes","href":"from-be-bytes-i-to-be-bytes.html"}}]);</script>
+</body>
+</html>

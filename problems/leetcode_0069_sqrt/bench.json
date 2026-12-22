@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 1, "linear": 2.6, "binary_search": 4.3, "bit_by_bit": 22.8, "newton": 16.0},
+    {"n": 10, "linear": 5.4, "binary_search": 15.4, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 100, "linear": 10.7, "binary_search": 30.8, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 1000, "linear": 24.3, "binary_search": 42.8, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 10000, "linear": 61.6, "binary_search": 58.0, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 100000, "linear": 179.6, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 17.0},
+    {"n": 1000000, "linear": 556.7, "binary_search": 70.1, "bit_by_bit": 22.8, "newton": 17.0},
+    {"n": 10000000, "linear": 1751.3, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 100000000, "linear": 5499.4, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 2147483647, "linear": 25921.9, "binary_search": 70.2, "bit_by_bit": 22.9, "newton": 17.0}
+  ],
+  "square": [
+    {"n": 1, "linear": 2.1, "binary_search": 2.4, "bit_by_bit": 22.8, "newton": 2.4},
+    {"n": 10, "linear": 4.9, "binary_search": 11.6, "bit_by_bit": 22.8, "newton": 16.5},
+    {"n": 100, "linear": 10.0, "binary_search": 30.5, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 1000, "linear": 23.6, "binary_search": 43.0, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 10000, "linear": 60.9, "binary_search": 58.0, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 100000, "linear": 179.0, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 1000000, "linear": 556.1, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 10000000, "linear": 1750.7, "binary_search": 70.2, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 100000000, "linear": 5499.2, "binary_search": 70.3, "bit_by_bit": 22.8, "newton": 16.9},
+    {"n": 2147483647, "linear": 25772.2, "binary_search": 70.1, "bit_by_bit": 22.8, "newton": 16.9}
+  ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit manipulation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bit manipulation</h1><p><b>Operacije nad bitovima.</b> Broj gledan kao niz nula i jedinica, i operacije koje rade sa svim ciframa odjednom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta spada ovde</h3><div><p>Ceo broj je u memoriji niz binarnih cifara, bitova. Većina programa to zanemari i radi sa vrednošću. U ovu temu idu zadaci u kojima je sam zapis koristan: kad je zabranjeno množenje, kad svaki bit označava nešto posebno, ili kad se traži broj koji se pojavljuje neparan broj puta.</p></div></section>
+<section><h3>Binarni zapis</h3><div><p>Svako mesto vredi dvostruko više od onog desno od njega:</p>
+<div class="strip"><div class="step"><span>vrednost mesta</span><div class="cells"><span class="c "><b>128</b></span><span class="c "><b>64</b></span><span class="c "><b>32</b></span><span class="c "><b>16</b></span><span class="c "><b>8</b></span><span class="c "><b>4</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>broj 100      </span><div class="cells"><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span></div></div></div>
+<p>100 = 64 + 32 + 4. U Rustu se binarni zapis piše sa <code>0b</code>, a ispisuje oznakom <code>{:b}</code>:</p>
+<pre>assert_eq!(0b0110_0100, <span class="t-num">100</span>);
+assert_eq!(format!(<span class="t-num">"{:b}"</span>, <span class="t-num">100</span>), <span class="t-num">"1100100"</span>);
+assert_eq!(format!(<span class="t-num">"{:08b}"</span>, <span class="t-num">100</span>), <span class="t-num">"01100100"</span>); <span class="t-com">// dopunjeno nulama do 8</span></pre></div></section>
+<section><h3>Osnovne operacije</h3><div><div class="scroll"><table><thead><tr><th>Operator</th><th>Ime</th><th>Bit rezultata je 1 kad</th></tr></thead><tbody><tr><td><code>a &amp; b</code></td><td>i</td><td>su oba 1</td></tr><tr><td><code>a | b</code></td><td>ili</td><td>je bar jedan 1</td></tr><tr><td><code>a ^ b</code></td><td>isključivo ili</td><td>su različiti</td></tr><tr><td><code>!a</code></td><td>ne</td><td>je polazni 0</td></tr><tr><td><code>a &lt;&lt; k</code></td><td>pomeranje ulevo</td><td>zapis se pomeri za k mesta</td></tr><tr><td><code>a &gt;&gt; k</code></td><td>pomeranje udesno</td><td>zapis se pomeri za k mesta</td></tr></tbody></table></div>
+<pre>assert_eq!(0b1100 &amp; 0b1010, 0b1000);
+assert_eq!(0b1100 | 0b1010, 0b1110);
+assert_eq!(0b1100 ^ 0b1010, 0b0110);
+assert_eq!(!0b1100_u8, 0b1111_0011);</pre>
+<p>U mnogim jezicima se „ne“ piše <code>~</code>, a u Rustu <code>!</code>, isto kao za logičke vrednosti. Pomeranje ima svoju stranicu: <a href="pomeranje-bitova.html">Pomeranje bitova</a>.</p></div></section>
+<section><h3>Rad sa jednim bitom</h3><div><p>Broj <code>1 &lt;&lt; k</code> ima jedinicu samo na mestu k. Takav broj se zove maska, i sa njim se čita ili menja jedno mesto:</p>
+<pre><span class="t-kw">let</span> x = 0b1010_u32;
+
+assert_eq!(x &gt;&gt; <span class="t-num">1</span> &amp; <span class="t-num">1</span>, <span class="t-num">1</span>);             <span class="t-com">// pročitaj bit 1</span>
+assert_eq!(x | <span class="t-num">1</span> &lt;&lt; <span class="t-num">2</span>, 0b1110);        <span class="t-com">// postavi bit 2 na 1</span>
+assert_eq!(x &amp; !(<span class="t-num">1</span> &lt;&lt; <span class="t-num">3</span>), 0b0010);     <span class="t-com">// postavi bit 3 na 0</span>
+assert_eq!(x ^ <span class="t-num">1</span> &lt;&lt; <span class="t-num">0</span>, 0b1011);        <span class="t-com">// obrni bit 0</span></pre>
+<p>U zadatku <a href="../problems/leetcode_0029_divide_integers/index.html#bit_po_bit">Divide Two Integers</a> se tako upisuje cifra po cifra količnika: <code>quotient |= 1 &lt;&lt; shift</code>.</p></div></section>
+<section><h3>Korisne osobine</h3><div><p><b>Parnost.</b> Poslednja cifra vredi 1, a sve ostale su parne. Zato <code>x &amp; 1</code> kaže da li je broj neparan.</p>
+<p><b>Stepen dvojke</b> ima tačno jednu jedinicu. Oduzimanje jedinice je pretvori u nulu, a sve desno od nje u jedinice, pa zajedničkih mesta nema:</p>
+<pre><span class="t-kw">let</span> is_power = |x: <span class="t-ty">u32</span>| x != <span class="t-num">0</span> &amp;&amp; x &amp; (x - <span class="t-num">1</span>) == <span class="t-num">0</span>;
+
+assert!(is_power(<span class="t-num">64</span>));
+assert!(!is_power(<span class="t-num">100</span>));
+assert!(64_u32.is_power_of_two()); <span class="t-com">// isto, iz biblioteke</span></pre>
+<p><b>Broj sam sa sobom daje nulu</b> pod <code>^</code>, a redosled nije bitan. Ako se svi brojevi u nizu javljaju dvaput osim jednog, svi parovi se ponište:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>];
+assert_eq!(nums.iter().fold(<span class="t-num">0</span>, |all, x| all ^ x), <span class="t-num">4</span>);</pre>
+<p>Zašto to radi i gde prestaje da radi opisuje stranica <a href="xor.html">XOR</a>.</p>
+<p><b>Brojanje jedinica i nula</b> postoji kao metoda, i obično je jedna naredba procesora:</p>
+<pre>assert_eq!(100_u32.count_ones(), <span class="t-num">3</span>);
+assert_eq!(100_u32.leading_zeros(), <span class="t-num">25</span>);  <span class="t-com">// 32 mesta, a zapis ima 7</span>
+assert_eq!(100_u32.trailing_zeros(), <span class="t-num">2</span>);  <span class="t-com">// deljiv sa 4, ali ne i sa 8</span></pre></div></section>
+<section><h3>Skup zapisan u jednom broju</h3><div><p>Ako mogućih elemenata ima najviše 32 ili 64, ceo skup može da stane u jedan broj. Bit na mestu k kaže da li je element k u skupu:</p>
+<pre><span class="t-com">/// Da li tekst od malih slova ima neko slovo dvaput.</span>
+<span class="t-kw">fn</span> has_repeat(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = 0_u32;
+    <span class="t-kw">for</span> b <span class="t-kw">in</span> text.bytes() {
+        <span class="t-kw">let</span> bit = <span class="t-num">1</span> &lt;&lt; (b - <span class="t-num">b'a'</span>);
+        <span class="t-kw">if</span> seen &amp; bit != <span class="t-num">0</span> {
+            <span class="t-kw">return</span> <span class="t-kw">true</span>;
+        }
+        seen |= bit;
+    }
+    <span class="t-kw">false</span>
+}
+
+assert!(has_repeat(<span class="t-num">"kosa"</span>.repeat(<span class="t-num">2</span>).as_str()));
+assert!(!has_repeat(<span class="t-num">"kosa"</span>));</pre>
+<p>Provera i dodavanje su po jedna operacija, bez heša i bez memorije na heap-u.</p></div></section>
+<section><h3>Negativni brojevi</h3><div><p>Označeni tipovi koriste <b>dvojni komplement</b>. Bit na početku ima negativnu vrednost: kod <code>i8</code> mesta vrede −128, 64, 32, …, 1.</p>
+<pre>assert_eq!(-1_i8 <span class="t-kw">as</span> <span class="t-ty">u8</span>, 0b1111_1111);
+assert_eq!(<span class="t-ty">i8</span>::<span class="t-ty">MIN</span> <span class="t-kw">as</span> <span class="t-ty">u8</span>, 0b1000_0000);
+assert_eq!(!5_i32 + <span class="t-num">1</span>, -<span class="t-num">5</span>); <span class="t-com">// obrni sve bitove i dodaj 1</span></pre>
+<p>Posledica je da negativnih brojeva ima jedan više nego pozitivnih. Zato <code>i32::MIN</code> nema pozitivan par, što je zamka u svakom zadatku sa apsolutnom vrednošću. Vidi <a href="unsigned-abs.html">unsigned_abs</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled operacija.</b> U Rustu se <code>x &amp; 1 == 0</code> čita kao <code>(x &amp; 1) == 0</code>, kako se i očekuje. U jeziku C je obrnuto, pa prepisan kod vredi dopuniti zagradama. Zagrade pomažu i kad se mešaju <code>&lt;&lt;</code> i <code>&amp;</code>.</li><li><b>Aritmetika pre pomeranja.</b> <code>1 &lt;&lt; n - 1</code> znači <code>1 &lt;&lt; (n - 1)</code>, a ne <code>(1 &lt;&lt; n) - 1</code>.</li><li><b>Nula.</b> Nema nijednu jedinicu, pa izrazi kao <code>x &amp; (x - 1)</code> za nju traže posebnu proveru. Kod brojeva bez znaka bi <code>x - 1</code> bilo i prekoračenje.</li></ul></div></section>
+<section><h3>Kada ne koristiti</h3><div><p>Kompajler sam pretvara množenje i deljenje stepenom dvojke u pomeranje. Pisati <code>x &lt;&lt; 3</code> umesto <code>x * 8</code> radi brzine nema smisla, a čitaocu je teže. Bitovi su na mestu kad je zadatak o njima, ili kad zapis nosi značenje.</p>
+<p>Skup zapisan u jednom broju je opisan na stranici <a href="bitmaska.html">Bitmaska</a>, a brojanje jedinica i prolaz kroz njih na stranici <a href="trailing-zeros-i-count-ones.html">trailing_zeros i count_ones</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0029_divide_integers/index.html">29. Divide Two Integers</a>: Podeli dva cela broja bez množenja, deljenja i ostatka.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0050_pow/index.html">50. Pow(x, n)</a>: Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0067_add_binary/index.html">67. Add Binary</a>: Saberi dva binarna broja zadata kao tekst.</li><li><a href="../problems/leetcode_0069_sqrt/index.html">69. Sqrt(x)</a>: Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0136_single_number/index.html">136. Single Number</a>: Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0137_single_number_2/index.html">137. Single Number II</a>: Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.</li><li><a href="../problems/leetcode_0169_majority_element/index.html">169. Majority Element</a>: Nađi vrednost koja zauzima više od pola niza.</li><li><a href="../problems/leetcode_0187_repeated_dna_sequences/index.html">187. Repeated DNA Sequences</a>: Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.</li><li><a href="../problems/leetcode_0190_reverse_bits/index.html">190. Reverse Bits</a>: Obrni redosled 32 bita broja: najniži bit postaje najviši.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0201_bitwise_and_of_numbers_range/index.html">201. Bitwise AND of Numbers Range</a>: Nađi presek po bitovima svih brojeva od left do right.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0231_power_of_two/index.html">231. Power of Two</a>: Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="pakovanje-u-bite.html">Bit packing</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="brojanje-bitova-po-mestu.html">Counting bits by position</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="grejov-kod.html">Gray code</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="shift-and.html">Shift-And</a><a class="tag" href="zamena-grupa-bitova.html">Swapping bit groups</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a><a class="tag" href="unsigned-abs.html">unsigned_abs</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":9,"of":50,"prev":{"name":"Binomial coefficients","href":"binomni-koeficijenti.html"},"next":{"name":"Catalan numbers","href":"katalanovi-brojevi.html"}}]);</script>
+</body>
+</html>

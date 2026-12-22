@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get_or_insert_with</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">get_or_insert_with</h1><p>Daj ono što je unutra, a ako je prazno, prvo napravi novu vrednost.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.get_or_insert_with" target="_blank" rel="noopener">Option::get_or_insert_with ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>Metoda nad <code>Option</code> koja uvek vrati promenljivu referencu na vrednost. Ako vrednost postoji, vraća nju. Ako ne postoji, pozove zadatu funkciju, rezultat upiše, pa vrati referencu na njega.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> empty: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">None</span>;
+*empty.get_or_insert_with(|| <span class="t-num">0</span>) += <span class="t-num">5</span>;
+assert_eq!(empty, <span class="t-ty">Some</span>(<span class="t-num">5</span>)); <span class="t-com">// napravljena je nula, pa uvećana</span>
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> full = <span class="t-ty">Some</span>(<span class="t-num">10</span>);
+*full.get_or_insert_with(|| <span class="t-num">0</span>) += <span class="t-num">5</span>;
+assert_eq!(full, <span class="t-ty">Some</span>(<span class="t-num">15</span>)); <span class="t-com">// funkcija nije ni pozvana</span></pre>
+<p>Kod posle poziva zato ne mora da zna koji se od dva slučaja desio. To je i glavna korist: nestaje grananje.</p></div></section>
+<section><h3>Primer iz zadatka</h3><div><p>U <a href="../problems/leetcode_0002_add_two_numbers/index.html#u_mestu">Add Two Numbers</a> se zbir upisuje u čvorove prve liste. Kad je ona kraća, čvorova ponestane. Umesto dva slučaja, piše se jedan red:</p>
+<div class="strip"><div class="step"><span>čvor postoji</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c active"><b>4</b><small>slot</small></span><span class="word">→</span><span class="c "><b>9</b></span></div></div><div class="step"><span>kraj liste, dodaje se 0</span><div class="cells"><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>4</b></span><span class="word">→</span><span class="c "><b>9</b></span><span class="word">→</span><span class="c found"><b>0</b><small>slot</small></span></div></div></div>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from, list_to_vec};
+
+<span class="t-com">/// Dodaje `extra` cifri na datom mestu; ako je lista kraća, dopuni je nulama.</span>
+<span class="t-kw">fn</span> add_at(list: &amp;<span class="t-kw">mut</span> <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;, position: <span class="t-ty">usize</span>, extra: <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> slot = list;
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..position {
+        slot = &amp;<span class="t-kw">mut</span> slot.get_or_insert_with(|| <span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(<span class="t-num">0</span>))).next;
+    }
+    slot.get_or_insert_with(|| <span class="t-ty">Box</span>::new(<span class="t-ty">ListNode</span>::new(<span class="t-num">0</span>))).val += extra;
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> list = list_from(&amp;[<span class="t-num">2</span>, <span class="t-num">4</span>]);
+add_at(&amp;<span class="t-kw">mut</span> list, <span class="t-num">1</span>, <span class="t-num">3</span>);
+add_at(&amp;<span class="t-kw">mut</span> list, <span class="t-num">3</span>, <span class="t-num">8</span>);
+assert_eq!(list_to_vec(&amp;list), [<span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">8</span>]);</pre></div></section>
+<section><h3>Zašto funkcija, a ne gotova vrednost</h3><div><p>Postoji i <code>get_or_insert(x)</code>, bez <code>_with</code>. Razlika je u tome <b>kada</b> vrednost nastaje. Argument funkcije se u Rustu računa pre poziva, pa bi <code>get_or_insert(Box::new(...))</code> zauzeo memoriju svaki put, i kad je mesto već popunjeno.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> created = <span class="t-num">0</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> slot = <span class="t-ty">Some</span>(<span class="t-num">1</span>);
+
+slot.get_or_insert_with(|| { created += <span class="t-num">1</span>; <span class="t-num">0</span> });
+assert_eq!(created, <span class="t-num">0</span>); <span class="t-com">// vrednost postoji, ništa nije napravljeno</span>
+
+slot = <span class="t-ty">None</span>;
+slot.get_or_insert_with(|| { created += <span class="t-num">1</span>; <span class="t-num">0</span> });
+assert_eq!(created, <span class="t-num">1</span>);</pre>
+<p>Pravilo važi za celu standardnu biblioteku: uz nastavak <code>_with</code> ili <code>_else</code> ide funkcija koja se poziva samo po potrebi. Tako rade i <code>unwrap_or_else</code> i <code>or_insert_with</code>. Za proste vrednosti, kao što je broj 0, razlike nema, pa je dovoljna kraća verzija.</p></div></section>
+<section><h3>Druga česta primena: izračunaj jednom</h3><div><p>Ako je neki rezultat skup, može da se čuva u <code>Option</code> i izračuna tek kad prvi put zatreba:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Report</span> {
+    numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    total: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Report</span> {
+    <span class="t-kw">fn</span> total(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">i32</span> {
+        <span class="t-kw">let</span> numbers = &amp;<span class="t-kw">self</span>.numbers;
+        *<span class="t-kw">self</span>.total.get_or_insert_with(|| numbers.iter().sum())
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> report = <span class="t-ty">Report</span> { numbers: vec![<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>], total: <span class="t-ty">None</span> };
+assert_eq!(report.total(), <span class="t-num">22</span>); <span class="t-com">// računa</span>
+assert_eq!(report.total(), <span class="t-num">22</span>); <span class="t-com">// samo čita</span></pre></div></section>
+<section><h3>Isto za mape</h3><div><p><code>HashMap</code> ima istu ideju pod drugim imenom: <code>entry(key).or_insert_with(f)</code>. Opisana je na stranici <a href="hashmap.html">HashMap</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0002_add_two_numbers/index.html">2. Add Two Numbers</a>: Saberi dva broja zapisana kao povezane liste cifara.</li><li><a href="../problems/leetcode_0208_implement_trie/index.html">208. Implement Trie (Prefix Tree)</a>: Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="mut-option.html">&amp;mut Option</a><a class="tag" href="option-insert.html">Option::insert</a><a class="tag" href="or-default.html">or_default</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":36,"of":117,"prev":{"name":"get","href":"get.html"},"next":{"name":"Hasher and BuildHasherDefault","href":"hasher-i-buildhasherdefault.html"}}]);</script>
+</body>
+</html>

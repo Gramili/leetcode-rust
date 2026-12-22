@@ -1,0 +1,121 @@
+/* Stranice sa tabelom: svi zadaci, teme, tehnike, strukture, Rust. */
+.cover > div, .sheet { max-width: none; }
+/* Mapa: jedan kvadratić po broju zadatka, popunjen kad je zadatak urađen. */
+.maps { display: flex; flex-wrap: wrap; gap: 18px 24px; margin-top: 32px; }
+.map { display: grid; grid-template-columns: repeat(25, 22px); gap: 2px; }
+.map span, .map a { height: 22px; border-radius: 3px; }
+.map span { background: var(--sunk); }
+.map a { display: grid; place-items: center; background: var(--cover); color: var(--on-cover); font: 600 13px var(--sans); letter-spacing: -.04em; text-decoration: none; }
+.map { --l0: light-dark(#1d9a3c, #35c25a); --l1: var(--pencil); --l2: light-dark(#d3132b, #f0364c); }
+.map a.l0 { background: var(--l0); color: #04210d; } .map a.l1 { background: var(--l1); color: #24070a; } .map a.l2 { background: var(--l2); color: #ffffff; }
+.map a:hover, .map a:focus-visible { background: var(--cover); color: var(--on-cover); outline: 2px solid var(--ink); outline-offset: 1px; }
+.maps figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; } .maps figure { margin: 0; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.tools input[type=search], .filters input, .filters select, .pager select { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; }
+.tools input[type=search] { flex: 1 1 260px; max-width: 520px; height: 44px; padding: 0 14px; }
+.tools .btn { min-height: 44px; }
+.tools .found { color: var(--ink-2); margin-left: auto; }
+.cols { position: relative; }
+.cols > summary { display: grid; align-items: center; list-style: none; margin: 0; color: var(--ink); }
+.cols summary::-webkit-details-marker { display: none; }
+.cols .menu { position: absolute; z-index: 2; top: calc(100% + 6px); left: 0; width: min(350px, 90vw); padding: 10px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / .22); }
+.cols label { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+.cols input { width: 17px; height: 17px; accent-color: var(--active); }
+.cols .inner { padding-left: 34px; } .nosum .sum { display: none !important; }
+.cols label:hover { background: var(--sunk); }
+.cols .row { display: flex; align-items: center; gap: 4px; border-radius: 6px; } .cols .row:hover { background: var(--sunk); }
+.cols .row label { flex: 1; min-width: 0; } .cols .row label:hover { background: none; }
+.cols .move { flex: none; width: 30px; height: 30px; padding: 0; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 12px; cursor: pointer; }
+.cols .move span { display: inline-block; line-height: 1; }
+.cols .move.first span { border-top: 2px solid; padding-top: 1px; } .cols .move.last span { border-bottom: 2px solid; padding-bottom: 1px; }
+.cols .move:hover:not(:disabled) { border-color: var(--active); }
+.cols .move:disabled { opacity: .35; cursor: default; }
+.cols .menu .btn { width: 100%; margin-top: 8px; }
+/* Prozor za uređivanje kolona. Lista se samo spisak, pa su dugmad uvek vidljiva. */
+.editor { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); margin: auto; padding: 20px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: 14px; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
+.editor[open] { display: flex; flex-direction: column; } .editor::backdrop { background: rgb(0 0 0 / .45); }
+.editor h2 { margin: 0; font-size: 21px; } .editor p { margin: 6px 0 12px; color: var(--ink-2); font-size: 15px; }
+.editor .rows { flex: 0 1 auto; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; border: 1.5px solid var(--line-strong); border-radius: 10px; }
+.editor li { display: flex; align-items: center; border: 1.5px solid transparent; border-radius: 8px; cursor: grab; user-select: none; }
+.editor li:hover { background: var(--sunk); } .editor li.drag { background: var(--hl); border-color: var(--active); } .editor .rows:has(.drag) * { cursor: grabbing; }
+.editor .grip { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font-size: 18px; cursor: grab; touch-action: none; }
+.editor label { display: flex; align-items: center; gap: 10px; font-size: 15px; } .editor li label { flex: 1; min-width: 0; padding: 7px 8px 7px 2px; cursor: inherit; }
+.editor input { width: 17px; height: 17px; accent-color: var(--active); cursor: pointer; } .editor .extra { margin-top: 12px; padding-left: 43px; cursor: pointer; }
+.editor .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .editor .actions .btn:first-child { margin-right: auto; }
+.more { display: none; }
+
+.tablebox { border: 1.5px solid var(--line-strong); border-radius: 12px; overflow-x: auto; background: var(--surface); }
+.tablebox th, .tablebox td { padding: 6px 10px; line-height: 1.35; }
+.tablebox .tags { gap: 3px 4px; } .tablebox .tag { font-size: 13px; line-height: 1.35; padding: 0 7px; border-width: 1px; border-radius: 5px; }
+/* Svaki zadatak i pojam staje u jedan red teksta; tabela raste u širinu, ne u visinu. */
+@media (min-width: 761px) {
+  .tablebox th, .tablebox td { padding: 4px 10px; white-space: nowrap; }
+  .tablebox .tags { flex-wrap: nowrap; }
+  td .sum { display: inline; margin-left: 12px; }
+  /* Log: opis i spisak veza se prelamaju, jer jedan zahtev ume da ima i trideset stranica. */
+  .tablebox td.wrap { white-space: normal; vertical-align: top; } .tablebox td.wrap .tags { flex-wrap: wrap; width: max-content; max-width: 330px; }
+  .tablebox td.wrap .sum { display: block; margin: 0; width: 380px; }
+  .tablebox td.empty { white-space: normal; }
+}
+/* Na širokom ekranu tabela ima svoj pomični okvir, pa zaglavlje s nazivima kolona ostaje gore dok se listaju redovi. */
+@media (min-width: 761px) {
+  .tablebox { max-height: max(320px, calc(100vh - 170px)); overflow: auto; }
+  .tablebox thead { position: sticky; top: 0; z-index: 1; }
+  /* Prva kolona, koja god da je, ostaje uz levu ivicu dok se tabela pomera udesno. Podloga mora da bude neprovidna,
+     a ivice odvojene: spojene (collapse) ne putuju sa lepljivim poljem. */
+  .tablebox table { border-collapse: separate; border-spacing: 0; }
+  .tablebox th:first-child, .tablebox td:first-child:not(.empty) { position: sticky; left: 0; background: var(--surface); border-right: 1.5px solid var(--line-strong); }
+  .tablebox thead th:first-child { background: var(--sunk); z-index: 1; }
+  .tablebox tbody tr:hover td:first-child:not(.empty) { background: color-mix(in srgb, var(--hl) 45%, var(--surface)); }
+  /* Dugačak opis u prvoj koloni se skrati, da zalepljena kolona ne zauzme ceo ekran. Ceo tekst je u natpisu iznad veze. */
+  .tablebox td:first-child:not(.empty) > div { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; }
+}
+.tablebox tbody tr:last-child td { border-bottom: 0; }
+/* Uspravne linije između kolona, iste kao vodoravne; prva kolona na širokom ekranu ima svoju, deblju. */
+@media (min-width: 761px) {
+  .tablebox tr > :not(:first-child):not(:last-child) { border-right: 1px solid var(--line); }
+}
+.lang { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--pencil); color: #24070a; font: 600 12px/1.6 var(--mono); vertical-align: 1px; }
+.tablebox tbody tr:hover { background: color-mix(in srgb, var(--hl) 45%, transparent); }
+.tablebox thead { background: var(--sunk); }
+.tablebox thead tr:first-child th { border-bottom: 0; padding-bottom: 2px; }
+th .sort { background: none; border: 0; padding: 2px 0; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
+th .sort span { display: inline-block; width: 1.1em; color: var(--ink-2); text-align: right; }
+th[aria-sort] .sort span { color: var(--active); font-weight: 700; }
+.tablebox .filters th { padding-top: 0; font-weight: 400; border-bottom: 1.5px solid var(--line-strong); }
+.filters input, .filters select { width: 100%; min-width: 76px; font-size: 14px; height: 30px; padding: 0 8px; }
+.filters .on { border-color: var(--active); box-shadow: 0 0 0 1px var(--active); }
+td .title { font-size: 16px; font-weight: 600; } td .sum { color: var(--ink-2); font-size: 14px; min-width: 220px; }
+td.mono { font-family: var(--mono); white-space: nowrap; } td.nowrap { white-space: nowrap; }
+td .level i { color: var(--line-strong); }
+.empty { padding: 44px 16px !important; text-align: center; color: var(--ink-2); }
+.empty .btn { margin-left: 10px; color: var(--ink); }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; }
+.pager label { margin-right: auto; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.pager select { height: 40px; padding: 0 8px; color: var(--ink); }
+.pager .btn[aria-current] { background: var(--cover); color: var(--on-cover); border-color: var(--cover); }
+
+@media (max-width: 760px) {
+  .maps, .maps figure { width: 100%; } .map { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .map span, .map a { height: auto; aspect-ratio: 1; font-size: 13px; }
+  .tools .found { margin-left: 0; }
+  /* Na dodir treba veća oznaka nego pod mišem. */
+  .tablebox .tags { gap: 6px; } .tablebox .tag { font-size: 14px; padding: 3px 9px; }
+  /* Red postaje kartica, a filteri se otvaraju dugmetom. */
+  .more { display: block; }
+  .tablebox table, .tablebox tbody { display: block; }
+  .tablebox thead { display: none; } .tablebox.open thead { display: block; padding: 10px 16px; border-bottom: 1.5px solid var(--line-strong); }
+  .tablebox thead tr:first-child { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .tablebox .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .tablebox thead th { padding: 0 !important; border: 0 !important; }
+  .filters th::before { content: attr(data-l); display: block; font-size: 13px; }
+  .filters input, .filters select { height: 42px; font-size: 16px; }
+  .tablebox tbody tr { display: block; padding: 10px 14px; border-bottom: 1px solid var(--line); } .tablebox tbody tr:last-child { border-bottom: 0; }
+  .tablebox td { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); padding: 2px 0; border: 0; }
+  .tablebox td::before { content: attr(data-l); color: var(--ink-2); font-family: var(--sans); font-size: 14px; }
+  .tablebox td[data-col="title"] { display: block; padding-bottom: 4px; } .tablebox td[data-col="title"]::before { display: none; }
+  .tablebox td.empty { display: block; }
+}
+
+.title.rs { font-family: var(--mono); font-size: 15px; }

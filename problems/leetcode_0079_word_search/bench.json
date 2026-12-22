@@ -1,0 +1,29 @@
+{
+  "planted": [
+    {"n": 3, "visited_table": 479.8, "mark_in_board": 328.0, "bit_board": 278.4, "reachable_first": 296.9},
+    {"n": 5, "visited_table": 691.6, "mark_in_board": 445.5, "bit_board": 256.5, "reachable_first": 260.9},
+    {"n": 7, "visited_table": 812.1, "mark_in_board": 531.9, "bit_board": 285.8, "reachable_first": 280.3},
+    {"n": 9, "visited_table": 940.0, "mark_in_board": 681.7, "bit_board": 303.6, "reachable_first": 303.1},
+    {"n": 11, "visited_table": 1017.0, "mark_in_board": 734.4, "bit_board": 323.1, "reachable_first": 326.4},
+    {"n": 13, "visited_table": 1092.2, "mark_in_board": 741.3, "bit_board": 343.3, "reachable_first": 344.3},
+    {"n": 15, "visited_table": 1192.8, "mark_in_board": 870.3, "bit_board": 366.4, "reachable_first": 372.0}
+  ],
+  "corner": [
+    {"n": 3, "visited_table": 2489.0, "mark_in_board": 1766.0, "bit_board": 786.3, "reachable_first": 246.7},
+    {"n": 5, "visited_table": 7646.4, "mark_in_board": 5790.8, "bit_board": 2262.0, "reachable_first": 267.8},
+    {"n": 7, "visited_table": 12199.3, "mark_in_board": 9271.2, "bit_board": 3797.9, "reachable_first": 288.7},
+    {"n": 9, "visited_table": 22239.7, "mark_in_board": 16854.4, "bit_board": 6832.8, "reachable_first": 308.6},
+    {"n": 11, "visited_table": 10572.2, "mark_in_board": 8062.6, "bit_board": 3183.6, "reachable_first": 326.8},
+    {"n": 13, "visited_table": 36268.8, "mark_in_board": 27204.6, "bit_board": 10001.0, "reachable_first": 355.7},
+    {"n": 15, "visited_table": 111752.0, "mark_in_board": 85743.9, "bit_board": 30515.4, "reachable_first": 376.8}
+  ],
+  "ends": [
+    {"n": 3, "visited_table": 504.1, "mark_in_board": 299.0, "bit_board": 262.1, "reachable_first": 229.3},
+    {"n": 5, "visited_table": 793.0, "mark_in_board": 535.3, "bit_board": 278.9, "reachable_first": 234.0},
+    {"n": 7, "visited_table": 2096.5, "mark_in_board": 1532.1, "bit_board": 619.6, "reachable_first": 242.0},
+    {"n": 9, "visited_table": 8839.8, "mark_in_board": 6657.8, "bit_board": 2408.5, "reachable_first": 248.6},
+    {"n": 11, "visited_table": 38029.8, "mark_in_board": 28322.0, "bit_board": 9892.6, "reachable_first": 257.8},
+    {"n": 13, "visited_table": 132241.6, "mark_in_board": 97947.1, "bit_board": 33841.2, "reachable_first": 267.6},
+    {"n": 15, "visited_table": 381181.4, "mark_in_board": 279714.5, "bit_board": 99418.9, "reachable_first": 276.2}
+  ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enum</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">enum</h1><p>Tip čija je vrednost uvek tačno jedna od nabrojanih mogućnosti, svaka sa svojim podacima.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html" target="_blank" rel="noopener">Definisanje tipa enum (knjiga) ↗</a><a href="https://doc.rust-lang.org/book/ch06-02-match.html" target="_blank" rel="noopener">match (knjiga) ↗</a><a href="https://doc.rust-lang.org/reference/items/enumerations.html" target="_blank" rel="noopener">enum (referenca jezika) ↗</a></p></div></section>
+<section><h3>Šta je enum</h3><div><p><code>struct</code> kaže da vrednost ima <b>i</b> jedno <b>i</b> drugo polje. <code>enum</code> kaže da je vrednost <b>ili</b> jedno <b>ili</b> drugo. Mogućnosti se nabroje jednom, i nijedna druga ne postoji.</p>
+<pre>#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>, <span class="t-ty">Clone</span>, <span class="t-ty">Copy</span>)]
+<span class="t-kw">enum</span> <span class="t-ty">Direction</span> {
+    <span class="t-ty">Up</span>,
+    <span class="t-ty">Right</span>,
+    <span class="t-ty">Down</span>,
+    <span class="t-ty">Left</span>,
+}
+
+<span class="t-kw">fn</span> turn_right(d: <span class="t-ty">Direction</span>) -&gt; <span class="t-ty">Direction</span> {
+    <span class="t-kw">match</span> d {
+        <span class="t-ty">Direction</span>::<span class="t-ty">Up</span> =&gt; <span class="t-ty">Direction</span>::<span class="t-ty">Right</span>,
+        <span class="t-ty">Direction</span>::<span class="t-ty">Right</span> =&gt; <span class="t-ty">Direction</span>::<span class="t-ty">Down</span>,
+        <span class="t-ty">Direction</span>::<span class="t-ty">Down</span> =&gt; <span class="t-ty">Direction</span>::<span class="t-ty">Left</span>,
+        <span class="t-ty">Direction</span>::<span class="t-ty">Left</span> =&gt; <span class="t-ty">Direction</span>::<span class="t-ty">Up</span>,
+    }
+}
+
+assert_eq!(turn_right(<span class="t-ty">Direction</span>::<span class="t-ty">Left</span>), <span class="t-ty">Direction</span>::<span class="t-ty">Up</span>);</pre>
+<p>Smer bi mogao da bude i broj od 0 do 3, ali bi onda i 7 bila dozvoljena vrednost. Ovako program u kom je smer besmislen ne može ni da se prevede.</p></div></section>
+<section><h3>match mora da pokrije sve</h3><div><p>Ako se jedna mogućnost zaboravi, kompajler prijavi grešku i kaže koja nedostaje. Kad se kasnije doda nova, iste greške pokažu svako mesto koje treba dopuniti:</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Level</span> { <span class="t-ty">Easy</span>, <span class="t-ty">Medium</span>, <span class="t-ty">Hard</span> }
+
+<span class="t-kw">fn</span> points(level: <span class="t-ty">Level</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">match</span> level {
+        <span class="t-ty">Level</span>::<span class="t-ty">Easy</span> =&gt; <span class="t-num">1</span>,
+        <span class="t-ty">Level</span>::<span class="t-ty">Medium</span> =&gt; <span class="t-num">3</span>,
+    } <span class="t-com">// greška: Hard nije pokriven</span>
+}</pre>
+<p>Grana <code>_</code> pokriva sve preostalo. Zgodna je, ali isključuje tu pomoć, pa je bolje nabrojati mogućnosti kad ih je malo.</p></div></section>
+<section><h3>Mogućnosti sa podacima</h3><div><p>Svaka mogućnost sme da nosi svoje podatke, i to različite:</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Token</span> {
+    <span class="t-ty">Number</span>(<span class="t-ty">i64</span>),
+    <span class="t-ty">Operator</span>(<span class="t-ty">char</span>),
+    <span class="t-ty">End</span>,
+}
+
+<span class="t-kw">fn</span> describe(token: &amp;<span class="t-ty">Token</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">match</span> token {
+        <span class="t-ty">Token</span>::<span class="t-ty">Number</span>(n) =&gt; format!(<span class="t-num">"broj {n}"</span>),
+        <span class="t-ty">Token</span>::<span class="t-ty">Operator</span>(c) =&gt; format!(<span class="t-num">"operacija {c}"</span>),
+        <span class="t-ty">Token</span>::<span class="t-ty">End</span> =&gt; <span class="t-num">"kraj"</span>.to_string(),
+    }
+}
+
+assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">Number</span>(<span class="t-num">42</span>)), <span class="t-num">"broj 42"</span>);
+assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">Operator</span>(<span class="t-num">'+'</span>)), <span class="t-num">"operacija +"</span>);
+assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">End</span>), <span class="t-num">"kraj"</span>);</pre>
+<p>Do broja se dolazi samo u grani u kojoj je potvrđeno da broj postoji.</p></div></section>
+<section><h3>Već su poznati</h3><div><p><code>Option</code> i <code>Result</code> su obični <code>enum</code> tipovi iz standardne biblioteke:</p>
+<div class="scroll"><table><thead><tr><th>Tip</th><th>Mogućnosti</th></tr></thead><tbody><tr><td><code>Option&lt;T&gt;</code></td><td><code>Some(T)</code>, <code>None</code></td></tr><tr><td><code>Result&lt;T, E&gt;</code></td><td><code>Ok(T)</code>, <code>Err(E)</code></td></tr><tr><td><code>Ordering</code></td><td><code>Less</code>, <code>Equal</code>, <code>Greater</code></td></tr></tbody></table></div>
+<p>Zato sve što važi za sopstveni <code>enum</code> važi i za njih, i obrnuto: <a href="if-let.html">if let</a> radi sa oba.</p></div></section>
+<section><h3>Stanje programa</h3><div><p><code>enum</code> je prirodan zapis za stanja automata. Uz <code>match</code> po paru (stanje, ulaz) dobija se čitava tabela pravila:</p>
+<div class="strip"><div class="step"><span>stanja</span><div class="cells"><span class="c active"><b>Start</b></span><span class="word">→</span><span class="c "><b>Signed</b></span><span class="word">→</span><span class="c "><b>Number</b></span></div></div></div>
+<pre>#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">enum</span> <span class="t-ty">State</span> {
+    <span class="t-ty">Start</span>,
+    <span class="t-ty">Signed</span>,
+    <span class="t-ty">Number</span>,
+}
+
+<span class="t-kw">fn</span> next(state: <span class="t-ty">State</span>, byte: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">State</span>&gt; {
+    <span class="t-kw">match</span> (state, byte) {
+        (<span class="t-ty">State</span>::<span class="t-ty">Start</span>, <span class="t-num">b' '</span>) =&gt; <span class="t-ty">Some</span>(<span class="t-ty">State</span>::<span class="t-ty">Start</span>),
+        (<span class="t-ty">State</span>::<span class="t-ty">Start</span>, <span class="t-num">b'+'</span> | <span class="t-num">b'-'</span>) =&gt; <span class="t-ty">Some</span>(<span class="t-ty">State</span>::<span class="t-ty">Signed</span>),
+        (_, <span class="t-num">b'0'</span>..=<span class="t-num">b'9'</span>) =&gt; <span class="t-ty">Some</span>(<span class="t-ty">State</span>::<span class="t-ty">Number</span>),
+        _ =&gt; <span class="t-ty">None</span>, <span class="t-com">// čitanje se ovde završava</span>
+    }
+}
+
+assert_eq!(next(<span class="t-ty">State</span>::<span class="t-ty">Start</span>, <span class="t-num">b'-'</span>), <span class="t-ty">Some</span>(<span class="t-ty">State</span>::<span class="t-ty">Signed</span>));
+assert_eq!(next(<span class="t-ty">State</span>::<span class="t-ty">Signed</span>, <span class="t-num">b'-'</span>), <span class="t-ty">None</span>); <span class="t-com">// drugi znak nije dozvoljen</span></pre>
+<p>Tako je rešen <a href="../problems/leetcode_0008_atoi/index.html#automat">String to Integer (atoi)</a>. Opšta ideja je opisana na stranici <a href="konacni-automat.html">konačni automat</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Vrednost se premešta.</b> Bez <code>derive(Clone, Copy)</code> se <code>enum</code> pri dodeli premešta kao svaka druga vrednost, i stara promenljiva više ne može da se koristi. Za jednostavna stanja bez podataka je <code>Copy</code> obično dobar izbor.</li><li><b>Poređenje i ispis nisu ugrađeni.</b> Za <code>==</code> je potreban <code>PartialEq</code>, a za <code>{:?}</code> je potreban <code>Debug</code>. Oba daje <code>derive</code>.</li><li><b>Veličina</b> zavisi od najveće mogućnosti. Ako je jedna mnogo veća od ostalih, umotaj joj podatke u <code>Box</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="match.html">match</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="ordering.html">Ordering</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":26,"of":117,"prev":{"name":"entry","href":"entry.html"},"next":{"name":"enumerate","href":"enumerate.html"}}]);</script>
+</body>
+</html>

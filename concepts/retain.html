@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retain</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">retain</h1><p>Metoda koja u nizu ostavlja samo elemente koji ispunjavaju uslov, u jednom prolazu i bez novog niza.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain" target="_blank" rel="noopener">Vec::retain ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain_mut" target="_blank" rel="noopener">Vec::retain_mut ↗</a><a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.retain" target="_blank" rel="noopener">HashMap::retain ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>retain</code> dobija funkciju koja za svaki element kaže da li <b>ostaje</b>. Ostali se uklone, a niz se skrati.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+nums.retain(|&amp;x| x != <span class="t-num">3</span>);
+assert_eq!(nums, [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">5</span>]);</pre>
+<p>Redosled se ne menja. Metoda ne vraća ništa; rezultat je u samom nizu.</p></div></section>
+<section><h3>Uslov kaže šta ostaje</h3><div><p>To je najčešća greška. Ko razmišlja „ukloni trojke“, napiše <code>x == 3</code> i ostane samo sa trojkama. Pomaže da se ime pročita doslovno: <i>retain</i> znači <i>zadrži</i>.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>];
+nums.retain(|&amp;x| x == <span class="t-num">3</span>); <span class="t-com">// zadržava trojke</span>
+assert_eq!(nums, [<span class="t-num">3</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Zašto ne petlja sa remove</h3><div><p>Uklanjanje u petlji pomera ceo ostatak niza za svaki uklonjen element, pa je O(n²). <code>retain</code> svaki element premesti najviše jednom, dakle O(n), bez dodatnog niza.</p>
+<p>Unutra je <a href="citanje-i-pisanje.html">čitanje i pisanje</a>. Razlika se vidi u zadatku <a href="../problems/leetcode_0027_remove_element/index.html#poredjenje">27. Remove Element</a>, gde prvo rešenje koristi <code>remove</code> u petlji, a četvrto isti postupak kao <code>retain</code>. Ceo zadatak bi u stvarnom programu bio:</p>
+<pre><span class="t-kw">fn</span> remove_element(nums: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, val: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    nums.retain(|&amp;x| x != val);
+    nums.len() <span class="t-kw">as</span> <span class="t-ty">i32</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+assert_eq!(remove_element(&amp;<span class="t-kw">mut</span> nums, <span class="t-num">2</span>), <span class="t-num">5</span>);</pre>
+<p>Petlja <code>for</code> uz uklanjanje se ne bi ni prevela, jer je niz pozajmljen dok se kroz njega prolazi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> nums.iter().enumerate() {
+    <span class="t-kw">if</span> *x == <span class="t-num">3</span> {
+        nums.remove(i);
+    }
+}</pre></div></section>
+<section><h3>Zašto <code>|&amp;x|</code></h3><div><p>Funkcija dobija <b>referencu</b> na element, <code>&amp;T</code>. Šablon <code>&amp;x</code> je raspakuje, pa je <code>x</code> običan broj. Za tipove koji se ne kopiraju ostavlja se referenca:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> words = vec![<span class="t-ty">String</span>::from(<span class="t-num">"rosa"</span>), <span class="t-ty">String</span>::new(), <span class="t-ty">String</span>::from(<span class="t-num">"kos"</span>)];
+words.retain(|word| !word.is_empty());
+assert_eq!(words, [<span class="t-num">"rosa"</span>, <span class="t-num">"kos"</span>]);</pre></div></section>
+<section><h3>Uslov koji pamti</h3><div><p>Funkcija sme da menja promenljive oko sebe, a elementi se obilaze tačno jednom, od početka. Zato uslov može da zavisi od onoga što je već viđeno:</p>
+<pre><span class="t-com">// Ostavi svaki drugi element.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = vec![<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>, <span class="t-num">50</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> index = <span class="t-num">0</span>;
+nums.retain(|_| {
+    index += <span class="t-num">1</span>;
+    index % <span class="t-num">2</span> == <span class="t-num">1</span>
+});
+assert_eq!(nums, [<span class="t-num">10</span>, <span class="t-num">30</span>, <span class="t-num">50</span>]);</pre>
+<p>Ako uz to treba menjati i sam element, postoji <code>retain_mut</code>, koja daje <code>&amp;mut T</code>:</p>
+<pre><span class="t-com">// Svakome skini jedan, a ko padne na nulu ispada.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> left = vec![<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+left.retain_mut(|x| {
+    *x -= <span class="t-num">1</span>;
+    *x &gt; <span class="t-num">0</span>
+});
+assert_eq!(left, [<span class="t-num">2</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Na drugim zbirkama</h3><div><p>Istu metodu imaju <code>String</code>, <code>VecDeque</code>, <code>HashMap</code>, <code>HashSet</code> i druge. Kod mape funkcija dobija ključ i promenljivu vrednost:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> counts = <span class="t-ty">HashMap</span>::from([(<span class="t-num">"kosa"</span>, <span class="t-num">3</span>), (<span class="t-num">"rosa"</span>, <span class="t-num">1</span>), (<span class="t-num">"bosa"</span>, <span class="t-num">2</span>)]);
+counts.retain(|_, count| *count &gt; <span class="t-num">1</span>);
+assert_eq!(counts.len(), <span class="t-num">2</span>);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> text = <span class="t-ty">String</span>::from(<span class="t-num">"a-b-c"</span>);
+text.retain(|c| c != <span class="t-num">'-'</span>);
+assert_eq!(text, <span class="t-num">"abc"</span>);</pre></div></section>
+<section><h3>retain ili filter</h3><div><div class="scroll"><table><thead><tr><th></th><th><code>retain</code></th><th><code>filter</code></th></tr></thead><tbody><tr><td>Radi nad</td><td>samim nizom</td><td>iteratorom</td></tr><tr><td>Stari niz</td><td>menja se</td><td>ostaje</td></tr><tr><td>Nova memorija</td><td>ne</td><td>da, ako se sakuplja u <code>Vec</code></td></tr><tr><td>Može da se nastavi lanac</td><td>ne</td><td>da</td></tr></tbody></table></div>
+<p>Ako polazni niz više ne treba, <code>retain</code> je jednostavniji. Ako se posle uklanjanja odmah radi još nešto, <code>filter</code> u lancu iteratora ne mora ni da napravi niz.</p></div></section>
+<section><h3>Ograničenja</h3><div><ul><li>Ne vraća uklonjene elemente. Ako trebaju, koristi se <a href="partition.html">partition</a>, koja deli na dva niza, ili <code>extract_if</code>, ako je dostupna u tvom izdanju Rusta.</li><li>Pregleda ceo niz, i kad se zna da je za uklanjanje samo jedan element. Za jedno poznato mesto služe <code>remove</code> i <a href="swap-remove.html">swap_remove</a>.</li><li>Za isečak <code>&amp;mut [T]</code> ne postoji, jer isečak ne može da promeni dužinu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0027_remove_element/index.html">27. Remove Element</a>: Ukloni iz niza svako pojavljivanje datog broja, u istom nizu.</li><li><a href="../problems/leetcode_0037_sudoku_solver/index.html">37. Sudoku Solver</a>: Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.</li><li><a href="../problems/leetcode_0056_merge_intervals/index.html">56. Merge Intervals</a>: Spoji sve intervale koji se preklapaju ili dodiruju.</li><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dedup.html">dedup</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="partition.html">partition</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="drain.html">Vec::drain</a><a class="tag" href="vec-remove.html">Vec::remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":76,"of":117,"prev":{"name":"repeat","href":"repeat.html"},"next":{"name":"rev","href":"rev.html"}}]);</script>
+</body>
+</html>

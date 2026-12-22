@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manacher's algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Manacher's algorithm</h1><p><b>Manacherov algoritam.</b> Nalazi najduži palindrom oko svake sredine u linearnom vremenu, jer desnu stranu čita iz ogledala.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Za svako mesto u tekstu nalazi koliko daleko seže najduži palindrom sa sredinom na tom mestu. Iz toga se odmah dobija najduži palindrom, ali i broj svih palindroma, ili odgovor na pitanje da li je neki određeni deo palindrom.</p>
+<p>Isto radi i <a href="sirenje-iz-centra.html">širenje iz centra</a>, ali u najgorem slučaju u O(n²). Manacherov algoritam je uvek <b>O(n)</b>.</p></div></section>
+<section><h3>Ideja: ogledalo</h3><div><p>Palindrom je simetričan, pa je sve što se nalazi desno od sredine već viđeno levo. Recimo da je nađen palindrom <code>abacaba</code>, sa sredinom na <code>c</code>:</p>
+<div class="strip"><div class="step"><span>levo je poznato</span><div class="cells"><span class="c "><b>a</b></span><span class="c compare"><b>b</b></span><span class="c "><b>a</b></span><span class="c active"><b>c</b></span><span class="c "><b>a</b></span><span class="c dim"><b>b</b></span><span class="c dim"><b>a</b></span></div></div><div class="step"><span>desno je slika</span><div class="cells"><span class="c "><b>a</b></span><span class="c compare"><b>b</b></span><span class="c "><b>a</b></span><span class="c active"><b>c</b></span><span class="c "><b>a</b></span><span class="c compare"><b>b</b></span><span class="c "><b>a</b></span></div></div></div>
+<p>Oko levog <code>b</code> postoji palindrom <code>aba</code>. Desno <code>b</code> je njegova slika, pa i oko njega postoji <code>aba</code>. Nijedno slovo nije moralo ponovo da se poredi.</p>
+<p>Zato se stalno pamti palindrom koji seže <b>najdalje udesno</b>: njegova sredina <code>center</code> i desni kraj <code>right</code>. Za novo mesto <code>i</code> unutar njega slika je na <code>2 * center - i</code>.</p></div></section>
+<section><h3>Razdvajači</h3><div><p>Parni palindromi nemaju slovo u sredini. Da se ne bi vodila dva slučaja, između slova i na krajeve se umeće znak koji nije slovo:</p>
+<div class="strip"><div class="step"><span>abba</span><div class="cells"><span class="c "><b>#</b></span><span class="c "><b>a</b></span><span class="c "><b>#</b></span><span class="c "><b>b</b></span><span class="c active"><b>#</b></span><span class="c "><b>b</b></span><span class="c "><b>#</b></span><span class="c "><b>a</b></span><span class="c "><b>#</b></span></div></div><div class="step"><span>poluprečnik</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c active"><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Sada je svaka sredina obično mesto. Poluprečnik u proširenom tekstu jednak je <b>dužini</b> palindroma u polaznom: oko srednjeg razdvajača je 4, a <code>abba</code> ima četiri slova.</p></div></section>
+<section><h3>Koliko sme da se prepiše</h3><div><p>Neka slika ima poluprečnik p, a do desnog kraja ogledala ima d mesta:</p>
+<div class="scroll"><table><thead><tr><th>Slučaj</th><th>Šta se zna</th><th>Da li se širi dalje</th></tr></thead><tbody><tr><td>p &lt; d</td><td>palindrom je ceo unutar ogledala, odgovor je p</td><td>ne</td></tr><tr><td>p &gt; d</td><td>slika izlazi iz ogledala, odgovor je d</td><td>ne</td></tr><tr><td>p = d</td><td>bar d, a iza kraja niko još nije gledao</td><td>da</td></tr></tbody></table></div>
+<p>U kodu se ta tri slučaja ne moraju razdvajati. Krene se od <code>min(p, d)</code> i pokuša širenje. U prva dva ono stane odmah.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-com">/// Za svako mesto u proširenom tekstu vraća poluprečnik palindroma.</span>
+<span class="t-kw">fn</span> radii(s: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> t = vec![<span class="t-num">b'#'</span>];
+    <span class="t-kw">for</span> byte <span class="t-kw">in</span> s.bytes() {
+        t.extend([byte, <span class="t-num">b'#'</span>]);
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> radius = vec![<span class="t-num">0</span>; t.len()];
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> center, <span class="t-kw">mut</span> right) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..t.len() {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> r = <span class="t-kw">if</span> i &lt; right {
+            radius[<span class="t-num">2</span> * center - i].min(right - i)
+        } <span class="t-kw">else</span> {
+            <span class="t-num">0</span>
+        };
+        <span class="t-kw">while</span> r &lt; i &amp;&amp; i + r + <span class="t-num">1</span> &lt; t.len() &amp;&amp; t[i - r - <span class="t-num">1</span>] == t[i + r + <span class="t-num">1</span>] {
+            r += <span class="t-num">1</span>;
+        }
+        radius[i] = r;
+        <span class="t-kw">if</span> i + r &gt; right {
+            (center, right) = (i, i + r);
+        }
+    }
+    radius
+}
+
+assert_eq!(radii(<span class="t-num">"abba"</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(radii(<span class="t-num">"babad"</span>).iter().max(), <span class="t-ty">Some</span>(&amp;<span class="t-num">3</span>));
+
+<span class="t-com">// Svaki poluprečnik r krije r / 2, zaokruženo naviše, palindroma.</span>
+<span class="t-kw">let</span> count: <span class="t-ty">usize</span> = radii(<span class="t-num">"aaa"</span>).iter().map(|r| r.div_ceil(<span class="t-num">2</span>)).sum();
+assert_eq!(count, <span class="t-num">6</span>); <span class="t-com">// a, a, a, aa, aa, aaa</span></pre></div></section>
+<section><h3>Zašto je linearno</h3><div><p>Petlja <code>while</code> je unutar petlje <code>for</code>, ali posao treba brojati ukupno, a ne po krugu:</p>
+<ul><li>svako <b>uspešno</b> poređenje pomera desni kraj za jedno mesto, a on se nikad ne vraća, pa ih je najviše koliko i mesta;</li><li><b>neuspešno</b> je najviše jedno po sredini, jer se posle njega staje.</li></ul>
+<p>Isto obrazloženje važi i za <a href="klizni-prozor.html">klizni prozor</a>: kraj koji ide samo napred ne može da napravi više od n koraka.</p></div></section>
+<section><h3>Kada se isplati</h3><div><p>Korist zavisi od teksta. Kad su palindromi kratki, obično širenje i samo stane posle jednog ili dva poređenja, pa pomoćni nizovi koštaju više nego što uštede. U merenju uz <a href="../problems/leetcode_0005_longest_palindrome/index.html#poredjenje">zadatak 5</a> širenje je na nasumičnom tekstu brže, a Manacher je mnogo brži kad su sva slova ista.</p>
+<p>Biraj ga kad je tekst dugačak, kad ne znaš šta će stići na ulaz, ili kad ti trebaju poluprečnici za sva mesta.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Zaboravljen <code>min</code>.</b> Ako se poluprečnik slike samo prepiše, dobije se palindrom koji izlazi iz poznatog dela i možda nije tačan.</li><li><b>Vraćanje u polazni tekst.</b> Početak je <code>(i - r) / 2</code>, a dužina <code>r</code>. Mesta u proširenom tekstu su dvostruko veća.</li><li><b>Uslov je jednakost.</b> Algoritam koristi to što je slika jednakih slova opet jednaka. Za neprecizno poklapanje, recimo sa jednom dozvoljenom greškom, ne važi.</li></ul>
+<p>Korak po korak: <a href="../problems/leetcode_0005_longest_palindrome/index.html#manacher">rešenje u zadatku 5</a>. Isti poluprečnici odgovaraju i na drugačije pitanje, koji palindromi počinju prvim slovom: <a href="../problems/leetcode_0214_shortest_palindrome/index.html#manacher">zadatak 214</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0005_longest_palindrome/index.html">5. Longest Palindromic Substring</a>: Nađi najduži deo teksta koji se isto čita sa obe strane.</li><li><a href="../problems/leetcode_0214_shortest_palindrome/index.html">214. Shortest Palindrome</a>: Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="sirenje-iz-centra.html">Expand around center</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":74,"of":145,"prev":{"name":"Long multiplication","href":"mnozenje-na-papiru.html"},"next":{"name":"Matrix exponentiation","href":"stepenovanje-matrice.html"}}]);</script>
+</body>
+</html>

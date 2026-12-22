@@ -1,0 +1,29 @@
+{
+  "hit": [
+    {"n": 10, "linear_scan": 21.1, "sorted_half": 32.3, "both_halves": 35.2, "trimmed_tail": 26.8},
+    {"n": 30, "linear_scan": 22.4, "sorted_half": 37.9, "both_halves": 37.1, "trimmed_tail": 30.7},
+    {"n": 100, "linear_scan": 24.5, "sorted_half": 51.7, "both_halves": 47.0, "trimmed_tail": 44.2},
+    {"n": 300, "linear_scan": 43.0, "sorted_half": 70.3, "both_halves": 64.4, "trimmed_tail": 63.6},
+    {"n": 1000, "linear_scan": 104.2, "sorted_half": 107.9, "both_halves": 96.8, "trimmed_tail": 96.6},
+    {"n": 3000, "linear_scan": 277.8, "sorted_half": 187.3, "both_halves": 178.2, "trimmed_tail": 177.0},
+    {"n": 10000, "linear_scan": 860.9, "sorted_half": 371.9, "both_halves": 372.1, "trimmed_tail": 375.0}
+  ],
+  "miss": [
+    {"n": 10, "linear_scan": 14.4, "sorted_half": 31.7, "both_halves": 29.2, "trimmed_tail": 23.2},
+    {"n": 30, "linear_scan": 18.3, "sorted_half": 38.8, "both_halves": 36.6, "trimmed_tail": 31.0},
+    {"n": 100, "linear_scan": 21.1, "sorted_half": 56.7, "both_halves": 48.0, "trimmed_tail": 44.2},
+    {"n": 300, "linear_scan": 52.7, "sorted_half": 77.5, "both_halves": 67.9, "trimmed_tail": 64.1},
+    {"n": 1000, "linear_scan": 148.4, "sorted_half": 114.4, "both_halves": 101.2, "trimmed_tail": 96.4},
+    {"n": 3000, "linear_scan": 417.3, "sorted_half": 195.6, "both_halves": 184.0, "trimmed_tail": 177.1},
+    {"n": 10000, "linear_scan": 1431.3, "sorted_half": 389.2, "both_halves": 391.9, "trimmed_tail": 374.8}
+  ],
+  "flat": [
+    {"n": 10, "linear_scan": 13.8, "sorted_half": 27.3, "both_halves": 45.5, "trimmed_tail": 25.8},
+    {"n": 30, "linear_scan": 17.8, "sorted_half": 40.5, "both_halves": 125.9, "trimmed_tail": 41.4},
+    {"n": 100, "linear_scan": 21.1, "sorted_half": 86.3, "both_halves": 427.4, "trimmed_tail": 59.5},
+    {"n": 300, "linear_scan": 53.0, "sorted_half": 205.4, "both_halves": 1315.0, "trimmed_tail": 87.2},
+    {"n": 1000, "linear_scan": 148.1, "sorted_half": 607.3, "both_halves": 4436.9, "trimmed_tail": 162.1},
+    {"n": 3000, "linear_scan": 414.8, "sorted_half": 1736.1, "both_halves": 13413.5, "trimmed_tail": 356.4},
+    {"n": 10000, "linear_scan": 1419.3, "sorted_half": 5596.1, "both_halves": 43992.0, "trimmed_tail": 1022.6}
+  ]
+}

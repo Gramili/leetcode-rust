@@ -1,0 +1,30 @@
+{
+  "apart": [
+    {"n": 10, "walk_down": 11.8, "two_paths": 139.3, "any_tree": 86.1},
+    {"n": 100, "walk_down": 12.4, "two_paths": 326.7, "any_tree": 806.4},
+    {"n": 1000, "walk_down": 12.6, "two_paths": 560.4, "any_tree": 9041.8},
+    {"n": 10000, "walk_down": 16.0, "two_paths": 721.2, "any_tree": 155783.8},
+    {"n": 100000, "walk_down": 21.0, "two_paths": 997.6, "any_tree": 2890055.2}
+  ],
+  "deep": [
+    {"n": 10, "walk_down": 18.0, "two_paths": 121.9, "any_tree": 77.9},
+    {"n": 100, "walk_down": 37.7, "two_paths": 324.8, "any_tree": 950.2},
+    {"n": 1000, "walk_down": 69.1, "two_paths": 611.5, "any_tree": 9462.5},
+    {"n": 10000, "walk_down": 127.3, "two_paths": 694.9, "any_tree": 152639.7},
+    {"n": 100000, "walk_down": 257.4, "two_paths": 880.1, "any_tree": 2626722.3}
+  ],
+  "under": [
+    {"n": 10, "walk_down": 23.6, "two_paths": 134.2, "any_tree": 73.9},
+    {"n": 100, "walk_down": 35.1, "two_paths": 314.1, "any_tree": 780.8},
+    {"n": 1000, "walk_down": 57.0, "two_paths": 632.5, "any_tree": 9239.9},
+    {"n": 10000, "walk_down": 111.7, "two_paths": 691.9, "any_tree": 156584.1},
+    {"n": 100000, "walk_down": 224.0, "two_paths": 924.4, "any_tree": 2452700.4}
+  ],
+  "chain": [
+    {"n": 10, "walk_down": 28.5, "two_paths": 317.3, "any_tree": 45.4},
+    {"n": 100, "walk_down": 130.3, "two_paths": 1239.4, "any_tree": 290.0},
+    {"n": 1000, "walk_down": 1492.7, "two_paths": 9026.5, "any_tree": 3063.3},
+    {"n": 10000, "walk_down": 46090.0, "two_paths": 177185.6, "any_tree": 69549.4},
+    {"n": 100000, "walk_down": 911930.9, "two_paths": 3533857.7, "any_tree": 1478334.4}
+  ]
+}

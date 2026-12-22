@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 1, "carry_through": 27.8, "last_not_nine": 13.0, "early_stop": 13.3},
+    {"n": 3, "carry_through": 30.2, "last_not_nine": 10.2, "early_stop": 12.3},
+    {"n": 10, "carry_through": 71.3, "last_not_nine": 12.5, "early_stop": 12.3},
+    {"n": 30, "carry_through": 129.5, "last_not_nine": 11.8, "early_stop": 12.8},
+    {"n": 100, "carry_through": 298.4, "last_not_nine": 17.8, "early_stop": 15.8},
+    {"n": 1000, "carry_through": 2683.0, "last_not_nine": 18.6, "early_stop": 19.0},
+    {"n": 10000, "carry_through": 26624.1, "last_not_nine": 40.7, "early_stop": 41.1}
+  ],
+  "nines": [
+    {"n": 1, "carry_through": 27.0, "last_not_nine": 29.8, "early_stop": 28.9},
+    {"n": 3, "carry_through": 31.9, "last_not_nine": 30.8, "early_stop": 29.4},
+    {"n": 10, "carry_through": 73.9, "last_not_nine": 62.4, "early_stop": 58.8},
+    {"n": 30, "carry_through": 132.1, "last_not_nine": 105.0, "early_stop": 98.7},
+    {"n": 100, "carry_through": 303.4, "last_not_nine": 264.7, "early_stop": 238.8},
+    {"n": 1000, "carry_through": 2698.3, "last_not_nine": 2167.6, "early_stop": 1908.5},
+    {"n": 10000, "carry_through": 26687.7, "last_not_nine": 16089.3, "early_stop": 13131.8}
+  ]
+}

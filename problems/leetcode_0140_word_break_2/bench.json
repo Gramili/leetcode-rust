@@ -1,0 +1,23 @@
+{
+  "sentence": [
+    {"n": 4, "backtracking": 1458.9, "memo": 1543.2, "pruned": 1500.1, "prefix_links": 1484.5},
+    {"n": 8, "backtracking": 1725.6, "memo": 1820.5, "pruned": 1623.0, "prefix_links": 1833.4},
+    {"n": 12, "backtracking": 2371.6, "memo": 2384.2, "pruned": 1703.9, "prefix_links": 2432.9},
+    {"n": 16, "backtracking": 2496.6, "memo": 2465.4, "pruned": 1589.5, "prefix_links": 2786.7},
+    {"n": 20, "backtracking": 3265.1, "memo": 3405.3, "pruned": 2470.7, "prefix_links": 3130.8}
+  ],
+  "many": [
+    {"n": 4, "backtracking": 2042.3, "memo": 2520.0, "pruned": 2017.8, "prefix_links": 2010.7},
+    {"n": 8, "backtracking": 9532.1, "memo": 18805.1, "pruned": 8976.7, "prefix_links": 9168.8},
+    {"n": 12, "backtracking": 61777.4, "memo": 111783.3, "pruned": 49684.0, "prefix_links": 49731.9},
+    {"n": 16, "backtracking": 436571.2, "memo": 784996.4, "pruned": 324927.7, "prefix_links": 335539.0},
+    {"n": 20, "backtracking": 3302492.7, "memo": 5482900.5, "pruned": 2275300.0, "prefix_links": 2323069.0}
+  ],
+  "trap": [
+    {"n": 4, "backtracking": 2014.6, "memo": 1922.8, "pruned": 1671.1, "prefix_links": 1919.3},
+    {"n": 8, "backtracking": 9949.3, "memo": 2862.8, "pruned": 1822.0, "prefix_links": 3066.0},
+    {"n": 12, "backtracking": 134683.2, "memo": 4295.0, "pruned": 1936.0, "prefix_links": 4995.6},
+    {"n": 16, "backtracking": 2123103.0, "memo": 5786.1, "pruned": 2013.3, "prefix_links": 6925.4},
+    {"n": 20, "backtracking": 33960972.2, "memo": 7303.8, "pruned": 2072.2, "prefix_links": 8784.6}
+  ]
+}

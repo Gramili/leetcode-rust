@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topological sort</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Topological sort</h1><p><b>Topološko sortiranje.</b> Redosled stavki u kom svaka dolazi posle svih od kojih zavisi. Postoji tačno onda kad zavisnosti nemaju krug.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Data je gomila stavki i spisak uslova oblika „ova mora pre one“. Traži se redosled svih stavki koji poštuje svaki uslov. Stavke su čvorovi usmerenog <a href="graf.html">grafa</a>, a uslov je strelica od ranije ka kasnijoj. Topološki redosled je onda prosto ovo: poređaj čvorove u jedan red tako da <b>sve strelice idu udesno</b>.</p>
+<p>Reč „sortiranje“ ume da zavara. Ovde se ne porede vrednosti. Za dve stavke između kojih nema puta ne postoji odgovor na pitanje koja je manja, i obično <a href="sortiranje.html">sortiranje</a> na takvom poređenju ne radi.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Izgradnja programa:</b> modul se prevodi posle onih koje uključuje.</li><li><b>Migracije baze i tabele sa stranim ključevima:</b> tabela <code>stavke</code> se puni posle tabele <code>porudzbine</code>, a briše pre nje.</li><li><b>Instalacija paketa, pokretanje servisa, koraci u obradi podataka.</b></li><li><b>Formule u tabeli:</b> ćelija se računa posle onih koje pominje.</li></ul></div></section>
+<section><h3>Kada redosled postoji</h3><div><p>Postoji tačno onda kad graf <b>nema krug</b>. Oba smera te tvrdnje su kratka.</p>
+<p>Ako krug postoji, među njegovim članovima jedan bi morao da bude prvi u redu. Ali i u njega ulazi strelica iz prethodnog člana kruga, koji stoji desno. Ta strelica ide ulevo, i redosled nije ispravan.</p>
+<p>Ako kruga nema, kreni od bilo kog čvora i idi unazad uz strelice. Nijedan čvor ne može da se ponovi, pa hod mora da stane, i to na čvoru u koji ne ulazi nijedna strelica. On sme da bude prvi. Skloni ga: preostali graf opet nema krug, pa se isto ponavlja do kraja. Korak po korak je to prikazano u <a href="../problems/leetcode_0207_course_schedule/index.html#zadatak">prvoj sceni zadatka 207</a>.</p></div></section>
+<section><h3>Redosleda obično ima više</h3><div><p>Za strelice 0 → 1, 0 → 2, 1 → 3, 2 → 3 ispravna su dva:</p>
+<div class="strip"><div class="step"><span>ispravno                 </span><div class="cells"><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span></div></div><div class="step"><span>takođe ispravno          </span><div class="cells"><span class="c found"><b>0</b></span><span class="c found"><b>2</b></span><span class="c found"><b>1</b></span><span class="c found"><b>3</b></span></div></div><div class="step"><span>nije: 2 mora pre 3       </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>2</b></span></div></div></div>
+<p>Jedinstven je samo kad između svake dve susedne stavke u redosledu postoji strelica, dakle kad ceo graf leži na jednom lancu. Zato se odgovor ne proverava poređenjem sa očekivanim nizom, nego ovako:</p>
+<pre><span class="t-com">/// Da li je `order` ispravan: sve stavke tačno jednom, i svaka strelica udesno.</span>
+<span class="t-kw">fn</span> is_order(n: <span class="t-ty">usize</span>, arrows: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)], order: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> place = vec![<span class="t-ty">usize</span>::<span class="t-ty">MAX</span>; n];
+    <span class="t-kw">for</span> (i, &amp;v) <span class="t-kw">in</span> order.iter().enumerate() {
+        place[v] = i;
+    }
+    order.len() == n
+        &amp;&amp; !place.contains(&amp;<span class="t-ty">usize</span>::<span class="t-ty">MAX</span>)
+        &amp;&amp; arrows.iter().all(|&amp;(before, after)| place[before] &lt; place[after])
+}
+
+<span class="t-kw">let</span> arrows = [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>)];
+assert!(is_order(<span class="t-num">4</span>, &amp;arrows, &amp;[<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]));
+assert!(is_order(<span class="t-num">4</span>, &amp;arrows, &amp;[<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">3</span>]));
+assert!(!is_order(<span class="t-num">4</span>, &amp;arrows, &amp;[<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]));
+assert!(!is_order(<span class="t-num">4</span>, &amp;arrows, &amp;[<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>])); <span class="t-com">// nedostaje 3</span></pre>
+<p>Ista funkcija je dobar test za svaku sopstvenu izvedbu. U <a href="../problems/leetcode_0210_course_schedule_2/index.html#zadatak">zadatku 210</a> tri rešenja za isti ulaz daju tri različita, i sva tri ispravna odgovora.</p></div></section>
+<section><h3>Tri načina</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Kako gradi redosled</th><th>Vreme</th><th>Kad ima kruga</th></tr></thead><tbody><tr><td><a href="kanov-algoritam.html">Kanov algoritam</a></td><td>od početka: na red ide ko više nikoga ne čeka</td><td>O(n + e)</td><td>ostanu stavke koje nikad nisu došle na red</td></tr><tr><td><a href="dfs-sa-tri-boje.html">DFS sa tri boje</a></td><td>od kraja: zapisuje se ko je završio, pa se zapis okrene</td><td>O(n + e)</td><td>zna se tačno koji je krug</td></tr><tr><td><a href="ponavljanje-prolaza.html">Ponavljanje prolaza</a></td><td>u svakom prolazu uzme sve slobodne</td><td>O(n · (n + e))</td><td>prolaz ne donese nikoga</td></tr></tbody></table></div>
+<p>Ovde je n broj stavki, a e broj strelica. Kad treba samo redosled, uzmi Kanov algoritam. Kad korisniku treba reći ko koga čeka u krug, uzmi obilazak u dubinu.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Smer uslova.</b> „a zavisi od b“ znači da b ide prvi, i strelica ide b → a. Ako se smer pogreši, pitanje „ima li kruga“ i dalje dobija tačan odgovor, pa se greška ne primeti, a redosled izlazi naopako.</li><li><b>Stavke bez ijednog uslova</b> moraju da budu u redosledu. Ako se spisak stavki pravi od uslova, one se izgube.</li><li><b>Deo redosleda nije odgovor.</b> Kad ima kruga, ono što je poređano pre njega je samo početak. Pokretanje migracija do pola je gore nego nijedna.</li><li><b>Promenljiv redosled.</b> Ako se stavke čuvaju u <code>HashMap</code>, redosled može da bude drugačiji pri svakom pokretanju, i uvek ispravan. Za ponovljiv rezultat stavkama daj redne brojeve po ulazu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0207_course_schedule/index.html">207. Course Schedule</a>: Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.</li><li><a href="../problems/leetcode_0210_course_schedule_2/index.html">210. Course Schedule II</a>: Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="red.html">Queue</a><a class="tag" href="ponavljanje-prolaza.html">Repeated passes</a><a class="tag" href="dfs-sa-tri-boje.html">Three-color DFS</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":48,"of":50,"prev":{"name":"Text wrapping","href":"prelamanje-teksta.html"},"next":{"name":"Trie","href":"trie.html"}}]);</script>
+</body>
+</html>

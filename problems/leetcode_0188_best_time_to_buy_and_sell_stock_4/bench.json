@@ -1,0 +1,30 @@
+{
+  "k2": [
+    {"n": 10, "states": 148.3, "fee_search": 690.3, "valley_peak": 167.5},
+    {"n": 30, "states": 293.2, "fee_search": 1539.8, "valley_peak": 401.6},
+    {"n": 100, "states": 775.3, "fee_search": 4136.0, "valley_peak": 1157.2},
+    {"n": 300, "states": 2292.8, "fee_search": 11215.3, "valley_peak": 3042.8},
+    {"n": 1000, "states": 7073.6, "fee_search": 35247.7, "valley_peak": 9619.2}
+  ],
+  "k10": [
+    {"n": 10, "states": 182.4, "fee_search": 609.5, "valley_peak": 172.5},
+    {"n": 30, "states": 463.6, "fee_search": 1707.2, "valley_peak": 343.3},
+    {"n": 100, "states": 1373.6, "fee_search": 4789.0, "valley_peak": 1184.8},
+    {"n": 300, "states": 4027.1, "fee_search": 12365.0, "valley_peak": 3121.0},
+    {"n": 1000, "states": 14088.2, "fee_search": 36351.2, "valley_peak": 9714.3}
+  ],
+  "k100": [
+    {"n": 10, "states": 238.6, "fee_search": 860.6, "valley_peak": 184.2},
+    {"n": 30, "states": 667.5, "fee_search": 1684.1, "valley_peak": 320.1},
+    {"n": 100, "states": 3151.1, "fee_search": 5376.4, "valley_peak": 972.0},
+    {"n": 300, "states": 17219.9, "fee_search": 16116.5, "valley_peak": 2862.7},
+    {"n": 1000, "states": 58753.0, "fee_search": 48787.2, "valley_peak": 10201.3}
+  ],
+  "walk": [
+    {"n": 10, "states": 180.6, "fee_search": 673.2, "valley_peak": 147.8},
+    {"n": 30, "states": 678.8, "fee_search": 1947.1, "valley_peak": 299.9},
+    {"n": 100, "states": 3373.9, "fee_search": 6086.3, "valley_peak": 881.5},
+    {"n": 300, "states": 17224.6, "fee_search": 17874.5, "valley_peak": 2484.0},
+    {"n": 1000, "states": 56547.0, "fee_search": 59292.4, "valley_peak": 9066.8}
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterative deepening</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Iterative deepening</h1><p><b>Iterativno produbljivanje.</b> Pretraga u dubinu sa granicom dužine koja raste 1, 2, 3… Nalazi najkraći put kao pretraga u širinu, a pamti samo jedan put.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="pretraga-u-dubinu.html">Pretraga u dubinu</a> troši malo memorije, samo put od početka do tekućeg stanja, ali prvi put koji nađe nije najkraći. <a href="pretraga-u-sirinu.html">Pretraga u širinu</a> nalazi najkraći, ali drži ceo sloj stanja, i to ume da bude ogromno.</p>
+<p>Iterativno produbljivanje uzima ono što je dobro od obe. Pretraga u dubinu dobija granicu: ne ide dalje od L koraka. Prvo se pusti sa L = 1, pa sa L = 2, pa sa 3, i tako dok ne nađe cilj. Prva granica na kojoj uspe je dužina najkraćeg puta.</p>
+<div class="strip"><div class="step"><span>granica 1</span><div class="cells"><span class="c active"><b>A</b></span><span class="c "><b>B</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>granica 2</span><div class="cells"><span class="c active"><b>A</b></span><span class="c "><b>B</b></span><span class="c "><b>C</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>granica 3</span><div class="cells"><span class="c active"><b>A</b></span><span class="c "><b>B</b></span><span class="c "><b>C</b></span><span class="c found"><b>D</b></span></div></div></div>
+<p>Svaka granica kreće ispočetka. Na prvi pogled je to rasipanje, ali nije veliko.</p></div></section>
+<section><h3>Zašto ponavljanje nije skupo</h3><div><p>Ako svako stanje ima b suseda, granica L obiđe oko bᴸ stanja. Sve ranije granice zajedno obiđu b + b² + … + b^(L−1), što je manje od bᴸ / (b − 1). Za b = 10 ponavljanje dodaje oko 11 %, a za b = 2 udvostruči posao. Poslednja granica uvek košta najviše.</p>
+<pre><span class="t-com">/// Najmanje koraka od `start` do `goal`, sa pamćenjem samo jednog puta.</span>
+<span class="t-kw">fn</span> fewest(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], start: <span class="t-ty">usize</span>, goal: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-com">// Da li postoji put od tačno `left` koraka; `cut` kaže da je granica</span>
+    <span class="t-com">// nešto presekla, pa veća granica ima smisla.</span>
+    <span class="t-kw">fn</span> dfs(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], u: <span class="t-ty">usize</span>, goal: <span class="t-ty">usize</span>, left: <span class="t-ty">usize</span>,
+           on_path: &amp;<span class="t-kw">mut</span> [<span class="t-ty">bool</span>], cut: &amp;<span class="t-kw">mut</span> <span class="t-ty">bool</span>) -&gt; <span class="t-ty">bool</span> {
+        <span class="t-kw">if</span> u == goal {
+            <span class="t-kw">return</span> <span class="t-kw">true</span>;
+        }
+        <span class="t-kw">if</span> left == <span class="t-num">0</span> {
+            *cut = <span class="t-kw">true</span>;
+            <span class="t-kw">return</span> <span class="t-kw">false</span>;
+        }
+        <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> &amp;next[u] {
+            <span class="t-kw">if</span> !on_path[v] {
+                on_path[v] = <span class="t-kw">true</span>;
+                <span class="t-kw">let</span> hit = dfs(next, v, goal, left - <span class="t-num">1</span>, on_path, cut);
+                on_path[v] = <span class="t-kw">false</span>;
+                <span class="t-kw">if</span> hit {
+                    <span class="t-kw">return</span> <span class="t-kw">true</span>;
+                }
+            }
+        }
+        <span class="t-kw">false</span>
+    }
+
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> on_path = vec![<span class="t-kw">false</span>; next.len()];
+    on_path[start] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> limit <span class="t-kw">in</span> <span class="t-num">0</span>..next.len() {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> cut = <span class="t-kw">false</span>;
+        <span class="t-kw">if</span> dfs(next, start, goal, limit, &amp;<span class="t-kw">mut</span> on_path, &amp;<span class="t-kw">mut</span> cut) {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>(limit);
+        }
+        <span class="t-kw">if</span> !cut {
+            <span class="t-kw">return</span> <span class="t-ty">None</span>; <span class="t-com">// svi putevi su se završili sami</span>
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+<span class="t-kw">let</span> g = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">3</span>], vec![<span class="t-num">3</span>], vec![<span class="t-num">4</span>], vec![]];
+assert_eq!(fewest(&amp;g, <span class="t-num">0</span>, <span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(fewest(&amp;g, <span class="t-num">4</span>, <span class="t-num">0</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Kraj kad puta nema</h3><div><p>Ako granica nije presekla nijedan put, svi putevi bez ponavljanja su se završili sami: u stanju bez novih suseda. Veća granica ne bi našla ništa novo, pa se staje. Bez te oznake bi se granica povećavala do broja stanja.</p>
+<p>Ali do tog trenutka su isprobani <b>svi</b> putevi bez ponavljanja, a njih u gustom grafu ima eksponencijalno mnogo. Pretraga u širinu u istoj situaciji obiđe svako stanje jednom. U zadatku <a href="../problems/leetcode_0126_word_ladder_2/index.html#produbljivanje">Word Ladder II</a> merenje „puta nema“ zato nije ni pokušano za veće rečnike.</p></div></section>
+<section><h3>Oznaka „na putu“, ne „posećeno“</h3><div><p>U grafu se ne sme ići u krug, pa stanja na tekućem putu moraju biti obeležena. Ali oznaka se skida na povratku: drugi put sme da prođe kroz isto stanje. Globalna oznaka „posećeno“ bi ubrzala pretragu, ali bi izgubila puteve: stanje prvi put viđeno dugim putem ne bi bilo dostupno kraćem iz kasnijeg pokušaja.</p></div></section>
+<section><h3>Kada se koristi</h3><div><ul><li><b>Ogroman ili beskonačan prostor stanja</b> sa ciljem na maloj dubini: slagalice, šah, planiranje poteza. Red pretrage u širinu ne bi stao u memoriju.</li><li><b>Kao osnova za IDA\</b>*, gde granica nije broj koraka, nego procena ukupne cene.</li></ul></div></section>
+<section><h3>Kada ne</h3><div><ul><li>Kad graf staje u memoriju, pretraga u širinu obiđe svako stanje jednom, a ovde se ista stanja obilaze mnogo puta, različitim putevima.</li><li>Kad puta možda nema, jer se tada isprobaju svi putevi.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Provera cilja pre provere granice.</b> Inače put koji stigne tačno na granici bude presečen.</li><li><b>Granica 0</b> znači da je početak i cilj; obično se kreće od nje ili od 1, zavisno od toga da li to može da se desi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0126_word_ladder_2/index.html">126. Word Ladder II</a>: Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":61,"of":145,"prev":{"name":"Interval DP","href":"dp-po-intervalima.html"},"next":{"name":"Kadane's algorithm","href":"kadaneov-algoritam.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting by concatenation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Sorting by concatenation</h1><p><b>Sortiranje po spoju.</b> Delovi se ređaju po tome da li je spoj „ab“ veći od spoja „ba“. Isti poredak daje i ključ po elementu: cifre ponovljene bez kraja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Dati su komadi teksta ili brojevi, i treba ih nadovezati tako da ceo zapis bude najveći (ili najmanji). Redosled po veličini ne valja, jer je 34 veće od 9, a zapis treba da počne devetkom. Ni azbučni ne valja uvek: po njemu je 30 ispred 3, a 330 je veće od 303.</p>
+<p>Pravilo koje radi poredi <b>spojeve</b>: a ide pre b ako je ab veće od ba.</p>
+<div class="strip"><div class="step"><span>9 pa 34, prema 34 pa 9</span><div class="cells"><span class="c found"><b>9</b></span><span class="c found"><b>3</b></span><span class="c found"><b>4</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>9</b></span></div></div><div class="step"><span>3 pa 30, prema 30 pa 3</span><div class="cells"><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>0</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>3</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> largest(numbers: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> words: <span class="t-ty">Vec</span>&lt;<span class="t-ty">String</span>&gt; = numbers.iter().map(<span class="t-ty">u32</span>::to_string).collect();
+    <span class="t-com">// b pa a: obrnuto poređenje, da veći spoj bude ranije</span>
+    words.sort_by(|a, b| format!(<span class="t-num">"{b}{a}"</span>).cmp(&amp;format!(<span class="t-num">"{a}{b}"</span>)));
+    words.concat()
+}
+
+assert_eq!(largest(&amp;[<span class="t-num">3</span>, <span class="t-num">30</span>, <span class="t-num">34</span>, <span class="t-num">9</span>]), <span class="t-num">"934330"</span>);
+assert_eq!(largest(&amp;[<span class="t-num">10</span>, <span class="t-num">2</span>]), <span class="t-num">"210"</span>);</pre></div></section>
+<section><h3>Zašto je rezultat najveći</h3><div><p>Uzmi najveći mogući zapis i pogledaj bilo koja dva suseda u njemu, b pa a. Kad oni zamene mesta, sve levo i sve desno od njih ostaje isto, a dužina para je ista. Ako je ab veće od ba, ceo zapis je porastao. To je nemoguće, jer je već bio najveći. U njemu dakle nema nijednog naopakog para suseda, a to je isto što i sortiran po ovom pravilu.</p>
+<p>Ovakvo rezonovanje, „zameni dva suseda i vidi da li je bolje“, dokazuje i mnoge druge <a href="pohlepni-izbor.html">pohlepne izbore</a>, na primer redosled poslova sa najmanjim ukupnim čekanjem.</p></div></section>
+<section><h3>Da li po tom pravilu sme da se sortira</h3><div><p>Sortiranje ne poredi svaka dva elementa. Iz „a pre b“ i „b pre c“ zaključuje „a pre c“. Pravilo koje gleda samo parove to ne mora da ispunjava; papir, kamen i makaze ga ne ispunjavaju. Zato ga treba dokazati.</p>
+<p>Neka a ima p cifara, a b ima q. Tada je:</p>
+<ul><li>ab = a · 10^q + b, a ba = b · 10^p + a;</li><li>ab je veće od ba kad je a · (10^q − 1) veće od b · (10^p − 1);</li><li>to je isto što i a / (10^p − 1) veće od b / (10^q − 1).</li></ul>
+<p>U poslednjem redu je levo broj koji zavisi <b>samo od a</b>, a desno isti takav samo od b. Poređenje spojeva je dakle prerušeno poređenje dva obična broja, a za njih „veće od“ uvek može da se nastavi. Kruga ne može da bude.</p></div></section>
+<section><h3>Ključ po elementu</h3><div><p>Iz istog računa sledi i više od dokaza. Razlomak a / (10^p − 1) je beskonačni decimalni zapis u kome se cifre broja a ponavljaju: 34/99 = 0,343434... Umesto da se porede parovi, svakom elementu može da se dodeli ključ:</p>
+<div class="strip"><div class="step"><span>ključ za 9 </span><div class="cells"><span class="c found"><b>9</b></span><span class="c "><b>9</b></span><span class="c "><b>9</b></span><span class="c "><b>9</b></span><span class="c "><b>9</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>ključ za 34</span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>ključ za 3 </span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>ključ za 30</span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Kratkom broju za poređenje nedostaju cifre, i ovo su baš one koje treba zamisliti.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+
+<span class="t-com">/// Prvih 18 cifara od xxx...; dovoljno za brojeve do 10 cifara.</span>
+<span class="t-kw">fn</span> key(x: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> nines = 10_u128.pow(x.checked_ilog10().unwrap_or(<span class="t-num">0</span>) + <span class="t-num">1</span>) - <span class="t-num">1</span>;
+    (u128::from(x) * 10_u128.pow(<span class="t-num">18</span>) / nines) <span class="t-kw">as</span> <span class="t-ty">u64</span>
+}
+
+assert_eq!(key(<span class="t-num">34</span>), <span class="t-num">343_434_343_434_343_434</span>);
+assert!(key(<span class="t-num">3</span>) &gt; key(<span class="t-num">30</span>));
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">3</span>, <span class="t-num">30</span>, <span class="t-num">34</span>, <span class="t-num">9</span>];
+numbers.sort_by_cached_key(|&amp;x| <span class="t-ty">Reverse</span>(key(x)));
+assert_eq!(numbers, [<span class="t-num">9</span>, <span class="t-num">34</span>, <span class="t-num">3</span>, <span class="t-num">30</span>]);</pre>
+<p>Koliko cifara je dovoljno? Ako se dva ponavljajuća zapisa, jedan na p a drugi na q cifara, slažu na prvih p + q − 1 mesta, slažu se zauvek. Za brojeve do deset cifara to je 18 mesta (dužine 10 i 9), taman u <code>u64</code>. Kad su ključevi jednaki, kao kod 12 i 1212, jednaki su i spojevi, pa redosled ta dva ne menja rezultat.</p>
+<p>Prednost ključa je što se pravi jednom po elementu, a ne u svakom poređenju. Koliko to vredi, izmereno je u <a href="../problems/leetcode_0179_largest_number/index.html#kljuc">zadatku 179</a>. Tamo se vidi i gde gubi: na nizovima od tri do pet brojeva.</p></div></section>
+<section><h3>Spoj bez pravljenja teksta</h3><div><p>Za brojeve spoj može i da se izračuna, kao u rešenju <a href="../problems/leetcode_0179_largest_number/index.html#brojevi">Spoj kao broj</a>:</p>
+<pre><span class="t-kw">fn</span> joined(a: <span class="t-ty">u64</span>, b: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    a * 10_u64.pow(b.checked_ilog10().unwrap_or(<span class="t-num">0</span>) + <span class="t-num">1</span>) + b
+}
+
+assert_eq!(joined(<span class="t-num">3</span>, <span class="t-num">30</span>), <span class="t-num">330</span>);
+assert_eq!(joined(<span class="t-num">30</span>, <span class="t-num">3</span>), <span class="t-num">303</span>);
+assert_eq!(joined(<span class="t-num">7</span>, <span class="t-num">0</span>), <span class="t-num">70</span>); <span class="t-com">// nula ima jednu cifru</span></pre>
+<p>Za tekstove proizvoljne dužine može da se poredi bez ijednog novog teksta, jer se iteratori nadovezuju i porede element po element:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+
+<span class="t-kw">fn</span> by_joined(a: &amp;<span class="t-ty">str</span>, b: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">Ordering</span> {
+    a.bytes().chain(b.bytes()).cmp(b.bytes().chain(a.bytes()))
+}
+
+<span class="t-com">// najmanji spoj: sortira se bez okretanja</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> parts = [<span class="t-num">"jibw"</span>, <span class="t-num">"ji"</span>, <span class="t-num">"jp"</span>, <span class="t-num">"bw"</span>, <span class="t-num">"jibw"</span>];
+parts.sort_by(|a, b| by_joined(a, b));
+assert_eq!(parts.concat(), <span class="t-num">"bwjibwjibwjijp"</span>);</pre>
+<p>Poslednji primer pokazuje i da tehnika ne važi samo za cifre. Za tekstove nad bilo kojom azbukom važi isti dokaz, samo sa drugom osnovom umesto 10.</p></div></section>
+<section><h3>Složenost</h3><div><p>O(n log n) poređenja, svako srazmerno dužini dva elementa. Kad je dužina ograničena, kao u zadatku 179, to je O(n log n) ukupno.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ne mora da se potroši sve.</b> Kad se bira k delova od n, dužine zapisa nisu iste, pa dokaz sa zamenom suseda ne važi za sam izbor.</li><li><b>Deo sme da se seče ili okrene.</b> Tada broj mogućnosti nije samo redosled.</li><li><b>Dovoljan je običan azbučni red.</b> Ako su svi delovi iste dužine, ab &gt; ba je isto što i a &gt; b.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Same nule.</b> Spoj od <code>[0, 0]</code> je „00“. Ako se traži broj, proveri prvi element posle sortiranja.</li><li><b>Prelivanje.</b> Spoj 999.999.999 i 1.000.000.000 je oko 10¹⁹: ne staje u <code>i64</code>, a u <code>u64</code> staje.</li><li><b>Razlomak u <code>f64</code>.</b> Ključ a / (10^p − 1) ima mnogo cifara koje <code>f64</code> ne može da zapamti:</li></ul>
+<pre><span class="t-kw">let</span> (a, b) = (777_777_787_u64, 77_777_778_u64);
+assert_eq!(a <span class="t-kw">as</span> <span class="t-ty">f64</span> / <span class="t-num">999_999_999</span>.<span class="t-num">0</span>, b <span class="t-kw">as</span> <span class="t-ty">f64</span> / <span class="t-num">99_999_999</span>.<span class="t-num">0</span>);
+<span class="t-com">// a spojevi nisu isti</span>
+assert_ne!(format!(<span class="t-num">"{a}{b}"</span>), format!(<span class="t-num">"{b}{a}"</span>));</pre>
+<ul><li><b>Prekratak ključ.</b> Brojevi 111111121 i 11111112 imaju istih prvih 15 cifara u ponavljanju, a razilaze se tek na šesnaestom mestu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0179_largest_number/index.html">179. Largest Number</a>: Poređaj brojeve tako da spojeni daju najveći mogući zapis.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sort-by.html">sort_by</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="sort-unstable-by-key.html">sort_unstable_by_key</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":121,"of":145,"prev":{"name":"Sorting","href":"sortiranje.html"},"next":{"name":"Spiral traversal","href":"obilazak-po-spirali.html"}}]);</script>
+</body>
+</html>

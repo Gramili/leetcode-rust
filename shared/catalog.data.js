@@ -1,0 +1,22191 @@
+// Generisano: node scripts/dev/build.mjs. Ne menjati ručno.
+window.LC_CATALOG = {
+ "rows": [
+  {
+   "number": 1,
+   "title": "Two Sum",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/two-sum/",
+   "page": "problems/leetcode_0001_two_sum/index.html",
+   "date": "2026-12-12",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Nađi indekse dva elementa čiji je zbir target.",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Brute force",
+    "Complement lookup",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "if let",
+    "match guards",
+    "Ordering",
+    "sort_unstable_by_key",
+    "with_capacity"
+   ],
+   "best": "HashMap, jedan prolaz",
+   "chosen": [
+    "Complement lookup"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Sortiranje + dva pokazivača",
+    "HashMap, dva prolaza",
+    "HashMap, jedan prolaz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 2,
+   "title": "Add Two Numbers",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/add-two-numbers/",
+   "page": "problems/leetcode_0002_add_two_numbers/index.html",
+   "date": "2026-12-12",
+   "card": "samo vežba: velike brojeve sabira gotova biblioteka, a ne lista cifara",
+   "summary": "Saberi dva broja zapisana kao povezane liste cifara.",
+   "topics": [
+    "Linked list",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Carry propagation",
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "get_or_insert_with",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take",
+    "while let"
+   ],
+   "best": "Izmena u mestu",
+   "chosen": [
+    "Carry propagation",
+    "In-place modification"
+   ],
+   "time": "O(max(m, n))",
+   "space": "O(1)",
+   "solutions": [
+    "Preko nizova",
+    "Rekurzija",
+    "Nova lista u petlji",
+    "Izmena u mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 3,
+   "title": "Longest Substring Without Repeating Characters",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+   "page": "problems/leetcode_0003_longest_substring/index.html",
+   "date": "2026-12-13",
+   "card": "najduzi-deo",
+   "summary": "Nađi dužinu najduže podniske bez ponovljenih znakova.",
+   "topics": [
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Direct addressing",
+    "Sliding window"
+   ],
+   "structures": [
+    "Array",
+    "HashMap",
+    "HashSet"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate",
+    "if let"
+   ],
+   "best": "Klizni prozor, tabela",
+   "chosen": [
+    "Direct addressing",
+    "Sliding window"
+   ],
+   "time": "O(n)",
+   "space": "O(k)",
+   "solutions": [
+    "Gruba sila",
+    "Klizni prozor, skup",
+    "Klizni prozor, mapa",
+    "Klizni prozor, tabela"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 4,
+   "title": "Median of Two Sorted Arrays",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+   "page": "problems/leetcode_0004_median/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: za medijanu je u praksi dovoljan select_nth_unstable ili spajanje",
+   "summary": "Nađi medijanu svih brojeva iz dva sortirana niza.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Quickselect",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "i32::MIN and i32::MAX",
+    "Lifetimes",
+    "mem::swap",
+    "Slice"
+   ],
+   "best": "Binarna pretraga podele",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(log min(m, n))",
+   "space": "O(1)",
+   "solutions": [
+    "Spoji i sortiraj",
+    "Dva pokazivača",
+    "Odbacivanje do k-tog",
+    "Binarna pretraga podele"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 5,
+   "title": "Longest Palindromic Substring",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+   "page": "problems/leetcode_0005_longest_palindrome/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: palindromi se u stvarnim podacima gotovo ne traže",
+   "summary": "Nađi najduži deo teksta koji se isto čita sa obe strane.",
+   "topics": [
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Expand around center",
+    "Manacher's algorithm"
+   ],
+   "structures": [
+    "Matrix",
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate"
+   ],
+   "best": "Manacherov algoritam",
+   "chosen": [
+    "Manacher's algorithm"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela",
+    "Širenje iz centra",
+    "Manacherov algoritam"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 6,
+   "title": "Zigzag Conversion",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/zigzag-conversion/",
+   "page": "problems/leetcode_0006_zigzag/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: ovakav raspored slova nema primenu",
+   "summary": "Upiši tekst cik-cak u redove, pa ga pročitaj red po red.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Cycle and stride",
+    "Simulation"
+   ],
+   "structures": [
+    "Matrix",
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate",
+    "step_by",
+    "with_capacity"
+   ],
+   "best": "Računanje indeksa",
+   "chosen": [
+    "Cycle and stride"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Matrica",
+    "Tekst po redu",
+    "Računanje indeksa"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 7,
+   "title": "Reverse Integer",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/reverse-integer/",
+   "page": "problems/leetcode_0007_reverse_integer/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: praktičan je samo račun sa proverom, a njega daje checked_mul",
+   "summary": "Obrni cifre celog broja, a vrati 0 ako rezultat ne staje u 32 bita.",
+   "topics": [
+    "Math"
+   ],
+   "techniques": [
+    "Digit by digit"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "checked_mul",
+    "match guards",
+    "parse",
+    "rev"
+   ],
+   "best": "Provera u svakom koraku",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Preko teksta",
+    "Širi tip, i64",
+    "Provera u svakom koraku"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 8,
+   "title": "String to Integer (atoi)",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+   "page": "problems/leetcode_0008_atoi/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Čitanje brojeva iz nepouzdanog teksta",
+   "summary": "Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.",
+   "topics": [
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Finite automaton"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "enum",
+    "parse",
+    "saturating_mul",
+    "while let"
+   ],
+   "best": "Jedan prolaz",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Isečak i parse",
+    "Konačni automat",
+    "Jedan prolaz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 9,
+   "title": "Palindrome Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/palindrome-number/",
+   "page": "problems/leetcode_0009_palindrome_number/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: provera je jedan red nad tekstom broja",
+   "summary": "Proveri da li se broj isto čita sleva nadesno i zdesna nalevo.",
+   "topics": [
+    "Math",
+    "Palindrome"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Two pointers"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "as_bytes"
+   ],
+   "best": "Obrni samo polovinu",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Preko teksta",
+    "Obrni ceo broj",
+    "Obrni samo polovinu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 10,
+   "title": "Regular Expression Matching",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/regular-expression-matching/",
+   "page": "problems/leetcode_0010_regular_expression/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: za regularne izraze se koristi gotova biblioteka",
+   "summary": "Da li obrazac sa tačkom i zvezdicom opisuje ceo tekst?",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Dynamic programming",
+    "Finite automaton",
+    "Memoization",
+    "Recursion"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "if let",
+    "mem::swap",
+    "Slice patterns"
+   ],
+   "best": "Automat",
+   "chosen": [
+    "Finite automaton"
+   ],
+   "time": "O(m · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Rekurzija",
+    "Rekurzija sa pamćenjem",
+    "Cela tabela",
+    "Tabela u jednom redu",
+    "Automat"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 11,
+   "title": "Container With Most Water",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/container-with-most-water/",
+   "page": "problems/leetcode_0011_container_with_most_water/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: oblik zadatka se ne sreće van vežbanja",
+   "summary": "Izaberi dve linije između kojih staje najviše vode.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Greedy",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "Reverse",
+    "sort_unstable_by_key"
+   ],
+   "best": "Dva pokazivača",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Od najviše linije",
+    "Dva pokazivača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 12,
+   "title": "Integer to Roman",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/integer-to-roman/",
+   "page": "problems/leetcode_0012_integer_to_roman/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: rimski brojevi su uzak slučaj, rešava ga mala tabela",
+   "summary": "Napiši ceo broj od 1 do 3999 rimskim brojevima.",
+   "topics": [
+    "Math",
+    "Roman numerals",
+    "Strings"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Direct addressing",
+    "Greedy"
+   ],
+   "structures": [
+    "Array",
+    "String"
+   ],
+   "rust": [
+    "const",
+    "match"
+   ],
+   "best": "Gotova tabela",
+   "chosen": [
+    "Digit by digit",
+    "Direct addressing"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Pohlepno",
+    "Pravilo po cifri",
+    "Gotova tabela"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 13,
+   "title": "Roman to Integer",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/roman-to-integer/",
+   "page": "problems/leetcode_0013_roman_to_integer/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: rimski brojevi su uzak slučaj, rešava ga mala tabela",
+   "summary": "Pročitaj rimski broj i vrati njegovu vrednost.",
+   "topics": [
+    "Math",
+    "Roman numerals",
+    "Strings"
+   ],
+   "techniques": [
+    "Direct addressing",
+    "Greedy"
+   ],
+   "structures": [
+    "Array",
+    "HashMap",
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "const",
+    "rev",
+    "strip_prefix",
+    "while let"
+   ],
+   "best": "Zdesna nalevo",
+   "chosen": [
+    "Direct addressing"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Skidanje sa početka",
+    "Heš mapa",
+    "Zdesna nalevo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 14,
+   "title": "Longest Common Prefix",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/longest-common-prefix/",
+   "page": "problems/leetcode_0014_longest_common_prefix/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: običan prolaz kroz slova, izbor metode ne pravi razliku",
+   "summary": "Nađi najduži početak koji imaju sve reči.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Binary search"
+   ],
+   "structures": [
+    "String",
+    "Trie"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "enumerate",
+    "take_while",
+    "zip"
+   ],
+   "best": "Dve krajnje reči",
+   "chosen": [],
+   "time": "O(m · n)",
+   "space": "O(1)",
+   "solutions": [
+    "Reč po reč",
+    "Kolona po kolona",
+    "Binarna pretraga dužine",
+    "Trie",
+    "Dve krajnje reči"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 15,
+   "title": "3Sum",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/3sum/",
+   "page": "problems/leetcode_0015_three_sum/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: trojke sa tačnim zbirom se retko traže; parove pokriva uparivanje",
+   "summary": "Nađi sve različite trojke brojeva čiji je zbir nula.",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Brute force",
+    "Complement lookup",
+    "Skipping duplicates",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "Ordering",
+    "Slice"
+   ],
+   "best": "Sortiranje i dva pokazivača",
+   "chosen": [
+    "Skipping duplicates",
+    "Sorting",
+    "Two pointers"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Heš skup",
+    "Sortiranje i dva pokazivača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 16,
+   "title": "3Sum Closest",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/3sum-closest/",
+   "page": "problems/leetcode_0016_three_sum_closest/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: trojke sa najbližim zbirom se retko traže",
+   "summary": "Nađi zbir tri broja koji je najbliži zadatom cilju.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "Ordering",
+    "partition_point",
+    "Slice"
+   ],
+   "best": "Sortiranje i dva pokazivača",
+   "chosen": [
+    "Sorting",
+    "Two pointers"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Binarna pretraga trećeg",
+    "Sortiranje i dva pokazivača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 17,
+   "title": "Letter Combinations of a Phone Number",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+   "page": "problems/leetcode_0017_letter_combinations/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Nabroj sve reči koje mogu da se otkucaju datim ciframa.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Direct addressing",
+    "Recursion"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "flat_map",
+    "push and pop",
+    "Slice patterns",
+    "with_capacity"
+   ],
+   "best": "Vraćanje unazad",
+   "chosen": [
+    "Backtracking"
+   ],
+   "time": "O(n · 4ⁿ)",
+   "space": "O(n)",
+   "solutions": [
+    "Red po red",
+    "Brojanje",
+    "Vraćanje unazad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 18,
+   "title": "4Sum",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/4sum/",
+   "page": "problems/leetcode_0018_four_sum/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: četvorke sa tačnim zbirom se retko traže",
+   "summary": "Nađi sve različite četvorke brojeva čiji je zbir target.",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Brute force",
+    "Complement lookup",
+    "Skipping duplicates",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "i64::from",
+    "if let",
+    "Ordering",
+    "Slice"
+   ],
+   "best": "Dva pokazivača sa odsecanjem",
+   "chosen": [
+    "Skipping duplicates",
+    "Sorting",
+    "Two pointers"
+   ],
+   "time": "O(n³)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Zbirovi parova",
+    "Dva pokazivača sa odsecanjem"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 19,
+   "title": "Remove Nth Node From End of List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+   "page": "problems/leetcode_0019_remove_nth/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste se u Rustu retko prave ručno",
+   "summary": "Ukloni n-ti čvor povezane liste, brojano od kraja.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion",
+    "Slow and fast pointers"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "let else",
+    "&mut Option",
+    "Option<Box<T>>",
+    "take",
+    "while let"
+   ],
+   "best": "Dva prolaza",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Čvorovi u nizu",
+    "Rekurzija",
+    "Spori i brzi pokazivač",
+    "Dva prolaza"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 20,
+   "title": "Valid Parentheses",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/valid-parentheses/",
+   "page": "problems/leetcode_0020_valid_parentheses/index.html",
+   "date": "2026-12-13",
+   "card": "ugnjezdjenost",
+   "summary": "Proveri da li se sve zagrade zatvaraju ispravnim redom.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion",
+    "Simulation"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "? operator",
+    "Slice",
+    "while let"
+   ],
+   "best": "Stek u samom ulazu",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Brisanje parova",
+    "Rekurzija",
+    "Stek",
+    "Stek u samom ulazu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 21,
+   "title": "Merge Two Sorted Lists",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+   "page": "problems/leetcode_0021_merge_two_lists/index.html",
+   "date": "2026-12-13",
+   "card": "spajanje-uredjenih",
+   "summary": "Spoji dve sortirane povezane liste u jednu sortiranu.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "In-place modification",
+    "Merging sorted arrays",
+    "Recursion",
+    "Sorting"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "match",
+    "mem::swap",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take",
+    "while let"
+   ],
+   "best": "Zamena ostataka",
+   "chosen": [
+    "In-place modification",
+    "Merging sorted arrays"
+   ],
+   "time": "O(m + n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sortiranje čvorova",
+    "Rekurzija",
+    "Čvor po čvor",
+    "Zamena ostataka"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 22,
+   "title": "Generate Parentheses",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/generate-parentheses/",
+   "page": "problems/leetcode_0022_generate_parentheses/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: nabrajanje ispravnih zagrada nema primenu",
+   "summary": "Napiši sve ispravne rasporede od n parova zagrada.",
+   "topics": [
+    "Catalan numbers",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Dynamic programming",
+    "Recursion"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "push and pop",
+    "Slice",
+    "with_capacity"
+   ],
+   "best": "Vraćanje unazad",
+   "chosen": [
+    "Backtracking"
+   ],
+   "time": "O(n · Cₙ)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Rastavljanje po prvom paru",
+    "Sledeći po redu",
+    "Vraćanje unazad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 23,
+   "title": "Merge k Sorted Lists",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+   "page": "problems/leetcode_0023_merge_k_lists/index.html",
+   "date": "2026-12-13",
+   "card": "spajanje-uredjenih",
+   "summary": "Spoji k sortiranih povezanih lista u jednu sortiranu.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Divide and conquer",
+    "In-place modification",
+    "Merging sorted arrays",
+    "Sorting"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "if let",
+    "mem::swap",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "Reverse",
+    "step_by",
+    "take",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Spajanje u parovima",
+   "chosen": [
+    "Divide and conquer",
+    "Merging sorted arrays"
+   ],
+   "time": "O(n log k)",
+   "space": "O(1)",
+   "solutions": [
+    "Sortiranje čvorova",
+    "Jedna po jedna",
+    "Hip sa počecima",
+    "Spajanje u parovima"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 24,
+   "title": "Swap Nodes in Pairs",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+   "page": "problems/leetcode_0024_swap_pairs/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste se u Rustu retko prave ručno",
+   "summary": "Zameni mesta svaka dva susedna čvora povezane liste.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "chunks",
+    "let else",
+    "&mut Option",
+    "? operator",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take",
+    "while let"
+   ],
+   "best": "Izmena u mestu",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Čvorovi u nizu",
+    "Rekurzija",
+    "Izmena u mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 25,
+   "title": "Reverse Nodes in k-Group",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+   "page": "problems/leetcode_0025_reverse_k_group/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste se u Rustu retko prave ručno",
+   "summary": "Obrni svaku grupu od k uzastopnih čvorova povezane liste.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "In-place modification",
+    "Recursion",
+    "Reversing a linked list"
+   ],
+   "structures": [
+    "Linked list",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "chunks",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "push and pop",
+    "take",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Izmena u mestu",
+   "chosen": [
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Čvorovi u nizu",
+    "Rekurzija",
+    "Stek",
+    "Izmena u mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 26,
+   "title": "Remove Duplicates from Sorted Array",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+   "page": "problems/leetcode_0026_remove_duplicates/index.html",
+   "date": "2026-12-13",
+   "card": "bez-duplikata",
+   "summary": "U sortiranom nizu ostavi svaku vrednost samo jednom.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Doubling",
+    "In-place modification",
+    "Read and write pointers",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "dedup",
+    "partition_point",
+    "zip"
+   ],
+   "best": "Čitanje i pisanje",
+   "chosen": [
+    "Read and write pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Izbacivanje",
+    "Uređen skup",
+    "Skokovi do kraja grupe",
+    "Čitanje i pisanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 27,
+   "title": "Remove Element",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/remove-element/",
+   "page": "problems/leetcode_0027_remove_element/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: to je ugrađeni retain",
+   "summary": "Ukloni iz niza svako pojavljivanje datog broja, u istom nizu.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Read and write pointers",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "retain",
+    "Slice",
+    "swap_remove"
+   ],
+   "best": "Čitanje i pisanje",
+   "chosen": [
+    "Read and write pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Izbacivanje",
+    "Nov niz",
+    "Zamena sa poslednjim",
+    "Čitanje i pisanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 28,
+   "title": "Find the Index of the First Occurrence in a String",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+   "page": "problems/leetcode_0028_first_occurrence/index.html",
+   "date": "2026-12-13",
+   "card": "tekst-u-tekstu",
+   "summary": "Nađi gde se data reč prvi put pojavljuje u tekstu.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Direct addressing",
+    "Knuth-Morris-Pratt",
+    "Rolling hash"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate",
+    "str::find",
+    "while let",
+    "windows"
+   ],
+   "best": "Ugrađeno find",
+   "chosen": [],
+   "time": "O(m + n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Kotrljajući heš",
+    "Horspul",
+    "Knut-Moris-Prat",
+    "Ugrađeno find"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 29,
+   "title": "Divide Two Integers",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/divide-two-integers/",
+   "page": "problems/leetcode_0029_divide_integers/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: deljenje radi procesor",
+   "summary": "Podeli dva cela broja bez množenja, deljenja i ostatka.",
+   "topics": [
+    "Bit manipulation",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Digit by digit",
+    "Doubling",
+    "Recursion"
+   ],
+   "structures": [
+    "Stack"
+   ],
+   "rust": [
+    "Bit shifts",
+    "i32::MIN and i32::MAX",
+    "rev",
+    "unsigned_abs"
+   ],
+   "best": "Bit po bit",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Ponovljeno oduzimanje",
+    "Udvostručavanje",
+    "Rekurzija",
+    "Bit po bit"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 30,
+   "title": "Substring with Concatenation of All Words",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
+   "page": "problems/leetcode_0030_concatenation_substring/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: redosled reči po spisku se u praksi ne traži ovako",
+   "summary": "Nađi delove teksta koji su nastali spajanjem svih datih reči.",
+   "topics": [
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Counting",
+    "Direct addressing",
+    "Rolling hash",
+    "Sliding window"
+   ],
+   "structures": [
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "chunks_exact",
+    "entry",
+    "let else",
+    "step_by",
+    "windows"
+   ],
+   "best": "Reči kao brojevi",
+   "chosen": [
+    "Counting",
+    "Direct addressing",
+    "Sliding window"
+   ],
+   "time": "O(k · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Zbir otisaka",
+    "Klizni prozor",
+    "Reči kao brojevi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 31,
+   "title": "Next Permutation",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/next-permutation/",
+   "page": "problems/leetcode_0031_next_permutation/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Preuredi niz u sledeći redosled istih brojeva.",
+   "topics": [
+    "Array",
+    "Lexicographic order",
+    "Permutations"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Counting",
+    "Direct addressing",
+    "In-place modification",
+    "Sorting"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "rev",
+    "rposition",
+    "Slice",
+    "swap and reverse",
+    "windows"
+   ],
+   "best": "Obrtanje repa",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svi redosledi",
+    "Mesto po mesto",
+    "Brojanje repa",
+    "Obrtanje repa"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 32,
+   "title": "Longest Valid Parentheses",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/longest-valid-parentheses/",
+   "page": "problems/leetcode_0032_longest_valid_parentheses/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: proveru zagrada pokriva kartica, a najduži ispravan deo se ne traži",
+   "summary": "Nađi dužinu najdužeg dela teksta sa ispravno zatvorenim zagradama.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Counting",
+    "Dynamic programming"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "let else",
+    "match",
+    "push and pop",
+    "rev",
+    "zip"
+   ],
+   "best": "Dva prolaza",
+   "chosen": [
+    "Counting"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Kraj na svakom mestu",
+    "Stek mesta",
+    "Dva prolaza"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 33,
+   "title": "Search in Rotated Sorted Array",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+   "page": "problems/leetcode_0033_search_rotated/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: kružni niz je VecDeque, a on već ima binary_search",
+   "summary": "Nađi mesto broja u rastućem nizu čiji je početak prebačen na kraj.",
+   "topics": [
+    "Array",
+    "Rotated array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "binary_search",
+    "match",
+    "partition_point",
+    "Slice"
+   ],
+   "best": "Dopunjen ključ",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Prekid pa pretraga",
+    "Sortirana polovina",
+    "Dopunjen ključ"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 34,
+   "title": "Find First and Last Position of Element in Sorted Array",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+   "page": "problems/leetcode_0034_first_last_position/index.html",
+   "date": "2026-12-13",
+   "card": "opseg-u-uredjenom",
+   "summary": "Nađi prvo i poslednje mesto broja u sortiranom nizu sa ponavljanjima.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Doubling"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "binary_search",
+    "enumerate",
+    "let else",
+    "partition_point",
+    "Slice"
+   ],
+   "best": "Skokovi",
+   "chosen": [
+    "Binary search",
+    "Doubling"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Pogodi pa se širi",
+    "Dve granice",
+    "Skokovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 35,
+   "title": "Search Insert Position",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/search-insert-position/",
+   "page": "problems/leetcode_0035_search_insert/index.html",
+   "date": "2026-12-13",
+   "card": "opseg-u-uredjenom",
+   "summary": "Nađi mesto broja u rastućem nizu, ili mesto na kom bi stajao.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Branchless search",
+    "Brute force",
+    "Interpolation search"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "match",
+    "Ordering"
+   ],
+   "best": "Bez grananja",
+   "chosen": [
+    "Binary search",
+    "Branchless search"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Tri ishoda",
+    "Procena mesta",
+    "Bez grananja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 36,
+   "title": "Valid Sudoku",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/valid-sudoku/",
+   "page": "problems/leetcode_0036_valid_sudoku/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: provera pravila jedne igre, obični skupovi",
+   "summary": "Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Hash table"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Brute force",
+    "Direct addressing"
+   ],
+   "structures": [
+    "Array",
+    "HashSet",
+    "Matrix"
+   ],
+   "rust": [
+    "any and all",
+    "Bit shifts",
+    "enum",
+    "enumerate"
+   ],
+   "best": "Bitmaske",
+   "chosen": [
+    "Bitmask"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Po definiciji",
+    "Skup zapisa",
+    "Tabele",
+    "Bitmaske"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 37,
+   "title": "Sudoku Solver",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/sudoku-solver/",
+   "page": "problems/leetcode_0037_sudoku_solver/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Raspored uz ograničenja",
+   "summary": "Popuni sudoku tablu tako da svaki red, kolona i kvadrat imaju sve cifre.",
+   "topics": [
+    "Bit manipulation",
+    "Recursion"
+   ],
+   "techniques": [
+    "Algorithm X",
+    "Backtracking",
+    "Bitmask",
+    "Constraint propagation",
+    "Minimum remaining values"
+   ],
+   "structures": [
+    "Array",
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Bit shifts",
+    "let else",
+    "retain",
+    "trailing_zeros and count_ones"
+   ],
+   "best": "Širenje ograničenja",
+   "chosen": [
+    "Backtracking",
+    "Bitmask",
+    "Constraint propagation",
+    "Minimum remaining values"
+   ],
+   "time": "O(9ᵐ)",
+   "space": "O(m²)",
+   "solutions": [
+    "Redom",
+    "Najmanje mogućnosti prvo",
+    "Tačno pokrivanje",
+    "Širenje ograničenja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 38,
+   "title": "Count and Say",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/count-and-say/",
+   "page": "problems/leetcode_0038_count_and_say/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: opis niza ciframa nema primenu",
+   "summary": "Svaki član niza opisuje prethodni: koliko istih cifara zaredom, pa koja cifra.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Grouping consecutive runs",
+    "Recursion",
+    "Simulation",
+    "Two pointers"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "chunk_by",
+    "let else",
+    "mem::swap",
+    "with_capacity"
+   ],
+   "best": "Dva niza",
+   "chosen": [
+    "Grouping consecutive runs"
+   ],
+   "time": "O(1,3ⁿ)",
+   "space": "O(1,3ⁿ)",
+   "solutions": [
+    "Rekurzija",
+    "Dva niza",
+    "Lanac brojača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 39,
+   "title": "Combination Sum",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/combination-sum/",
+   "page": "problems/leetcode_0039_combination_sum/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Izbor stavki do zadatog zbira",
+   "summary": "Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Combinations"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Doubling",
+    "Dynamic programming",
+    "Knapsack",
+    "Pruning",
+    "Recursion"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "clone",
+    "enumerate",
+    "push and pop",
+    "rev",
+    "Slice"
+   ],
+   "best": "Dostižni zbirovi",
+   "chosen": [
+    "Backtracking",
+    "Knapsack",
+    "Pruning"
+   ],
+   "time": "O(n · h · K)",
+   "space": "O(n + h)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela po zbiru",
+    "Vraćanje unazad",
+    "Dostižni zbirovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 40,
+   "title": "Combination Sum II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/combination-sum-ii/",
+   "page": "problems/leetcode_0040_combination_sum_2/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Izbor stavki do zadatog zbira",
+   "summary": "Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Combinations"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Dynamic programming",
+    "Knapsack",
+    "Pruning",
+    "Recursion",
+    "Skipping duplicates",
+    "Sorting"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "chunk_by",
+    "clone",
+    "enumerate",
+    "push and pop",
+    "rev",
+    "Slice"
+   ],
+   "best": "Dostižni zbirovi",
+   "chosen": [
+    "Backtracking",
+    "Knapsack",
+    "Pruning",
+    "Skipping duplicates"
+   ],
+   "time": "O(n · h · K)",
+   "space": "O(n + h)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela po zbiru",
+    "Vraćanje unazad",
+    "Dostižni zbirovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 41,
+   "title": "First Missing Positive",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/first-missing-positive/",
+   "page": "problems/leetcode_0041_first_missing_positive/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Najmanji slobodan broj",
+   "summary": "Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Brute force",
+    "Cyclic sort",
+    "Direct addressing",
+    "Sign as a marker",
+    "Sorting"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "if let",
+    "let else",
+    "try_from",
+    "unsigned_abs"
+   ],
+   "best": "Oznaka u znaku broja",
+   "chosen": [
+    "Sign as a marker"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Sortiranje",
+    "Tabela viđenih",
+    "Svaki na svoje mesto",
+    "Oznaka u znaku broja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 42,
+   "title": "Trapping Rain Water",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/trapping-rain-water/",
+   "page": "problems/leetcode_0042_trapping_rain_water/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: oblik zadatka se ne sreće van vežbanja",
+   "summary": "Izračunaj koliko vode ostane između stubova posle kiše.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Forward and backward passes",
+    "Monotonic stack",
+    "Prefix maxima",
+    "Two pointers"
+   ],
+   "structures": [
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "let else",
+    "Lifetimes",
+    "max_by_key",
+    "push and pop",
+    "rev",
+    "scan",
+    "Slice",
+    "while let",
+    "zip"
+   ],
+   "best": "Ka najvišem stubu",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Maksimumi unapred",
+    "Monotoni stek",
+    "Dva pokazivača",
+    "Ka najvišem stubu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 43,
+   "title": "Multiply Strings",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/multiply-strings/",
+   "page": "problems/leetcode_0043_multiply_strings/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: velike brojeve množi gotova biblioteka",
+   "summary": "Pomnoži dva broja od do 200 cifara koji su zadati kao tekst.",
+   "topics": [
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Carry propagation",
+    "Digit by digit",
+    "Divide and conquer",
+    "Karatsuba algorithm",
+    "Long multiplication",
+    "Simulation"
+   ],
+   "structures": [
+    "Array",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "char::from",
+    "chunks",
+    "const",
+    "format!",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Blokovi od osam cifara",
+   "chosen": [
+    "Carry propagation",
+    "Long multiplication"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m + n)",
+   "solutions": [
+    "Red po red",
+    "Mesto i + j",
+    "Karacubin algoritam",
+    "Blokovi od osam cifara"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 44,
+   "title": "Wildcard Matching",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/wildcard-matching/",
+   "page": "problems/leetcode_0044_wildcard_matching/index.html",
+   "date": "2026-12-13",
+   "card": "sablon-sa-zvezdicom",
+   "summary": "Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?",
+   "topics": [
+    "Recursion",
+    "Strings",
+    "Wildcard matching"
+   ],
+   "techniques": [
+    "Dynamic programming",
+    "Greedy",
+    "Recursion",
+    "Shift-And",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "Bit shifts",
+    "let else",
+    "? operator",
+    "rposition",
+    "Slice patterns",
+    "split",
+    "take_while",
+    "zip"
+   ],
+   "best": "Komadi i bitovi",
+   "chosen": [
+    "Greedy",
+    "Shift-And"
+   ],
+   "time": "O(m · n / 64)",
+   "space": "O(n)",
+   "solutions": [
+    "Rekurzija",
+    "Tabela u jednom redu",
+    "Poslednja zvezdica",
+    "Komadi i bitovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 45,
+   "title": "Jump Game II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/jump-game-ii/",
+   "page": "problems/leetcode_0045_jump_game_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: najmanji broj skokova se ne sreće u tom obliku",
+   "summary": "Stigni do poslednjeg mesta u nizu sa najmanje skokova.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Brute force",
+    "Dynamic programming",
+    "Greedy",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "enumerate",
+    "Slice",
+    "while let"
+   ],
+   "best": "Slojevi",
+   "chosen": [
+    "Breadth-first search",
+    "Greedy"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela skokova",
+    "Od kraja unazad",
+    "Pretraga u širinu",
+    "Slojevi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 46,
+   "title": "Permutations",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/permutations/",
+   "page": "problems/leetcode_0046_permutations/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Svi redosledi u kojima mogu da stoje dati različiti brojevi.",
+   "topics": [
+    "Array",
+    "Factorial",
+    "Permutations"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Heap's algorithm",
+    "In-place modification",
+    "Recursion",
+    "Sorting"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "clone",
+    "let else",
+    "push and pop",
+    "rposition",
+    "sum and product",
+    "swap and reverse",
+    "Vec::insert",
+    "with_capacity"
+   ],
+   "best": "Hipov algoritam",
+   "chosen": [
+    "Heap's algorithm"
+   ],
+   "time": "O(n · n!)",
+   "space": "O(n)",
+   "solutions": [
+    "Umetanje",
+    "Oznake uzetih",
+    "Zamene u mestu",
+    "Sledeći redosled",
+    "Hipov algoritam"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 47,
+   "title": "Permutations II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/permutations-ii/",
+   "page": "problems/leetcode_0047_permutations_2/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Svi različiti redosledi datih brojeva, kad među njima može da bude jednakih.",
+   "topics": [
+    "Array",
+    "Factorial",
+    "Lexicographic order",
+    "Permutations"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Counting",
+    "In-place modification",
+    "Recursion",
+    "Skipping duplicates",
+    "Sorting"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "chunk_by",
+    "clone",
+    "let else",
+    "push and pop",
+    "rposition",
+    "Slice",
+    "swap and reverse"
+   ],
+   "best": "Sledeći redosled",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n · K)",
+   "space": "O(1)",
+   "solutions": [
+    "Svi, pa skup",
+    "Preskakanje jednakih",
+    "Zamene bez ponavljanja",
+    "Brojanje vrednosti",
+    "Sledeći redosled"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 48,
+   "title": "Rotate Image",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/rotate-image/",
+   "page": "problems/leetcode_0048_rotate_image/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Okretanje i obrtanje tabele ili slike",
+   "summary": "Okreni kvadratnu matricu za 90 stepeni udesno, bez druge matrice.",
+   "topics": [
+    "Array",
+    "Math"
+   ],
+   "techniques": [
+    "Brute force",
+    "In-place modification",
+    "Matrix transpose"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "mem::swap",
+    "split_at_mut",
+    "swap and reverse",
+    "zip"
+   ],
+   "best": "Obrni pa transponuj",
+   "chosen": [
+    "In-place modification",
+    "Matrix transpose"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Nova matrica",
+    "Četiri u krug",
+    "Obrni pa transponuj"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 49,
+   "title": "Group Anagrams",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/group-anagrams/",
+   "page": "problems/leetcode_0049_group_anagrams/index.html",
+   "date": "2026-12-13",
+   "card": "grupisanje",
+   "summary": "Spoji u grupe reči koje imaju ista slova.",
+   "topics": [
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Canonical form",
+    "Counting",
+    "Grouping consecutive runs",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "as_mut and as_ref",
+    "entry",
+    "into_values",
+    "match",
+    "or_default",
+    "zip"
+   ],
+   "best": "Broj slova kao ključ",
+   "chosen": [
+    "Canonical form",
+    "Counting"
+   ],
+   "time": "O(k · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Sa svakom grupom",
+    "Sortiran spisak",
+    "Sortirana slova kao ključ",
+    "Broj slova kao ključ"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 50,
+   "title": "Pow(x, n)",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/powx-n/",
+   "page": "problems/leetcode_0050_pow/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: to su ugrađeni pow i checked_pow",
+   "summary": "Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.",
+   "topics": [
+    "Bit manipulation",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Divide and conquer",
+    "Doubling",
+    "Fast exponentiation"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "Bit shifts",
+    "f64",
+    "i32::MIN and i32::MAX",
+    "unsigned_abs"
+   ],
+   "best": "Brzo stepenovanje",
+   "chosen": [
+    "Fast exponentiation"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Množenje redom",
+    "Preko logaritma",
+    "Rekurzija",
+    "Brzo stepenovanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 51,
+   "title": "N-Queens",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/n-queens/",
+   "page": "problems/leetcode_0051_n_queens/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: zagonetka; raspoređivanje ide uz zadatak 37",
+   "summary": "Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.",
+   "topics": [
+    "Bit manipulation",
+    "N-Queens",
+    "Permutations",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Brute force",
+    "Pruning",
+    "Symmetry"
+   ],
+   "structures": [
+    "Matrix",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "any and all",
+    "Bit shifts",
+    "clone",
+    "push and pop",
+    "repeat",
+    "trailing_zeros and count_ones"
+   ],
+   "best": "Ogledalo",
+   "chosen": [
+    "Backtracking",
+    "Bitmask",
+    "Symmetry"
+   ],
+   "time": "O(n!)",
+   "space": "O(n)",
+   "solutions": [
+    "Svi redosledi",
+    "Pregled table",
+    "Oznake",
+    "Bitmaske",
+    "Ogledalo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 52,
+   "title": "N-Queens II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/n-queens-ii/",
+   "page": "problems/leetcode_0052_n_queens_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: zagonetka; raspoređivanje ide uz zadatak 37",
+   "summary": "Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.",
+   "topics": [
+    "Bit manipulation",
+    "N-Queens",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Memoization",
+    "Pruning",
+    "Symmetry"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "any and all",
+    "Bit shifts",
+    "enumerate",
+    "if let",
+    "push and pop"
+   ],
+   "best": "Ogledalo",
+   "chosen": [
+    "Backtracking",
+    "Bitmask",
+    "Symmetry"
+   ],
+   "time": "O(n!)",
+   "space": "O(n)",
+   "solutions": [
+    "Poređenje dama",
+    "Bitmaske",
+    "Pamćenje stanja",
+    "Ogledalo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 53,
+   "title": "Maximum Subarray",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/maximum-subarray/",
+   "page": "problems/leetcode_0053_maximum_subarray/index.html",
+   "date": "2026-12-13",
+   "card": "najduzi-deo",
+   "summary": "Nađi neprekidan deo niza sa najvećim zbirom.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Divide and conquer",
+    "Dynamic programming",
+    "Kadane's algorithm",
+    "Prefix sums",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "fold",
+    "i32::MIN and i32::MAX",
+    "Slice",
+    "Slice patterns"
+   ],
+   "best": "Razlika zbirova",
+   "chosen": [
+    "Prefix sums"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Podeli pa vladaj",
+    "Kadaneov algoritam",
+    "Razlika zbirova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 54,
+   "title": "Spiral Matrix",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/spiral-matrix/",
+   "page": "problems/leetcode_0054_spiral_matrix/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: spiralni obilazak tabele se retko traži",
+   "summary": "Vrati sve brojeve tabele redom kojim ih obilazi spirala, od spolja ka sredini.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Matrix transpose",
+    "Simulation",
+    "Spiral traversal"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "checked_add_signed",
+    "extend",
+    "? operator",
+    "rev",
+    "Slice",
+    "Vec::remove",
+    "with_capacity"
+   ],
+   "best": "Četiri granice",
+   "chosen": [
+    "Spiral traversal"
+   ],
+   "time": "O(m · n)",
+   "space": "O(1)",
+   "solutions": [
+    "Skini i okreni",
+    "Oznake obiđenih",
+    "Dužine delova",
+    "Četiri granice"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 55,
+   "title": "Jump Game",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/jump-game/",
+   "page": "problems/leetcode_0055_jump_game/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: dostižnost skokovima se ne sreće u tom obliku",
+   "summary": "Može li se skokovima stići do poslednjeg mesta u nizu?",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Greedy",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "enumerate",
+    "rev",
+    "Slice"
+   ],
+   "best": "Najdalje mesto",
+   "chosen": [
+    "Greedy"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Tabela dostižnih",
+    "Od kraja unazad",
+    "Najdalje mesto"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 56,
+   "title": "Merge Intervals",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/merge-intervals/",
+   "page": "problems/leetcode_0056_merge_intervals/index.html",
+   "date": "2026-12-13",
+   "card": "spajanje-opsega",
+   "summary": "Spoji sve intervale koji se preklapaju ili dodiruju.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Brute force",
+    "Direct addressing",
+    "Greedy",
+    "Sorting",
+    "Sweep line"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "flat_map",
+    "last_mut",
+    "let else",
+    "match guards",
+    "retain",
+    "sort_unstable_by_key",
+    "zip"
+   ],
+   "best": "Sortiraj, pa spajaj",
+   "chosen": [
+    "Sorting"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Upijanje",
+    "Pokretna linija",
+    "Tabela početaka",
+    "Sortiraj, pa spajaj"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 57,
+   "title": "Insert Interval",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/insert-interval/",
+   "page": "problems/leetcode_0057_insert_interval/index.html",
+   "date": "2026-12-13",
+   "card": "spajanje-opsega",
+   "summary": "Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Binary search",
+    "In-place modification",
+    "Sorting"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "last_mut",
+    "match guards",
+    "partition_point",
+    "peekable",
+    "splice",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Dve pretrage",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Dodaj, pa spoji sve",
+    "Tri dela",
+    "Dve pretrage"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 58,
+   "title": "Length of Last Word",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/length-of-last-word/",
+   "page": "problems/leetcode_0058_length_of_last_word/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: jedan red sa split_whitespace",
+   "summary": "Koliko slova ima poslednja reč u tekstu?",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Grouping consecutive runs"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "rev",
+    "split_whitespace",
+    "str::find",
+    "take_while",
+    "trim"
+   ],
+   "best": "Odseci i nađi",
+   "chosen": [
+    "Grouping consecutive runs"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sve reči",
+    "Prolaz sleva",
+    "Od kraja",
+    "Odseci i nađi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 59,
+   "title": "Spiral Matrix II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/spiral-matrix-ii/",
+   "page": "problems/leetcode_0059_spiral_matrix_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: spiralno popunjavanje tabele se retko traži",
+   "summary": "Popuni tabelu n × n brojevima od 1 do n² redom kojim ide spirala.",
+   "topics": [
+    "Array",
+    "Math"
+   ],
+   "techniques": [
+    "Matrix transpose",
+    "Simulation",
+    "Spiral traversal"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "checked_add_signed",
+    "? operator",
+    "rev",
+    "Slice",
+    "Vec::insert"
+   ],
+   "best": "Prsten po prsten",
+   "chosen": [
+    "Spiral traversal"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Iznutra ka spolja",
+    "Hodanje po tabeli",
+    "Formula za polje",
+    "Prsten po prsten"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 60,
+   "title": "Permutation Sequence",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/permutation-sequence/",
+   "page": "problems/leetcode_0060_permutation_sequence/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: k-ti redosled po redu se retko traži",
+   "summary": "Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.",
+   "topics": [
+    "Bit manipulation",
+    "Factorial",
+    "Factorial number system",
+    "Lexicographic order",
+    "Math",
+    "Permutations"
+   ],
+   "techniques": [
+    "Brute force",
+    "Quickselect"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "char::from",
+    "rposition",
+    "sum and product",
+    "swap and reverse",
+    "Vec::remove",
+    "with_capacity"
+   ],
+   "best": "Cifre u jednom broju",
+   "chosen": [
+    "Quickselect"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sledeći redosled",
+    "Preskakanje blokova",
+    "Od kraja",
+    "Cifre u jednom broju"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 61,
+   "title": "Rotate List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/rotate-list/",
+   "page": "problems/leetcode_0061_rotate_list/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: za niz postoji rotate_right, a povezane liste su retke",
+   "summary": "Pomeri povezanu listu za k mesta udesno.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Brute force",
+    "Cycle and stride",
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "let else",
+    "&mut Option",
+    "Option<Box<T>>",
+    "rotate_left and rotate_right",
+    "take",
+    "while let"
+   ],
+   "best": "Jedan rez",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Jedan po jedan",
+    "Čvorovi u nizu",
+    "Tri obrtanja",
+    "Jedan rez"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 62,
+   "title": "Unique Paths",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/unique-paths/",
+   "page": "problems/leetcode_0062_unique_paths/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: broj puteva kroz praznu mrežu je samo formula",
+   "summary": "Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.",
+   "topics": [
+    "Binomial coefficients",
+    "Combinations",
+    "Grid traversal",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Memoization",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "Slice"
+   ],
+   "best": "Formula",
+   "chosen": [],
+   "time": "O(min(m, n))",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Jedan red tabele",
+    "Formula"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 63,
+   "title": "Unique Paths II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/unique-paths-ii/",
+   "page": "problems/leetcode_0063_unique_paths_2/index.html",
+   "date": "2026-12-13",
+   "card": "najjeftiniji-put",
+   "summary": "Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.",
+   "topics": [
+    "Array",
+    "Binomial coefficients",
+    "Bit manipulation",
+    "Grid traversal",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Inclusion-exclusion",
+    "Memoization",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "if let",
+    "Slice",
+    "wrapping_add",
+    "zip"
+   ],
+   "best": "Jedan red tabele",
+   "chosen": [
+    "Dynamic programming",
+    "Rolling array"
+   ],
+   "time": "O(m · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Oduzimanje prepreka",
+    "Jedan red tabele"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 64,
+   "title": "Minimum Path Sum",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/minimum-path-sum/",
+   "page": "problems/leetcode_0064_minimum_path_sum/index.html",
+   "date": "2026-12-13",
+   "card": "najjeftiniji-put",
+   "summary": "Najmanji zbir cena na putu udesno i nadole kroz tabelu.",
+   "topics": [
+    "Array",
+    "Grid traversal",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dijkstra's algorithm",
+    "Dynamic programming",
+    "In-place modification",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "i32::MIN and i32::MAX",
+    "match",
+    "Reverse",
+    "Slice",
+    "while let"
+   ],
+   "best": "Jedan red tabele",
+   "chosen": [
+    "Dynamic programming",
+    "Rolling array"
+   ],
+   "time": "O(m · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Dajkstrin algoritam",
+    "Tabela u ulazu",
+    "Jedan red tabele"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 65,
+   "title": "Valid Number",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/valid-number/",
+   "page": "problems/leetcode_0065_valid_number/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Čitanje brojeva iz nepouzdanog teksta",
+   "summary": "Da li je ceo tekst ispravno zapisan broj, sa znakom, tačkom i izložiocem po želji?",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Finite automaton",
+    "Recursive descent parsing",
+    "Simulation"
+   ],
+   "structures": [
+    "Array",
+    "String"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "const",
+    "enumerate",
+    "f64",
+    "match",
+    "matches!",
+    "parse",
+    "split_once",
+    "strip_prefix"
+   ],
+   "best": "Tri zastavice",
+   "chosen": [
+    "Finite automaton"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Biblioteka",
+    "Deo po deo",
+    "Tabela stanja",
+    "Tri zastavice"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 66,
+   "title": "Plus One",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/plus-one/",
+   "page": "problems/leetcode_0066_plus_one/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: velike brojeve uvećava gotova biblioteka",
+   "summary": "Dodaj jedan broju koji je zapisan kao niz cifara.",
+   "topics": [
+    "Array",
+    "Math"
+   ],
+   "techniques": [
+    "Carry propagation",
+    "Digit by digit",
+    "In-place modification"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "fill",
+    "match",
+    "push and pop",
+    "rev",
+    "rposition",
+    "swap and reverse",
+    "with_capacity"
+   ],
+   "best": "Stani čim možeš",
+   "chosen": [
+    "Carry propagation"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Prenos kroz ceo broj",
+    "Poslednja koja nije 9",
+    "Stani čim možeš"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 67,
+   "title": "Add Binary",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/add-binary/",
+   "page": "problems/leetcode_0067_add_binary/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: velike brojeve sabira gotova biblioteka",
+   "summary": "Saberi dva binarna broja zadata kao tekst.",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation",
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Block-wise addition",
+    "Carry propagation",
+    "Digit by digit",
+    "In-place modification"
+   ],
+   "structures": [
+    "Array",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "Bit shifts",
+    "chunks",
+    "const",
+    "fill",
+    "from_be_bytes and to_be_bytes",
+    "match guards",
+    "overflowing_add",
+    "rev",
+    "String::from_utf8",
+    "swap and reverse",
+    "Vec::insert",
+    "with_capacity"
+   ],
+   "best": "Osam cifara odjednom",
+   "chosen": [
+    "Block-wise addition",
+    "Carry propagation"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Cifra po cifra",
+    "XOR i AND",
+    "Izmena u mestu",
+    "Osam cifara odjednom"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 68,
+   "title": "Text Justification",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/text-justification/",
+   "page": "problems/leetcode_0068_text_justification/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Prelom teksta u redove",
+   "summary": "Složi reči u redove iste širine, sa poravnatom i levom i desnom ivicom.",
+   "topics": [
+    "Strings",
+    "Text wrapping"
+   ],
+   "techniques": [
+    "Binary search",
+    "Greedy",
+    "Prefix sums",
+    "Simulation"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "enumerate",
+    "join and concat",
+    "partition_point",
+    "push and pop",
+    "repeat",
+    "Slice",
+    "with_capacity"
+   ],
+   "best": "Deljenje",
+   "chosen": [
+    "Greedy",
+    "Simulation"
+   ],
+   "time": "O(k · n)",
+   "space": "O(k)",
+   "solutions": [
+    "Razmak po razmak",
+    "Mesta reči",
+    "Deljenje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 69,
+   "title": "Sqrt(x)",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/sqrtx/",
+   "page": "problems/leetcode_0069_sqrt/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: to je ugrađeni isqrt",
+   "summary": "Nađi ceo deo kvadratnog korena, bez gotovih funkcija za koren i stepen.",
+   "topics": [
+    "Bit manipulation",
+    "Math"
+   ],
+   "techniques": [
+    "Binary search",
+    "Branchless search",
+    "Brute force",
+    "Digit by digit",
+    "Newton's method"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "Bit shifts",
+    "const",
+    "i64::from",
+    "leading_zeros and ilog2",
+    "rev"
+   ],
+   "best": "Njutnova metoda",
+   "chosen": [
+    "Newton's method"
+   ],
+   "time": "O(log log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Binarna pretraga",
+    "Bit po bit",
+    "Njutnova metoda"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 70,
+   "title": "Climbing Stairs",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/climbing-stairs/",
+   "page": "problems/leetcode_0070_climbing_stairs/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: Fibonačijev niz, dobar samo kao prvi primer",
+   "summary": "Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.",
+   "topics": [
+    "Fibonacci numbers",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Doubling",
+    "Dynamic programming",
+    "Fast exponentiation",
+    "Matrix exponentiation",
+    "Memoization",
+    "Recursion"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "leading_zeros and ilog2",
+    "rev",
+    "Slice"
+   ],
+   "best": "Dve promenljive",
+   "chosen": [
+    "Dynamic programming"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Rekurzija",
+    "Rekurzija sa pamćenjem",
+    "Dve promenljive",
+    "Stepenovanje matrice"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 71,
+   "title": "Simplify Path",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/simplify-path/",
+   "page": "problems/leetcode_0071_simplify_path/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Sređivanje putanje",
+   "summary": "Najkraći zapis apsolutne putanje fajla, bez tačaka i viška kosih crta.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "In-place modification",
+    "Read and write pointers"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "copy_within",
+    "join and concat",
+    "match",
+    "match guards",
+    "push and pop",
+    "rev",
+    "rposition",
+    "split",
+    "String::from_utf8",
+    "Vec::drain",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Stek u samom tekstu",
+   "chosen": [
+    "In-place modification",
+    "Read and write pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Brisanje parova",
+    "Stek imena",
+    "Zdesna nalevo",
+    "Stek u samom tekstu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 72,
+   "title": "Edit Distance",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/edit-distance/",
+   "page": "problems/leetcode_0072_edit_distance/index.html",
+   "date": "2026-12-13",
+   "card": "slican-tekst",
+   "summary": "Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.",
+   "topics": [
+    "Bit manipulation",
+    "Edit distance",
+    "Grid traversal",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Brute force",
+    "Dynamic programming",
+    "Myers' bit-parallel algorithm",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Array",
+    "Matrix",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "Bit shifts",
+    "chunks",
+    "const",
+    "enumerate",
+    "match",
+    "match guards",
+    "Slice patterns",
+    "wrapping_add"
+   ],
+   "best": "Kolona kao bitovi",
+   "chosen": [
+    "Myers' bit-parallel algorithm"
+   ],
+   "time": "O(m · n / 64)",
+   "space": "O(m)",
+   "solutions": [
+    "Gruba sila",
+    "Jedan red tabele",
+    "Talasi po dijagonalama",
+    "Kolona kao bitovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 73,
+   "title": "Set Matrix Zeroes",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+   "page": "problems/leetcode_0073_set_matrix_zeroes/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: ušteda dve oznake po tabeli retko vredi zamršenijeg koda",
+   "summary": "Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "First row and column as markers",
+    "In-place modification"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "clone",
+    "enumerate",
+    "fill",
+    "let else",
+    "mem::take",
+    "position",
+    "split_first and split_last",
+    "zip"
+   ],
+   "best": "Red koji ionako nestaje",
+   "chosen": [
+    "First row and column as markers"
+   ],
+   "time": "O(m · n)",
+   "space": "O(1)",
+   "solutions": [
+    "Kopija tabele",
+    "Dva spiska oznaka",
+    "Prvi red i prva kolona",
+    "Red koji ionako nestaje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 74,
+   "title": "Search a 2D Matrix",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+   "page": "problems/leetcode_0074_search_2d_matrix/index.html",
+   "date": "2026-12-13",
+   "card": "opseg-u-uredjenom",
+   "summary": "Da li je broj u tabeli čiji redovi, nalepljeni jedan na drugi, čine uređen niz?",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Staircase search"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "binary_search",
+    "is_some_and and is_none_or",
+    "partition_point"
+   ],
+   "best": "Red, pa kolona",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(log(m · n))",
+   "space": "O(1)",
+   "solutions": [
+    "Ceo prolaz",
+    "Stepenice iz ugla",
+    "Kao jedan niz",
+    "Red, pa kolona"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 75,
+   "title": "Sort Colors",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/sort-colors/",
+   "page": "problems/leetcode_0075_sort_colors/index.html",
+   "date": "2026-12-13",
+   "card": "grupisanje",
+   "summary": "Uredi niz koji sadrži samo 0, 1 i 2, u mestu i bez ugrađenog sortiranja.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Counting",
+    "Dutch national flag",
+    "In-place modification",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "fill",
+    "match",
+    "Slice",
+    "split_at_mut",
+    "swap and reverse"
+   ],
+   "best": "Prebrojavanje",
+   "chosen": [
+    "Counting"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Zamena suseda",
+    "Holandska zastava",
+    "Tri granice",
+    "Prebrojavanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 76,
+   "title": "Minimum Window Substring",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/minimum-window-substring/",
+   "page": "problems/leetcode_0076_minimum_window/index.html",
+   "date": "2026-12-13",
+   "card": "najduzi-deo",
+   "summary": "Nađi najkraći deo teksta koji sadrži sva slova drugog teksta, sa ponavljanjima.",
+   "topics": [
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Counting",
+    "Direct addressing",
+    "Sliding window",
+    "Two pointers"
+   ],
+   "structures": [
+    "Array",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate",
+    "is_some_and and is_none_or",
+    "let else",
+    "match"
+   ],
+   "best": "Klizni prozor",
+   "chosen": [
+    "Counting",
+    "Sliding window"
+   ],
+   "time": "O(n)",
+   "space": "O(k)",
+   "solutions": [
+    "Gruba sila",
+    "Pretraga dužine",
+    "Klizni prozor",
+    "Samo tražena slova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 77,
+   "title": "Combinations",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/combinations/",
+   "page": "problems/leetcode_0077_combinations/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Sve kombinacije od k brojeva izabranih između 1 i n",
+   "topics": [
+    "Binomial coefficients",
+    "Bit manipulation",
+    "Combinations",
+    "Lexicographic order",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Brute force",
+    "Gosper's hack",
+    "In-place modification",
+    "Pruning",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "clone",
+    "extend",
+    "fold",
+    "let else",
+    "push and pop",
+    "rposition",
+    "trailing_zeros and count_ones",
+    "with_capacity"
+   ],
+   "best": "Sledeća kombinacija",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(k · K)",
+   "space": "O(k)",
+   "solutions": [
+    "Sve maske",
+    "Vraćanje unazad",
+    "Gosperov postupak",
+    "Sledeća kombinacija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 78,
+   "title": "Subsets",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/subsets/",
+   "page": "problems/leetcode_0078_subsets/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Recursion",
+    "Subsets"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Doubling",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "clone",
+    "enumerate",
+    "extend",
+    "push and pop",
+    "Slice",
+    "trailing_zeros and count_ones",
+    "with_capacity"
+   ],
+   "best": "Udvostručavanje",
+   "chosen": [
+    "Doubling"
+   ],
+   "time": "O(n · 2ⁿ)",
+   "space": "O(1)",
+   "solutions": [
+    "Vraćanje unazad",
+    "Bitmaske",
+    "Udvostručavanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 79,
+   "title": "Word Search",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/word-search/",
+   "page": "problems/leetcode_0079_word_search/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: reč na tabli slova je igra",
+   "summary": "Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?",
+   "topics": [
+    "Bit manipulation",
+    "Grid traversal",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Depth-first search",
+    "In-place modification",
+    "Pruning"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Bit shifts",
+    "flat_map",
+    "get",
+    "let else",
+    "Slice patterns",
+    "step_by",
+    "trailing_zeros and count_ones",
+    "wrapping_add",
+    "zip"
+   ],
+   "best": "Prvo dostižna polja",
+   "chosen": [
+    "Backtracking",
+    "Depth-first search",
+    "Pruning"
+   ],
+   "time": "O(m · n · 3ᵏ)",
+   "space": "O(k)",
+   "solutions": [
+    "Tabela posećenih",
+    "Oznaka u tabli",
+    "Tabla kao broj",
+    "Prvo dostižna polja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 80,
+   "title": "Remove Duplicates from Sorted Array II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+   "page": "problems/leetcode_0080_remove_duplicates_2/index.html",
+   "date": "2026-12-13",
+   "card": "bez-duplikata",
+   "summary": "U sortiranom nizu ostavi svaku vrednost najviše dvaput.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Counting",
+    "Doubling",
+    "In-place modification",
+    "Read and write pointers",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "entry",
+    "fill",
+    "let else",
+    "partition_point",
+    "position",
+    "Vec::remove",
+    "windows"
+   ],
+   "best": "Dva mesta unazad",
+   "chosen": [
+    "Read and write pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Izbacivanje",
+    "Prebrojavanje",
+    "Skokovi do kraja grupe",
+    "Dva mesta unazad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 81,
+   "title": "Search in Rotated Sorted Array II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+   "page": "problems/leetcode_0081_search_rotated_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: kružni niz je VecDeque, a on već ima binary_search",
+   "summary": "Da li broj postoji u uređenom, pa zarotiranom nizu u kom brojevi smeju da se ponavljaju",
+   "topics": [
+    "Array",
+    "Binary search",
+    "Rotated array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "binary_search",
+    "chunks_exact",
+    "fold",
+    "let else",
+    "rposition",
+    "Slice"
+   ],
+   "best": "Bez kraja",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Sortirana polovina",
+    "Obe polovine",
+    "Bez kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 82,
+   "title": "Remove Duplicates from Sorted List II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+   "page": "problems/leetcode_0082_remove_duplicates_list_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste su retke; za nizove važi kartica o duplikatima",
+   "summary": "Iz sortirane povezane liste izbaci svaku vrednost koja se ponavlja.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Counting",
+    "Direct addressing",
+    "Dummy head node",
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Array",
+    "Linked list"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "is_some_and and is_none_or",
+    "&mut Option",
+    "? operator",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take",
+    "take_if",
+    "while let"
+   ],
+   "best": "Mesto umesto čvora",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Prebrojavanje",
+    "Rekurzija",
+    "Čuvar na početku",
+    "Mesto umesto čvora"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 83,
+   "title": "Remove Duplicates from Sorted List",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+   "page": "problems/leetcode_0083_remove_duplicates_list/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste su retke; za nizove važi kartica o duplikatima",
+   "summary": "U sortiranoj povezanoj listi ostavi svaku vrednost samo jednom.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "dedup",
+    "is_some_and and is_none_or",
+    "? operator",
+    "Option<Box<T>>",
+    "rev",
+    "take",
+    "take_if",
+    "while let"
+   ],
+   "best": "U mestu",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Preko niza",
+    "Rekurzija",
+    "U mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 84,
+   "title": "Largest Rectangle in Histogram",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+   "page": "problems/leetcode_0084_largest_rectangle/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Najbliži manji ili veći, i najveći pravougaonik",
+   "summary": "Nađi površinu najvećeg pravougaonika koji staje unutar stubova.",
+   "topics": [
+    "Array",
+    "Histogram"
+   ],
+   "techniques": [
+    "Brute force",
+    "Divide and conquer",
+    "Monotonic stack",
+    "Nearest smaller element",
+    "Recursion"
+   ],
+   "structures": [
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "chain",
+    "enumerate",
+    "get",
+    "match",
+    "push and pop",
+    "rev",
+    "Slice",
+    "while let",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Stek u jednom prolazu",
+   "chosen": [
+    "Monotonic stack",
+    "Nearest smaller element"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Podeli pa vladaj",
+    "Najbliži niži",
+    "Stek u jednom prolazu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 85,
+   "title": "Maximal Rectangle",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/maximal-rectangle/",
+   "page": "problems/leetcode_0085_maximal_rectangle/index.html",
+   "date": "2026-12-13",
+   "card": "čeka: Najbliži manji ili veći, i najveći pravougaonik",
+   "summary": "Nađi površinu najvećeg pravougaonika od samih jedinica u tabeli.",
+   "topics": [
+    "Array",
+    "Histogram"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Monotonic stack",
+    "Nearest smaller element",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "chain",
+    "enumerate",
+    "push and pop",
+    "rev",
+    "take_while",
+    "while let",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Histogram po redu",
+   "chosen": [
+    "Monotonic stack",
+    "Rolling array"
+   ],
+   "time": "O(m · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Širine po redovima",
+    "Visina i granice",
+    "Histogram po redu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 86,
+   "title": "Partition List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/partition-list/",
+   "page": "problems/leetcode_0086_partition_list/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste su retke; za nizove postoji partition",
+   "summary": "Premesti čvorove manje od x ispred ostalih, bez promene redosleda unutar obe grupe.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "In-place modification",
+    "Recursion",
+    "Stable partition"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "extend",
+    "mem::replace",
+    "&mut Option",
+    "? operator",
+    "Option<Box<T>>",
+    "Option::insert",
+    "partition",
+    "push and pop",
+    "take",
+    "while let"
+   ],
+   "best": "Izvuci velike",
+   "chosen": [
+    "Stable partition"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Čvorovi u nizovima",
+    "Rekurzija",
+    "Dve liste",
+    "Izvuci velike"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 87,
+   "title": "Scramble String",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/scramble-string/",
+   "page": "problems/leetcode_0087_scramble_string/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: takvo mešanje slova nema primenu",
+   "summary": "Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta",
+   "topics": [
+    "Bit manipulation",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Brute force",
+    "Counting",
+    "Dynamic programming",
+    "Interval DP",
+    "Memoization",
+    "Pruning",
+    "Recursion"
+   ],
+   "structures": [
+    "Array",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "as_bytes",
+    "Bit shifts",
+    "enumerate",
+    "Lifetimes",
+    "Slice",
+    "split_at_mut",
+    "zip"
+   ],
+   "best": "Tabela sa bitovima",
+   "chosen": [
+    "Bitmask",
+    "Interval DP"
+   ],
+   "time": "O(n⁴ / 64)",
+   "space": "O(n²)",
+   "solutions": [
+    "Gruba sila",
+    "Provera slova",
+    "Pamćenje",
+    "Tabela sa bitovima"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 88,
+   "title": "Merge Sorted Array",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/merge-sorted-array/",
+   "page": "problems/leetcode_0088_merge_sorted_array/index.html",
+   "date": "2026-12-13",
+   "card": "spajanje-uredjenih",
+   "summary": "Spoji dva uređena niza u prvi, koji na kraju ima dovoljno praznih mesta",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "In-place modification",
+    "Merging sorted arrays",
+    "Sorting",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "copy_within",
+    "partition_point",
+    "rev",
+    "Slice"
+   ],
+   "best": "Od kraja",
+   "chosen": [
+    "Merging sorted arrays",
+    "Two pointers"
+   ],
+   "time": "O(m + n)",
+   "space": "O(1)",
+   "solutions": [
+    "Dopiši i sortiraj",
+    "Umetanje",
+    "Kopija prvog niza",
+    "Od kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 89,
+   "title": "Gray Code",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/gray-code/",
+   "page": "problems/leetcode_0089_gray_code/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: formula od jednog reda, korisna samo uz merne uređaje",
+   "summary": "Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation",
+    "Gray code",
+    "Math"
+   ],
+   "techniques": [
+    "Doubling",
+    "Greedy",
+    "Symmetry"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "rev",
+    "trailing_zeros and count_ones",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Formula",
+   "chosen": [],
+   "time": "O(2ⁿ)",
+   "space": "O(1)",
+   "solutions": [
+    "Pohlepno",
+    "Ogledalo",
+    "Jedan bit po koraku",
+    "Formula"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 90,
+   "title": "Subsets II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/subsets-ii/",
+   "page": "problems/leetcode_0090_subsets_2/index.html",
+   "date": "2026-12-13",
+   "card": "sve-kombinacije",
+   "summary": "Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Recursion",
+    "Subsets"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Doubling",
+    "Recursion",
+    "Skipping duplicates",
+    "Sorting"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "clone",
+    "enumerate",
+    "extend",
+    "push and pop",
+    "Slice",
+    "trailing_zeros and count_ones",
+    "with_capacity"
+   ],
+   "best": "Udvostručavanje",
+   "chosen": [
+    "Doubling",
+    "Skipping duplicates",
+    "Sorting"
+   ],
+   "time": "O(n · K)",
+   "space": "O(1)",
+   "solutions": [
+    "Skup viđenih",
+    "Izabrane maske",
+    "Vraćanje unazad",
+    "Udvostručavanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 91,
+   "title": "Decode Ways",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/decode-ways/",
+   "page": "problems/leetcode_0091_decode_ways/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: brojanje tumačenja poruke nema primenu",
+   "summary": "Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.",
+   "topics": [
+    "Fibonacci numbers",
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Grouping consecutive runs",
+    "Memoization",
+    "Recursion"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "chunk_by",
+    "fold",
+    "get",
+    "if let",
+    "match",
+    "Slice patterns",
+    "wrapping_add"
+   ],
+   "best": "Dve promenljive",
+   "chosen": [
+    "Dynamic programming"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Dve promenljive",
+    "Nezavisni komadi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 92,
+   "title": "Reverse Linked List II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/reverse-linked-list-ii/",
+   "page": "problems/leetcode_0092_reverse_list_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste su retke; za nizove postoji reverse nad isečkom",
+   "summary": "Obrni deo povezane liste između dva zadata mesta.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion",
+    "Reversing a linked list",
+    "Two pointers"
+   ],
+   "structures": [
+    "Linked list",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "let else",
+    "mem::swap",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "push and pop",
+    "Slice patterns",
+    "take",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Iseci i vrati",
+   "chosen": [
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Zamena vrednosti",
+    "Stek",
+    "Rekurzija",
+    "Iseci i vrati"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 93,
+   "title": "Restore IP Addresses",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/restore-ip-addresses/",
+   "page": "problems/leetcode_0093_restore_ip_addresses/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: tekst adrese u praksi već ima tačke, a čita ga IpAddr",
+   "summary": "Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.",
+   "topics": [
+    "Combinations",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Breadth-first search",
+    "Brute force",
+    "Pruning",
+    "Recursion"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "format!",
+    "join and concat",
+    "Lifetimes",
+    "match",
+    "parse",
+    "push and pop",
+    "split_at",
+    "with_capacity"
+   ],
+   "best": "Tri dužine",
+   "chosen": [
+    "Pruning"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Deo po deo",
+    "Vraćanje unazad",
+    "Tri dužine"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 94,
+   "title": "Binary Tree Inorder Traversal",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+   "page": "problems/leetcode_0094_inorder_traversal/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Vrati vrednosti binarnog stabla redom: levo podstablo, čvor, desno podstablo.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Morris traversal",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Recursion",
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Rekurzija",
+    "Sopstveni stek",
+    "Morisov obilazak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 95,
+   "title": "Unique Binary Search Trees II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/unique-binary-search-trees-ii/",
+   "page": "problems/leetcode_0095_unique_bst_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: nabrajanje oblika stabala nema primenu",
+   "summary": "Sva različita stabla pretrage sa brojevima od 1 do n",
+   "topics": [
+    "Binary search tree",
+    "Binary tree",
+    "Catalan numbers",
+    "Recursion"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "Dynamic programming",
+    "Interval DP",
+    "Recursion",
+    "Structural sharing"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "? operator",
+    "push and pop",
+    "Rc and RefCell",
+    "take"
+   ],
+   "best": "Deljena podstabla",
+   "chosen": [
+    "Interval DP",
+    "Structural sharing"
+   ],
+   "time": "O(Cₙ)",
+   "space": "O(Cₙ)",
+   "solutions": [
+    "Rekurzija po opsegu",
+    "Po broju čvorova",
+    "Dodavanje najvećeg",
+    "Deljena podstabla"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 96,
+   "title": "Unique Binary Search Trees",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/unique-binary-search-trees/",
+   "page": "problems/leetcode_0096_unique_bst/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: broj oblika stabala je samo formula",
+   "summary": "Broj različitih stabala pretrage sa brojevima od 1 do n",
+   "topics": [
+    "Binary search tree",
+    "Binomial coefficients",
+    "Catalan numbers",
+    "Grid traversal",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "sum and product"
+   ],
+   "best": "Formula",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Rekurzija",
+    "Tabela",
+    "Putevi",
+    "Formula"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 97,
+   "title": "Interleaving String",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/interleaving-string/",
+   "page": "problems/leetcode_0097_interleaving_string/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: provera da li je tekst ispreplitan nema primenu",
+   "summary": "Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.",
+   "topics": [
+    "Bit manipulation",
+    "Grid traversal",
+    "Interleaving",
+    "Strings"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Branchless search",
+    "Brute force",
+    "Dynamic programming",
+    "Memoization",
+    "Recursion",
+    "Rolling array",
+    "Shift-And"
+   ],
+   "structures": [
+    "Matrix",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "Bit shifts",
+    "enumerate",
+    "get",
+    "let else",
+    "Lifetimes",
+    "rev",
+    "split_first and split_last"
+   ],
+   "best": "Dijagonale kao bitovi",
+   "chosen": [
+    "Bitmask",
+    "Dynamic programming",
+    "Shift-And"
+   ],
+   "time": "O(m · n / 64)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Jedan red tabele",
+    "Dijagonale kao bitovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 98,
+   "title": "Validate Binary Search Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+   "page": "problems/leetcode_0098_validate_bst/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Da li je binarno stablo ispravno stablo pretrage: levo od svakog čvora sve manje, a desno sve veće?",
+   "topics": [
+    "Binary search tree",
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Depth-first search",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree"
+   ],
+   "rust": [
+    "any and all",
+    "borrow and borrow_mut",
+    "i32::MIN and i32::MAX",
+    "i64::from",
+    "impl Fn",
+    "is_some_and and is_none_or",
+    "let else",
+    "Option::replace",
+    "Rc and RefCell",
+    "windows"
+   ],
+   "best": "Granice odozgo",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Pregled podstabala",
+    "Spisak po redu",
+    "Prethodna vrednost",
+    "Granice odozgo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 99,
+   "title": "Recover Binary Search Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/recover-binary-search-tree/",
+   "page": "problems/leetcode_0099_recover_bst/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: popravka tačno dva zamenjena čvora se ne sreće",
+   "summary": "U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.",
+   "topics": [
+    "Binary search tree",
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "In-place modification",
+    "Morris traversal",
+    "Recursion",
+    "Sorting",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "if let",
+    "mem::swap",
+    "Option::replace",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Dva pada u obilasku",
+   "chosen": [
+    "Depth-first search",
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Spisak pa sortiranje",
+    "Dva pada u obilasku",
+    "Morisov obilazak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 100,
+   "title": "Same Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/same-tree/",
+   "page": "problems/leetcode_0100_same_tree/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Proveri da li dva binarna stabla imaju isti oblik i iste vrednosti.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Canonical form",
+    "Depth-first search",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "flat_map",
+    "format!",
+    "let else",
+    "match",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Zapis u tekst",
+    "Nivo po nivo",
+    "Stek parova",
+    "Rekurzija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 101,
+   "title": "Symmetric Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/symmetric-tree/",
+   "page": "problems/leetcode_0101_symmetric_tree/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: da li je stablo samo sebi ogledalo ne pita se u stvarnim programima; poređenje dva stabla pokriva zadatak 100",
+   "summary": "Proveri da li je binarno stablo simetrično oko svog korena.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "flat_map",
+    "let else",
+    "match",
+    "? operator",
+    "push and pop",
+    "Rc and RefCell",
+    "rev",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Okrenuta kopija",
+    "Nivo po nivo",
+    "Stek parova",
+    "Rekurzija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 102,
+   "title": "Binary Tree Level Order Traversal",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+   "page": "problems/leetcode_0102_level_order/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Grouping consecutive runs",
+    "Level-order traversal",
+    "Recursion",
+    "Sorting",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "chunk_by",
+    "clone",
+    "extend",
+    "let else",
+    "mem::swap",
+    "Rc and RefCell",
+    "Vec::drain",
+    "with_capacity"
+   ],
+   "best": "Tekući i sledeći nivo",
+   "chosen": [
+    "Breadth-first search",
+    "Level-order traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Od korena za svaki nivo",
+    "Sortiranje po dubini",
+    "Rekurzija sa dubinom",
+    "Red sa brojanjem",
+    "Tekući i sledeći nivo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 103,
+   "title": "Binary Tree Zigzag Level Order Traversal",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+   "page": "problems/leetcode_0103_zigzag_level_order/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: naizmeničan smer čitanja se u programima ne sreće, a obično čitanje po nivoima je zadatak 102",
+   "summary": "Vrati vrednosti binarnog stabla po nivoima, ali tako da svaki drugi nivo ide zdesna nalevo.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "enumerate",
+    "extend",
+    "mem::swap",
+    "push and pop",
+    "Rc and RefCell",
+    "swap and reverse",
+    "Vec::drain",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Naknadno obrtanje",
+   "chosen": [
+    "Breadth-first search",
+    "Level-order traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Naknadno obrtanje",
+    "Upis na dva kraja",
+    "Upis na izračunato mesto",
+    "Dva steka"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 104,
+   "title": "Maximum Depth of Binary Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+   "page": "problems/leetcode_0104_max_depth/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Nađi broj čvorova na najdužem putu od korena do lista binarnog stabla.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Morris traversal",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "VecDeque"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Nivo po nivo",
+    "Stek sa dubinama",
+    "Morisov obilazak",
+    "Rekurzija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 105,
+   "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+   "page": "problems/leetcode_0105_tree_from_preorder_inorder/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: stablo se u programima čuva sa vezama ili oznakama praznih mesta, a ne kao dva obilaska",
+   "summary": "Napravi binarno stablo od njegovog preorder i inorder zapisa.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "Recursion",
+    "Tree from traversals",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "HashMap",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "? operator",
+    "peekable",
+    "position",
+    "push and pop",
+    "Rc and RefCell",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Granica podstabla",
+   "chosen": [
+    "Recursion",
+    "Tree from traversals"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Sečenje nizova",
+    "Tabela mesta",
+    "Sopstveni stek",
+    "Granica podstabla"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 106,
+   "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+   "page": "problems/leetcode_0106_tree_from_inorder_postorder/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: stablo se u programima čuva sa vezama ili oznakama praznih mesta, a ne kao dva obilaska",
+   "summary": "Napravi binarno stablo od njegovog inorder i postorder zapisa.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "Recursion",
+    "Symmetry",
+    "Tree from traversals",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "HashMap",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "is_some_and and is_none_or",
+    "? operator",
+    "peekable",
+    "position",
+    "push and pop",
+    "Rc and RefCell",
+    "rev",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Granica podstabla",
+   "chosen": [
+    "Recursion",
+    "Tree from traversals"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Sečenje nizova",
+    "Tabela mesta",
+    "Gotova podstabla",
+    "Stek otpozadi",
+    "Granica podstabla"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 107,
+   "title": "Binary Tree Level Order Traversal II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/",
+   "page": "problems/leetcode_0107_level_order_bottom/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Vrati vrednosti binarnog stabla po nivoima, od najdubljeg nivoa do korena.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "let else",
+    "mem::swap",
+    "Rc and RefCell",
+    "rev",
+    "split_first and split_last",
+    "swap and reverse",
+    "Vec::drain",
+    "Vec::insert",
+    "with_capacity"
+   ],
+   "best": "Obrtanje na kraju",
+   "chosen": [
+    "Breadth-first search",
+    "Level-order traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Ubacivanje na početak",
+    "Obrtanje na kraju",
+    "Prvo visina",
+    "Jedan spisak od kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 108,
+   "title": "Convert Sorted Array to Binary Search Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
+   "page": "problems/leetcode_0108_sorted_array_to_bst/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: u uređenom nizu se traži binarnom pretragom, a za podatke koji se menjaju postoji BTreeMap",
+   "summary": "Od uređenog niza napravi uravnoteženo stablo pretrage.",
+   "topics": [
+    "Array",
+    "Binary search tree",
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Divide and conquer",
+    "Recursion",
+    "Tree rotation",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Array",
+    "Balanced tree",
+    "Binary tree",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "get",
+    "? operator",
+    "Rc and RefCell",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "take",
+    "Vec::remove",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(log n)",
+   "solutions": [
+    "Dodavanje i rotacije",
+    "Red isečaka",
+    "Oblik gomile",
+    "Rekurzija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 109,
+   "title": "Convert Sorted List to Binary Search Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+   "page": "problems/leetcode_0109_sorted_list_to_bst/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: povezane liste su retke, a za uređene podatke koji se menjaju postoji BTreeMap",
+   "summary": "Od uređene povezane liste napravi uravnoteženo stablo pretrage.",
+   "topics": [
+    "Binary search tree",
+    "Binary tree",
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "Recursion",
+    "Slow and fast pointers",
+    "Tree rotation",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Balanced tree",
+    "Binary tree",
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "leading_zeros and ilog2",
+    "Lifetimes",
+    "&mut Option",
+    "? operator",
+    "Option<Box<T>>",
+    "Rc and RefCell",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "take",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Prepis u niz",
+   "chosen": [
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Prepis u niz",
+    "Spori i brzi pokazivač",
+    "Lanac pa rotacije",
+    "Redom kroz listu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 110,
+   "title": "Balanced Binary Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/balanced-binary-tree/",
+   "page": "problems/leetcode_0110_balanced_tree/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Proveri da li se kod svakog čvora visine levog i desnog podstabla razlikuju najviše za jedan.",
+   "topics": [
+    "Balanced tree",
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "borrow and borrow_mut",
+    "clone",
+    "enumerate",
+    "if let",
+    "let else",
+    "? operator",
+    "push and pop",
+    "Rc and RefCell",
+    "rev"
+   ],
+   "best": "Od dece ka roditelju",
+   "chosen": [
+    "Bottom-up tree recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Od vrha naniže",
+    "Spisak po nivoima, unazad",
+    "Od dece ka roditelju"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 111,
+   "title": "Minimum Depth of Binary Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+   "page": "problems/leetcode_0111_min_depth/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Pruning",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "i32::MIN and i32::MAX",
+    "let else",
+    "match",
+    "mem::swap",
+    "push and pop",
+    "Rc and RefCell",
+    "Vec::drain"
+   ],
+   "best": "Nivo po nivo",
+   "chosen": [
+    "Breadth-first search",
+    "Level-order traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Rekurzija",
+    "Silazak sa granicom",
+    "Nivo po nivo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 112,
+   "title": "Path Sum",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/path-sum/",
+   "page": "problems/leetcode_0112_path_sum/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: podatak koji se uz čvor nosi naniže je na kartici stablo već pokriven zadatkom 98, a pitanje o tačnom zbiru do lista se retko sreće",
+   "summary": "Proveri da li neki put od korena do lista ima tačno traženi zbir vrednosti.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Morris traversal",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "flat_map",
+    "is_some_and and is_none_or",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija naniže",
+   "chosen": [
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Zbirovi od listova",
+    "Stek sa ostatkom",
+    "Morisov obilazak",
+    "Rekurzija naniže"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 113,
+   "title": "Path Sum II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/path-sum-ii/",
+   "page": "problems/leetcode_0113_path_sum_2/index.html",
+   "date": "2026-12-13",
+   "card": "stablo",
+   "summary": "Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Depth-first search",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "get",
+    "if let",
+    "join and concat",
+    "push and pop",
+    "Rc and RefCell",
+    "Slice",
+    "swap and reverse",
+    "while let"
+   ],
+   "best": "Vraćanje unazad",
+   "chosen": [
+    "Backtracking",
+    "Root-to-leaf path"
+   ],
+   "time": "O(n + h · K)",
+   "space": "O(h)",
+   "solutions": [
+    "Kopija puta",
+    "Veze ka roditelju",
+    "Stek sa dubinom",
+    "Vraćanje unazad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 114,
+   "title": "Flatten Binary Tree to Linked List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+   "page": "problems/leetcode_0114_flatten_tree/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: redosled po dubini se u programu dobija obilaskom (kartica stablo), bez prevezivanja i uništavanja samog stabla",
+   "summary": "Preveži binarno stablo na mestu u listu: desne veze idu redom čvor, levo, desno, a leve su prazne.",
+   "topics": [
+    "Binary tree",
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Depth-first search",
+    "In-place modification",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Linked list",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "let else",
+    "Option::replace",
+    "Rc and RefCell",
+    "take",
+    "while let",
+    "windows"
+   ],
+   "best": "Premeštanje podstabla",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Spisak čvorova",
+    "Stek",
+    "Obilazak od kraja",
+    "Premeštanje podstabla"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 115,
+   "title": "Distinct Subsequences",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/distinct-subsequences/",
+   "page": "problems/leetcode_0115_distinct_subsequences/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: broj načina da se brisanjem dobije reč ne traži se u stvarnim programima",
+   "summary": "Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.",
+   "topics": [
+    "Strings",
+    "Subarray"
+   ],
+   "techniques": [
+    "Brute force",
+    "Direct addressing",
+    "Dynamic programming",
+    "Memoization",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "enumerate",
+    "get",
+    "let else",
+    "Lifetimes",
+    "rev",
+    "split_first and split_last",
+    "wrapping_add"
+   ],
+   "best": "Samo mesta tog slova",
+   "chosen": [
+    "Direct addressing",
+    "Dynamic programming",
+    "Rolling array"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Jedan red tabele",
+    "Samo mesta tog slova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 116,
+   "title": "Populating Next Right Pointers in Each Node",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
+   "page": "problems/leetcode_0116_next_right_pointers/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: savršeno stablo se u programima čuva kao niz, pa se sused na nivou dobija računom",
+   "summary": "U savršenom binarnom stablu upiši svakom čvoru vezu ka desnom susedu na istom nivou.",
+   "topics": [
+    "Binary tree",
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Divide and conquer",
+    "In-place modification",
+    "Level-order traversal",
+    "Next pointers on a level",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Linked list",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "let else",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Gornji nivo kao lista",
+   "chosen": [
+    "Level-order traversal",
+    "Next pointers on a level"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Pretraga u širinu",
+    "Šav između podstabala",
+    "Rekurzija od roditelja",
+    "Gornji nivo kao lista"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 117,
+   "title": "Populating Next Right Pointers in Each Node II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/",
+   "page": "problems/leetcode_0117_next_right_pointers_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: program koji čita nivoe uzima ih kao nizove (kartica stablo, levels), a stalna veza ka susedu treba tek pri pisanju sopstvene baze",
+   "summary": "U binarnom stablu bilo kog oblika upiši svakom čvoru vezu ka prvom čvoru desno na istom nivou.",
+   "topics": [
+    "Binary tree",
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Breadth-first search",
+    "Depth-first search",
+    "In-place modification",
+    "Level-order traversal",
+    "Next pointers on a level",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "match",
+    "mem::replace",
+    "mem::swap",
+    "Option::replace",
+    "Rc and RefCell",
+    "Vec::drain",
+    "while let",
+    "windows"
+   ],
+   "best": "Lista dece koja raste",
+   "chosen": [
+    "Appending to a list tail",
+    "Next pointers on a level"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Nivoi u nizovima",
+    "Poslednji na svakoj dubini",
+    "Rekurzija sa traženjem",
+    "Lista dece koja raste"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 118,
+   "title": "Pascal's Triangle",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/pascals-triangle/",
+   "page": "problems/leetcode_0118_pascals_triangle/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: sabiranje dva suseda iz reda iznad je gotovo rešenje samo za ovaj trougao",
+   "summary": "Napravi prvih n redova Paskalovog trougla, gde je svaki broj zbir dva iznad njega.",
+   "topics": [
+    "Array",
+    "Binomial coefficients",
+    "Math",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "extend",
+    "fold",
+    "windows",
+    "with_capacity"
+   ],
+   "best": "Iz reda iznad",
+   "chosen": [
+    "Dynamic programming"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Formula za svako polje",
+    "Množenje niz red",
+    "Iz reda iznad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 119,
+   "title": "Pascal's Triangle II",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/pascals-triangle-ii/",
+   "page": "problems/leetcode_0119_pascals_triangle_2/index.html",
+   "date": "2026-12-13",
+   "card": "samo vežba: red binomnih koeficijenata je kratka formula, a u programima se retko traži ceo",
+   "summary": "Vrati samo red Paskalovog trougla sa datim indeksom, bez čuvanja ostalih redova.",
+   "topics": [
+    "Array",
+    "Binomial coefficients",
+    "Factorial",
+    "Math"
+   ],
+   "techniques": [
+    "Dynamic programming",
+    "In-place modification",
+    "Rolling array",
+    "Symmetry"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "rev",
+    "swap_remove"
+   ],
+   "best": "Pola reda i ogledalo",
+   "chosen": [
+    "Rolling array",
+    "Symmetry"
+   ],
+   "time": "O(k)",
+   "space": "O(1)",
+   "solutions": [
+    "Ceo trougao",
+    "Jedan red otpozadi",
+    "Faktorijeli",
+    "Pola reda i ogledalo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 120,
+   "title": "Triangle",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/triangle/",
+   "page": "problems/leetcode_0120_triangle/index.html",
+   "date": "2026-12-13",
+   "card": "najjeftiniji-put",
+   "summary": "Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.",
+   "topics": [
+    "Array",
+    "Grid traversal",
+    "Recursion"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "In-place modification",
+    "Memoization",
+    "Recursion",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "let else",
+    "push and pop",
+    "rev",
+    "Slice",
+    "split_at_mut",
+    "split_first and split_last",
+    "windows",
+    "zip"
+   ],
+   "best": "Odozdo naviše, jedan red",
+   "chosen": [
+    "Dynamic programming",
+    "Rolling array"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "Odozgo naniže, u ulazu",
+    "Odozdo naviše, jedan red"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 121,
+   "title": "Best Time to Buy and Sell Stock",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+   "page": "problems/leetcode_0121_best_time_stock/index.html",
+   "date": "2026-12-17",
+   "card": "najveci-rast",
+   "summary": "Najveća razlika kasnije i ranije cene: jedna kupovina, pa jedna prodaja.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Divide and conquer",
+    "Dynamic programming",
+    "Kadane's algorithm",
+    "Prefix maxima"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "i32::MIN and i32::MAX",
+    "Slice",
+    "Slice patterns",
+    "split_at",
+    "windows"
+   ],
+   "best": "Najniža cena do sada",
+   "chosen": [
+    "Prefix maxima"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Podeli pa vladaj",
+    "Kadane nad promenama",
+    "Najniža cena do sada"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 122,
+   "title": "Best Time to Buy and Sell Stock II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+   "page": "problems/leetcode_0122_best_time_stock_2/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: kad je budućnost poznata, zbir rasta je račun, a ne odluka koja se sreće u programu",
+   "summary": "Najveća ukupna zarada uz neograničen broj trgovina, sa najviše jednom akcijom u ruci.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Greedy",
+    "Recursion",
+    "State machine DP"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "let else",
+    "match",
+    "Slice",
+    "split_first and split_last",
+    "sum and product",
+    "windows"
+   ],
+   "best": "Zbir dnevnih rasta",
+   "chosen": [
+    "Greedy"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Dolina pa vrh",
+    "Dva stanja: drži, ne drži",
+    "Zbir dnevnih rasta"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 123,
+   "title": "Best Time to Buy and Sell Stock III",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+   "page": "problems/leetcode_0123_best_time_stock_3/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: tačno dve trgovine sa poznatom budućnošću se ne sreću u programu",
+   "summary": "Najveća ukupna zarada sa najviše dve trgovine koje se ne preklapaju.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Forward and backward passes",
+    "Prefix maxima",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "const",
+    "i32::MIN and i32::MAX",
+    "rev",
+    "split_at"
+   ],
+   "best": "Četiri stanja",
+   "chosen": [
+    "State machine DP"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svaka granica",
+    "Sleva i zdesna",
+    "Tabela po broju trgovina",
+    "Četiri stanja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 124,
+   "title": "Binary Tree Maximum Path Sum",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+   "page": "problems/leetcode_0124_max_path_sum/index.html",
+   "date": "2026-12-17",
+   "card": "stablo",
+   "summary": "Nađi najveći zbir vrednosti na nekom putu u binarnom stablu; put ne mora da prolazi kroz koren.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Brute force",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "enumerate",
+    "i32::MIN and i32::MAX",
+    "let else",
+    "&mut Option",
+    "Rc and RefCell",
+    "rev"
+   ],
+   "best": "Rekurzija od dece ka roditelju",
+   "chosen": [
+    "Bottom-up tree recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Svaki čvor kao vrh",
+    "Rekurzija od dece ka roditelju",
+    "Po nivoima, pa otpozadi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 125,
+   "title": "Valid Palindrome",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/valid-palindrome/",
+   "page": "problems/leetcode_0125_valid_palindrome/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: provera palindroma se u stvarnim programima ne sreće, a čišćenje teksta od znakova koji se ne računaju je jedan red sa filter",
+   "summary": "Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.",
+   "topics": [
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Branchless search",
+    "Direct addressing",
+    "In-place modification",
+    "Two pointers"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "const",
+    "is_ascii_alphanumeric",
+    "rev",
+    "split_at",
+    "to_ascii_lowercase and eq_ignore_ascii_case"
+   ],
+   "best": "Zbijanje u mestu",
+   "chosen": [
+    "In-place modification",
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Očišćena kopija",
+    "Lenji niz sa dva kraja",
+    "Dva pokazivača",
+    "Zbijanje u mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 126,
+   "title": "Word Ladder II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/word-ladder-ii/",
+   "page": "problems/leetcode_0126_word_ladder_2/index.html",
+   "date": "2026-12-17",
+   "card": "najmanje-koraka",
+   "summary": "Svi najkraći nizovi reči od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.",
+   "topics": [
+    "Graph",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bidirectional BFS",
+    "Breadth-first search",
+    "Depth-first search",
+    "Iterative deepening"
+   ],
+   "structures": [
+    "Graph",
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "clone",
+    "const",
+    "entry",
+    "let else",
+    "mem::swap"
+   ],
+   "best": "Dvosmerna pretraga, pa obilazak grana",
+   "chosen": [
+    "Bidirectional BFS",
+    "Depth-first search"
+   ],
+   "time": "O(m² · n + K)",
+   "space": "O(m · n)",
+   "solutions": [
+    "Pretraga u dubinu sa granicom koja raste",
+    "Pretraga u širinu nad celim nizovima",
+    "Pretraga u širinu sa svim roditeljima",
+    "Dvosmerna pretraga, pa obilazak grana"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 127,
+   "title": "Word Ladder",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/word-ladder/",
+   "page": "problems/leetcode_0127_word_ladder/index.html",
+   "date": "2026-12-17",
+   "card": "najmanje-koraka",
+   "summary": "Najmanji broj reči u nizu od početne do ciljne, kad se u svakom koraku menja jedno slovo, a svaka nova reč mora da bude u rečniku.",
+   "topics": [
+    "Graph",
+    "Strings"
+   ],
+   "techniques": [
+    "Bidirectional BFS",
+    "Breadth-first search",
+    "Canonical form",
+    "Pattern buckets"
+   ],
+   "structures": [
+    "Graph",
+    "HashMap",
+    "HashSet",
+    "VecDeque"
+   ],
+   "rust": [
+    "Bit shifts",
+    "entry",
+    "Hasher and BuildHasherDefault",
+    "let else",
+    "mem::swap",
+    "or_default",
+    "swap_remove",
+    "zip"
+   ],
+   "best": "Dvosmerna pretraga u širinu",
+   "chosen": [
+    "Bidirectional BFS"
+   ],
+   "time": "O(m² · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Poređenje sa svim neposećenim",
+    "Zamena svakog slova sa a–z",
+    "Kante po obrascu h*t",
+    "Dvosmerna pretraga u širinu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 128,
+   "title": "Longest Consecutive Sequence",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+   "page": "problems/leetcode_0128_longest_consecutive/index.html",
+   "date": "2026-12-17",
+   "card": "najduzi-deo",
+   "summary": "Dužina najdužeg niza uzastopnih vrednosti x, x + 1, ... iz neuređenog niza, u vremenu O(n).",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Radix sort",
+    "Sorting",
+    "Union-Find"
+   ],
+   "structures": [
+    "HashMap",
+    "HashSet",
+    "Union-Find"
+   ],
+   "rust": [
+    "abs_diff",
+    "entry",
+    "let else",
+    "mem::swap",
+    "with_capacity"
+   ],
+   "best": "Sortiranje po bajtovima",
+   "chosen": [
+    "Radix sort"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Sortiranje",
+    "Sortiranje po bajtovima",
+    "Skup i početci",
+    "Dužine na krajevima",
+    "Disjunktni skupovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 129,
+   "title": "Sum Root to Leaf Numbers",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/",
+   "page": "problems/leetcode_0129_sum_root_to_leaf/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: podatak koji se nosi naniže do lista je na kartici stablo već pokriven zadacima 98 i 113, a brojevi sastavljeni od cifara na putu se u stvarnim programima ne sreću",
+   "summary": "Saberi brojeve koje čitaju putevi od korena do svakog lista, gde je svaki čvor jedna cifra.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Digit by digit",
+    "Morris traversal",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "extend",
+    "i64::from",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija naniže",
+   "chosen": [
+    "Digit by digit",
+    "Root-to-leaf path"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Od listova, sa težinom",
+    "Stek sa brojem",
+    "Morisov obilazak",
+    "Rekurzija naniže"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 130,
+   "title": "Surrounded Regions",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/surrounded-regions/",
+   "page": "problems/leetcode_0130_surrounded_regions/index.html",
+   "date": "2026-12-17",
+   "card": "povezane-oblasti",
+   "summary": "Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.",
+   "topics": [
+    "Grid traversal"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Flood fill",
+    "In-place modification",
+    "Union-Find"
+   ],
+   "structures": [
+    "Matrix",
+    "Stack",
+    "Union-Find",
+    "VecDeque"
+   ],
+   "rust": [
+    "get",
+    "is_some_and and is_none_or",
+    "while let",
+    "wrapping_add"
+   ],
+   "best": "Od ivice u dubinu",
+   "chosen": [
+    "Depth-first search",
+    "Flood fill"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m · n)",
+   "solutions": [
+    "Ponovljeni prolazi",
+    "Od ivice u dubinu",
+    "Od ivice u širinu",
+    "Disjunktni skupovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 131,
+   "title": "Palindrome Partitioning",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/palindrome-partitioning/",
+   "page": "problems/leetcode_0131_palindrome_partitioning/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: deljenje teksta na palindrome se u stvarnim programima ne traži",
+   "summary": "Nabroj sve podele teksta na delove koji su palindromi.",
+   "topics": [
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Dynamic programming",
+    "Memoization",
+    "Pruning"
+   ],
+   "structures": [
+    "Matrix",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Lifetimes",
+    "mem::take"
+   ],
+   "best": "Vraćanje unazad",
+   "chosen": [
+    "Backtracking"
+   ],
+   "time": "O(n · 2ⁿ)",
+   "space": "O(n)",
+   "solutions": [
+    "Maske rezova",
+    "Vraćanje unazad",
+    "Tabela palindroma",
+    "Podele sufiksa"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 132,
+   "title": "Palindrome Partitioning II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+   "page": "problems/leetcode_0132_palindrome_partitioning_2/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: najmanje rezova na palindrome nema primenu van zagonetki",
+   "summary": "Najmanji broj rezova tako da je svaki deo teksta palindrom.",
+   "topics": [
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Dynamic programming",
+    "Expand around center",
+    "Recursion"
+   ],
+   "structures": [
+    "Matrix",
+    "String",
+    "VecDeque"
+   ],
+   "rust": [
+    "as_bytes",
+    "Slice",
+    "while let"
+   ],
+   "best": "Širenje iz centra",
+   "chosen": [
+    "Dynamic programming",
+    "Expand around center"
+   ],
+   "time": "O(n²)",
+   "space": "O(n)",
+   "solutions": [
+    "Rekurzija",
+    "Tabela palindroma",
+    "Pretraga u širinu",
+    "Širenje iz centra"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 133,
+   "title": "Clone Graph",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/clone-graph/",
+   "page": "problems/leetcode_0133_clone_graph/index.html",
+   "date": "2026-12-17",
+   "card": "kopija-sa-vezama",
+   "summary": "Napravi duboku kopiju povezanog neusmerenog grafa.",
+   "topics": [
+    "Graph"
+   ],
+   "techniques": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Direct addressing",
+    "Old-to-new map",
+    "Recursion"
+   ],
+   "structures": [
+    "Graph",
+    "HashMap",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "entry",
+    "? operator",
+    "Rc and RefCell",
+    "with_capacity"
+   ],
+   "best": "Dva prolaza, niz",
+   "chosen": [
+    "Old-to-new map"
+   ],
+   "time": "O(n + e)",
+   "space": "O(n)",
+   "solutions": [
+    "U dubinu, sa mapom",
+    "U širinu, sa mapom",
+    "Dva prolaza, niz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 134,
+   "title": "Gas Station",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/gas-station/",
+   "page": "problems/leetcode_0134_gas_station/index.html",
+   "date": "2026-12-17",
+   "card": "najnize-stanje",
+   "summary": "Sa koje stanice na kružnom putu, sa praznim rezervoarom, može da se obiđe ceo krug?",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Greedy",
+    "Prefix sums",
+    "Simulation",
+    "Two pointers"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "chain",
+    "enumerate",
+    "Loop labels",
+    "zip"
+   ],
+   "best": "Najniža tačka",
+   "chosen": [
+    "Greedy",
+    "Prefix sums"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Najniža tačka",
+    "Dva kraja",
+    "Pohlepno, ispočetka"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 135,
+   "title": "Candy",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/candy/",
+   "page": "problems/leetcode_0135_candy/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: raspodela u kojoj bolji sused dobija više je zagonetka; sama tehnika dva prolaza je opisana na stranici pojma",
+   "summary": "Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Forward and backward passes",
+    "Greedy",
+    "Simulation",
+    "Sorting"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "match",
+    "Ordering",
+    "rev",
+    "sort_unstable_by_key",
+    "sum and product",
+    "windows"
+   ],
+   "best": "Usponi i padovi",
+   "chosen": [
+    "Greedy"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Popravljaj dok ima greške",
+    "Po oceni, od najniže",
+    "Dva prolaza",
+    "Usponi i padovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 136,
+   "title": "Single Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/single-number/",
+   "page": "problems/leetcode_0136_single_number/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: XOR trik važi samo kad se svi ostali javljaju tačno dvaput",
+   "summary": "Svaki broj se javlja dvaput osim jednog; nađi njega bez dodatne memorije.",
+   "topics": [
+    "Array",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Brute force",
+    "Sorting",
+    "XOR"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "chunks_exact",
+    "fold",
+    "with_capacity"
+   ],
+   "best": "XOR svih brojeva",
+   "chosen": [
+    "XOR"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Sortiranje",
+    "Skup bez para",
+    "XOR svih brojeva"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 137,
+   "title": "Single Number II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/single-number-ii/",
+   "page": "problems/leetcode_0137_single_number_2/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: oblik „svi triput, jedan jednom“ se u stvarnim podacima ne javlja",
+   "summary": "Svaki broj se javlja triput osim jednog; nađi njega bez dodatne memorije.",
+   "topics": [
+    "Array",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Counting",
+    "Counting bits by position",
+    "Finite automaton",
+    "Sorting",
+    "XOR"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "chunks_exact",
+    "entry",
+    "or_default"
+   ],
+   "best": "Brojač u dva bita",
+   "chosen": [
+    "Counting bits by position",
+    "Finite automaton"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Prebrojavanje u mapi",
+    "Sortiranje",
+    "Brojanje bitova po mestu",
+    "Brojač u dva bita"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 138,
+   "title": "Copy List with Random Pointer",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+   "page": "problems/leetcode_0138_copy_random_list/index.html",
+   "date": "2026-12-17",
+   "card": "kopija-sa-vezama",
+   "summary": "Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.",
+   "topics": [
+    "Graph",
+    "Linked list"
+   ],
+   "techniques": [
+    "Binary search",
+    "Depth-first search",
+    "In-place modification",
+    "Interleaved copies",
+    "Old-to-new map",
+    "Recursion",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "partition_point",
+    "Rc and RefCell",
+    "take",
+    "Weak"
+   ],
+   "best": "Preplitanje",
+   "chosen": [
+    "Interleaved copies"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Mapa adresa",
+    "Rekurzija",
+    "Uređene adrese",
+    "Preplitanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 139,
+   "title": "Word Break",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/word-break/",
+   "page": "problems/leetcode_0139_word_break/index.html",
+   "date": "2026-12-17",
+   "card": "rastavljanje-na-reci",
+   "summary": "Da li se tekst bez razmaka može iseći na reči iz rečnika.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "DP over prefixes",
+    "Dynamic programming",
+    "Memoization",
+    "Recursion"
+   ],
+   "structures": [
+    "HashSet",
+    "String",
+    "Trie",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "if let",
+    "is_some_and and is_none_or",
+    "Slice",
+    "strip_prefix",
+    "with_capacity"
+   ],
+   "best": "Trie i DP unapred",
+   "chosen": [
+    "DP over prefixes"
+   ],
+   "time": "O(D + n · L)",
+   "space": "O(D + n)",
+   "solutions": [
+    "Gruba sila",
+    "Rekurzija sa pamćenjem",
+    "DP nad prefiksima",
+    "Trie i DP unapred"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 140,
+   "title": "Word Break II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/word-break-ii/",
+   "page": "problems/leetcode_0140_word_break_2/index.html",
+   "date": "2026-12-17",
+   "card": "rastavljanje-na-reci",
+   "summary": "Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.",
+   "topics": [
+    "Recursion",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "DP over prefixes",
+    "Memoization",
+    "Pruning"
+   ],
+   "structures": [
+    "HashSet",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "join and concat",
+    "Lifetimes",
+    "push and pop",
+    "Slice",
+    "with_capacity"
+   ],
+   "best": "Odsecanje slepih ulica",
+   "chosen": [
+    "Backtracking",
+    "DP over prefixes",
+    "Pruning"
+   ],
+   "time": "O(n · (L + r))",
+   "space": "O(n)",
+   "solutions": [
+    "Vraćanje unazad",
+    "Pamćenje rečenica",
+    "Odsecanje slepih ulica",
+    "DP nad prefiksima sa vezama"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 141,
+   "title": "Linked List Cycle",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/linked-list-cycle/",
+   "page": "problems/leetcode_0141_linked_list_cycle/index.html",
+   "date": "2026-12-17",
+   "card": "krug-u-lancu",
+   "summary": "Da li povezana lista ima krug, bez dodatne memorije.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Slow and fast pointers"
+   ],
+   "structures": [
+    "HashSet",
+    "Linked list"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "const",
+    "let else",
+    "match guards",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Spori i brzi pokazivač",
+   "chosen": [
+    "Slow and fast pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Skup adresa",
+    "Granica koraka",
+    "Spori i brzi pokazivač",
+    "Brentov postupak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 142,
+   "title": "Linked List Cycle II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+   "page": "problems/leetcode_0142_linked_list_cycle_2/index.html",
+   "date": "2026-12-17",
+   "card": "krug-u-lancu",
+   "summary": "Nađi čvor u kom počinje krug povezane liste, bez dodatne memorije.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Brute force",
+    "Slow and fast pointers"
+   ],
+   "structures": [
+    "HashSet",
+    "Linked list"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "let else",
+    "matches!",
+    "? operator",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Spori i brzi pokazivač",
+   "chosen": [
+    "Slow and fast pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Provera unazad",
+    "Skup adresa",
+    "Spori i brzi pokazivač",
+    "Brentov postupak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 143,
+   "title": "Reorder List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/reorder-list/",
+   "page": "problems/leetcode_0143_reorder_list/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: u nizu je to petlja sa dva indeksa; povezane liste se u Rustu retko prave ručno",
+   "summary": "Preuredi listu naizmenično sa početka i sa kraja, premeštanjem čvorova.",
+   "topics": [
+    "Interleaving",
+    "Linked list"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Reversing a linked list",
+    "Two pointers"
+   ],
+   "structures": [
+    "Linked list",
+    "VecDeque"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "is_some_and and is_none_or",
+    "let else",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take",
+    "while let"
+   ],
+   "best": "Preseci, obrni, isprepleti",
+   "chosen": [
+    "Reversing a linked list",
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Red sa dva kraja",
+    "Premeštanje poslednjeg",
+    "Preseci, obrni, isprepleti"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 144,
+   "title": "Binary Tree Preorder Traversal",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+   "page": "problems/leetcode_0144_preorder_traversal/index.html",
+   "date": "2026-12-17",
+   "card": "stablo",
+   "summary": "Vrati vrednosti binarnog stabla redom: čvor, levo podstablo, desno podstablo.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Morris traversal",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Sopstveni stek",
+   "chosen": [
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Rekurzija",
+    "Sopstveni stek",
+    "Morisov obilazak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 145,
+   "title": "Binary Tree Postorder Traversal",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+   "page": "problems/leetcode_0145_postorder_traversal/index.html",
+   "date": "2026-12-17",
+   "card": "stablo",
+   "summary": "Vrati vrednosti binarnog stabla redom: levo podstablo, desno podstablo, čvor.",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Morris traversal",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "let else",
+    "match guards",
+    "push and pop",
+    "Rc and RefCell",
+    "swap and reverse",
+    "while let"
+   ],
+   "best": "Obrnut preorder",
+   "chosen": [
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Rekurzija",
+    "Obrnut preorder",
+    "Stek sa oznakom",
+    "Morisov obilazak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 146,
+   "title": "LRU Cache",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/lru-cache/",
+   "page": "problems/leetcode_0146_lru_cache/index.html",
+   "date": "2026-12-17",
+   "card": "lru-kes",
+   "summary": "Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).",
+   "topics": [
+    "Hash table",
+    "LRU cache"
+   ],
+   "techniques": [
+    "Dummy head node",
+    "Lazy deletion"
+   ],
+   "structures": [
+    "Balanced tree",
+    "HashMap",
+    "Linked list",
+    "LRU cache",
+    "VecDeque"
+   ],
+   "rust": [
+    "impl and methods",
+    "let else",
+    "retain",
+    "rposition",
+    "Vec::remove"
+   ],
+   "best": "HashMap + lista u nizu",
+   "chosen": [
+    "Dummy head node"
+   ],
+   "time": "O(1)",
+   "space": "O(n)",
+   "solutions": [
+    "Jedan Vec",
+    "Oznake vremena u BTreeMap",
+    "VecDeque, lenjo brisanje",
+    "HashMap + lista u nizu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 147,
+   "title": "Insertion Sort List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/insertion-sort-list/",
+   "page": "problems/leetcode_0147_insertion_sort_list/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: u programu se sortira niz bibliotekom (sort je već prilagodljiv na skoro uređen ulaz); umetanje u povezanu listu se ne sreće",
+   "summary": "Uredi povezanu listu rastuće, sortiranjem umetanjem.",
+   "topics": [
+    "Linked list",
+    "Sorting"
+   ],
+   "techniques": [
+    "Binary search",
+    "Insertion sort",
+    "Sorting"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "is_some_and and is_none_or",
+    "&mut Option",
+    "Option::insert",
+    "partition_point",
+    "push and pop",
+    "take",
+    "Vec::insert",
+    "while let"
+   ],
+   "best": "Od poslednjeg mesta",
+   "chosen": [
+    "Insertion sort"
+   ],
+   "time": "O(n²)",
+   "space": "O(1)",
+   "solutions": [
+    "Vrednosti u niz",
+    "Umetanje u niz",
+    "Od početka",
+    "Od poslednjeg mesta"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 148,
+   "title": "Sort List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/sort-list/",
+   "page": "problems/leetcode_0148_sort_list/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: u programu se sortira niz bibliotekom (sort, sort_unstable); povezana lista koja mora da se sortira se ne sreće",
+   "summary": "Uredi povezanu listu u O(n log n), po mogućstvu sa O(1) dodatne memorije.",
+   "topics": [
+    "Linked list",
+    "Sorting"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Binary representation",
+    "Divide and conquer",
+    "Merge sort",
+    "Merging sorted arrays",
+    "Recursion",
+    "Sorting"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "const",
+    "mem::replace",
+    "&mut Option",
+    "Option::insert",
+    "take",
+    "while let"
+   ],
+   "best": "Binarni brojač",
+   "chosen": [
+    "Binary representation",
+    "Merge sort"
+   ],
+   "time": "O(n log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Vrednosti u niz",
+    "Odozgo, rekurzijom",
+    "Odozdo, prolaz po prolaz",
+    "Binarni brojač"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 149,
+   "title": "Max Points on a Line",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/max-points-on-a-line/",
+   "page": "problems/leetcode_0149_max_points_on_line/index.html",
+   "date": "2026-12-17",
+   "card": "grupisanje",
+   "summary": "Najveći broj tačaka u ravni koje leže na jednoj pravoj.",
+   "topics": [
+    "Hash table",
+    "Math"
+   ],
+   "techniques": [
+    "Brute force",
+    "Canonical form",
+    "Greatest common divisor",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "entry",
+    "Hasher and BuildHasherDefault",
+    "Ordering",
+    "trailing_zeros and count_ones",
+    "unsigned_abs"
+   ],
+   "best": "Uređivanje smerova po uglu",
+   "chosen": [
+    "Canonical form",
+    "Sorting"
+   ],
+   "time": "O(n² log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Uređivanje smerova po uglu",
+    "Skraćen smer u HashMap"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 150,
+   "title": "Evaluate Reverse Polish Notation",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+   "page": "problems/leetcode_0150_evaluate_rpn/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: korisnik formulu piše u običnom zapisu sa zagradama, pa je stvaran problem prevođenje tog zapisa (gotov parser izraza ili rastavljanje po gramatici); gotov niz u obrnutoj poljskoj notaciji se van kalkulatora i bajtkoda retko sreće",
+   "summary": "Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.",
+   "topics": [
+    "Math",
+    "Reverse Polish notation"
+   ],
+   "techniques": [
+    "Brute force",
+    "Recursion",
+    "Recursive descent parsing"
+   ],
+   "structures": [
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "enum",
+    "impl Fn",
+    "match",
+    "matches!",
+    "parse",
+    "push and pop",
+    "Slice patterns",
+    "Vec::drain",
+    "with_capacity"
+   ],
+   "best": "Stek brojeva",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Stek brojeva",
+    "Rekurzija od kraja",
+    "Sažimanje u mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 151,
+   "title": "Reverse Words in a String",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+   "page": "problems/leetcode_0151_reverse_words/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: biblioteka rešava u jednom redu (split_whitespace, rev, join)",
+   "summary": "Reči teksta obrnutim redom, sa po jednim razmakom između.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Two pointers"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "join and concat",
+    "rev",
+    "split_whitespace",
+    "String::from_utf8",
+    "swap and reverse",
+    "with_capacity"
+   ],
+   "best": "Čitanje od kraja",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Podeli, obrni, spoji",
+    "Svaka reč na početak",
+    "Čitanje od kraja",
+    "Obrni sve, pa svaku reč"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 152,
+   "title": "Maximum Product Subarray",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/maximum-product-subarray/",
+   "page": "problems/leetcode_0152_max_product_subarray/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: proizvod uzastopnih celih brojeva sa znakom se u stvarnim podacima ne traži; za zbir postoji najveci-rast",
+   "summary": "Nađi neprekidan deo niza sa najvećim proizvodom, uz negativne brojeve i nule.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Forward and backward passes",
+    "Kadane's algorithm",
+    "State machine DP"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "i32::MIN and i32::MAX",
+    "rev",
+    "Slice",
+    "zip"
+   ],
+   "best": "Od početka i od kraja",
+   "chosen": [
+    "Forward and backward passes"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Najveći i najmanji",
+    "Od početka i od kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 153,
+   "title": "Find Minimum in Rotated Sorted Array",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+   "page": "problems/leetcode_0153_find_min_rotated/index.html",
+   "date": "2026-12-17",
+   "card": "opseg-u-uredjenom",
+   "summary": "Nađi najmanji broj u rastućem nizu različitih brojeva koji je zarotiran, u vremenu O(log n).",
+   "topics": [
+    "Array",
+    "Binary search",
+    "Rotated array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "get",
+    "partition_point",
+    "Slice",
+    "split_at"
+   ],
+   "best": "Granica",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Polovine",
+    "Poređenje sa poslednjim",
+    "Granica"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 154,
+   "title": "Find Minimum in Rotated Sorted Array II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/",
+   "page": "problems/leetcode_0154_find_min_rotated_2/index.html",
+   "date": "2026-12-17",
+   "card": "opseg-u-uredjenom",
+   "summary": "Nađi najmanji broj u zarotiranom neopadajućem nizu u kom brojevi smeju da se ponavljaju.",
+   "topics": [
+    "Array",
+    "Binary search",
+    "Rotated array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "chunks_exact",
+    "fold",
+    "get",
+    "Ordering",
+    "partition_point",
+    "rposition",
+    "Slice",
+    "split_at"
+   ],
+   "best": "Bez kraja",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Redom",
+    "Polovine",
+    "Poređenje sa poslednjim",
+    "Bez kraja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 155,
+   "title": "Min Stack",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/min-stack/",
+   "page": "problems/leetcode_0155_min_stack/index.html",
+   "date": "2026-12-17",
+   "card": "najnize-stanje",
+   "summary": "Stek sa push, pop, top i getMin, gde je svaka naredba O(1).",
+   "topics": [
+    "Stack"
+   ],
+   "techniques": [
+    "Brute force",
+    "Difference from minimum",
+    "Prefix maxima"
+   ],
+   "structures": [
+    "Balanced tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "Default",
+    "entry",
+    "i64::from",
+    "impl and methods",
+    "let else",
+    "push and pop"
+   ],
+   "best": "Par (vrednost, minimum)",
+   "chosen": [
+    "Prefix maxima"
+   ],
+   "time": "O(1)",
+   "space": "O(n)",
+   "solutions": [
+    "Prolaz za minimum",
+    "BTreeMap sa brojačima",
+    "Par (vrednost, minimum)",
+    "Razlika od minimuma"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 156,
+   "title": "Binary Tree Upside Down",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-tree-upside-down/",
+   "page": "problems/leetcode_0156_upside_down_tree/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: stablo oblika leve grane sa desnim listovima i ovo prevezivanje se u stvarnim podacima ne sreću",
+   "summary": "Okreni naopako stablo čiji su desni čvorovi listovi sa levim bratom (premium zadatak).",
+   "topics": [
+    "Binary tree",
+    "Recursion"
+   ],
+   "techniques": [
+    "In-place modification",
+    "Recursion",
+    "Reversing a linked list"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "let else",
+    "Rc and RefCell",
+    "rev",
+    "take",
+    "while let",
+    "windows"
+   ],
+   "best": "Obrtanje u hodu",
+   "chosen": [
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Rekurzija",
+    "Niz leve grane",
+    "Obrtanje u hodu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 157,
+   "title": "Read N Characters Given Read4",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/read-n-characters-given-read4/",
+   "page": "problems/leetcode_0157_read_n_chars_read4/index.html",
+   "date": "2026-12-17",
+   "card": "citanje-u-delovima",
+   "summary": "Od komada po 4 znaka sastavi tačno n znakova fajla. Premium zadatak.",
+   "topics": [
+    "Chunked reading"
+   ],
+   "techniques": [
+    "Simulation"
+   ],
+   "structures": [
+    "Array",
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "extend",
+    "impl Fn",
+    "try_from"
+   ],
+   "best": "Pravo u buf, bafer samo za kraj",
+   "chosen": [
+    "Simulation"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Pročitaj ceo fajl",
+    "Bafer od 4, pa kopija",
+    "Pravo u buf, bafer samo za kraj"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 158,
+   "title": "Read N Characters Given read4 II - Call Multiple Times",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/read-n-characters-given-read4-ii-call-multiple-times/",
+   "page": "problems/leetcode_0158_read_n_chars_read4_2/index.html",
+   "date": "2026-12-17",
+   "card": "citanje-u-delovima",
+   "summary": "Čitanje po n znakova iz izvora koji daje po 4, više puta zaredom, bez gubljenja ostatka. Premium zadatak.",
+   "topics": [
+    "Chunked reading"
+   ],
+   "techniques": [
+    "Simulation"
+   ],
+   "structures": [
+    "Array",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "impl and methods",
+    "impl Fn",
+    "try_from"
+   ],
+   "best": "Ostatak, pa pravo u buf",
+   "chosen": [
+    "Simulation"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Ceo fajl pri prvom pozivu",
+    "VecDeque znak po znak",
+    "Bafer od 4 u strukturi",
+    "Ostatak, pa pravo u buf"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 159,
+   "title": "Longest Substring with At Most Two Distinct Characters",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/",
+   "page": "problems/leetcode_0159_longest_two_distinct/index.html",
+   "date": "2026-12-17",
+   "card": "najduzi-deo",
+   "summary": "Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).",
+   "topics": [
+    "Hash table",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Counting",
+    "Direct addressing",
+    "Grouping consecutive runs",
+    "Sliding window"
+   ],
+   "structures": [
+    "Array",
+    "HashMap"
+   ],
+   "rust": [
+    "as_bytes",
+    "entry",
+    "enumerate"
+   ],
+   "best": "Dva znaka i poslednji niz",
+   "chosen": [
+    "Grouping consecutive runs",
+    "Sliding window"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Klizni prozor, HashMap",
+    "Klizni prozor, tabela brojača",
+    "Dva znaka i poslednji niz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 160,
+   "title": "Intersection of Two Linked Lists",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+   "page": "problems/leetcode_0160_intersection_lists/index.html",
+   "date": "2026-12-17",
+   "card": "stablo",
+   "summary": "Nađi čvor od kog dve povezane liste dele zajednički rep.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Brute force",
+    "Length alignment",
+    "Slow and fast pointers",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashSet",
+    "Linked list"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "matches!",
+    "match guards",
+    "? operator",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Prelazak na drugu listu",
+   "chosen": [
+    "Length alignment",
+    "Two pointers"
+   ],
+   "time": "O(m + n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Skup adresa",
+    "Izjednačavanje dužina",
+    "Prelazak na drugu listu",
+    "Krug i Flojd"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 161,
+   "title": "One Edit Distance",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/one-edit-distance/",
+   "page": "problems/leetcode_0161_one_edit_distance/index.html",
+   "date": "2026-12-17",
+   "card": "slican-tekst",
+   "summary": "Da li se jedan tekst dobija od drugog tačno jednim umetanjem, brisanjem ili zamenom?",
+   "topics": [
+    "Edit distance",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Dynamic programming",
+    "Forward and backward passes",
+    "Rolling array"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "chain",
+    "match guards",
+    "mem::swap",
+    "position",
+    "rev",
+    "Slice",
+    "take_while",
+    "zip"
+   ],
+   "best": "Prva razlika",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Tabela izmena",
+    "Svako mesto",
+    "Početak i kraj",
+    "Prva razlika"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 162,
+   "title": "Find Peak Element",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/find-peak-element/",
+   "page": "problems/leetcode_0162_find_peak_element/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: bilo koji lokalni vrh retko treba, a najveći daje iter().max()",
+   "summary": "Nađi indeks bilo kog elementa većeg od oba suseda, u vremenu O(log n).",
+   "topics": [
+    "Array",
+    "Binary search"
+   ],
+   "techniques": [
+    "Binary search"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "max_by_key",
+    "position",
+    "windows"
+   ],
+   "best": "Polovljenje po nagibu",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Prvi pad",
+    "Najveći element",
+    "Polovljenje po nagibu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 163,
+   "title": "Missing Ranges",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/missing-ranges/",
+   "page": "problems/leetcode_0163_missing_ranges/index.html",
+   "date": "2026-12-17",
+   "card": "spajanje-opsega",
+   "summary": "Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Divide and conquer",
+    "Pruning",
+    "Recursion"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "binary_search",
+    "chain",
+    "i64::from",
+    "Slice"
+   ],
+   "best": "Jedan prolaz sa čuvarem",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svaka vrednost",
+    "Jedan prolaz sa čuvarem",
+    "Podeli pa vladaj"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 164,
+   "title": "Maximum Gap",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/maximum-gap/",
+   "page": "problems/leetcode_0164_maximum_gap/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: u stvarnom programu su podaci ili već uređeni, pa je najveći razmak jedan prolaz kroz windows(2), ili se urede sa sort_unstable",
+   "summary": "Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).",
+   "topics": [
+    "Array",
+    "Sorting"
+   ],
+   "techniques": [
+    "Brute force",
+    "Counting",
+    "Pigeonhole principle",
+    "Radix sort",
+    "Sorting",
+    "Value buckets"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "fold",
+    "mem::swap",
+    "windows"
+   ],
+   "best": "Kante po vrednosti",
+   "chosen": [
+    "Pigeonhole principle",
+    "Value buckets"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Najbliži veći",
+    "Sortiranje i susedi",
+    "Sortiranje po bajtovima",
+    "Kante po vrednosti"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 165,
+   "title": "Compare Version Numbers",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/compare-version-numbers/",
+   "page": "problems/leetcode_0165_compare_version/index.html",
+   "date": "2026-12-17",
+   "card": "poredjenje-verzija",
+   "summary": "Uporedi dve verzije oblika 1.02.3 revizija po revizija.",
+   "topics": [
+    "Lexicographic order",
+    "Strings"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Two pointers"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "Ordering",
+    "parse",
+    "split",
+    "trim"
+   ],
+   "best": "Cifra po cifra",
+   "chosen": [
+    "Digit by digit",
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Vektori brojeva",
+    "Dva iteratora",
+    "Poređenje teksta",
+    "Cifra po cifra"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 166,
+   "title": "Fraction to Recurring Decimal",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/fraction-to-recurring-decimal/",
+   "page": "problems/leetcode_0166_fraction_to_decimal/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: decimalni zapis sa periodom se ne sreće van zagonetki",
+   "summary": "Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.",
+   "topics": [
+    "Hash table",
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Greatest common divisor",
+    "Long division",
+    "Slow and fast pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "char::from",
+    "i64::from",
+    "position",
+    "trailing_zeros and count_ones",
+    "unsigned_abs"
+   ],
+   "best": "Dvojke i petice u imeniocu",
+   "chosen": [
+    "Greatest common divisor",
+    "Long division"
+   ],
+   "time": "O(L)",
+   "space": "O(1)",
+   "solutions": [
+    "Spisak ostataka",
+    "HashMap ostatak → mesto",
+    "Spori i brzi pokazivač",
+    "Dvojke i petice u imeniocu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 167,
+   "title": "Two Sum II - Input Array Is Sorted",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+   "page": "problems/leetcode_0167_two_sum_sorted/index.html",
+   "date": "2026-12-17",
+   "card": "uparivanje-po-kljucu",
+   "summary": "U uređenom nizu nađi mesta (od 1) dva broja čiji je zbir target, uz O(1) dodatne memorije.",
+   "topics": [
+    "Array",
+    "Binary search"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Complement lookup",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "binary_search",
+    "entry",
+    "match",
+    "Ordering",
+    "Slice"
+   ],
+   "best": "Dva pokazivača",
+   "chosen": [
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Polovljenje za svaki broj",
+    "HashMap viđenih",
+    "Dva pokazivača"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 168,
+   "title": "Excel Sheet Column Title",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/excel-sheet-column-title/",
+   "page": "problems/leetcode_0168_excel_column_title/index.html",
+   "date": "2026-12-17",
+   "card": "samo vežba: pet redova koda, bez izbora metode",
+   "summary": "Naziv kolone u tabeli (A, Z, AA, ...) za dati redni broj.",
+   "topics": [
+    "Bijective numeration",
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Digit by digit",
+    "Simulation"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "String::from_utf8",
+    "swap and reverse",
+    "with_capacity"
+   ],
+   "best": "Oduzmi jedan",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Brojanje od A",
+    "Prvo dužina",
+    "Oduzmi jedan"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 169,
+   "title": "Majority Element",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/majority-element/",
+   "page": "problems/leetcode_0169_majority_element/index.html",
+   "date": "2026-12-17",
+   "card": "grupisanje",
+   "summary": "Nađi vrednost koja zauzima više od pola niza.",
+   "topics": [
+    "Array",
+    "Bit manipulation",
+    "Hash table",
+    "Sorting"
+   ],
+   "techniques": [
+    "Boyer-Moore voting",
+    "Brute force",
+    "Counting",
+    "Counting bits by position",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "entry",
+    "or_default",
+    "with_capacity"
+   ],
+   "best": "Bojer-Murovo glasanje",
+   "chosen": [
+    "Boyer-Moore voting"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "HashMap sa brojačima",
+    "Sortiranje, pa sredina",
+    "Glasanje po bitovima",
+    "Bojer-Murovo glasanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 170,
+   "title": "Two Sum III - Data structure design",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/two-sum-iii-data-structure-design/",
+   "page": "problems/leetcode_0170_two_sum_3/index.html",
+   "date": "2026-12-17",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Struktura sa add(broj) i find(zbir): da li dva dodata broja daju zadati zbir.",
+   "topics": [
+    "Array",
+    "Hash table"
+   ],
+   "techniques": [
+    "Brute force",
+    "Complement lookup",
+    "Direct addressing",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "Default",
+    "entry",
+    "impl and methods",
+    "let else",
+    "partition_point",
+    "try_from",
+    "Vec::insert"
+   ],
+   "best": "Svi zbirovi unapred",
+   "chosen": [
+    "Complement lookup",
+    "Direct addressing"
+   ],
+   "time": "O(n)",
+   "space": "O(n + R)",
+   "solutions": [
+    "Svi parovi",
+    "Uređen niz",
+    "Mapa broj → koliko puta",
+    "Svi zbirovi unapred"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 171,
+   "title": "Excel Sheet Column Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/excel-sheet-column-number/",
+   "page": "problems/leetcode_0171_excel_sheet_column_number/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: jedan red koda (puta 26, plus slovo), bez izbora metode; biblioteke za tabele to već imaju",
+   "summary": "Redni broj kolone u tabeli za dati naziv (A, Z, AA, ...).",
+   "topics": [
+    "Bijective numeration",
+    "Math",
+    "Strings"
+   ],
+   "techniques": [
+    "Digit by digit"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [
+    "i64::from",
+    "rev"
+   ],
+   "best": "Sleva, puta 26",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sleva, puta 26",
+    "Zbir po težinama"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 172,
+   "title": "Factorial Trailing Zeroes",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/factorial-trailing-zeroes/",
+   "page": "problems/leetcode_0172_factorial_trailing_zeroes/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: teorija brojeva u tri reda, ne sreće se van matematike",
+   "summary": "Koliko nula ima na kraju broja n!, bez računanja samog n!.",
+   "topics": [
+    "Factorial",
+    "Math"
+   ],
+   "techniques": [
+    "Brute force",
+    "Carry propagation",
+    "Legendre's formula",
+    "Long multiplication"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "step_by",
+    "take_while"
+   ],
+   "best": "Uzastopno deljenje sa 5",
+   "chosen": [
+    "Legendre's formula"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Ceo proizvod",
+    "Petice broj po broj",
+    "Uzastopno deljenje sa 5"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 173,
+   "title": "Binary Search Tree Iterator",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-search-tree-iterator/",
+   "page": "problems/leetcode_0173_bst_iterator/index.html",
+   "date": "2026-12-19",
+   "card": "stablo",
+   "summary": "Iterator nad stablom pretrage: next vraća vrednosti redom po veličini, po jednu, a između poziva pamti što manje.",
+   "topics": [
+    "Binary search tree",
+    "Stack"
+   ],
+   "techniques": [
+    "Morris traversal",
+    "Recursion",
+    "Tree successor",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary search tree",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "Drop",
+    "impl and methods",
+    "impl Iterator",
+    "? operator",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Levi put na steku",
+   "chosen": [
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Sve unapred",
+    "Levi put na steku",
+    "Morisove niti",
+    "Svaki put od korena"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 174,
+   "title": "Dungeon Game",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/dungeon-game/",
+   "page": "problems/leetcode_0174_dungeon_game/index.html",
+   "date": "2026-12-19",
+   "card": "najnize-stanje",
+   "summary": "Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.",
+   "topics": [
+    "Dynamic programming",
+    "Grid traversal"
+   ],
+   "techniques": [
+    "Backward DP",
+    "Binary search",
+    "Pareto front",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "fold",
+    "i32::MIN and i32::MAX",
+    "mem::take",
+    "retain",
+    "rev",
+    "Reverse",
+    "zip"
+   ],
+   "best": "Unazad od cilja",
+   "chosen": [
+    "Backward DP",
+    "Rolling array"
+   ],
+   "time": "O(m · n)",
+   "space": "O(n)",
+   "solutions": [
+    "Unapred, svi dobri parovi",
+    "Polovljenje po odgovoru",
+    "Unazad od cilja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 175,
+   "title": "Combine Two Tables",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/combine-two-tables/",
+   "page": "problems/leetcode_0175_combine_two_tables/index.html",
+   "date": "2026-12-19",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Ime i adresa svake osobe iz dve tabele, i kad adrese nema. Običan JOIN takve osobe ćutke izgubi.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "NULL in SQL",
+    "Subquery",
+    "Table join"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "LEFT JOIN",
+   "chosen": [
+    "NULL in SQL",
+    "Table join"
+   ],
+   "time": "O(m + n)",
+   "space": "O(m)",
+   "solutions": [
+    "LEFT JOIN",
+    "Podupit po redu",
+    "UNION ALL dve gomile"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 176,
+   "title": "Second Highest Salary",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/second-highest-salary/",
+   "page": "problems/leetcode_0176_second_highest_salary/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: poseban slučaj N = 2 iz zadatka 177, a u programu je to jedan MAX ispod drugog",
+   "summary": "Druga najveća različita plata, ili NULL kad je nema. Drugi red nije isto što i druga plata.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Ranking",
+    "Sorting",
+    "Subquery",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "MAX ispod MAX",
+   "chosen": [
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Subquery"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "MAX ispod MAX",
+    "DISTINCT i OFFSET",
+    "DENSE_RANK"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 177,
+   "title": "Nth Highest Salary",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/nth-highest-salary/",
+   "page": "problems/leetcode_0177_nth_highest_salary/index.html",
+   "date": "2026-12-19",
+   "card": "najveci-k",
+   "summary": "N-ta najveća različita plata, gde N stiže kao parametar funkcije, ili NULL kad toliko plata nema.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Counting",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Ranking",
+    "Sorting",
+    "Subquery",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "DISTINCT i OFFSET",
+   "chosen": [
+    "NULL in SQL",
+    "Sorting",
+    "Subquery"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "DISTINCT i OFFSET",
+    "DENSE_RANK",
+    "Prebrojavanje većih"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 178,
+   "title": "Rank Scores",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/rank-scores/",
+   "page": "problems/leetcode_0178_rank_scores/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: rang je gotova funkcija baze (DENSE_RANK), a u programu je to brojanje promena posle sortiranja",
+   "summary": "Svakoj oceni dodeli rang od najveće; jednake ocene dele rang, a posle njih nema preskakanja.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "GROUP BY and aggregates",
+    "Ranking",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "DENSE_RANK",
+   "chosen": [
+    "Ranking",
+    "Window function"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "DENSE_RANK",
+    "Podupit po redu",
+    "Spoj sa različitim ocenama"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 179,
+   "title": "Largest Number",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/largest-number/",
+   "page": "problems/leetcode_0179_largest_number/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: nadovezivanje brojeva u najveći zapis je zagonetka; opšta pouka o ključu je na strani Sortiranje po spoju",
+   "summary": "Poređaj brojeve tako da spojeni daju najveći mogući zapis.",
+   "topics": [
+    "Array",
+    "Lexicographic order",
+    "Sorting",
+    "Strings"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Brute force",
+    "Sorting by concatenation"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "format!",
+    "join and concat",
+    "Ordering",
+    "Reverse",
+    "sort_by"
+   ],
+   "best": "Ključ: ponovljene cifre",
+   "chosen": [
+    "Sorting by concatenation"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Svi redosledi",
+    "Spoj kao tekst",
+    "Spoj kao broj",
+    "Ključ: ponovljene cifre"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 180,
+   "title": "Consecutive Numbers",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/consecutive-numbers/",
+   "page": "problems/leetcode_0180_consecutive_numbers/index.html",
+   "date": "2026-12-19",
+   "card": "najduzi-deo",
+   "summary": "Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Adjacent rows",
+    "GROUP BY and aggregates",
+    "Grouping consecutive runs",
+    "Self join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "LEAD",
+   "chosen": [
+    "Adjacent rows",
+    "Window function"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Trostruki spoj po id-u",
+    "LEAD",
+    "Ostrva: razlika dva redna broja"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 181,
+   "title": "Employees Earning More Than Their Managers",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/",
+   "page": "problems/leetcode_0181_employees_earning_more_than_their_managers/index.html",
+   "date": "2026-12-19",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Ko zarađuje više od svog šefa, kad je i šef red iste tabele. Dve uloge, jedna tabela.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "NULL in SQL",
+    "Self join",
+    "Subquery",
+    "Table join"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "Samospajanje",
+   "chosen": [
+    "Self join",
+    "Table join"
+   ],
+   "time": "O(n log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Samospajanje",
+    "Podupit po redu"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 182,
+   "title": "Duplicate Emails",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/duplicate-emails/",
+   "page": "problems/leetcode_0182_duplicate_emails/index.html",
+   "date": "2026-12-19",
+   "card": "bez-duplikata",
+   "summary": "Koje se adrese javljaju više od jednom. Duplikat nije osobina reda, nego cele grupe.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Counting",
+    "GROUP BY and aggregates",
+    "Self join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "GROUP BY i HAVING",
+   "chosen": [
+    "Counting",
+    "GROUP BY and aggregates"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "GROUP BY i HAVING",
+    "Samospajanje",
+    "ROW_NUMBER"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 183,
+   "title": "Customers Who Never Order",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/customers-who-never-order/",
+   "page": "problems/leetcode_0183_customers_who_never_order/index.html",
+   "date": "2026-12-19",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Kupci bez ijedne narudžbine. Odsustvo se nigde ne zapisuje, pa se do njega dolazi oduzimanjem.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "NULL in SQL",
+    "Subquery",
+    "Table join"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "NOT IN bez NULL-a",
+   "chosen": [
+    "NULL in SQL",
+    "Subquery"
+   ],
+   "time": "O(m + n)",
+   "space": "O(m)",
+   "solutions": [
+    "LEFT JOIN i IS NULL",
+    "NOT EXISTS",
+    "NOT IN bez NULL-a"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 184,
+   "title": "Department Highest Salary",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/department-highest-salary/",
+   "page": "problems/leetcode_0184_department_highest_salary/index.html",
+   "date": "2026-12-19",
+   "card": "prvih-k-po-grupi",
+   "summary": "Svi zaposleni sa najvećom platom u svom odeljenju. GROUP BY daje broj, a za imena se mora nazad u tabelu.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "GROUP BY and aggregates",
+    "Ranking",
+    "Self join",
+    "Sorting",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "GROUP BY i spoj",
+   "chosen": [
+    "GROUP BY and aggregates",
+    "Subquery",
+    "Table join"
+   ],
+   "time": "O(m + n)",
+   "space": "O(m)",
+   "solutions": [
+    "GROUP BY i spoj",
+    "RANK po odeljenju",
+    "NOT EXISTS"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 185,
+   "title": "Department Top Three Salaries",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/department-top-three-salaries/",
+   "page": "problems/leetcode_0185_department_top_three_salaries/index.html",
+   "date": "2026-12-19",
+   "card": "prvih-k-po-grupi",
+   "summary": "Zaposleni čija je plata među tri najveće različite u svom odeljenju. Broje se plate, a ne ljudi.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Counting",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Ranking",
+    "Self join",
+    "Sorting",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "DENSE_RANK",
+   "chosen": [
+    "Ranking",
+    "Sorting",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "DENSE_RANK",
+    "Prebrojavanje većih",
+    "Treća plata kao prag"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 186,
+   "title": "Reverse Words in a String II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/reverse-words-in-a-string-ii/",
+   "page": "problems/leetcode_0186_reverse_words_in_a_string_2/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: reči se u programu obrću sa split, rev i join, a zabrana drugog niza je pravilo zadatka",
+   "summary": "Obrni redosled reči u nizu znakova, bez drugog niza.",
+   "topics": [
+    "Array",
+    "Strings"
+   ],
+   "techniques": [
+    "Auxiliary array",
+    "Brute force",
+    "In-place modification"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "position",
+    "rotate_left and rotate_right",
+    "Slice",
+    "split",
+    "swap and reverse",
+    "with_capacity"
+   ],
+   "best": "Dva obrtanja",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Drugi niz",
+    "Svaka reč na početak",
+    "Dva obrtanja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 187,
+   "title": "Repeated DNA Sequences",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/repeated-dna-sequences/",
+   "page": "problems/leetcode_0187_repeated_dna_sequences/index.html",
+   "date": "2026-12-19",
+   "card": "bez-duplikata",
+   "summary": "Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.",
+   "topics": [
+    "Bit manipulation",
+    "Hash table",
+    "Strings",
+    "Subarray"
+   ],
+   "techniques": [
+    "Bit packing",
+    "Brute force",
+    "Direct addressing",
+    "Hash table",
+    "Sliding window",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "chunk_by",
+    "entry",
+    "or_default"
+   ],
+   "best": "Tabela sa dva bita po prozoru",
+   "chosen": [
+    "Bit packing",
+    "Direct addressing"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svaki sa ranijima",
+    "HashMap, tekst kao ključ",
+    "Sortirani brojevi",
+    "Tabela sa dva bita po prozoru"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 188,
+   "title": "Best Time to Buy and Sell Stock IV",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+   "page": "problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html",
+   "date": "2026-12-19",
+   "card": "najveci-rast",
+   "summary": "Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.",
+   "topics": [
+    "Array",
+    "Dynamic programming"
+   ],
+   "techniques": [
+    "Binary search",
+    "Lagrangian relaxation",
+    "Monotonic stack",
+    "Quickselect",
+    "State machine DP"
+   ],
+   "structures": [
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "extend",
+    "fold",
+    "i32::MIN and i32::MAX",
+    "peekable",
+    "push and pop",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Doline i vrhovi",
+   "chosen": [
+    "Monotonic stack",
+    "Quickselect"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Stanja po broju trgovina",
+    "Kazna po trgovini",
+    "Doline i vrhovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 189,
+   "title": "Rotate Array",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/rotate-array/",
+   "page": "problems/leetcode_0189_rotate_array/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: isečci već imaju rotate_right, a za stalno pomeranje postoji VecDeque",
+   "summary": "Pomeri niz za k mesta udesno, ukrug i u mestu.",
+   "topics": [
+    "Array",
+    "Math"
+   ],
+   "techniques": [
+    "Auxiliary array",
+    "Cycle and stride",
+    "Cyclic sort",
+    "Greatest common divisor",
+    "In-place modification"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "copy_from_slice",
+    "copy_within",
+    "mem::swap",
+    "rotate_left and rotate_right",
+    "Slice",
+    "split_at_mut",
+    "swap and reverse"
+   ],
+   "best": "Gotova metoda rotate_right",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Rep na stranu",
+    "Krugovi zamena",
+    "Tri obrtanja",
+    "Zamena blokova",
+    "Gotova metoda rotate_right"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 190,
+   "title": "Reverse Bits",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/reverse-bits/",
+   "page": "problems/leetcode_0190_reverse_bits/index.html",
+   "date": "2026-12-19",
+   "card": "samo vežba: u programu se zove gotova metoda reverse_bits, a ona je ovaj isti postupak",
+   "summary": "Obrni redosled 32 bita broja: najniži bit postaje najviši.",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Direct addressing",
+    "Divide and conquer",
+    "Swapping bit groups"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "Bit shifts",
+    "const",
+    "from_be_bytes and to_be_bytes",
+    "rotate_left and rotate_right"
+   ],
+   "best": "Zamena blokova",
+   "chosen": [
+    "Divide and conquer",
+    "Swapping bit groups"
+   ],
+   "time": "O(log w)",
+   "space": "O(1)",
+   "solutions": [
+    "Bit po bit",
+    "Tabela za bajt",
+    "Zamena blokova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 191,
+   "title": "Number of 1 Bits",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/number-of-1-bits/",
+   "page": "problems/leetcode_0191_number_of_1_bits/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: u programu se zove gotova metoda count_ones, a ona je ovaj isti postupak",
+   "summary": "Prebroj jedinice u binarnom zapisu broja (Hamingova težina).",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Clearing the lowest set bit",
+    "Digit by digit",
+    "Direct addressing",
+    "Divide and conquer"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "Bit shifts",
+    "const",
+    "from_be_bytes and to_be_bytes",
+    "sum and product",
+    "trailing_zeros and count_ones",
+    "wrapping_add"
+   ],
+   "best": "Zbirovi u grupama",
+   "chosen": [
+    "Divide and conquer"
+   ],
+   "time": "O(log w)",
+   "space": "O(1)",
+   "solutions": [
+    "Bit po bit",
+    "Brisanje najnižeg bita",
+    "Tabela za bajt",
+    "Zbirovi u grupama"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 192,
+   "title": "Word Frequency",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/word-frequency/",
+   "page": "problems/leetcode_0192_word_frequency/index.html",
+   "date": "2026-12-20",
+   "card": "grupisanje",
+   "summary": "Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.",
+   "topics": [
+    "Shell scripting",
+    "Strings"
+   ],
+   "techniques": [
+    "awk",
+    "Brute force",
+    "Counting",
+    "Grouping consecutive runs",
+    "Pipeline",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap"
+   ],
+   "rust": [],
+   "best": "awk i brojači",
+   "chosen": [
+    "awk",
+    "Counting"
+   ],
+   "time": "O(n + d log d)",
+   "space": "O(d)",
+   "solutions": [
+    "awk i brojači",
+    "Cevovod sort i uniq",
+    "grep za svaku reč"
+   ],
+   "lang": "sh"
+  },
+  {
+   "number": 193,
+   "title": "Valid Phone Numbers",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/valid-phone-numbers/",
+   "page": "problems/leetcode_0193_valid_phone_numbers/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: provera oblika teksta je gotova u svakom jeziku (regularni izraz sa sidrima), a pravi brojevi telefona traže posebnu biblioteku",
+   "summary": "Iz fajla ispiši redove koji su ceo telefonski broj u jednom od dva oblika. „Sadrži broj“ i „jeste broj“ su dva različita pitanja.",
+   "topics": [
+    "Shell scripting",
+    "Strings"
+   ],
+   "techniques": [
+    "awk",
+    "Canonical form",
+    "Finite automaton",
+    "Regular expressions",
+    "Wildcard matching"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [],
+   "best": "grep -E",
+   "chosen": [
+    "Finite automaton",
+    "Regular expressions"
+   ],
+   "time": "O(n · L)",
+   "space": "O(L)",
+   "solutions": [
+    "grep -E",
+    "Oblik reda u awk-u",
+    "Petlja i case"
+   ],
+   "lang": "sh"
+  },
+  {
+   "number": 194,
+   "title": "Transpose File",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/transpose-file/",
+   "page": "problems/leetcode_0194_transpose_file/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: okretanje male tabele iz teksta je jedna awk komanda, a ne deo programa",
+   "summary": "Okreni tabelu iz tekstualnog fajla. Prvi red izlaza čeka poslednji red ulaza, pa se nešto mora pamtiti ili čitati ponovo.",
+   "topics": [
+    "Shell scripting",
+    "Strings"
+   ],
+   "techniques": [
+    "awk",
+    "Matrix transpose",
+    "Pipeline",
+    "Sorting"
+   ],
+   "structures": [
+    "Array",
+    "Matrix"
+   ],
+   "rust": [],
+   "best": "awk i jedan niz",
+   "chosen": [
+    "awk",
+    "Matrix transpose"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m · n)",
+   "solutions": [
+    "awk i jedan niz",
+    "cut i paste",
+    "Trojke i sort"
+   ],
+   "lang": "sh"
+  },
+  {
+   "number": 195,
+   "title": "Tenth Line",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/tenth-line/",
+   "page": "problems/leetcode_0195_tenth_line/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: u programu je to lines().nth(9), a u ljusci jedna naredba",
+   "summary": "Ispiši samo deseti red fajla, a ništa kad ga nema. Preskakanje devet redova ne greši na kratkom fajlu, a „poslednji od prvih deset“ greši.",
+   "topics": [
+    "Shell scripting",
+    "Strings"
+   ],
+   "techniques": [
+    "Pipeline"
+   ],
+   "structures": [
+    "String"
+   ],
+   "rust": [],
+   "best": "sed koji staje na desetom",
+   "chosen": [],
+   "time": "O(k)",
+   "space": "O(L)",
+   "solutions": [
+    "sed koji staje na desetom",
+    "tail pa head",
+    "mapfile"
+   ],
+   "lang": "sh"
+  },
+  {
+   "number": 196,
+   "title": "Delete Duplicate Emails",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/delete-duplicate-emails/",
+   "page": "problems/leetcode_0196_delete_duplicate_emails/index.html",
+   "date": "2026-12-20",
+   "card": "bez-duplikata",
+   "summary": "Obriši ponovljene adrese, a ostavi red sa najmanjim id-om. Odluka mora da bude gotova pre prvog brisanja.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Deleting rows",
+    "GROUP BY and aggregates",
+    "Self join",
+    "Subquery",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "MIN(id) po grupi u izvedenoj tabeli",
+   "chosen": [
+    "Deleting rows",
+    "GROUP BY and aggregates",
+    "Subquery"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "MIN(id) po grupi u izvedenoj tabeli",
+    "Samospajanje",
+    "ROW_NUMBER"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 197,
+   "title": "Rising Temperature",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/rising-temperature/",
+   "page": "problems/leetcode_0197_rising_temperature/index.html",
+   "date": "2026-12-20",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Koji su dani bili topliji od jučerašnjeg. Juče je datum za jedan manji, a ne prethodni red ni prethodni id.",
+   "topics": [
+    "Databases"
+   ],
+   "techniques": [
+    "Adjacent rows",
+    "Self join",
+    "Window function"
+   ],
+   "structures": [
+    "Relational table"
+   ],
+   "rust": [],
+   "best": "Samospajanje po datumu",
+   "chosen": [
+    "Self join"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Samospajanje po datumu",
+    "LAG uz proveru datuma"
+   ],
+   "lang": "sql"
+  },
+  {
+   "number": 198,
+   "title": "House Robber",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/house-robber/",
+   "page": "problems/leetcode_0198_house_robber/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: u programima se sukobljavaju termini različitog trajanja, a ne susedna mesta u nizu, i za njih treba sortiranje i pretraga kojih ovde nema",
+   "summary": "Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.",
+   "topics": [
+    "Array",
+    "Dynamic programming"
+   ],
+   "techniques": [
+    "Backward DP",
+    "Brute force",
+    "Divide and conquer",
+    "DP over prefixes",
+    "Memoization"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "if let",
+    "match",
+    "Slice",
+    "Slice patterns",
+    "split_at"
+   ],
+   "best": "Dva zbira",
+   "chosen": [
+    "DP over prefixes"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svaki plan",
+    "Rekurzija sa pamćenjem",
+    "Polovine",
+    "Dva zbira"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 199,
+   "title": "Binary Tree Right Side View",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+   "page": "problems/leetcode_0199_binary_tree_right_side_view/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "Vrednosti čvorova koji se vide sa desne strane binarnog stabla: najdesniji na svakom nivou.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Level-order traversal",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "let else",
+    "mem::swap",
+    "push and pop",
+    "Rc and RefCell",
+    "swap and reverse",
+    "Vec::drain",
+    "while let"
+   ],
+   "best": "Desno pre levog",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Nivo po nivo",
+    "Desno pre levog",
+    "Spajanje pogleda"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 200,
+   "title": "Number of Islands",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/number-of-islands/",
+   "page": "problems/leetcode_0200_number_of_islands/index.html",
+   "date": "2026-12-20",
+   "card": "povezane-oblasti",
+   "summary": "Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.",
+   "topics": [
+    "Graph",
+    "Grid traversal",
+    "Matrix"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Flood fill",
+    "Rolling array",
+    "Union-Find"
+   ],
+   "structures": [
+    "Matrix",
+    "Stack",
+    "Union-Find",
+    "Vec"
+   ],
+   "rust": [
+    "const",
+    "enumerate",
+    "fill",
+    "mem::swap",
+    "push and pop",
+    "while let"
+   ],
+   "best": "Poplava",
+   "chosen": [
+    "Depth-first search",
+    "Flood fill"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m · n)",
+   "solutions": [
+    "Poplava",
+    "Spajanje skupova",
+    "Red po red"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 201,
+   "title": "Bitwise AND of Numbers Range",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/bitwise-and-of-numbers-range/",
+   "page": "problems/leetcode_0201_bitwise_and_of_numbers_range/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: presek svih brojeva opsega se u programima ne računa; zajednički početak dve adrese je ista zamisao, ali za to postoje gotove biblioteke",
+   "summary": "Nađi presek po bitovima svih brojeva od left do right.",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation"
+   ],
+   "techniques": [
+    "Brute force",
+    "Clearing the lowest set bit",
+    "Digit by digit",
+    "XOR"
+   ],
+   "structures": [
+    "Bitmask"
+   ],
+   "rust": [
+    "Bit shifts",
+    "leading_zeros and ilog2"
+   ],
+   "best": "Najviša razlika",
+   "chosen": [
+    "XOR"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Broj po broj",
+    "Pomeranje krajeva",
+    "Brisanje najnižeg bita",
+    "Najviša razlika"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 202,
+   "title": "Happy Number",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/happy-number/",
+   "page": "problems/leetcode_0202_happy_number/index.html",
+   "date": "2026-12-20",
+   "card": "krug-u-lancu",
+   "summary": "Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?",
+   "topics": [
+    "Hash table",
+    "Math"
+   ],
+   "techniques": [
+    "Digit by digit",
+    "Direct addressing",
+    "Hash table",
+    "Simulation",
+    "Slow and fast pointers"
+   ],
+   "structures": [
+    "Array",
+    "HashSet"
+   ],
+   "rust": [
+    "const"
+   ],
+   "best": "Mala tabela",
+   "chosen": [
+    "Direct addressing"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Skup viđenih",
+    "Spori i brzi",
+    "Poznat krug",
+    "Mala tabela"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 203,
+   "title": "Remove Linked List Elements",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/remove-linked-list-elements/",
+   "page": "problems/leetcode_0203_remove_linked_list_elements/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: povezane liste su retke, a za Vec je to gotova metoda retain",
+   "summary": "Iz povezane liste izbaci svaki čvor sa zadatom vrednošću.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Appending to a list tail",
+    "Auxiliary array",
+    "Dummy head node",
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "let else",
+    "&mut Option",
+    "? operator",
+    "Option<Box<T>>",
+    "Option::insert",
+    "rev",
+    "take",
+    "take_if",
+    "while let"
+   ],
+   "best": "Mesto umesto čvora",
+   "chosen": [
+    "In-place modification"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Sakupi i napravi",
+    "Rekurzija",
+    "Čuvar na početku",
+    "Mesto umesto čvora"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 204,
+   "title": "Count Primes",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/count-primes/",
+   "page": "problems/leetcode_0204_count_primes/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: prosti brojevi se u programima uzimaju iz gotove biblioteke ili gotove tabele, a retko treba svi do neke granice",
+   "summary": "Koliko ima prostih brojeva strogo manjih od n?",
+   "topics": [
+    "Array",
+    "Math"
+   ],
+   "techniques": [
+    "Brute force",
+    "Sieve"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "const",
+    "fill",
+    "push and pop",
+    "step_by",
+    "take_while"
+   ],
+   "best": "Sito po blokovima",
+   "chosen": [
+    "Sieve"
+   ],
+   "time": "O(n log log n)",
+   "space": "O(√n)",
+   "solutions": [
+    "Probno deljenje",
+    "Sito",
+    "Linearno sito",
+    "Sito po blokovima"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 205,
+   "title": "Isomorphic Strings",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/isomorphic-strings/",
+   "page": "problems/leetcode_0205_isomorphic_strings/index.html",
+   "date": "2026-12-20",
+   "card": "uparivanje-po-kljucu",
+   "summary": "Proveri da li se jedna reč može dobiti od druge zamenom slova jedan na jedan.",
+   "topics": [
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Canonical form",
+    "Direct addressing"
+   ],
+   "structures": [
+    "Array",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "const",
+    "enumerate",
+    "zip"
+   ],
+   "best": "Zamene i zauzeta slova",
+   "chosen": [
+    "Direct addressing"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svaki par mesta",
+    "Kanonski oblik",
+    "Poslednje mesto",
+    "Zamene i zauzeta slova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 206,
+   "title": "Reverse Linked List",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/reverse-linked-list/",
+   "page": "problems/leetcode_0206_reverse_linked_list/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: povezane liste su retke, a za Vec postoji gotova metoda reverse i čitanje unazad sa rev",
+   "summary": "Obrni povezanu listu i vrati njen novi početak.",
+   "topics": [
+    "Linked list",
+    "Recursion"
+   ],
+   "techniques": [
+    "Auxiliary array",
+    "In-place modification",
+    "Recursion",
+    "Reversing a linked list"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "as_deref_mut",
+    "let else",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "rev",
+    "take",
+    "while let"
+   ],
+   "best": "Petlja",
+   "chosen": [
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Preko niza",
+    "Rekurzija",
+    "Petlja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 207,
+   "title": "Course Schedule",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/course-schedule/",
+   "page": "problems/leetcode_0207_course_schedule/index.html",
+   "date": "2026-12-20",
+   "card": "redosled-zavisnosti",
+   "summary": "Mogu li se položiti svi predmeti kad neki moraju pre drugih; isto što i pitanje ima li krug u usmerenom grafu.",
+   "topics": [
+    "Depth-first search",
+    "Graph",
+    "Topological sort"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Kahn's algorithm",
+    "Prefix sums",
+    "Recursion",
+    "Three-color DFS"
+   ],
+   "structures": [
+    "Graph",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "const",
+    "push and pop",
+    "Slice",
+    "while let"
+   ],
+   "best": "Tri boje",
+   "chosen": [
+    "Depth-first search",
+    "Recursion",
+    "Three-color DFS"
+   ],
+   "time": "O(n + e)",
+   "space": "O(n + e)",
+   "solutions": [
+    "Traži sebe",
+    "Tri boje",
+    "Skidanje slobodnih"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 208,
+   "title": "Implement Trie (Prefix Tree)",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+   "page": "problems/leetcode_0208_implement_trie/index.html",
+   "date": "2026-12-20",
+   "card": "pretraga-po-prefiksu",
+   "summary": "Struktura za reči sa naredbama insert, search (cela reč) i startsWith (počinje li neka reč ovako).",
+   "topics": [
+    "Strings",
+    "Trie"
+   ],
+   "techniques": [
+    "Direct addressing",
+    "Hash table",
+    "Trie"
+   ],
+   "structures": [
+    "Balanced tree",
+    "BTreeSet",
+    "HashMap",
+    "String",
+    "Trie",
+    "Vec"
+   ],
+   "rust": [
+    "Default",
+    "entry",
+    "get_or_insert_with",
+    "impl and methods",
+    "is_some_and and is_none_or",
+    "match",
+    "? operator",
+    "Option<Box<T>>",
+    "or_default"
+   ],
+   "best": "Stablo u jednom nizu",
+   "chosen": [
+    "Direct addressing",
+    "Trie"
+   ],
+   "time": "O(L)",
+   "space": "O(n · L)",
+   "solutions": [
+    "Mapa svih početaka",
+    "Uređen skup reči",
+    "Stablo sa mapom dece",
+    "Stablo sa 26 mesta",
+    "Stablo u jednom nizu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 209,
+   "title": "Minimum Size Subarray Sum",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+   "page": "problems/leetcode_0209_minimum_size_subarray_sum/index.html",
+   "date": "2026-12-20",
+   "card": "najduzi-deo",
+   "summary": "Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.",
+   "topics": [
+    "Array",
+    "Sliding window",
+    "Subarray"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Prefix sums",
+    "Sliding window"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "partition_point",
+    "Slice",
+    "sum and product",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Klizni prozor",
+   "chosen": [
+    "Sliding window"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Pogađanje dužine",
+    "Prefiksni zbirovi",
+    "Klizni prozor"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 210,
+   "title": "Course Schedule II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/course-schedule-ii/",
+   "page": "problems/leetcode_0210_course_schedule_2/index.html",
+   "date": "2026-12-20",
+   "card": "redosled-zavisnosti",
+   "summary": "Redosled u kom se svi predmeti mogu položiti kad neki moraju pre drugih, ili prazan niz ako ga nema.",
+   "topics": [
+    "Depth-first search",
+    "Graph",
+    "Queue",
+    "Topological sort"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "Kahn's algorithm",
+    "Prefix sums",
+    "Repeated passes",
+    "Three-color DFS"
+   ],
+   "structures": [
+    "Graph",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "const",
+    "extend",
+    "push and pop",
+    "swap and reverse",
+    "while let",
+    "with_capacity"
+   ],
+   "best": "Kanov algoritam",
+   "chosen": [
+    "Kahn's algorithm"
+   ],
+   "time": "O(n + e)",
+   "space": "O(n + e)",
+   "solutions": [
+    "Prolaz po prolaz",
+    "Obrnut završni red",
+    "Kanov algoritam"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 211,
+   "title": "Design Add and Search Words Data Structure",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+   "page": "problems/leetcode_0211_design_add_and_search_words/index.html",
+   "date": "2026-12-20",
+   "card": "pretraga-po-prefiksu",
+   "summary": "Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.",
+   "topics": [
+    "Bit manipulation",
+    "Strings",
+    "Trie",
+    "Wildcard matching"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Brute force",
+    "Depth-first search",
+    "Direct addressing",
+    "Trie"
+   ],
+   "structures": [
+    "Bitmask",
+    "String",
+    "Trie",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Bit shifts",
+    "chunks_exact",
+    "Default",
+    "enumerate",
+    "impl and methods",
+    "let else",
+    "match",
+    "Slice patterns",
+    "zip"
+   ],
+   "best": "Skupovi za mesto i slovo",
+   "chosen": [
+    "Bitmask",
+    "Direct addressing"
+   ],
+   "time": "O(n · L / 64)",
+   "space": "O(n · L)",
+   "solutions": [
+    "Spisak po dužini",
+    "Stablo slova sa grananjem",
+    "Skupovi za mesto i slovo"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 212,
+   "title": "Word Search II",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/word-search-ii/",
+   "page": "problems/leetcode_0212_word_search_2/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: spisak reči na tabli slova je igra (Boggle); mnogo reči u običnom tekstu je drugi problem, kartica tekst-u-tekstu",
+   "summary": "Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.",
+   "topics": [
+    "Grid traversal",
+    "Recursion",
+    "Strings",
+    "Trie"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Counting",
+    "Depth-first search",
+    "Hash table",
+    "In-place modification",
+    "Pruning",
+    "Trie"
+   ],
+   "structures": [
+    "HashMap",
+    "Matrix",
+    "String",
+    "Trie",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "chunks",
+    "flat_map",
+    "get",
+    "if let",
+    "let else",
+    "mem::take",
+    "push and pop",
+    "Slice patterns",
+    "wrapping_add",
+    "zip"
+   ],
+   "best": "Stablo koje se skraćuje",
+   "chosen": [
+    "Backtracking",
+    "Depth-first search",
+    "Pruning",
+    "Trie"
+   ],
+   "time": "O(m · n · 3^L)",
+   "space": "O(R · L)",
+   "solutions": [
+    "Reč po reč",
+    "Mapa početaka",
+    "Stablo slova",
+    "Stablo koje se skraćuje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 213,
+   "title": "House Robber II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/house-robber-ii/",
+   "page": "problems/leetcode_0213_house_robber_2/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: zabrana susednih mesta u krugu se u programima gotovo ne sreće, a kružni raspored termina zavisi od njihovog trajanja, što ovde ne postoji",
+   "summary": "Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.",
+   "topics": [
+    "Array",
+    "Dynamic programming"
+   ],
+   "techniques": [
+    "Bitmask",
+    "Brute force",
+    "DP over prefixes",
+    "State machine DP"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "chain",
+    "if let",
+    "impl Iterator",
+    "let else",
+    "match",
+    "Slice",
+    "Slice patterns",
+    "split_first and split_last"
+   ],
+   "best": "Jedan prolaz",
+   "chosen": [
+    "DP over prefixes",
+    "State machine DP"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Svi izbori",
+    "Svi rezovi",
+    "Dva reza",
+    "Jedan prolaz"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 214,
+   "title": "Shortest Palindrome",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/shortest-palindrome/",
+   "page": "problems/leetcode_0214_shortest_palindrome/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: tekst se u programima ne dopunjava do palindroma, a KMP, koji ga rešava, za običnu pretragu teksta menja gotova funkcija",
+   "summary": "Najkraći palindrom koji nastaje kad se ispred teksta dopišu slova.",
+   "topics": [
+    "Palindrome",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Knuth-Morris-Pratt",
+    "Manacher's algorithm",
+    "Rolling hash"
+   ],
+   "structures": [
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "extend",
+    "rev",
+    "Slice",
+    "split_at",
+    "String::from_utf8",
+    "take",
+    "with_capacity"
+   ],
+   "best": "Knut-Moris-Prat",
+   "chosen": [
+    "Knuth-Morris-Pratt"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Kotrljajući heš",
+    "Manacherov algoritam",
+    "Knut-Moris-Prat"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 215,
+   "title": "Kth Largest Element in an Array",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+   "page": "problems/leetcode_0215_kth_largest_element_in_an_array/index.html",
+   "date": "2026-12-20",
+   "card": "najveci-k",
+   "summary": "K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.",
+   "topics": [
+    "Array",
+    "Sorting"
+   ],
+   "techniques": [
+    "Counting",
+    "Dutch national flag",
+    "In-place modification",
+    "Quickselect",
+    "Sorting"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Vec"
+   ],
+   "rust": [
+    "BinaryHeap",
+    "const",
+    "match",
+    "Ordering",
+    "Reverse",
+    "split_at",
+    "swap and reverse",
+    "wrapping_add"
+   ],
+   "best": "Gotova metoda select_nth_unstable",
+   "chosen": [
+    "Quickselect"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Uređivanje",
+    "Gomila od k najvećih",
+    "Podela oko pivota",
+    "Brojanje vrednosti",
+    "Gotova metoda select_nth_unstable"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 216,
+   "title": "Combination Sum III",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/combination-sum-iii/",
+   "page": "problems/leetcode_0216_combination_sum_3/index.html",
+   "date": "2026-12-20",
+   "card": "sve-kombinacije",
+   "summary": "Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.",
+   "topics": [
+    "Combinations",
+    "Recursion"
+   ],
+   "techniques": [
+    "Backtracking",
+    "Bitmask",
+    "Brute force",
+    "Knapsack",
+    "Pruning"
+   ],
+   "structures": [
+    "Bitmask",
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "Bit shifts",
+    "clone",
+    "extend",
+    "push and pop",
+    "split_at_mut",
+    "sum and product",
+    "trailing_zeros and count_ones"
+   ],
+   "best": "Vraćanje unazad",
+   "chosen": [
+    "Backtracking",
+    "Pruning"
+   ],
+   "time": "O(k · K)",
+   "space": "O(k)",
+   "solutions": [
+    "Sve maske",
+    "Tabela po broju i zbiru",
+    "Vraćanje unazad"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 217,
+   "title": "Contains Duplicate",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/contains-duplicate/",
+   "page": "problems/leetcode_0217_contains_duplicate/index.html",
+   "date": "2026-12-20",
+   "card": "bez-duplikata",
+   "summary": "Da li se neka vrednost u nizu javlja bar dva puta.",
+   "topics": [
+    "Array",
+    "Hash table",
+    "Sorting"
+   ],
+   "techniques": [
+    "Brute force",
+    "Hash table",
+    "Radix sort",
+    "Sorting"
+   ],
+   "structures": [
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Hasher and BuildHasherDefault",
+    "mem::swap",
+    "Slice",
+    "windows",
+    "with_capacity"
+   ],
+   "best": "Skup sa množenjem",
+   "chosen": [
+    "Hash table"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Svi parovi",
+    "Sortiranje",
+    "Sortiranje po bajtovima",
+    "Heš skup",
+    "Skup sa množenjem"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 218,
+   "title": "The Skyline Problem",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/the-skyline-problem/",
+   "page": "problems/leetcode_0218_the_skyline_problem/index.html",
+   "date": "2026-12-20",
+   "card": "najvece-istovremeno",
+   "summary": "Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Brute force",
+    "Divide and conquer",
+    "Lazy deletion",
+    "Merging sorted arrays",
+    "Sweep line"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "BTreeSet",
+    "Vec"
+   ],
+   "rust": [
+    "BinaryHeap",
+    "chunk_by",
+    "dedup",
+    "flat_map",
+    "is_some_and and is_none_or",
+    "match",
+    "peekable",
+    "Slice patterns",
+    "split_at",
+    "while let"
+   ],
+   "best": "Linija sa gomilom",
+   "chosen": [
+    "Lazy deletion",
+    "Sweep line"
+   ],
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila po ivicama",
+    "Linija sa uređenim skupom",
+    "Podeli pa vladaj",
+    "Linija sa gomilom"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 219,
+   "title": "Contains Duplicate II",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/contains-duplicate-ii/",
+   "page": "problems/leetcode_0219_contains_duplicate_2/index.html",
+   "date": "2026-12-20",
+   "card": "bez-duplikata",
+   "summary": "Da li se neka vrednost ponavlja na razdaljini od najviše k mesta.",
+   "topics": [
+    "Array",
+    "Hash table",
+    "Sliding window"
+   ],
+   "techniques": [
+    "Bit packing",
+    "Brute force",
+    "Hash table",
+    "Sliding window",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "HashSet",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Hasher and BuildHasherDefault",
+    "i64::from",
+    "is_some_and and is_none_or",
+    "windows",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Poslednje mesto",
+   "chosen": [
+    "Hash table"
+   ],
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": [
+    "Gruba sila",
+    "Sortiranje sa mestom",
+    "Prozor kao skup",
+    "Poslednje mesto"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 220,
+   "title": "Contains Duplicate III",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/contains-duplicate-iii/",
+   "page": "problems/leetcode_0220_contains_duplicate_3/index.html",
+   "date": "2026-12-20",
+   "card": "bez-duplikata",
+   "summary": "Da li postoje dva mesta udaljena najviše k čije se vrednosti razlikuju najviše za t.",
+   "topics": [
+    "Array",
+    "Hash table",
+    "Sliding window"
+   ],
+   "techniques": [
+    "Brute force",
+    "Sliding window",
+    "Value buckets"
+   ],
+   "structures": [
+    "BTreeSet",
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "any and all",
+    "div_euclid",
+    "Hasher and BuildHasherDefault",
+    "is_some_and and is_none_or",
+    "with_capacity"
+   ],
+   "best": "Kante",
+   "chosen": [
+    "Sliding window",
+    "Value buckets"
+   ],
+   "time": "O(n)",
+   "space": "O(k)",
+   "solutions": [
+    "Gruba sila",
+    "Uređen prozor",
+    "Kante"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 221,
+   "title": "Maximal Square",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/maximal-square/",
+   "page": "problems/leetcode_0221_maximal_square/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: najveći pun kvadrat u mreži se retko traži; povezane oblasti pokriva njihova kartica",
+   "summary": "Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.",
+   "topics": [
+    "Dynamic programming",
+    "Matrix"
+   ],
+   "techniques": [
+    "Bit packing",
+    "Brute force",
+    "Doubling",
+    "Dynamic programming",
+    "Rolling array"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "Bit shifts",
+    "chunks",
+    "fold",
+    "get",
+    "mem::swap",
+    "zip"
+   ],
+   "best": "Redovi bitova",
+   "chosen": [
+    "Bit packing",
+    "Doubling"
+   ],
+   "time": "O(m · n)",
+   "space": "O(m · n / 64)",
+   "solutions": [
+    "Gruba sila",
+    "Cela tabela",
+    "Jedan red",
+    "Redovi bitova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 222,
+   "title": "Count Complete Tree Nodes",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/count-complete-tree-nodes/",
+   "page": "problems/leetcode_0222_count_complete_tree_nodes/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "Broj čvorova potpunog binarnog stabla, bez obilaska svih: u svakom čvoru je bar jedna strana puna.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Binary search",
+    "Bottom-up tree recursion",
+    "Complete binary tree",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary representation",
+    "Binary tree"
+   ],
+   "rust": [
+    "Bit shifts",
+    "borrow and borrow_mut",
+    "let else",
+    "match",
+    "Rc and RefCell"
+   ],
+   "best": "Poređenje visina",
+   "chosen": [
+    "Complete binary tree",
+    "Recursion"
+   ],
+   "time": "O(log² n)",
+   "space": "O(log n)",
+   "solutions": [
+    "Obilazak svih",
+    "Poređenje visina",
+    "Binarna pretraga po mestima"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 223,
+   "title": "Rectangle Area",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/rectangle-area/",
+   "page": "problems/leetcode_0223_rectangle_area/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: presek dva pravougaonika je jedna formula, i nema metode koja bi se birala; presek termina pokrivaju kartice o opsezima",
+   "summary": "Površina koju zajedno pokrivaju dva pravougaonika sa stranama uporednim sa osama.",
+   "topics": [
+    "Intervals",
+    "Math"
+   ],
+   "techniques": [
+    "Coordinate compression",
+    "Inclusion-exclusion"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "any and all",
+    "Slice patterns",
+    "windows"
+   ],
+   "best": "Presek dva intervala",
+   "chosen": [
+    "Inclusion-exclusion"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Presek dva intervala",
+    "Polja između ivica"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 224,
+   "title": "Basic Calculator",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/basic-calculator/",
+   "page": "problems/leetcode_0224_basic_calculator/index.html",
+   "date": "2026-12-20",
+   "card": "izraz-iz-teksta",
+   "summary": "Vrednost izraza zadatog tekstom, sa sabiranjem, oduzimanjem i zagradama.",
+   "topics": [
+    "Math",
+    "Stack",
+    "Strings"
+   ],
+   "techniques": [
+    "Brute force",
+    "Recursion",
+    "Recursive descent parsing"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "i64::from",
+    "match",
+    "push and pop",
+    "str::find",
+    "while let"
+   ],
+   "best": "Stek znakova",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(d)",
+   "solutions": [
+    "Najdublja zagrada prvo",
+    "Rekurzija",
+    "Stek odloženih zbirova",
+    "Stek znakova"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 225,
+   "title": "Implement Stack using Queues",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+   "page": "problems/leetcode_0225_implement_stack_using_queues/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: stek je u svakom jeziku gotov (u Rustu Vec), i nema razloga da se pravi od redova",
+   "summary": "Stek sa push, pop, top i empty, napravljen od najviše dva reda.",
+   "topics": [
+    "Queue",
+    "Stack"
+   ],
+   "techniques": [
+    "Stack using a queue"
+   ],
+   "structures": [
+    "Stack",
+    "VecDeque"
+   ],
+   "rust": [
+    "Default",
+    "Drop",
+    "enum",
+    "impl and methods",
+    "match",
+    "mem::swap",
+    "mem::take",
+    "while let"
+   ],
+   "best": "Mali i veliki red",
+   "chosen": [
+    "Stack using a queue"
+   ],
+   "time": "O(√n)",
+   "space": "O(n)",
+   "solutions": [
+    "Skupo skidanje",
+    "Okretanje pri upisu",
+    "Mali i veliki red",
+    "Red u redu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 226,
+   "title": "Invert Binary Tree",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/invert-binary-tree/",
+   "page": "problems/leetcode_0226_invert_binary_tree/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "Odraz binarnog stabla u ogledalu: u svakom čvoru se zamene levo i desno dete.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Depth-first search",
+    "In-place modification",
+    "Recursion"
+   ],
+   "structures": [
+    "Binary tree",
+    "Stack"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "extend",
+    "if let",
+    "mem::swap",
+    "? operator",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Rekurzija",
+   "chosen": [
+    "Depth-first search",
+    "Recursion"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Rekurzija",
+    "Spisak čvorova",
+    "Okrenuta kopija"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 227,
+   "title": "Basic Calculator II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/basic-calculator-ii/",
+   "page": "problems/leetcode_0227_basic_calculator_2/index.html",
+   "date": "2026-12-20",
+   "card": "izraz-iz-teksta",
+   "summary": "Vrednost izraza zadatog tekstom, sa četiri operacije i prednošću množenja i deljenja.",
+   "topics": [
+    "Math",
+    "Stack",
+    "Strings"
+   ],
+   "techniques": [
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "structures": [
+    "Stack",
+    "String",
+    "Vec"
+   ],
+   "rust": [
+    "as_bytes",
+    "chain",
+    "fold",
+    "i64::from",
+    "is_some_and and is_none_or",
+    "match",
+    "matches!",
+    "push and pop",
+    "rposition",
+    "Slice"
+   ],
+   "best": "Poslednji sabirak",
+   "chosen": [],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Podela po poslednjem",
+    "Dva steka",
+    "Poslednji sabirak"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 228,
+   "title": "Summary Ranges",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/summary-ranges/",
+   "page": "problems/leetcode_0228_summary_ranges/index.html",
+   "date": "2026-12-20",
+   "card": "najduzi-deo",
+   "summary": "Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a->b koji pokrivaju tačno te brojeve.",
+   "topics": [
+    "Array",
+    "Intervals"
+   ],
+   "techniques": [
+    "Binary search",
+    "Doubling",
+    "Grouping consecutive runs",
+    "Hash table",
+    "Two pointers"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "abs_diff",
+    "entry",
+    "format!",
+    "i64::from",
+    "into_values",
+    "Slice"
+   ],
+   "best": "Jedan prolaz",
+   "chosen": [
+    "Grouping consecutive runs",
+    "Two pointers"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Jedan prolaz",
+    "Ključ: vrednost − mesto",
+    "Skokovi"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 229,
+   "title": "Majority Element II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/majority-element-ii/",
+   "page": "problems/leetcode_0229_majority_element_2/index.html",
+   "date": "2026-12-20",
+   "card": "grupisanje",
+   "summary": "Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Binary search",
+    "Boyer-Moore voting",
+    "Counting",
+    "Pigeonhole principle",
+    "Sorting"
+   ],
+   "structures": [
+    "HashMap",
+    "Vec"
+   ],
+   "rust": [
+    "entry",
+    "get",
+    "let else",
+    "or_default",
+    "partition_point"
+   ],
+   "best": "Glasanje sa dva kandidata",
+   "chosen": [
+    "Boyer-Moore voting"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "HashMap sa brojačima",
+    "Sortiranje, pa dva mesta",
+    "Glasanje sa dva kandidata"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 230,
+   "title": "Kth Smallest Element in a BST",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+   "page": "problems/leetcode_0230_kth_smallest_element_in_a_bst/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "k-ta najmanja vrednost u binarnom stablu pretrage: obilazak po redu koji stane čim izbroji k čvorova.",
+   "topics": [
+    "Binary search tree"
+   ],
+   "techniques": [
+    "Binary search",
+    "Bottom-up tree recursion",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary search tree",
+    "Vec"
+   ],
+   "rust": [
+    "as_mut and as_ref",
+    "borrow and borrow_mut",
+    "let else",
+    "? operator",
+    "Option<Box<T>>",
+    "push and pop",
+    "Rc and RefCell",
+    "while let"
+   ],
+   "best": "Obilazak do k-tog",
+   "chosen": [
+    "Recursion",
+    "Tree traversal"
+   ],
+   "time": "O(h + k)",
+   "space": "O(h)",
+   "solutions": [
+    "Ceo obilazak",
+    "Obilazak do k-tog",
+    "Stablo sa veličinama"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 231,
+   "title": "Power of Two",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/power-of-two/",
+   "page": "problems/leetcode_0231_power_of_two/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: u programu se zove gotova metoda is_power_of_two, a ona se prevede u iste naredbe",
+   "summary": "Da li je ceo broj stepen dvojke; dozvoljeni su i nula i negativni.",
+   "topics": [
+    "Binary representation",
+    "Bit manipulation",
+    "Math"
+   ],
+   "techniques": [
+    "Clearing the lowest set bit",
+    "Digit by digit"
+   ],
+   "structures": [
+    "Binary representation"
+   ],
+   "rust": [
+    "Bit shifts",
+    "const",
+    "i32::MIN and i32::MAX"
+   ],
+   "best": "Brisanje najnižeg bita",
+   "chosen": [
+    "Clearing the lowest set bit"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Deljenje sa 2",
+    "Deljivost sa 2³⁰",
+    "Brisanje najnižeg bita"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 232,
+   "title": "Implement Queue using Stacks",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+   "page": "problems/leetcode_0232_implement_queue_using_stacks/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: red je u svakom jeziku gotov (u Rustu VecDeque), i nema razloga da se pravi od stekova",
+   "summary": "Red sa push, pop, peek i empty, napravljen od samo dva steka.",
+   "topics": [
+    "Queue",
+    "Stack"
+   ],
+   "techniques": [
+    "Two stacks"
+   ],
+   "structures": [
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "Default",
+    "impl and methods",
+    "push and pop",
+    "while let"
+   ],
+   "best": "Lenjo presipanje",
+   "chosen": [
+    "Two stacks"
+   ],
+   "time": "O(1)",
+   "space": "O(n)",
+   "solutions": [
+    "Presipanje pri upisu",
+    "Tamo i nazad pri čitanju",
+    "Lenjo presipanje"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 233,
+   "title": "Number of Digit One",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/number-of-digit-one/",
+   "page": "problems/leetcode_0233_number_of_digit_one/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: koliko je puta napisana jedna cifra je zagonetka; pitanje sa takvim odgovorom se u programima ne sreće",
+   "summary": "Koliko se puta cifra 1 javlja u zapisu svih brojeva od 0 do n.",
+   "topics": [
+    "Math"
+   ],
+   "techniques": [
+    "Brute force",
+    "Digit by digit"
+   ],
+   "structures": [
+    "Array"
+   ],
+   "rust": [
+    "i64::from",
+    "leading_zeros and ilog2",
+    "match"
+   ],
+   "best": "Po mestu",
+   "chosen": [
+    "Digit by digit"
+   ],
+   "time": "O(log n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Po vodećoj cifri",
+    "Po mestu"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 234,
+   "title": "Palindrome Linked List",
+   "difficulty": "Lako",
+   "url": "https://leetcode.com/problems/palindrome-linked-list/",
+   "page": "problems/leetcode_0234_palindrome_linked_list/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: povezane liste su retke, a za niz ili tekst je provera palindroma jedan red",
+   "summary": "Da li se povezana lista isto čita od početka i od kraja.",
+   "topics": [
+    "Linked list",
+    "Palindrome",
+    "Recursion"
+   ],
+   "techniques": [
+    "Auxiliary array",
+    "In-place modification",
+    "Recursion",
+    "Reversing a linked list",
+    "Two pointers"
+   ],
+   "structures": [
+    "Linked list",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "let else",
+    "Lifetimes",
+    "mem::replace",
+    "Option<Box<T>>",
+    "while let"
+   ],
+   "best": "Okretanje polovine",
+   "chosen": [
+    "In-place modification",
+    "Reversing a linked list"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Preko niza",
+    "Rekurzija",
+    "Okretanje polovine"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 235,
+   "title": "Lowest Common Ancestor of a Binary Search Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+   "page": "problems/leetcode_0235_lowest_common_ancestor_of_a_bst/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "Najniži zajednički predak dva čvora u stablu pretrage: silazak do prvog čvora koji ih razdvoji.",
+   "topics": [
+    "Binary search tree"
+   ],
+   "techniques": [
+    "Binary search",
+    "Bottom-up tree recursion",
+    "Recursion",
+    "Root-to-leaf path"
+   ],
+   "structures": [
+    "Binary search tree",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "clone",
+    "match",
+    "? operator",
+    "Rc and RefCell",
+    "take_while",
+    "while let",
+    "zip"
+   ],
+   "best": "Silazak do razdvajanja",
+   "chosen": [
+    "Binary search"
+   ],
+   "time": "O(h)",
+   "space": "O(1)",
+   "solutions": [
+    "Kao za obično stablo",
+    "Dva puta od korena",
+    "Silazak do razdvajanja"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 236,
+   "title": "Lowest Common Ancestor of a Binary Tree",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+   "page": "problems/leetcode_0236_lowest_common_ancestor_of_a_binary_tree/index.html",
+   "date": "2026-12-20",
+   "card": "stablo",
+   "summary": "Najniži zajednički predak dva čvora u stablu bez poretka: obilazak koji pamti jedan put i koliko je od njega ostalo zajedničko.",
+   "topics": [
+    "Binary tree"
+   ],
+   "techniques": [
+    "Bottom-up tree recursion",
+    "Recursion",
+    "Root-to-leaf path",
+    "Tree traversal"
+   ],
+   "structures": [
+    "Binary tree",
+    "HashMap",
+    "HashSet",
+    "Stack",
+    "Vec"
+   ],
+   "rust": [
+    "borrow and borrow_mut",
+    "extend",
+    "match",
+    "? operator",
+    "Rc and RefCell",
+    "swap_remove",
+    "while let"
+   ],
+   "best": "Jedan put sa stekom",
+   "chosen": [
+    "Root-to-leaf path",
+    "Tree traversal"
+   ],
+   "time": "O(n)",
+   "space": "O(h)",
+   "solutions": [
+    "Dva javljanja",
+    "Mapa roditelja",
+    "Jedan put sa stekom"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 237,
+   "title": "Delete Node in a Linked List",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+   "page": "problems/leetcode_0237_delete_node_in_a_linked_list/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: povezane liste su retke, a zadatak počiva na tome da prethodnik nije dat; u programu se on zna ili se element briše iz Vec-a",
+   "summary": "Izbriši čvor iz povezane liste kad je dat samo on, bez početka liste.",
+   "topics": [
+    "Linked list"
+   ],
+   "techniques": [
+    "Node skipping",
+    "Shifting values"
+   ],
+   "structures": [
+    "Linked list"
+   ],
+   "rust": [
+    "as_deref_mut",
+    "Option<Box<T>>",
+    "take"
+   ],
+   "best": "Useljenje sledećeg",
+   "chosen": [
+    "Node skipping"
+   ],
+   "time": "O(1)",
+   "space": "O(1)",
+   "solutions": [
+    "Pomeranje vrednosti",
+    "Useljenje sledećeg"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 238,
+   "title": "Product of Array Except Self",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/product-of-array-except-self/",
+   "page": "problems/leetcode_0238_product_of_array_except_self/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: za zbir i proizvod je dovoljno ukupno bez ovog člana; spajanje svih osim jednog za operacije bez obrnute (prava bez jedne uloge) je ređe, a gotov oblik je na stranici pojma Prefiksni proizvodi",
+   "summary": "Za svako mesto niza proizvod svih ostalih brojeva, u O(n) i bez deljenja.",
+   "topics": [
+    "Array"
+   ],
+   "techniques": [
+    "Brute force",
+    "Forward and backward passes",
+    "Prefix products"
+   ],
+   "structures": [
+    "Vec"
+   ],
+   "rust": [
+    "enumerate",
+    "rev",
+    "with_capacity",
+    "wrapping_add",
+    "zip"
+   ],
+   "best": "U nizu odgovora",
+   "chosen": [
+    "Forward and backward passes",
+    "Prefix products"
+   ],
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Dva niza",
+    "U nizu odgovora"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 239,
+   "title": "Sliding Window Maximum",
+   "difficulty": "Teško",
+   "url": "https://leetcode.com/problems/sliding-window-maximum/",
+   "page": "problems/leetcode_0239_sliding_window_maximum/index.html",
+   "date": "2026-12-20",
+   "card": "maksimum-u-prozoru",
+   "summary": "Najveći broj u svakom položaju prozora od k uzastopnih brojeva.",
+   "topics": [
+    "Array",
+    "Sliding window"
+   ],
+   "techniques": [
+    "Brute force",
+    "Lazy deletion",
+    "Monotonic queue",
+    "Prefix maxima",
+    "Sliding window"
+   ],
+   "structures": [
+    "BinaryHeap",
+    "Vec",
+    "VecDeque"
+   ],
+   "rust": [
+    "BinaryHeap",
+    "extend",
+    "fold",
+    "i32::MIN and i32::MAX",
+    "is_some_and and is_none_or",
+    "split_at",
+    "step_by",
+    "windows",
+    "with_capacity",
+    "zip"
+   ],
+   "best": "Blokovi dužine k",
+   "chosen": [
+    "Prefix maxima",
+    "Sliding window"
+   ],
+   "time": "O(n)",
+   "space": "O(k)",
+   "solutions": [
+    "Gruba sila",
+    "Gomila sa lenjim brisanjem",
+    "Monotoni red",
+    "Blokovi dužine k"
+   ],
+   "lang": "rust"
+  },
+  {
+   "number": 240,
+   "title": "Search a 2D Matrix II",
+   "difficulty": "Srednje",
+   "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+   "page": "problems/leetcode_0240_search_a_2d_matrix_2/index.html",
+   "date": "2026-12-20",
+   "card": "samo vežba: tabela koja raste i po redovima i po kolonama se kao podatak retko sreće, a za „postoji li broj“ se uzima skup ili indeks",
+   "summary": "Da li je broj u tabeli čiji redovi i kolone rastu, ali se redovi ne nadovezuju?",
+   "topics": [
+    "Matrix"
+   ],
+   "techniques": [
+    "Binary search",
+    "Brute force",
+    "Staircase search"
+   ],
+   "structures": [
+    "Matrix",
+    "Vec"
+   ],
+   "rust": [
+    "any and all",
+    "binary_search",
+    "get",
+    "is_some_and and is_none_or",
+    "partition_point"
+   ],
+   "best": "Stepenice iz ugla",
+   "chosen": [
+    "Staircase search"
+   ],
+   "time": "O(m + n)",
+   "space": "O(1)",
+   "solutions": [
+    "Gruba sila",
+    "Binarna po kraćoj strani",
+    "Stepenice iz ugla"
+   ],
+   "lang": "rust"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "abs_diff",
+   "slug": "abs-diff",
+   "summary": "Rastojanje dva cela broja, bez opasnosti da oduzimanje izađe iz opsega.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "i64::from",
+    "Math",
+    "Ordering",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     16,
+     51,
+     52,
+     110,
+     128,
+     164,
+     220,
+     228
+    ]
+   }
+  },
+  {
+   "title": "Adjacent rows",
+   "serbian": "Susedni redovi",
+   "slug": "susedni-redovi",
+   "summary": "Poređenje reda sa prethodnim ili sledećim, gde „sledeći“ postoji tek kad se zada redosled.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "Grouping consecutive runs",
+    "NULL in SQL",
+    "Ranking",
+    "Self join",
+    "Sliding window",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     180,
+     197
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Algorithm X",
+   "serbian": "Algoritam X",
+   "slug": "algoritam-x",
+   "summary": "Postupak za tačno pokrivanje: izaberi redove tabele tako da svaka kolona dobije tačno jednu jedinicu.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Constraint propagation",
+    "Matrix",
+    "Minimum remaining values",
+    "N-Queens"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     37
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "any and all",
+   "slug": "any-i-all",
+   "summary": "Da li bar jedan element ispunjava uslov, i da li ga ispunjavaju svi. Obe metode staju čim se odgovor zna.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Brute force",
+    "enumerate",
+    "fold",
+    "is_some_and and is_none_or",
+    "partition_point",
+    "position",
+    "Recursion",
+    "rposition",
+    "take_while",
+    "windows",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     14,
+     30,
+     36,
+     37,
+     44,
+     49,
+     51,
+     52,
+     55,
+     65,
+     73,
+     74,
+     79,
+     87,
+     93,
+     98,
+     131,
+     139,
+     204,
+     211,
+     212,
+     217,
+     219,
+     220,
+     221,
+     223,
+     234,
+     240
+    ]
+   }
+  },
+  {
+   "title": "Appending to a list tail",
+   "serbian": "Dodavanje na kraj liste",
+   "slug": "dodavanje-na-kraj-liste",
+   "summary": "Gradnja povezane liste od početka ka kraju, sa referencom na prazno mesto za sledeći čvor.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Dummy head node",
+    "Linked list",
+    "Merging sorted arrays",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Option::insert",
+    "Stable partition"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     2,
+     21,
+     23,
+     25,
+     82,
+     86,
+     114,
+     117,
+     148,
+     203
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Array",
+   "serbian": "Niz",
+   "slug": "niz",
+   "summary": "Elementi poređani jedan do drugog u memoriji, sa pristupom po indeksu u jednom koraku.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Brute force",
+    "Hash table",
+    "Read and write pointers",
+    "Slice",
+    "Two pointers",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [
+     1,
+     4,
+     11,
+     15,
+     16,
+     18,
+     26,
+     27,
+     31,
+     33,
+     34,
+     35,
+     36,
+     39,
+     40,
+     41,
+     42,
+     45,
+     46,
+     47,
+     48,
+     53,
+     54,
+     55,
+     56,
+     57,
+     59,
+     63,
+     64,
+     66,
+     73,
+     74,
+     75,
+     78,
+     80,
+     81,
+     84,
+     85,
+     88,
+     90,
+     108,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     128,
+     134,
+     135,
+     136,
+     137,
+     152,
+     153,
+     154,
+     162,
+     163,
+     164,
+     167,
+     169,
+     170,
+     179,
+     186,
+     188,
+     189,
+     198,
+     204,
+     209,
+     213,
+     215,
+     217,
+     218,
+     219,
+     220,
+     228,
+     229,
+     238,
+     239
+    ],
+    "techniques": [],
+    "structures": [
+     3,
+     12,
+     13,
+     36,
+     37,
+     43,
+     50,
+     65,
+     67,
+     69,
+     72,
+     76,
+     82,
+     87,
+     108,
+     157,
+     158,
+     159,
+     190,
+     191,
+     194,
+     202,
+     205,
+     223,
+     233
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "as_bytes",
+   "slug": "as-bytes",
+   "summary": "Tekst gledan kao niz bajtova: pristup po indeksu u jednom koraku, bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "char::from",
+    "String",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     3,
+     5,
+     6,
+     8,
+     9,
+     10,
+     13,
+     14,
+     20,
+     28,
+     30,
+     32,
+     38,
+     43,
+     44,
+     49,
+     58,
+     65,
+     67,
+     72,
+     76,
+     87,
+     91,
+     97,
+     115,
+     125,
+     132,
+     151,
+     159,
+     161,
+     165,
+     205,
+     214,
+     227
+    ]
+   }
+  },
+  {
+   "title": "as_deref_mut",
+   "slug": "as-deref-mut",
+   "summary": "Iz Option<Box<T>> pravi Option<&mut T>, pa se kroz listu ide preko reference bez preuzimanja vlasništva.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "&mut Option",
+    "Node skipping",
+    "Option<Box<T>>",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     206,
+     237
+    ]
+   }
+  },
+  {
+   "title": "as_mut and as_ref",
+   "slug": "as-mut-i-as-ref",
+   "summary": "Od reference na Option prave Option sa referencom, pa se do sadržaja dolazi bez iznošenja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "if let",
+    "&mut Option",
+    "Option<Box<T>>",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     19,
+     21,
+     49,
+     61,
+     82,
+     83,
+     92,
+     101,
+     104,
+     109,
+     111,
+     112,
+     117,
+     129,
+     143,
+     147,
+     203,
+     230
+    ]
+   }
+  },
+  {
+   "title": "Auxiliary array",
+   "serbian": "Pomoćni niz",
+   "slug": "pomocni-niz",
+   "summary": "Rezultat ili deo ulaza se prepiše u drugi niz, da se ništa ne pregazi i da svaki element može da se nađe po mestu.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "copy_from_slice",
+    "Cyclic sort",
+    "In-place modification",
+    "Read and write pointers",
+    "Reversing a linked list",
+    "Vec",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     186,
+     189,
+     203,
+     206,
+     234
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "awk",
+   "slug": "awk",
+   "summary": "Mali jezik čiji se program izvrši jednom za svaki red. Red je već isečen na polja, a nizovi su mape.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "HashMap",
+    "Pipeline",
+    "Regular expressions",
+    "Shell scripting",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     192,
+     193,
+     194
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Backtracking",
+   "serbian": "Vraćanje unazad",
+   "slug": "vracanje-unazad",
+   "summary": "Izaberi, reši ostatak, povuci izbor. Tako se nabroje sve mogućnosti uz samo jednu radnu kopiju.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Catalan numbers",
+    "Combinations",
+    "Constraint propagation",
+    "Depth-first search",
+    "Heap's algorithm",
+    "Memoization",
+    "Minimum remaining values",
+    "N-Queens",
+    "Permutations",
+    "Pruning",
+    "push and pop",
+    "Recursion",
+    "Subsets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     17,
+     22,
+     31,
+     37,
+     39,
+     40,
+     46,
+     47,
+     51,
+     52,
+     77,
+     78,
+     79,
+     90,
+     93,
+     113,
+     126,
+     131,
+     140,
+     179,
+     212,
+     216
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Backward DP",
+   "serbian": "DP unazad",
+   "slug": "dp-unazad",
+   "summary": "Tabela se puni od cilja ka početku. Svako stanje pamti koliko vredi, ili koliko traži, ostatak puta, pa prošlost ne mora da se pamti.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "DP over prefixes",
+    "Dynamic programming",
+    "Grid traversal",
+    "i32::MIN and i32::MAX",
+    "Memoization",
+    "Pareto front",
+    "rev",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     174,
+     198
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Balanced tree",
+   "serbian": "Uravnoteženo stablo",
+   "slug": "uravnotezeno-stablo",
+   "summary": "Stablo u kom se visine levog i desnog podstabla ni kod jednog čvora ne razlikuju za više od jedan, pa mu je visina O(log n).",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Binary search",
+    "Binary search tree",
+    "Binary tree",
+    "Divide and conquer",
+    "Recursion",
+    "Tree rotation"
+   ],
+   "problems": {
+    "topics": [
+     110
+    ],
+    "techniques": [],
+    "structures": [
+     108,
+     109,
+     146,
+     155,
+     208
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bidirectional BFS",
+   "serbian": "Dvosmerna pretraga u širinu",
+   "slug": "dvosmerna-pretraga-u-sirinu",
+   "summary": "Pretraga kreće i od početka i od cilja, i staje kad se dva talasa dodirnu. Svaki ide samo do pola puta.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Dijkstra's algorithm",
+    "Graph",
+    "HashSet",
+    "mem::swap",
+    "Pattern buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     126,
+     127
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bijective numeration",
+   "serbian": "Bijektivni brojni sistem",
+   "slug": "bijektivni-brojni-sistem",
+   "summary": "Pozicioni zapis bez cifre nula: cifre su od 1 do k. Tako se pišu nazivi kolona u tabelama (A, Z, AA) i oznake a, b, ..., z, aa.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binary representation",
+    "Digit by digit",
+    "Factorial number system",
+    "Math"
+   ],
+   "problems": {
+    "topics": [
+     168,
+     171
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "BinaryHeap",
+   "slug": "binaryheap",
+   "summary": "Prioritetni red iz standardne biblioteke: najveći element je uvek na vrhu, a ostali su samo delimično uređeni.",
+   "groups": [
+    "structures",
+    "rust"
+   ],
+   "related": [
+    "Dijkstra's algorithm",
+    "Merging sorted arrays",
+    "Ordering",
+    "Quickselect",
+    "Reverse",
+    "Sorting",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     23,
+     64,
+     215,
+     218,
+     239
+    ],
+    "rust": [
+     215,
+     218,
+     239
+    ]
+   }
+  },
+  {
+   "title": "Binary representation",
+   "serbian": "Binarni zapis",
+   "slug": "binarni-zapis",
+   "summary": "Zapis broja sa samo dve cifre, u kome svako mesto vredi dvaput više od prethodnog. Tako su brojevi zapisani u računaru.",
+   "groups": [
+    "topics",
+    "techniques",
+    "structures"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bit shifts",
+    "Carry propagation",
+    "Digit by digit",
+    "Doubling",
+    "Fast exponentiation",
+    "Gray code",
+    "Math"
+   ],
+   "problems": {
+    "topics": [
+     67,
+     89,
+     190,
+     191,
+     201,
+     231
+    ],
+    "techniques": [
+     148
+    ],
+    "structures": [
+     222,
+     231
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Binary search",
+   "serbian": "Binarna pretraga",
+   "slug": "binarna-pretraga",
+   "summary": "Svako poređenje odbaci polovinu preostalih mogućnosti, pa je koraka samo log n.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "binary_search",
+    "Branchless search",
+    "Divide and conquer",
+    "Doubling",
+    "Interpolation search",
+    "Newton's method",
+    "Ordering",
+    "partition_point",
+    "Quickselect",
+    "Rotated array",
+    "Sorting",
+    "Staircase search",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [
+     81,
+     153,
+     154,
+     162,
+     167
+    ],
+    "techniques": [
+     4,
+     14,
+     16,
+     26,
+     33,
+     34,
+     35,
+     57,
+     68,
+     69,
+     74,
+     76,
+     80,
+     81,
+     88,
+     138,
+     147,
+     153,
+     154,
+     162,
+     163,
+     167,
+     174,
+     188,
+     209,
+     222,
+     228,
+     229,
+     230,
+     235,
+     240
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "binary_search",
+   "slug": "binary-search",
+   "summary": "Metoda isečka koja polovljenjem nađe element, ili mesto na kom bi stajao.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Binary search",
+    "Branchless search",
+    "Ordering",
+    "partition_point",
+    "Rotated array",
+    "Slice",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     33,
+     34,
+     74,
+     81,
+     163,
+     167,
+     240
+    ]
+   }
+  },
+  {
+   "title": "Binary search tree",
+   "serbian": "Binarno stablo pretrage",
+   "slug": "binarno-stablo-pretrage",
+   "summary": "Stablo u kom je levo od svakog čvora sve manje, a desno sve veće od njega.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Balanced tree",
+    "Binary search",
+    "Binary tree",
+    "Morris traversal",
+    "Recursion",
+    "Sorting",
+    "Tree rotation",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [
+     95,
+     96,
+     98,
+     99,
+     108,
+     109,
+     173,
+     230,
+     235
+    ],
+    "techniques": [],
+    "structures": [
+     173,
+     230,
+     235
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Binary tree",
+   "serbian": "Binarno stablo",
+   "slug": "binarno-stablo",
+   "summary": "Čvorovi od kojih svaki ima najviše dva deteta, levo i desno. Prirodan oblik za podatke koji se granaju.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Balanced tree",
+    "Binary search tree",
+    "Bottom-up tree recursion",
+    "Breadth-first search",
+    "Depth-first search",
+    "Linked list",
+    "Morris traversal",
+    "Rc and RefCell",
+    "Recursion",
+    "Tree traversal",
+    "Trie"
+   ],
+   "problems": {
+    "topics": [
+     94,
+     95,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     124,
+     129,
+     144,
+     145,
+     156,
+     199,
+     222,
+     226,
+     236
+    ],
+    "techniques": [],
+    "structures": [
+     94,
+     95,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     124,
+     129,
+     144,
+     145,
+     156,
+     199,
+     222,
+     226,
+     236
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Binomial coefficients",
+   "serbian": "Binomni koeficijenti",
+   "slug": "binomni-koeficijenti",
+   "summary": "C(n, k) je broj načina da se od n stvari izabere k; računa se sabiranjem, množenjem ili iz Paskalovog trougla.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Catalan numbers",
+    "Combinations",
+    "Factorial",
+    "Grid traversal",
+    "Inclusion-exclusion",
+    "Math",
+    "Subsets"
+   ],
+   "problems": {
+    "topics": [
+     62,
+     63,
+     77,
+     96,
+     118,
+     119
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bit manipulation",
+   "serbian": "Operacije nad bitovima",
+   "slug": "operacije-nad-bitovima",
+   "summary": "Broj gledan kao niz nula i jedinica, i operacije koje rade sa svim ciframa odjednom.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binary representation",
+    "Bitmask",
+    "Bit packing",
+    "Bit shifts",
+    "Counting bits by position",
+    "Digit by digit",
+    "Doubling",
+    "Fast exponentiation",
+    "Gray code",
+    "Math",
+    "Shift-And",
+    "Swapping bit groups",
+    "trailing_zeros and count_ones",
+    "unsigned_abs",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [
+     29,
+     36,
+     37,
+     39,
+     40,
+     50,
+     51,
+     52,
+     60,
+     63,
+     67,
+     69,
+     72,
+     77,
+     78,
+     79,
+     87,
+     89,
+     90,
+     97,
+     136,
+     137,
+     169,
+     187,
+     190,
+     191,
+     201,
+     211,
+     231
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bitmask",
+   "serbian": "Bitmaska",
+   "slug": "bitmaska",
+   "summary": "Mali skup zapisan kao jedan broj: element je bit, a unija, presek i komplement su po jedna naredba.",
+   "groups": [
+    "techniques",
+    "structures"
+   ],
+   "related": [
+    "Backtracking",
+    "Bit manipulation",
+    "Bit shifts",
+    "Direct addressing",
+    "Gosper's hack",
+    "HashSet",
+    "Interval DP",
+    "Myers' bit-parallel algorithm",
+    "N-Queens",
+    "Shift-And",
+    "Subsets",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     36,
+     37,
+     51,
+     52,
+     77,
+     78,
+     79,
+     87,
+     90,
+     97,
+     131,
+     211,
+     213,
+     216
+    ],
+    "structures": [
+     201,
+     211,
+     216
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bit packing",
+   "serbian": "Pakovanje u bite",
+   "slug": "pakovanje-u-bite",
+   "summary": "Nekoliko malih vrednosti zapisanih jedna do druge u jednom celom broju, pa se porede, čuvaju i pomeraju odjednom.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Block-wise addition",
+    "Digit by digit",
+    "Direct addressing",
+    "Rolling hash",
+    "Sliding window"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     187,
+     219,
+     221
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Bit shifts",
+   "serbian": "Pomeranje bitova",
+   "slug": "pomeranje-bitova",
+   "summary": "Operatori << i >> pomeraju binarni zapis ulevo i udesno, što je isto kao množenje i deljenje stepenom dvojke.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "checked_mul",
+    "Doubling",
+    "Fast exponentiation",
+    "leading_zeros and ilog2",
+    "Shift-And",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     29,
+     36,
+     37,
+     39,
+     40,
+     44,
+     50,
+     51,
+     52,
+     60,
+     67,
+     69,
+     70,
+     72,
+     77,
+     78,
+     79,
+     87,
+     89,
+     90,
+     97,
+     127,
+     137,
+     169,
+     187,
+     190,
+     191,
+     201,
+     211,
+     216,
+     221,
+     222,
+     231
+    ]
+   }
+  },
+  {
+   "title": "Block-wise addition",
+   "serbian": "Sabiranje po blokovima",
+   "slug": "sabiranje-po-blokovima",
+   "summary": "Više cifara se obradi jednom operacijom, tako što ceo blok stane u jedan mašinski broj.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary representation",
+    "Bit manipulation",
+    "Carry propagation",
+    "chunks",
+    "from_be_bytes and to_be_bytes",
+    "Long multiplication",
+    "Myers' bit-parallel algorithm",
+    "overflowing_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     67
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "borrow and borrow_mut",
+   "slug": "borrow-i-borrow-mut",
+   "summary": "Pozajmljuju sadržaj RefCell-a za čitanje ili za izmenu. Pravilo se proverava dok program radi.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "Lifetimes",
+    "mem::replace",
+    "mem::swap",
+    "Rc and RefCell",
+    "Slice"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     94,
+     95,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     124,
+     129,
+     133,
+     138,
+     141,
+     142,
+     144,
+     145,
+     156,
+     160,
+     173,
+     199,
+     222,
+     226,
+     230,
+     235,
+     236
+    ]
+   }
+  },
+  {
+   "title": "Bottom-up tree recursion",
+   "serbian": "Od dece ka roditelju",
+   "slug": "od-dece-ka-roditelju",
+   "summary": "Dete izračuna svoj podatak i vrati ga roditelju, pa se svaki čvor obradi jednom umesto više puta.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary tree",
+    "Depth-first search",
+    "Divide and conquer",
+    "Dynamic programming",
+    "Memoization",
+    "? operator",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     104,
+     110,
+     111,
+     112,
+     124,
+     129,
+     145,
+     199,
+     222,
+     230,
+     235,
+     236
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Boyer-Moore voting",
+   "serbian": "Bojer-Murovo glasanje",
+   "slug": "bojer-murovo-glasanje",
+   "summary": "Kandidat i broj glasova; različiti elementi se poništavaju u parovima, pa preživi samo vrednost koja zauzima više od pola.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Brute force",
+    "Counting",
+    "Counting bits by position",
+    "Hash table",
+    "Quickselect",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     169,
+     229
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Branchless search",
+   "serbian": "Pretraga bez grananja",
+   "slug": "pretraga-bez-grananja",
+   "summary": "Binarna pretraga u kojoj ishod poređenja ne bira put kroz kod, nego samo broj koji se sabira.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "binary_search",
+    "Fast exponentiation",
+    "Interpolation search",
+    "partition_point"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     35,
+     69,
+     97,
+     125
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Breadth-first search",
+   "serbian": "Pretraga u širinu",
+   "slug": "pretraga-u-sirinu",
+   "summary": "Obilazi sve što je na jedan korak, pa sve na dva, pa na tri. Prvi dolazak na cilj je zato i najkraći.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Bidirectional BFS",
+    "Depth-first search",
+    "Dijkstra's algorithm",
+    "Dynamic programming",
+    "Edit distance",
+    "Flood fill",
+    "Graph",
+    "Greedy",
+    "Grid traversal",
+    "HashSet",
+    "Level-order traversal",
+    "Recursion",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     45,
+     72,
+     93,
+     100,
+     101,
+     102,
+     103,
+     104,
+     107,
+     108,
+     111,
+     116,
+     117,
+     126,
+     127,
+     130,
+     132,
+     133
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Brute force",
+   "serbian": "Gruba sila",
+   "slug": "gruba-sila",
+   "summary": "Isprobaj sve mogućnosti redom. Sporo, ali očigledno tačno i dobro polazište.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Backtracking",
+    "Complement lookup",
+    "Greedy",
+    "Math",
+    "Sorting",
+    "str::find"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     1,
+     3,
+     5,
+     11,
+     15,
+     16,
+     18,
+     22,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     39,
+     40,
+     41,
+     42,
+     45,
+     47,
+     48,
+     49,
+     50,
+     51,
+     53,
+     55,
+     56,
+     60,
+     61,
+     62,
+     63,
+     64,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     84,
+     85,
+     87,
+     91,
+     93,
+     96,
+     97,
+     98,
+     115,
+     118,
+     120,
+     121,
+     122,
+     123,
+     124,
+     134,
+     135,
+     136,
+     139,
+     142,
+     149,
+     150,
+     152,
+     155,
+     159,
+     160,
+     161,
+     163,
+     164,
+     167,
+     168,
+     169,
+     170,
+     172,
+     179,
+     186,
+     187,
+     192,
+     198,
+     201,
+     204,
+     205,
+     209,
+     211,
+     213,
+     214,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     224,
+     233,
+     238,
+     239,
+     240
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "BTreeSet",
+   "slug": "btreeset",
+   "summary": "Skup iz standardne biblioteke koji drži vrednosti uređeno; upit po opsegu i najbliži sused traju O(log n), a ne O(n).",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Balanced tree",
+    "Binary search",
+    "Binary search tree",
+    "HashSet",
+    "Sliding window",
+    "Sorting",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     208,
+     218,
+     220
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Canonical form",
+   "serbian": "Kanonski oblik",
+   "slug": "kanonski-oblik",
+   "summary": "Od svih jednakovrednih zapisa izaberi jedan stalan, pa se poređenje svodi na običnu jednakost.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "entry",
+    "Grouping consecutive runs",
+    "HashMap",
+    "Hash table",
+    "Skipping duplicates",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     49,
+     100,
+     127,
+     149,
+     193,
+     205
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Carry propagation",
+   "serbian": "Prenos cifre",
+   "slug": "prenos-cifre",
+   "summary": "Računanje sa proizvoljno velikim brojevima, cifra po cifru, kao na papiru.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary representation",
+    "Block-wise addition",
+    "In-place modification",
+    "Linked list",
+    "Long multiplication",
+    "Math"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     2,
+     43,
+     66,
+     67,
+     172
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Catalan numbers",
+   "serbian": "Katalanovi brojevi",
+   "slug": "katalanovi-brojevi",
+   "summary": "Niz 1, 1, 2, 5, 14, 42… broji ispravne rasporede zagrada, binarna stabla i mnoge druge strukture koje se dele na dva dela.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Backtracking",
+    "Dynamic programming",
+    "Math",
+    "Recursion",
+    "Stack"
+   ],
+   "problems": {
+    "topics": [
+     22,
+     95,
+     96
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "chain",
+   "slug": "chain",
+   "summary": "Nadoveže jedan prolaz na drugi, bez pravljenja novog niza. Zgodan i da se na kraj doda jedan zamišljen element.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "extend",
+    "flat_map",
+    "join and concat",
+    "Monotonic stack",
+    "rev",
+    "Slice",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     84,
+     85,
+     134,
+     161,
+     163,
+     213,
+     227
+    ]
+   }
+  },
+  {
+   "title": "char::from",
+   "slug": "char-from",
+   "summary": "Pretvara bajt u znak. Zajedno sa to_digit i from_digit pokriva put između cifre i njenog zapisa.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "Digit by digit",
+    "i64::from",
+    "parse",
+    "String",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     43,
+     60,
+     166
+    ]
+   }
+  },
+  {
+   "title": "checked_add_signed",
+   "slug": "checked-add-signed",
+   "summary": "Sabira neoznačen broj sa označenim pomerajem i vraća None kad rezultat ne može da postoji, na primer ispod nule.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_mul",
+    "get",
+    "i64::from",
+    "let else",
+    "Matrix",
+    "? operator",
+    "try_from",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     54,
+     59
+    ]
+   }
+  },
+  {
+   "title": "checked_mul",
+   "slug": "checked-mul",
+   "summary": "Računska operacija koja umesto pogrešnog broja vraća None kad rezultat ne staje u tip.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_add_signed",
+    "Digit by digit",
+    "Factorial",
+    "i32::MIN and i32::MAX",
+    "Math",
+    "overflowing_add",
+    "saturating_mul",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     7
+    ]
+   }
+  },
+  {
+   "title": "chunk_by",
+   "slug": "chunk-by",
+   "summary": "Deli isečak na grupe suseda koji zajedno ispunjavaju uslov.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunks",
+    "dedup",
+    "Grouping consecutive runs",
+    "Skipping duplicates",
+    "Slice",
+    "Sorting",
+    "split",
+    "windows"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     38,
+     40,
+     47,
+     91,
+     102,
+     187,
+     218
+    ]
+   }
+  },
+  {
+   "title": "Chunked reading",
+   "serbian": "Čitanje u delovima",
+   "slug": "citanje-u-delovima",
+   "summary": "Izvor daje podatke u komadima svoje veličine, a program iz njih sastavlja tačno onoliko koliko mu treba, i čuva ostatak za sledeći put.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Array",
+    "copy_from_slice",
+    "extend",
+    "impl and methods",
+    "impl Fn",
+    "Simulation",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [
+     157,
+     158
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "chunks",
+   "slug": "chunks",
+   "summary": "Deli niz na uzastopne komade iste veličine, bez kopiranja i bez računanja indeksa.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunk_by",
+    "chunks_exact",
+    "enumerate",
+    "Long multiplication",
+    "Slice",
+    "step_by",
+    "Vec",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     24,
+     25,
+     43,
+     67,
+     72,
+     212,
+     221
+    ]
+   }
+  },
+  {
+   "title": "chunks_exact",
+   "slug": "chunks-exact",
+   "summary": "Seče isečak na susedne delove iste dužine, bez preklapanja; ostatak se preskače.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunks",
+    "Slice",
+    "step_by",
+    "windows",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     30,
+     81,
+     136,
+     137,
+     154,
+     211
+    ]
+   }
+  },
+  {
+   "title": "Clearing the lowest set bit",
+   "serbian": "Brisanje najnižeg bita",
+   "slug": "brisanje-najnizeg-bita",
+   "summary": "Izraz n & (n − 1) gasi najnižu jedinicu broja i ne dira ostale, pa se preko jedinica prelazi bez zadržavanja na nulama.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary representation",
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Gosper's hack",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     191,
+     201,
+     231
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "clone",
+   "slug": "clone",
+   "summary": "Pravi zasebnu kopiju vrednosti. U Rustu se takva kopija vidi u kodu, pa se vidi i šta košta.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Backtracking",
+    "into_values",
+    "Lifetimes",
+    "Slice",
+    "String",
+    "take",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     39,
+     40,
+     46,
+     47,
+     51,
+     73,
+     77,
+     78,
+     90,
+     94,
+     95,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     126,
+     141,
+     142,
+     144,
+     145,
+     160,
+     173,
+     199,
+     216,
+     226,
+     235
+    ]
+   }
+  },
+  {
+   "title": "Combinations",
+   "serbian": "Kombinacije",
+   "slug": "kombinacije",
+   "summary": "Izbor u kom nije bitno kojim redom su elementi uzeti. Većina grešaka dolazi od toga što se isti izbor prebroji više puta.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Backtracking",
+    "Binomial coefficients",
+    "Catalan numbers",
+    "Factorial",
+    "Gosper's hack",
+    "Knapsack",
+    "Permutations",
+    "Pruning",
+    "Skipping duplicates",
+    "Subsets"
+   ],
+   "problems": {
+    "topics": [
+     39,
+     40,
+     62,
+     77,
+     93,
+     216
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Complement lookup",
+   "serbian": "Traženje dopune",
+   "slug": "trazenje-dopune",
+   "summary": "Umesto da tražiš par, za svaki element izračunaj šta mu tačno nedostaje i proveri da li si to već video.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "HashMap",
+    "Hash table"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     1,
+     15,
+     18,
+     167,
+     170
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Complete binary tree",
+   "serbian": "Potpuno binarno stablo",
+   "slug": "potpuno-binarno-stablo",
+   "summary": "Svi nivoi su puni, osim možda poslednjeg, a on je popunjen sleva bez rupa. Zato broj čvorova određuje ceo oblik, a redni broj čvora je put do njega.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Balanced tree",
+    "BinaryHeap",
+    "Binary representation",
+    "Binary search",
+    "Binary search tree",
+    "Binary tree",
+    "Level-order traversal",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     222
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "const",
+   "slug": "const",
+   "summary": "Vrednost poznata već pri prevođenju. Ne pravi se u toku rada i ne može da se promeni.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "Direct addressing",
+    "Lifetimes",
+    "match"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     12,
+     13,
+     43,
+     65,
+     67,
+     69,
+     72,
+     123,
+     125,
+     126,
+     141,
+     148,
+     190,
+     191,
+     200,
+     202,
+     204,
+     205,
+     207,
+     210,
+     215,
+     231
+    ]
+   }
+  },
+  {
+   "title": "Constraint propagation",
+   "serbian": "Širenje ograničenja",
+   "slug": "sirenje-ogranicenja",
+   "summary": "Iz svake odluke odmah izvuci sve što je njome iznuđeno, pa tek onda pogađaj.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Algorithm X",
+    "Backtracking",
+    "Bitmask",
+    "Minimum remaining values",
+    "Simulation"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     37
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Coordinate compression",
+   "serbian": "Sažimanje koordinata",
+   "slug": "sazimanje-koordinata",
+   "summary": "Umesto svih mogućih vrednosti na osi gledaju se samo one koje se stvarno pojavljuju, jer se između njih ništa ne menja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "dedup",
+    "Intervals",
+    "Matrix",
+    "partition_point",
+    "Prefix sums",
+    "Sweep line"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     223
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "copy_from_slice",
+   "slug": "copy-from-slice",
+   "summary": "Prepisuje ceo isečak preko drugog iste dužine, u jednom potezu.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "copy_within",
+    "extend",
+    "In-place modification",
+    "Slice",
+    "splice",
+    "split_at_mut",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     68,
+     88,
+     157,
+     158,
+     186,
+     189
+    ]
+   }
+  },
+  {
+   "title": "copy_within",
+   "slug": "copy-within",
+   "summary": "Prepisuje deo isečka na drugo mesto u istom isečku, i kad se delovi preklapaju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "copy_from_slice",
+    "In-place modification",
+    "Read and write pointers",
+    "Slice",
+    "splice",
+    "split_at_mut"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     71,
+     88,
+     189
+    ]
+   }
+  },
+  {
+   "title": "Counting",
+   "serbian": "Prebrojavanje",
+   "slug": "prebrojavanje",
+   "summary": "Za svaki element se pamti koliko puta se pojavljuje, pa redosled prestaje da bude bitan.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Canonical form",
+    "Direct addressing",
+    "Dutch national flag",
+    "entry",
+    "HashMap",
+    "Hash table",
+    "Sliding window",
+    "Sorting",
+    "Sweep line"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     30,
+     31,
+     32,
+     47,
+     49,
+     75,
+     76,
+     80,
+     82,
+     87,
+     137,
+     159,
+     164,
+     169,
+     177,
+     182,
+     185,
+     192,
+     212,
+     215,
+     229
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Counting bits by position",
+   "serbian": "Brojanje bitova po mestu",
+   "slug": "brojanje-bitova-po-mestu",
+   "summary": "Za svako od 32 mesta se posebno broji koliko brojeva tu ima jedinicu; ostatak deljenja otkriva bitove traženog broja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bit shifts",
+    "Counting",
+    "Finite automaton",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     137,
+     169
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Cycle and stride",
+   "slug": "ciklus-i-korak",
+   "summary": "Kad se obrazac ponavlja, položaj se računa ostatkom pri deljenju, a ponavljanja se obilaze skokovima.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Math",
+    "Simulation",
+    "step_by"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     6,
+     61,
+     189
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Cyclic sort",
+   "serbian": "Ciklična zamena",
+   "slug": "ciklicna-zamena",
+   "summary": "Kad broj sam kaže gde mu je mesto, niz se uređuje zamenama, bez poređenja i bez dodatne memorije.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Direct addressing",
+    "In-place modification",
+    "mem::swap",
+    "Permutations",
+    "Sign as a marker",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     41,
+     189
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Databases",
+   "serbian": "Baze podataka",
+   "slug": "baze-podataka",
+   "summary": "Podaci su u tabelama, a upit kaže šta treba dobiti; kojim putem, bira sama baza.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Adjacent rows",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Ranking",
+    "Relational table",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [
+     175,
+     176,
+     177,
+     178,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     196,
+     197
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "dedup",
+   "slug": "dedup",
+   "summary": "Metoda na Vec koja od uzastopnih jednakih elemenata ostavlja samo prvi.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunk_by",
+    "Grouping consecutive runs",
+    "HashSet",
+    "Read and write pointers",
+    "retain",
+    "Skipping duplicates",
+    "sort_unstable_by_key",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     26,
+     83,
+     218
+    ]
+   }
+  },
+  {
+   "title": "Default",
+   "slug": "default",
+   "summary": "Osobina tipa koji ima prirodnu „praznu“ ili početnu vrednost, dostupnu preko Default::default().",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "HashMap",
+    "impl and methods",
+    "mem::take",
+    "or_default",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     155,
+     170,
+     208,
+     211,
+     225,
+     232
+    ]
+   }
+  },
+  {
+   "title": "Deleting rows",
+   "serbian": "Brisanje redova",
+   "slug": "brisanje-redova",
+   "summary": "DELETE uklanja redove koji ispunjavaju uslov. Kad uslov gleda istu tabelu, odluka mora da bude gotova pre prvog brisanja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Relational table",
+    "Self join",
+    "Subquery",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     196
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Depth-first search",
+   "serbian": "Pretraga u dubinu",
+   "slug": "pretraga-u-dubinu",
+   "summary": "Idi jednim putem dok može, pa se vrati do poslednjeg raskršća i kreni drugim.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Breadth-first search",
+    "Flood fill",
+    "Grid traversal",
+    "Matrix",
+    "Pruning",
+    "Recursion",
+    "Stack",
+    "Three-color DFS"
+   ],
+   "problems": {
+    "topics": [
+     207,
+     210
+    ],
+    "techniques": [
+     79,
+     94,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     107,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     124,
+     126,
+     129,
+     130,
+     133,
+     138,
+     144,
+     145,
+     199,
+     200,
+     207,
+     210,
+     211,
+     212,
+     226
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Difference from minimum",
+   "serbian": "Razlika od minimuma",
+   "slug": "razlika-od-minimuma",
+   "summary": "Umesto vrednosti se čuva njena razlika od tekućeg minimuma, a znak razlike nosi podatak koji bi inače trebalo pamtiti posebno.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "i64::from",
+    "Prefix maxima",
+    "push and pop",
+    "Stack"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     155
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Digit by digit",
+   "serbian": "Cifra po cifra",
+   "slug": "cifra-po-cifra",
+   "summary": "Broj se rastavlja deljenjem sa 10 i sastavlja množenjem sa 10, bez pretvaranja u tekst.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Carry propagation",
+    "Long multiplication",
+    "Math",
+    "parse",
+    "rev",
+    "Roman numerals"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     7,
+     8,
+     9,
+     12,
+     29,
+     43,
+     66,
+     67,
+     69,
+     129,
+     165,
+     168,
+     171,
+     190,
+     191,
+     201,
+     202,
+     231,
+     233
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Dijkstra's algorithm",
+   "serbian": "Dajkstrin algoritam",
+   "slug": "dajkstrin-algoritam",
+   "summary": "Najjeftiniji put kroz mrežu: iz gomile uvek izađe najjeftinije poznato mesto, i od tada je njegova cena konačna.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Breadth-first search",
+    "Dynamic programming",
+    "Greedy",
+    "Grid traversal",
+    "Reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     64
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Direct addressing",
+   "serbian": "Direktno adresiranje",
+   "slug": "direktno-adresiranje",
+   "summary": "Vrednost je ujedno indeks u niz, pa pretraga ne traži ni heš ni poređenje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "as_bytes",
+    "Bitmask",
+    "const",
+    "Counting",
+    "Cyclic sort",
+    "HashMap",
+    "Hash table",
+    "Sign as a marker"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     3,
+     12,
+     13,
+     17,
+     28,
+     30,
+     31,
+     36,
+     41,
+     56,
+     76,
+     82,
+     115,
+     125,
+     133,
+     159,
+     170,
+     187,
+     190,
+     191,
+     202,
+     205,
+     208,
+     211
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "div_euclid",
+   "slug": "div-euclid",
+   "summary": "Celobrojno deljenje koje sa pozitivnim deliocem uvek zaokružuje naniže, i za negativne brojeve. Par mu je rem_euclid, ostatak koji nikad nije negativan.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "abs_diff",
+    "Cycle and stride",
+    "Math",
+    "try_from",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     220
+    ]
+   }
+  },
+  {
+   "title": "Divide and conquer",
+   "serbian": "Podeli pa vladaj",
+   "slug": "podeli-pa-vladaj",
+   "summary": "Podeli zadatak na nezavisne polovine, reši svaku, pa od dva odgovora sastavi jedan.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Dynamic programming",
+    "Fast exponentiation",
+    "Interval DP",
+    "Kadane's algorithm",
+    "Karatsuba algorithm",
+    "Merging sorted arrays",
+    "Nearest smaller element",
+    "Recursion",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     23,
+     43,
+     50,
+     53,
+     81,
+     84,
+     95,
+     105,
+     106,
+     108,
+     109,
+     116,
+     121,
+     148,
+     153,
+     154,
+     163,
+     190,
+     191,
+     198,
+     218,
+     227
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Doubling",
+   "serbian": "Udvostručavanje",
+   "slug": "udvostrucavanje",
+   "summary": "Korak se u svakom krugu udvostruči, pa se i do ogromnih vrednosti stiže za nekoliko desetina koraka.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Bit manipulation",
+    "Bit shifts",
+    "Fast exponentiation",
+    "Gray code",
+    "Math",
+    "Matrix exponentiation",
+    "Recursion",
+    "Subsets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     26,
+     29,
+     34,
+     39,
+     50,
+     70,
+     78,
+     80,
+     89,
+     90,
+     221,
+     228
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "DP over prefixes",
+   "serbian": "DP nad prefiksima",
+   "slug": "dp-nad-prefiksima",
+   "summary": "Dinamičko programiranje nad tekstom ili nizom u kom je stanje dužina početka: „da li se (ili na koliko načina) prvih i znakova može rastaviti“.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Breadth-first search",
+    "Dynamic programming",
+    "HashSet",
+    "Memoization",
+    "Pruning",
+    "Rolling array",
+    "Strings",
+    "Trie"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     139,
+     140,
+     198,
+     213
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Drop",
+   "slug": "drop",
+   "summary": "Kod koji se sam izvrši kad vrednost nestane. Služi da se vrati, zatvori ili očisti ono što je vrednost držala, i kad se izađe ranije.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "impl and methods",
+    "impl Iterator",
+    "mem::take",
+    "Morris traversal",
+    "Option<Box<T>>",
+    "Rc and RefCell",
+    "Weak"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     173,
+     225
+    ]
+   }
+  },
+  {
+   "title": "Dummy head node",
+   "serbian": "Čuvar na početku liste",
+   "slug": "cuvar-na-pocetku-liste",
+   "summary": "Lažni čvor ispred prvog, zbog kog početak liste prestaje da bude poseban slučaj.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "In-place modification",
+    "Linked list",
+    "Merging sorted arrays",
+    "&mut Option",
+    "Option::insert"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     82,
+     146,
+     203
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Dutch national flag",
+   "serbian": "Holandska zastava",
+   "slug": "holandska-zastava",
+   "summary": "Deli niz na manje, jednake i veće u jednom prolazu, sa tri pokazivača i bez dodatne memorije.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "In-place modification",
+    "Quickselect",
+    "Read and write pointers",
+    "Sorting",
+    "Stable partition",
+    "swap and reverse",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     75,
+     215
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Dynamic programming",
+   "serbian": "Dinamičko programiranje",
+   "slug": "dinamicko-programiranje",
+   "summary": "Veliki zadatak se rešava iz odgovora na manje, a svaki manji se računa samo jednom.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Brute force",
+    "Catalan numbers",
+    "DP over prefixes",
+    "Edit distance",
+    "Fibonacci numbers",
+    "Greedy",
+    "Grid traversal",
+    "Interval DP",
+    "Kadane's algorithm",
+    "Knapsack",
+    "Matrix",
+    "Matrix exponentiation",
+    "Memoization",
+    "Myers' bit-parallel algorithm",
+    "Prefix maxima",
+    "Recursion",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [
+     174,
+     188,
+     198,
+     213,
+     221
+    ],
+    "techniques": [
+     5,
+     10,
+     22,
+     32,
+     39,
+     40,
+     44,
+     45,
+     53,
+     55,
+     62,
+     63,
+     64,
+     70,
+     72,
+     85,
+     87,
+     91,
+     95,
+     96,
+     97,
+     115,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     131,
+     132,
+     139,
+     152,
+     161,
+     221
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Edit distance",
+   "serbian": "Rastojanje izmene",
+   "slug": "rastojanje-izmene",
+   "summary": "Najmanji broj dodavanja, brisanja i zamena slova od jednog teksta do drugog; mera sličnosti dva teksta.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Dynamic programming",
+    "Grid traversal",
+    "Myers' bit-parallel algorithm",
+    "Rolling array",
+    "String",
+    "Strings",
+    "Wildcard matching"
+   ],
+   "problems": {
+    "topics": [
+     72,
+     161
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "entry",
+   "slug": "entry",
+   "summary": "Jednom pretragom nađe mesto u mapi i dozvoli da se popuni ako je prazno ili izmeni ako nije.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Counting",
+    "get_or_insert_with",
+    "HashMap",
+    "Hash table",
+    "if let",
+    "into_values",
+    "or_default"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     30,
+     49,
+     80,
+     126,
+     127,
+     128,
+     133,
+     137,
+     149,
+     155,
+     159,
+     167,
+     169,
+     170,
+     187,
+     208,
+     228,
+     229
+    ]
+   }
+  },
+  {
+   "title": "enum",
+   "slug": "enum",
+   "summary": "Tip čija je vrednost uvek tačno jedna od nabrojanih mogućnosti, svaka sa svojim podacima.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Finite automaton",
+    "if let",
+    "match",
+    "match guards",
+    "Ordering"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     8,
+     36,
+     150,
+     225
+    ]
+   }
+  },
+  {
+   "title": "enumerate",
+   "slug": "enumerate",
+   "summary": "Uz svaki element iz prolaska daje i njegov redni broj.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "chain",
+    "HashMap",
+    "Vec",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     3,
+     5,
+     6,
+     14,
+     15,
+     23,
+     28,
+     34,
+     36,
+     39,
+     40,
+     42,
+     45,
+     48,
+     52,
+     55,
+     63,
+     64,
+     65,
+     68,
+     72,
+     73,
+     76,
+     78,
+     84,
+     85,
+     87,
+     90,
+     97,
+     103,
+     110,
+     115,
+     120,
+     121,
+     124,
+     134,
+     159,
+     162,
+     174,
+     200,
+     205,
+     209,
+     211,
+     238
+    ]
+   }
+  },
+  {
+   "title": "Expand around center",
+   "serbian": "Širenje iz centra",
+   "slug": "sirenje-iz-centra",
+   "summary": "Umesto da se biraju krajevi, bira se sredina, pa se deo širi na obe strane dok uslov važi.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Dynamic programming",
+    "Manacher's algorithm",
+    "Palindrome",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     5,
+     132
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "extend",
+   "slug": "extend",
+   "summary": "Dodaje u Vec sve iz iteratora ili isečka odjednom, umesto poziva push za svaki element.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chain",
+    "flat_map",
+    "partition",
+    "push and pop",
+    "rev",
+    "Slice",
+    "Vec",
+    "Vec::insert",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     54,
+     77,
+     78,
+     86,
+     90,
+     102,
+     103,
+     104,
+     107,
+     108,
+     112,
+     113,
+     114,
+     116,
+     117,
+     118,
+     129,
+     157,
+     188,
+     199,
+     210,
+     214,
+     216,
+     226,
+     236,
+     239
+    ]
+   }
+  },
+  {
+   "title": "f64",
+   "slug": "f64",
+   "summary": "Decimalan broj sa oko 16 značajnih cifara. Računa brzo, ali zaokružuje posle svake operacije.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Fast exponentiation",
+    "i32::MIN and i32::MAX",
+    "i64::from",
+    "Math",
+    "Ordering",
+    "parse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     50,
+     65
+    ]
+   }
+  },
+  {
+   "title": "Factorial",
+   "serbian": "Faktorijel",
+   "slug": "faktorijel",
+   "summary": "Proizvod svih brojeva od 1 do n. Kaže na koliko načina može da se poređa n različitih stvari.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binomial coefficients",
+    "checked_mul",
+    "Combinations",
+    "Factorial number system",
+    "Heap's algorithm",
+    "Math",
+    "Permutations",
+    "sum and product"
+   ],
+   "problems": {
+    "topics": [
+     46,
+     47,
+     60,
+     119,
+     172
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Factorial number system",
+   "serbian": "Faktorijelni brojni sistem",
+   "slug": "faktorijelni-brojni-sistem",
+   "summary": "Zapis broja u kom mesta vrede 1!, 2!, 3!... Cifre tog zapisa direktno opisuju redosled elemenata.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Digit by digit",
+    "Factorial",
+    "Lexicographic order",
+    "Math",
+    "Permutations",
+    "Vec::remove"
+   ],
+   "problems": {
+    "topics": [
+     60
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Fast exponentiation",
+   "serbian": "Brzo stepenovanje",
+   "slug": "brzo-stepenovanje",
+   "summary": "Stepen sa ogromnim izložiocem u nekoliko desetina množenja, preko kvadriranja i bitova izložioca.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bit shifts",
+    "Branchless search",
+    "Divide and conquer",
+    "Doubling",
+    "f64",
+    "leading_zeros and ilog2",
+    "Math",
+    "Matrix exponentiation",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     50,
+     70
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Fibonacci numbers",
+   "serbian": "Fibonačijevi brojevi",
+   "slug": "fibonacijevi-brojevi",
+   "summary": "Niz u kom je svaki broj zbir prethodna dva. Pojavljuje se kad god do cilja vode tačno dva poslednja koraka.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Catalan numbers",
+    "Dynamic programming",
+    "Math",
+    "Matrix exponentiation",
+    "Memoization",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [
+     70,
+     91
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "fill",
+   "slug": "fill",
+   "summary": "Upisuje istu vrednost u ceo isečak, jednim pozivom umesto petlje.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "clone",
+    "In-place modification",
+    "rotate_left and rotate_right",
+    "Slice",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     66,
+     67,
+     73,
+     75,
+     80,
+     200,
+     204
+    ]
+   }
+  },
+  {
+   "title": "Finite automaton",
+   "serbian": "Konačni automat",
+   "slug": "konacni-automat",
+   "summary": "Nekoliko stanja i pravila prelaska: šta znači sledeći znak zavisi od trenutnog stanja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "enum",
+    "Knuth-Morris-Pratt",
+    "match guards",
+    "Recursive descent parsing",
+    "Shift-And",
+    "Simulation",
+    "Strings",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     8,
+     10,
+     65,
+     137,
+     193
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "First row and column as markers",
+   "serbian": "Oznake u prvom redu i koloni",
+   "slug": "oznake-u-prvom-redu-i-koloni",
+   "summary": "Beleška o svakom redu i svakoj koloni tabele čuva se u samoj tabeli, u poljima čiji sadržaj ionako neće preživeti.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Direct addressing",
+    "In-place modification",
+    "Matrix",
+    "mem::take",
+    "Sign as a marker",
+    "split_first and split_last"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     73
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "flat_map",
+   "slug": "flat-map",
+   "summary": "Svaki element pretvara u više njih, a sve dobijene grupe nadovezuje u jedan niz.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chain",
+    "enumerate",
+    "HashSet",
+    "push and pop",
+    "Sweep line",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     17,
+     56,
+     79,
+     100,
+     101,
+     112,
+     212,
+     218
+    ]
+   }
+  },
+  {
+   "title": "Flood fill",
+   "serbian": "Popunjavanje oblasti",
+   "slug": "popunjavanje-oblasti",
+   "summary": "Od jednog polja se šire na sva susedna iste vrste, dok se ne obuhvati cela povezana oblast. Kao kofa sa bojom u programu za crtanje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Grid traversal",
+    "In-place modification",
+    "Matrix",
+    "Stack",
+    "Union-Find",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     130,
+     200
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "fold",
+   "slug": "fold",
+   "summary": "Prolazi kroz iterator i usput nosi jednu vrednost. Na kraju vraća samo nju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "checked_mul",
+    "enumerate",
+    "flat_map",
+    "Kadane's algorithm",
+    "scan",
+    "sum and product"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     53,
+     77,
+     81,
+     91,
+     118,
+     136,
+     154,
+     164,
+     174,
+     188,
+     221,
+     227,
+     239
+    ]
+   }
+  },
+  {
+   "title": "format!",
+   "slug": "format",
+   "summary": "Pravi tekst po šablonu. Isti šabloni važe i za println! i write!, a umeju da dopune nulama i poravnaju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "char::from",
+    "enum",
+    "parse",
+    "String",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     43,
+     93,
+     100,
+     179,
+     228
+    ]
+   }
+  },
+  {
+   "title": "Forward and backward passes",
+   "serbian": "Dva prolaza u suprotnim smerovima",
+   "slug": "dva-prolaza-u-suprotnim-smerovima",
+   "summary": "Uslov koji gleda na obe strane razloži se na dva jednostrana. Jedan prolaz sleva reši levu stranu, drugi zdesna desnu, i rezultati se spoje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Dynamic programming",
+    "Greedy",
+    "Nearest smaller element",
+    "Prefix maxima",
+    "Prefix products",
+    "Prefix sums",
+    "rev",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     42,
+     123,
+     135,
+     152,
+     161,
+     238
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "from_be_bytes and to_be_bytes",
+   "slug": "from-be-bytes-i-to-be-bytes",
+   "summary": "Pretvaraju niz bajtova u ceo broj i nazad, sa zadatim redosledom: prvi bajt je najviši.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "as_bytes",
+    "Bit manipulation",
+    "Bit shifts",
+    "Block-wise addition",
+    "try_from"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     67,
+     190,
+     191
+    ]
+   }
+  },
+  {
+   "title": "get",
+   "slug": "get",
+   "summary": "Pristup elementu ili delu niza koji umesto prekida programa vraća None.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_add_signed",
+    "let else",
+    "Matrix",
+    "? operator",
+    "Slice",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     79,
+     84,
+     91,
+     97,
+     108,
+     113,
+     115,
+     130,
+     153,
+     154,
+     212,
+     221,
+     229,
+     240
+    ]
+   }
+  },
+  {
+   "title": "get_or_insert_with",
+   "slug": "get-or-insert-with",
+   "summary": "Daj ono što je unutra, a ako je prazno, prvo napravi novu vrednost.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "HashMap",
+    "In-place modification",
+    "&mut Option",
+    "Option::insert",
+    "or_default"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     208
+    ]
+   }
+  },
+  {
+   "title": "Gosper's hack",
+   "serbian": "Gosperov postupak",
+   "slug": "gosperov-postupak",
+   "summary": "Nekoliko operacija nad bitovima koje sa jedne maske prelaze pravo na sledeću veću sa istim brojem jedinica.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Combinations",
+    "Subsets",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     77
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Graph",
+   "serbian": "Graf",
+   "slug": "graf",
+   "summary": "Čvorovi i veze među njima. Mnogi zadaci postaju laki tek kad se prepozna da su u stvari graf.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Backtracking",
+    "Bidirectional BFS",
+    "Binary tree",
+    "Breadth-first search",
+    "Depth-first search",
+    "Dijkstra's algorithm",
+    "Grid traversal",
+    "HashMap",
+    "Topological sort"
+   ],
+   "problems": {
+    "topics": [
+     126,
+     127,
+     133,
+     138,
+     200,
+     207,
+     210
+    ],
+    "techniques": [],
+    "structures": [
+     126,
+     127,
+     133,
+     207,
+     210
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Gray code",
+   "serbian": "Grejov kod",
+   "slug": "grejov-kod",
+   "summary": "Redosled svih n-bitnih brojeva u kom se svaka dva susedna razlikuju u tačno jednom bitu.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binary representation",
+    "Bit manipulation",
+    "Bitmask",
+    "Subsets",
+    "Symmetry",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [
+     89
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Greatest common divisor",
+   "serbian": "Najveći zajednički delilac",
+   "slug": "najveci-zajednicki-delilac",
+   "summary": "Najveći broj koji deli oba broja; njime se razlomak, smer ili razmera skraćuju na jedan zapis.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit shifts",
+    "Canonical form",
+    "Hash table",
+    "Math",
+    "trailing_zeros and count_ones",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     149,
+     166,
+     189
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Greedy",
+   "serbian": "Pohlepni izbor",
+   "slug": "pohlepni-izbor",
+   "summary": "U svakom koraku se uzme ono što trenutno izgleda najbolje, bez vraćanja. Brzo je, ali mora da se dokaže.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Brute force",
+    "Dynamic programming",
+    "Intervals",
+    "Sorting",
+    "Text wrapping",
+    "Two pointers",
+    "Wildcard matching"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     11,
+     12,
+     13,
+     44,
+     45,
+     55,
+     56,
+     68,
+     89,
+     122,
+     134,
+     135
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Grid traversal",
+   "serbian": "Kretanje po mreži",
+   "slug": "kretanje-po-mrezi",
+   "summary": "Zadaci u kojima se ide sa polja na susedno polje tabele: koliko ima puteva, koji je najjeftiniji, dokle se stiže.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Backtracking",
+    "Binomial coefficients",
+    "Breadth-first search",
+    "Depth-first search",
+    "Dijkstra's algorithm",
+    "Dynamic programming",
+    "Interleaving",
+    "Matrix",
+    "Rolling array"
+   ],
+   "problems": {
+    "topics": [
+     62,
+     63,
+     64,
+     72,
+     79,
+     96,
+     97,
+     120,
+     130,
+     174,
+     200,
+     212
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "GROUP BY and aggregates",
+   "serbian": "GROUP BY i agregati",
+   "slug": "group-by-i-agregati",
+   "summary": "GROUP BY od svih redova sa istim ključem pravi jedan, a agregati (COUNT, SUM, MAX) kažu šta o grupi ostaje zapisano.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "Databases",
+    "NULL in SQL",
+    "Relational table",
+    "Self join",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     176,
+     177,
+     178,
+     180,
+     182,
+     184,
+     185,
+     196
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Grouping consecutive runs",
+   "serbian": "Grupisanje uzastopnih",
+   "slug": "grupisanje-uzastopnih",
+   "summary": "Niz se deli na grupe istih susednih elemenata, a svaka se obradi odjednom.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Canonical form",
+    "chunk_by",
+    "Counting",
+    "dedup",
+    "last_mut",
+    "Read and write pointers",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     38,
+     49,
+     58,
+     91,
+     102,
+     159,
+     180,
+     192,
+     228
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Hasher and BuildHasherDefault",
+   "slug": "hasher-i-buildhasherdefault",
+   "summary": "Sopstvena heš funkcija za HashMap i HashSet. Brža od podrazumevane za kratke ključeve, ali bez zaštite od napada.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bidirectional BFS",
+    "Bit shifts",
+    "HashMap",
+    "HashSet",
+    "Hash table"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     127,
+     149,
+     217,
+     219,
+     220
+    ]
+   }
+  },
+  {
+   "title": "HashMap",
+   "slug": "hashmap",
+   "summary": "Heš tabela iz standardne biblioteke Rusta: upis i pretraga po ključu u proseku O(1).",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Complement lookup",
+    "Counting",
+    "entry",
+    "HashSet",
+    "Hash table",
+    "if let",
+    "into_values",
+    "or_default",
+    "Sliding window",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     1,
+     3,
+     13,
+     18,
+     30,
+     49,
+     52,
+     105,
+     106,
+     126,
+     127,
+     128,
+     133,
+     137,
+     138,
+     146,
+     149,
+     159,
+     166,
+     167,
+     169,
+     170,
+     187,
+     192,
+     208,
+     212,
+     219,
+     220,
+     228,
+     229,
+     236
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "HashSet",
+   "slug": "hashset",
+   "summary": "Skup bez ponavljanja, koji u proseku u O(1) odgovara na pitanje „da li je ovo već viđeno?“.",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Bitmask",
+    "Direct addressing",
+    "HashMap",
+    "Hash table",
+    "Skipping duplicates",
+    "Sliding window"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     3,
+     15,
+     18,
+     36,
+     39,
+     40,
+     47,
+     90,
+     127,
+     128,
+     136,
+     139,
+     140,
+     141,
+     142,
+     160,
+     202,
+     217,
+     219,
+     236
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Hash table",
+   "serbian": "Heš tabela",
+   "slug": "hes-tabela",
+   "summary": "Struktura koja na pitanje „gde je ovaj ključ?“ odgovara skoro odmah, bez obzira na broj elemenata.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Complement lookup",
+    "Counting",
+    "Direct addressing",
+    "HashMap",
+    "HashSet",
+    "Rolling hash",
+    "Trie"
+   ],
+   "problems": {
+    "topics": [
+     1,
+     3,
+     15,
+     18,
+     30,
+     36,
+     41,
+     49,
+     76,
+     128,
+     146,
+     149,
+     159,
+     166,
+     169,
+     170,
+     187,
+     202,
+     217,
+     219,
+     220
+    ],
+    "techniques": [
+     187,
+     202,
+     208,
+     212,
+     217,
+     219,
+     228
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Heap's algorithm",
+   "serbian": "Hipov algoritam",
+   "slug": "hipov-algoritam",
+   "summary": "Obilazak svih redosleda u kom se svaki sledeći dobija jednom jedinom zamenom, bez vraćanja unazad.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Factorial",
+    "In-place modification",
+    "Lexicographic order",
+    "Permutations",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     46
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Histogram",
+   "slug": "histogram",
+   "summary": "Red stubova iste širine, jedan do drugog. Zadaci sa njim pitaju šta staje unutar stubova ili između njih.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Array",
+    "Matrix",
+    "Monotonic stack",
+    "Nearest smaller element",
+    "Prefix maxima",
+    "Stack"
+   ],
+   "problems": {
+    "topics": [
+     84,
+     85
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "i32::MIN and i32::MAX",
+   "slug": "min-max",
+   "summary": "Najmanja i najveća vrednost tipa, zgodne kao zamena za „manje od svega“ i „veće od svega“.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Math",
+    "Ordering",
+    "saturating_mul",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     4,
+     29,
+     50,
+     53,
+     64,
+     98,
+     111,
+     121,
+     123,
+     124,
+     152,
+     174,
+     188,
+     231,
+     239
+    ]
+   }
+  },
+  {
+   "title": "i64::from",
+   "slug": "i64-from",
+   "summary": "Pretvaranje manjeg celobrojnog tipa u i64 koje sigurno čuva vrednost, što prevodilac proverava.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "abs_diff",
+    "Array",
+    "char::from",
+    "f64",
+    "Math",
+    "sum and product",
+    "try_from"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     18,
+     69,
+     98,
+     129,
+     155,
+     163,
+     166,
+     171,
+     219,
+     224,
+     227,
+     228,
+     233
+    ]
+   }
+  },
+  {
+   "title": "if let",
+   "slug": "if-let",
+   "summary": "Uradi nešto samo ako vrednost ima očekivani oblik, i odmah iz nje izvuci ono što treba.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "HashMap",
+    "is_some_and and is_none_or",
+    "let else",
+    "match",
+    "match guards",
+    "? operator",
+    "take",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     3,
+     10,
+     18,
+     23,
+     41,
+     52,
+     63,
+     91,
+     99,
+     110,
+     113,
+     139,
+     198,
+     212,
+     213,
+     226
+    ]
+   }
+  },
+  {
+   "title": "impl and methods",
+   "serbian": "impl i metode",
+   "slug": "impl-i-metode",
+   "summary": "Struktura dobija svoje funkcije: konstruktor new i metode koje rade nad self.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "impl Fn",
+    "Lifetimes",
+    "LRU cache",
+    "Option<Box<T>>"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     146,
+     155,
+     158,
+     170,
+     173,
+     208,
+     211,
+     225,
+     232
+    ]
+   }
+  },
+  {
+   "title": "impl Fn",
+   "slug": "impl-fn",
+   "summary": "Parametar koji prima funkciju ili zatvorenje, pa pozivalac zadaje uslov ili postupak.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "Brute force",
+    "is_some_and and is_none_or",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     98,
+     150,
+     157,
+     158
+    ]
+   }
+  },
+  {
+   "title": "impl Iterator",
+   "slug": "impl-iterator",
+   "summary": "Sopstveni tip postaje iterator čim dobije next koji vraća Option. Petlja for i svi gotovi adapteri dolaze uz to.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chain",
+    "enum",
+    "flat_map",
+    "fold",
+    "impl and methods",
+    "impl Fn",
+    "Lifetimes",
+    "? operator",
+    "Option<Box<T>>",
+    "peekable",
+    "scan",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     173,
+     213
+    ]
+   }
+  },
+  {
+   "title": "Inclusion-exclusion",
+   "serbian": "Uključivanje i isključivanje",
+   "slug": "ukljucivanje-i-iskljucivanje",
+   "summary": "Izbroj sve, oduzmi loše, pa ispravi ono što je oduzeto više puta.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binomial coefficients",
+    "Bitmask",
+    "Combinations",
+    "Coordinate compression",
+    "Counting",
+    "Math"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     63,
+     223
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "In-place modification",
+   "serbian": "Izmena u mestu",
+   "slug": "izmena-u-mestu",
+   "summary": "Rezultat se upisuje preko ulaza, pa dodatna memorija skoro da nije potrebna.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Cyclic sort",
+    "get_or_insert_with",
+    "Linked list",
+    "Matrix transpose",
+    "&mut Option",
+    "Read and write pointers",
+    "Sign as a marker",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     2,
+     19,
+     20,
+     21,
+     23,
+     24,
+     25,
+     26,
+     27,
+     31,
+     46,
+     47,
+     48,
+     57,
+     61,
+     64,
+     66,
+     67,
+     71,
+     73,
+     75,
+     77,
+     79,
+     80,
+     82,
+     83,
+     86,
+     88,
+     92,
+     99,
+     114,
+     116,
+     117,
+     119,
+     120,
+     125,
+     130,
+     138,
+     143,
+     151,
+     156,
+     186,
+     189,
+     203,
+     206,
+     212,
+     215,
+     226,
+     234
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Insertion sort",
+   "serbian": "Sortiranje umetanjem",
+   "slug": "sortiranje-umetanjem",
+   "summary": "Uzimaj elemente jedan po jedan i svaki umetni na pravo mesto u već uređen deo.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Linked list",
+    "Merge sort",
+    "partition_point",
+    "Sorting",
+    "Vec::insert"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     147
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Interleaved copies",
+   "serbian": "Preplitanje kopija",
+   "slug": "preplitanje-kopija",
+   "summary": "Kopija svakog čvora stane odmah iza originala u istoj listi, pa „kopija od X“ postaje X.next; na kraju se dve liste razdvoje, bez dodatne memorije.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "In-place modification",
+    "Linked list",
+    "Old-to-new map",
+    "Rc and RefCell",
+    "Weak"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     138
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Interleaving",
+   "serbian": "Preplitanje",
+   "slug": "preplitanje",
+   "summary": "Dva niza se pomešaju u jedan, a svaki zadrži svoj redosled. Broj načina je binomni koeficijent, a svaki način je put kroz mrežu.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binomial coefficients",
+    "Dynamic programming",
+    "Grid traversal",
+    "Merging sorted arrays",
+    "Rolling array",
+    "Strings",
+    "zip"
+   ],
+   "problems": {
+    "topics": [
+     97,
+     143
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Interpolation search",
+   "serbian": "Interpolaciona pretraga",
+   "slug": "interpolaciona-pretraga",
+   "summary": "Umesto sredine se gleda mesto procenjeno iz vrednosti, kao kad se u imeniku V traži pri kraju.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Binary search",
+    "Branchless search",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     35
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Interval DP",
+   "serbian": "Dinamičko programiranje po intervalima",
+   "slug": "dp-po-intervalima",
+   "summary": "Odgovor za ceo niz se sastavlja iz odgovora za njegove uzastopne delove, od najkraćih ka najdužim.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bitmask",
+    "Catalan numbers",
+    "Divide and conquer",
+    "Dynamic programming",
+    "Matrix",
+    "Memoization",
+    "Palindrome",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     87,
+     95
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Intervals",
+   "serbian": "Intervali",
+   "slug": "intervali",
+   "summary": "Delovi ose zadati početkom i krajem. Skoro svaki zadatak sa njima počinje pitanjem da li se dva dodiruju i kojim ih redom gledati.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binary search",
+    "Greedy",
+    "last_mut",
+    "partition_point",
+    "Sorting",
+    "sort_unstable_by_key",
+    "splice",
+    "Sweep line"
+   ],
+   "problems": {
+    "topics": [
+     56,
+     57,
+     163,
+     218,
+     223,
+     228
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "into_values",
+   "slug": "into-values",
+   "summary": "Potroši mapu i preda njene vrednosti u vlasništvo, bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "clone",
+    "entry",
+    "HashMap",
+    "or_default",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     49,
+     228
+    ]
+   }
+  },
+  {
+   "title": "is_ascii_alphanumeric",
+   "slug": "is-ascii-alphanumeric",
+   "summary": "Da li je bajt ili znak englesko slovo ili cifra; i srodne provere is_ascii_digit, is_ascii_alphabetic, is_ascii_punctuation.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "Direct addressing",
+    "Strings",
+    "to_ascii_lowercase and eq_ignore_ascii_case"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     125
+    ]
+   }
+  },
+  {
+   "title": "is_some_and and is_none_or",
+   "slug": "is-some-and-i-is-none-or",
+   "summary": "Uslov nad vrednošću u Option, bez vađenja: „postoji i važi“ ili „ne postoji ili važi“.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "checked_add_signed",
+    "i32::MIN and i32::MAX",
+    "if let",
+    "let else",
+    "matches!",
+    "match guards",
+    "? operator",
+    "partition_point",
+    "take_if"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     74,
+     76,
+     82,
+     83,
+     98,
+     106,
+     112,
+     130,
+     139,
+     143,
+     147,
+     208,
+     218,
+     219,
+     220,
+     227,
+     239,
+     240
+    ]
+   }
+  },
+  {
+   "title": "Iterative deepening",
+   "serbian": "Iterativno produbljivanje",
+   "slug": "iterativno-produbljivanje",
+   "summary": "Pretraga u dubinu sa granicom dužine koja raste 1, 2, 3… Nalazi najkraći put kao pretraga u širinu, a pamti samo jedan put.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Breadth-first search",
+    "Depth-first search",
+    "Graph",
+    "Pruning",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     126
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "join and concat",
+   "slug": "join-i-concat",
+   "summary": "Spajaju spisak tekstova ili nizova u jedan. join između delova stavlja razdvajač, a concat ništa.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chain",
+    "format!",
+    "push and pop",
+    "repeat",
+    "split",
+    "String",
+    "Text wrapping",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     68,
+     71,
+     93,
+     113,
+     140,
+     151,
+     179
+    ]
+   }
+  },
+  {
+   "title": "Kadane's algorithm",
+   "serbian": "Kadaneov algoritam",
+   "slug": "kadaneov-algoritam",
+   "summary": "Najveći zbir neprekidnog dela niza u jednom prolazu: za svako mesto se pamti samo najbolji zbir koji se tu završava.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Divide and conquer",
+    "Dynamic programming",
+    "fold",
+    "Forward and backward passes",
+    "Greedy",
+    "Prefix sums",
+    "Sliding window",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     53,
+     121,
+     152
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Kahn's algorithm",
+   "serbian": "Kanov algoritam",
+   "slug": "kanov-algoritam",
+   "summary": "Za svaku stavku se broji koliko ih još čeka. Na red ide ko padne na nulu, i time smanjuje broj onima iza sebe.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Graph",
+    "Queue",
+    "Repeated passes",
+    "Three-color DFS",
+    "Topological sort",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     207,
+     210
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Karatsuba algorithm",
+   "serbian": "Karacubin algoritam",
+   "slug": "karacubin-algoritam",
+   "summary": "Množi dugačke brojeve sa tri manja množenja umesto četiri, pa je brži od školskog postupka.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Divide and conquer",
+    "Long multiplication",
+    "Math",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     43
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Knapsack",
+   "serbian": "Problem ranca",
+   "slug": "problem-ranca",
+   "summary": "Od predmeta sa zadatom težinom treba popuniti ranac. Tabela po popunjenosti zamenjuje isprobavanje svih izbora, a smer petlje određuje da li se predmet troši.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Bit shifts",
+    "Combinations",
+    "Dynamic programming",
+    "Pruning"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     39,
+     40,
+     216
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Knuth-Morris-Pratt",
+   "serbian": "Knut-Moris-Pratov algoritam",
+   "slug": "kmp",
+   "summary": "Traži reč u tekstu bez vraćanja unazad, jer unapred zna kako se reč preklapa sama sa sobom.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Finite automaton",
+    "Palindrome",
+    "Rolling hash",
+    "Shift-And",
+    "str::find",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     28,
+     214
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Lagrangian relaxation",
+   "serbian": "Kazna umesto ograničenja",
+   "slug": "kazna-umesto-ogranicenja",
+   "summary": "Uslov „najviše k komada“ se skine, a svaki komad se naplati; polovljenjem se nađe cena pri kojoj ih ostane baš toliko.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Dynamic programming",
+    "Greedy",
+    "Quickselect",
+    "Rolling array",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     188
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "last_mut",
+   "slug": "last-mut",
+   "summary": "Vraća poslednji element niza tako da sme da se menja, ili None ako je niz prazan.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "Grouping consecutive runs",
+    "Intervals",
+    "match guards",
+    "&mut Option",
+    "push and pop",
+    "Slice",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     56,
+     57
+    ]
+   }
+  },
+  {
+   "title": "Lazy deletion",
+   "serbian": "Lenjo brisanje",
+   "slug": "lenjo-brisanje",
+   "summary": "Zastareo zapis se ne briše odmah iz sredine, nego se prepozna i baci tek kad dođe na red.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Dijkstra's algorithm",
+    "HashMap",
+    "LRU cache",
+    "retain",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     146,
+     218,
+     239
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "leading_zeros and ilog2",
+   "slug": "leading-zeros-i-ilog2",
+   "summary": "Koliko binarnih cifara ima broj i gde mu je najviši bit, obično jednom instrukcijom.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bit shifts",
+    "Fast exponentiation",
+    "Matrix exponentiation",
+    "Newton's method",
+    "trailing_zeros and count_ones",
+    "XOR"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     69,
+     70,
+     109,
+     201,
+     233
+    ]
+   }
+  },
+  {
+   "title": "Legendre's formula",
+   "serbian": "Ležandrova formula",
+   "slug": "legendrova-formula",
+   "summary": "Koliko puta prost broj p deli n!, kao zbir n/p + n/p² + n/p³ + ..., bez računanja samog n!.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binomial coefficients",
+    "Digit by digit",
+    "Factorial",
+    "Math",
+    "Sieve",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     172
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Length alignment",
+   "serbian": "Izjednačavanje dužina",
+   "slug": "izjednacavanje-duzina",
+   "summary": "Dva puta različite dužine koji se negde spajaju svode se na puteve jednake dužine, pa dva pokazivača do spoja stižu u istom koraku.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "HashSet",
+    "Linked list",
+    "Slow and fast pointers",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     160
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "let else",
+   "slug": "let-else",
+   "summary": "Izvadi vrednost iz obrasca ili odmah napusti funkciju. Glavni tok ostaje bez uvlačenja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "if let",
+    "is_some_and and is_none_or",
+    "match guards",
+    "? operator",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     19,
+     24,
+     30,
+     32,
+     34,
+     37,
+     38,
+     41,
+     42,
+     44,
+     46,
+     47,
+     56,
+     61,
+     73,
+     76,
+     77,
+     79,
+     80,
+     81,
+     92,
+     94,
+     97,
+     98,
+     100,
+     101,
+     102,
+     104,
+     107,
+     110,
+     111,
+     112,
+     114,
+     115,
+     116,
+     120,
+     122,
+     124,
+     126,
+     127,
+     128,
+     129,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     155,
+     156,
+     170,
+     199,
+     203,
+     206,
+     211,
+     212,
+     213,
+     222,
+     229,
+     230,
+     234
+    ]
+   }
+  },
+  {
+   "title": "Level-order traversal",
+   "serbian": "Obilazak po nivoima",
+   "slug": "obilazak-po-nivoima",
+   "summary": "Prvo koren, pa sva njegova deca, pa sva njihova. Ceo nivo se obradi pre nego što se siđe na sledeći.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary tree",
+    "Breadth-first search",
+    "Depth-first search",
+    "Grouping consecutive runs",
+    "mem::swap",
+    "Tree traversal",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     101,
+     102,
+     103,
+     104,
+     107,
+     110,
+     111,
+     116,
+     117,
+     124,
+     199
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Lexicographic order",
+   "serbian": "Leksikografski poredak",
+   "slug": "leksikografski-poredak",
+   "summary": "Poređenje nizova kao reči u rečniku: odlučuje prvo mesto na kom se razlikuju.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Factorial number system",
+    "Ordering",
+    "Permutations",
+    "Slice",
+    "Sorting",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [
+     31,
+     47,
+     60,
+     77,
+     165,
+     179
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Lifetimes",
+   "serbian": "Životni vek",
+   "slug": "zivotni-vek",
+   "summary": "Oznaka 'a kaže kompajleru koje reference zavise od istih podataka, pa nijedna ne nadživi ono na šta pokazuje.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "mem::swap",
+    "&mut Option",
+    "Slice",
+    "String"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     4,
+     42,
+     87,
+     93,
+     97,
+     109,
+     115,
+     131,
+     140,
+     234
+    ]
+   }
+  },
+  {
+   "title": "Linked list",
+   "serbian": "Povezana lista",
+   "slug": "povezana-lista",
+   "summary": "Niz čvorova u kom svaki zna samo za sledećeg, pa se lista čita isključivo redom.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "Dummy head node",
+    "In-place modification",
+    "Merging sorted arrays",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Recursion",
+    "Reversing a linked list",
+    "Slow and fast pointers",
+    "Stable partition"
+   ],
+   "problems": {
+    "topics": [
+     2,
+     19,
+     21,
+     23,
+     24,
+     25,
+     61,
+     82,
+     83,
+     86,
+     92,
+     109,
+     114,
+     116,
+     117,
+     138,
+     141,
+     142,
+     143,
+     147,
+     148,
+     160,
+     203,
+     206,
+     234,
+     237
+    ],
+    "techniques": [],
+    "structures": [
+     2,
+     19,
+     21,
+     23,
+     24,
+     25,
+     61,
+     82,
+     83,
+     86,
+     92,
+     109,
+     114,
+     116,
+     117,
+     138,
+     141,
+     142,
+     143,
+     146,
+     147,
+     148,
+     160,
+     203,
+     206,
+     234,
+     237
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Long division",
+   "serbian": "Deljenje na papiru",
+   "slug": "deljenje-na-papiru",
+   "summary": "Školsko deljenje cifru po cifru: ostatak puta 10 daje sledeću cifru i novi ostatak, a ponovljen ostatak znači period.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Carry propagation",
+    "Cycle and stride",
+    "Digit by digit",
+    "Greatest common divisor",
+    "Hash table",
+    "Long multiplication",
+    "Math",
+    "Slow and fast pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     166
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Long multiplication",
+   "serbian": "Množenje na papiru",
+   "slug": "mnozenje-na-papiru",
+   "summary": "Školski postupak za brojeve koji ne staju ni u jedan tip: svaka cifra sa svakom, pa sabiranje po mestima.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Carry propagation",
+    "chunks",
+    "Digit by digit",
+    "Karatsuba algorithm",
+    "Long division",
+    "Math",
+    "Simulation"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     43,
+     172
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Loop labels",
+   "serbian": "Oznaka petlje",
+   "slug": "oznaka-petlje",
+   "summary": "Ime spoljne petlje, da bi break ili continue iz unutrašnje petlje delovali na nju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "Brute force",
+    "let else",
+    "position",
+    "Simulation"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     134
+    ]
+   }
+  },
+  {
+   "title": "LRU cache",
+   "serbian": "LRU keš",
+   "slug": "lru-kes",
+   "summary": "Ograničena ostava koja, kad se napuni, izbacuje ono što najduže nije korišćeno.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Balanced tree",
+    "Dummy head node",
+    "HashMap",
+    "Hash table",
+    "impl and methods",
+    "Lazy deletion",
+    "Linked list",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [
+     146
+    ],
+    "techniques": [],
+    "structures": [
+     146
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Manacher's algorithm",
+   "serbian": "Manacherov algoritam",
+   "slug": "manacherov-algoritam",
+   "summary": "Nalazi najduži palindrom oko svake sredine u linearnom vremenu, jer desnu stranu čita iz ogledala.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Dynamic programming",
+    "Expand around center",
+    "Palindrome",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     5,
+     214
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "match",
+   "slug": "match",
+   "summary": "Poredi vrednost sa spiskom oblika i izvršava prvu granu koja odgovara. Svi slučajevi moraju biti pokriveni.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enum",
+    "if let",
+    "matches!",
+    "match guards",
+    "Ordering",
+    "Slice patterns"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     12,
+     21,
+     32,
+     33,
+     35,
+     49,
+     64,
+     65,
+     66,
+     71,
+     72,
+     75,
+     76,
+     84,
+     91,
+     93,
+     100,
+     101,
+     111,
+     117,
+     122,
+     135,
+     150,
+     167,
+     198,
+     208,
+     211,
+     213,
+     215,
+     218,
+     222,
+     224,
+     225,
+     227,
+     233,
+     235,
+     236
+    ]
+   }
+  },
+  {
+   "title": "matches!",
+   "slug": "matches",
+   "summary": "Pita da li vrednost odgovara obrascu i vraća true ili false, bez pisanja celog match.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "enum",
+    "if let",
+    "match",
+    "match guards"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     65,
+     142,
+     150,
+     160,
+     227
+    ]
+   }
+  },
+  {
+   "title": "match guards",
+   "serbian": "match sa uslovom",
+   "slug": "match-sa-uslovom",
+   "summary": "Grana u match koja važi samo ako je, pored oblika, ispunjen i dodatni uslov.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "HashMap",
+    "if let",
+    "last_mut",
+    "match",
+    "Ordering"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     7,
+     56,
+     57,
+     67,
+     71,
+     72,
+     94,
+     104,
+     112,
+     129,
+     141,
+     144,
+     145,
+     160,
+     161
+    ]
+   }
+  },
+  {
+   "title": "Math",
+   "serbian": "Matematika",
+   "slug": "matematika",
+   "summary": "Zadaci u kojima se rešenje zasniva na osobinama brojeva, a ne na strukturi podataka.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "abs_diff",
+    "Bit manipulation",
+    "Carry propagation",
+    "Catalan numbers",
+    "Digit by digit",
+    "Doubling",
+    "f64",
+    "Fast exponentiation",
+    "Fibonacci numbers",
+    "i64::from",
+    "Long multiplication",
+    "Newton's method",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [
+     2,
+     7,
+     8,
+     9,
+     12,
+     13,
+     29,
+     43,
+     48,
+     50,
+     59,
+     60,
+     62,
+     66,
+     67,
+     69,
+     70,
+     89,
+     96,
+     118,
+     119,
+     149,
+     150,
+     166,
+     168,
+     171,
+     172,
+     189,
+     202,
+     204,
+     223,
+     224,
+     227,
+     231,
+     233
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Matrix",
+   "serbian": "Matrica",
+   "slug": "matrica",
+   "summary": "Tabela sa redovima i kolonama. U Rustu obično niz redova ili jedan dugačak niz.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Array",
+    "Depth-first search",
+    "First row and column as markers",
+    "Grid traversal",
+    "Histogram",
+    "Interval DP",
+    "Matrix transpose",
+    "Spiral traversal",
+    "Staircase search",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [
+     200,
+     221,
+     240
+    ],
+    "techniques": [],
+    "structures": [
+     5,
+     6,
+     10,
+     36,
+     37,
+     48,
+     51,
+     54,
+     59,
+     62,
+     63,
+     64,
+     70,
+     72,
+     73,
+     74,
+     79,
+     85,
+     97,
+     115,
+     120,
+     130,
+     131,
+     132,
+     174,
+     194,
+     200,
+     212,
+     216,
+     221,
+     240
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Matrix exponentiation",
+   "serbian": "Stepenovanje matrice",
+   "slug": "stepenovanje-matrice",
+   "summary": "Mnogo jednakih koraka se zapiše kao stepen jedne male matrice, a on se izračuna u O(log n) množenja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Doubling",
+    "Dynamic programming",
+    "Fast exponentiation",
+    "Fibonacci numbers",
+    "leading_zeros and ilog2",
+    "Matrix"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     70
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Matrix transpose",
+   "serbian": "Transponovanje matrice",
+   "slug": "transponovanje",
+   "summary": "Redovi postaju kolone. Zajedno sa obrtanjem redosleda daje svako okretanje tabele.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "In-place modification",
+    "Matrix",
+    "mem::swap",
+    "Spiral traversal",
+    "split_at_mut",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     48,
+     54,
+     59,
+     194
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "max_by_key",
+   "slug": "max-by-key",
+   "summary": "Nalazi element kod kog je izračunati ključ najveći, i vraća sam element, a ne ključ.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "Ordering",
+    "Prefix maxima",
+    "Reverse",
+    "rposition",
+    "sort_unstable_by_key"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     42,
+     162
+    ]
+   }
+  },
+  {
+   "title": "Memoization",
+   "serbian": "Memoizacija",
+   "slug": "memoizacija",
+   "summary": "Funkcija zapamti odgovor na svako pitanje, pa ga drugi put samo pročita.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Dynamic programming",
+    "Fibonacci numbers",
+    "HashMap",
+    "Interval DP",
+    "Matrix",
+    "Recursion"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     10,
+     52,
+     62,
+     63,
+     70,
+     87,
+     91,
+     97,
+     115,
+     120,
+     131,
+     139,
+     140,
+     198
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "mem::replace",
+   "slug": "mem-replace",
+   "summary": "Upisuje novu vrednost kroz referencu i vraća staru, pa na mestu nikad nema praznine.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Linked list",
+    "mem::swap",
+    "mem::take",
+    "&mut Option",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     86,
+     117,
+     148,
+     234
+    ]
+   }
+  },
+  {
+   "title": "mem::swap",
+   "slug": "mem-swap",
+   "summary": "Zameni sadržaj dve promenljive, bez kopiranja podataka na koje pokazuju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Matrix transpose",
+    "mem::replace",
+    "mem::take",
+    "Merging sorted arrays",
+    "&mut Option",
+    "split_at_mut",
+    "swap and reverse",
+    "take",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     4,
+     10,
+     21,
+     23,
+     38,
+     48,
+     92,
+     99,
+     102,
+     103,
+     107,
+     111,
+     117,
+     126,
+     127,
+     128,
+     161,
+     164,
+     189,
+     199,
+     200,
+     217,
+     221,
+     225,
+     226
+    ]
+   }
+  },
+  {
+   "title": "mem::take",
+   "slug": "mem-take",
+   "summary": "Uzima vrednost iz reference u vlasništvo, a na njenom mestu ostavlja praznu.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "clone",
+    "First row and column as markers",
+    "mem::replace",
+    "mem::swap",
+    "split_at_mut",
+    "String",
+    "take",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     73,
+     131,
+     174,
+     212,
+     225
+    ]
+   }
+  },
+  {
+   "title": "Merge sort",
+   "serbian": "Sortiranje spajanjem",
+   "slug": "sortiranje-spajanjem",
+   "summary": "Podeli podatke na delove od po jednog elementa, pa spajaj uređene delove u sve duže, dok ne ostane jedan.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary representation",
+    "Divide and conquer",
+    "Insertion sort",
+    "Linked list",
+    "Merging sorted arrays",
+    "Recursion",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     148
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Merging sorted arrays",
+   "serbian": "Spajanje sortiranih nizova",
+   "slug": "spajanje-sortiranih-nizova",
+   "summary": "Od dva uređena niza napravi jedan, tako što se uvek porede samo dva početka.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "BinaryHeap",
+    "Divide and conquer",
+    "Linked list",
+    "Sorting",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     21,
+     23,
+     88,
+     148,
+     218
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Minimum remaining values",
+   "serbian": "Najmanje mogućnosti prvo",
+   "slug": "najmanje-mogucnosti-prvo",
+   "summary": "U pretrazi uvek odluči prvo ono za šta je ostalo najmanje izbora; stablo mogućnosti tada ostaje usko, a greške se vide rano.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Algorithm X",
+    "Backtracking",
+    "Constraint propagation",
+    "Greedy",
+    "trailing_zeros and count_ones"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     37
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Monotonic queue",
+   "serbian": "Monotoni red",
+   "slug": "monotoni-red",
+   "summary": "Red u kom vrednosti stalno opadaju, pa je najveća uvek na čelu. Pre dodavanja novog skinu se sa kraja svi koji nisu veći od njega.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Lazy deletion",
+    "Monotonic stack",
+    "Prefix maxima",
+    "Prefix sums",
+    "push and pop",
+    "Sliding window",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     239
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Monotonic stack",
+   "serbian": "Monotoni stek",
+   "slug": "monotoni-stek",
+   "summary": "Stek u kom su vrednosti uvek poređane. Za svaki element u jednom prolazu nalazi prvi veći, ili prvi manji, sa strane.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "chain",
+    "Histogram",
+    "Nearest smaller element",
+    "Prefix maxima",
+    "push and pop",
+    "Stack",
+    "Two pointers",
+    "Vec",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     42,
+     84,
+     85,
+     188
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Morris traversal",
+   "serbian": "Morisov obilazak",
+   "slug": "morisov-obilazak",
+   "summary": "Obilazak stabla bez rekurzije i bez steka. Put nazad se privremeno upiše u prazne desne veze.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search tree",
+    "Binary tree",
+    "Drop",
+    "In-place modification",
+    "Rc and RefCell",
+    "Stack",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     94,
+     99,
+     104,
+     112,
+     129,
+     144,
+     145,
+     173
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "&mut Option",
+   "slug": "mut-option",
+   "summary": "Promenljiva referenca na mesto koje može biti prazno. Glavni alat za izmenu povezanih lista.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "as_mut and as_ref",
+    "Dummy head node",
+    "get_or_insert_with",
+    "mem::replace",
+    "Option<Box<T>>",
+    "Option::insert",
+    "take_if"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     19,
+     21,
+     23,
+     24,
+     25,
+     61,
+     82,
+     86,
+     92,
+     109,
+     124,
+     143,
+     147,
+     148,
+     203,
+     206
+    ]
+   }
+  },
+  {
+   "title": "Myers' bit-parallel algorithm",
+   "serbian": "Majersov postupak",
+   "slug": "majersov-postupak",
+   "summary": "Rastojanje izmene računa po 64 polja odjednom: kolona tabele se pamti kao bitovi koji kažu gde raste, a gde opada.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Block-wise addition",
+    "Dynamic programming",
+    "Edit distance",
+    "Shift-And",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     72
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Nearest smaller element",
+   "serbian": "Najbliži manji",
+   "slug": "najblizi-manji",
+   "summary": "Za svaki element se nađe prvi manji levo i prvi manji desno. Između njih je opseg u kom je baš taj element najmanji.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Divide and conquer",
+    "Dynamic programming",
+    "Histogram",
+    "Monotonic stack",
+    "Prefix maxima",
+    "rev",
+    "Stack"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     84,
+     85
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Newton's method",
+   "serbian": "Njutnova metoda",
+   "slug": "njutnova-metoda",
+   "summary": "Pretpostavka se popravlja pomoću nagiba funkcije, pa se broj tačnih cifara u svakom koraku približno udvostruči.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Digit by digit",
+    "f64",
+    "Interpolation search",
+    "leading_zeros and ilog2",
+    "Math"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     69
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Next pointers on a level",
+   "serbian": "Veza ka susedu na nivou",
+   "slug": "veza-ka-susedu",
+   "summary": "Svaki čvor stabla pamti desnog suseda na istom nivou, pa povezan nivo služi kao lista za rad na sledećem.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "Binary tree",
+    "Dummy head node",
+    "In-place modification",
+    "Level-order traversal",
+    "Linked list",
+    "Morris traversal",
+    "Rc and RefCell"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     116,
+     117
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Node skipping",
+   "serbian": "Preskakanje čvora",
+   "slug": "preskakanje-cvora",
+   "summary": "Čvor se iz povezane liste briše tako što se veza koja u njega ulazi preusmeri na ono iza njega. Kad ta veza nije dostupna, sledeći se useli na njegovo mesto, pa se preskoči sledeći.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Dummy head node",
+    "Linked list",
+    "LRU cache",
+    "&mut Option",
+    "Option<Box<T>>",
+    "Shifting values",
+    "take",
+    "Union-Find"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     237
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "N-Queens",
+   "serbian": "N dama",
+   "slug": "n-dama",
+   "summary": "Rasporedi n dama na tablu n × n da se nijedne dve ne gledaju. Poznat primer pretrage u kojoj pravila rano odbacuju loše puteve.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Algorithm X",
+    "Backtracking",
+    "Bitmask",
+    "Memoization",
+    "Minimum remaining values",
+    "Permutations",
+    "Pruning",
+    "Symmetry"
+   ],
+   "problems": {
+    "topics": [
+     51,
+     52
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "NULL in SQL",
+   "serbian": "NULL u SQL-u",
+   "slug": "null-u-sql",
+   "summary": "NULL znači „vrednost nije poznata“, pa poređenje sa njim nije ni tačno ni netačno, i red tada ćutke ispadne.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "GROUP BY and aggregates",
+    "Ranking",
+    "Subquery",
+    "Table join"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     175,
+     176,
+     177,
+     181,
+     183,
+     185
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Old-to-new map",
+   "serbian": "Mapa starih na nove",
+   "slug": "mapa-starih-na-nove",
+   "summary": "Pri kopiranju povezane strukture pamti se koji original je dobio koju kopiju, pa svaki čvor nastaje jednom i krug ne vrti kopiranje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Direct addressing",
+    "Graph",
+    "HashMap",
+    "Interleaved copies",
+    "Rc and RefCell",
+    "Weak"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     133,
+     138
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "? operator",
+   "serbian": "Operator ?",
+   "slug": "operator-upitnik",
+   "summary": "Izvadi vrednost iz Option ili Result, a ako je nema, odmah vrati None ili grešku iz funkcije.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_add_signed",
+    "checked_mul",
+    "if let",
+    "let else",
+    "parse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     20,
+     24,
+     44,
+     54,
+     59,
+     82,
+     83,
+     86,
+     95,
+     101,
+     105,
+     106,
+     108,
+     109,
+     110,
+     133,
+     142,
+     160,
+     173,
+     203,
+     208,
+     226,
+     230,
+     235,
+     236
+    ]
+   }
+  },
+  {
+   "title": "Option<Box<T>>",
+   "slug": "option-box",
+   "summary": "Veza ka nečemu što možda postoji i ima tačno jednog vlasnika. Osnova lista i stabala u Rustu.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "Linked list",
+    "&mut Option",
+    "Recursion",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     19,
+     21,
+     23,
+     24,
+     25,
+     61,
+     82,
+     83,
+     86,
+     92,
+     109,
+     143,
+     203,
+     206,
+     208,
+     230,
+     234,
+     237
+    ]
+   }
+  },
+  {
+   "title": "Option::insert",
+   "slug": "option-insert",
+   "summary": "Upiši vrednost u Option i odmah dobij promenljivu referencu na nju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "Dummy head node",
+    "get_or_insert_with",
+    "&mut Option"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     21,
+     23,
+     24,
+     25,
+     82,
+     86,
+     92,
+     143,
+     147,
+     148,
+     203,
+     206
+    ]
+   }
+  },
+  {
+   "title": "Option::replace",
+   "slug": "option-replace",
+   "summary": "Upiše novu vrednost u Option, a vrati onu koja je tu bila.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "is_some_and and is_none_or",
+    "mem::replace",
+    "Option::insert",
+    "take",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     98,
+     99,
+     114,
+     117
+    ]
+   }
+  },
+  {
+   "title": "or_default",
+   "slug": "or-default",
+   "summary": "Upiše podrazumevanu vrednost ako ključa nema, i u oba slučaja vrati referencu na vrednost.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Canonical form",
+    "Counting",
+    "entry",
+    "get_or_insert_with",
+    "HashMap",
+    "into_values"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     49,
+     127,
+     137,
+     169,
+     187,
+     208,
+     229
+    ]
+   }
+  },
+  {
+   "title": "Ordering",
+   "slug": "ordering",
+   "summary": "Rezultat poređenja dve vrednosti, sa tačno tri mogućnosti: manje, jednako, veće.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Binary search",
+    "Lexicographic order",
+    "match guards",
+    "Reverse",
+    "Sorting",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     15,
+     16,
+     18,
+     35,
+     135,
+     149,
+     154,
+     165,
+     167,
+     179,
+     215
+    ]
+   }
+  },
+  {
+   "title": "overflowing_add",
+   "slug": "overflowing-add",
+   "summary": "Sabira i usput kaže da li je zbir izašao iz opsega tipa. Tako se prenosi između mašinskih reči.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Block-wise addition",
+    "Carry propagation",
+    "checked_mul",
+    "i32::MIN and i32::MAX",
+    "i64::from",
+    "saturating_mul"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     67
+    ]
+   }
+  },
+  {
+   "title": "Palindrome",
+   "serbian": "Palindrom",
+   "slug": "palindrom",
+   "summary": "Niz koji se isto čita sleva nadesno i zdesna nalevo.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Interval DP",
+    "Manacher's algorithm",
+    "Math",
+    "Strings",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [
+     5,
+     9,
+     125,
+     131,
+     132,
+     214,
+     234
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Pareto front",
+   "slug": "pareto-front",
+   "summary": "Kad se poredi po dve mere, čuvaju se samo mogućnosti od kojih nijedna nije u svemu bolja od druge. Ostale smeju da se odbace.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backward DP",
+    "Dynamic programming",
+    "Greedy",
+    "Prefix maxima",
+    "Pruning",
+    "retain",
+    "Reverse",
+    "Sorting",
+    "State machine DP"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     174
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "parse",
+   "slug": "parse",
+   "summary": "Pretvara tekst u broj ili drugi tip, i vraća grešku ako tekst nije ispravan.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Digit by digit",
+    "f64",
+    "if let",
+    "String"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     7,
+     8,
+     65,
+     93,
+     150,
+     165
+    ]
+   }
+  },
+  {
+   "title": "partition",
+   "slug": "partition",
+   "summary": "Metoda iteratora koja elemente deli u dve zbirke prema uslovu i čuva njihov redosled.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "extend",
+    "partition_point",
+    "retain",
+    "Stable partition",
+    "Vec",
+    "Vec::drain"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     86
+    ]
+   }
+  },
+  {
+   "title": "partition_point",
+   "slug": "partition-point",
+   "summary": "Binarna pretraga koja vraća granicu, odnosno mesto od kog uslov prestaje da važi.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Binary search",
+    "binary_search",
+    "Branchless search",
+    "Intervals",
+    "is_some_and and is_none_or",
+    "Ordering",
+    "partition",
+    "Rotated array",
+    "Slice",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     16,
+     26,
+     33,
+     34,
+     57,
+     68,
+     74,
+     80,
+     88,
+     138,
+     147,
+     153,
+     154,
+     170,
+     209,
+     229,
+     240
+    ]
+   }
+  },
+  {
+   "title": "Pattern buckets",
+   "serbian": "Kante po obrascu",
+   "slug": "kante-po-obrascu",
+   "summary": "Svaki zapis ide u nekoliko kanti, po jednu za svaki obrazac sa džokerom. Zapisi iz iste kante su slični, bez poređenja svakog sa svakim.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bidirectional BFS",
+    "Breadth-first search",
+    "Canonical form",
+    "entry",
+    "Graph",
+    "Grouping consecutive runs",
+    "HashMap",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     127
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "peekable",
+   "slug": "peekable",
+   "summary": "Iterator kome može da se vidi sledeći element pre nego što se uzme.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "Grouping consecutive runs",
+    "Merging sorted arrays",
+    "parse",
+    "take_while",
+    "while let",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     57,
+     105,
+     106,
+     188,
+     218
+    ]
+   }
+  },
+  {
+   "title": "Permutations",
+   "serbian": "Permutacije",
+   "slug": "permutacije",
+   "summary": "Svi redosledi u kojima mogu da stoje isti brojevi: koliko ih ima i kako se prolazi kroz njih.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Backtracking",
+    "Brute force",
+    "Combinations",
+    "Cyclic sort",
+    "Factorial",
+    "Factorial number system",
+    "Heap's algorithm",
+    "Lexicographic order",
+    "Skipping duplicates",
+    "Sorting",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [
+     31,
+     46,
+     47,
+     51,
+     60
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Pigeonhole principle",
+   "serbian": "Golubiji princip",
+   "slug": "golubiji-princip",
+   "summary": "Ako n + 1 goluba uđe u n kućica, neka kućica ima bar dva. Isto tako, ako n brojeva ima zbir S, bar jedan je najmanje S / n. Iz toga se dobija granica koja kaže šta se ne mora ni gledati.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Cyclic sort",
+    "Direct addressing",
+    "Math",
+    "Slow and fast pointers",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     164,
+     229
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Pipeline",
+   "serbian": "Cevovod",
+   "slug": "cevovod",
+   "summary": "Izlaz jedne komande ide pravo na ulaz sledeće. Delovi rade istovremeno, a međurezultat se nigde ne čuva ceo.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "awk",
+    "Chunked reading",
+    "Grouping consecutive runs",
+    "Merge sort",
+    "Shell scripting",
+    "Sorting",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     192,
+     194,
+     195
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "position",
+   "slug": "position",
+   "summary": "Mesto prvog elementa koji ispunjava uslov. Za samo „da li postoji“ dovoljan je contains.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "binary_search",
+    "let else",
+    "rposition",
+    "Slice",
+    "str::find",
+    "windows"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     73,
+     80,
+     105,
+     106,
+     161,
+     162,
+     166,
+     186
+    ]
+   }
+  },
+  {
+   "title": "Prefix maxima",
+   "serbian": "Prefiksni maksimumi",
+   "slug": "prefiksni-maksimumi",
+   "summary": "Za svako mesto se unapred izračuna najveća vrednost od početka do njega, pa se kasnije samo pročita.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Brute force",
+    "Dynamic programming",
+    "Monotonic queue",
+    "Monotonic stack",
+    "Prefix sums",
+    "scan",
+    "Sliding window",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     42,
+     121,
+     123,
+     155,
+     239
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Prefix products",
+   "serbian": "Prefiksni proizvodi",
+   "slug": "prefiksni-proizvodi",
+   "summary": "Proizvod svega levo i svega desno od svakog mesta. Zajedno daju rezultat „svih osim ovog“ bez deljenja, i rade za svaku operaciju, i onu koja se ne poništava.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Forward and backward passes",
+    "Greatest common divisor",
+    "In-place modification",
+    "Prefix maxima",
+    "Prefix sums",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     238
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Prefix sums",
+   "serbian": "Prefiksni zbirovi",
+   "slug": "prefiksni-zbirovi",
+   "summary": "Zbirovi od početka niza do svakog mesta. Zbir bilo kog dela je tada razlika dva broja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Complement lookup",
+    "fold",
+    "HashMap",
+    "Kadane's algorithm",
+    "Prefix maxima",
+    "Prefix products",
+    "scan",
+    "Sliding window"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     53,
+     68,
+     134,
+     207,
+     209,
+     210
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Pruning",
+   "serbian": "Odsecanje",
+   "slug": "odsecanje",
+   "summary": "Pre ulaska u granu pretrage proveri da li ona uopšte može da uspe. Što je pitanje bolje, to je manje uzaludnog rada, ali i pitanje košta.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Brute force",
+    "Combinations",
+    "Depth-first search",
+    "Knapsack",
+    "N-Queens",
+    "Recursion",
+    "Sorting",
+    "Symmetry"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     39,
+     40,
+     51,
+     52,
+     77,
+     79,
+     87,
+     93,
+     111,
+     131,
+     140,
+     163,
+     212,
+     216
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "push and pop",
+   "slug": "push-i-pop",
+   "summary": "Dodavanje na kraj i skidanje sa kraja, oba u O(1), za Vec i za String.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Backtracking",
+    "extend",
+    "last_mut",
+    "Monotonic stack",
+    "String",
+    "Vec",
+    "VecDeque",
+    "Vec::insert",
+    "while let",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     17,
+     22,
+     25,
+     32,
+     39,
+     40,
+     42,
+     46,
+     47,
+     51,
+     52,
+     66,
+     68,
+     71,
+     77,
+     78,
+     84,
+     85,
+     86,
+     90,
+     92,
+     93,
+     94,
+     95,
+     100,
+     101,
+     103,
+     104,
+     105,
+     106,
+     110,
+     111,
+     112,
+     113,
+     120,
+     129,
+     140,
+     144,
+     145,
+     147,
+     150,
+     155,
+     173,
+     188,
+     199,
+     200,
+     204,
+     207,
+     210,
+     212,
+     216,
+     224,
+     226,
+     227,
+     230,
+     232
+    ]
+   }
+  },
+  {
+   "title": "Queue",
+   "serbian": "Red",
+   "slug": "red",
+   "summary": "Zbirka u kojoj prvi ušao prvi izlazi. Dodaje se na kraj, skida sa čela, pa je to suprotnost steku.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Breadth-first search",
+    "In-place modification",
+    "Level-order traversal",
+    "Stack",
+    "Stack using a queue",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [
+     210,
+     225,
+     232
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Quickselect",
+   "serbian": "Izbor k-tog elementa",
+   "slug": "izbor-k-tog-elementa",
+   "summary": "Nađi element koji bi posle sortiranja bio na mestu k, a da se ostalo ne sortira.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Binary search",
+    "Counting",
+    "Dutch national flag",
+    "Slice",
+    "Sorting",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     4,
+     60,
+     188,
+     215
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Radix sort",
+   "serbian": "Radiks sortiranje",
+   "slug": "radiks-sortiranje",
+   "summary": "Celi brojevi se uređuju bez ijednog poređenja: razvrstaju se po najnižoj cifri, pa po sledećoj, do najviše. Za brojeve fiksne širine to je O(n).",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Counting",
+    "Direct addressing",
+    "mem::swap",
+    "Sorting",
+    "Value buckets"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     128,
+     164,
+     217
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Ranking",
+   "serbian": "Rangiranje",
+   "slug": "rangiranje",
+   "summary": "Dodeljivanje mesta po vrednosti; ključno pitanje je šta dobijaju jednake vrednosti i prva posle njih.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Adjacent rows",
+    "Databases",
+    "NULL in SQL",
+    "Quickselect",
+    "Sorting",
+    "Subquery",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     176,
+     177,
+     178,
+     184,
+     185
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Rc and RefCell",
+   "slug": "rc-i-refcell",
+   "summary": "Rc daje više vlasnika istoj vrednosti, a RefCell dozvoljava izmenu kroz deljenu referencu.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "Binary tree",
+    "borrow and borrow_mut",
+    "clone",
+    "Lifetimes",
+    "Option<Box<T>>"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     94,
+     95,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     124,
+     129,
+     133,
+     138,
+     141,
+     142,
+     144,
+     145,
+     156,
+     160,
+     173,
+     199,
+     222,
+     226,
+     230,
+     235,
+     236
+    ]
+   }
+  },
+  {
+   "title": "Read and write pointers",
+   "slug": "citanje-i-pisanje",
+   "summary": "Dva indeksa kroz isti niz: jedan čita svaki element, a drugi upisuje samo ono što ostaje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "copy_within",
+    "dedup",
+    "In-place modification",
+    "retain",
+    "Two pointers",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     26,
+     27,
+     71,
+     80
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Recursion",
+   "serbian": "Rekurzija",
+   "slug": "rekurzija",
+   "summary": "Funkcija rešava zadatak tako što istu funkciju pozove za manji zadatak.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Depth-first search",
+    "Divide and conquer",
+    "Linked list",
+    "Math",
+    "Memoization",
+    "Option<Box<T>>",
+    "Stack"
+   ],
+   "problems": {
+    "topics": [
+     2,
+     10,
+     17,
+     19,
+     20,
+     21,
+     22,
+     24,
+     25,
+     29,
+     37,
+     38,
+     44,
+     50,
+     51,
+     52,
+     62,
+     63,
+     64,
+     70,
+     72,
+     77,
+     78,
+     79,
+     82,
+     83,
+     86,
+     87,
+     90,
+     91,
+     94,
+     95,
+     96,
+     98,
+     99,
+     100,
+     101,
+     104,
+     105,
+     106,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     116,
+     117,
+     118,
+     120,
+     124,
+     129,
+     139,
+     140,
+     144,
+     145,
+     156,
+     203,
+     206,
+     212,
+     216,
+     234
+    ],
+    "techniques": [
+     2,
+     10,
+     17,
+     19,
+     20,
+     21,
+     22,
+     24,
+     25,
+     29,
+     38,
+     39,
+     40,
+     44,
+     45,
+     46,
+     47,
+     53,
+     55,
+     62,
+     63,
+     64,
+     70,
+     72,
+     77,
+     78,
+     81,
+     82,
+     83,
+     84,
+     86,
+     87,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     120,
+     122,
+     124,
+     129,
+     132,
+     133,
+     138,
+     139,
+     144,
+     145,
+     148,
+     150,
+     153,
+     154,
+     156,
+     163,
+     173,
+     199,
+     203,
+     206,
+     207,
+     222,
+     224,
+     226,
+     227,
+     230,
+     234,
+     235,
+     236
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Recursive descent parsing",
+   "serbian": "Rastavljanje po gramatici",
+   "slug": "rastavljanje-po-gramatici",
+   "summary": "Pravila zapisa se pretvore u funkcije, po jedna za svaki deo, i svaka zove one od kojih se taj deo sastoji.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Finite automaton",
+    "parse",
+    "Recursion",
+    "split_once",
+    "Stack",
+    "Strings",
+    "strip_prefix"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     65,
+     150,
+     224
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Regular expressions",
+   "serbian": "Regularni izrazi",
+   "slug": "regularni-izrazi",
+   "summary": "Kratak zapis koji opisuje kako tekst izgleda; program po njemu traži, proverava ili izdvaja tekst.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "awk",
+    "Canonical form",
+    "Finite automaton",
+    "Pipeline",
+    "Shell scripting",
+    "Strings",
+    "Wildcard matching"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     193
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Relational table",
+   "serbian": "Relaciona tabela",
+   "slug": "relaciona-tabela",
+   "summary": "Skup redova istog oblika, bez redosleda; veza između dve tabele je jednaka vrednost, a ne pokazivač.",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Databases",
+    "Hash table",
+    "Self join",
+    "Subquery",
+    "Table join"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     175,
+     176,
+     177,
+     178,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     196,
+     197
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "repeat",
+   "slug": "repeat",
+   "summary": "Tekst ili niz ponovljen k puta, u jednom potezu. Za k = 0 je rezultat prazan, pa ivični slučajevi nestaju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "clone",
+    "format!",
+    "String",
+    "Vec",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     51,
+     68
+    ]
+   }
+  },
+  {
+   "title": "Repeated passes",
+   "serbian": "Ponavljanje prolaza",
+   "slug": "ponavljanje-prolaza",
+   "summary": "Prođi ceo spisak, uradi sve što trenutno može, pa kreni ispočetka, sve dok prolaz išta promeni.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Constraint propagation",
+    "Graph",
+    "Kahn's algorithm",
+    "Three-color DFS",
+    "Topological sort"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     210
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "retain",
+   "slug": "retain",
+   "summary": "Metoda koja u nizu ostavlja samo elemente koji ispunjavaju uslov, u jednom prolazu i bez novog niza.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "dedup",
+    "HashMap",
+    "HashSet",
+    "partition",
+    "Read and write pointers",
+    "swap_remove",
+    "Vec",
+    "Vec::drain",
+    "Vec::remove"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     27,
+     37,
+     56,
+     146,
+     174
+    ]
+   }
+  },
+  {
+   "title": "rev",
+   "slug": "rev",
+   "summary": "Obilazi elemente od poslednjeg ka prvom, bez pravljenja obrnute kopije.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "Digit by digit",
+    "enumerate",
+    "rposition",
+    "String",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     7,
+     13,
+     29,
+     31,
+     32,
+     39,
+     40,
+     42,
+     54,
+     55,
+     58,
+     59,
+     66,
+     67,
+     69,
+     70,
+     71,
+     83,
+     84,
+     85,
+     88,
+     89,
+     97,
+     101,
+     106,
+     107,
+     110,
+     115,
+     119,
+     120,
+     123,
+     124,
+     125,
+     135,
+     151,
+     152,
+     156,
+     161,
+     171,
+     174,
+     203,
+     206,
+     214,
+     238
+    ]
+   }
+  },
+  {
+   "title": "Reverse",
+   "slug": "reverse",
+   "summary": "Omotač koji obrće poređenje, pa sortiranje i hip rade od najvećeg ka najmanjem.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Ordering",
+    "Sorting",
+    "sort_unstable_by_key",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     11,
+     23,
+     64,
+     174,
+     179,
+     215
+    ]
+   }
+  },
+  {
+   "title": "Reverse Polish notation",
+   "serbian": "Obrnuta poljska notacija",
+   "slug": "obrnuta-poljska-notacija",
+   "summary": "Zapis izraza u kom operator stoji iza svojih operanada, pa nisu potrebne ni zagrade ni pravila prednosti.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Bottom-up tree recursion",
+    "match",
+    "parse",
+    "Recursion",
+    "Recursive descent parsing",
+    "Stack",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [
+     150
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Reversing a linked list",
+   "serbian": "Obrtanje povezane liste",
+   "slug": "obrtanje-povezane-liste",
+   "summary": "Skidaj čvor po čvor sa početka i stavljaj ga ispred već skinutih. Tako se sve strelice okrenu u jednom prolazu.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "In-place modification",
+    "Linked list",
+    "&mut Option",
+    "Slow and fast pointers",
+    "Stack",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     25,
+     61,
+     92,
+     143,
+     156,
+     206,
+     234
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Rolling array",
+   "serbian": "Jedan red tabele",
+   "slug": "jedan-red-tabele",
+   "summary": "Kad polje zavisi samo od prethodnog i sopstvenog reda, cela tabela se zameni jednim redom koji se prepisuje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Dynamic programming",
+    "Edit distance",
+    "Grid traversal",
+    "In-place modification",
+    "Knapsack",
+    "Matrix",
+    "Memoization"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     62,
+     63,
+     64,
+     72,
+     85,
+     96,
+     97,
+     115,
+     119,
+     120,
+     123,
+     161,
+     174,
+     200,
+     221
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Rolling hash",
+   "serbian": "Kotrljajući heš",
+   "slug": "kotrljajuci-hes",
+   "summary": "Heš prozora koji se pri pomeranju popravi u stalnom broju koraka, umesto da se računa iznova.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Digit by digit",
+    "Hash table",
+    "Knuth-Morris-Pratt",
+    "Sliding window",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     28,
+     30,
+     214
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Roman numerals",
+   "serbian": "Rimski brojevi",
+   "slug": "rimski-brojevi",
+   "summary": "Zapis sa sedam slova, u kom se vrednosti sabiraju, a četvorke i devetke pišu oduzimanjem.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Digit by digit",
+    "Greedy",
+    "Math",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [
+     12,
+     13
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Root-to-leaf path",
+   "serbian": "Put od korena do lista",
+   "slug": "put-od-korena-do-lista",
+   "summary": "Podatak se nosi niz stablo, a pitanje se postavlja tek na čvoru bez dece. Šta se nosi, kada se proverava i ko čisti za sobom.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Binary tree",
+    "Bottom-up tree recursion",
+    "Depth-first search",
+    "Level-order traversal",
+    "Pruning",
+    "push and pop",
+    "Recursion",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     111,
+     112,
+     113,
+     129,
+     235,
+     236
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Rotated array",
+   "serbian": "Rotiran niz",
+   "slug": "rotiran-niz",
+   "summary": "Uređen niz čiji je početak prebačen na kraj: dva rastuća dela i jedan prekid između njih.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Array",
+    "Binary search",
+    "binary_search",
+    "partition_point",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [
+     33,
+     81,
+     153,
+     154
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "rotate_left and rotate_right",
+   "slug": "rotate-left-i-rotate-right",
+   "summary": "Pomeraju ceo isečak ukrug: ono što ispadne na jednom kraju vraća se na drugi.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Cycle and stride",
+    "Cyclic sort",
+    "fill",
+    "In-place modification",
+    "Slice",
+    "swap and reverse",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     61,
+     186,
+     189,
+     190
+    ]
+   }
+  },
+  {
+   "title": "rposition",
+   "slug": "rposition",
+   "summary": "Traži od kraja, ali vraća mesto brojano od početka.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "partition_point",
+    "position",
+    "rev",
+    "Slice",
+    "windows"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     31,
+     44,
+     46,
+     47,
+     60,
+     66,
+     71,
+     77,
+     81,
+     146,
+     154,
+     227
+    ]
+   }
+  },
+  {
+   "title": "saturating_mul",
+   "slug": "saturating-mul",
+   "summary": "Množenje koje se, umesto da prekorači tip, zadrži na njegovoj najbližoj granici.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_mul",
+    "Digit by digit",
+    "Math",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     8
+    ]
+   }
+  },
+  {
+   "title": "scan",
+   "slug": "scan",
+   "summary": "Kao map, ali nosi stanje kroz prolaz. Daje sve međurezultate, a ne samo poslednji.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "fold",
+    "Prefix maxima",
+    "Prefix sums",
+    "rev",
+    "take_while",
+    "windows",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     42
+    ]
+   }
+  },
+  {
+   "title": "Self join",
+   "serbian": "Samospajanje",
+   "slug": "samospajanje",
+   "summary": "Ista tabela se u upitu navede dvaput, pod dva imena, da bi se dva njena reda našla jedan pored drugog.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Adjacent rows",
+    "Databases",
+    "GROUP BY and aggregates",
+    "Relational table",
+    "Subquery",
+    "Table join",
+    "Window function"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     180,
+     181,
+     182,
+     184,
+     185,
+     196,
+     197
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Shell scripting",
+   "serbian": "Shell skripte",
+   "slug": "shell-skripte",
+   "summary": "Shell pokreće male programe i spaja im ulaze i izlaze. Podatak je tekst, a jedinica obrade je red.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "awk",
+    "Chunked reading",
+    "Pipeline",
+    "Regular expressions",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [
+     192,
+     193,
+     194,
+     195
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Shift-And",
+   "slug": "shift-and",
+   "summary": "Traži reč u tekstu tako što svi započeti pokušaji napreduju odjednom, kao bitovi jednog broja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Finite automaton",
+    "Knuth-Morris-Pratt",
+    "Myers' bit-parallel algorithm",
+    "str::find",
+    "Wildcard matching"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     44,
+     97
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Shifting values",
+   "serbian": "Pomeranje vrednosti",
+   "slug": "pomeranje-vrednosti",
+   "summary": "Rupa se zatvara tako što se vrednosti iza nje pomere za jedno mesto, a mesta ostaju gde jesu. U nizu je to pravilo, a u povezanoj listi skoro uvek suvišan posao.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "copy_within",
+    "Hash table",
+    "Insertion sort",
+    "Linked list",
+    "Node skipping",
+    "retain",
+    "swap_remove",
+    "Vec::insert",
+    "Vec::remove"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     237
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Sieve",
+   "serbian": "Sito",
+   "slug": "sito",
+   "summary": "Umesto da se svaki broj ispituje, redom se precrtavaju umnošci prostih brojeva. Ono što ostane neprecrtano je prosto.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Direct addressing",
+    "fill",
+    "Greatest common divisor",
+    "Math",
+    "step_by",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     204
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Sign as a marker",
+   "serbian": "Oznaka u znaku broja",
+   "slug": "oznaka-u-znaku",
+   "summary": "Minus na mestu v − 1 znači „broj v je viđen“. Niz tako služi kao sopstvena tabela, bez dodatne memorije.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Cyclic sort",
+    "Direct addressing",
+    "First row and column as markers",
+    "Hash table",
+    "In-place modification",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     41
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Simulation",
+   "serbian": "Simulacija",
+   "slug": "simulacija",
+   "summary": "Uradi tačno ono što je u zadatku opisano, korak po korak, i prati stanje.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Cycle and stride",
+    "Finite automaton",
+    "Matrix",
+    "Spiral traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     6,
+     20,
+     38,
+     43,
+     54,
+     59,
+     65,
+     68,
+     134,
+     135,
+     157,
+     158,
+     168,
+     202
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Skipping duplicates",
+   "serbian": "Preskakanje duplikata",
+   "slug": "preskakanje-duplikata",
+   "summary": "Kad su jednake vrednosti u sortiranom nizu jedna do druge, ponovljeno rešenje se izbegava jednim poređenjem sa prethodnim brojem.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "chunk_by",
+    "Combinations",
+    "dedup",
+    "Doubling",
+    "HashSet",
+    "Sorting",
+    "Subsets",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     15,
+     18,
+     40,
+     47,
+     90
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Slice",
+   "serbian": "Isečak",
+   "slug": "isecak",
+   "summary": "Pogled na uzastopni deo niza, &[T]: samo početak i dužina, bez kopiranja elemenata.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "as_bytes",
+    "chunk_by",
+    "chunks",
+    "chunks_exact",
+    "copy_from_slice",
+    "extend",
+    "fill",
+    "get",
+    "Lifetimes",
+    "partition_point",
+    "rotate_left and rotate_right",
+    "Slice patterns",
+    "split",
+    "split_at",
+    "split_at_mut",
+    "swap and reverse",
+    "Vec",
+    "windows"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     4,
+     15,
+     16,
+     18,
+     20,
+     22,
+     27,
+     31,
+     33,
+     34,
+     39,
+     40,
+     42,
+     45,
+     47,
+     53,
+     54,
+     55,
+     59,
+     62,
+     63,
+     64,
+     68,
+     70,
+     75,
+     78,
+     81,
+     84,
+     87,
+     88,
+     90,
+     105,
+     106,
+     108,
+     109,
+     113,
+     120,
+     121,
+     122,
+     132,
+     139,
+     140,
+     152,
+     153,
+     154,
+     161,
+     163,
+     167,
+     186,
+     189,
+     198,
+     207,
+     209,
+     213,
+     214,
+     217,
+     227,
+     228
+    ]
+   }
+  },
+  {
+   "title": "Slice patterns",
+   "serbian": "Šabloni isečaka",
+   "slug": "sabloni-isecaka",
+   "summary": "Uzorci kao [prvi, ostatak @ ..], koji niz istovremeno provere i rastave na delove.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "if let",
+    "match guards",
+    "Recursion",
+    "Slice",
+    "split_first and split_last"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     10,
+     17,
+     44,
+     53,
+     72,
+     79,
+     91,
+     92,
+     121,
+     150,
+     198,
+     211,
+     212,
+     213,
+     218,
+     223
+    ]
+   }
+  },
+  {
+   "title": "Sliding window",
+   "serbian": "Klizni prozor",
+   "slug": "klizni-prozor",
+   "summary": "Dva indeksa drže početak i kraj neprekidnog dela niza i pomeraju se samo napred.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Counting",
+    "Direct addressing",
+    "HashSet",
+    "is_some_and and is_none_or",
+    "Monotonic queue",
+    "Rolling hash",
+    "Strings",
+    "Two pointers",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [
+     209,
+     219,
+     220,
+     239
+    ],
+    "techniques": [
+     3,
+     30,
+     76,
+     159,
+     187,
+     209,
+     219,
+     220,
+     239
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Slow and fast pointers",
+   "serbian": "Spori i brzi pokazivač",
+   "slug": "spori-i-brzi-pokazivac",
+   "summary": "Dva pokazivača idu istim putem, a razlika među njima govori ono što jedan ne može da sazna.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "Cycle and stride",
+    "Linked list",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     19,
+     109,
+     141,
+     142,
+     160,
+     166,
+     202
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "sort_by",
+   "slug": "sort-by",
+   "summary": "Sortira niz na mestu po poretku koji zada funkcija za dva elementa, kad redosled ne može ili ne treba da se svede na ključ.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Lexicographic order",
+    "max_by_key",
+    "Ordering",
+    "Reverse",
+    "Sorting",
+    "Sorting by concatenation",
+    "sort_unstable_by_key"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     179
+    ]
+   }
+  },
+  {
+   "title": "Sorting",
+   "serbian": "Sortiranje",
+   "slug": "sortiranje",
+   "summary": "Uredi podatke, da bi jedno poređenje moglo da odbaci mnogo mogućnosti odjednom.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Binary search",
+    "binary_search",
+    "Canonical form",
+    "Divide and conquer",
+    "Dutch national flag",
+    "Insertion sort",
+    "Intervals",
+    "Merge sort",
+    "Merging sorted arrays",
+    "Ordering",
+    "partition_point",
+    "Quickselect",
+    "Radix sort",
+    "Skipping duplicates",
+    "sort_unstable_by_key",
+    "Stable partition",
+    "Sweep line",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [
+     147,
+     148,
+     164,
+     169,
+     179,
+     215,
+     217
+    ],
+    "techniques": [
+     1,
+     4,
+     11,
+     15,
+     16,
+     18,
+     21,
+     23,
+     31,
+     40,
+     41,
+     46,
+     47,
+     49,
+     56,
+     57,
+     75,
+     88,
+     90,
+     99,
+     102,
+     128,
+     135,
+     136,
+     137,
+     138,
+     147,
+     148,
+     149,
+     164,
+     169,
+     176,
+     177,
+     184,
+     185,
+     187,
+     192,
+     194,
+     215,
+     217,
+     219,
+     229
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Sorting by concatenation",
+   "serbian": "Sortiranje po spoju",
+   "slug": "sortiranje-po-spoju",
+   "summary": "Delovi se ređaju po tome da li je spoj „ab“ veći od spoja „ba“. Isti poredak daje i ključ po elementu: cifre ponovljene bez kraja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Greedy",
+    "Lexicographic order",
+    "Reverse",
+    "sort_by",
+    "Sorting",
+    "sort_unstable_by_key"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     179
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "sort_unstable_by_key",
+   "slug": "sort-unstable-by-key",
+   "summary": "Sortira niz u mestu po vrednosti koju izračuna zadata funkcija, bez čuvanja redosleda jednakih.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "enumerate",
+    "max_by_key",
+    "Ordering",
+    "Reverse",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     11,
+     56,
+     135
+    ]
+   }
+  },
+  {
+   "title": "Spiral traversal",
+   "serbian": "Obilazak po spirali",
+   "slug": "obilazak-po-spirali",
+   "summary": "Prođi kroz tabelu prsten po prsten, od spoljne ivice ka sredini, bez oznaka o tome gde si bio.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "checked_add_signed",
+    "extend",
+    "In-place modification",
+    "Matrix",
+    "Matrix transpose",
+    "Simulation",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     54,
+     59
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "splice",
+   "slug": "splice",
+   "summary": "Zamenjuje deo niza drugim elementima, čak i kad ih nije isti broj. Ostatak se pomeri samo jednom.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "In-place modification",
+    "Intervals",
+    "partition_point",
+    "retain",
+    "swap_remove",
+    "Vec",
+    "Vec::drain",
+    "Vec::insert"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     57
+    ]
+   }
+  },
+  {
+   "title": "split",
+   "slug": "split",
+   "summary": "Deli isečak ili tekst na delove na mestu razdvajača, bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunk_by",
+    "chunks",
+    "join and concat",
+    "Slice",
+    "split_at",
+    "split_once",
+    "split_whitespace",
+    "str::find",
+    "String",
+    "Strings",
+    "strip_prefix"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     44,
+     71,
+     165,
+     186
+    ]
+   }
+  },
+  {
+   "title": "split_at",
+   "slug": "split-at",
+   "summary": "Deli tekst ili isečak na dva susedna dela na zadatom mestu, bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Lifetimes",
+    "Recursive descent parsing",
+    "Slice",
+    "split",
+    "split_at_mut",
+    "split_first and split_last",
+    "split_once",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     93,
+     105,
+     106,
+     108,
+     109,
+     121,
+     123,
+     125,
+     153,
+     154,
+     198,
+     214,
+     215,
+     218,
+     239
+    ]
+   }
+  },
+  {
+   "title": "split_at_mut",
+   "slug": "split-at-mut",
+   "summary": "Deli isečak na dva dela koji se ne preklapaju, pa oba mogu da se menjaju istovremeno.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chunks",
+    "Matrix",
+    "Matrix transpose",
+    "mem::swap",
+    "mem::take",
+    "Slice",
+    "split_at",
+    "split_first and split_last",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     48,
+     75,
+     87,
+     120,
+     189,
+     216
+    ]
+   }
+  },
+  {
+   "title": "split_first and split_last",
+   "slug": "split-first",
+   "summary": "Rastavljaju isečak na jedan krajnji element i sve ostale, a za prazan vraćaju None.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "last_mut",
+    "let else",
+    "Recursion",
+    "Slice",
+    "Slice patterns",
+    "split_at",
+    "split_at_mut"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     73,
+     97,
+     105,
+     106,
+     107,
+     108,
+     109,
+     115,
+     120,
+     122,
+     213
+    ]
+   }
+  },
+  {
+   "title": "split_once",
+   "slug": "split-once",
+   "summary": "Deli tekst na prvom razdvajaču na dva dela, ili kaže da razdvajača nema.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "let else",
+    "Recursive descent parsing",
+    "split",
+    "split_at",
+    "str::find",
+    "String",
+    "strip_prefix"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     65
+    ]
+   }
+  },
+  {
+   "title": "split_whitespace",
+   "slug": "split-whitespace",
+   "summary": "Deli tekst na reči. Više razmaka zaredom računa kao jedan, a one na krajevima preskače.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Grouping consecutive runs",
+    "parse",
+    "split",
+    "str::find",
+    "String",
+    "Strings",
+    "trim"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     58,
+     151
+    ]
+   }
+  },
+  {
+   "title": "Stable partition",
+   "serbian": "Stabilna podela",
+   "slug": "stabilna-podela",
+   "summary": "Podela elemenata na dve grupe prema uslovu, tako da unutar svake ostane polazni redosled.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Appending to a list tail",
+    "Dutch national flag",
+    "In-place modification",
+    "partition",
+    "Read and write pointers",
+    "retain",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     86
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Stack",
+   "serbian": "Stek",
+   "slug": "stek",
+   "summary": "Zbirka iz koje uvek prvo izlazi ono što je poslednje ušlo. Pamti šta je započeto, a nije završeno.",
+   "groups": [
+    "topics",
+    "structures"
+   ],
+   "related": [
+    "Depth-first search",
+    "Histogram",
+    "In-place modification",
+    "Monotonic stack",
+    "Nearest smaller element",
+    "Recursion",
+    "Reversing a linked list",
+    "Strings",
+    "Vec",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [
+     155,
+     173,
+     224,
+     225,
+     227,
+     232
+    ],
+    "techniques": [],
+    "structures": [
+     20,
+     25,
+     29,
+     32,
+     42,
+     71,
+     84,
+     85,
+     92,
+     94,
+     100,
+     101,
+     103,
+     104,
+     105,
+     106,
+     112,
+     113,
+     114,
+     129,
+     130,
+     144,
+     145,
+     150,
+     155,
+     173,
+     188,
+     200,
+     207,
+     210,
+     224,
+     225,
+     226,
+     227,
+     232,
+     236
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Stack using a queue",
+   "serbian": "Stek preko reda",
+   "slug": "stek-preko-reda",
+   "summary": "Red daje ono što je stiglo prvo, a stek poslednje. Ako se posle svakog upisa red okrene, vrh steka stalno stoji na čelu.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "mem::swap",
+    "mem::take",
+    "Queue",
+    "Stack",
+    "Two stacks",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     225
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Staircase search",
+   "serbian": "Stepeničasta pretraga",
+   "slug": "stepenicasta-pretraga",
+   "summary": "U tabeli čiji redovi i kolone rastu, kreni iz gornjeg desnog ugla. Svako poređenje odbaci ceo red ili celu kolonu.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Grid traversal",
+    "Matrix",
+    "partition_point",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     74,
+     240
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "State machine DP",
+   "serbian": "DP sa stanjima",
+   "slug": "dp-sa-stanjima",
+   "summary": "Dinamičko programiranje u kom se za svaki korak pamti po jedan najbolji rezultat za svako od nekoliko stanja, na primer „drži akciju“ i „ne drži“.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Dynamic programming",
+    "Finite automaton",
+    "Greedy",
+    "Kadane's algorithm",
+    "Memoization",
+    "Rolling array"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     122,
+     123,
+     152,
+     188,
+     213
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "step_by",
+   "slug": "step-by",
+   "summary": "Prolazak koji uzima svaki n-ti element, počev od prvog.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Array",
+    "chunks",
+    "chunks_exact",
+    "Cycle and stride",
+    "Divide and conquer",
+    "enumerate"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     6,
+     23,
+     30,
+     79,
+     172,
+     204,
+     239
+    ]
+   }
+  },
+  {
+   "title": "str::find",
+   "slug": "str-find",
+   "summary": "Vraća mesto prvog pojavljivanja reči, znaka ili znaka koji ispunjava uslov, ili None.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Knuth-Morris-Pratt",
+    "Shift-And",
+    "split",
+    "String",
+    "Strings",
+    "strip_prefix",
+    "trim",
+    "windows"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     28,
+     58,
+     224
+    ]
+   }
+  },
+  {
+   "title": "String",
+   "slug": "string",
+   "summary": "Tekst koji poseduje svoju memoriju i može da raste, za razliku od pogleda &str.",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "as_bytes",
+    "char::from",
+    "format!",
+    "join and concat",
+    "Knuth-Morris-Pratt",
+    "parse",
+    "push and pop",
+    "repeat",
+    "split",
+    "str::find",
+    "String::from_utf8",
+    "Strings",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     12,
+     13,
+     14,
+     17,
+     20,
+     22,
+     28,
+     30,
+     32,
+     38,
+     43,
+     49,
+     51,
+     58,
+     60,
+     65,
+     67,
+     68,
+     71,
+     72,
+     76,
+     87,
+     91,
+     93,
+     97,
+     100,
+     115,
+     125,
+     131,
+     132,
+     139,
+     140,
+     151,
+     161,
+     165,
+     166,
+     168,
+     171,
+     179,
+     187,
+     193,
+     195,
+     205,
+     208,
+     211,
+     212,
+     214,
+     224,
+     227
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "String::from_utf8",
+   "slug": "from-utf8",
+   "summary": "Pravi tekst od niza bajtova, bez kopiranja, uz proveru da su bajtovi ispravan UTF-8.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "char::from",
+    "parse",
+    "String",
+    "Strings",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     67,
+     71,
+     151,
+     168,
+     214
+    ]
+   }
+  },
+  {
+   "title": "Strings",
+   "serbian": "Tekst",
+   "slug": "tekst",
+   "summary": "Zadaci nad nizom znakova: traženje, poređenje, preuređivanje i čitanje.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Array",
+    "as_bytes",
+    "Edit distance",
+    "Knuth-Morris-Pratt",
+    "Palindrome",
+    "str::find",
+    "String",
+    "Subarray",
+    "Text wrapping",
+    "Trie",
+    "Wildcard matching"
+   ],
+   "problems": {
+    "topics": [
+     3,
+     5,
+     6,
+     8,
+     10,
+     12,
+     13,
+     14,
+     17,
+     20,
+     22,
+     28,
+     30,
+     32,
+     38,
+     43,
+     44,
+     49,
+     58,
+     65,
+     67,
+     68,
+     71,
+     72,
+     76,
+     79,
+     87,
+     91,
+     93,
+     97,
+     115,
+     125,
+     126,
+     127,
+     131,
+     132,
+     139,
+     140,
+     151,
+     159,
+     161,
+     165,
+     166,
+     168,
+     171,
+     179,
+     186,
+     187,
+     192,
+     193,
+     194,
+     195,
+     205,
+     208,
+     211,
+     212,
+     214,
+     224,
+     227
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "strip_prefix",
+   "slug": "strip-prefix",
+   "summary": "Proverava da li tekst počinje zadatim delom i, ako počinje, vraća ostatak bez njega.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "if let",
+    "parse",
+    "split_once",
+    "String",
+    "trim",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     13,
+     65,
+     139
+    ]
+   }
+  },
+  {
+   "title": "Structural sharing",
+   "serbian": "Zajednički delovi",
+   "slug": "zajednicki-delovi",
+   "summary": "Nova struktura se ne pravi od kopija, nego pokazuje na već postojeće delove. Štedi vreme i memoriju, ali samo dok se ništa ne menja.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "clone",
+    "Interval DP",
+    "Linked list",
+    "Memoization",
+    "Rc and RefCell"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     95
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Subarray",
+   "serbian": "Podniz",
+   "slug": "podniz",
+   "summary": "Ono što ostane kad se iz niza ili teksta obrišu neki članovi, a ostali zadrže redosled. Ne mora da bude neprekidan.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Binomial coefficients",
+    "Dynamic programming",
+    "Edit distance",
+    "Interleaving",
+    "Rolling array",
+    "Sliding window",
+    "Strings",
+    "Subsets",
+    "Two pointers",
+    "wrapping_add"
+   ],
+   "problems": {
+    "topics": [
+     115,
+     187,
+     209
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Subquery",
+   "serbian": "Podupit",
+   "slug": "podupit",
+   "summary": "SELECT u zagradi unutar drugog upita; daje jednu vrednost, spisak ili tabelu, a korelisan se računa za svaki red.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "GROUP BY and aggregates",
+    "NULL in SQL",
+    "Ranking",
+    "Relational table",
+    "Table join"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     175,
+     176,
+     177,
+     178,
+     181,
+     183,
+     184,
+     185,
+     196
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Subsets",
+   "serbian": "Podskupovi",
+   "slug": "podskupovi",
+   "summary": "Svi izbori iz skupa od n elemenata, bez obzira na veličinu. Ima ih 2ⁿ, jer se za svaki element odlučuje posebno.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Backtracking",
+    "Binomial coefficients",
+    "Bitmask",
+    "Combinations",
+    "Doubling",
+    "Gosper's hack",
+    "Gray code",
+    "Knapsack",
+    "Skipping duplicates"
+   ],
+   "problems": {
+    "topics": [
+     78,
+     90
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "sum and product",
+   "slug": "sum-i-product",
+   "summary": "Metode iteratora koje saberu ili pomnože sve elemente i vrate jedan broj.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_mul",
+    "Factorial",
+    "flat_map",
+    "fold",
+    "i64::from",
+    "Math",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     46,
+     60,
+     96,
+     122,
+     135,
+     191,
+     209,
+     216
+    ]
+   }
+  },
+  {
+   "title": "swap and reverse",
+   "slug": "swap-i-reverse",
+   "summary": "Metode isečka koje premeštaju elemente u mestu: zamena dva mesta i obrtanje celog dela.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Heap's algorithm",
+    "In-place modification",
+    "Matrix transpose",
+    "mem::swap",
+    "rev",
+    "Slice",
+    "split_at_mut",
+    "swap_remove"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     31,
+     46,
+     47,
+     48,
+     60,
+     66,
+     67,
+     75,
+     103,
+     107,
+     113,
+     145,
+     151,
+     168,
+     186,
+     189,
+     199,
+     210,
+     215
+    ]
+   }
+  },
+  {
+   "title": "Swapping bit groups",
+   "serbian": "Zamena grupa bitova",
+   "slug": "zamena-grupa-bitova",
+   "summary": "Susedne grupe bitova zamene mesta jednom operacijom nad celim brojem; pet takvih zamena obrne 32 bita.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary representation",
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Divide and conquer",
+    "from_be_bytes and to_be_bytes",
+    "rotate_left and rotate_right",
+    "swap and reverse"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     190
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "swap_remove",
+   "slug": "swap-remove",
+   "summary": "Uklanja element na datom mestu u O(1), tako što na njegovo mesto stavi poslednji.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "In-place modification",
+    "push and pop",
+    "Read and write pointers",
+    "retain",
+    "Vec",
+    "Vec::insert",
+    "Vec::remove"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     27,
+     119,
+     127,
+     236
+    ]
+   }
+  },
+  {
+   "title": "Sweep line",
+   "serbian": "Pokretna linija",
+   "slug": "pokretna-linija",
+   "summary": "Zamišljena linija klizi preko ose i staje samo tamo gde se nešto menja. U svakom trenutku se zna šta je presečeno.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "BinaryHeap",
+    "Coordinate compression",
+    "Counting",
+    "flat_map",
+    "Intervals",
+    "Ordering",
+    "Prefix maxima",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     56,
+     218
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Symmetry",
+   "serbian": "Simetrija",
+   "slug": "simetrija",
+   "summary": "Kad su dva slučaja isti do na okretanje ili zamenu, dovoljno je rešiti jedan, a drugi prepisati ili prebrojati.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Brute force",
+    "Canonical form",
+    "Combinations",
+    "N-Queens",
+    "Palindrome",
+    "Pruning",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     51,
+     52,
+     89,
+     106,
+     119
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Table join",
+   "serbian": "Spajanje tabela",
+   "slug": "spajanje-tabela",
+   "summary": "JOIN pravi parove redova iz dve tabele po uslovu, a LEFT JOIN uz to čuva i leve redove koji par nisu našli.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Databases",
+    "Hash table",
+    "NULL in SQL",
+    "Relational table",
+    "Self join",
+    "Subquery"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     175,
+     178,
+     181,
+     183,
+     184,
+     185
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "take",
+   "slug": "take",
+   "summary": "Uzmi vrednost iz promenljive, a na njenom mestu ostavi None.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "if let",
+    "Linked list",
+    "mem::replace",
+    "mem::swap",
+    "mem::take",
+    "Option<Box<T>>",
+    "take_if",
+    "take_while",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     19,
+     21,
+     23,
+     24,
+     25,
+     61,
+     82,
+     83,
+     86,
+     92,
+     95,
+     108,
+     109,
+     114,
+     138,
+     143,
+     147,
+     148,
+     156,
+     203,
+     206,
+     214,
+     237
+    ]
+   }
+  },
+  {
+   "title": "take_if",
+   "slug": "take-if",
+   "summary": "Uzmi vrednost iz Option samo ako ispunjava uslov, a inače je ostavi gde jeste.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_mut and as_ref",
+    "is_some_and and is_none_or",
+    "&mut Option",
+    "Option<Box<T>>",
+    "take",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     82,
+     83,
+     203
+    ]
+   }
+  },
+  {
+   "title": "take_while",
+   "slug": "take-while",
+   "summary": "Uzima elemente sa početka dok uslov važi i staje na prvom za koji ne važi.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "any and all",
+    "Binary search",
+    "peekable",
+    "scan",
+    "take",
+    "while let",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     14,
+     44,
+     58,
+     85,
+     161,
+     172,
+     204,
+     235
+    ]
+   }
+  },
+  {
+   "title": "Text wrapping",
+   "serbian": "Prelamanje teksta",
+   "slug": "prelamanje-teksta",
+   "summary": "Kako se reči raspoređuju u redove ograničene širine, i šta se radi sa razmacima koji preostanu.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Dynamic programming",
+    "Greedy",
+    "join and concat",
+    "Prefix sums",
+    "split_whitespace",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [
+     68
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Three-color DFS",
+   "serbian": "DFS sa tri boje",
+   "slug": "dfs-sa-tri-boje",
+   "summary": "Obilazak u dubinu u kom je svaki čvor nov, na putu ili gotov. Strelica ka čvoru koji je još na putu zatvara krug.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Depth-first search",
+    "Graph",
+    "Kahn's algorithm",
+    "Recursion",
+    "Slow and fast pointers",
+    "Stack",
+    "Topological sort"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     207,
+     210
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "to_ascii_lowercase and eq_ignore_ascii_case",
+   "slug": "to-ascii-lowercase-i-eq-ignore-ascii-case",
+   "summary": "Pretvaranje engleskih slova u mala ili velika, i poređenje koje zanemaruje veličinu slova.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "is_ascii_alphanumeric",
+    "String",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     125
+    ]
+   }
+  },
+  {
+   "title": "Topological sort",
+   "serbian": "Topološko sortiranje",
+   "slug": "topolosko-sortiranje",
+   "summary": "Redosled stavki u kom svaka dolazi posle svih od kojih zavisi. Postoji tačno onda kad zavisnosti nemaju krug.",
+   "groups": [
+    "topics"
+   ],
+   "related": [
+    "Depth-first search",
+    "Graph",
+    "Kahn's algorithm",
+    "Queue",
+    "Repeated passes",
+    "Three-color DFS"
+   ],
+   "problems": {
+    "topics": [
+     207,
+     210
+    ],
+    "techniques": [],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "trailing_zeros and count_ones",
+   "slug": "trailing-zeros-i-count-ones",
+   "summary": "Broj nula na desnom kraju binarnog zapisa i broj jedinica u njemu; u maski su to najmanji element i veličina skupa.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Gosper's hack",
+    "Gray code",
+    "leading_zeros and ilog2",
+    "Minimum remaining values"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     37,
+     51,
+     77,
+     78,
+     79,
+     89,
+     90,
+     149,
+     166,
+     191,
+     216
+    ]
+   }
+  },
+  {
+   "title": "Tree from traversals",
+   "serbian": "Stablo iz obilazaka",
+   "slug": "stablo-iz-obilazaka",
+   "summary": "Od dva zapisa istog stabla, od kojih je jedan inorder, stablo se vraća jednoznačno. Jedan zapis daje korene, a inorder granice.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search tree",
+    "Binary tree",
+    "Canonical form",
+    "Divide and conquer",
+    "Hash table",
+    "Recursion",
+    "Stack",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     105,
+     106
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Tree rotation",
+   "serbian": "Rotacija stabla",
+   "slug": "rotacija-stabla",
+   "summary": "Izmena tri veze kojom dete i roditelj zamene mesta. Visina se promeni, a redosled vrednosti ostaje isti.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Balanced tree",
+    "Binary search tree",
+    "Binary tree",
+    "Rc and RefCell",
+    "take"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     108,
+     109
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Tree successor",
+   "serbian": "Sledbenik u stablu",
+   "slug": "sledbenik-u-stablu",
+   "summary": "Najmanja vrednost veća od zadate. U stablu pretrage se nalazi jednim silaskom od korena, bez steka i bez obilaska.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search",
+    "Binary search tree",
+    "BTreeSet",
+    "impl Iterator",
+    "Morris traversal",
+    "partition_point",
+    "Stack",
+    "Tree traversal"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     173
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Tree traversal",
+   "serbian": "Obilazak stabla",
+   "slug": "obilazak-stabla",
+   "summary": "Poseti svaki čvor tačno jednom. Redosled (pre, između, posle dece, ili po nivoima) bira se prema pitanju.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Binary search tree",
+    "Binary tree",
+    "Bottom-up tree recursion",
+    "Breadth-first search",
+    "Depth-first search",
+    "Level-order traversal",
+    "Morris traversal",
+    "Recursion",
+    "Stack",
+    "Tree from traversals",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     94,
+     98,
+     99,
+     100,
+     102,
+     103,
+     105,
+     106,
+     107,
+     108,
+     109,
+     114,
+     144,
+     145,
+     173,
+     230,
+     236
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Trie",
+   "slug": "trie",
+   "summary": "Stablo u kom je svaki korak jedno slovo, pa reči sa istim početkom dele isti deo puta.",
+   "groups": [
+    "topics",
+    "techniques",
+    "structures"
+   ],
+   "related": [
+    "BTreeSet",
+    "Direct addressing",
+    "Hash table",
+    "String",
+    "Strings",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [
+     208,
+     211,
+     212
+    ],
+    "techniques": [
+     208,
+     211,
+     212
+    ],
+    "structures": [
+     14,
+     139,
+     208,
+     211,
+     212
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "trim",
+   "slug": "trim",
+   "summary": "Skida praznine ili zadate znakove sa krajeva teksta, bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "parse",
+    "Slice",
+    "split_whitespace",
+    "str::find",
+    "String",
+    "Strings",
+    "strip_prefix"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     58,
+     165
+    ]
+   }
+  },
+  {
+   "title": "try_from",
+   "slug": "try-from",
+   "summary": "Pretvara broj u drugi tip samo ako staje, a inače vraća grešku umesto pogrešnog broja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "checked_mul",
+    "i32::MIN and i32::MAX",
+    "i64::from",
+    "let else",
+    "parse",
+    "unsigned_abs"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     41,
+     157,
+     158,
+     170
+    ]
+   }
+  },
+  {
+   "title": "Two pointers",
+   "serbian": "Dva pokazivača",
+   "slug": "dva-pokazivaca",
+   "summary": "Dva indeksa se kreću kroz niz po pravilu koje svaki put bezbedno odbaci deo mogućnosti.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Brute force",
+    "Dutch national flag",
+    "Greedy",
+    "Merging sorted arrays",
+    "Prefix maxima",
+    "Read and write pointers",
+    "Skipping duplicates",
+    "Sliding window",
+    "Slow and fast pointers",
+    "Sorting",
+    "Staircase search",
+    "Subarray"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     1,
+     4,
+     9,
+     11,
+     15,
+     16,
+     18,
+     26,
+     27,
+     38,
+     42,
+     44,
+     75,
+     76,
+     80,
+     88,
+     92,
+     125,
+     134,
+     143,
+     151,
+     160,
+     165,
+     167,
+     170,
+     228,
+     234
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Two stacks",
+   "serbian": "Dva steka",
+   "slug": "dva-steka",
+   "summary": "Red od dva steka: jedan samo prima, drugi samo daje, a presipa se tek kad drugi ostane prazan. Isti raspored daje i red koji stalno zna svoj maksimum ili NZD.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Greatest common divisor",
+    "mem::take",
+    "Monotonic queue",
+    "Queue",
+    "Sliding window",
+    "Stack",
+    "Stack using a queue",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     232
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Union-Find",
+   "serbian": "Disjunktni skupovi",
+   "slug": "disjunktni-skupovi",
+   "summary": "Elementi su podeljeni u grupe koje se samo spajaju. Dve operacije, „spoji dve grupe“ i „u kojoj je grupi“, rade za skoro stalno vreme.",
+   "groups": [
+    "techniques",
+    "structures"
+   ],
+   "related": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Flood fill",
+    "HashMap",
+    "Matrix",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     128,
+     130,
+     200
+    ],
+    "structures": [
+     128,
+     130,
+     200
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "unsigned_abs",
+   "slug": "unsigned-abs",
+   "summary": "Apsolutna vrednost celog broja kao tip bez znaka, ispravna i za najmanji mogući broj.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "abs_diff",
+    "Bit manipulation",
+    "checked_add_signed",
+    "checked_mul",
+    "Fast exponentiation",
+    "i32::MIN and i32::MAX",
+    "i64::from",
+    "Math",
+    "Sign as a marker",
+    "try_from"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     29,
+     41,
+     50,
+     149,
+     166
+    ]
+   }
+  },
+  {
+   "title": "Value buckets",
+   "serbian": "Kante po vrednosti",
+   "slug": "kante-po-vrednosti",
+   "summary": "Opseg vrednosti se podeli na jednake delove, a svaki broj ide u kantu u koju pada. Bez ijednog poređenja se zna koji su brojevi blizu, a od kante se često pamti samo najmanji i najveći.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Array",
+    "Counting",
+    "Direct addressing",
+    "div_euclid",
+    "Pattern buckets",
+    "Pigeonhole principle",
+    "Radix sort",
+    "Sorting"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     164,
+     220
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Vec",
+   "slug": "vec",
+   "summary": "Niz koji može da raste. Podrazumevani izbor kad god treba čuvati više vrednosti.",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Array",
+    "BinaryHeap",
+    "dedup",
+    "enumerate",
+    "last_mut",
+    "push and pop",
+    "retain",
+    "splice",
+    "Stack",
+    "swap_remove",
+    "VecDeque",
+    "Vec::insert",
+    "Vec::remove",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     1,
+     2,
+     4,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     66,
+     67,
+     68,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     95,
+     96,
+     97,
+     100,
+     101,
+     102,
+     103,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     129,
+     131,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     172,
+     173,
+     174,
+     179,
+     186,
+     187,
+     188,
+     189,
+     198,
+     199,
+     200,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     224,
+     227,
+     228,
+     229,
+     230,
+     232,
+     234,
+     235,
+     236,
+     238,
+     239,
+     240
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "VecDeque",
+   "slug": "vecdeque",
+   "summary": "Niz kome se brzo dodaje i oduzima sa oba kraja. Uobičajen izbor za red: prvi ušao, prvi izlazi.",
+   "groups": [
+    "structures"
+   ],
+   "related": [
+    "Breadth-first search",
+    "push and pop",
+    "Sliding window",
+    "Stack",
+    "Vec",
+    "while let"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [
+     45,
+     102,
+     103,
+     104,
+     107,
+     108,
+     116,
+     127,
+     130,
+     132,
+     133,
+     143,
+     146,
+     158,
+     225,
+     239
+    ],
+    "rust": []
+   }
+  },
+  {
+   "title": "Vec::drain",
+   "slug": "drain",
+   "summary": "Vadi ceo raspon elemenata iz vektora i daje ih redom, a ostatak se pomeri i zatvori prazninu.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "extend",
+    "retain",
+    "Slice",
+    "splice",
+    "Vec",
+    "Vec::remove"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     71,
+     102,
+     103,
+     107,
+     111,
+     117,
+     150,
+     199
+    ]
+   }
+  },
+  {
+   "title": "Vec::insert",
+   "slug": "vec-insert",
+   "summary": "Ubacuje element na zadato mesto u Vec i pomera sve iza njega za jedno udesno.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "partition_point",
+    "push and pop",
+    "Slice",
+    "splice",
+    "swap_remove",
+    "Vec",
+    "Vec::remove",
+    "with_capacity"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     46,
+     59,
+     67,
+     107,
+     147,
+     170
+    ]
+   }
+  },
+  {
+   "title": "Vec::remove",
+   "slug": "vec-remove",
+   "summary": "Vadi element sa zadatog mesta i pomera sve iza njega za jedno ulevo, pa redosled ostaje isti.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "push and pop",
+    "retain",
+    "Slice",
+    "swap_remove",
+    "Vec",
+    "VecDeque",
+    "Vec::drain",
+    "Vec::insert"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     54,
+     60,
+     80,
+     108,
+     146
+    ]
+   }
+  },
+  {
+   "title": "Weak",
+   "slug": "weak",
+   "summary": "Veza ka vrednosti u Rc koja ne čini vlasnika: ne drži vrednost u životu, pa krug preko nje ne zadržava memoriju.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "borrow and borrow_mut",
+    "Graph",
+    "Interleaved copies",
+    "Linked list",
+    "Old-to-new map",
+    "Rc and RefCell"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     138
+    ]
+   }
+  },
+  {
+   "title": "while let",
+   "slug": "while-let",
+   "summary": "Petlja koja radi dok vrednost ima očekivani oblik.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "if let",
+    "Linked list",
+    "peekable",
+    "strip_prefix",
+    "take",
+    "Vec",
+    "VecDeque"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     2,
+     8,
+     13,
+     19,
+     20,
+     21,
+     23,
+     24,
+     25,
+     28,
+     42,
+     45,
+     57,
+     61,
+     64,
+     71,
+     82,
+     83,
+     84,
+     85,
+     86,
+     89,
+     92,
+     94,
+     99,
+     100,
+     101,
+     103,
+     104,
+     105,
+     106,
+     108,
+     109,
+     112,
+     113,
+     114,
+     116,
+     117,
+     129,
+     130,
+     132,
+     141,
+     142,
+     143,
+     144,
+     145,
+     147,
+     148,
+     156,
+     160,
+     173,
+     199,
+     200,
+     203,
+     206,
+     207,
+     210,
+     218,
+     224,
+     225,
+     226,
+     230,
+     232,
+     234,
+     235,
+     236
+    ]
+   }
+  },
+  {
+   "title": "Wildcard matching",
+   "serbian": "Džokeri u obrascu",
+   "slug": "dzokeri-u-obrascu",
+   "summary": "Znakovi koji zamenjuju druge znakove, i zašto posle neuspeha treba popraviti samo poslednju zvezdicu.",
+   "groups": [
+    "topics",
+    "techniques"
+   ],
+   "related": [
+    "Backtracking",
+    "Dynamic programming",
+    "Finite automaton",
+    "Greedy",
+    "Shift-And",
+    "split",
+    "str::find",
+    "Strings"
+   ],
+   "problems": {
+    "topics": [
+     44,
+     211
+    ],
+    "techniques": [
+     193
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "Window function",
+   "serbian": "Prozorska funkcija",
+   "slug": "prozorska-funkcija",
+   "summary": "Računa vrednost iz više redova, a svaki red ostaje u rezultatu; OVER kaže koji se redovi gledaju i kojim redom.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Adjacent rows",
+    "Databases",
+    "GROUP BY and aggregates",
+    "Prefix sums",
+    "Ranking",
+    "Sorting",
+    "Subquery"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     176,
+     177,
+     178,
+     180,
+     182,
+     184,
+     185,
+     196,
+     197
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "windows",
+   "slug": "windows",
+   "summary": "Svi uzastopni delovi isečka zadate dužine, sa preklapanjem i bez kopiranja.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "as_bytes",
+    "chunk_by",
+    "chunks_exact",
+    "position",
+    "rposition",
+    "Slice",
+    "Sliding window",
+    "zip"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     28,
+     30,
+     31,
+     80,
+     98,
+     114,
+     117,
+     118,
+     120,
+     121,
+     122,
+     135,
+     156,
+     162,
+     164,
+     217,
+     219,
+     223,
+     239
+    ]
+   }
+  },
+  {
+   "title": "with_capacity",
+   "slug": "with-capacity",
+   "summary": "Zauzmi dovoljno memorije odmah, da zbirka ne bi morala da raste usput.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "extend",
+    "HashMap",
+    "Vec"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     1,
+     6,
+     17,
+     22,
+     23,
+     25,
+     38,
+     43,
+     46,
+     54,
+     57,
+     60,
+     66,
+     67,
+     68,
+     71,
+     77,
+     78,
+     84,
+     85,
+     89,
+     90,
+     92,
+     93,
+     102,
+     103,
+     105,
+     106,
+     107,
+     109,
+     118,
+     128,
+     133,
+     136,
+     139,
+     140,
+     150,
+     151,
+     168,
+     169,
+     186,
+     188,
+     209,
+     210,
+     214,
+     217,
+     219,
+     220,
+     238,
+     239
+    ]
+   }
+  },
+  {
+   "title": "wrapping_add",
+   "slug": "wrapping-add",
+   "summary": "Sabiranje koje namerno zadrži samo onoliko bitova koliko staje u tip, umesto da prekine program.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "Bit manipulation",
+    "checked_add_signed",
+    "checked_mul",
+    "get",
+    "Myers' bit-parallel algorithm",
+    "Rolling hash",
+    "saturating_mul"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     63,
+     72,
+     79,
+     91,
+     115,
+     130,
+     191,
+     212,
+     215,
+     238
+    ]
+   }
+  },
+  {
+   "title": "XOR",
+   "slug": "xor",
+   "summary": "Isključivo ili: bit je 1 kad su dva bita različita. Broj sam sa sobom daje nulu, pa se parovi poništavaju.",
+   "groups": [
+    "techniques"
+   ],
+   "related": [
+    "Bit manipulation",
+    "Bitmask",
+    "Bit shifts",
+    "Counting bits by position",
+    "Finite automaton",
+    "fold",
+    "Gray code"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [
+     136,
+     137,
+     201
+    ],
+    "structures": [],
+    "rust": []
+   }
+  },
+  {
+   "title": "zip",
+   "slug": "zip",
+   "summary": "Spaja dva iteratora u parove i staje čim se kraći potroši.",
+   "groups": [
+    "rust"
+   ],
+   "related": [
+    "chain",
+    "enumerate",
+    "take_while",
+    "Two pointers"
+   ],
+   "problems": {
+    "topics": [],
+    "techniques": [],
+    "structures": [],
+    "rust": [
+     14,
+     26,
+     32,
+     42,
+     43,
+     44,
+     48,
+     49,
+     56,
+     63,
+     73,
+     79,
+     84,
+     85,
+     87,
+     120,
+     127,
+     134,
+     152,
+     161,
+     174,
+     188,
+     205,
+     209,
+     211,
+     212,
+     219,
+     221,
+     235,
+     238,
+     239
+    ]
+   }
+  }
+ ],
+ "difficulty": [
+  "Lako",
+  "Srednje",
+  "Teško"
+ ],
+ "complexity": [
+  "O(1)",
+  "O(σ)",
+  "O(log log n)",
+  "O(log w)",
+  "O(log min(m, n))",
+  "O(log(m + n))",
+  "O(log(m · n))",
+  "O(log n)",
+  "O(log² n)",
+  "O(√n)",
+  "O(h)",
+  "O(d)",
+  "O(k)",
+  "O(h + k)",
+  "O(min(m, n))",
+  "O(min(k, n/2))",
+  "O(m)",
+  "O(w)",
+  "O(n)",
+  "O(N)",
+  "O(L)",
+  "O(n · α(n))",
+  "O(n · 26)",
+  "O(max(m, n))",
+  "O(m + n)",
+  "O(D + n)",
+  "O(n + e)",
+  "O(n + h)",
+  "O(R)",
+  "O(n + R)",
+  "O(n + d log d)",
+  "O(n log k)",
+  "O(n log log n)",
+  "O(n log n)",
+  "O(n log C)",
+  "O(m log n)",
+  "O(min(m, n) · log max(m, n))",
+  "O(L log n)",
+  "O((m + n) log(m + n))",
+  "O(R log n)",
+  "O(n · min(k, n/2))",
+  "O(k · n)",
+  "O(n · L / 64)",
+  "O(n · L)",
+  "O(R · L)",
+  "O(n · w)",
+  "O(n · L²)",
+  "O(R · L²)",
+  "O(D + n · L)",
+  "O(n · (L + r))",
+  "O(n√n)",
+  "O(n^1,59)",
+  "O(m · n / 64)",
+  "O(k · n log k)",
+  "O(k · n log(k · n))",
+  "O(n · d)",
+  "O(n · h)",
+  "O(h²)",
+  "O(n + h · K)",
+  "O(m · n)",
+  "O(D + n · L²)",
+  "O(n · m · L)",
+  "O(m · n · α(n))",
+  "O(m · n · α(m · n))",
+  "O(m · n log m)",
+  "O(m · n log(m · n))",
+  "O(m · n · log H)",
+  "O(n · (n + e))",
+  "O(n²)",
+  "O(L²)",
+  "O(m · n²)",
+  "O(k²)",
+  "O(k · n²)",
+  "O(m²)",
+  "O(m · n · min(m, n))",
+  "O(m · n · min(m, n)²)",
+  "O(m · n · min(m, n)³)",
+  "O(m² · n)",
+  "O(m² · n + K)",
+  "O(m · n · (m + n))",
+  "O(H · m · n)",
+  "O(n² log n)",
+  "O(n² log C)",
+  "O(n² · r)",
+  "O(n³)",
+  "O(m² · n²)",
+  "O(n⁴ / 64)",
+  "O(n⁴)",
+  "O(1,3ⁿ)",
+  "O(1,6ⁿ)",
+  "O(n · h · K)",
+  "O(h · D)",
+  "O(k · K)",
+  "O(n · K)",
+  "O(n · d · K)",
+  "O(n² · K)",
+  "O(m · n · K)",
+  "O(n · D)",
+  "O(P · d)",
+  "O(P · m²)",
+  "O(2ᵈ)",
+  "O(2ⁿ)",
+  "O(bᵈ)",
+  "O(2ⁿ + k · K)",
+  "O(2ⁿ + n · K)",
+  "O(2ᵐ⁺ⁿ)",
+  "O(3ⁿ)",
+  "O(3ᵐ⁺ⁿ)",
+  "O(5ⁿ)",
+  "O(m · 2ⁿ)",
+  "O(n · 2ⁿ)",
+  "O(m · n · 3ᵏ)",
+  "O(m · n · 3^L)",
+  "O(m · n · 3^L · L)",
+  "O(R · m · n · 3^L)",
+  "O(Cₙ)",
+  "O(n · Cₙ)",
+  "O(n · 4ⁿ)",
+  "O(8ⁿ)",
+  "O(9ᵐ)",
+  "O(h · nʰ)",
+  "O(n!)",
+  "O(n · n!)",
+  "O(n! · n)",
+  "O(n² · n!)"
+ ]
+};

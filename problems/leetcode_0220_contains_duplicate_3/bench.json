@@ -1,0 +1,23 @@
+{
+  "wide": [
+    {"n": 10, "brute_force": 60.3, "ordered_window": 421.3, "buckets": 349.8},
+    {"n": 100, "brute_force": 3732.5, "ordered_window": 8889.0, "buckets": 4097.8},
+    {"n": 1000, "brute_force": 323060.9, "ordered_window": 135071.7, "buckets": 32207.5},
+    {"n": 10000, "brute_force": 31942680.3, "ordered_window": 1762927.9, "buckets": 396989.9},
+    {"n": 100000, "brute_force": null, "ordered_window": 22667715.0, "buckets": 5198504.2}
+  ],
+  "narrow": [
+    {"n": 10, "brute_force": 69.2, "ordered_window": 360.4, "buckets": 273.9},
+    {"n": 100, "brute_force": 1013.2, "ordered_window": 5856.8, "buckets": 3787.6},
+    {"n": 1000, "brute_force": 10365.7, "ordered_window": 60170.2, "buckets": 39885.8},
+    {"n": 10000, "brute_force": 103904.8, "ordered_window": 601262.2, "buckets": 400345.6},
+    {"n": 100000, "brute_force": 1044617.5, "ordered_window": 6017266.0, "buckets": 4007175.0}
+  ],
+  "start": [
+    {"n": 10, "brute_force": 17.8, "ordered_window": 49.6, "buckets": 78.2},
+    {"n": 100, "brute_force": 24.8, "ordered_window": 57.6, "buckets": 94.1},
+    {"n": 1000, "brute_force": 30.6, "ordered_window": 64.3, "buckets": 152.5},
+    {"n": 10000, "brute_force": 78.2, "ordered_window": 112.3, "buckets": 328.0},
+    {"n": 100000, "brute_force": 315.3, "ordered_window": 372.3, "buckets": 2552.3}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kratke": [
+    {"n": 10, "with_format": 1176.9, "with_push": 295.1, "with_reserve": 58.2, "join": 59.4},
+    {"n": 100, "with_format": 15056.1, "with_push": 655.4, "with_reserve": 405.7, "join": 445.8},
+    {"n": 1000, "with_format": 255144.0, "with_push": 3919.6, "with_reserve": 3874.6, "join": 4035.9},
+    {"n": 10000, "with_format": 40833726.0, "with_push": 36279.1, "with_reserve": 40317.7, "join": 41869.7},
+    {"n": 100000, "with_format": null, "with_push": 364294.1, "with_reserve": 415286.6, "join": 423086.7}
+  ],
+  "duge": [
+    {"n": 10, "with_format": 1427.0, "with_push": 306.0, "with_reserve": 59.8, "join": 60.4},
+    {"n": 100, "with_format": 25763.5, "with_push": 700.6, "with_reserve": 452.2, "join": 473.1},
+    {"n": 1000, "with_format": 1827858.4, "with_push": 6962.5, "with_reserve": 6934.1, "join": 6437.1},
+    {"n": 10000, "with_format": 278635933.0, "with_push": 87451.2, "with_reserve": 91558.6, "join": 88552.3},
+    {"n": 100000, "with_format": null, "with_push": 1309364.5, "with_reserve": 1327819.0, "join": 1303794.9}
+  ]
+}

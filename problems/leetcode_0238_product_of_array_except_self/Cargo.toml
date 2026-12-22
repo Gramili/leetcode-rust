@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0238_product_of_array_except_self"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree rotation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Tree rotation</h1><p><b>Rotacija stabla.</b> Izmena tri veze kojom dete i roditelj zamene mesta. Visina se promeni, a redosled vrednosti ostaje isti.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Iste vrednosti u istom redosledu mogu da stoje u stablima različite visine. Kad se stablo nagne na jednu stranu, treba ga ispraviti, ali tako da i dalje bude <a href="binarno-stablo-pretrage.html">stablo pretrage</a>, i bez pravljenja iz početka.</p>
+<p><b>Rotacija</b> radi baš to: jedan čvor digne za nivo, njegovog roditelja spusti, i pri tom promeni samo tri veze.</p></div></section>
+<section><h3>Kako izgleda</h3><div><p>Leva rotacija oko čvora <code>low</code>, čije je desno dete <code>high</code>:</p>
+<pre><span class="t-com">//    low                    high</span>
+<span class="t-com">//    /  \                   /   \</span>
+<span class="t-com">//   A   high      -&gt;      low    C</span>
+<span class="t-com">//       /  \              /  \</span>
+<span class="t-com">//      B    C            A    B</span></pre>
+<p>A, B i C su cela podstabla, i svako sme da bude prazno. Menjaju se tačno tri veze:</p>
+<ol><li><code>B</code> prelazi sa leve strane čvora <code>high</code> na desnu stranu čvora <code>low</code>;</li><li><code>low</code> postaje levo dete čvora <code>high</code>;</li><li>ko je pokazivao na <code>low</code>, sada pokazuje na <code>high</code>.</li></ol>
+<p>Desna rotacija je isto to u ogledalu, i poništava levu.</p></div></section>
+<section><h3>Zašto redosled ostaje isti</h3><div><p>Obilazak levo, čvor, desno pre rotacije daje A, low, B, high, C. Posle rotacije daje opet A, low, B, high, C. Zato se uslov stabla pretrage ne može pokvariti. Podstablo B je jedino koje menja roditelja, a njegove vrednosti su između <code>low</code> i <code>high</code>, pa mu je mesto između njih i pre i posle.</p>
+<div class="strip"><div class="step"><span>pre   </span><div class="cells"><span class="c "><b>A</b></span><span class="c compare"><b>low</b></span><span class="c "><b>B</b></span><span class="c active"><b>high</b></span><span class="c "><b>C</b></span></div></div><div class="step"><span>posle </span><div class="cells"><span class="c "><b>A</b></span><span class="c compare"><b>low</b></span><span class="c "><b>B</b></span><span class="c active"><b>high</b></span><span class="c "><b>C</b></span></div></div></div></div></section>
+<section><h3>Šta se menja</h3><div><ul><li><code>C</code> je za nivo više, zajedno sa <code>high</code>.</li><li><code>A</code> je za nivo niže, zajedno sa <code>low</code>.</li><li><code>B</code> ostaje na istoj dubini.</li></ul>
+<p>Iz toga se vidi i kada rotacija pomaže: kad je preduboko <code>C</code>, dakle spoljna strana. Ako je preduboko <code>B</code>, jedna rotacija ga samo premesti na drugu stranu. Tada se prvo rotira <code>high</code> udesno, pa tek onda <code>low</code> ulevo. To je <b>dvostruka rotacija</b>.</p></div></section>
+<section><h3>U Rustu</h3><div><p>Sa <code>Box</code>, gde svaki čvor ima jednog vlasnika, cela rotacija je premeštanje vlasništva:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-com">/// Leva rotacija. Ako desnog deteta nema, ne menja ništa.</span>
+<span class="t-kw">fn</span> rotate_left(spot: &amp;<span class="t-kw">mut</span> <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> low) = spot.take() <span class="t-kw">else</span> { <span class="t-kw">return</span> };
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> high) = low.right.take() <span class="t-kw">else</span> {
+        *spot = <span class="t-ty">Some</span>(low);
+        <span class="t-kw">return</span>;
+    };
+    low.right = high.left.take(); <span class="t-com">// B</span>
+    high.left = <span class="t-ty">Some</span>(low);
+    *spot = <span class="t-ty">Some</span>(high);
+}
+
+<span class="t-kw">fn</span> inorder(spot: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) {
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = spot {
+        inorder(&amp;node.left, out);
+        out.push(node.val);
+        inorder(&amp;node.right, out);
+    }
+}
+
+<span class="t-kw">let</span> node = |val, left, right| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }));
+<span class="t-com">//  2              4</span>
+<span class="t-com">//   \            / \</span>
+<span class="t-com">//    4    -&gt;    2   5</span>
+<span class="t-com">//   / \          \</span>
+<span class="t-com">//  3   5          3</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> root = node(<span class="t-num">2</span>, <span class="t-ty">None</span>, node(<span class="t-num">4</span>, node(<span class="t-num">3</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>), node(<span class="t-num">5</span>, <span class="t-ty">None</span>, <span class="t-ty">None</span>)));
+rotate_left(&amp;<span class="t-kw">mut</span> root);
+
+assert_eq!(root.as_ref().unwrap().val, <span class="t-num">4</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> order = <span class="t-ty">Vec</span>::new();
+inorder(&amp;root, &amp;<span class="t-kw">mut</span> order);
+assert_eq!(order, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);</pre>
+<p>Funkcija prima <b>mesto</b>, <code>&amp;mut Option&lt;...&gt;</code>, a ne čvor. Zato treća veza, ona odozgo, ne traži posebnu obradu, i rotacija radi isto za koren i za bilo koji drugi čvor. Više o tome je na stranici <a href="mut-option.html">&amp;mut Option</a>.</p></div></section>
+<section><h3>Gde se koristi</h3><div><p><b>Popravka posle svake izmene.</b> AVL i crveno-crna stabla posle dodavanja ili brisanja idu naviše i rotiraju čvor koji se previše nagnuo. Kad se brojevi dodaju rastućim redom, uvek je dovoljna jedna leva rotacija, i to se vidi u <a href="../problems/leetcode_0108_sorted_array_to_bst/index.html#rotacije">prvom rešenju zadatka 108</a>.</p>
+<p><b>Skraćivanje lanca.</b> Lanac udesno od n čvorova može da se pretvori u najniže stablo bez ikakve dodatne memorije. Kroz lanac se prođe i digne svaki drugi čvor, pa se isto ponovi samo sa dignutim čvorovima. Krugova ima oko log₂ n, ali je svaki upola kraći, pa je rotacija ukupno manje od n. Postupak se zove Dej-Staut-Voren (engleski: <i>Day–Stout–Warren</i>), i na delu je u zadatku <a href="../problems/leetcode_0109_sorted_list_to_bst/index.html#rotacije">109</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Redosled koraka.</b> <code>B</code> mora da se skine pre nego što <code>low</code> stane na njegovo mesto. Inače se celo podstablo izgubi, a u Rustu odmah i oslobodi.</li><li><b>Zaboravljena veza odozgo.</b> Ako roditelj i dalje pokazuje na <code>low</code>, čvor <code>high</code> i podstablo <code>C</code> više nisu u stablu.</li><li><b>Visine.</b> Ako se u čvoru pamti visina, posle rotacije se prvo popravlja <code>low</code>, pa tek onda <code>high</code>, jer je <code>low</code> sada ispod.</li><li><b>Rotacija nije cilj za sebe.</b> Pogrešno izabrana može da poveća visinu. Uvek joj prethodi poređenje visina, ili unapred poznat oblik kao kod lanca.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0108_sorted_array_to_bst/index.html">108. Convert Sorted Array to Binary Search Tree</a>: Od uređenog niza napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":135,"of":145,"prev":{"name":"Tree from traversals","href":"stablo-iz-obilazaka.html"},"next":{"name":"Tree successor","href":"sledbenik-u-stablu.html"}}]);</script>
+</body>
+</html>

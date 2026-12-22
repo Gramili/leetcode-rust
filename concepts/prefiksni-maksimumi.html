@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix maxima</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Prefix maxima</h1><p><b>Prefiksni maksimumi.</b> Za svako mesto se unapred izračuna najveća vrednost od početka do njega, pa se kasnije samo pročita.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Često je za svako mesto potrebno znati najveći broj levo od njega. Ako se svaki put traži iz početka, to je O(n²). A susedna mesta imaju skoro isti odgovor: najveći do mesta i je veći od najvećeg do mesta i − 1 i samog broja na mestu i.</p>
+<div class="strip"><div class="step"><span>niz          </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>najveći dovde</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c found"><b>7</b></span><span class="c "><b>7</b></span></div></div></div>
+<p>Zato je dovoljan jedan prolaz, sa jednim poređenjem po mestu. Posle njega se svaki odgovor samo čita.</p>
+<pre><span class="t-kw">fn</span> prefix_max(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> top = <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::with_capacity(numbers.len());
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> numbers {
+        top = top.max(x);
+        result.push(top);
+    }
+    result
+}
+
+assert_eq!(prefix_max(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">3</span>]), [<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">7</span>]);
+assert_eq!(prefix_max(&amp;[]), []);</pre>
+<p>Kraći zapis istog koristi <a href="scan.html">scan</a>.</p></div></section>
+<section><h3>Osobine</h3><div><ul><li>Niz maksimuma <b>nikad ne opada</b>. Svaki sledeći je isti ili veći.</li><li>Vrednost se menja samo na mestima gde je broj veći od svih pre sebe. Takvo mesto se zove rekord.</li><li>Poslednji element je najveći u celom nizu.</li></ul>
+<p>Pošto ne opada, kroz njega sme da se traži i <a href="binarna-pretraga.html">binarnom pretragom</a>, na primer: gde se prvi put pojavljuje broj veći od 4?</p></div></section>
+<section><h3>Sufiksni maksimumi</h3><div><p>Isto to od kraja ka početku daje najveći broj desno od svakog mesta. Dva niza zajedno odgovaraju na pitanja u kojima su važne obe strane.</p>
+<div class="strip"><div class="step"><span>niz            </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>najveći levo   </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>najveći desno  </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>niža ivica     </span><div class="cells"><span class="c "><b>0</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>3</b></span><span class="c found"><b>4</b></span><span class="c found"><b>1</b></span></div></div></div>
+<p>U zadatku <a href="../problems/leetcode_0042_trapping_rain_water/index.html#maksimumi">Trapping Rain Water</a> voda iznad stuba stoji do niže od dve ivice. Kad su obe poznate unapred, ostaje samo oduzimanje:</p>
+<pre><span class="t-kw">fn</span> trapped(height: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> n = height.len();
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> right) = (height.to_vec(), height.to_vec());
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">1</span>..n {
+        left[i] = left[i].max(left[i - <span class="t-num">1</span>]);
+        <span class="t-com">// Isti prolaz popunjava i desne, brojeći od kraja.</span>
+        right[n - <span class="t-num">1</span> - i] = right[n - <span class="t-num">1</span> - i].max(right[n - i]);
+    }
+    (<span class="t-num">0</span>..n).map(|i| left[i].min(right[i]) - height[i]).sum()
+}
+
+assert_eq!(trapped(&amp;[<span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Da li je niz uopšte potreban</h3><div><p>Niz služi da bi se odgovor znao i <b>kasnije</b>. Ako se maksimum koristi u istom prolazu u kom nastaje, dovoljan je jedan broj. Najveća razlika između kasnijeg i ranijeg broja, na primer kupovna i prodajna cena, traži samo najmanji do sada:</p>
+<pre><span class="t-kw">fn</span> best_profit(prices: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> lowest, <span class="t-kw">mut</span> best) = (<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> &amp;price <span class="t-kw">in</span> prices {
+        lowest = lowest.min(price);
+        best = best.max(price - lowest);
+    }
+    best
+}
+
+assert_eq!(best_profit(&amp;[<span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">4</span>]), <span class="t-num">5</span>);
+assert_eq!(best_profit(&amp;[<span class="t-num">7</span>, <span class="t-num">6</span>, <span class="t-num">4</span>]), <span class="t-num">0</span>);</pre>
+<p>Pre nego što napraviš niz, proveri da li drugi prolaz može da ide istim smerom, ili da li se može krenuti od mesta za koje je odgovor poznat. U zadatku sa vodom poslednja <a href="../problems/leetcode_0042_trapping_rain_water/index.html#ka_najvisem">dva rešenja</a> baš tako izbegnu oba niza.</p></div></section>
+<section><h3>Nije samo za maksimum</h3><div><p>Isti postupak radi za svaku operaciju kod koje se rezultat za duži deo dobija iz rezultata za kraći: zbir, najmanji, najveći zajednički delilac, poslednje mesto na kom je nešto viđeno.</p>
+<p>Između zbira i maksimuma postoji važna razlika. Zbir dela od a do b se dobija oduzimanjem dva prefiksna zbira. Maksimum se ne može „oduzeti“: iz najvećeg do mesta b i najvećeg do mesta a ne sledi koji je najveći između njih. Prefiksni maksimumi zato odgovaraju samo na pitanja koja počinju od ivice niza.</p></div></section>
+<section><h3>Ivica ne mora da bude početak niza</h3><div><p>Kad su sva pitanja iste dužine k, ivice se mogu postaviti na svakih k mesta. Deo dužine k tada pređe najviše jednu od njih. Levo od ivice odgovara sufiksni maksimum jednog bloka, desno prefiksni maksimum sledećeg, i ostaje da se uzme veći:</p>
+<div class="strip"><div class="step"><span>niz, blokovi po 3     </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>-1</b></span><span class="c compare"><b>-3</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>3</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>najveći do kraja bloka</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>-1</b></span><span class="c found"><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>najveći od početka    </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c "><b>-3</b></span><span class="c "><b>5</b></span><span class="c found"><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div></div>
+<div class="strip"><div class="step"><span>prozor preko ivice    </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>-1</b></span><span class="c compare"><b>-3</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>najveći do kraja bloka</span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>3</b></span><span class="c "><b>-1</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>najveći od početka    </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>3</b></span><span class="c found"><b>-3</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div></div>
+<p>Tako zadatak <a href="../problems/leetcode_0239_sliding_window_maximum/index.html#blokovi">Sliding Window Maximum</a> stiže do O(n) bez ikakvog reda ili gomile.</p></div></section>
+<section><h3>Složenost</h3><div><p>Priprema je O(n) vremena i O(n) memorije. Svako pitanje posle toga je O(1).</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Da li je sam element uključen.</b> Ponekad treba najveći <b>strogo</b> levo. Tada se prvo pročita maksimum, pa se tek onda dopuni.</li><li><b>Početna vrednost.</b> Ako ima negativnih brojeva, početak od nule daje pogrešan rezultat. Bezbedno je <code>i32::MIN</code>, ili prvi element.</li><li><b>Izmene niza.</b> Kad se promeni jedan broj, svi maksimumi posle njega mogu da budu pogrešni.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0042_trapping_rain_water/index.html">42. Trapping Rain Water</a>: Izračunaj koliko vode ostane između stubova posle kiše.</li><li><a href="../problems/leetcode_0121_best_time_stock/index.html">121. Best Time to Buy and Sell Stock</a>: Najveća razlika kasnije i ranije cene: jedna kupovina, pa jedna prodaja.</li><li><a href="../problems/leetcode_0123_best_time_stock_3/index.html">123. Best Time to Buy and Sell Stock III</a>: Najveća ukupna zarada sa najviše dve trgovine koje se ne preklapaju.</li><li><a href="../problems/leetcode_0155_min_stack/index.html">155. Min Stack</a>: Stek sa push, pop, top i getMin, gde je svaka naredba O(1).</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="monotoni-red.html">Monotonic queue</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="scan.html">scan</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":95,"of":145,"prev":{"name":"Pipeline","href":"cevovod.html"},"next":{"name":"Prefix products","href":"prefiksni-proizvodi.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "sparse": [
+    {"n": 10, "passes": 1339.8, "finish_order": 1063.7, "kahn": 917.5},
+    {"n": 100, "passes": 16248.7, "finish_order": 8825.3, "kahn": 8098.1},
+    {"n": 1000, "passes": 185584.7, "finish_order": 107335.0, "kahn": 98290.2},
+    {"n": 2000, "passes": 383708.3, "finish_order": 220459.1, "kahn": 204028.2}
+  ],
+  "dense": [
+    {"n": 10, "passes": 2005.9, "finish_order": 1602.2, "kahn": 1590.7},
+    {"n": 100, "passes": 1900585.2, "finish_order": 156588.6, "kahn": 151214.0},
+    {"n": 1000, "passes": 126223884.2, "finish_order": 3731088.2, "kahn": 3471588.2},
+    {"n": 2000, "passes": 81321293.8, "finish_order": 3826836.0, "kahn": 3674676.5}
+  ],
+  "chain": [
+    {"n": 10, "passes": 1016.0, "finish_order": 573.6, "kahn": 484.1},
+    {"n": 100, "passes": 42828.7, "finish_order": 3542.6, "kahn": 3016.8},
+    {"n": 1000, "passes": 3282233.6, "finish_order": 46241.5, "kahn": 38898.4},
+    {"n": 2000, "passes": 13557009.9, "finish_order": 82257.0, "kahn": 72394.7}
+  ],
+  "cycle": [
+    {"n": 10, "passes": 1146.2, "finish_order": 830.2, "kahn": 797.9},
+    {"n": 100, "passes": 14855.0, "finish_order": 8336.4, "kahn": 9566.7},
+    {"n": 1000, "passes": 184374.2, "finish_order": 76253.0, "kahn": 96634.0},
+    {"n": 2000, "passes": 391114.3, "finish_order": 164560.9, "kahn": 208835.8}
+  ]
+}

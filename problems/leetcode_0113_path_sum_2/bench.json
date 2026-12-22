@@ -1,0 +1,20 @@
+{
+  "none": [
+    {"n": 10, "path_copies": 390.1, "parent_links": 332.3, "depth_stack": 304.8, "backtracking": 250.7},
+    {"n": 100, "path_copies": 3995.4, "parent_links": 2472.6, "depth_stack": 2282.9, "backtracking": 2099.6},
+    {"n": 1000, "path_copies": 42308.1, "parent_links": 21735.5, "depth_stack": 20207.0, "backtracking": 20329.7},
+    {"n": 5000, "path_copies": 216585.4, "parent_links": 107132.6, "depth_stack": 102453.5, "backtracking": 101032.2}
+  ],
+  "all": [
+    {"n": 10, "path_copies": 406.0, "parent_links": 609.7, "depth_stack": 416.5, "backtracking": 334.6},
+    {"n": 100, "path_copies": 4188.2, "parent_links": 7288.5, "depth_stack": 3967.9, "backtracking": 3462.7},
+    {"n": 1000, "path_copies": 38221.4, "parent_links": 97802.9, "depth_stack": 37243.6, "backtracking": 29953.0},
+    {"n": 5000, "path_copies": 192584.5, "parent_links": 434100.8, "depth_stack": 170489.8, "backtracking": 145891.4}
+  ],
+  "deep": [
+    {"n": 10, "path_copies": 411.5, "parent_links": 615.7, "depth_stack": 396.7, "backtracking": 344.1},
+    {"n": 100, "path_copies": 4920.8, "parent_links": 9842.4, "depth_stack": 3495.5, "backtracking": 3480.8},
+    {"n": 1000, "path_copies": 178355.8, "parent_links": 478101.8, "depth_stack": 105267.0, "backtracking": 106047.2},
+    {"n": 5000, "path_copies": 4212110.3, "parent_links": 7821022.9, "depth_stack": 1560341.8, "backtracking": 1573836.0}
+  ]
+}

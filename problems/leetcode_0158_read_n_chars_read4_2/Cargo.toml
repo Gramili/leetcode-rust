@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0158_read_n_chars_read4_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pareto front</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Pareto front</h1><p>Kad se poredi po dve mere, čuvaju se samo mogućnosti od kojih nijedna nije u svemu bolja od druge. Ostale smeju da se odbace.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Pohlepan izbor i većina tabela zavise od toga da se dve mogućnosti uvek mogu uporediti: ova je bolja, ona otpada. Sa dve mere to više ne važi. Let A je jeftiniji, let B je brži. Dok se ne zna šta je važnije, nijedan ne sme da se odbaci.</p>
+<p>Neki ipak smeju. Let C koji je i skuplji i sporiji od A ne bira niko, ma šta mu bilo važno. Kaže se da A <b>nadmašuje</b> C. Ono što ostane kad se odbace svi nadmašeni zove se <b>Pareto front</b>, po ekonomisti Vilfredu Paretu.</p></div></section>
+<section><h3>Kako se nalazi</h3><div><p>Ponude su (cena, trajanje), a u obe mere je manje bolje. Poređaj ih po ceni. Svaka tada ima ispred sebe samo jeftinije ili jednako skupe, pa je dovoljno pitati da li je <b>brža od svih pre nje</b>:</p>
+<div class="strip"><div class="step"><span>cena            </span><div class="cells"><span class="c "><b>80</b></span><span class="c "><b>95</b></span><span class="c "><b>110</b></span><span class="c "><b>120</b></span><span class="c "><b>150</b></span></div></div><div class="step"><span>trajanje        </span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>najbrži do sada </span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>6</b></span><span class="c "><b>6</b></span><span class="c "><b>4</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>ostaje          </span><div class="cells"><span class="c found"><b>80</b></span><span class="c found"><b>95</b></span><span class="c dim"><b>110</b></span><span class="c found"><b>120</b></span><span class="c dim"><b>150</b></span></div></div></div>
+<p>Ponuda od 110 pada jer je ona od 95 i jeftinija i brža. Ponuda od 150 traje isto koliko i ona od 120, a skuplja je.</p>
+<pre><span class="t-com">/// Parovi od kojih nijedan nije u svemu bar toliko dobar kao drugi.</span>
+<span class="t-kw">fn</span> front(<span class="t-kw">mut</span> offers: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">u32</span>, <span class="t-ty">u32</span>)&gt;) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">u32</span>, <span class="t-ty">u32</span>)&gt; {
+    <span class="t-com">// Po ceni, a kod iste cene brži ide prvi.</span>
+    offers.sort_unstable();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> fastest = <span class="t-ty">u32</span>::<span class="t-ty">MAX</span>;
+    offers.retain(|&amp;(_, hours)| {
+        <span class="t-kw">let</span> keep = hours &lt; fastest;
+        fastest = fastest.min(hours);
+        keep
+    });
+    offers
+}
+
+<span class="t-kw">let</span> offers = vec![(<span class="t-num">120</span>, <span class="t-num">4</span>), (<span class="t-num">80</span>, <span class="t-num">9</span>), (<span class="t-num">110</span>, <span class="t-num">7</span>), (<span class="t-num">150</span>, <span class="t-num">4</span>), (<span class="t-num">95</span>, <span class="t-num">6</span>)];
+assert_eq!(front(offers), [(<span class="t-num">80</span>, <span class="t-num">9</span>), (<span class="t-num">95</span>, <span class="t-num">6</span>), (<span class="t-num">120</span>, <span class="t-num">4</span>)]);
+assert_eq!(front(vec![(<span class="t-num">5</span>, <span class="t-num">5</span>), (<span class="t-num">5</span>, <span class="t-num">5</span>)]), [(<span class="t-num">5</span>, <span class="t-num">5</span>)]); <span class="t-com">// isti se svede na jedan</span>
+assert_eq!(front(vec![]), []);</pre>
+<p>U rezultatu cena raste, a trajanje opada. To je osobina svakog fronta sa dve mere: kad bi oba broja rasla, drugi par bi bio nadmašen.</p></div></section>
+<section><h3>Zašto se odbačeni ne vraćaju</h3><div><p>Sam po sebi front je samo filter. Za <a href="dinamicko-programiranje.html">dinamičko programiranje</a> je potrebno više: da nadmašena mogućnost ostane lošija <b>i posle svakog nastavka</b>. To treba proveriti za svaki zadatak posebno.</p>
+<p>U zadatku <a href="../problems/leetcode_0174_dungeon_game/index.html#parovi">174</a> dolazak u polje ima zbir i najnižu tačku. Ako je A bar toliko dobar kao B u oba, isti nastavak dodaje obojici isto. Zbir A ostaje bar toliki, pa ni njegova nova najniža tačka nije niža. Odbacivanje je zato bezbedno. Da, recimo, neko polje daje nagradu samo onima sa malim zbirom, dokaz bi pao, a sa njim i postupak.</p></div></section>
+<section><h3>Koliko front može da naraste</h3><div><p>Sa dve mere front ima najviše onoliko članova koliko ima različitih vrednosti bilo koje od njih, jer se nijedna ne ponavlja. Koliko će ih zaista biti, zavisi od podataka:</p>
+<ul><li><b>Mere idu zajedno</b> (što je više jednog, više je i drugog, a oba su dobra): front je kratak, često samo jedan član.</li><li><b>Mere su suprotstavljene</b> (jeftino je sporo, brzo je skupo): front može da sadrži skoro sve.</li></ul>
+<p>U zadatku 174 je na slučajnim mrežama 200 × 200 polje u proseku imalo jedva više od jednog para. Na mreži napravljenoj tako da se mere sukobe bilo ih je do 100, i isto rešenje je postalo višestruko sporije. Brzinu postupka sa frontom zato vredi meriti na ulazu koji mu ne odgovara.</p></div></section>
+<section><h3>Kako ga izbeći</h3><div><p>Front je opšti lek, ali skup. Pre njega vredi pitati dve stvari:</p>
+<ul><li><b>Da li se jedna mera gubi kad se pitanje okrene?</b> U zadatku 174 se računa <a href="dp-unazad.html">od cilja ka početku</a>, i ostaje jedan broj po polju.</li><li><b>Može li jedna mera da se zada?</b> „Koliko najmanje“ postaje „da li je ovoliko dovoljno“, i onda se traži <a href="binarna-pretraga.html">binarnom pretragom</a>. Vidi <a href="../problems/leetcode_0174_dungeon_game/index.html#polovljenje">polovljenje</a>.</li></ul>
+<p>Ako se odnos mera zna unapred („sat vredi 10 evra“), front ne treba uopšte: saberi ih u jedan broj i uzmi najmanji.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Ne vraća jedan odgovor.</b> Front kaže šta ima smisla razmatrati, a izbor i dalje mora neko da napravi.</li><li><b>Jednaki parovi.</b> Ako je uslov „nije lošiji“ umesto „strogo bolji“, duplikati ostaju i spisak raste bez potrebe.</li><li><b>Redosled kod iste prve mere.</b> Ako kod iste cene sporiji stoji ispred, oba ostanu. Sortiranje celog para to rešava.</li><li><b>Tri i više mera.</b> Jedan prolaz više nije dovoljan, jer „najbolji do sada“ nije jedan broj. Tada se poredi svaki sa svakim, ili se koristi posebna struktura, a front ume da sadrži veliki deo ulaza.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Za dve mere O(n log n) zbog sortiranja, a sam prolaz je O(n). U tabeli se ta cena plaća u svakom polju, pa vreme zavisi od dužine fronta.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dp-unazad.html">Backward DP</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="prefiksni-maksimumi.html">Prefix maxima</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="retain.html">retain</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="dp-sa-stanjima.html">State machine DP</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":91,"of":145,"prev":{"name":"Old-to-new map","href":"mapa-starih-na-nove.html"},"next":{"name":"Pattern buckets","href":"kante-po-obrascu.html"}}]);</script>
+</body>
+</html>

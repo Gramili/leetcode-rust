@@ -1,0 +1,29 @@
+{
+  "random": [
+    {"n": 3, "node_vectors": 115.2, "recursive": 46.9, "two_lists": 32.3, "pull_out_large": 28.3},
+    {"n": 10, "node_vectors": 417.5, "recursive": 122.1, "two_lists": 81.5, "pull_out_large": 76.0},
+    {"n": 30, "node_vectors": 818.6, "recursive": 447.2, "two_lists": 211.8, "pull_out_large": 193.4},
+    {"n": 100, "node_vectors": 1815.7, "recursive": 1628.0, "two_lists": 647.6, "pull_out_large": 601.5},
+    {"n": 200, "node_vectors": 3076.8, "recursive": 3321.0, "two_lists": 1268.2, "pull_out_large": 1173.5},
+    {"n": 1000, "node_vectors": 12706.1, "recursive": 21201.2, "two_lists": 6235.8, "pull_out_large": 5740.2},
+    {"n": 10000, "node_vectors": 175959.5, "recursive": 243028.2, "two_lists": 61844.7, "pull_out_large": 56804.4}
+  ],
+  "small": [
+    {"n": 3, "node_vectors": 83.0, "recursive": 32.1, "two_lists": 22.1, "pull_out_large": 14.0},
+    {"n": 10, "node_vectors": 265.6, "recursive": 77.0, "two_lists": 47.0, "pull_out_large": 24.7},
+    {"n": 30, "node_vectors": 426.9, "recursive": 317.6, "two_lists": 128.3, "pull_out_large": 73.9},
+    {"n": 100, "node_vectors": 981.7, "recursive": 1299.1, "two_lists": 387.0, "pull_out_large": 228.6},
+    {"n": 200, "node_vectors": 1716.5, "recursive": 2685.4, "two_lists": 737.7, "pull_out_large": 446.0},
+    {"n": 1000, "node_vectors": 8062.1, "recursive": 17690.8, "two_lists": 3553.0, "pull_out_large": 2099.3},
+    {"n": 10000, "node_vectors": 123062.8, "recursive": 189941.7, "two_lists": 35090.5, "pull_out_large": 20689.6}
+  ],
+  "runs": [
+    {"n": 3, "node_vectors": 82.0, "recursive": 32.3, "two_lists": 21.3, "pull_out_large": 13.9},
+    {"n": 10, "node_vectors": 263.0, "recursive": 77.5, "two_lists": 47.3, "pull_out_large": 24.3},
+    {"n": 30, "node_vectors": 518.3, "recursive": 327.6, "two_lists": 120.4, "pull_out_large": 96.2},
+    {"n": 100, "node_vectors": 1271.1, "recursive": 1372.1, "two_lists": 384.1, "pull_out_large": 301.4},
+    {"n": 200, "node_vectors": 2040.6, "recursive": 2819.1, "two_lists": 740.8, "pull_out_large": 625.5},
+    {"n": 1000, "node_vectors": 8588.9, "recursive": 16718.7, "two_lists": 3550.8, "pull_out_large": 3032.3},
+    {"n": 10000, "node_vectors": 142643.8, "recursive": 193497.5, "two_lists": 35525.4, "pull_out_large": 30603.8}
+  ]
+}

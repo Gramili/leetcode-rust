@@ -1,0 +1,26 @@
+/* Putanje: gore izbor, ispod opis levo i stanice desno, povezane linijom. */
+main { padding-top: 20px; }
+.paths section + section { margin-top: 20px; } .paths h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.paths section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.paths a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); text-decoration: none; }
+.paths a:hover { border-color: var(--ink); } .paths a[aria-current] { border-color: var(--active); background: var(--hl); }
+.paths b { grid-column: 1 / -1; font-size: 18px; font-weight: 600; } .paths span:not(.meter) { grid-column: 1 / -1; align-self: start; color: var(--ink-2); font-size: 15px; line-height: 1.4; }
+.paths small { font: 14px var(--mono); }
+.meter { display: block; height: 10px; border-radius: 4px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--found); }
+
+.path { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr); gap: 24px 48px; margin-top: 32px; padding-top: 28px; border-top: 1.5px solid var(--line-strong); }
+.path > header { position: sticky; top: 58px; align-self: start; }
+.path h2 { font-size: 25px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; } .path .sr { color: var(--ink-2); margin: 2px 0 14px; }
+.path .btn { display: inline-block; margin-top: 18px; text-decoration: none; } .path .all-done { margin-top: 18px; font-weight: 600; color: var(--found); }
+.path ol { list-style: none; margin: 0; padding: 0; max-width: 900px; }
+.path li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 0 18px; padding-bottom: 26px; }
+/* Linija od broja do broja; na poslednjoj stanici je nema. */
+.path li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; border-left: 2px solid var(--line-strong); }
+.path li.done:not(:last-child)::before { border-color: var(--found); }
+.path .at { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--line-strong); border-radius: 8px; background: var(--surface); font: 600 15px var(--mono); }
+.path .done .at { background: var(--found); border-color: var(--found); color: light-dark(#fff, #08130a); }
+.path .next .at { border-color: var(--active); box-shadow: 0 0 0 3px var(--hl); }
+.path .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-height: 36px; padding-top: 4px; }
+.path .top a { font-size: 18px; font-weight: 600; } .path .kind, .path .level, .path .tab { color: var(--ink-2); font-size: 14px; } .path .tab { margin-top: 4px; } .path .tab b { color: var(--ink); font-weight: 600; }
+.path label { display: flex; align-items: center; gap: 8px; height: 36px; font-size: 14px; color: var(--ink-2); cursor: pointer; } .path input { width: 18px; height: 18px; accent-color: var(--found); }
+@media (max-width: 960px) { .path { grid-template-columns: minmax(0, 1fr); } .path > header { position: static; } }

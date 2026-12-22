@@ -1,0 +1,12 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "cycle": "use std::cell::RefCell;\nuse std::rc::Rc;\n\npub struct Node {\n    pub name: String,\n    pub other: RefCell<Option<Rc<Node>>>,\n}\n\nfn node(name: &str) -> Rc<Node> {\n    Rc::new(Node {\n        name: name.to_string(),\n        other: RefCell::new(None),\n    })\n}\n\npub fn run(text: &str) -> String {\n    let a = node(text);\n    let b = node(\"b\");\n    *a.other.borrow_mut() = Some(Rc::clone(&b));\n    // Krug je zatvoren: svako drži onog drugog.\n    *b.other.borrow_mut() = Some(Rc::clone(&a));\n    format!(\"{} {}\", Rc::strong_count(&a), Rc::strong_count(&b))\n}\n",
+  "sharing": "use std::rc::Rc;\n\npub fn run(text: &str) -> String {\n    let a = Rc::new(String::from(text));\n    let b = Rc::clone(&a);\n    let two = Rc::strong_count(&a);\n    // Jedan vlasnik manje. Tekst ostaje, jer ga b još drži.\n    drop(a);\n    let one = Rc::strong_count(&b);\n    format!(\"{two} {one}\")\n}\n",
+  "weak": "use std::cell::RefCell;\nuse std::rc::{Rc, Weak};\n\npub struct Node {\n    pub name: String,\n    pub child: RefCell<Option<Rc<Node>>>,\n    // Pogled nagore: ne broji se kao vlasnik.\n    pub parent: RefCell<Weak<Node>>,\n}\n\nfn node(name: &str) -> Rc<Node> {\n    Rc::new(Node {\n        name: name.to_string(),\n        child: RefCell::new(None),\n        parent: RefCell::new(Weak::new()),\n    })\n}\n\npub fn run(text: &str) -> String {\n    let a = node(text);\n    let b = node(\"b\");\n    *a.child.borrow_mut() = Some(Rc::clone(&b));\n    *b.parent.borrow_mut() = Rc::downgrade(&a);\n    let strong = Rc::strong_count(&a);\n    drop(a);\n    // Roditelja više nema, i to se vidi kao None.\n    let gone = b.parent.borrow().upgrade().is_none();\n    format!(\"{strong} {gone}\")\n}\n",
+  "mutating": "use std::rc::Rc;\n\npub fn run(text: &str) -> String {\n    let mut a = Rc::new(String::from(text));\n    let b = Rc::clone(&a);\n    // Izmena preko a bi promenila i ono što b vidi.\n    a.push('!');\n    format!(\"{a} {b}\")\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"mapa\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

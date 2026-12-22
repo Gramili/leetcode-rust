@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinaryHeap</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>BinaryHeap</h1><p>Prioritetni red iz standardne biblioteke: najveći element je uvek na vrhu, a ostali su samo delimično uređeni.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/collections/struct.BinaryHeap.html" target="_blank" rel="noopener">std::collections::BinaryHeap ↗</a><a href="https://doc.rust-lang.org/std/collections/binary_heap/index.html" target="_blank" rel="noopener">Modul binary_heap, sa primerom ↗</a></p></div></section>
+<section><h3>Šta je</h3><div><p>Hip je struktura koja odgovara na jedno pitanje: <b>koji je sada najveći?</b> Elementi smeju stalno da ulaze i izlaze, a odgovor je uvek spreman.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::from([<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">5</span>]);
+assert_eq!(heap.peek(), <span class="t-ty">Some</span>(&amp;<span class="t-num">8</span>)); <span class="t-com">// samo pogledaj</span>
+
+heap.push(<span class="t-num">9</span>);
+assert_eq!(heap.pop(), <span class="t-ty">Some</span>(<span class="t-num">9</span>)); <span class="t-com">// skini najveći</span>
+assert_eq!(heap.pop(), <span class="t-ty">Some</span>(<span class="t-num">8</span>));
+assert_eq!(heap.len(), <span class="t-num">2</span>);</pre>
+<p>Zove se i <b>prioritetni red</b>: izlazi se po važnosti, a ne po redu dolaska. Reč „hip“ ima i drugo značenje, deo memorije iz kog <code>Box</code> i <code>Vec</code> uzimaju prostor. Ta dva pojma nemaju veze jedan sa drugim.</p></div></section>
+<section><h3>Koliko šta košta</h3><div><div class="scroll"><table><thead><tr><th>Operacija</th><th>Vreme</th></tr></thead><tbody><tr><td><code>peek</code>, pogled na vrh</td><td>O(1)</td></tr><tr><td><code>push</code></td><td>O(log n) u najgorem, a u proseku O(1)</td></tr><tr><td><code>pop</code></td><td>O(log n)</td></tr><tr><td><code>BinaryHeap::from(vec)</code></td><td>O(n)</td></tr><tr><td><code>into_sorted_vec</code></td><td>O(n log n)</td></tr><tr><td>pretraga proizvoljnog elementa</td><td>O(n)</td></tr></tbody></table></div>
+<p>Sortiran niz ima najveći na kraju, ali ubacivanje u njega košta O(n). Nesortiran prima nove u O(1), ali se najveći traži u O(n). Hip je između, i zato je dobar kad se ubacivanje i vađenje <b>smenjuju</b>.</p></div></section>
+<section><h3>Kako radi iznutra</h3><div><p>Elementi se zamišljaju kao stablo u kom nijedan nije manji od onih ispod sebe. Levi i desni sused se ne porede. To je mnogo slabije od sortiranja, i zato je jeftinije.</p>
+<p>Stablo se ne pravi od čvorova, nego stoji u običnom nizu. Ispod elementa na mestu i su oni na mestima 2i + 1 i 2i + 2:</p>
+<div class="strip"><div class="step"><span>stablo u nizu</span><div class="cells"><span class="c active"><b>9</b><small>0</small></span><span class="c compare"><b>7</b><small>1</small></span><span class="c compare"><b>8</b><small>2</small></span><span class="c "><b>3</b><small>3</small></span><span class="c "><b>5</b><small>4</small></span><span class="c "><b>6</b><small>5</small></span></div></div></div>
+<p>Ispod 9 su 7 i 8, ispod 7 su 3 i 5, a ispod 8 je 6.</p>
+<p><b>Dodavanje.</b> Nov element ide na kraj niza, pa se penje: dok je veći od onog iznad sebe, zamene mesta.</p>
+<p><b>Skidanje.</b> Vrh odlazi, na njegovo mesto dolazi poslednji element, pa tone: menja se sa većim od dva ispod sebe.</p>
+<p>U oba slučaja se ide samo jednom granom, a visina stabla je log n.</p>
+<pre><span class="t-com">/// Da li niz ispunjava pravilo hipa: niko nije veći od onog iznad sebe.</span>
+<span class="t-kw">fn</span> is_heap(v: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">bool</span> {
+    (<span class="t-num">1</span>..v.len()).all(|i| v[(i - <span class="t-num">1</span>) / <span class="t-num">2</span>] &gt;= v[i])
+}
+
+assert!(is_heap(&amp;[<span class="t-num">9</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]));
+assert!(!is_heap(&amp;[<span class="t-num">9</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">10</span>]));</pre></div></section>
+<section><h3>Najmanji na vrhu</h3><div><p>Rustov hip na vrhu drži najveći. Kad treba najmanji, elementi se umotaju u <a href="reverse.html">Reverse</a>, koji obrće poređenje:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::new();
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">9</span>] {
+    heap.push(<span class="t-ty">Reverse</span>(x));
+}
+assert_eq!(heap.pop(), <span class="t-ty">Some</span>(<span class="t-ty">Reverse</span>(<span class="t-num">2</span>)));</pre>
+<p>Za razliku od njega, hip u Javi i u Pajtonu na vrhu drži najmanji. Pri prevođenju rešenja iz tih jezika to je prva stvar na koju treba paziti.</p></div></section>
+<section><h3>Uz vrednost ide i podatak</h3><div><p>Retko je dovoljno znati samo broj. Obično treba znati i <b>čiji</b> je. U hip se tada stavlja torka, a ona se poredi redom: prvo prvi član, pa kod jednakih drugi.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-com">// (vrednost, redni broj izvora)</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::from([
+    <span class="t-ty">Reverse</span>((<span class="t-num">4</span>, <span class="t-num">0</span>)),
+    <span class="t-ty">Reverse</span>((<span class="t-num">1</span>, <span class="t-num">2</span>)),
+    <span class="t-ty">Reverse</span>((<span class="t-num">1</span>, <span class="t-num">1</span>)),
+]);
+
+<span class="t-kw">let</span> <span class="t-ty">Reverse</span>((value, source)) = heap.pop().unwrap();
+assert_eq!((value, source), (<span class="t-num">1</span>, <span class="t-num">1</span>)); <span class="t-com">// od jednakih, manji redni broj</span></pre>
+<p>Tako radi <a href="../problems/leetcode_0023_merge_k_lists/index.html#hip">spajanje k lista</a>: u hipu je po jedan par za svaku listu, a čvorovi ostaju gde jesu.</p></div></section>
+<section><h3>Sopstveni redosled</h3><div><p>Tip koji ide u hip mora da ima <code>Ord</code>. Za strukturu se često može izvesti, <code>#[derive(PartialEq, Eq, PartialOrd, Ord)]</code>, i tada se polja porede redom kojim su napisana. Ako treba drugačije, piše se ručno:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Ordering</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>, <span class="t-ty">Eq</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Task</span> {
+    name: &amp;'static <span class="t-ty">str</span>,
+    priority: <span class="t-ty">u32</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Ord</span> <span class="t-kw">for</span> <span class="t-ty">Task</span> {
+    <span class="t-kw">fn</span> cmp(&amp;<span class="t-kw">self</span>, other: &amp;<span class="t-kw">Self</span>) -&gt; <span class="t-ty">Ordering</span> {
+        <span class="t-com">// Ime je na kraju, da bi cmp i == uvek davali isti odgovor.</span>
+        <span class="t-kw">self</span>.priority
+            .cmp(&amp;other.priority)
+            .then_with(|| <span class="t-kw">self</span>.name.cmp(other.name))
+    }
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">PartialOrd</span> <span class="t-kw">for</span> <span class="t-ty">Task</span> {
+    <span class="t-kw">fn</span> partial_cmp(&amp;<span class="t-kw">self</span>, other: &amp;<span class="t-kw">Self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Ordering</span>&gt; {
+        <span class="t-ty">Some</span>(<span class="t-kw">self</span>.cmp(other))
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::from([
+    <span class="t-ty">Task</span> { name: <span class="t-num">"pranje"</span>, priority: <span class="t-num">1</span> },
+    <span class="t-ty">Task</span> { name: <span class="t-num">"rok"</span>, priority: <span class="t-num">9</span> },
+]);
+assert_eq!(heap.pop().unwrap().name, <span class="t-num">"rok"</span>);</pre></div></section>
+<section><h3>Samo k najvećih</h3><div><p>Za k najvećih od n elemenata nije potrebno sortirati sve. Čuva se hip od najviše k elemenata, sa <b>najmanjim</b> na vrhu. Kad ih bude previše, vrh ispada:</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">fn</span> largest(numbers: &amp;[<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> numbers {
+        heap.push(<span class="t-ty">Reverse</span>(x));
+        <span class="t-kw">if</span> heap.len() &gt; k {
+            heap.pop(); <span class="t-com">// najmanji od k + 1 sigurno nije među k najvećih</span>
+        }
+    }
+    heap.into_sorted_vec().into_iter().map(|<span class="t-ty">Reverse</span>(x)| x).collect()
+}
+
+assert_eq!(largest(&amp;[<span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">8</span>], <span class="t-num">3</span>), [<span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">7</span>]);</pre>
+<p>Vreme je O(n log k), a memorija O(k), pa radi i kad elementi stižu jedan po jedan i ne mogu svi da se zapamte. Kad su svi već u nizu, brži je <a href="izbor-k-tog-elementa.html">izbor k-tog elementa</a>.</p></div></section>
+<section><h3>Promena vrha u mestu</h3><div><p><code>pop</code> pa <code>push</code> uređuju hip dvaput. Ako se vrh samo zamenjuje drugim, dovoljan je <code>peek_mut</code>. Hip se popravi sam, kad referenca prestane da važi:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> heap = <span class="t-ty">BinaryHeap</span>::from([<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">5</span>]);
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(<span class="t-kw">mut</span> top) = heap.peek_mut() {
+    *top = <span class="t-num">1</span>; <span class="t-com">// 8 postaje 1</span>
+}
+assert_eq!(heap.into_sorted_vec(), [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">5</span>]);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prolazak nije uređen.</b> <code>iter()</code> i <code>into_vec()</code> daju elemente redom kojim stoje u nizu. Za uređene služi <code>into_sorted_vec()</code>, ili <code>pop</code> u petlji.</li><li><b>Menjanje elementa iznutra.</b> Ako se poredak elementa promeni mimo hipa, na primer preko <code>Cell</code>, hip to ne zna i počinje da vraća pogrešne odgovore.</li><li><b>Decimalni brojevi.</b> <code>f64</code> nema <code>Ord</code> zbog vrednosti <code>NaN</code>, pa ne može direktno u hip. Vidi <a href="ordering.html">Ordering</a>.</li><li><b>Nema uklanjanja po vrednosti.</b> Umesto toga se zastareo element ostavi, a preskoči kad dođe na vrh. Tako se obično piše Dijkstrin algoritam.</li><li><b>Kad sve stiže odjednom, a treba ceo redosled,</b> jednostavnije je i brže obično <a href="sortiranje.html">sortiranje</a>.</li></ul>
+<p>U zadatku <a href="../problems/leetcode_0064_minimum_path_sum/index.html#dajkstra">Minimum Path Sum</a> hip daje polje do kog je najjeftinije stići, što je srce <a href="dajkstrin-algoritam.html">Dajkstrinog algoritma</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0064_minimum_path_sum/index.html">64. Minimum Path Sum</a>: Najmanji zbir cena na putu udesno i nadole kroz tabelu.</li><li><a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">215. Kth Largest Element in an Array</a>: K-ti najveći element neuređenog niza, a da se po mogućstvu niz ne uređuje ceo.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0239_sliding_window_maximum/index.html">239. Sliding Window Maximum</a>: Najveći broj u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dajkstrin-algoritam.html">Dijkstra's algorithm</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="ordering.html">Ordering</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html","concepts/rust.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":3,"of":21,"prev":{"name":"Balanced tree","href":"uravnotezeno-stablo.html"},"next":{"name":"Binary representation","href":"binarni-zapis.html"}},{"label":"Iz Rusta","href":"rust.html","at":6,"of":117,"prev":{"name":"as_mut and as_ref","href":"as-mut-i-as-ref.html"},"next":{"name":"binary_search","href":"binary-search.html"}}]);</script>
+</body>
+</html>

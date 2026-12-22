@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factorial number system</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Factorial number system</h1><p><b>Faktorijelni brojni sistem.</b> Zapis broja u kom mesta vrede 1!, 2!, 3!... Cifre tog zapisa direktno opisuju redosled elemenata.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>U običnom zapisu mesta vrede 1, 10, 100, 1000. U faktorijelnom vrede 0!, 1!, 2!, 3!, 4!... dakle 1, 1, 2, 6, 24. Broj 11 je tako:</p>
+<div class="strip"><div class="step"><span>vrednost mesta</span><div class="cells"><span class="c "><b>3!=6</b></span><span class="c "><b>2!=2</b></span><span class="c "><b>1!=1</b></span><span class="c "><b>0!=1</b></span></div></div><div class="step"><span>cifra         </span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>1</b></span><span class="c dim"><b>0</b></span></div></div></div>
+<p>11 = 1 · 6 + 2 · 2 + 1 · 1 + 0 · 1.</p>
+<p>Cifra na mestu i! sme da bude od 0 do i, a ne do 9. Na mestu 1! su dozvoljene 0 i 1, na mestu 2! su 0, 1 i 2. Poslednja cifra je uvek nula, i piše se samo zato što odgovara poslednjem mestu u redosledu.</p></div></section>
+<section><h3>Zašto je zapis jedinstven</h3><div><p>Ako je cifra na mestu i! najviše i, najveći broj sa mestima do (n − 1)! je</p>
+<p>1 · 1! + 2 · 2! + ... + (n − 1) · (n − 1)! = n! − 1.</p>
+<p>Dakle, kad su sva niža mesta puna, sledeći broj je tačno jedinica na višem mestu. Isto kao što iza 999 dolazi 1000. Zato svaki broj od 0 do n! − 1 ima tačno jedan zapis sa n cifara.</p>
+<pre><span class="t-kw">fn</span> factorial(n: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=n).product()
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=<span class="t-num">15</span> {
+    <span class="t-kw">let</span> largest: <span class="t-ty">u64</span> = (<span class="t-num">1</span>..n).map(|i| i * factorial(i)).sum();
+    assert_eq!(largest, factorial(n) - <span class="t-num">1</span>);
+}</pre></div></section>
+<section><h3>Kako se dobije</h3><div><p>Kao i kod običnih cifara, deljenjem. Samo se ne deli stalno istim brojem, nego redom sa 1, 2, 3... Ostaci su cifre, od poslednje ka prvoj:</p>
+<pre><span class="t-com">/// Cifre broja value, n njih, najvažnija prva.</span>
+<span class="t-kw">fn</span> digits(<span class="t-kw">mut</span> value: <span class="t-ty">usize</span>, n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">1</span>..=n)
+        .map(|base| {
+            <span class="t-kw">let</span> digit = value % base;
+            value /= base;
+            digit
+        })
+        .collect();
+    out.reverse();
+    out
+}
+
+assert_eq!(digits(<span class="t-num">11</span>, <span class="t-num">4</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(digits(<span class="t-num">0</span>, <span class="t-num">4</span>), [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]);
+assert_eq!(digits(<span class="t-num">23</span>, <span class="t-num">4</span>), [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]); <span class="t-com">// najveći sa četiri mesta</span></pre>
+<p>Faktorijeli se pri tome nigde ne računaju. Može i s druge strane: deli se sa (n − 1)!, pa sa (n − 2)!, i količnici su cifre od prve ka poslednjoj.</p></div></section>
+<section><h3>Veza sa redosledima</h3><div><p>Redosleda n elemenata ima n!, a toliko ima i brojeva od 0 do n! − 1. Faktorijelni zapis ih spaja: <b>cifra na nekom mestu kaže koliko manjih elemenata stoji desno od njega</b>.</p>
+<div class="strip"><div class="step"><span>redosled       </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>manjih desno   </span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>2</b></span><span class="c active"><b>1</b></span><span class="c dim"><b>0</b></span></div></div></div>
+<p>Iza dvojke je jedan manji (1), iza četvorke dva (3 i 1), iza trojke jedan. Zapis 1, 2, 1, 0 je broj 11, pa ispred redosleda 2431 ima tačno 11 drugih, i on je dvanaesti.</p>
+<p>Ovo radi zato što su redosledi sa istom prvom cifrom jedan do drugog, i što ih u svakoj takvoj grupi ima (n − 1)!. Cifra na prvom mestu broji cele grupe koje su preskočene.</p></div></section>
+<section><h3>Od broja do redosleda</h3><div><p>Cifra kaže koju po veličini od <b>preostalih</b> stvari treba uzeti:</p>
+<pre><span class="t-com">/// Redosled sa rednim brojem index, brojano od nule.</span>
+<span class="t-kw">fn</span> unrank(<span class="t-kw">mut</span> index: <span class="t-ty">usize</span>, n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> rest: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">1</span>..=n).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> block: <span class="t-ty">usize</span> = (<span class="t-num">1</span>..=n).product();
+    (<span class="t-num">1</span>..=n)
+        .rev()
+        .map(|count| {
+            block /= count;
+            <span class="t-kw">let</span> at = index / block;
+            index %= block;
+            rest.remove(at)
+        })
+        .collect()
+}
+
+assert_eq!(unrank(<span class="t-num">11</span>, <span class="t-num">4</span>), [<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]);
+assert_eq!(unrank(<span class="t-num">0</span>, <span class="t-num">4</span>), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(unrank(<span class="t-num">23</span>, <span class="t-num">4</span>), [<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<p>To je zadatak <a href="../problems/leetcode_0060_permutation_sequence/index.html#blokovi">Permutation Sequence</a>. Tamo su prikazana još dva načina: sastavljanje <a href="../problems/leetcode_0060_permutation_sequence/index.html#zdesna">od kraja</a>, bez spiska preostalih, i <a href="../problems/leetcode_0060_permutation_sequence/index.html#jedan_broj">spisak u jednom broju</a>, sa kojim je ceo posao O(n).</p></div></section>
+<section><h3>Od redosleda do broja</h3><div><p>Obrnuto je još kraće. Prebroj manje desno i pomnoži sa vrednošću mesta:</p>
+<pre><span class="t-kw">fn</span> rank(order: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> n = order.len();
+    (<span class="t-num">0</span>..n)
+        .map(|i| {
+            <span class="t-kw">let</span> right = order[i + <span class="t-num">1</span>..].iter();
+            <span class="t-kw">let</span> smaller = right.filter(|&amp;&amp;x| x &lt; order[i]).count();
+            smaller * (<span class="t-num">1</span>..n - i).product::&lt;<span class="t-ty">usize</span>&gt;()
+        })
+        .sum()
+}
+
+assert_eq!(rank(&amp;[<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), <span class="t-num">11</span>);
+assert_eq!(rank(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]), <span class="t-num">0</span>);
+assert_eq!(rank(&amp;[<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]), <span class="t-num">23</span>);</pre></div></section>
+<section><h3>Čemu služi</h3><div><ul><li><b>Tačno jedan traženi redosled</b>, bez pravljenja onih pre njega.</li><li><b>Nasumičan redosled iz jednog broja.</b> Izabere se broj od 0 do n! − 1, i svaki redosled je jednako verovatan.</li><li><b>Redosled kao mesto u tabeli.</b> Stanja slagalice se numerišu bez rupa, pa umesto heš mape služi običan niz.</li><li><b>Podela posla.</b> Ako treba proći kroz sve redoslede na četiri računara, svaki dobije svoju četvrtinu brojeva i krene pravo od svog početka.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Trebaju svi redosledi.</b> Tada je jeftiniji prelaz sa jednog na sledeći, kao u zadatku <a href="../problems/leetcode_0046_permutations/index.html#sledeci">Permutations</a>. Računanje svakog iz početka bi bilo n puta skuplje.</li><li><b>Ima jednakih elemenata.</b> Grupe tada nisu jednako velike, pa deljenje ne važi. Za svaku cifru treba posebno izračunati koliko redosleda počinje njome.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Brojanje od jedan.</b> Zadaci često prvi redosled zovu prvim, a zapis kreće od nule. Prvi korak je oduzimanje jedinice.</li><li><b>Prekoračenje.</b> 13! ne staje u <code>i32</code>, a 21! ni u <code>u64</code>. Za duže nizove redni broj mora da se čuva kao sam spisak faktorijelnih cifara.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="vec-remove.html">Vec::remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":18,"of":50,"prev":{"name":"Factorial","href":"faktorijel.html"},"next":{"name":"Fibonacci numbers","href":"fibonacijevi-brojevi.html"}}]);</script>
+</body>
+</html>

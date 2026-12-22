@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoization</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Memoization</h1><p><b>Memoizacija.</b> Funkcija zapamti odgovor na svako pitanje, pa ga drugi put samo pročita.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Rekurzija koja se grana često više puta postavi isto pitanje. Ako odgovor zavisi samo od parametara, ponovno računanje je čist gubitak. Memoizacija dodaje dve stvari:</p>
+<ol><li>pre računanja pogledaj da li je odgovor već zapisan;</li><li>posle računanja ga zapiši.</li></ol>
+<p>Pravilo po kom se računa ostaje isto. Zato je ovo najlakši način da se spora rekurzija ubrza.</p>
+<div class="strip"><div class="step"><span>pitanja za fib(5), bez pamćenja</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>sa pamćenjem</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>4</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>3</b></span></div></div></div>
+<p>U prvom redu su narandžasta polja ponovljena pitanja. U drugom se na zelena odgovara odmah, bez novih poziva.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-kw">fn</span> fib(n: <span class="t-ty">usize</span>, memo: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Option</span>&lt;<span class="t-ty">u64</span>&gt;&gt;) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> n &lt; <span class="t-num">2</span> {
+        <span class="t-kw">return</span> n <span class="t-kw">as</span> <span class="t-ty">u64</span>;
+    }
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(known) = memo[n] {
+        <span class="t-kw">return</span> known; <span class="t-com">// već izračunato</span>
+    }
+    <span class="t-kw">let</span> value = fib(n - <span class="t-num">1</span>, memo) + fib(n - <span class="t-num">2</span>, memo);
+    memo[n] = <span class="t-ty">Some</span>(value);
+    value
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> memo = vec![<span class="t-ty">None</span>; <span class="t-num">91</span>];
+assert_eq!(fib(<span class="t-num">90</span>, &amp;<span class="t-kw">mut</span> memo), <span class="t-num">2_880_067_194_370_816_120</span>);</pre>
+<p>Bez pamćenja bi broj poziva za n = 90 bio veći od samog rezultata.</p></div></section>
+<section><h3>Gde se odgovori čuvaju</h3><div><div class="scroll"><table><thead><tr><th>Parametri</th><th>Skladište</th></tr></thead><tbody><tr><td>Mali celi brojevi, jedan</td><td><code>Vec&lt;Option&lt;T&gt;&gt;</code></td></tr><tr><td>Mali celi brojevi, dva</td><td>Matrica, <code>Vec&lt;Vec&lt;Option&lt;T&gt;&gt;&gt;</code></td></tr><tr><td>Nešto drugo, ili su vrednosti vrlo razbacane</td><td><code>HashMap&lt;ključ, T&gt;</code></td></tr></tbody></table></div>
+<p>Niz je brži od mape, jer je parametar odmah i indeks. Mapa se isplati kad bi niz bio ogroman, a uglavnom prazan:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">/// Koliko koraka do broja 1: paran se prepolovi, neparan ide na 3n + 1.</span>
+<span class="t-kw">fn</span> steps(n: <span class="t-ty">u64</span>, memo: &amp;<span class="t-kw">mut</span> <span class="t-ty">HashMap</span>&lt;<span class="t-ty">u64</span>, <span class="t-ty">u32</span>&gt;) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> n == <span class="t-num">1</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;known) = memo.get(&amp;n) {
+        <span class="t-kw">return</span> known;
+    }
+    <span class="t-kw">let</span> next = <span class="t-kw">if</span> n % <span class="t-num">2</span> == <span class="t-num">0</span> { n / <span class="t-num">2</span> } <span class="t-kw">else</span> { <span class="t-num">3</span> * n + <span class="t-num">1</span> };
+    <span class="t-kw">let</span> value = steps(next, memo) + <span class="t-num">1</span>;
+    memo.insert(n, value);
+    value
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> memo = <span class="t-ty">HashMap</span>::new();
+assert_eq!(steps(<span class="t-num">6</span>, &amp;<span class="t-kw">mut</span> memo), <span class="t-num">8</span>); <span class="t-com">// 6, 3, 10, 5, 16, 8, 4, 2, 1</span>
+assert_eq!(steps(<span class="t-num">12</span>, &amp;<span class="t-kw">mut</span> memo), <span class="t-num">9</span>); <span class="t-com">// jedan korak, pa poznato</span></pre></div></section>
+<section><h3>„Nije poznato“ nije isto što i „ne“</h3><div><p>Kad je odgovor <code>bool</code> ili broj, mora da postoji i treća mogućnost, da pitanje još nije rešeno. Zato se čuva <code>Option</code>. Uobičajena greška je niz ispunjen sa <code>false</code>, u kom se neuspešna pitanja ne razlikuju od nepostavljenih. Ona se onda rešavaju ponovo, i ubrzanja nema.</p></div></section>
+<section><h3>Kada se sme pamtiti</h3><div><p>Odgovor mora da zavisi <b>samo</b> od onoga po čemu se pamti. Ako funkcija koristi i nešto što se usput menja, na primer skup već posećenih mesta, isti parametri mogu da daju različit odgovor, a zapamćena vrednost bude pogrešna. Tada to stanje mora da postane deo ključa.</p></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je broj <b>različitih</b> pitanja puta posao za jedno. Kod Fibonačijevih brojeva je to O(n), umesto broja koji raste eksponencijalno. Memorija je isto toliko, i još dubina rekurzije.</p></div></section>
+<section><h3>Memoizacija ili petlja</h3><div><p>Oba načina spadaju u <a href="dinamicko-programiranje.html">dinamičko programiranje</a>. Memoizacija računa samo pitanja do kojih se stigne i ne traži da se unapred smisli redosled. Petlja ne troši stack i lakše se svodi na manje memorije.</p>
+<p>Dobar redosled rada je: obična rekurzija, zatim pamćenje, pa petlja ako je potrebna. Tim putem se ide u zadacima <a href="../problems/leetcode_0010_regular_expression/index.html#pamcenje">Regular Expression Matching</a> i <a href="../problems/leetcode_0070_climbing_stairs/index.html#pamcenje">Climbing Stairs</a>. U zadatku <a href="../problems/leetcode_0087_scramble_string/index.html#pamcenje">Scramble String</a> pitanje određuju tri broja, pa tabela ima tri dimenzije.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Pamćenje ne pomaže ako se pitanja ne ponavljaju. Tada samo troši memoriju.</li><li>U Rustu se tabela prosleđuje kao <code>&amp;mut</code> parametar. Unutrašnja funkcija (<code>fn</code>) ne vidi promenljive spoljašnje.</li><li>Vrlo duboka rekurzija i dalje može da prepuni stack, iako je broj poziva mali.</li></ul>
+<p>Ne isplati se kad se stanja retko ponavljaju: u zadatku <a href="../problems/leetcode_0052_n_queens_2/index.html#pamcenje">N-Queens II</a> je za n = 9 iz mape pročitano samo 545 od 8.394 poziva.</p>
+<p>Kad nula sme da znači „nije računato“, a kad ne sme: uporedi <a href="../problems/leetcode_0062_unique_paths/index.html#pamcenje">Unique Paths</a> i <a href="../problems/leetcode_0063_unique_paths_2/index.html#pamcenje">Unique Paths II</a>. Kad ne sme, pomaže <code>Option</code>, kao u zadatku <a href="../problems/leetcode_0091_decode_ways/index.html#pamcenje">Decode Ways</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0010_regular_expression/index.html">10. Regular Expression Matching</a>: Da li obrazac sa tačkom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0062_unique_paths/index.html">62. Unique Paths</a>: Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0115_distinct_subsequences/index.html">115. Distinct Subsequences</a>: Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0198_house_robber/index.html">198. House Robber</a>: Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="fibonacijevi-brojevi.html">Fibonacci numbers</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="dp-po-intervalima.html">Interval DP</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":77,"of":145,"prev":{"name":"Matrix transpose","href":"transponovanje.html"},"next":{"name":"Merge sort","href":"sortiranje-spajanjem.html"}}]);</script>
+</body>
+</html>

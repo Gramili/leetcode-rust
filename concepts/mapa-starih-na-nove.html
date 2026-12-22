@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old-to-new map</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Old-to-new map</h1><p><b>Mapa starih na nove.</b> Pri kopiranju povezane strukture pamti se koji original je dobio koju kopiju, pa svaki čvor nastaje jednom i krug ne vrti kopiranje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Kopija niza ili stabla je laka: ide se redom i svaki deo se kopira kad se do njega stigne. Do svakog dela vodi tačno jedan put, pa se ništa ne kopira dvaput.</p>
+<p>Kod grafa, ili liste u kojoj čvor ima i dodatnu vezu ka bilo kom drugom čvoru, to više ne važi. Do istog čvora vodi više puteva, a često postoji i krug. Naivno kopiranje tada ili ne staje (1 → 2 → 1 → 2 ...), ili napravi više kopija istog čvora, pa kopija ima drugačiji oblik od originala.</p>
+<p>Rešenje je jedna tabela: <b>original → kopija</b>. Pre nego što se čvor kopira, pita se tabela. Ako kopija već postoji, uzima se ona.</p></div></section>
+<section><h3>Kako radi</h3><div><pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">// Graf u nizu: čvor i ima susede graph[i]. Kopija se pravi „ručno“,</span>
+<span class="t-com">// da se vidi uloga mape: indeks originala -&gt; indeks kopije.</span>
+<span class="t-kw">fn</span> copy(graph: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], at: <span class="t-ty">usize</span>, map: &amp;<span class="t-kw">mut</span> <span class="t-ty">HashMap</span>&lt;<span class="t-ty">usize</span>, <span class="t-ty">usize</span>&gt;,
+        out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt;) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;done) = map.get(&amp;at) {
+        <span class="t-kw">return</span> done; <span class="t-com">// već kopiran: krug se ovde prekida</span>
+    }
+    <span class="t-kw">let</span> fresh = out.len();
+    out.push(<span class="t-ty">Vec</span>::new());
+    map.insert(at, fresh); <span class="t-com">// u mapu PRE suseda</span>
+    <span class="t-kw">for</span> &amp;next <span class="t-kw">in</span> &amp;graph[at] {
+        <span class="t-kw">let</span> twin = copy(graph, next, map, out);
+        out[fresh].push(twin);
+    }
+    fresh
+}
+
+<span class="t-kw">let</span> graph = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>], vec![<span class="t-num">0</span>, <span class="t-num">2</span>], vec![<span class="t-num">0</span>, <span class="t-num">1</span>]]; <span class="t-com">// trougao</span>
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> map, <span class="t-kw">mut</span> out) = (<span class="t-ty">HashMap</span>::new(), <span class="t-ty">Vec</span>::new());
+copy(&amp;graph, <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> map, &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out, graph); <span class="t-com">// isti oblik, tri nova čvora, ne šest</span>
+assert_eq!(map.len(), <span class="t-num">3</span>);</pre>
+<p>Dva pravila nose celu tehniku:</p>
+<ol><li><b>Kopija ulazi u mapu pre nego što se kopiraju susedi.</b> Sused koji vodi nazad tada nalazi kopiju koja još nije dovršena, ali postoji, i ne ide dalje.</li><li><b>Veza u kopiji vodi na kopiju</b>, a ne na original. Zato se cilj svake veze prevede kroz mapu.</li></ol>
+<div class="strip"><div class="step"><span>original</span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="word">→</span><span class="c "><b>1</b></span></div></div><div class="step"><span>mapa</span><div class="cells"><span class="c found"><b>1</b><small>1′</small></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span></div></div><div class="step"><span>kopija</span><div class="cells"><span class="c found"><b>1′</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Kopija nastaje samo kad original nije u mapi, i odmah se upiše. Dakle svaki original ima najviše jednu kopiju. Obilazak (u dubinu ili u širinu) stigne do svakog dostižnog čvora, pa svaki ima tačno jednu. Svaka veza originala se prevede u vezu između dve kopije, pa kopija ima isti oblik.</p></div></section>
+<section><h3>Šta je ključ</h3><div><ul><li><b>Adresa čvora</b> je opšti ključ: u Rustu <code>Rc::as_ptr(&amp;node)</code>, ili <code>Weak::as_ptr</code> kad je veza slaba. Radi i kad se vrednosti ponavljaju, kao u <a href="../problems/leetcode_0138_copy_random_list/index.html#mapa">Copy List with Random Pointer</a>.</li><li><b>Vrednost čvora</b> sme da bude ključ samo kad je jedinstvena. U <a href="../problems/leetcode_0133_clone_graph/index.html#dubina">Clone Graph</a> zadatak to garantuje.</li><li><b>Indeks u nizu</b> je najbrži ključ: kad su ključevi mali različiti brojevi, mapa postaje običan niz. To je <a href="direktno-adresiranje.html">direktno adresiranje</a>, i u zadatku <a href="../problems/leetcode_0133_clone_graph/index.html#dva_prolaza">133</a> je to izabrano rešenje.</li><li><b>Id iz baze</b> je isto što i adresa: kod kopiranja zapisa sa stranim ključevima pravi se tabela stari id → novi id, i njom se prevode ključevi.</li></ul></div></section>
+<section><h3>Jedan prolaz ili dva</h3><div><p>Mapa može da se puni usput, dok se obilazi (rekurzija iz primera gore), ili u dva prolaza:</p>
+<ol><li>napravi kopiju svakog čvora, bez veza, i upiši je u mapu;</li><li>za svaku vezu originala upiši u kopiju vezu ka kopiji cilja.</li></ol>
+<p>Drugi oblik je često jednostavniji i brži: u drugom prolazu kopija cilja sigurno postoji, pa nema provere ni rekurzije. Uslov je da se svi čvorovi mogu nabrojati unapred, na primer jer su u listi ili jer ih nađe prvi obilazak. Uporedi <a href="../problems/leetcode_0133_clone_graph/index.html#sirina">jedan</a> i <a href="../problems/leetcode_0133_clone_graph/index.html#dva_prolaza">dva prolaza</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Stablo bez deljenih delova.</b> Do svakog čvora vodi jedan put, pa mapa samo troši memoriju. Dovoljan je <code>clone()</code>.</li><li><b>Struktura je već u nizu sa indeksima.</b> Indeksi pokazuju mesto, a ne adresu, pa <code>clone()</code> celog niza daje ispravnu kopiju sa ispravnim vezama.</li><li><b>Lista sa dodatnom vezom i bez dodatne memorije.</b> Ulogu mape može da preuzme sama lista: kopija stoji odmah iza originala. To je <a href="preplitanje-kopija.html">preplitanje kopija</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Upis u mapu posle suseda</b> vraća beskonačnu petlju. Redosled je bitan.</li><li><b>Plitka kopija.</b> <code>Rc::clone</code> ne kopira čvor, nego dodaje vlasnika. Kopija koja deli čvorove sa originalom izgleda ispravno dok neko ne promeni original.</li><li><b>Rekurzija na dugom lancu.</b> Obilazak u dubinu otvori poziv po čvoru. Za milion čvorova u nizu treba obilazak u širinu ili dva prolaza.</li><li><b>Jake veze u krug</b> se u Rustu ne oslobađaju same: kopija grafa sa krugom preko <code>Rc</code> ostaje u memoriji i kad je niko ne koristi. Vidi <a href="weak.html">Weak</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0133_clone_graph/index.html">133. Clone Graph</a>: Napravi duboku kopiju povezanog neusmerenog grafa.</li><li><a href="../problems/leetcode_0138_copy_random_list/index.html">138. Copy List with Random Pointer</a>: Napravi duboku kopiju liste u kojoj čvor ima i vezu ka bilo kom čvoru iste liste.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="preplitanje-kopija.html">Interleaved copies</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="weak.html">Weak</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":90,"of":145,"prev":{"name":"NULL in SQL","href":"null-u-sql.html"},"next":{"name":"Pareto front","href":"pareto-front.html"}}]);</script>
+</body>
+</html>

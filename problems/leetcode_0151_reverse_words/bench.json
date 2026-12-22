@@ -1,0 +1,29 @@
+{
+  "text": [
+    {"n": 10, "split_rev_join": 124.9, "prepend_words": 82.6, "scan_from_end": 61.1, "reverse_in_place": 54.7},
+    {"n": 30, "split_rev_join": 264.5, "prepend_words": 172.2, "scan_from_end": 119.1, "reverse_in_place": 124.2},
+    {"n": 100, "split_rev_join": 657.8, "prepend_words": 512.9, "scan_from_end": 302.5, "reverse_in_place": 324.6},
+    {"n": 300, "split_rev_join": 1837.8, "prepend_words": 1732.3, "scan_from_end": 816.4, "reverse_in_place": 933.9},
+    {"n": 1000, "split_rev_join": 4835.9, "prepend_words": 8738.2, "scan_from_end": 2614.9, "reverse_in_place": 3042.0},
+    {"n": 3000, "split_rev_join": 16065.9, "prepend_words": 51430.4, "scan_from_end": 7985.4, "reverse_in_place": 9016.1},
+    {"n": 10000, "split_rev_join": 58716.2, "prepend_words": 458730.2, "scan_from_end": 25622.7, "reverse_in_place": 29358.1}
+  ],
+  "spaces": [
+    {"n": 10, "split_rev_join": 141.2, "prepend_words": 82.8, "scan_from_end": 66.9, "reverse_in_place": 56.5},
+    {"n": 30, "split_rev_join": 272.9, "prepend_words": 177.1, "scan_from_end": 131.0, "reverse_in_place": 123.2},
+    {"n": 100, "split_rev_join": 734.2, "prepend_words": 490.7, "scan_from_end": 318.4, "reverse_in_place": 323.6},
+    {"n": 300, "split_rev_join": 1951.5, "prepend_words": 1512.8, "scan_from_end": 872.6, "reverse_in_place": 908.2},
+    {"n": 1000, "split_rev_join": 5867.4, "prepend_words": 6513.5, "scan_from_end": 2815.6, "reverse_in_place": 2909.3},
+    {"n": 3000, "split_rev_join": 16810.0, "prepend_words": 32324.0, "scan_from_end": 8314.9, "reverse_in_place": 8573.8},
+    {"n": 10000, "split_rev_join": 64174.4, "prepend_words": 249152.4, "scan_from_end": 27481.2, "reverse_in_place": 28356.1}
+  ],
+  "long": [
+    {"n": 10, "split_rev_join": 91.1, "prepend_words": 58.3, "scan_from_end": 41.9, "reverse_in_place": 40.7},
+    {"n": 30, "split_rev_join": 121.2, "prepend_words": 88.8, "scan_from_end": 53.6, "reverse_in_place": 72.9},
+    {"n": 100, "split_rev_join": 218.8, "prepend_words": 183.0, "scan_from_end": 109.0, "reverse_in_place": 157.0},
+    {"n": 300, "split_rev_join": 518.9, "prepend_words": 490.2, "scan_from_end": 269.0, "reverse_in_place": 443.4},
+    {"n": 1000, "split_rev_join": 1576.8, "prepend_words": 1637.0, "scan_from_end": 825.9, "reverse_in_place": 1432.0},
+    {"n": 3000, "split_rev_join": 4562.3, "prepend_words": 5417.3, "scan_from_end": 2361.3, "reverse_in_place": 4214.4},
+    {"n": 10000, "split_rev_join": 14765.1, "prepend_words": 24623.7, "scan_from_end": 7619.7, "reverse_in_place": 13812.8}
+  ]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sum and product</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">sum and product</h1><p>Metode iteratora koje saberu ili pomnože sve elemente i vrate jedan broj.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.sum" target="_blank" rel="noopener">Iterator::sum ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.product" target="_blank" rel="noopener">Iterator::product ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold" target="_blank" rel="noopener">Iterator::fold ↗</a><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.try_fold" target="_blank" rel="noopener">Iterator::try_fold ↗</a></p></div></section>
+<section><h3>Šta rade</h3><div><p><code>sum</code> sabere sve što iterator daje, a <code>product</code> pomnoži. Oba potroše iterator i vrate jedan broj.</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> total: <span class="t-ty">i32</span> = nums.iter().sum();
+<span class="t-kw">let</span> times: <span class="t-ty">i32</span> = nums.iter().product();
+assert_eq!(total, <span class="t-num">8</span>);
+assert_eq!(times, <span class="t-num">12</span>);</pre>
+<p>Nizovi se pritom ne menjaju: <code>iter()</code> daje reference, a <code>sum</code> i <code>product</code> umeju da saberu i reference na brojeve.</p></div></section>
+<section><h3>Tip rezultata mora da se kaže</h3><div><p>Iz samog poziva se ne vidi u kom tipu treba računati. Tip se zadaje promenljivom, potpisom funkcije ili znakom <code>::&lt;&gt;</code>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> a: <span class="t-ty">i32</span> = nums.iter().sum(); <span class="t-com">// uz promenljivu</span>
+<span class="t-kw">let</span> b = nums.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(); <span class="t-com">// uz poziv</span>
+
+<span class="t-kw">fn</span> total(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    nums.iter().sum() <span class="t-com">// iz potpisa funkcije</span>
+}
+assert_eq!((a, b), (total(&amp;nums), <span class="t-num">8</span>));</pre>
+<p>Bez toga se ne prevodi:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+<span class="t-kw">if</span> nums.iter().sum() == <span class="t-num">8</span> {
+    println!(<span class="t-num">"osam"</span>);
+}</pre>
+<p>Kad se rezultat preda funkciji, tip se zaključi iz nje. U zadatku <a href="../problems/leetcode_0046_permutations/index.html#hip">Permutations</a> stoji <code>Vec::with_capacity((1..=n).product())</code>. Pošto <code>with_capacity</code> prima <code>usize</code>, množi se u tom tipu.</p></div></section>
+<section><h3>Prazan iterator</h3><div><p>Zbir ničega je 0, a proizvod ničega je 1. To su vrednosti od kojih sabiranje i množenje kreću:</p>
+<pre><span class="t-kw">let</span> none: [<span class="t-ty">i32</span>; <span class="t-num">0</span>] = [];
+assert_eq!(none.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">0</span>);
+assert_eq!(none.iter().product::&lt;<span class="t-ty">i32</span>&gt;(), <span class="t-num">1</span>);</pre>
+<p>Zato <a href="faktorijel.html">faktorijel</a> ne traži poseban slučaj za nulu:</p>
+<pre><span class="t-kw">let</span> factorial = |n: <span class="t-ty">u64</span>| (<span class="t-num">1</span>..=n).product::&lt;<span class="t-ty">u64</span>&gt;();
+assert_eq!(factorial(<span class="t-num">0</span>), <span class="t-num">1</span>);
+assert_eq!(factorial(<span class="t-num">5</span>), <span class="t-num">120</span>);</pre></div></section>
+<section><h3>Uz map i filter</h3><div><p>Najčešće se ne sabiraju sami elementi, nego nešto izvedeno iz njih:</p>
+<pre><span class="t-kw">let</span> words = [<span class="t-num">"jedan"</span>, <span class="t-num">"dva"</span>, <span class="t-num">"tri"</span>];
+<span class="t-kw">let</span> letters: <span class="t-ty">usize</span> = words.iter().map(|w| w.len()).sum();
+assert_eq!(letters, <span class="t-num">11</span>);
+
+<span class="t-kw">let</span> nums = [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">8</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> even: <span class="t-ty">i32</span> = nums.iter().filter(|&amp;&amp;x| x % <span class="t-num">2</span> == <span class="t-num">0</span>).sum();
+assert_eq!(even, <span class="t-num">10</span>);</pre>
+<p>Za brojanje postoji <code>count</code>, pa <code>map(|_| 1).sum()</code> nije potrebno.</p></div></section>
+<section><h3>Prekoračenje</h3><div><p>Ni <code>sum</code> ni <code>product</code> ne pređu sami u veći tip. Ako rezultat ne staje, u razvojnoj verziji program prekine rad, a u optimizovanoj se broj tiho prelomi. Zbir se zato računa u većem tipu:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">2_000_000_000</span>, <span class="t-num">2_000_000_000</span>];
+<span class="t-kw">let</span> total: <span class="t-ty">i64</span> = nums.iter().map(|&amp;x: &amp;<span class="t-ty">i32</span>| <span class="t-ty">i64</span>::from(x)).sum();
+assert_eq!(total, <span class="t-num">4_000_000_000</span>);</pre>
+<p>Pretvaranje mora da bude <b>pre</b> sabiranja. Izraz <code>nums.iter().sum::&lt;i32&gt;() as i64</code> prekorači još u <code>i32</code>. Više na stranici <a href="i64-from.html">i64::from</a>.</p>
+<p>Kod proizvoda veći tip često nije dovoljan, pa se množi sa proverom:</p>
+<pre><span class="t-kw">let</span> product = |nums: &amp;[<span class="t-ty">i64</span>]| {
+    nums.iter().try_fold(1_i64, |p, &amp;x| p.checked_mul(x))
+};
+assert_eq!(product(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]), <span class="t-ty">Some</span>(<span class="t-num">24</span>));
+assert_eq!(product(&amp;[<span class="t-ty">i64</span>::<span class="t-ty">MAX</span>, <span class="t-num">2</span>]), <span class="t-ty">None</span>);</pre>
+<p><code>try_fold</code> stane na prvom <code>None</code>. Vidi i <a href="checked-mul.html">checked_mul</a>.</p></div></section>
+<section><h3>Iterator od Option i Result</h3><div><p><code>sum</code> i <code>product</code> rade i kad elementi mogu da izostanu. Rezultat je tada ceo <code>Option</code> ili <code>Result</code>, i prva greška prekida računanje:</p>
+<pre><span class="t-kw">let</span> total: <span class="t-ty">Result</span>&lt;<span class="t-ty">i32</span>, _&gt; = <span class="t-num">"3 1 4"</span>.split(<span class="t-num">' '</span>).map(|t| t.parse::&lt;<span class="t-ty">i32</span>&gt;()).sum();
+assert_eq!(total, <span class="t-ty">Ok</span>(<span class="t-num">8</span>));
+
+<span class="t-kw">let</span> broken: <span class="t-ty">Result</span>&lt;<span class="t-ty">i32</span>, _&gt; = <span class="t-num">"3 x 4"</span>.split(<span class="t-num">' '</span>).map(|t| t.parse::&lt;<span class="t-ty">i32</span>&gt;()).sum();
+assert!(broken.is_err());</pre></div></section>
+<section><h3>Veza sa fold</h3><div><p>Oba su kraći zapis za <code>fold</code>:</p>
+<pre><span class="t-kw">let</span> nums = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+assert_eq!(nums.iter().sum::&lt;<span class="t-ty">i32</span>&gt;(), nums.iter().fold(<span class="t-num">0</span>, |a, x| a + x));
+assert_eq!(nums.iter().product::&lt;<span class="t-ty">i32</span>&gt;(), nums.iter().fold(<span class="t-num">1</span>, |a, x| a * x));</pre>
+<p><code>fold</code> ostaje za sve ostalo: kad se uz zbir pamti još nešto, ili kad se u svakom koraku i množi i sabira, kao kod čitanja broja cifru po cifru.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Decimalni brojevi.</b> Zbir zavisi od redosleda, jer se svaki međurezultat zaokružuje. Poređenje sa <code>==</code> ume da razočara.</li><li><b>Nula u proizvodu.</b> Jedna nula poništi sve. Opseg <code>0..=n</code> umesto <code>1..=n</code> je najčešći uzrok.</li><li><b>Zbir samo da bi se uporedio.</b> Kad se pita da li je zbir veći od granice, petlja koja stane ranije može da uštedi veći deo posla.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(n), jedan prolaz, bez dodatne memorije. Zbir celih brojeva prevodilac često pretvori u naredbe koje sabiraju više brojeva odjednom, pa je vrlo brz.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li><li><a href="../problems/leetcode_0060_permutation_sequence/index.html">60. Permutation Sequence</a>: Nađi k-ti po redu od svih n! redosleda cifara od 1 do n, bez pravljenja ostalih.</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0122_best_time_stock_2/index.html">122. Best Time to Buy and Sell Stock II</a>: Najveća ukupna zarada uz neograničen broj trgovina, sa najviše jednom akcijom u ruci.</li><li><a href="../problems/leetcode_0135_candy/index.html">135. Candy</a>: Najmanje bombona, tako da dete sa većom ocenom od suseda dobije više od njega.</li><li><a href="../problems/leetcode_0191_number_of_1_bits/index.html">191. Number of 1 Bits</a>: Prebroj jedinice u binarnom zapisu broja (Hamingova težina).</li><li><a href="../problems/leetcode_0209_minimum_size_subarray_sum/index.html">209. Minimum Size Subarray Sum</a>: Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="flat-map.html">flat_map</a><a class="tag" href="fold.html">fold</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="take.html">take</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":98,"of":117,"prev":{"name":"strip_prefix","href":"strip-prefix.html"},"next":{"name":"swap and reverse","href":"swap-i-reverse.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "any": [
+    {"n": 1, "range_recursion": 130.3, "by_count": 177.4, "insert_largest": 97.8, "shared_ranges": 355.5},
+    {"n": 2, "range_recursion": 416.1, "by_count": 355.3, "insert_largest": 257.9, "shared_ranges": 633.3},
+    {"n": 3, "range_recursion": 1425.4, "by_count": 926.4, "insert_largest": 779.7, "shared_ranges": 1153.9},
+    {"n": 4, "range_recursion": 4780.8, "by_count": 3528.6, "insert_largest": 2768.4, "shared_ranges": 2751.1},
+    {"n": 5, "range_recursion": 15548.6, "by_count": 10886.8, "insert_largest": 10303.7, "shared_ranges": 5671.6},
+    {"n": 6, "range_recursion": 51295.8, "by_count": 41895.1, "insert_largest": 42489.6, "shared_ranges": 14402.0},
+    {"n": 7, "range_recursion": 167760.3, "by_count": 163686.2, "insert_largest": 169912.6, "shared_ranges": 39839.5},
+    {"n": 8, "range_recursion": 544565.4, "by_count": 635429.3, "insert_largest": 644000.7, "shared_ranges": 111465.8},
+    {"n": 10, "range_recursion": 5456317.3, "by_count": 10356294.5, "insert_largest": 9923998.0, "shared_ranges": 1122720.4}
+  ]
+}

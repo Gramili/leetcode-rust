@@ -1,0 +1,12 @@
+{
+  "random": [
+    {"n": 10, "from_leaves": 123.1, "number_stack": 174.2, "morris": 291.5, "recursive": 116.9},
+    {"n": 100, "from_leaves": 1183.2, "number_stack": 1495.3, "morris": 3214.5, "recursive": 1171.9},
+    {"n": 1000, "from_leaves": 7839.9, "number_stack": 10192.2, "morris": 25801.5, "recursive": 7403.2}
+  ],
+  "full": [
+    {"n": 10, "from_leaves": 65.3, "number_stack": 122.8, "morris": 230.1, "recursive": 58.4},
+    {"n": 100, "from_leaves": 750.6, "number_stack": 1129.6, "morris": 2486.8, "recursive": 715.6},
+    {"n": 1000, "from_leaves": 9018.0, "number_stack": 9344.2, "morris": 26937.0, "recursive": 7072.9}
+  ]
+}

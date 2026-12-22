@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow and fast pointers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Slow and fast pointers</h1><p><b>Spori i brzi pokazivač.</b> Dva pokazivača idu istim putem, a razlika među njima govori ono što jedan ne može da sazna.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Povezana lista ne zna svoju dužinu i ne može se čitati unazad. Ko stoji na jednom čvoru, ne zna ni koliko je odmakao od početka ni koliko ima do kraja. Ali ako istim putem idu <b>dva</b> pokazivača, drugi može da služi kao merilo prvom.</p>
+<p>Postoje dva oblika:</p>
+<div class="scroll"><table><thead><tr><th>Oblik</th><th>Kako se kreću</th><th>Šta se saznaje</th></tr></thead><tbody><tr><td>Stalan razmak</td><td>Brzi krene n koraka ranije, pa idu istom brzinom</td><td>N-ti element od kraja</td></tr><tr><td>Dvostruka brzina</td><td>Brzi pravi dva koraka dok spori pravi jedan</td><td>Sredina liste, i da li postoji krug</td></tr></tbody></table></div>
+<p>Od običnih <a href="dva-pokazivaca.html">dva pokazivača</a> se razlikuje po tome što oba idu u <b>istom</b> smeru, i što je bitan njihov odnos, a ne elementi na kojima stoje. Zove se i „kornjača i zec“.</p></div></section>
+<section><h3>Stalan razmak: n-ti od kraja</h3><div><p>Brzi pokazivač odmakne n koraka. Zatim idu zajedno. Razmak se ne menja, pa kad brzi izađe iz liste, spori je tačno n mesta od kraja. Za n = 2:</p>
+<div class="strip"><div class="step"><span>brzi odmakao 2</span><div class="cells"><span class="c active"><b>4</b><small>spori</small></span><span class="c "><b>7</b></span><span class="c compare"><b>1</b><small>brzi</small></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>oba za jedan</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>7</b><small>spori</small></span><span class="c "><b>1</b></span><span class="c compare"><b>3</b><small>brzi</small></span><span class="c "><b>9</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>oba za jedan</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c active"><b>1</b><small>spori</small></span><span class="c "><b>3</b></span><span class="c compare"><b>9</b><small>brzi</small></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>brzi je na kraju</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c "><b>1</b></span><span class="c found"><b>3</b><small>spori</small></span><span class="c "><b>9</b></span><span class="c ghost"><b>&nbsp;</b><small>brzi</small></span></div></div></div>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from};
+
+<span class="t-com">/// Vrednost n-tog čvora od kraja; poslednji je prvi od kraja.</span>
+<span class="t-kw">fn</span> nth_from_end(head: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;, n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> fast = head;
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-com">// Ako lista nema n čvorova, odgovora nema.</span>
+        fast = &amp;fast.as_ref()?.next;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> slow = head;
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = fast {
+        fast = &amp;node.next;
+        slow = &amp;slow.as_ref()?.next;
+    }
+    slow.as_ref().map(|node| node.val)
+}
+
+<span class="t-kw">let</span> list = list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">9</span>]);
+assert_eq!(nth_from_end(&amp;list, <span class="t-num">2</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(nth_from_end(&amp;list, <span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>)); <span class="t-com">// prvi čvor</span>
+assert_eq!(nth_from_end(&amp;list, <span class="t-num">6</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Dvostruka brzina: sredina liste</h3><div><p>Kad brzi pravi dva koraka, on pređe ceo put dok spori pređe pola (LeetCode 876).</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c active"><b>4</b><small>spori</small></span><span class="c "><b>7</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>posle 1 kruga</span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>7</b><small>spori</small></span><span class="c compare"><b>1</b><small>brzi</small></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>posle 2 kruga</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c found"><b>1</b><small>spori</small></span><span class="c "><b>3</b></span><span class="c compare"><b>9</b><small>brzi</small></span></div></div></div>
+<pre><span class="t-kw">use</span> leetcode_types::{<span class="t-ty">ListNode</span>, list_from};
+
+<span class="t-kw">fn</span> middle(head: &amp;<span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">ListNode</span>&gt;&gt;) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> slow, <span class="t-kw">mut</span> fast) = (head, head);
+    <span class="t-com">// Brzi mora da ima oba koraka pred sobom.</span>
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(next) = fast.as_ref().and_then(|node| node.next.as_ref()) {
+        fast = &amp;next.next;
+        slow = &amp;slow.as_ref()?.next;
+    }
+    slow.as_ref().map(|node| node.val)
+}
+
+assert_eq!(middle(&amp;list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">9</span>])), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(middle(&amp;list_from(&amp;[<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">3</span>])), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// druga od dve sredine</span>
+assert_eq!(middle(&amp;<span class="t-ty">None</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Dvostruka brzina: ima li kruga</h3><div><p>Ako poslednji čvor pokazuje nazad na neki raniji, lista nema kraj, pa je brojanje beskonačno (LeetCode 141). Dva pokazivača to otkriju bez ikakvog pamćenja (<a href="../problems/leetcode_0141_linked_list_cycle/index.html#flojd">na sceni</a>):</p>
+<ul><li>bez kruga brzi stigne do kraja;</li><li>sa krugom oba pre ili kasnije uđu u njega. Brzi se tada u svakom koraku približi sporom za jedno mesto, pa ga sigurno stigne, i ne može da ga preskoči.</li></ul>
+<p>Isti postupak radi i bez liste, gde god svaka vrednost vodi do tačno jedne sledeće. U ovom primeru sledeći broj je zbir kvadrata cifara (<a href="../problems/leetcode_0202_happy_number/index.html#flojd">LeetCode 202</a>):</p>
+<pre><span class="t-kw">fn</span> next(<span class="t-kw">mut</span> n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> n &gt; <span class="t-num">0</span> {
+        sum += (n % <span class="t-num">10</span>) * (n % <span class="t-num">10</span>);
+        n /= <span class="t-num">10</span>;
+    }
+    sum
+}
+
+<span class="t-com">/// Da li niz stigne do 1, ili se vrti u krug?</span>
+<span class="t-kw">fn</span> is_happy(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> slow, <span class="t-kw">mut</span> fast) = (n, next(n));
+    <span class="t-kw">while</span> slow != fast {
+        slow = next(slow);
+        fast = next(next(fast));
+    }
+    slow == <span class="t-num">1</span> <span class="t-com">// i jedinica je krug: iz nje se stiže u nju samu</span>
+}
+
+assert!(is_happy(<span class="t-num">19</span>));
+assert!(!is_happy(<span class="t-num">2</span>));</pre>
+<p>Druga mogućnost je skup već viđenih vrednosti. On je jednostavniji, ali traži O(n) memorije, a dva pokazivača O(1).</p></div></section>
+<section><h3>Gde počinje krug</h3><div><p>Susret sporog i brzog kaže da krug postoji, ali mesto susreta nije početak kruga. Do početka vodi druga faza (LeetCode 142): jedan pokazivač se vrati na početak, drugi ostane na mestu susreta, i oba idu <b>po jedan</b> korak. Sretnu se tačno na početku kruga.</p>
+<p>Zašto: neka je rep dug a, krug c, a susret je b koraka iza početka kruga. Spori je prešao a + b, brzi 2(a + b), a razlika a + b je ceo broj krugova. Ko sa mesta susreta napravi a koraka, stoji a + b = k·c iza početka kruga, dakle baš na njemu. Toliko koraka treba i pokazivaču iz glave.</p>
+<div class="strip"><div class="step"><span>susret na #5</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>0</b></span><span class="c "><b>-4</b></span><span class="c "><b>2</b></span><span class="c active"><b>7</b><small>susret</small></span></div></div><div class="step"><span>druga faza</span><div class="cells"><span class="c active"><b>3</b><small>glava</small></span><span class="c "><b>2</b></span><span class="c "><b>0</b></span><span class="c "><b>-4</b></span><span class="c "><b>2</b></span><span class="c compare"><b>7</b><small>susret</small></span></div></div><div class="step"><span>posle 1 koraka</span><div class="cells"><span class="c "><b>3</b></span><span class="c found"><b>2</b><small>oba</small></span><span class="c "><b>0</b></span><span class="c "><b>-4</b></span><span class="c "><b>2</b></span><span class="c "><b>7</b></span></div></div></div>
+<p>Isto važi za svaki niz u kome svaka vrednost vodi na tačno jednu sledeću. Ovde je to <code>x -&gt; (x * x + 1) % 255</code>, od 3:</p>
+<pre><span class="t-kw">fn</span> next(x: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    (x * x + <span class="t-num">1</span>) % <span class="t-num">255</span>
+}
+
+<span class="t-com">/// (dužina repa, dužina kruga) za niz koji kreće od `start`.</span>
+<span class="t-kw">fn</span> cycle(start: <span class="t-ty">u32</span>) -&gt; (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> slow, <span class="t-kw">mut</span> fast) = (next(start), next(next(start)));
+    <span class="t-kw">while</span> slow != fast {
+        slow = next(slow);
+        fast = next(next(fast));
+    }
+    <span class="t-com">// Druga faza: iz početka i sa susreta, po jedan korak.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> from_start) = (<span class="t-num">0</span>, start);
+    <span class="t-kw">while</span> from_start != slow {
+        from_start = next(from_start);
+        slow = next(slow);
+        a += <span class="t-num">1</span>;
+    }
+    <span class="t-com">// Dužina kruga: jedan obilazak od njegovog početka.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> c, <span class="t-kw">mut</span> at) = (<span class="t-num">1</span>, next(slow));
+    <span class="t-kw">while</span> at != slow {
+        at = next(at);
+        c += <span class="t-num">1</span>;
+    }
+    (a, c)
+}
+
+<span class="t-com">// Provera grubom silom: indeks prvog ponavljanja.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![3u32];
+<span class="t-kw">while</span> !seen.contains(&amp;next(*seen.last().unwrap())) {
+    seen.push(next(*seen.last().unwrap()));
+}
+<span class="t-kw">let</span> first = seen.iter().position(|&amp;x| x == next(*seen.last().unwrap()));
+<span class="t-kw">let</span> (a, c) = cycle(<span class="t-num">3</span>);
+assert_eq!(<span class="t-ty">Some</span>(a), first);
+assert_eq!(a + c, seen.len());</pre>
+<p><b>Brentov postupak</b> je druga mogućnost: kornjača stoji, zec ide sam, a kornjača skače do zeca posle 1, 2, 4, 8… koraka. Broj koraka od poslednjeg skoka do susreta je dužina kruga, a početak se zatim nađe sa dva pokazivača na tom razmaku. Čita manje čvorova, ali nije uvek brži: u <a href="../problems/leetcode_0141_linked_list_cycle/index.html#brent">zadatku 141</a> je kad kruga nema brži od Flojdovog, a kad je cela lista krug sporiji, jer dva nezavisna pokazivača procesor čita uporedo. Obe faze na listi: <a href="../problems/leetcode_0142_linked_list_cycle_2/index.html#flojd">Flojd</a> i <a href="../problems/leetcode_0142_linked_list_cycle_2/index.html#brent">Brent</a>.</p></div></section>
+<section><h3>Šta Rust dozvoljava, a šta ne</h3><div><p>Dok oba pokazivača samo <b>čitaju</b>, problema nema: običnih referenci sme da bude koliko god treba. Svi primeri iznad su takvi.</p>
+<p>Nevolja nastaje kad spori treba nešto da <b>promeni</b>. Tada mu je potrebna promenljiva referenca, a dok ona postoji, ne sme da postoji nijedna druga na istu listu:</p>
+<pre><span class="t-kw">use</span> leetcode_types::list_from;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = list_from(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+<span class="t-kw">let</span> fast = &amp;head; <span class="t-com">// čita</span>
+<span class="t-kw">let</span> slow = &amp;<span class="t-kw">mut</span> head; <span class="t-com">// greška: fast je još u upotrebi</span>
+*slow = <span class="t-ty">None</span>;
+println!(<span class="t-num">"{:?}"</span>, fast);</pre>
+<p>Zabrana ima smisla: da se program preveo, <code>fast</code> bi pokazivao na oslobođenu listu. Izlazi su redom:</p>
+<ol><li><b>Prvo sve pročitaj, pa tek onda menjaj.</b> Referencom za čitanje se sazna koliko koraka treba, a zatim se tamo dođe promenljivom referencom. Bez dodatne memorije.</li><li><b>Kopija liste</b> za brzi pokazivač. Kratko, ali se plaća vremenom i memorijom.</li><li><b><code>unsafe</code></b> i obični pokazivači. Kompajler tada više ne čuva ispravnost.</li></ol>
+<p>Prvi i drugi izlaz se mogu uporediti u zadatku 19: <a href="../problems/leetcode_0019_remove_nth/index.html#dva_prolaza">dva prolaza</a> i <a href="../problems/leetcode_0019_remove_nth/index.html#spori_brzi">spori i brzi pokazivač</a>.</p></div></section>
+<section><h3>Da li je to zaista brže</h3><div><p>Često se kaže da je ovaj postupak bolji jer listu pređe jednom. Ali koraci se broje za oba pokazivača. Kod stalnog razmaka n u listi dužine L, brzi pravi L, a spori L − n koraka. Tačno toliko prave i dva odvojena prolaza: prvi da izbroji, drugi da stigne do mesta.</p>
+<p>Prava korist je negde drugde:</p>
+<ul><li>dužina ne može da se sazna, jer lista ima krug;</li><li>podaci stižu redom i mogu da se pročitaju samo jednom;</li><li>traži se odnos, na primer sredina, a dužina sama po sebi nije potrebna.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Provera pre dvostrukog koraka.</b> Brzi preskače jedan čvor, pa treba proveriti i njega i sledeći.</li><li><b>Pomeraj za jedan.</b> Da li spori treba da stane <b>na</b> traženom čvoru ili <b>ispred</b> njega? Za uklanjanje treba mesto ispred, ili <a href="mut-option.html">&amp;mut Option</a>, koji je baš to mesto.</li><li><b>Dve sredine.</b> Kod parnog broja čvorova postoje dve, a uslov petlje određuje koja se dobija.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0019_remove_nth/index.html">19. Remove Nth Node From End of List</a>: Ukloni n-ti čvor povezane liste, brojano od kraja.</li><li><a href="../problems/leetcode_0109_sorted_list_to_bst/index.html">109. Convert Sorted List to Binary Search Tree</a>: Od uređene povezane liste napravi uravnoteženo stablo pretrage.</li><li><a href="../problems/leetcode_0141_linked_list_cycle/index.html">141. Linked List Cycle</a>: Da li povezana lista ima krug, bez dodatne memorije.</li><li><a href="../problems/leetcode_0142_linked_list_cycle_2/index.html">142. Linked List Cycle II</a>: Nađi čvor u kom počinje krug povezane liste, bez dodatne memorije.</li><li><a href="../problems/leetcode_0160_intersection_lists/index.html">160. Intersection of Two Linked Lists</a>: Nađi čvor od kog dve povezane liste dele zajednički rep.</li><li><a href="../problems/leetcode_0166_fraction_to_decimal/index.html">166. Fraction to Recurring Decimal</a>: Zapiši razlomak decimalno, a deo koji se ponavlja stavi u zagrade.</li><li><a href="../problems/leetcode_0202_happy_number/index.html">202. Happy Number</a>: Da li se stalnim sabiranjem kvadrata cifara stiže do 1 ili se vrti u krug?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-mut-i-as-ref.html">as_mut and as_ref</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":119,"of":145,"prev":{"name":"Sliding window","href":"klizni-prozor.html"},"next":{"name":"Sorting","href":"sortiranje.html"}}]);</script>
+</body>
+</html>

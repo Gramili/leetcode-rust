@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle and stride</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Cycle and stride</h1><p>Kad se obrazac ponavlja, položaj se računa ostatkom pri deljenju, a ponavljanja se obilaze skokovima.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Ako se nešto ponavlja na svakih p koraka, ne mora da se prati korak po korak. Dovoljno je znati dužinu ponavljanja, <b>period</b>, i šta se dešava unutar jednog perioda. Iz toga slede dva alata:</p>
+<ul><li><code>i % p</code> kaže gde je korak i unutar svog ciklusa;</li><li><code>r, r + p, r + 2p, ...</code> nabraja sve korake koji su na istom mestu kao r.</li></ul>
+<div class="strip"><div class="step"><span>korak</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>ostatak, p = 3</span><div class="cells"><span class="c active"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>0</b></span><span class="c "><b>1</b></span></div></div></div></div></section>
+<section><h3>Položaj u ciklusu</h3><div><p>Koji je dan u nedelji za sto dana? Nije potrebno brojati:</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">DAYS</span>: [&amp;<span class="t-ty">str</span>; <span class="t-num">7</span>] = [<span class="t-num">"pon"</span>, <span class="t-num">"uto"</span>, <span class="t-num">"sre"</span>, <span class="t-num">"čet"</span>, <span class="t-num">"pet"</span>, <span class="t-num">"sub"</span>, <span class="t-num">"ned"</span>];
+
+<span class="t-kw">fn</span> day_after(today: <span class="t-ty">usize</span>, days: <span class="t-ty">usize</span>) -&gt; &amp;'static <span class="t-ty">str</span> {
+    <span class="t-ty">DAYS</span>[(today + days) % <span class="t-ty">DAYS</span>.len()]
+}
+
+assert_eq!(day_after(<span class="t-num">2</span>, <span class="t-num">100</span>), <span class="t-num">"pet"</span>); <span class="t-com">// 100 = 14 · 7 + 2</span>
+assert_eq!(day_after(<span class="t-num">6</span>, <span class="t-num">1</span>), <span class="t-num">"pon"</span>);</pre>
+<p>Isto radi i kružni niz: posle poslednjeg mesta dolazi prvo, dakle <code>(i + 1) % n</code>. U zadatku <a href="../problems/leetcode_0061_rotate_list/index.html#jedan_rez">Rotate List</a> ostatak svede dve milijarde pomeranja na najviše 499.</p></div></section>
+<section><h3>Tamo i nazad</h3><div><p>Kretanje koje se odbija između dva kraja takođe ima period. Sa k položaja, tamo se napravi k − 1 korak, i nazad isto toliko. Period je <b>2k − 2</b>, a ne 2k, jer se krajevi ne ponavljaju.</p>
+<div class="strip"><div class="step"><span>korak</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>red, k = 4</span><div class="cells"><span class="c active"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c active"><b>0</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Iz položaja u ciklusu red se dobija kao manja od dve udaljenosti do vrha:</p>
+<pre><span class="t-kw">fn</span> row_of(i: <span class="t-ty">usize</span>, k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> cycle = <span class="t-num">2</span> * k - <span class="t-num">2</span>;
+    <span class="t-kw">let</span> at = i % cycle;
+    at.min(cycle - at) <span class="t-com">// prva polovina ide dole, druga se vraća</span>
+}
+
+<span class="t-kw">let</span> rows: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">8</span>).map(|i| row_of(i, <span class="t-num">4</span>)).collect();
+assert_eq!(rows, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Skokovi umesto prolaska</h3><div><p>Kad su potrebni samo koraci sa istim ostatkom, ne mora se proveravati svaki. Kreni od prvog i skači za period:</p>
+<pre><span class="t-kw">let</span> text = <span class="t-num">"PAYPALISHIRING"</span>;
+<span class="t-kw">let</span> first_row: <span class="t-ty">String</span> = text.chars().step_by(<span class="t-num">6</span>).collect();
+assert_eq!(first_row, <span class="t-num">"PIN"</span>); <span class="t-com">// indeksi 0, 6 i 12</span></pre>
+<p>Tako radi izabrano rešenje za <a href="../problems/leetcode_0006_zigzag/index.html#indeksi">Zigzag Conversion</a>: za svaki red se skače pravo na njegova slova, pa se ništa ne pamti. O samoj metodi više piše na stranici <a href="step-by.html">step_by</a>.</p></div></section>
+<section><h3>Ogroman broj koraka</h3><div><p>Period pomaže i kad se traži stanje posle milijardu koraka. Pošto se posle p koraka sve vraća na isto, važno je samo <code>koraci % p</code>:</p>
+<pre><span class="t-com">/// Svetlo menja boju na svaki korak: zeleno, žuto, crveno.</span>
+<span class="t-kw">fn</span> light(steps: <span class="t-ty">u64</span>) -&gt; &amp;'static <span class="t-ty">str</span> {
+    [<span class="t-num">"zeleno"</span>, <span class="t-num">"žuto"</span>, <span class="t-num">"crveno"</span>][(steps % <span class="t-num">3</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span>]
+}
+
+assert_eq!(light(<span class="t-num">1_000_000_000</span>), <span class="t-num">"žuto"</span>); <span class="t-com">// 999.999.999 je deljivo sa 3</span></pre>
+<p>Ako period nije poznat, simuliraj i pamti viđena stanja. Kad se neko pojavi drugi put, razmak između ta dva pojavljivanja je period.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Period nula.</b> Za k = 1 izraz 2k − 2 je 0. Deljenje nulom prekida program, a tako i <code>step_by(0)</code>. Taj slučaj se rešava posebno.</li><li><b>Krajevi se broje jednom.</b> Period 2k umesto 2k − 2 je najčešća greška kod kretanja tamo i nazad.</li><li><b>Početni deo koji se ne ponavlja.</b> Nekad ciklus počne tek posle nekoliko koraka. Tada se oni prvo oduzmu.</li><li><b>Negativan broj.</b> U Rustu je <code>-1 % 7</code> jednako -1. Za korak unazad koristi <code>rem_euclid</code>:</li></ul>
+<pre>assert_eq!((-1_i32).rem_euclid(<span class="t-num">7</span>), <span class="t-num">6</span>); <span class="t-com">// dan pre ponedeljka je nedelja</span></pre></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0006_zigzag/index.html">6. Zigzag Conversion</a>: Upiši tekst cik-cak u redove, pa ga pročitaj red po red.</li><li><a href="../problems/leetcode_0061_rotate_list/index.html">61. Rotate List</a>: Pomeri povezanu listu za k mesta udesno.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="matematika.html">Math</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="step-by.html">step_by</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":28,"of":145,"prev":{"name":"Counting bits by position","href":"brojanje-bitova-po-mestu.html"},"next":{"name":"Cyclic sort","href":"ciklicna-zamena.html"}}]);</script>
+</body>
+</html>

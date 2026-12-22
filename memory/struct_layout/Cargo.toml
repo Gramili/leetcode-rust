@@ -1,0 +1,5 @@
+[package]
+name = "mem_struct_layout"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

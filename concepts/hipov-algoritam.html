@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heap's algorithm</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Heap's algorithm</h1><p><b>Hipov algoritam.</b> Obilazak svih redosleda u kom se svaki sledeći dobija jednom jedinom zamenom, bez vraćanja unazad.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Niz od n različitih elemenata ima n! <a href="permutacije.html">redosleda</a>. Hipov algoritam ih obiđe sve, a od jednog do drugog stiže <b>jednom zamenom dva elementa</b>. Manje od toga ne može, jer se dva različita redosleda razlikuju na bar dva mesta.</p>
+<p>Objavio ga je B. R. Hip (B. R. Heap) 1963. godine. Ime nema veze sa hipom, strukturom podataka, iako se na engleskom oba zovu <i>heap</i>.</p>
+<div class="strip"><div class="step"><span>polazni       </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>zamena 0 i 1  </span><div class="cells"><span class="c compare"><b>2</b></span><span class="c compare"><b>1</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>zamena 0 i 2  </span><div class="cells"><span class="c compare"><b>3</b></span><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span></div></div><div class="step"><span>zamena 0 i 1  </span><div class="cells"><span class="c compare"><b>1</b></span><span class="c compare"><b>3</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>zamena 0 i 2  </span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>zamena 0 i 1  </span><div class="cells"><span class="c compare"><b>3</b></span><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span></div></div></div></div></section>
+<section><h3>Od manjeg dela ka većem</h3><div><p>Posmatra se početak niza dužine k. Da bi se obišli svi njegovi redosledi, na njegovo poslednje mesto treba dovesti svaki od k elemenata, i svaki put obići sve redoslede prvih k − 1 mesta.</p>
+<p>To je isto kao kod <a href="vracanje-unazad.html">vraćanja unazad</a>. Razlika je u tome što se ovde posle obilaska ništa ne vraća na staro. Niz ostane ispremeštan, pa pravilo zamene mora to da uzme u obzir.</p></div></section>
+<section><h3>Pravilo o parnosti</h3><div><p>Neka je <code>i</code> poslednje mesto dela, brojano od nule. Dok se obilazi njegovih i + 1 elemenata, zamena se radi <code>i</code> puta:</p>
+<ul><li>ako je <code>i</code> <b>neparno</b>, menja se redom sa mestima 0, 1, 2, …</li><li>ako je <code>i</code> <b>parno</b>, menja se uvek sa mestom 0.</li></ul>
+<p>Razlog je u tome kako deo levo od mesta <code>i</code> izgleda pošto je obišao sve svoje redoslede. Dužina tog dela je baš <code>i</code>:</p>
+<div class="strip"><div class="step"><span>dužina 3, pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>dužina 3, posle </span><div class="cells"><span class="c compare"><b>3</b></span><span class="c "><b>2</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>dužina 4, pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>dužina 4, posle </span><div class="cells"><span class="c compare"><b>2</b></span><span class="c compare"><b>3</b></span><span class="c compare"><b>4</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>dužina 5, pre   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>dužina 5, posle </span><div class="cells"><span class="c compare"><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c compare"><b>1</b></span></div></div></div>
+<p><b>Neparna dužina</b> zameni samo krajeve. Ostali stoje gde su bili, pa ih treba uzimati redom, sa sve daljih mesta.</p>
+<p><b>Parna dužina</b> se cela ispremešta. Zajedno sa zamenom sa mesta 0, taj raspored pomera elemente u krug: svaki od i + 1 elemenata redom prođe kroz mesto <code>i</code>. Zato je uvek dobro isto mesto.</p></div></section>
+<section><h3>Kod</h3><div><p>Rekurzija može da se zameni brojačima. Brojač <code>turns[i]</code> kaže koliko je zamena mesto <code>i</code> već uradilo:</p>
+<pre><span class="t-kw">fn</span> heap_orders(<span class="t-kw">mut</span> items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> n = items.len();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> found = vec![items.clone()];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> turns = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> i = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> i &lt; n {
+        <span class="t-kw">if</span> turns[i] == i {
+            turns[i] = <span class="t-num">0</span>; <span class="t-com">// ovo mesto je videlo sve: pređi na sledeće</span>
+            i += <span class="t-num">1</span>;
+            <span class="t-kw">continue</span>;
+        }
+        <span class="t-kw">let</span> from = <span class="t-kw">if</span> i % <span class="t-num">2</span> == <span class="t-num">1</span> { turns[i] } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+        items.swap(from, i);
+        found.push(items.clone());
+        turns[i] += <span class="t-num">1</span>;
+        i = <span class="t-num">1</span>; <span class="t-com">// sve levo od mesta i se vrti ispočetka</span>
+    }
+    found
+}
+
+<span class="t-kw">let</span> all = heap_orders(vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert_eq!(all.len(), <span class="t-num">24</span>);
+assert_eq!(all[<span class="t-num">23</span>], [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">1</span>]);
+
+<span class="t-com">// Svi su različiti.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> sorted = all.clone();
+sorted.sort_unstable();
+sorted.dedup();
+assert_eq!(sorted.len(), <span class="t-num">24</span>);
+
+<span class="t-com">// Svaka dva uzastopna se razlikuju na tačno dva mesta.</span>
+<span class="t-kw">for</span> pair <span class="t-kw">in</span> all.windows(<span class="t-num">2</span>) {
+    <span class="t-kw">let</span> moved = pair[<span class="t-num">0</span>].iter().zip(&amp;pair[<span class="t-num">1</span>]).filter(|(a, b)| a != b);
+    assert_eq!(moved.count(), <span class="t-num">2</span>);
+}</pre>
+<p>Brojači rade kao brojčanik na kilometar-satu. Mesto 1 se okreće najbrže, a kad se neko mesto iscrpi, vraća se na nulu i pomeri se sledeće.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0046_permutations/index.html#hip">Permutations</a> se vidi svaki korak, uz brojače ispod niza. Na stranici sa <a href="../problems/leetcode_0046_permutations/index.html#poredjenje">poređenjem</a> su i brojke: posao između dva redosleda je toliko mali da najveći deo vremena odlazi na upis rezultata.</p></div></section>
+<section><h3>Složenost</h3><div><p>Zamena ima tačno n! − 1. Na jedno vraćanje brojača na nulu dođe u proseku više zamena, pa je prelaz na sledeći redosled <b>u proseku O(1)</b>. Ako se svaki redosled i kopira, ukupno je O(n · n!), a to je veličina samog rezultata.</p>
+<p>Dodatna memorija je O(n), za brojače ili za rekurziju.</p></div></section>
+<section><h3>Kada nije pravi izbor</h3><div><ul><li><b>Ima jednakih elemenata.</b> Algoritam gleda mesta, a ne vrednosti, pa bi isti redosled izašao više puta. Tada je bolji prelaz na sledeći redosled po veličini, kao u zadatku <a href="../problems/leetcode_0047_permutations_2/index.html#sledeci">Permutations II</a>.</li><li><b>Važan je poredak rezultata.</b> Ovde nema nikakvo očigledno pravilo. Za <a href="leksikografski-poredak.html">rečnički poredak</a> je potreban drugi postupak.</li><li><b>Postoje uslovi koji rano isključuju redoslede.</b> Ovaj obilazak ne gradi redosled sleva nadesno, pa nema grane koja bi mogla da se preskoči. <a href="odsecanje.html">Odsecanje</a> traži vraćanje unazad.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Parnost po mestu ili po dužini.</b> U mnogim opisima se broji od jedan ili se gleda dužina dela, pa uslov izgleda obrnuto. Ako se samo prepiše, greška se lako provuče.</li><li><b>Provera na premalom nizu.</b> Sa pogrešnim pravilom „uvek sa mesta 0“ je za tri elementa sve tačno, a tek za četiri nedostaju redosledi:</li></ul>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">fn</span> always_first(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = <span class="t-ty">HashSet</span>::from([items.clone()]);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> turns = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> i = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> i &lt; n {
+        <span class="t-kw">if</span> turns[i] == i {
+            turns[i] = <span class="t-num">0</span>;
+            i += <span class="t-num">1</span>;
+            <span class="t-kw">continue</span>;
+        }
+        items.swap(<span class="t-num">0</span>, i); <span class="t-com">// pogrešno za neparna mesta od 3 nadalje</span>
+        seen.insert(items.clone());
+        turns[i] += <span class="t-num">1</span>;
+        i = <span class="t-num">1</span>;
+    }
+    seen.len()
+}
+
+assert_eq!(always_first(<span class="t-num">3</span>), <span class="t-num">6</span>); <span class="t-com">// izgleda ispravno</span>
+assert_eq!(always_first(<span class="t-num">4</span>), <span class="t-num">18</span>); <span class="t-com">// a treba 24</span></pre>
+<ul><li><b>Suvišne zamene.</b> Česta rekurzivna verzija zameni i posle poslednjeg kruga. Redosledi su i tada svi tu, ali zamena ima više od n! − 1, i uzastopni redosledi se više ne razlikuju uvek na samo dva mesta.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0046_permutations/index.html">46. Permutations</a>: Svi redosledi u kojima mogu da stoje dati različiti brojevi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="leksikografski-poredak.html">Lexicographic order</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":54,"of":145,"prev":{"name":"Hash table","href":"hes-tabela.html"},"next":{"name":"Inclusion-exclusion","href":"ukljucivanje-i-iskljucivanje.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRU cache</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>LRU cache</h1><p><b>LRU keš.</b> Ograničena ostava koja, kad se napuni, izbacuje ono što najduže nije korišćeno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Keš čuva rezultate koje je skupo dobiti ponovo: odgovor sa servera, pročitan fajl, sličicu, rezultat dugog računa. Memorija nije beskonačna, pa keš ima <b>kapacitet</b>. Kad je pun, a stiže nov podatak, nešto mora da izađe.</p>
+<p>LRU (engleski: <i>least recently used</i>, najdavnije korišćen) je pravilo po kome izlazi ono što je najduže stajalo neupotrebljeno. Pretpostavka je da će ono što se skoro koristilo verovatno uskoro opet zatrebati. Za većinu stvarnih programa to važi: korisnik se vraća na iste stranice, program čita iste fajlove.</p>
+<p>Dve naredbe su dovoljne:</p>
+<ul><li><code>get(key)</code> vraća vrednost ili javlja da je nema. Pogodak se računa kao korišćenje.</li><li><code>put(key, value)</code> upisuje ili menja vrednost, i to je takođe korišćenje. Kad je keš pun, a ključ nov, prvo izbacuje najdavnije korišćen ključ.</li></ul></div></section>
+<section><h3>Kako izgleda na delu</h3><div><p>Kapacitet 3, levo je najdavnije, desno najskorije korišćen ključ:</p>
+<div class="strip"><div class="step"><span>put 1, 2, 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>get 1</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>put 4</span><div class="cells"><span class="c dim"><b>2</b><small>izlazi</small></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c active"><b>4</b></span></div></div><div class="step"><span>put 3</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c active"><b>3</b></span></div></div></div>
+<p>Posle <code>get 1</code> izlazi ključ 2, iako je upisan posle ključa 1: važi poslednje korišćenje, ne prvi upis. Posle <code>put 3</code> niko ne izlazi, jer ključ 3 već postoji.</p></div></section>
+<section><h3>Dve stvari odjednom</h3><div><p>Keš mora brzo da zna dve stvari: <b>gde je ključ</b> i <b>kojim redom su ključevi korišćeni</b>. <a href="hashmap.html">HashMap</a> odgovara na prvo, a redosled ne zna. Niz zna redosled, ali je vađenje iz sredine O(n).</p>
+<p>Klasičan spoj je mapa plus dvostruko <a href="povezana-lista.html">povezana lista</a>: mapa daje čvor ključa, a čvor se iz sredine liste vadi u O(1), jer zna oba suseda. Korišćen čvor ide na kraj liste, a izbacuje se prvi. U Rustu se lista najlakše pravi u jednom <code>Vec</code>, sa indeksima umesto pokazivača:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> { key: <span class="t-ty">i32</span>, prev: <span class="t-ty">usize</span>, next: <span class="t-ty">usize</span> }
+
+<span class="t-kw">struct</span> <span class="t-ty">Lru</span> { map: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">i32</span>, <span class="t-ty">usize</span>&gt;, nodes: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;, capacity: <span class="t-ty">usize</span> }
+
+<span class="t-kw">impl</span> <span class="t-ty">Lru</span> {
+    <span class="t-kw">fn</span> new(capacity: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-com">// nodes[0] je čuvar; lista je krug kroz njega.</span>
+        <span class="t-kw">let</span> guard = <span class="t-ty">Node</span> { key: <span class="t-num">0</span>, prev: <span class="t-num">0</span>, next: <span class="t-num">0</span> };
+        <span class="t-ty">Lru</span> { map: <span class="t-ty">HashMap</span>::new(), nodes: vec![guard], capacity }
+    }
+    <span class="t-kw">fn</span> unlink(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> (p, n) = (<span class="t-kw">self</span>.nodes[at].prev, <span class="t-kw">self</span>.nodes[at].next);
+        <span class="t-kw">self</span>.nodes[p].next = n;
+        <span class="t-kw">self</span>.nodes[n].prev = p;
+    }
+    <span class="t-kw">fn</span> push_back(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> last = <span class="t-kw">self</span>.nodes[<span class="t-num">0</span>].prev;
+        <span class="t-kw">self</span>.nodes[at].prev = last;
+        <span class="t-kw">self</span>.nodes[at].next = <span class="t-num">0</span>;
+        <span class="t-kw">self</span>.nodes[last].next = at;
+        <span class="t-kw">self</span>.nodes[<span class="t-num">0</span>].prev = at;
+    }
+    <span class="t-com">/// Korišćenje ključa; vraća izbačen ključ, ako ga ima.</span>
+    <span class="t-kw">fn</span> touch(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, key: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;at) = <span class="t-kw">self</span>.map.get(&amp;key) {
+            <span class="t-kw">self</span>.unlink(at);
+            <span class="t-kw">self</span>.push_back(at);
+            <span class="t-kw">return</span> <span class="t-ty">None</span>;
+        }
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> gone = <span class="t-ty">None</span>;
+        <span class="t-kw">let</span> at = <span class="t-kw">if</span> <span class="t-kw">self</span>.nodes.len() &lt;= <span class="t-kw">self</span>.capacity {
+            <span class="t-kw">self</span>.nodes.push(<span class="t-ty">Node</span> { key, prev: <span class="t-num">0</span>, next: <span class="t-num">0</span> });
+            <span class="t-kw">self</span>.nodes.len() - <span class="t-num">1</span>
+        } <span class="t-kw">else</span> {
+            <span class="t-kw">let</span> oldest = <span class="t-kw">self</span>.nodes[<span class="t-num">0</span>].next;
+            <span class="t-kw">self</span>.unlink(oldest);
+            <span class="t-kw">let</span> old = <span class="t-kw">self</span>.nodes[oldest].key;
+            <span class="t-kw">self</span>.map.remove(&amp;old);
+            gone = <span class="t-ty">Some</span>(old);
+            <span class="t-kw">self</span>.nodes[oldest].key = key;
+            oldest
+        };
+        <span class="t-kw">self</span>.map.insert(key, at);
+        <span class="t-kw">self</span>.push_back(at);
+        gone
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> lru = <span class="t-ty">Lru</span>::new(<span class="t-num">3</span>);
+<span class="t-kw">for</span> k <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>] {
+    assert_eq!(lru.touch(k), <span class="t-ty">None</span>);
+}
+assert_eq!(lru.touch(<span class="t-num">1</span>), <span class="t-ty">None</span>); <span class="t-com">// korišćenje, niko ne izlazi</span>
+assert_eq!(lru.touch(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// izlazi 2, a ne 1</span>
+assert_eq!(lru.touch(<span class="t-num">3</span>), <span class="t-ty">None</span>); <span class="t-com">// postoji, niko ne izlazi</span>
+assert_eq!(lru.touch(<span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>));</pre>
+<p><a href="cuvar-na-pocetku-liste.html">Čuvar</a> na mestu 0 uklanja sve posebne slučajeve: prazna lista, jedini čvor, prvi i poslednji. Kad je keš pun, nov ključ preuzima mesto izbačenog, pa niz nikad ne raste preko <code>capacity + 1</code>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Lista se menja samo na dva načina: korišćen čvor ide na kraj, a izbačen se skida sa početka. Zato je redosled u listi uvek redosled poslednjeg korišćenja, i prvi čvor je baš onaj koji LRU pravilo kaže da treba izbaciti. Mapa i lista se menjaju zajedno, pa je ključ u mapi tačno onda kad je njegov čvor u listi.</p></div></section>
+<section><h3>Drugi načini</h3><div><ul><li><b>Jedan niz</b> po redu korišćenja: sve je O(n), ali za keš od desetak ključeva je najbrži, jer nema mape.</li><li><b>Oznake vremena u <a href="uravnotezeno-stablo.html">uređenom stablu</a></b>: <code>BTreeMap</code> oznaka → ključ, a najmanja oznaka je najdavniji ključ. O(log n), i lako se proširi na istek po vremenu.</li><li><b>Red sa <a href="lenjo-brisanje.html">lenjim brisanjem</a></b>: svako korišćenje se dopiše na kraj <a href="vecdeque.html">VecDeque</a>, a zastareli zapisi se preskoče kad dođu na red. O(1) u proseku.</li><li><b>Približni LRU</b> (CLOCK, nasumično izbacivanje između nekoliko kandidata): koriste ih operativni sistemi i baze, jer je pravi redosled skup kad mnogo niti radi odjednom.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li>Kad se podaci čitaju jednom, redom (pregled celog fajla, izveštaj preko cele tabele), LRU je najgori mogući izbor: svaki nov podatak izbaci onaj koji bi sledeći zatrebao, i keš ne pogodi nikad.</li><li>Kad neki ključevi vrede više od drugih ili se koriste često, ali retko zaredom, bolje rade pravila koja broje korišćenja (LFU) ili kombinacije poput ARC.</li><li>Kad podatak zastareva, LRU to ne zna: treba dodati i rok važenja.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><code>get</code> koji pogodi mora da osveži redosled. Bez toga keš izbacuje pogrešan ključ.</li><li><code>put</code> postojećeg ključa ne izbacuje nikoga, ni kad je keš pun. Provera „ključ je nov“ ide pre provere „keš je pun“.</li><li>Pri izbacivanju ključ mora da izađe i iz mape i iz liste, inače mapa pokazuje na čvor koji sada drži drugi ključ.</li></ul>
+<p>Na delu, sa sva četiri načina i merenjem: <a href="../problems/leetcode_0146_lru_cache/index.html#lista">LRU Cache</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="impl-i-metode.html">impl and methods</a><a class="tag" href="lenjo-brisanje.html">Lazy deletion</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":29,"of":50,"prev":{"name":"Linked list","href":"povezana-lista.html"},"next":{"name":"Math","href":"matematika.html"}},{"label":"Strukture podataka","href":"strukture.html","at":13,"of":21,"prev":{"name":"Linked list","href":"povezana-lista.html"},"next":{"name":"Matrix","href":"matrica.html"}}]);</script>
+</body>
+</html>

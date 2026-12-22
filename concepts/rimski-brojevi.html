@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman numerals</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Roman numerals</h1><p><b>Rimski brojevi.</b> Zapis sa sedam slova, u kom se vrednosti sabiraju, a četvorke i devetke pišu oduzimanjem.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Sedam slova</h3><div><div class="scroll"><table><thead><tr><th>Slovo</th><th>I</th><th>V</th><th>X</th><th>L</th><th>C</th><th>D</th><th>M</th></tr></thead><tbody><tr><td>Vrednost</td><td>1</td><td>5</td><td>10</td><td>50</td><td>100</td><td>500</td><td>1000</td></tr></tbody></table></div>
+<p>Vrednosti idu naizmenično puta pet, pa puta dva. Zato svako decimalno mesto ima svoje slovo za jedan i slovo za pet, a slovo za deset je već slovo za jedan sledećeg mesta.</p>
+<p>Kod naših cifara vrednost zavisi od mesta: dvojka u 200 vredi sto puta više nego u 2. Kod rimskih slova ne zavisi. X je uvek deset, gde god da stoji. Od mesta zavisi samo <b>znak</b>, o čemu je reč u nastavku.</p></div></section>
+<section><h3>Sabiranje</h3><div><p>Slova se pišu od većih ka manjim i sabiraju:</p>
+<div class="strip"><div class="step"><span>LVIII = 58</span><div class="cells"><span class="c active"><b>L</b><small>50</small></span><span class="c active"><b>V</b><small>5</small></span><span class="c active"><b>I</b><small>1</small></span><span class="c active"><b>I</b><small>1</small></span><span class="c active"><b>I</b><small>1</small></span></div></div></div>
+<p>Isto slovo sme da se ponovi najviše tri puta. Slova V, L i D se ne ponavljaju, jer bi dva V bila isto što i jedno X.</p></div></section>
+<section><h3>Oduzimanje</h3><div><p>Za četiri bi trebalo četiri puta I, a to nije dozvoljeno. Zato se piše „pet manje jedan“: manje slovo <b>ispred</b> većeg. Isto važi za devet.</p>
+<div class="strip"><div class="step"><span>MCMXCIV = 1994</span><div class="cells"><span class="c active"><b>M</b><small>+1000</small></span><span class="c compare"><b>C</b><small>-100</small></span><span class="c active"><b>M</b><small>+1000</small></span><span class="c compare"><b>X</b><small>-10</small></span><span class="c active"><b>C</b><small>+100</small></span><span class="c compare"><b>I</b><small>-1</small></span><span class="c active"><b>V</b><small>+5</small></span></div></div></div>
+<p>Dozvoljeno je samo šest parova:</p>
+<div class="scroll"><table><thead><tr><th>Par</th><th>IV</th><th>IX</th><th>XL</th><th>XC</th><th>CD</th><th>CM</th></tr></thead><tbody><tr><td>Vrednost</td><td>4</td><td>9</td><td>40</td><td>90</td><td>400</td><td>900</td></tr></tbody></table></div>
+<p>Oduzima se uvek slovo za jedan sa istog mesta. Zato 49 nije <code>IL</code>, nego <code>XLIX</code>: četrdeset, pa devet. Ni 999 nije <code>IM</code>, nego <code>CMXCIX</code>.</p></div></section>
+<section><h3>Pisanje: mesto po mesto</h3><div><p>Broj se rastavi na hiljade, stotine, desetice i jedinice, i svako mesto se zapiše nezavisno. Nula se preskoči. Oblik je za sva mesta isti, menjaju se samo slova.</p>
+<div class="scroll"><table><thead><tr><th>Cifra</th><th>Jedinice</th><th>Desetice</th><th>Stotine</th></tr></thead><tbody><tr><td>1</td><td>I</td><td>X</td><td>C</td></tr><tr><td>2</td><td>II</td><td>XX</td><td>CC</td></tr><tr><td>3</td><td>III</td><td>XXX</td><td>CCC</td></tr><tr><td>4</td><td>IV</td><td>XL</td><td>CD</td></tr><tr><td>5</td><td>V</td><td>L</td><td>D</td></tr><tr><td>6</td><td>VI</td><td>LX</td><td>DC</td></tr><tr><td>7</td><td>VII</td><td>LXX</td><td>DCC</td></tr><tr><td>8</td><td>VIII</td><td>LXXX</td><td>DCCC</td></tr><tr><td>9</td><td>IX</td><td>XC</td><td>CM</td></tr></tbody></table></div>
+<pre><span class="t-com">/// Jedna cifra, ako su data slova za jedan, pet i deset na tom mestu.</span>
+<span class="t-kw">fn</span> digit(d: <span class="t-ty">usize</span>, one: &amp;<span class="t-ty">str</span>, five: &amp;<span class="t-ty">str</span>, ten: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">match</span> d {
+        <span class="t-num">9</span> =&gt; format!(<span class="t-num">"{one}{ten}"</span>),
+        <span class="t-num">5</span>..=<span class="t-num">8</span> =&gt; format!(<span class="t-num">"{five}{}"</span>, one.repeat(d - <span class="t-num">5</span>)),
+        <span class="t-num">4</span> =&gt; format!(<span class="t-num">"{one}{five}"</span>),
+        _ =&gt; one.repeat(d), <span class="t-com">// i nula: tekst je tada prazan</span>
+    }
+}
+
+assert_eq!(digit(<span class="t-num">7</span>, <span class="t-num">"I"</span>, <span class="t-num">"V"</span>, <span class="t-num">"X"</span>), <span class="t-num">"VII"</span>);
+assert_eq!(digit(<span class="t-num">7</span>, <span class="t-num">"X"</span>, <span class="t-num">"L"</span>, <span class="t-num">"C"</span>), <span class="t-num">"LXX"</span>);
+assert_eq!(digit(<span class="t-num">9</span>, <span class="t-num">"C"</span>, <span class="t-num">"D"</span>, <span class="t-num">"M"</span>), <span class="t-num">"CM"</span>);
+assert_eq!(digit(<span class="t-num">0</span>, <span class="t-num">"X"</span>, <span class="t-num">"L"</span>, <span class="t-num">"C"</span>), <span class="t-num">""</span>);</pre>
+<p>Tri načina da se to uradi su u zadatku <a href="../problems/leetcode_0012_integer_to_roman/index.html">Integer to Roman</a>.</p></div></section>
+<section><h3>Čitanje: pogled na desnog suseda</h3><div><p>Za čitanje nije potrebno znati šest parova. Dovoljno je jedno pravilo: slovo se oduzima ako je desno od njega veće, a inače se dodaje.</p>
+<pre><span class="t-kw">fn</span> value(letter: <span class="t-ty">char</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">match</span> letter {
+        <span class="t-num">'I'</span> =&gt; <span class="t-num">1</span>,
+        <span class="t-num">'V'</span> =&gt; <span class="t-num">5</span>,
+        <span class="t-num">'X'</span> =&gt; <span class="t-num">10</span>,
+        <span class="t-num">'L'</span> =&gt; <span class="t-num">50</span>,
+        <span class="t-num">'C'</span> =&gt; <span class="t-num">100</span>,
+        <span class="t-num">'D'</span> =&gt; <span class="t-num">500</span>,
+        <span class="t-num">'M'</span> =&gt; <span class="t-num">1000</span>,
+        _ =&gt; panic!(<span class="t-num">"nije rimsko slovo: {letter}"</span>),
+    }
+}
+
+<span class="t-kw">fn</span> read(roman: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> total, <span class="t-kw">mut</span> right) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> letter <span class="t-kw">in</span> roman.chars().rev() {
+        <span class="t-kw">let</span> v = value(letter);
+        total += <span class="t-kw">if</span> v &lt; right { -v } <span class="t-kw">else</span> { v };
+        right = v;
+    }
+    total
+}
+
+assert_eq!(read(<span class="t-num">"LVIII"</span>), <span class="t-num">58</span>);
+assert_eq!(read(<span class="t-num">"MCMXCIV"</span>), <span class="t-num">1994</span>);
+assert_eq!(read(<span class="t-num">"XLIX"</span>), <span class="t-num">49</span>);</pre>
+<p>Čita se zdesna, pa je desni sused uvek već poznat. Korak po korak je to prikazano u zadatku <a href="../problems/leetcode_0013_roman_to_integer/index.html#zdesna">Roman to Integer</a>.</p></div></section>
+<section><h3>Najveći broj i nula</h3><div><p>Najveći broj koji se ovim slovima piše po pravilima je 3999, <code>MMMCMXCIX</code>. Za 4000 bi trebalo slovo za 5000. Najduži zapis u tom opsegu nije za najveći broj, nego za 3888: <code>MMMDCCCLXXXVIII</code> ima 15 slova.</p>
+<p>Znaka za nulu nema. Zbog toga, i zbog toga što mesto ne određuje vrednost, računanje u ovom zapisu je nezgodno. Za sabiranje i množenje se broj prvo pročita, pa se na kraju opet zapiše.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Čitanje ne proverava ispravnost.</b> Funkcija <code>read</code> za <code>IIII</code> vraća 4, a za <code>IC</code> 99, iako nijedan od tih zapisa nije ispravan. Ako ulaz nije pouzdan, dobijeni broj treba vratiti u zapis i uporediti sa polaznim.</li><li><b>Stari natpisi ne prate uvek ova pravila.</b> Na brojčanicima satova se često vidi <code>IIII</code>. U zadacima važi samo stroži oblik opisan ovde.</li><li><b>Parovi se ne gledaju preko mesta.</b> U <code>XIX</code> je I ispred drugog X, pa se oduzima. Prvo X stoji ispred I, koje je manje, pa se dodaje.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0012_integer_to_roman/index.html">12. Integer to Roman</a>: Napiši ceo broj od 1 do 3999 rimskim brojevima.</li><li><a href="../problems/leetcode_0013_roman_to_integer/index.html">13. Roman to Integer</a>: Pročitaj rimski broj i vrati njegovu vrednost.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":38,"of":50,"prev":{"name":"Reverse Polish notation","href":"obrnuta-poljska-notacija.html"},"next":{"name":"Rotated array","href":"rotiran-niz.html"}}]);</script>
+</body>
+</html>

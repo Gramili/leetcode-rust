@@ -1,0 +1,12 @@
+{
+  "all": [
+    {"n": 1, "recursive": 31.1, "two_buffers": 49.3, "chain": 33.7},
+    {"n": 2, "recursive": 95.4, "two_buffers": 55.9, "chain": 55.2},
+    {"n": 5, "recursive": 505.1, "two_buffers": 81.2, "chain": 89.9},
+    {"n": 10, "recursive": 2771.6, "two_buffers": 217.3, "chain": 254.4},
+    {"n": 15, "recursive": 12648.9, "two_buffers": 1024.9, "chain": 1062.2},
+    {"n": 20, "recursive": 48446.7, "two_buffers": 2844.0, "chain": 3421.6},
+    {"n": 25, "recursive": 183107.5, "two_buffers": 9681.3, "chain": 13131.2},
+    {"n": 30, "recursive": 660387.1, "two_buffers": 36718.8, "chain": 53162.7}
+  ]
+}

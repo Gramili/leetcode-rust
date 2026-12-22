@@ -1,0 +1,14 @@
+{
+  "column": [
+    {"n": 10, "count_up": 51.6, "length_first": 36.3, "subtract_one": 36.5},
+    {"n": 100, "count_up": 240.0, "length_first": 40.8, "subtract_one": 39.4},
+    {"n": 1000, "count_up": 1576.5, "length_first": 46.4, "subtract_one": 43.0},
+    {"n": 10000, "count_up": 14968.6, "length_first": 42.6, "subtract_one": 41.1},
+    {"n": 100000, "count_up": 149664.9, "length_first": 44.1, "subtract_one": 42.5},
+    {"n": 1000000, "count_up": 1446063.0, "length_first": 47.1, "subtract_one": 44.7},
+    {"n": 10000000, "count_up": 14670213.0, "length_first": 48.3, "subtract_one": 44.9},
+    {"n": 100000000, "count_up": null, "length_first": 50.6, "subtract_one": 47.7},
+    {"n": 1000000000, "count_up": null, "length_first": 52.4, "subtract_one": 49.6},
+    {"n": 2147483647, "count_up": null, "length_first": 52.4, "subtract_one": 49.6}
+  ]
+}

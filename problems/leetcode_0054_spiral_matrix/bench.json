@@ -1,0 +1,26 @@
+{
+  "square": [
+    {"n": 2, "peel_and_turn": 178.1, "visited_marks": 182.5, "run_lengths": 87.3, "shrinking_bounds": 78.2},
+    {"n": 5, "peel_and_turn": 987.7, "visited_marks": 484.6, "run_lengths": 216.2, "shrinking_bounds": 144.6},
+    {"n": 10, "peel_and_turn": 3685.6, "visited_marks": 1463.3, "run_lengths": 509.3, "shrinking_bounds": 273.3},
+    {"n": 30, "peel_and_turn": 44314.3, "visited_marks": 9851.2, "run_lengths": 3327.3, "shrinking_bounds": 1345.4},
+    {"n": 100, "peel_and_turn": 1060031.0, "visited_marks": 106563.0, "run_lengths": 31595.8, "shrinking_bounds": 7945.4},
+    {"n": 300, "peel_and_turn": 20706788.5, "visited_marks": 808256.8, "run_lengths": 306079.6, "shrinking_bounds": 114378.9}
+  ],
+  "wide": [
+    {"n": 2, "peel_and_turn": 63.6, "visited_marks": 142.8, "run_lengths": 72.6, "shrinking_bounds": 67.6},
+    {"n": 5, "peel_and_turn": 402.8, "visited_marks": 328.5, "run_lengths": 137.2, "shrinking_bounds": 100.7},
+    {"n": 10, "peel_and_turn": 2805.7, "visited_marks": 1195.8, "run_lengths": 395.2, "shrinking_bounds": 157.6},
+    {"n": 30, "peel_and_turn": 53997.2, "visited_marks": 9536.6, "run_lengths": 2897.6, "shrinking_bounds": 742.5},
+    {"n": 100, "peel_and_turn": 860383.5, "visited_marks": 99063.4, "run_lengths": 29409.6, "shrinking_bounds": 4342.1},
+    {"n": 300, "peel_and_turn": 17672159.0, "visited_marks": 848320.5, "run_lengths": 288565.0, "shrinking_bounds": 81206.0}
+  ],
+  "tall": [
+    {"n": 2, "peel_and_turn": 139.8, "visited_marks": 225.2, "run_lengths": 100.9, "shrinking_bounds": 92.2},
+    {"n": 5, "peel_and_turn": 641.1, "visited_marks": 641.2, "run_lengths": 248.7, "shrinking_bounds": 205.5},
+    {"n": 10, "peel_and_turn": 3385.4, "visited_marks": 1761.3, "run_lengths": 568.6, "shrinking_bounds": 387.0},
+    {"n": 30, "peel_and_turn": 53983.0, "visited_marks": 12667.7, "run_lengths": 3703.9, "shrinking_bounds": 2106.7},
+    {"n": 100, "peel_and_turn": 857691.5, "visited_marks": 100333.2, "run_lengths": 32795.2, "shrinking_bounds": 12079.5},
+    {"n": 300, "peel_and_turn": 17713607.5, "visited_marks": 1020104.2, "run_lengths": 340698.2, "shrinking_bounds": 168061.9}
+  ]
+}

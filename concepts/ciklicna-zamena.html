@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclic sort</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Cyclic sort</h1><p><b>Ciklična zamena.</b> Kad broj sam kaže gde mu je mesto, niz se uređuje zamenama, bez poređenja i bez dodatne memorije.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Niz ima n mesta, a u njemu su brojevi od 1 do n. Tada se ne mora porediti broj sa brojem da bi se znalo gde koji ide: broj v pripada na mesto v − 1. Dovoljno je svaki odneti tamo.</p>
+<p>Kad se broj odnese na svoje mesto, tamo već neko stoji. Zato se njih dvoje zamene, pa se isto pitanje postavi za broj koji je upravo stigao.</p>
+<div class="strip"><div class="step"><span>3 ide na mesto 2  </span><div class="cells"><span class="c active"><b>3</b><small>0</small></span><span class="c "><b>1</b><small>1</small></span><span class="c compare"><b>4</b><small>2</small></span><span class="c "><b>2</b><small>3</small></span></div></div><div class="step"><span>4 ide na mesto 3  </span><div class="cells"><span class="c active"><b>4</b><small>0</small></span><span class="c "><b>1</b><small>1</small></span><span class="c found"><b>3</b><small>2</small></span><span class="c compare"><b>2</b><small>3</small></span></div></div><div class="step"><span>2 ide na mesto 1  </span><div class="cells"><span class="c active"><b>2</b><small>0</small></span><span class="c compare"><b>1</b><small>1</small></span><span class="c found"><b>3</b><small>2</small></span><span class="c found"><b>4</b><small>3</small></span></div></div><div class="step"><span>1 je na svom mestu</span><div class="cells"><span class="c found"><b>1</b><small>0</small></span><span class="c found"><b>2</b><small>1</small></span><span class="c found"><b>3</b><small>2</small></span><span class="c found"><b>4</b><small>3</small></span></div></div></div>
+<pre><span class="t-com">/// Brojevi moraju da budu tačno 1, 2, ..., n, bilo kojim redom.</span>
+<span class="t-kw">fn</span> to_own_places(numbers: &amp;<span class="t-kw">mut</span> [<span class="t-ty">usize</span>]) {
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..numbers.len() {
+        <span class="t-kw">while</span> numbers[i] != i + <span class="t-num">1</span> {
+            <span class="t-kw">let</span> home = numbers[i] - <span class="t-num">1</span>;
+            numbers.swap(i, home);
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = [<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">2</span>];
+to_own_places(&amp;<span class="t-kw">mut</span> numbers);
+assert_eq!(numbers, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<p>Naziv dolazi otuda što zamene prate krug: 3 istisne 4, 4 istisne 2, 2 istisne 1, a 1 se vrati tamo odakle se krenulo. Svaki raspored se sastoji od jednog ili više takvih krugova.</p></div></section>
+<section><h3>Zašto je O(n), iako ima petlju u petlji</h3><div><p>Svaka zamena dovede bar jedan broj na <b>konačno</b> mesto, i odatle se on više ne pomera. Brojeva ima n, pa je i zamena najviše n, i to ukupno za sve krugove spoljne petlje. Unutrašnja petlja može za jedno <code>i</code> da napravi mnogo zamena, ali onda za ostala nema šta da radi.</p>
+<p>Obično <a href="sortiranje.html">sortiranje</a> ne može ispod O(n log n) zato što koristi samo poređenja. Ovde se koristi nešto više: vrednost je ujedno i adresa. To je ista ideja kao kod <a href="direktno-adresiranje.html">direktnog adresiranja</a>, samo bez posebne tabele.</p></div></section>
+<section><h3>Kad u nizu ima i drugih brojeva</h3><div><p>Zadaci retko daju tačno brojeve od 1 do n. Obično ima ponovljenih i onih van opsega. Tada petlji trebaju još dva uslova:</p>
+<ul><li>broj van opsega nema svoje mesto, i ostavlja se gde jeste;</li><li>ako na mestu broja već stoji isti takav, zamena ništa ne menja, i mora da se stane.</li></ul>
+<pre><span class="t-com">/// Vraća brojeve od 1 do n kojih u nizu nema.</span>
+<span class="t-kw">fn</span> missing(<span class="t-kw">mut</span> numbers: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> n = numbers.len();
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">while</span> numbers[i] &gt;= <span class="t-num">1</span> &amp;&amp; numbers[i] <span class="t-kw">as</span> <span class="t-ty">usize</span> &lt;= n {
+            <span class="t-kw">let</span> home = numbers[i] <span class="t-kw">as</span> <span class="t-ty">usize</span> - <span class="t-num">1</span>;
+            <span class="t-kw">if</span> numbers[home] == numbers[i] {
+                <span class="t-kw">break</span>;
+            }
+            numbers.swap(i, home);
+        }
+    }
+    (<span class="t-num">1</span>..=n <span class="t-kw">as</span> <span class="t-ty">i32</span>)
+        .filter(|&amp;v| numbers[v <span class="t-kw">as</span> <span class="t-ty">usize</span> - <span class="t-num">1</span>] != v)
+        .collect()
+}
+
+assert_eq!(missing(vec![<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), [<span class="t-num">5</span>, <span class="t-num">6</span>]);
+assert_eq!(missing(vec![-<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">99</span>]), [<span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(missing(vec![<span class="t-num">2</span>, <span class="t-num">2</span>]), [<span class="t-num">1</span>]);</pre>
+<p>Drugi uslov je najčešće mesto greške. Bez njega se dva ista broja menjaju međusobno bez kraja, a program ne javlja ništa, nego samo stoji.</p>
+<p>Korak po korak se ovo vidi u zadatku <a href="../problems/leetcode_0041_first_missing_positive/index.html#svoje_mesto">First Missing Positive</a>.</p></div></section>
+<section><h3>Šta se sve može pročitati iz uređenog niza</h3><div><p>Posle prolaza je na mestu i ili broj i + 1, ili nešto pogrešno. Svako pogrešno mesto govori dve stvari:</p>
+<ul><li>broj i + 1 <b>nedostaje</b>;</li><li>broj koji tu stoji je <b>višak</b>: ponovljen ili van opsega.</li></ul>
+<p>Zato isti postupak rešava celu porodicu zadataka: koji broj nedostaje, koji se ponavlja, koji su svi takvi, ili koji je najmanji pozitivan kog nema.</p></div></section>
+<section><h3>Kad mesto zavisi od položaja</h3><div><p>Ista zamisao radi i kad vrednost ne govori ništa, ali se iz <b>položaja</b> zna kuda element ide. Kod pomeranja za k ukrug, sa mesta i ide se na (i + k) mod n. Broj se drži u ruci, spusti na svoje mesto, a u ruku ide onaj koji je tu stajao:</p>
+<pre><span class="t-kw">fn</span> rotate(numbers: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i32</span>], k: <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> n = numbers.len();
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> start, <span class="t-kw">mut</span> placed) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> placed &lt; n {
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> hand, <span class="t-kw">mut</span> at) = (numbers[start], start);
+        <span class="t-kw">loop</span> {
+            at = (at + k) % n;
+            std::mem::swap(&amp;<span class="t-kw">mut</span> hand, &amp;<span class="t-kw">mut</span> numbers[at]);
+            placed += <span class="t-num">1</span>;
+            <span class="t-kw">if</span> at == start {
+                <span class="t-kw">break</span>;
+            }
+        }
+        start += <span class="t-num">1</span>; <span class="t-com">// krug je zatvoren, a možda ih ima još</span>
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>];
+rotate(&amp;<span class="t-kw">mut</span> numbers, <span class="t-num">2</span>);
+assert_eq!(numbers, [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<p>Ovde iz vrednosti ne može da se pročita da li je na svom mestu, pa se smešteni broje. Krugova ima koliko je <a href="najveci-zajednicki-delilac.html">najveći zajednički delilac</a> za n i k. Vidi <a href="../problems/leetcode_0189_rotate_array/index.html#krugovi">Rotate Array</a>.</p></div></section>
+<section><h3>Poređenje sa oznakom u znaku</h3><div><p><a href="oznaka-u-znaku.html">Oznaka u znaku broja</a> rešava iste zadatke bez premeštanja. Razlika je u ovome:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Ciklična zamena</th><th>Oznaka u znaku</th></tr></thead><tbody><tr><td>Šta menja</td><td>raspored</td><td>znak</td></tr><tr><td>Negativni brojevi u ulazu</td><td>ne smetaju</td><td>moraju prvo da se uklone</td></tr><tr><td>Brojevi bez znaka</td><td>radi</td><td>ne radi</td></tr><tr><td>Sledeći korak</td><td>čeka broj koji je upravo stigao</td><td>ne zavisi od prethodnog</td></tr></tbody></table></div>
+<p>Poslednji red objašnjava zašto je zamena često sporija, iako je broj koraka sličan: procesor ne može da krene na sledeći broj dok prethodna zamena nije gotova.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b><code>while</code>, a ne <code>if</code>.</b> Broj koji stigne zamenom takođe mora da se obradi. Sa <code>if</code> bi ostao na pogrešnom mestu, a petlja se na njega ne bi vratila.</li><li><b>Granica pre pretvaranja.</b> Negativan <code>i32</code> pretvoren sa <code>as usize</code> postaje ogroman broj. Provera <code>&gt;= 1</code> mora da bude prva.</li><li><b>Menja ulaz.</b> Ako je raspored važan, potrebna je kopija, a time se gubi glavna prednost.</li><li><b>Brojevi od 0 do n − 1</b> idu na mesto v, bez oduzimanja. Pomešana dva dogovora daju grešku za jedan.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li><li><a href="../problems/leetcode_0189_rotate_array/index.html">189. Rotate Array</a>: Pomeri niz za k mesta udesno, ukrug i u mestu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="oznaka-u-znaku.html">Sign as a marker</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":29,"of":145,"prev":{"name":"Cycle and stride","href":"ciklus-i-korak.html"},"next":{"name":"Deleting rows","href":"brisanje-redova.html"}}]);</script>
+</body>
+</html>

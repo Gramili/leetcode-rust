@@ -1,0 +1,22 @@
+{
+  "equal": [
+    {"n": 10, "merge_sort": 126.1, "two_pointers": 60.3, "kth_element": 61.7, "partition": 52.0},
+    {"n": 30, "merge_sort": 256.8, "two_pointers": 81.1, "kth_element": 65.1, "partition": 60.3},
+    {"n": 100, "merge_sort": 673.0, "two_pointers": 168.3, "kth_element": 85.2, "partition": 79.2},
+    {"n": 300, "merge_sort": 1521.4, "two_pointers": 371.7, "kth_element": 93.0, "partition": 77.5},
+    {"n": 1000, "merge_sort": 4495.9, "two_pointers": 1238.2, "kth_element": 133.6, "partition": 119.3},
+    {"n": 3000, "merge_sort": 13195.1, "two_pointers": 6848.1, "kth_element": 243.3, "partition": 235.1},
+    {"n": 10000, "merge_sort": 54472.6, "two_pointers": 25580.0, "kth_element": 457.6, "partition": 434.7},
+    {"n": 30000, "merge_sort": 185445.0, "two_pointers": 82536.9, "kth_element": 1195.3, "partition": 1169.7}
+  ],
+  "one_short": [
+    {"n": 10, "merge_sort": 114.7, "two_pointers": 61.2, "kth_element": 61.1, "partition": 51.0},
+    {"n": 30, "merge_sort": 276.9, "two_pointers": 83.4, "kth_element": 64.5, "partition": 51.1},
+    {"n": 100, "merge_sort": 939.1, "two_pointers": 173.3, "kth_element": 75.7, "partition": 55.7},
+    {"n": 300, "merge_sort": 1895.6, "two_pointers": 402.2, "kth_element": 93.3, "partition": 65.3},
+    {"n": 1000, "merge_sort": 4449.0, "two_pointers": 1218.0, "kth_element": 142.7, "partition": 113.5},
+    {"n": 3000, "merge_sort": 11855.7, "two_pointers": 3494.1, "kth_element": 233.9, "partition": 196.7},
+    {"n": 10000, "merge_sort": 49415.0, "two_pointers": 11377.5, "kth_element": 449.7, "partition": 402.7},
+    {"n": 30000, "merge_sort": 169182.2, "two_pointers": 34032.3, "kth_element": 1179.3, "partition": 1132.4}
+  ]
+}

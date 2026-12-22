@@ -1,0 +1,29 @@
+{
+  "few": [
+    {"n": 3, "full_copy": 122.8, "row_col_flags": 96.2, "first_row_col": 44.9, "doomed_row": 48.3},
+    {"n": 10, "full_copy": 389.2, "row_col_flags": 193.0, "first_row_col": 186.0, "doomed_row": 170.1},
+    {"n": 20, "full_copy": 876.4, "row_col_flags": 463.5, "first_row_col": 460.0, "doomed_row": 399.3},
+    {"n": 50, "full_copy": 4252.0, "row_col_flags": 1657.4, "first_row_col": 1681.5, "doomed_row": 1284.1},
+    {"n": 100, "full_copy": 11927.9, "row_col_flags": 5804.3, "first_row_col": 5645.2, "doomed_row": 4439.6},
+    {"n": 200, "full_copy": 59191.7, "row_col_flags": 20516.3, "first_row_col": 24281.6, "doomed_row": 15349.4},
+    {"n": 300, "full_copy": 185675.7, "row_col_flags": 49900.3, "first_row_col": 49989.2, "doomed_row": 39329.5}
+  ],
+  "many": [
+    {"n": 3, "full_copy": 109.7, "row_col_flags": 85.3, "first_row_col": 38.6, "doomed_row": 41.2},
+    {"n": 10, "full_copy": 525.7, "row_col_flags": 198.0, "first_row_col": 244.2, "doomed_row": 204.1},
+    {"n": 20, "full_copy": 1890.4, "row_col_flags": 393.9, "first_row_col": 626.6, "doomed_row": 422.7},
+    {"n": 50, "full_copy": 17359.9, "row_col_flags": 1245.3, "first_row_col": 3134.0, "doomed_row": 1174.6},
+    {"n": 100, "full_copy": 146313.4, "row_col_flags": 4548.8, "first_row_col": 11669.6, "doomed_row": 3990.1},
+    {"n": 200, "full_copy": 1545443.0, "row_col_flags": 17102.8, "first_row_col": 44241.3, "doomed_row": 13623.1},
+    {"n": 300, "full_copy": 4076578.5, "row_col_flags": 41078.8, "first_row_col": 100219.7, "doomed_row": 32758.5}
+  ],
+  "none": [
+    {"n": 3, "full_copy": 109.7, "row_col_flags": 75.7, "first_row_col": 30.3, "doomed_row": 17.2},
+    {"n": 10, "full_copy": 340.6, "row_col_flags": 180.3, "first_row_col": 149.6, "doomed_row": 86.8},
+    {"n": 20, "full_copy": 807.6, "row_col_flags": 464.8, "first_row_col": 409.3, "doomed_row": 132.7},
+    {"n": 50, "full_copy": 4163.8, "row_col_flags": 1678.9, "first_row_col": 1549.4, "doomed_row": 483.6},
+    {"n": 100, "full_copy": 11603.3, "row_col_flags": 5955.9, "first_row_col": 5646.1, "doomed_row": 1699.9},
+    {"n": 200, "full_copy": 57653.7, "row_col_flags": 20737.6, "first_row_col": 23943.9, "doomed_row": 6893.4},
+    {"n": 300, "full_copy": 182684.3, "row_col_flags": 50434.6, "first_row_col": 50085.4, "doomed_row": 15112.9}
+  ]
+}

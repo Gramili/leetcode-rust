@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 5, "every_plan": 39.9, "memo": 85.6, "halves": 54.6, "two_sums": 13.8},
+    {"n": 10, "every_plan": 362.9, "memo": 129.4, "halves": 108.5, "two_sums": 18.2},
+    {"n": 20, "every_plan": 43952.9, "memo": 262.1, "halves": 228.7, "two_sums": 26.3},
+    {"n": 30, "every_plan": 5393473.5, "memo": 414.9, "halves": 325.8, "two_sums": 37.5},
+    {"n": 50, "every_plan": null, "memo": 740.9, "halves": 547.5, "two_sums": 56.3},
+    {"n": 100, "every_plan": null, "memo": 1651.3, "halves": 1076.3, "two_sums": 103.8}
+  ],
+  "zigzag": [
+    {"n": 5, "every_plan": 41.1, "memo": 85.0, "halves": 55.0, "two_sums": 14.2},
+    {"n": 10, "every_plan": 367.8, "memo": 128.3, "halves": 108.5, "two_sums": 18.6},
+    {"n": 20, "every_plan": 45099.4, "memo": 257.9, "halves": 216.0, "two_sums": 26.4},
+    {"n": 30, "every_plan": 5751078.0, "memo": 449.8, "halves": 325.8, "two_sums": 37.7},
+    {"n": 50, "every_plan": null, "memo": 766.8, "halves": 552.8, "two_sums": 56.0},
+    {"n": 100, "every_plan": null, "memo": 1686.4, "halves": 1172.6, "two_sums": 105.9}
+  ]
+}

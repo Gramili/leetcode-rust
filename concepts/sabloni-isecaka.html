@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice patterns</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">Slice patterns</h1><p><b>Šabloni isečaka.</b> Uzorci kao [prvi, ostatak @ ..], koji niz istovremeno provere i rastave na delove.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/reference/patterns.html#slice-patterns" target="_blank" rel="noopener">Šabloni isečaka (referenca jezika) ↗</a><a href="https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html" target="_blank" rel="noopener">Šabloni i poklapanje (knjiga) ↗</a><a href="https://doc.rust-lang.org/std/primitive.slice.html" target="_blank" rel="noopener">Tip isečka ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>match</code> i <code>if let</code> umeju da gledaju i unutar niza. Uzorak u uglastim zagradama opisuje koliko elemenata ima i kakvi su, a usput im daje imena. Zamenjuje proveru dužine i čitanje po indeksu.</p>
+<pre><span class="t-kw">fn</span> describe(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">match</span> numbers {
+        [] =&gt; <span class="t-num">"prazan"</span>.to_string(),
+        [one] =&gt; format!(<span class="t-num">"samo {one}"</span>),
+        [first, .., last] =&gt; format!(<span class="t-num">"od {first} do {last}"</span>),
+    }
+}
+
+assert_eq!(describe(&amp;[]), <span class="t-num">"prazan"</span>);
+assert_eq!(describe(&amp;[<span class="t-num">7</span>]), <span class="t-num">"samo 7"</span>);
+assert_eq!(describe(&amp;[<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>]), <span class="t-num">"od 3 do 2"</span>);</pre></div></section>
+<section><h3>Dve tačke</h3><div><p><code>..</code> u uzorku znači „bilo koliko elemenata, pa i nijedan“. Može da stoji na početku, u sredini ili na kraju, ali samo jednom, jer inače ne bi bilo jasno gde koji deo počinje.</p>
+<p>Ako je taj deo potreban, dobija ime pomoću znaka <code>@</code>:</p>
+<div class="strip"><div class="step"><span>[first, rest @ ..]</span><div class="cells"><span class="c active"><b>3</b><small>first</small></span><span class="c compare"><b>8</b></span><span class="c compare"><b>11</b></span><span class="c compare"><b>2</b></span></div></div><div class="step"><span>[rest @ .., last]</span><div class="cells"><span class="c compare"><b>3</b></span><span class="c compare"><b>8</b></span><span class="c compare"><b>11</b></span><span class="c active"><b>2</b><small>last</small></span></div></div></div>
+<pre><span class="t-kw">let</span> numbers = [<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>];
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> [first, rest @ ..] = &amp;numbers[..] {
+    assert_eq!(*first, <span class="t-num">3</span>);
+    assert_eq!(rest, [<span class="t-num">8</span>, <span class="t-num">11</span>, <span class="t-num">2</span>]);
+}
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> [middle @ .., last] = &amp;numbers[..] {
+    assert_eq!(middle, [<span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">11</span>]);
+    assert_eq!(*last, <span class="t-num">2</span>);
+}</pre>
+<p><code>rest</code> je i sam isečak, pogled na isti niz. Ništa se ne kopira, koliko god niz bio dug.</p></div></section>
+<section><h3>Određene vrednosti na određenom mestu</h3><div><p>Na svakom mestu može da stoji i konkretna vrednost. Tada uzorak odgovara samo nizovima koji je tu imaju:</p>
+<pre><span class="t-kw">fn</span> command(line: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">String</span> {
+    <span class="t-kw">match</span> line {
+        [<span class="t-num">"kraj"</span>] =&gt; <span class="t-num">"izlaz"</span>.to_string(),
+        [<span class="t-num">"idi"</span>, place] =&gt; format!(<span class="t-num">"kreće ka: {place}"</span>),
+        [<span class="t-num">"uzmi"</span>, things @ ..] =&gt; format!(<span class="t-num">"predmeta: {}"</span>, things.len()),
+        _ =&gt; <span class="t-num">"nepoznato"</span>.to_string(),
+    }
+}
+
+assert_eq!(command(&amp;[<span class="t-num">"idi"</span>, <span class="t-num">"sever"</span>]), <span class="t-num">"kreće ka: sever"</span>);
+assert_eq!(command(&amp;[<span class="t-num">"uzmi"</span>, <span class="t-num">"mapa"</span>, <span class="t-num">"lampa"</span>]), <span class="t-num">"predmeta: 2"</span>);
+assert_eq!(command(&amp;[<span class="t-num">"idi"</span>]), <span class="t-num">"nepoznato"</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0010_regular_expression/index.html#rekurzija">Regular Expression Matching</a> uzorak <code>[x, b'*', rest @ ..]</code> traži bilo koji znak, pa baš zvezdicu. Time su prepoznavanje i rastavljanje obrasca jedan red.</p></div></section>
+<section><h3>Rekurzija bez indeksa</h3><div><p>Uzorak prirodno deli niz na prvi element i ostatak, baš kako rekurziji treba:</p>
+<pre><span class="t-kw">fn</span> is_sorted(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">match</span> numbers {
+        [a, b, ..] <span class="t-kw">if</span> a &gt; b =&gt; <span class="t-kw">false</span>,
+        [_, rest @ ..] =&gt; is_sorted(rest),
+        [] =&gt; <span class="t-kw">true</span>,
+    }
+}
+
+assert!(is_sorted(&amp;[<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">7</span>]));
+assert!(!is_sorted(&amp;[<span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">7</span>]));</pre>
+<p>Prva grana ima i uslov, opisan na stranici <a href="match-sa-uslovom.html">match sa uslovom</a>.</p></div></section>
+<section><h3>Kompajler proverava dužine</h3><div><p><code>match</code> mora da pokrije svaku moguću dužinu. Ako se izostavi prazan niz, program se ne prevodi:</p>
+<pre><span class="t-kw">fn</span> first(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">match</span> numbers {
+        [first, ..] =&gt; *first, <span class="t-com">// greška: nije pokriven slučaj []</span>
+    }
+}</pre>
+<p>Sa <code>numbers[0]</code> bi ista greška ostala skrivena do pokretanja.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled grana.</b> Uža mora da bude pre šire. <code>[x, rest @ ..]</code> odgovara svakom nepraznom nizu, pa sve posle nje važi samo za prazan.</li><li><b>Dobijaju se reference.</b> Kad je ulaz <code>&amp;[i32]</code>, <code>first</code> je <code>&amp;i32</code>, pa se za vrednost piše <code>*first</code>, ili se referenca odmah skine u uzorku: <code>[&amp;first, ..]</code>.</li><li><b><code>Vec</code> mora prvo u isečak.</b> Uzorak radi nad <code>&amp;[T]</code>, pa se piše <code>match numbers.as_slice()</code> ili <code>&amp;numbers[..]</code>.</li><li><b>Tekst nema ovakve uzorke.</b> Prvo ga pretvori u bajtove: <a href="as-bytes.html">as_bytes</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0010_regular_expression/index.html">10. Regular Expression Matching</a>: Da li obrazac sa tačkom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0017_letter_combinations/index.html">17. Letter Combinations of a Phone Number</a>: Nabroj sve reči koje mogu da se otkucaju datim ciframa.</li><li><a href="../problems/leetcode_0044_wildcard_matching/index.html">44. Wildcard Matching</a>: Da li obrazac sa upitnikom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0053_maximum_subarray/index.html">53. Maximum Subarray</a>: Nađi neprekidan deo niza sa najvećim zbirom.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0092_reverse_list_2/index.html">92. Reverse Linked List II</a>: Obrni deo povezane liste između dva zadata mesta.</li><li><a href="../problems/leetcode_0121_best_time_stock/index.html">121. Best Time to Buy and Sell Stock</a>: Najveća razlika kasnije i ranije cene: jedna kupovina, pa jedna prodaja.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0198_house_robber/index.html">198. House Robber</a>: Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0211_design_add_and_search_words/index.html">211. Design Add and Search Words Data Structure</a>: Struktura za reči u kojoj pretraga prima i tačku, umesto bilo kog jednog slova.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li><li><a href="../problems/leetcode_0223_rectangle_area/index.html">223. Rectangle Area</a>: Površina koju zajedno pokrivaju dva pravougaonika sa stranama uporednim sa osama.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="split-first.html">split_first and split_last</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":84,"of":117,"prev":{"name":"Slice","href":"isecak.html"},"next":{"name":"sort_by","href":"sort-by.html"}}]);</script>
+</body>
+</html>

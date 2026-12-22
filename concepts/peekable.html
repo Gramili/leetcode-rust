@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>peekable</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">peekable</h1><p>Iterator kome može da se vidi sledeći element pre nego što se uzme.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.peekable" target="_blank" rel="noopener">Iterator::peekable ↗</a><a href="https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.peek" target="_blank" rel="noopener">Peekable::peek ↗</a><a href="https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.next_if" target="_blank" rel="noopener">Peekable::next_if ↗</a></p></div></section>
+<section><h3>Problem koji rešava</h3><div><p>Običan iterator ume samo <code>next</code>: uzmi sledeći. Često treba odlučiti <b>da li</b> ga uzeti, a to se ne zna dok se ne vidi. Kad se jednom uzme, ne može da se vrati.</p>
+<p><code>peekable</code> od bilo kog iteratora napravi takav koji ume i da pogleda:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>].into_iter().peekable();
+
+assert_eq!(nums.peek(), <span class="t-ty">Some</span>(&amp;<span class="t-num">3</span>)); <span class="t-com">// samo pogled</span>
+assert_eq!(nums.peek(), <span class="t-ty">Some</span>(&amp;<span class="t-num">3</span>)); <span class="t-com">// i dalje je tu</span>
+assert_eq!(nums.next(), <span class="t-ty">Some</span>(<span class="t-num">3</span>)); <span class="t-com">// sada je uzet</span>
+assert_eq!(nums.peek(), <span class="t-ty">Some</span>(&amp;<span class="t-num">5</span>));</pre>
+<p>Iznutra je jednostavno: kad se prvi put pogleda, element se uzme i odloži na jedno mesto sa strane. Sledeći <code>next</code> ga pročita odatle.</p></div></section>
+<section><h3>next_if: uzmi samo ako odgovara</h3><div><p>Najčešća upotreba je „uzimaj dok važi uslov“. Metoda <code>next_if</code> pogleda i, ako uslov važi, uzme. Inače vrati <code>None</code>, a element ostane:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">9</span>].into_iter().peekable();
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> small = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(x) = nums.next_if(|&amp;x| x &lt; <span class="t-num">5</span>) {
+    small.push(x);
+}
+
+assert_eq!(small, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(nums.next(), <span class="t-ty">Some</span>(<span class="t-num">7</span>)); <span class="t-com">// prvi koji nije odgovarao</span></pre>
+<p>Ovde je razlika prema <a href="take-while.html">take_while</a>: on mora da uzme prvi element koji ne odgovara da bi ga proverio, i taj element se izgubi.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">9</span>].into_iter();
+<span class="t-kw">let</span> small: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = nums.by_ref().take_while(|&amp;x| x &lt; <span class="t-num">5</span>).collect();
+assert_eq!(small, [<span class="t-num">1</span>, <span class="t-num">2</span>]);
+assert_eq!(nums.next(), <span class="t-ty">Some</span>(<span class="t-num">9</span>)); <span class="t-com">// sedmice više nema</span></pre></div></section>
+<section><h3>Prolaz iz više delova</h3><div><p>Kad se niz sastoji od delova koji idu jedan za drugim, svaki deo dobije svoju petlju nad istim iteratorom. Nastavlja se tačno tamo gde je prethodna stala. Tako u zadatku <a href="../problems/leetcode_0057_insert_interval/index.html#tri_dela">Insert Interval</a> idu levi, pa srednji, pa desni:</p>
+<pre><span class="t-kw">let</span> list = [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)];
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> start, <span class="t-kw">mut</span> end) = (<span class="t-num">4</span>, <span class="t-num">8</span>);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rest = list.into_iter().peekable();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-ty">Vec</span>::new();
+
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(iv) = rest.next_if(|iv| iv.<span class="t-num">1</span> &lt; start) {
+    result.push(iv);
+}
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(iv) = rest.next_if(|iv| iv.<span class="t-num">0</span> &lt;= end) {
+    start = start.min(iv.<span class="t-num">0</span>);
+    end = end.max(iv.<span class="t-num">1</span>);
+}
+result.push((start, end));
+result.extend(rest); <span class="t-com">// i onaj koji je samo pogledan</span>
+
+assert_eq!(result, [(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">8</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>)]);</pre>
+<p>Sa indeksom bi radilo isto, uz proveru <code>i &lt; list.len()</code> u svakom uslovu. Iterator to radi sam, i daje elemente u vlasništvo umesto referenci.</p></div></section>
+<section><h3>Čitanje broja iz teksta</h3><div><p>Kad se tekst čita znak po znak, kraj broja se vidi tek na prvom znaku koji nije cifra. Taj znak pripada sledećem delu, pa ne sme da se potroši:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> chars = <span class="t-num">"12+345"</span>.chars().peekable();
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> number = <span class="t-num">0</span>;
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(digit) = chars.next_if(<span class="t-ty">char</span>::is_ascii_digit) {
+    number = number * <span class="t-num">10</span> + digit.to_digit(<span class="t-num">10</span>).unwrap();
+}
+
+assert_eq!(number, <span class="t-num">12</span>);
+assert_eq!(chars.next(), <span class="t-ty">Some</span>(<span class="t-num">'+'</span>));</pre></div></section>
+<section><h3>Dva toka odjednom</h3><div><p>Kod <a href="spajanje-sortiranih-nizova.html">spajanja sortiranih nizova</a> se gledaju oba sledeća, a uzima se samo manji:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> a = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>].into_iter().peekable();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> b = [<span class="t-num">2</span>, <span class="t-num">4</span>].into_iter().peekable();
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> merged = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">while</span> <span class="t-kw">let</span> (<span class="t-ty">Some</span>(x), <span class="t-ty">Some</span>(y)) = (a.peek(), b.peek()) {
+    <span class="t-kw">if</span> x &lt;= y {
+        merged.extend(a.next());
+    } <span class="t-kw">else</span> {
+        merged.extend(b.next());
+    }
+}
+merged.extend(a);
+merged.extend(b);
+assert_eq!(merged, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]);</pre>
+<p><code>extend</code> prima i <code>Option</code>: za <code>Some</code> doda jedan element, a za <code>None</code> nijedan.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Mora <code>mut</code>.</b> I samo gledanje menja iterator, jer možda prvi put uzima element. Zato <code>peek</code> traži <code>&amp;mut self</code>.</li><li><b>Referenca na referencu.</b> Nad <code>iter()</code> je element već referenca, pa <code>peek</code> vraća <code>Option&lt;&amp;&amp;T&gt;</code>. Uz <code>into_iter()</code> ili <code>copied()</code> je čitljivije.</li><li><b>Vidi se samo jedan unapred.</b> Za dva unapred treba <a href="isecak.html">isečak</a> i indeks, ili <code>windows</code>.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Pogled i uzimanje su O(1). Dodatna memorija je mesto za jedan element.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0057_insert_interval/index.html">57. Insert Interval</a>: Ubaci interval u uređen spisak razdvojenih i spoji sve što dodiruje.</li><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li><li><a href="../problems/leetcode_0188_best_time_to_buy_and_sell_stock_4/index.html">188. Best Time to Buy and Sell Stock IV</a>: Najveća zarada na poznatim cenama sa najviše k kupovina i prodaja.</li><li><a href="../problems/leetcode_0218_the_skyline_problem/index.html">218. The Skyline Problem</a>: Zajednički obris preklopljenih zgrada: tačke na kojima se najveća visina menja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="parse.html">parse</a><a class="tag" href="take-while.html">take_while</a><a class="tag" href="while-let.html">while let</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":71,"of":117,"prev":{"name":"partition_point","href":"partition-point.html"},"next":{"name":"position","href":"position.html"}}]);</script>
+</body>
+</html>

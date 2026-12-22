@@ -1,0 +1,31 @@
+{
+  "redak": [
+    {"n": 10, "doubling": 4540.7, "floyd": 1493.7, "johnson": 4337.6, "bellman": 3079.1},
+    {"n": 30, "doubling": 66181.2, "floyd": 17727.9, "johnson": 55186.9, "bellman": 37704.3},
+    {"n": 100, "doubling": 1705301.1, "floyd": 449286.7, "johnson": 707457.6, "bellman": 491226.5},
+    {"n": 200, "doubling": 12386864.0, "floyd": 3798481.8, "johnson": 3473421.5, "bellman": 2350376.2},
+    {"n": 300, "doubling": 53580104.0, "floyd": 12674875.0, "johnson": 7782837.0, "bellman": 5359498.0},
+    {"n": 1000, "doubling": null, "floyd": 499315925.0, "johnson": 103118412.0, "bellman": 72258383.0}
+  ],
+  "gust": [
+    {"n": 10, "doubling": 4378.4, "floyd": 1601.7, "johnson": 10404.7, "bellman": 7397.9},
+    {"n": 30, "doubling": 83785.3, "floyd": 24833.9, "johnson": 193983.4, "bellman": 226950.2},
+    {"n": 100, "doubling": 3029113.0, "floyd": 621068.2, "johnson": 4371117.5, "bellman": 10259603.0},
+    {"n": 200, "doubling": 24760179.0, "floyd": 5253519.0, "johnson": 27524293.0, "bellman": 85654405.0},
+    {"n": 300, "doubling": 80601564.0, "floyd": 17532798.0, "johnson": 82798036.0, "bellman": 283042282.0},
+    {"n": 1000, "doubling": null, "floyd": 661090608.0, "johnson": 2789072999.0, "bellman": null}
+  ],
+  "gustina": [
+    {"n": 3, "floyd": 14702339.0, "johnson": 8991067.0, "bellman": 6304229.5},
+    {"n": 6, "floyd": 14269204.0, "johnson": 11215963.0, "bellman": 9337184.0},
+    {"n": 10, "floyd": 14886012.0, "johnson": 14494152.0, "bellman": 14924493.0},
+    {"n": 20, "floyd": 15578594.0, "johnson": 20719081.0, "bellman": 26032206.0},
+    {"n": 40, "floyd": 16016897.0, "johnson": 28680598.0, "bellman": 49537470.0},
+    {"n": 100, "floyd": 16457155.0, "johnson": 43787089.0, "bellman": 110039066.0},
+    {"n": 299, "floyd": 17609969.0, "johnson": 82434600.0, "bellman": 291926079.0}
+  ],
+  "oblici": [
+    {"n": 100, "floyd": 544578.2, "costs": 377598.1, "branch": 1623390.1, "columns": 1575455.1, "nested": 2803973.0, "closure": 43715.2},
+    {"n": 300, "floyd": 14725804.0, "costs": 9832963.0, "branch": 36923632.0, "columns": 41787980.0, "nested": 67271121.0, "closure": 446360.0}
+  ]
+}

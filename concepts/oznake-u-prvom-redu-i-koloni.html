@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First row and column as markers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>First row and column as markers</h1><p><b>Oznake u prvom redu i koloni.</b> Beleška o svakom redu i svakoj koloni tabele čuva se u samoj tabeli, u poljima čiji sadržaj ionako neće preživeti.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Često se o tabeli od m redova i n kolona prvo nešto sazna, pa se tek onda menja: koji redovi imaju nulu, koje kolone su pune, gde je nešto prekršeno. Za to je potrebno m + n beleški.</p>
+<p>Obično rešenje su dva pomoćna spiska. Ova tehnika ih izbegava: tabela već ima jednu kolonu sa m polja i jedan red sa n polja, pa oni postanu ti spiskovi. Dodatna memorija je tada stalna.</p></div></section>
+<section><h3>Kada to sme</h3><div><p>Upis oznake uništi broj koji je bio u polju. Zato je dozvoljen samo ako važi jedno od ovoga:</p>
+<ul><li>taj broj će u rezultatu <b>ionako biti zamenjen</b>, i to baš vrednošću kojom se označava;</li><li>broj se prethodno sačuva na drugom mestu;</li><li>u polju ima neiskorišćenog prostora, kao kod <a href="oznaka-u-znaku.html">oznake u znaku broja</a>.</li></ul>
+<p>Zadatak <a href="../problems/leetcode_0073_set_matrix_zeroes/index.html#prvi_red_kolona">Set Matrix Zeroes</a> je primer prvog slučaja. Nula u polju briše ceo red i celu kolonu. Ako red r ima nulu, njegovo prvo polje će na kraju biti nula. Može dakle odmah da se upiše, i da do kraja posluži kao poruka „red r se briše“.</p>
+<div class="strip"><div class="step"><span>red pre     </span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c compare"><b>0</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>red posle   </span><div class="cells"><span class="c found"><b>0</b><small>oznaka</small></span><span class="c "><b>6</b></span><span class="c compare"><b>0</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>vrh kolone 2</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c found"><b>0</b><small>oznaka</small></span><span class="c "><b>4</b></span></div></div></div></div></section>
+<section><h3>Kako radi</h3><div><p>Postupak ima četiri koraka, i redosled im se ne sme menjati:</p>
+<ol><li>Zapamti da li <b>sami</b> prvi red i prva kolona imaju nulu. Posle upisa oznaka to više ne može da se sazna.</li><li>Za svaku unutrašnju nulu upiši oznaku na početak njenog reda i na vrh njene kolone.</li><li>Po oznakama obriši unutrašnja polja.</li><li>Tek na kraju obriši prvi red i prvu kolonu, ako treba.</li></ol>
+<pre><span class="t-kw">fn</span> set_zeroes(grid: &amp;<span class="t-kw">mut</span> [[<span class="t-ty">i32</span>; <span class="t-num">4</span>]; <span class="t-num">3</span>]) {
+    <span class="t-kw">let</span> first_row = grid[<span class="t-num">0</span>].contains(&amp;<span class="t-num">0</span>);
+    <span class="t-kw">let</span> first_col = grid.iter().any(|row| row[<span class="t-num">0</span>] == <span class="t-num">0</span>);
+
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">3</span> {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">4</span> {
+            <span class="t-kw">if</span> grid[r][c] == <span class="t-num">0</span> {
+                grid[r][<span class="t-num">0</span>] = <span class="t-num">0</span>;
+                grid[<span class="t-num">0</span>][c] = <span class="t-num">0</span>;
+            }
+        }
+    }
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">3</span> {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">4</span> {
+            <span class="t-kw">if</span> grid[r][<span class="t-num">0</span>] == <span class="t-num">0</span> || grid[<span class="t-num">0</span>][c] == <span class="t-num">0</span> {
+                grid[r][c] = <span class="t-num">0</span>;
+            }
+        }
+    }
+    <span class="t-kw">if</span> first_row {
+        grid[<span class="t-num">0</span>] = [<span class="t-num">0</span>; <span class="t-num">4</span>];
+    }
+    <span class="t-kw">if</span> first_col {
+        <span class="t-kw">for</span> row <span class="t-kw">in</span> grid.iter_mut() {
+            row[<span class="t-num">0</span>] = <span class="t-num">0</span>;
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> grid = [[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>], [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">0</span>, <span class="t-num">7</span>], [<span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]];
+set_zeroes(&amp;<span class="t-kw">mut</span> grid);
+assert_eq!(grid, [[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">4</span>], [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>], [<span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">0</span>, <span class="t-num">2</span>]]);</pre></div></section>
+<section><h3>Zašto je ugao poseban</h3><div><p>Polje (0, 0) pripada i prvom redu i prvoj koloni. Kao oznaka bi trebalo da odgovori na dva pitanja odjednom, a u njega staje samo jedan odgovor. Zato se prvi red i prva kolona pamte sa strane, u dve promenljive.</p>
+<p>Može i sa jednom: ugao bude oznaka za prvi red, a posebno se pamti samo prva kolona. Tada se briše odozdo nagore. Uštedi se jedan <code>bool</code>, a kod postaje lakše pokvariti.</p></div></section>
+<section><h3>Bolje mesto za oznake</h3><div><p>Sva posebna pravila postoje zato što prvi red možda ima brojeve koji su još potrebni. U istom zadatku postoji red za koji se to sigurno zna: <b>prvi red koji ima nulu</b>. On će biti obrisan ceo, pa može da posluži kao beležnica za kolone bez ikakvih izuzetaka. Oznake za redove tada ni ne trebaju, jer se red može obrisati čim je pročitan.</p>
+<p>Tako radi <a href="../problems/leetcode_0073_set_matrix_zeroes/index.html#red_koji_nestaje">izabrano rešenje</a>. Red se privremeno iznese iz tabele pomoću <a href="mem-take.html">mem::take</a>, pa se u njega piše dok se ostali čitaju.</p>
+<p>Vredi zapamtiti opšte pitanje: <i>koji deo ulaza sigurno neće preživeti?</i> To je mesto za beleške.</p></div></section>
+<section><h3>Česte greške</h3><div><ul><li><b>Brisanje dok se još traži.</b> Nule koje su upravo upisane izgledaju kao prave, pa se brisanje širi dok ne nestane cela tabela.</li><li><b>Prvi red obrisan prerano.</b> Svaka njegova nula se tada čita kao oznaka za kolonu.</li><li><b>Poseban broj kao oznaka.</b> Vrednost tipa −1 ili <code>i32::MIN</code> je bezbedna samo ako zadatak garantuje da se u ulazu ne pojavljuje.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad ulaz ne sme da se menja.</b> Tada su potrebni spiskovi.</li><li><b>Kad je tabela mala ili se kod često menja.</b> Dva spiska od nekoliko stotina bajtova su jeftina, a mnogo jasnija.</li><li><b>Kad oznaka ne staje u polje.</b> Za brojanje po redovima, na primer, polje mora da ima dovoljno širok tip.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Vreme ostaje O(m · n), isto kao sa spiskovima. Dobija se samo na memoriji: O(1) umesto O(m + n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0073_set_matrix_zeroes/index.html">73. Set Matrix Zeroes</a>: Za svaku nulu u tabeli obriši ceo njen red i celu kolonu, u istoj tabeli.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="oznaka-u-znaku.html">Sign as a marker</a><a class="tag" href="split-first.html">split_first and split_last</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":45,"of":145,"prev":{"name":"Finite automaton","href":"konacni-automat.html"},"next":{"name":"Flood fill","href":"popunjavanje-oblasti.html"}}]);</script>
+</body>
+</html>

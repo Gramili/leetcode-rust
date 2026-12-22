@@ -1,0 +1,26 @@
+{
+  "few": [
+    {"n": 3, "brute_force": 111.3, "memo": 200.2, "around_obstacles": 245.8, "one_row": 96.8},
+    {"n": 5, "brute_force": 541.1, "memo": 372.4, "around_obstacles": 451.5, "one_row": 130.2},
+    {"n": 8, "brute_force": 22264.8, "memo": 786.6, "around_obstacles": 746.9, "one_row": 193.2},
+    {"n": 10, "brute_force": 352559.1, "memo": 1264.0, "around_obstacles": 1040.2, "one_row": 239.0},
+    {"n": 30, "brute_force": null, "memo": 9156.2, "around_obstacles": 8253.7, "one_row": 1001.3},
+    {"n": 100, "brute_force": null, "memo": 92072.5, "around_obstacles": 56236.9, "one_row": 8984.0}
+  ],
+  "many": [
+    {"n": 3, "brute_force": 112.4, "memo": 209.6, "around_obstacles": 245.3, "one_row": 97.6},
+    {"n": 5, "brute_force": 319.1, "memo": 346.0, "around_obstacles": 538.5, "one_row": 130.5},
+    {"n": 8, "brute_force": 4448.2, "memo": 701.6, "around_obstacles": 1047.2, "one_row": 193.6},
+    {"n": 10, "brute_force": 22183.0, "memo": 1072.2, "around_obstacles": 1896.9, "one_row": 240.7},
+    {"n": 30, "brute_force": null, "memo": 7016.3, "around_obstacles": 44032.8, "one_row": 999.2},
+    {"n": 100, "brute_force": null, "memo": 56279.7, "around_obstacles": null, "one_row": 8991.2}
+  ],
+  "corridor": [
+    {"n": 3, "brute_force": 81.1, "memo": 173.1, "around_obstacles": 339.4, "one_row": 97.1},
+    {"n": 5, "brute_force": 119.8, "memo": 265.9, "around_obstacles": 805.2, "one_row": 131.7},
+    {"n": 8, "brute_force": 176.8, "memo": 424.4, "around_obstacles": 2699.6, "one_row": 194.0},
+    {"n": 10, "brute_force": 212.9, "memo": 593.8, "around_obstacles": 5940.8, "one_row": 239.7},
+    {"n": 30, "brute_force": 648.9, "memo": 2598.6, "around_obstacles": 462243.8, "one_row": 1002.4},
+    {"n": 100, "brute_force": 3488.1, "memo": 13100.9, "around_obstacles": null, "one_row": 9413.6}
+  ]
+}

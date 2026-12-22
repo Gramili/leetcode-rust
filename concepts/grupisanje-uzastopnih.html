@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouping consecutive runs</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Grouping consecutive runs</h1><p><b>Grupisanje uzastopnih.</b> Niz se deli na grupe istih susednih elemenata, a svaka se obradi odjednom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>U mnogim nizovima isti elementi stoje jedan do drugog. Tada je korisno gledati <b>grupe</b>, a ne pojedinačne elemente. Grupa je najduži deo u kom su svi susedi jednaki.</p>
+<div class="strip"><div class="step"><span>niz</span><div class="cells"><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>2</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>dužina</span><div class="cells"><span class="c "><b>3</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>2</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Umesto šest elemenata su tu tri grupe: tri jedinice, dve dvojke, jedna jedinica. Iz toga se lako dobija najduža grupa, sažet zapis ili niz bez ponavljanja.</p></div></section>
+<section><h3>Grupa nije isto što i broj pojavljivanja</h3><div><p>Jedinica se iznad pojavljuje četiri puta, ali u <b>dve</b> grupe. <a href="prebrojavanje.html">Prebrojavanje</a> bi ih spojilo i izgubilo raspored. Grupisanje čuva redosled i ne traži tabelu, jer gleda samo susede.</p>
+<p>Ako je niz sortiran, razlike nema: svi jednaki su već jedan do drugog, i svaka vrednost ima tačno jednu grupu. Zato se često prvo sortira, pa grupiše.</p></div></section>
+<section><h3>Sa dve granice</h3><div><p>Grupa počinje na mestu <code>start</code>. Granica <code>end</code> ide udesno dok traje ista vrednost. Sledeća grupa počinje tačno tamo gde se ova završila.</p>
+<div class="strip"><div class="step"><span>start = 0</span><div class="cells"><span class="c active"><b>1</b><small>start</small></span><span class="c active"><b>1</b></span><span class="c active"><b>1</b></span><span class="c compare"><b>2</b><small>end</small></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>start = 3</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c active"><b>2</b><small>start</small></span><span class="c active"><b>2</b></span><span class="c compare"><b>1</b><small>end</small></span></div></div><div class="step"><span>start = 5</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>2</b></span><span class="c active"><b>1</b><small>start</small></span></div></div></div>
+<pre><span class="t-kw">fn</span> runs(items: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">usize</span>)&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> start = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> start &lt; items.len() {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> end = start + <span class="t-num">1</span>;
+        <span class="t-com">// Prvo granica niza, pa tek onda čitanje.</span>
+        <span class="t-kw">while</span> end &lt; items.len() &amp;&amp; items[end] == items[start] {
+            end += <span class="t-num">1</span>;
+        }
+        out.push((items[start], end - start));
+        start = end;
+    }
+    out
+}
+
+assert_eq!(runs(&amp;[<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]), [(<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">1</span>)]);
+assert_eq!(runs(&amp;[]), []);</pre>
+<p>Petlja je u petlji, ali je vreme O(n): <code>end</code> nikad ne ide unazad, pa se svako mesto pročita najviše dvaput.</p></div></section>
+<section><h3>Sa brojačem</h3><div><p>Ako elementi stižu jedan po jedan, granice nisu poznate. Pamti se vrednost sadašnje grupe i njena dužina, a grupa se obradi kad stigne drugačija vrednost.</p>
+<pre><span class="t-kw">fn</span> longest_run(items: <span class="t-kw">impl</span> <span class="t-ty">IntoIterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">char</span>&gt;) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> last, <span class="t-kw">mut</span> len, <span class="t-kw">mut</span> best) = (<span class="t-ty">None</span>, <span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> item <span class="t-kw">in</span> items {
+        len = <span class="t-kw">if</span> last == <span class="t-ty">Some</span>(item) { len + <span class="t-num">1</span> } <span class="t-kw">else</span> { <span class="t-num">1</span> };
+        last = <span class="t-ty">Some</span>(item);
+        best = best.max(len);
+    }
+    best
+}
+
+assert_eq!(longest_run(<span class="t-num">"aabbbac"</span>.chars()), <span class="t-num">3</span>);
+assert_eq!(longest_run(<span class="t-num">""</span>.chars()), <span class="t-num">0</span>);</pre>
+<p>Ovde se najduža ažurira za svaki element, pa kraj nije poseban. Ako se grupa obrađuje tek kad se završi, <b>poslednju mora neko da zatvori posle petlje</b>. To je najčešća greška ove tehnike.</p></div></section>
+<section><h3>Sa chunk_by</h3><div><p>U Rustu grupe daje gotova metoda <a href="chunk-by.html">chunk_by</a>, i poslednja grupa je uključena:</p>
+<pre><span class="t-kw">let</span> items = [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> lengths: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = items
+    .chunk_by(|a, b| a == b)
+    .map(|run| run.len())
+    .collect();
+assert_eq!(lengths, [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>Uzastopne vrednosti umesto jednakih</h3><div><p>Uslov za dva suseda ne mora da bude jednakost. Ako je „drugi je za jedan veći“, grupe su opsezi uzastopnih brojeva, kao u zadatku <a href="../problems/leetcode_0228_summary_ranges/index.html#prolaz">Summary Ranges</a>:</p>
+<pre><span class="t-kw">let</span> days = [<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">12</span>, <span class="t-num">13</span>];
+<span class="t-kw">let</span> ranges: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; = days
+    .chunk_by(|a, b| a + <span class="t-num">1</span> == *b)
+    .map(|run| (run[<span class="t-num">0</span>], run[run.len() - <span class="t-num">1</span>]))
+    .collect();
+assert_eq!(ranges, [(<span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">9</span>, <span class="t-num">9</span>), (<span class="t-num">12</span>, <span class="t-num">13</span>)]);</pre>
+<p>Grupa tada ima i <b>ključ</b>: vrednost umanjena za mesto. U opsegu oba rastu za jedan, pa se razlika ne menja, a na rupi poraste. Brojevi 3, 4, 5 na mestima 0, 1, 2 svi imaju ključ 3, a 9 na mestu 3 ima ključ 6. Zato opsezi mogu da se dobiju i običnim grupisanjem, bez gledanja u suseda, što koriste <a href="../problems/leetcode_0180_consecutive_numbers/index.html#ostrva">SQL upiti</a> i scena <a href="../problems/leetcode_0228_summary_ranges/index.html#kljuc">Ključ</a>. Važi samo za uređene brojeve bez ponavljanja.</p></div></section>
+<section><h3>Kodiranje dužinom niza</h3><div><p>Ako se umesto cele grupe zapiše samo koliko je duga i šta sadrži, dobija se kraći zapis. Engleski naziv je <i>run-length encoding</i>. Crno bela slika sa velikim jednobojnim površinama se tako smanji mnogo puta.</p>
+<pre><span class="t-kw">fn</span> encode(text: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">String</span> {
+    text.as_bytes()
+        .chunk_by(|a, b| a == b)
+        .map(|run| format!(<span class="t-num">"{}{}"</span>, run.len(), <span class="t-ty">char</span>::from(run[<span class="t-num">0</span>])))
+        .collect()
+}
+
+assert_eq!(encode(<span class="t-num">"wwwwwwwwbbb"</span>), <span class="t-num">"8w3b"</span>);
+<span class="t-com">// Bez ponavljanja zapis je duži od polaznog teksta.</span>
+assert_eq!(encode(<span class="t-num">"abc"</span>), <span class="t-num">"1a1b1c"</span>);</pre>
+<p>Zadatak <a href="../problems/leetcode_0038_count_and_say/index.html#zadatak">Count and Say</a> primenjuje isti postupak na sopstveni rezultat, iznova i iznova. Tamo su grupe najviše po tri, pa se tekst ne skraćuje, nego raste za oko 30 % u svakom koraku.</p>
+<p>Isti postupak je i komanda <code>uniq -c</code>. Ona takođe vidi samo susedne redove, pa pre nje ide <code>sort</code>: vidi <a href="../problems/leetcode_0192_word_frequency/index.html#cevovod">cevovod za brojanje reči</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Poslednja grupa.</b> Kad se obrada radi na promeni vrednosti, posle petlje ostaje još jedna neobrađena. U rešenju sa <a href="../problems/leetcode_0038_count_and_say/index.html#lanac">lancem brojača</a> je zatvaranje kraja poseban deo koda.</li><li><b>Redosled uslova.</b> <code>items[end] == items[start] &amp;&amp; end &lt; items.len()</code> prvo čita, pa tek onda pita da li mesto postoji. Na kraju niza program puca.</li><li><b>Dužina kao jedna cifra.</b> <code>b'0' + len</code> važi samo do devet. Za duže grupe broj mora da se ispiše ceo.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Ako jednaki elementi nisu susedni, a redosled nije važan, grupisanje samo po sebi ne znači mnogo. Tada ili prvo sortiraj, u O(n log n), ili prebroj u <a href="hashmap.html">heš mapi</a>, u O(n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0038_count_and_say/index.html">38. Count and Say</a>: Svaki član niza opisuje prethodni: koliko istih cifara zaredom, pa koja cifra.</li><li><a href="../problems/leetcode_0049_group_anagrams/index.html">49. Group Anagrams</a>: Spoji u grupe reči koje imaju ista slova.</li><li><a href="../problems/leetcode_0058_length_of_last_word/index.html">58. Length of Last Word</a>: Koliko slova ima poslednja reč u tekstu?</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0102_level_order/index.html">102. Binary Tree Level Order Traversal</a>: Vrati vrednosti binarnog stabla po nivoima, svaki nivo kao poseban spisak sleva nadesno.</li><li><a href="../problems/leetcode_0159_longest_two_distinct/index.html">159. Longest Substring with At Most Two Distinct Characters</a>: Nađi dužinu najduže podniske sa najviše dva različita znaka (premium).</li><li><a href="../problems/leetcode_0180_consecutive_numbers/index.html">180. Consecutive Numbers</a>: Nađi brojeve koji u dnevniku stoje bar tri reda zaredom, gledano po id-u.</li><li><a href="../problems/leetcode_0192_word_frequency/index.html">192. Word Frequency</a>: Koliko se puta javlja svaka reč u fajlu. Iste reči treba dovesti na jedno mesto: brojačem ili uređivanjem.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="chunk-by.html">chunk_by</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="dedup.html">dedup</a><a class="tag" href="last-mut.html">last_mut</a><a class="tag" href="citanje-i-pisanje.html">Read and write pointers</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":52,"of":145,"prev":{"name":"GROUP BY and aggregates","href":"group-by-i-agregati.html"},"next":{"name":"Hash table","href":"hes-tabela.html"}}]);</script>
+</body>
+</html>

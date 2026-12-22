@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0089_gray_code"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

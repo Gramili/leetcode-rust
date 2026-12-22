@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>is_ascii_alphanumeric</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">is_ascii_alphanumeric</h1><p>Da li je bajt ili znak englesko slovo ili cifra; i srodne provere is_ascii_digit, is_ascii_alphabetic, is_ascii_punctuation.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u8.html#method.is_ascii_alphanumeric" target="_blank" rel="noopener">u8::is_ascii_alphanumeric ↗</a><a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_ascii_alphanumeric" target="_blank" rel="noopener">char::is_ascii_alphanumeric ↗</a><a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric" target="_blank" rel="noopener">char::is_alphanumeric ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>is_ascii_alphanumeric</code> odgovara na pitanje: da li je ovo slovo od A do Z, od a do z, ili cifra od 0 do 9? Postoji i za <code>u8</code> i za <code>char</code>, i vraća <code>bool</code>.</p>
+<pre>assert!(<span class="t-num">b'a'</span>.is_ascii_alphanumeric());
+assert!(<span class="t-num">b'Q'</span>.is_ascii_alphanumeric());
+assert!(<span class="t-num">b'7'</span>.is_ascii_alphanumeric());
+assert!(!<span class="t-num">b' '</span>.is_ascii_alphanumeric());
+assert!(!<span class="t-num">b'_'</span>.is_ascii_alphanumeric());
+assert!(<span class="t-num">'x'</span>.is_ascii_alphanumeric());
+assert!(!<span class="t-num">'č'</span>.is_ascii_alphanumeric()); <span class="t-com">// nije ASCII</span></pre>
+<p>U ASCII tabeli to su tri odvojena opsega:</p>
+<div class="strip"><div class="step"><span>cifre 48–57</span><div class="cells"><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>9</b></span></div></div><div class="step"><span>velika 65–90</span><div class="cells"><span class="c active"><b>A</b></span><span class="c active"><b>B</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>Z</b></span></div></div><div class="step"><span>mala 97–122</span><div class="cells"><span class="c active"><b>a</b></span><span class="c active"><b>b</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>z</b></span></div></div></div></div></section>
+<section><h3>Cela porodica</h3><div><p>Svaka provera ima ime koje kaže tačan skup, pa ručno pisanje opsega nije potrebno:</p>
+<div class="scroll"><table><thead><tr><th>Metoda</th><th>Šta propušta</th></tr></thead><tbody><tr><td><code>is_ascii_digit</code></td><td><code>0</code>–<code>9</code></td></tr><tr><td><code>is_ascii_alphabetic</code></td><td><code>A</code>–<code>Z</code>, <code>a</code>–<code>z</code></td></tr><tr><td><code>is_ascii_alphanumeric</code></td><td>oba skupa iznad</td></tr><tr><td><code>is_ascii_uppercase</code> / <code>is_ascii_lowercase</code></td><td>samo velika / samo mala</td></tr><tr><td><code>is_ascii_hexdigit</code></td><td><code>0</code>–<code>9</code>, <code>a</code>–<code>f</code>, <code>A</code>–<code>F</code></td></tr><tr><td><code>is_ascii_whitespace</code></td><td>razmak, tab, novi red, <code>\x0C</code>, <code>\r</code></td></tr><tr><td><code>is_ascii_punctuation</code></td><td><code>!</code> do <code>/</code>, <code>:</code> do <code>@</code>, <code>[</code> do obrnutog navodnika, <code>{</code> do <code>~</code></td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> s = <span class="t-num">"a1, B2!"</span>;
+<span class="t-kw">let</span> kept: <span class="t-ty">String</span> = s.chars().filter(<span class="t-ty">char</span>::is_ascii_alphanumeric).collect();
+assert_eq!(kept, <span class="t-num">"a1B2"</span>);
+<span class="t-kw">let</span> digits = s.bytes().filter(<span class="t-ty">u8</span>::is_ascii_digit).count();
+assert_eq!(digits, <span class="t-num">2</span>);</pre>
+<p>Metoda prima <code>&amp;self</code>, pa se kao funkcija predaje direktno u <code>filter</code>, koji daje referencu. U <code>map</code> ili <code>all</code>, koji daju vrednost, treba zatvorenje: <code>.all(|b| b.is_ascii_digit())</code>.</p></div></section>
+<section><h3>Zašto ne ručni opseg</h3><div><p>Najčešća greška je <code>c &gt;= b'A' &amp;&amp; c &lt;= b'z'</code>. Između velikih i malih slova u tabeli su <code>[ \ ] ^ _</code> i obrnuti navodnik, pa ih ta provera propušta:</p>
+<pre><span class="t-kw">let</span> wrong = |c: <span class="t-ty">u8</span>| (<span class="t-num">b'A'</span>..=<span class="t-num">b'z'</span>).contains(&amp;c);
+assert!(wrong(<span class="t-num">b'_'</span>));                  <span class="t-com">// greška</span>
+assert!(!<span class="t-num">b'_'</span>.is_ascii_alphanumeric()); <span class="t-com">// tačno</span></pre>
+<p>Ugrađena metoda je i jednako brza: prevodilac je pretvori u nekoliko poređenja bez poziva.</p></div></section>
+<section><h3>ASCII ili Unicode</h3><div><p><code>char::is_alphanumeric</code> (bez <code>ascii</code>) prihvata sva slova i cifre iz Unicode-a: <code>č</code>, <code>ж</code>, <code>٣</code>. Koja je prava zavisi od zadatka. Za LeetCode, koji obično obećava samo ASCII, ascii verzija je brža i ne može da iznenadi. Za imena ljudi i tekst na srpskom treba Unicode verzija.</p>
+<pre>assert!(<span class="t-num">'č'</span>.is_alphanumeric());
+assert!(!<span class="t-num">'č'</span>.is_ascii_alphanumeric());</pre></div></section>
+<section><h3>Kada je tabela bolja</h3><div><p>Kad se ista provera radi milion puta, a ishod je nepredvidljiv, svaki <code>if</code> je pogađanje za procesor. Tabela od 256 mesta, u kojoj za svaki bajt već piše odgovor, menja proveru jednim čitanjem i omogućava kod bez grananja. Vidi <a href="direktno-adresiranje.html">direktno adresiranje</a> i <a href="../problems/leetcode_0125_valid_palindrome/index.html#zbijanje">zbijanje u mestu</a>, gde je to rešenje bilo najbrže.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li>Na <code>u8</code> metoda postoji, ali na <code>&amp;u8</code> u zatvorenju treba ili dereferenca ili poziv preko auto-reference; <code>b.is_ascii_digit()</code> radi i za <code>b: &amp;u8</code>.</li><li>Na <code>str</code> postoji samo <code>is_ascii</code> (svi znakovi ASCII), ne i ostale provere. Za njih se prolazi kroz <code>bytes()</code> ili <code>chars()</code>.</li><li>Sve ove metode su <code>const fn</code>, pa smeju u <code>const</code> bloku, na primer pri pravljenju tabele.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="tekst.html">Strings</a><a class="tag" href="to-ascii-lowercase-i-eq-ignore-ascii-case.html">to_ascii_lowercase and eq_ignore_ascii_case</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":45,"of":117,"prev":{"name":"into_values","href":"into-values.html"},"next":{"name":"is_some_and and is_none_or","href":"is-some-and-i-is-none-or.html"}}]);</script>
+</body>
+</html>

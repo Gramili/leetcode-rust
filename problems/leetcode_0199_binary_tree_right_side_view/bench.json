@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "levels": 427.3, "right_first": 216.8, "merge_views": 375.4},
+    {"n": 30, "levels": 971.1, "right_first": 522.4, "merge_views": 1177.3},
+    {"n": 100, "levels": 2401.1, "right_first": 1443.9, "merge_views": 3733.6},
+    {"n": 1000, "levels": 16429.8, "right_first": 13693.1, "merge_views": 37083.5},
+    {"n": 10000, "levels": 185396.3, "right_first": 135749.1, "merge_views": 365415.0}
+  ],
+  "full": [
+    {"n": 10, "levels": 290.7, "right_first": 124.2, "merge_views": 287.2},
+    {"n": 30, "levels": 748.8, "right_first": 337.0, "merge_views": 889.5},
+    {"n": 100, "levels": 1659.1, "right_first": 951.0, "merge_views": 2805.0},
+    {"n": 1000, "levels": 10747.1, "right_first": 8594.8, "merge_views": 29537.7},
+    {"n": 10000, "levels": 134155.0, "right_first": 83159.7, "merge_views": 272144.2}
+  ],
+  "chain": [
+    {"n": 10, "levels": 345.4, "right_first": 225.9, "merge_views": 298.5},
+    {"n": 30, "levels": 762.7, "right_first": 484.5, "merge_views": 880.3},
+    {"n": 100, "levels": 2283.3, "right_first": 1376.2, "merge_views": 2562.9},
+    {"n": 1000, "levels": 17068.3, "right_first": 12306.6, "merge_views": 25443.5},
+    {"n": 10000, "levels": 177437.1, "right_first": 157195.1, "merge_views": 286984.8}
+  ]
+}

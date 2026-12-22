@@ -1,0 +1,32 @@
+{
+  "scattered": [
+    {"n": 10, "brute_force": 21.6, "hash_count": 216.7, "sort_middle": 68.0, "bit_vote": 178.9, "boyer_moore": 27.0},
+    {"n": 30, "brute_force": 35.0, "hash_count": 823.8, "sort_middle": 169.9, "bit_vote": 367.9, "boyer_moore": 55.3},
+    {"n": 100, "brute_force": 71.4, "hash_count": 2586.6, "sort_middle": 559.6, "bit_vote": 1001.2, "boyer_moore": 141.0},
+    {"n": 300, "brute_force": 186.4, "hash_count": 8326.5, "sort_middle": 1756.7, "bit_vote": 3012.1, "boyer_moore": 362.7},
+    {"n": 1000, "brute_force": 539.6, "hash_count": 29372.3, "sort_middle": 6574.3, "bit_vote": 9728.1, "boyer_moore": 1081.2},
+    {"n": 3000, "brute_force": 1553.6, "hash_count": 79361.4, "sort_middle": 21780.3, "bit_vote": 28185.7, "boyer_moore": 3065.0},
+    {"n": 10000, "brute_force": null, "hash_count": 265880.4, "sort_middle": 79216.8, "bit_vote": 93338.3, "boyer_moore": 9847.5},
+    {"n": 50000, "brute_force": null, "hash_count": 1346753.5, "sort_middle": 444424.8, "bit_vote": 467844.0, "boyer_moore": 46891.3}
+  ],
+  "heavy": [
+    {"n": 10, "brute_force": 14.3, "hash_count": 128.9, "sort_middle": 14.3, "bit_vote": 181.9, "boyer_moore": 19.2},
+    {"n": 30, "brute_force": 21.1, "hash_count": 303.0, "sort_middle": 142.4, "bit_vote": 369.6, "boyer_moore": 38.0},
+    {"n": 100, "brute_force": 41.3, "hash_count": 892.7, "sort_middle": 301.3, "bit_vote": 1005.7, "boyer_moore": 102.4},
+    {"n": 300, "brute_force": 112.0, "hash_count": 2531.7, "sort_middle": 740.0, "bit_vote": 3280.6, "boyer_moore": 300.6},
+    {"n": 1000, "brute_force": 331.4, "hash_count": 8336.8, "sort_middle": 2615.5, "bit_vote": 9569.1, "boyer_moore": 971.4},
+    {"n": 3000, "brute_force": 962.8, "hash_count": 25014.2, "sort_middle": 7944.9, "bit_vote": 28615.6, "boyer_moore": 2883.0},
+    {"n": 10000, "brute_force": null, "hash_count": 83456.2, "sort_middle": 27368.0, "bit_vote": 94115.2, "boyer_moore": 9653.3},
+    {"n": 50000, "brute_force": null, "hash_count": 711787.5, "sort_middle": 146140.6, "bit_vote": 469101.0, "boyer_moore": 46931.1}
+  ],
+  "late": [
+    {"n": 10, "brute_force": 33.2, "hash_count": 197.4, "sort_middle": 42.5, "bit_vote": 178.8, "boyer_moore": 18.9},
+    {"n": 30, "brute_force": 174.2, "hash_count": 513.0, "sort_middle": 146.3, "bit_vote": 366.6, "boyer_moore": 36.3},
+    {"n": 100, "brute_force": 1403.5, "hash_count": 1632.9, "sort_middle": 525.7, "bit_vote": 1001.6, "boyer_moore": 96.9},
+    {"n": 300, "brute_force": 12389.6, "hash_count": 4697.7, "sort_middle": 1716.9, "bit_vote": 3011.3, "boyer_moore": 289.3},
+    {"n": 1000, "brute_force": 123280.1, "hash_count": 15546.4, "sort_middle": 6440.3, "bit_vote": 9619.3, "boyer_moore": 938.2},
+    {"n": 3000, "brute_force": 1121121.3, "hash_count": 47202.0, "sort_middle": 21470.2, "bit_vote": 28590.6, "boyer_moore": 2907.7},
+    {"n": 10000, "brute_force": null, "hash_count": 167209.2, "sort_middle": 82150.1, "bit_vote": 94569.2, "boyer_moore": 9382.6},
+    {"n": 50000, "brute_force": null, "hash_count": 1110317.0, "sort_middle": 445716.7, "bit_vote": 467040.7, "boyer_moore": 45502.5}
+  ]
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibonacci numbers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Fibonacci numbers</h1><p><b>Fibonačijevi brojevi.</b> Niz u kom je svaki broj zbir prethodna dva. Pojavljuje se kad god do cilja vode tačno dva poslednja koraka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta su</h3><div><p>Niz počinje sa 0 i 1, a svaki sledeći je zbir prethodna dva:</p>
+<div class="strip"><div class="step"><span>F(0) do F(10)</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span><span class="c "><b>13</b></span><span class="c "><b>21</b></span><span class="c "><b>34</b></span><span class="c "><b>55</b></span></div></div><div class="step"><span>F(10) = F(9) + F(8)</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>2</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>5</b></span><span class="c dim"><b>8</b></span><span class="c dim"><b>13</b></span><span class="c compare"><b>21</b></span><span class="c compare"><b>34</b></span><span class="c found"><b>55</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> fibonacci(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = (<span class="t-num">0</span>, <span class="t-num">1</span>); <span class="t-com">// F(0) i F(1)</span>
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        (a, b) = (b, a + b);
+    }
+    a
+}
+
+assert_eq!(fibonacci(<span class="t-num">0</span>), <span class="t-num">0</span>);
+assert_eq!(fibonacci(<span class="t-num">10</span>), <span class="t-num">55</span>);
+assert_eq!(fibonacci(<span class="t-num">46</span>), <span class="t-num">1_836_311_903</span>);</pre></div></section>
+<section><h3>Gde se pojavljuju</h3><div><p>Kriju se iza svakog pitanja u kom se do rezultata dolazi na <b>dva načina</b>, jednim korakom od 1 i jednim od 2:</p>
+<ul><li>na koliko načina se penje uz n stepenika, po jedan ili dva;</li><li>na koliko načina se traka 2 × n popločava dominama: poslednja stoji uspravno (n − 1) ili su poslednje dve položene (n − 2);</li><li>koliko ima nizova nula i jedinica dužine n bez dve susedne jedinice.</li></ul>
+<p>Poslednje može i da se prebroji:</p>
+<pre><span class="t-kw">fn</span> without_neighbours(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">usize</span> {
+    (0_u32..<span class="t-num">1</span> &lt;&lt; n).filter(|mask| mask &amp; (mask &gt;&gt; <span class="t-num">1</span>) == <span class="t-num">0</span>).count()
+}
+
+<span class="t-kw">let</span> counts: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">6</span>).map(without_neighbours).collect();
+assert_eq!(counts, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">13</span>, <span class="t-num">21</span>]);</pre>
+<p>Niz je isti, samo je pomeren. To je ujedno i najčešća greška: da li je odgovor F(n), F(n + 1) ili F(n + 2) zavisi od toga kako se broji. Uvek proveri na najmanjim primerima. Kod stepenika, u zadatku <a href="../problems/leetcode_0070_climbing_stairs/index.html#zadatak">Climbing Stairs</a>, to je F(n + 1).</p></div></section>
+<section><h3>Koliko brzo rastu</h3><div><p>Svaki član je približno 1,618 puta veći od prethodnog. Taj broj je <b>zlatni presek</b>, φ = (1 + √5) / 2, i on je rešenje jednačine φ² = φ + 1, a to je isto pravilo „zbir prethodna dva“.</p>
+<div class="scroll"><table><thead><tr><th>Tip</th><th>Najveći član koji staje</th></tr></thead><tbody><tr><td><code>i32</code></td><td>F(46) = 1.836.311.903</td></tr><tr><td><code>u32</code></td><td>F(47) = 2.971.215.073</td></tr><tr><td><code>i64</code></td><td>F(92)</td></tr><tr><td><code>u64</code></td><td>F(93)</td></tr><tr><td><code>u128</code></td><td>F(186)</td></tr></tbody></table></div>
+<pre><span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b, <span class="t-kw">mut</span> index) = (0_u64, 1_u64, <span class="t-num">1</span>);
+<span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(next) = a.checked_add(b) {
+    (a, b) = (b, next);
+    index += <span class="t-num">1</span>;
+}
+assert_eq!(index, <span class="t-num">93</span>);</pre>
+<p>Ovde se vidi i zamka petlje sa dve promenljive: ona uvek zna i <b>sledeći</b> član. Ako traženi staje u tip, sledeći možda ne staje. Oko toga se vrti priča u <a href="../problems/leetcode_0070_climbing_stairs/index.html#dve">izabranom rešenju</a>.</p></div></section>
+<section><h3>Četiri načina računanja</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>Obična <a href="rekurzija.html">rekurzija</a></td><td>O(1,6ⁿ)</td><td>O(n)</td></tr><tr><td>Rekurzija sa <a href="memoizacija.html">pamćenjem</a></td><td>O(n)</td><td>O(n)</td></tr><tr><td>Petlja sa dve promenljive</td><td>O(n)</td><td>O(1)</td></tr><tr><td><a href="stepenovanje-matrice.html">Stepenovanje matrice</a></td><td>O(log n)</td><td>O(1)</td></tr></tbody></table></div>
+<p>Obična rekurzija je spora na poseban način. Njen rezultat nastaje sabiranjem samih jedinica i nula iz polaznih slučajeva, pa poziva ima više nego što iznosi sam odgovor.</p></div></section>
+<section><h3>Formula sa zlatnim presekom</h3><div><p>Postoji i direktna formula: F(n) je φⁿ / √5, zaokruženo na najbliži ceo broj. Sa decimalnim brojevima radi samo dok ima dovoljno cifara:</p>
+<pre><span class="t-kw">fn</span> by_formula(n: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> root = <span class="t-num">5</span>.0_f64.sqrt();
+    (((<span class="t-num">1</span>.<span class="t-num">0</span> + root) / <span class="t-num">2</span>.<span class="t-num">0</span>).powi(n) / root).round() <span class="t-kw">as</span> <span class="t-ty">u64</span>
+}
+
+<span class="t-kw">fn</span> exact(n: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..n).fold((<span class="t-num">0</span>, <span class="t-num">1</span>), |(a, b), _| (b, a + b)).<span class="t-num">0</span>
+}
+
+assert!((<span class="t-num">0</span>..=<span class="t-num">60</span>).all(|n| by_formula(n) == exact(n)));
+assert!((<span class="t-num">61</span>..=<span class="t-num">90</span>).any(|n| by_formula(n) != exact(n)));</pre>
+<p>Greška se pojavi bez upozorenja. Formula je zato dobra za procenu veličine, a ne za tačan odgovor.</p></div></section>
+<section><h3>Korisne jednakosti</h3><div><p>Skok na duplo veći indeks koristi samo dva susedna člana:</p>
+<ul><li>F(2k) = F(k) · (2 · F(k + 1) − F(k))</li><li>F(2k + 1) = F(k)² + F(k + 1)²</li></ul>
+<pre><span class="t-kw">let</span> f = [0_u64, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">13</span>, <span class="t-num">21</span>, <span class="t-num">34</span>, <span class="t-num">55</span>, <span class="t-num">89</span>];
+<span class="t-kw">let</span> k = <span class="t-num">5</span>;
+assert_eq!(f[k] * (<span class="t-num">2</span> * f[k + <span class="t-num">1</span>] - f[k]), f[<span class="t-num">2</span> * k]);
+assert_eq!(f[k] * f[k] + f[k + <span class="t-num">1</span>] * f[k + <span class="t-num">1</span>], f[<span class="t-num">2</span> * k + <span class="t-num">1</span>]);
+
+<span class="t-com">// Zbir prvih n članova je za jedan manji od člana n + 2.</span>
+assert_eq!(f[..=<span class="t-num">8</span>].iter().sum::&lt;<span class="t-ty">u64</span>&gt;(), f[<span class="t-num">10</span>] - <span class="t-num">1</span>);</pre>
+<p>Odatle dolazi računanje u O(log n). Izvođenje je na stranici o stepenovanju matrice, a korak po korak se vidi u <a href="../problems/leetcode_0070_climbing_stairs/index.html#matrica">zadatku sa stepenicama</a>.</p></div></section>
+<section><h3>Kada pravilo nije isto</h3><div><ul><li><b>Skokovi 1, 2 ili 3:</b> sabiraju se poslednja tri člana, pa se pamte tri promenljive.</li><li><b>Skokovi sa cenom:</b> umesto zbira se uzima manja od dve vrednosti. Oblik petlje ostaje isti.</li><li><b>Neki stepenici su zabranjeni:</b> za njih je broj načina nula, a pravilo se ne menja. Stepenovanje matrice tada više ne može da se koristi, jer koraci nisu svi jednaki.</li><li><b>Neki koraci su zabranjeni:</b> odgovarajući sabirak se izostavi. Tako radi <a href="../problems/leetcode_0091_decode_ways/index.html#dve">Decode Ways</a>, gde se kroz cifre ide korakom od jedne ili dve, a odgovor je proizvod <a href="../problems/leetcode_0091_decode_ways/index.html#komadi">Fibonačijevih brojeva</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dva polazna člana.</b> Sa samo jednim rekurzija ode u negativne brojeve.</li><li><b>Brojanje od nule ili od jedan.</b> Neki izvori počinju sa 1, 1 umesto 0, 1.</li><li><b>Prekoračenje.</b> Niz raste eksponencijalno, pa i širok tip brzo postane uzak. Zadaci sa velikim n zato traže ostatak pri deljenju, i on se uzima posle svakog sabiranja.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="katalanovi-brojevi.html">Catalan numbers</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="stepenovanje-matrice.html">Matrix exponentiation</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":19,"of":50,"prev":{"name":"Factorial number system","href":"faktorijelni-brojni-sistem.html"},"next":{"name":"Graph","href":"graf.html"}}]);</script>
+</body>
+</html>

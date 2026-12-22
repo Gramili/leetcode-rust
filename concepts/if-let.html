@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>if let</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">if let</h1><p>Uradi nešto samo ako vrednost ima očekivani oblik, i odmah iz nje izvuci ono što treba.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/book/ch06-03-if-let.html" target="_blank" rel="noopener">if let (knjiga) ↗</a><a href="https://doc.rust-lang.org/reference/expressions/if-expr.html#if-let-patterns" target="_blank" rel="noopener">if let (referenca jezika) ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p>U Rustu se vrednost koje možda nema predstavlja tipom <code>Option</code>: ili je <code>Some(vrednost)</code> ili <code>None</code>. Da bi se do vrednosti došlo, mora se proveriti koji je slučaj. <code>if let</code> to radi u jednom potezu: proveri oblik i, ako odgovara, izvuče sadržaj u novu promenljivu.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">let</span> seen = <span class="t-ty">HashMap</span>::from([(<span class="t-num">7</span>, <span class="t-num">4</span>)]);
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;j) = seen.get(&amp;<span class="t-num">7</span>) {
+    assert_eq!(j, <span class="t-num">4</span>); <span class="t-com">// j postoji samo unutar ovog bloka</span>
+} <span class="t-kw">else</span> {
+    unreachable!(<span class="t-num">"broj 7 je u mapi"</span>);
+}</pre>
+<p>Čita se: „ako <code>seen.get(&amp;7)</code> ima oblik <code>Some(&amp;j)</code>, izvrši blok sa tim <code>j</code>“.</p></div></section>
+<section><h3>Zašto ne prvo provera, pa čitanje</h3><div><p>Iz drugih jezika se lako prenese navika da se prvo pita da li ključ postoji, pa se onda čita. To ima dve mane:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+<span class="t-kw">let</span> seen = <span class="t-ty">HashMap</span>::from([(<span class="t-num">7</span>, <span class="t-num">4</span>)]);
+
+<span class="t-com">// Radi, ali ključ se traži dvaput.</span>
+<span class="t-kw">if</span> seen.contains_key(&amp;<span class="t-num">7</span>) {
+    <span class="t-kw">let</span> j = seen[&amp;<span class="t-num">7</span>];
+    assert_eq!(j, <span class="t-num">4</span>);
+}
+
+<span class="t-com">// Jedna pretraga, i nije moguće zaboraviti proveru.</span>
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;j) = seen.get(&amp;<span class="t-num">7</span>) {
+    assert_eq!(j, <span class="t-num">4</span>);
+}</pre>
+<p>Osim brzine, bitnija je sigurnost. U prvoj verziji provera i čitanje mogu greškom da se razdvoje, a u drugoj promenljiva <code>j</code> bez provere ni ne postoji.</p></div></section>
+<section><h3>if let ili match</h3><div><p><code>match</code> mora da pokrije sve slučajeve, a <code>if let</code> služi kad zanima samo jedan. Ova dva zapisa su jednaka:</p>
+<pre><span class="t-kw">let</span> value: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Some</span>(<span class="t-num">5</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+
+<span class="t-kw">match</span> value {
+    <span class="t-ty">Some</span>(n) =&gt; total += n,
+    <span class="t-ty">None</span> =&gt; {}
+}
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(n) = value {
+    total += n;
+}
+
+assert_eq!(total, <span class="t-num">10</span>);</pre>
+<p>Ako i drugi slučaj ima posao, <code>match</code> je obično pregledniji. Prednost je i što kompajler upozori kad se u <code>enum</code> doda nova mogućnost.</p></div></section>
+<section><h3>Dodatni uslov</h3><div><p>Od izdanja 2024 uz <code>if let</code> može da stoji i običan uslov, povezan sa <code>&amp;&amp;</code>:</p>
+<pre><span class="t-kw">let</span> digits = [<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">9</span>];
+
+<span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;d) = digits.get(<span class="t-num">1</span>)
+    &amp;&amp; d &gt; <span class="t-num">3</span>
+{
+    assert_eq!(d, <span class="t-num">4</span>);
+} <span class="t-kw">else</span> {
+    unreachable!();
+}</pre>
+<p>U starijim izdanjima se za isto koristi ugnežđeni <code>if</code> ili <a href="match-sa-uslovom.html">match sa uslovom</a>.</p></div></section>
+<section><h3>Srodni oblici</h3><div><ul><li><code>while let</code> ponavlja dok oblik odgovara: <a href="while-let.html">while let</a>.</li><li><code>let ... else</code> rešava obrnut slučaj: ako oblik ne odgovara, izađi odmah.</li></ul>
+<pre><span class="t-kw">fn</span> first_doubled(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(first) = numbers.first() <span class="t-kw">else</span> {
+        <span class="t-kw">return</span> <span class="t-ty">None</span>; <span class="t-com">// prazan niz</span>
+    };
+    <span class="t-ty">Some</span>(first * <span class="t-num">2</span>) <span class="t-com">// dalje se radi bez uvlačenja</span>
+}
+
+assert_eq!(first_doubled(&amp;[<span class="t-num">4</span>, <span class="t-num">1</span>]), <span class="t-ty">Some</span>(<span class="t-num">8</span>));
+assert_eq!(first_doubled(&amp;[]), <span class="t-ty">None</span>);</pre>
+<p>Primeri iz zadataka: pretraga mape u <a href="../problems/leetcode_0001_two_sum/index.html#hash_jedan_prolaz">Two Sum</a> i uzimanje čvora iz liste u <a href="../problems/leetcode_0002_add_two_numbers/index.html#nova_lista">Add Two Numbers</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0001_two_sum/index.html">1. Two Sum</a>: Nađi indekse dva elementa čiji je zbir target.</li><li><a href="../problems/leetcode_0003_longest_substring/index.html">3. Longest Substring Without Repeating Characters</a>: Nađi dužinu najduže podniske bez ponovljenih znakova.</li><li><a href="../problems/leetcode_0010_regular_expression/index.html">10. Regular Expression Matching</a>: Da li obrazac sa tačkom i zvezdicom opisuje ceo tekst?</li><li><a href="../problems/leetcode_0018_four_sum/index.html">18. 4Sum</a>: Nađi sve različite četvorke brojeva čiji je zbir target.</li><li><a href="../problems/leetcode_0023_merge_k_lists/index.html">23. Merge k Sorted Lists</a>: Spoji k sortiranih povezanih lista u jednu sortiranu.</li><li><a href="../problems/leetcode_0041_first_missing_positive/index.html">41. First Missing Positive</a>: Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0091_decode_ways/index.html">91. Decode Ways</a>: Na koliko načina se niz cifara može pročitati kao slova od 1 do 26.</li><li><a href="../problems/leetcode_0099_recover_bst/index.html">99. Recover Binary Search Tree</a>: U stablu pretrage su dve vrednosti greškom zamenjene. Vrati ih na mesto, bez promene oblika.</li><li><a href="../problems/leetcode_0110_balanced_tree/index.html">110. Balanced Binary Tree</a>: Proveri da li se kod svakog čvora visine levog i desnog podstabla razlikuju najviše za jedan.</li><li><a href="../problems/leetcode_0113_path_sum_2/index.html">113. Path Sum II</a>: Vrati sve puteve od korena do lista na kojima je zbir vrednosti tačno traženi broj.</li><li><a href="../problems/leetcode_0139_word_break/index.html">139. Word Break</a>: Da li se tekst bez razmaka može iseći na reči iz rečnika.</li><li><a href="../problems/leetcode_0198_house_robber/index.html">198. House Robber</a>: Najveći zbir brojeva iz niza, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0213_house_robber_2/index.html">213. House Robber II</a>: Najveći zbir brojeva postavljenih u krug, a da nijedna dva izabrana nisu susedna.</li><li><a href="../problems/leetcode_0226_invert_binary_tree/index.html">226. Invert Binary Tree</a>: Odraz binarnog stabla u ogledalu: u svakom čvoru se zamene levo i desno dete.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="is-some-and-i-is-none-or.html">is_some_and and is_none_or</a><a class="tag" href="let-else.html">let else</a><a class="tag" href="match.html">match</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="operator-upitnik.html">? operator</a><a class="tag" href="take.html">take</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":40,"of":117,"prev":{"name":"i64::from","href":"i64-from.html"},"next":{"name":"impl and methods","href":"impl-i-metode.html"}}]);</script>
+</body>
+</html>

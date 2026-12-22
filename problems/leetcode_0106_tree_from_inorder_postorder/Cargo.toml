@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0106_tree_from_inorder_postorder"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

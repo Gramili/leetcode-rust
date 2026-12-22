@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigeonhole principle</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Pigeonhole principle</h1><p><b>Golubiji princip.</b> Ako n + 1 goluba uđe u n kućica, neka kućica ima bar dva. Isto tako, ako n brojeva ima zbir S, bar jedan je najmanje S / n. Iz toga se dobija granica koja kaže šta se ne mora ni gledati.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta kaže</h3><div><p>Najprostiji oblik: ako se više od n predmeta rasporedi u n kutija, bar jedna kutija ima dva predmeta. Ne kaže koja, ali kaže da takva postoji.</p>
+<p>Oblik koji se u zadacima češće koristi je o <b>prosečnoj vrednosti</b>: ako n brojeva ima zbir S, bar jedan je veći ili jednak S / n, i bar jedan je manji ili jednak S / n. Da su svi manji od proseka, zbir bi bio manji od S.</p></div></section>
+<section><h3>Kako pomaže algoritmu</h3><div><p>Princip daje granicu koja važi bez ikakvog računa, pa se sve sa druge strane granice može odbaciti bez gledanja.</p>
+<p>U zadatku <a href="../problems/leetcode_0164_maximum_gap/index.html#kante">Maximum Gap</a> n brojeva od lo do hi prave n − 1 razmaka koji se sabiraju u hi − lo. Najveći razmak je zato bar (hi − lo) / (n − 1). Ako se opseg podeli na <a href="kante-po-vrednosti.html">kante</a> uže od toga, najveći razmak ne može biti unutar kante, pa se od svake kante pamte samo krajevi.</p>
+<pre><span class="t-com">/// Najveći razmak susednih u uređenom nizu nikad nije manji</span>
+<span class="t-com">/// od proseka svih razmaka.</span>
+<span class="t-kw">fn</span> check(sorted: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">bool</span> {
+    <span class="t-kw">let</span> n = sorted.len() <span class="t-kw">as</span> <span class="t-ty">u32</span>;
+    <span class="t-kw">let</span> max_gap = sorted.windows(<span class="t-num">2</span>).map(|w| w[<span class="t-num">1</span>] - w[<span class="t-num">0</span>]).max().unwrap();
+    <span class="t-kw">let</span> span = sorted[sorted.len() - <span class="t-num">1</span>] - sorted[<span class="t-num">0</span>];
+    <span class="t-com">// max_gap ≥ span / (n − 1), bez deljenja: max_gap · (n − 1) ≥ span</span>
+    max_gap * (n - <span class="t-num">1</span>) &gt;= span
+}
+
+assert!(check(&amp;[<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">13</span>, <span class="t-num">40</span>, <span class="t-num">47</span>, <span class="t-num">61</span>, <span class="t-num">99</span>]));
+assert!(check(&amp;[<span class="t-num">0</span>, <span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>])); <span class="t-com">// svi jednaki: tačno prosek</span>
+assert!(check(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1000</span>]));</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Pretpostavi suprotno: svaki od n brojeva je manji od S / n. Zbir n takvih brojeva je tada manji od n · S / n = S. A zbir je baš S. Pretpostavka ne može da važi.</p>
+<p>Za predmete i kutije je isto: da svaka kutija ima najviše jedan predmet, predmeta bi bilo najviše n.</p></div></section>
+<section><h3>Drugi primeri</h3><div><ul><li><b>Ponovljen broj.</b> U nizu od n + 1 brojeva sa vrednostima od 1 do n neki se ponavlja. Na tome stoje rešenja koja ponavljanje traže <a href="spori-i-brzi-pokazivac.html">sporim i brzim pokazivačem</a>.</li><li><b>Prvi pozitivan koji nedostaje.</b> n brojeva ne može da pokrije više od n vrednosti, pa je odgovor između 1 i n + 1. Zato je dovoljan niz oznaka dužine n (<a href="direktno-adresiranje.html">direktno adresiranje</a>), a ne veličine najvećeg broja.</li><li><b>Lanac mora u krug.</b> Kad svaka vrednost vodi na tačno jednu sledeću, a mogućih vrednosti je konačno mnogo, neka se ponovi. Zato se i stalno sabiranje kvadrata cifara uvek zatvori u krug (<a href="../problems/leetcode_0202_happy_number/index.html#zadatak">Happy Number</a>).</li><li><b>Najviše dve vrednosti preko trećine.</b> Tri takve bi zauzele više mesta nego što ih niz ima. Iz istog razloga u uređenom nizu svaka od njih mora da pokrije jedno od dva unapred poznata mesta (<a href="../problems/leetcode_0229_majority_element_2/index.html#dva_mesta">Majority Element II</a>).</li><li><b>Isti ostatak.</b> Od n + 1 celih brojeva dva imaju isti ostatak pri deljenju sa n, pa im je razlika deljiva sa n.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><p>Princip kaže da nešto postoji, ali ne i gde. Za „koja kutija ima dva“ i dalje treba pretraga. Pomaže tek kad sama granica smanjuje posao: kad zna gde <b>ne treba</b> gledati, ili koliko je mali skup mogućih odgovora.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Granica je „bar“, ne „tačno“.</b> Najveći razmak može biti i mnogo veći od proseka; princip samo kaže da nije manji.</li><li><b>Zaokruživanje.</b> Prosek ne mora biti ceo broj. Za cele brojeve važi bar ⌈S / n⌉, ali kad se iz granice pravi širina kante, proveri da li dva broja iz iste kante zaista ostaju ispod nje.</li><li><b>Prazan skup.</b> Sa nula razmaka (jedan broj) prosek nema smisla; takav slučaj se reši posebno.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0164_maximum_gap/index.html">164. Maximum Gap</a>: Najveća razlika susednih brojeva posle uređivanja, u vremenu O(n).</li><li><a href="../problems/leetcode_0229_majority_element_2/index.html">229. Majority Element II</a>: Sve vrednosti koje se u nizu javljaju više od n/3 puta; može da ih bude najviše dve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="ciklicna-zamena.html">Cyclic sort</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="spori-i-brzi-pokazivac.html">Slow and fast pointers</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":93,"of":145,"prev":{"name":"Pattern buckets","href":"kante-po-obrascu.html"},"next":{"name":"Pipeline","href":"cevovod.html"}}]);</script>
+</body>
+</html>

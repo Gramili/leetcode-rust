@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack using a queue</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Stack using a queue</h1><p><b>Stek preko reda.</b> Red daje ono što je stiglo prvo, a stek poslednje. Ako se posle svakog upisa red okrene, vrh steka stalno stoji na čelu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p><a href="red.html">Red</a> dodaje na kraj, a uzima sa čela. <a href="stek.html">Stek</a> i dodaje i uzima na istom kraju. Kad se stek pravi od reda, sve što treba vratiti je na pogrešnoj strani:</p>
+<div class="strip"><div class="step"><span>upisano 1, 2, 3</span><div class="cells"><span class="c active"><b>1</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c found"><b>3</b><small>vrh</small></span></div></div></div>
+<p>Od radnji koje red dozvoljava samo jedna menja raspored: skini sa čela i stavi na kraj. Elementi pri tome idu ukrug.</p></div></section>
+<section><h3>Okretanje ne obrće</h3><div><p>Iz reda 1 2 3 okretanjem nastaju samo ova tri rasporeda. Obrnuti, 3 2 1, nije među njima:</p>
+<div class="strip"><div class="step"><span>početak</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>jedno premeštanje</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>dva premeštanja</span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Posle dva premeštanja je 3 na čelu i može da se skine. Ali iza njega su 1 pa 2, a stek sledeće traži 2. Zato okretanje u trenutku skidanja mora da se ponavlja <b>pri svakom skidanju</b>.</p></div></section>
+<section><h3>Rešenje: okreni posle svakog upisa</h3><div><p>Obrnut raspored ne može da nastane odjednom, ali može da se <b>održava</b>. Ako je red već obrnut i stigne nov element, dovoljno je da svi stari pređu iza njega:</p>
+<div class="strip"><div class="step"><span>obrnut red</span><div class="cells"><span class="c "><b>2</b><small>čelo</small></span><span class="c "><b>1</b></span></div></div><div class="step"><span>upis 3, na kraj</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>2 ide na kraj</span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>3</b></span><span class="c compare"><b>2</b></span></div></div><div class="step"><span>1 ide na kraj</span><div class="cells"><span class="c found"><b>3</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c compare"><b>1</b></span></div></div></div>
+<p>Stari su među sobom ostali istim redom, a novi je ispred njih, pa je ceo red opet obrnut. Skidanje i čitanje vrha su zato obične radnje nad čelom.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Stack</span>(<span class="t-ty">VecDeque</span>&lt;<span class="t-ty">i32</span>&gt;);
+
+<span class="t-kw">impl</span> <span class="t-ty">Stack</span> {
+    <span class="t-kw">fn</span> push(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, x: <span class="t-ty">i32</span>) {
+        <span class="t-kw">let</span> older = <span class="t-kw">self</span>.<span class="t-num">0</span>.len(); <span class="t-com">// pre upisa, da se novi ne pomeri</span>
+        <span class="t-kw">self</span>.<span class="t-num">0</span>.push_back(x);
+        <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..older {
+            <span class="t-kw">let</span> front = <span class="t-kw">self</span>.<span class="t-num">0</span>.pop_front().unwrap();
+            <span class="t-kw">self</span>.<span class="t-num">0</span>.push_back(front);
+        }
+    }
+
+    <span class="t-kw">fn</span> pop(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">self</span>.<span class="t-num">0</span>.pop_front()
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> stack = <span class="t-ty">Stack</span>::default();
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>] {
+    stack.push(x);
+}
+assert_eq!(stack.<span class="t-num">0</span>, [<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]); <span class="t-com">// obrnut</span>
+assert_eq!(stack.pop(), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+stack.push(<span class="t-num">4</span>);
+assert_eq!(stack.<span class="t-num">0</span>, [<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]);</pre>
+<p>Korak po korak: <a href="../problems/leetcode_0225_implement_stack_using_queues/index.html#okretanje">Implement Stack using Queues</a>.</p></div></section>
+<section><h3>Ko plaća premeštanje</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>upis</th><th>skidanje</th><th>redova</th></tr></thead><tbody><tr><td><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html#skupo-skidanje">premesti pri skidanju</a></td><td>O(1)</td><td>O(n)</td><td>2</td></tr><tr><td><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html#okretanje">okreni pri upisu</a></td><td>O(n)</td><td>O(1)</td><td>1</td></tr><tr><td><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html#mali-i-veliki">okreći samo mali red</a></td><td>O(√n) u proseku</td><td>O(1)</td><td>2</td></tr><tr><td><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html#red-u-redu">red u redu</a></td><td>O(1)</td><td>O(1)</td><td>n + 1</td></tr></tbody></table></div>
+<p>Prva dva samo premeštaju cenu sa jedne naredbe na drugu. Kad se n elemenata upiše pa skine, oba urade isto: n · (n − 1) / 2 premeštanja.</p></div></section>
+<section><h3>Mali i veliki red</h3><div><p>Treći način je zanimljiv i van ovog zadatka. Noviji elementi su u malom redu, i okreće se samo on. Stariji su u velikom i ne diraju se. Kad mali preraste koren velikog, veliki se nadoveže iza njega, i spojeni red postaje nov veliki.</p>
+<div class="strip"><div class="step"><span>mali</span><div class="cells"><span class="c "><b>6</b><small>čelo</small></span><span class="c "><b>5</b></span></div></div><div class="step"><span>veliki</span><div class="cells"><span class="c "><b>3</b><small>čelo</small></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>spojeni</span><div class="cells"><span class="c found"><b>6</b><small>čelo</small></span><span class="c found"><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Spajanje ne zahteva okretanje: oba su obrnuta, i sve u malom je novije. Što je mali red veći, upisi su skuplji, a spajanja ređa. Koren je mesto gde se te dve cene izjednače. Koliko to vredi, vidi se prebrojavanjem:</p>
+<pre><span class="t-com">/// Premeštanja pri n upisa zaredom, kad se okreće ceo red.</span>
+<span class="t-kw">fn</span> rotate_all(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    (<span class="t-num">0</span>..n).sum()
+}
+
+<span class="t-com">/// Isto, sa malim i velikim redom.</span>
+<span class="t-kw">fn</span> small_and_large(n: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> small, <span class="t-kw">mut</span> large, <span class="t-kw">mut</span> moves) = (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        moves += small; <span class="t-com">// okretanje malog</span>
+        small += <span class="t-num">1</span>;
+        <span class="t-kw">if</span> small * small &gt; large {
+            moves += large; <span class="t-com">// veliki se nadovezuje</span>
+            (small, large) = (<span class="t-num">0</span>, large + small);
+        }
+    }
+    moves
+}
+
+assert_eq!((rotate_all(<span class="t-num">100</span>), small_and_large(<span class="t-num">100</span>)), (<span class="t-num">4_950</span>, <span class="t-num">882</span>));
+assert_eq!((rotate_all(<span class="t-num">3_000</span>), small_and_large(<span class="t-num">3_000</span>)), (<span class="t-num">4_498_500</span>, <span class="t-num">159_253</span>));</pre></div></section>
+<section><h3>Zašto obrnuto ide lakše</h3><div><p>Red od <a href="dva-steka.html">dva steka</a> je O(1) u proseku, bez ikakvog korena. Razlog je što presipanje iz steka u stek <b>obrne</b> redosled, pa je jedno dovoljno. Presipanje iz reda u red ga ostavlja istim, i ništa se time ne dobija. To je zadatak <a href="../problems/leetcode_0232_implement_queue_using_stacks/index.html#lenjo">Implement Queue using Stacks</a>.</p></div></section>
+<section><h3>Kada pomaže, a kada ne</h3><div><p>U programu skoro nikad: ako ima reda, ima i steka, a u Rustu je stek običan <a href="vec.html">Vec</a>. Vredi zbog tri navike koje ostaju:</p>
+<ul><li><b>pravilo koje se održava</b>, umesto popravke na kraju. Svaki upis zatiče ispravno stanje i ostavlja ispravno stanje;</li><li><b>pitanje ko plaća</b>, upis ili čitanje. Isto se pita kod indeksa u bazi i kod keša;</li><li><b>mali deo uz veliki</b>, sa povremenim spajanjem, kad je izmena celine preskupa.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tačan broj premeštanja.</b> Koliko je elemenata bilo pre upisa, ni jedan više. Sa jednim više se novi vrati na kraj, a to se ne primeti dok je element samo jedan.</li><li><b>Ostale metode.</b> <code>VecDeque</code> ume da uzme i sa kraja, sa <code>pop_back</code>, pa je sam po sebi i stek. Ako je red zaista samo red (kanal između niti, red poruka na serveru), te metode nema.</li><li><b><code>rotate_left</code>.</b> Kad je dozvoljen, radi isto okretanje u jednom pozivu.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="mem-swap.html">mem::swap</a><a class="tag" href="mem-take.html">mem::take</a><a class="tag" href="red.html">Queue</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="dva-steka.html">Two stacks</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":124,"of":145,"prev":{"name":"Stable partition","href":"stabilna-podela.html"},"next":{"name":"Staircase search","href":"stepenicasta-pretraga.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "random": [
+    {"n": 3, "permutations": 761.6, "join_as_text": 892.2, "join_as_number": 325.6, "repeating_key": 422.2},
+    {"n": 5, "permutations": 11597.9, "join_as_text": 2095.1, "join_as_number": 655.2, "repeating_key": 712.2},
+    {"n": 8, "permutations": 3729135.5, "join_as_text": 4405.0, "join_as_number": 1162.0, "repeating_key": 1120.0},
+    {"n": 10, "permutations": null, "join_as_text": 6424.9, "join_as_number": 1563.0, "repeating_key": 1391.4},
+    {"n": 30, "permutations": null, "join_as_text": 32546.2, "join_as_number": 8143.7, "repeating_key": 3992.6},
+    {"n": 100, "permutations": null, "join_as_text": 142746.4, "join_as_number": 28837.9, "repeating_key": 14058.6},
+    {"n": 300, "permutations": null, "join_as_text": 518756.0, "join_as_number": 99977.2, "repeating_key": 39199.4},
+    {"n": 1000, "permutations": null, "join_as_text": 2015976.5, "join_as_number": 365688.8, "repeating_key": 131705.6}
+  ],
+  "prefix": [
+    {"n": 3, "permutations": 801.2, "join_as_text": 916.5, "join_as_number": 338.1, "repeating_key": 442.4},
+    {"n": 5, "permutations": 11615.4, "join_as_text": 2110.8, "join_as_number": 658.3, "repeating_key": 726.1},
+    {"n": 8, "permutations": 3787485.5, "join_as_text": 4414.9, "join_as_number": 1159.2, "repeating_key": 1133.6},
+    {"n": 10, "permutations": null, "join_as_text": 6413.6, "join_as_number": 1528.7, "repeating_key": 1389.3},
+    {"n": 30, "permutations": null, "join_as_text": 32342.6, "join_as_number": 7806.6, "repeating_key": 3928.1},
+    {"n": 100, "permutations": null, "join_as_text": 138188.3, "join_as_number": 26908.6, "repeating_key": 14131.0},
+    {"n": 300, "permutations": null, "join_as_text": 464471.1, "join_as_number": 83665.8, "repeating_key": 39828.5},
+    {"n": 1000, "permutations": null, "join_as_text": 1659261.8, "join_as_number": 248682.2, "repeating_key": 134536.2}
+  ]
+}

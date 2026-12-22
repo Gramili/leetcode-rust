@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 1, "repeated": 3.4, "logarithm": 27.3, "recursive": 4.7, "squaring": 3.8},
+    {"n": 10, "repeated": 11.1, "logarithm": 27.4, "recursive": 16.2, "squaring": 9.7},
+    {"n": 100, "repeated": 56.7, "logarithm": 29.4, "recursive": 29.4, "squaring": 11.4},
+    {"n": 1000, "repeated": 943.9, "logarithm": 26.7, "recursive": 45.5, "squaring": 13.0},
+    {"n": 10000, "repeated": 9847.0, "logarithm": 26.7, "recursive": 63.5, "squaring": 17.8},
+    {"n": 100000, "repeated": 99061.2, "logarithm": 26.7, "recursive": 81.8, "squaring": 21.0},
+    {"n": 1000000, "repeated": 1037702.5, "logarithm": 26.6, "recursive": 97.1, "squaring": 23.0},
+    {"n": 10000000, "repeated": null, "logarithm": 26.7, "recursive": 112.6, "squaring": 27.9},
+    {"n": 100000000, "repeated": null, "logarithm": 26.7, "recursive": 129.3, "squaring": 31.8},
+    {"n": 2147483647, "repeated": null, "logarithm": 26.7, "recursive": 153.5, "squaring": 35.2}
+  ],
+  "ones": [
+    {"n": 1, "repeated": 3.4, "logarithm": 27.2, "recursive": 4.7, "squaring": 3.8},
+    {"n": 10, "repeated": 6.6, "logarithm": 27.5, "recursive": 8.2, "squaring": 6.0},
+    {"n": 100, "repeated": 48.4, "logarithm": 29.4, "recursive": 13.7, "squaring": 9.2},
+    {"n": 1000, "repeated": 643.5, "logarithm": 26.6, "recursive": 21.4, "squaring": 12.0},
+    {"n": 10000, "repeated": 10761.4, "logarithm": 26.7, "recursive": 43.7, "squaring": 15.9},
+    {"n": 100000, "repeated": 86631.9, "logarithm": 26.7, "recursive": 54.1, "squaring": 18.7},
+    {"n": 1000000, "repeated": 690704.2, "logarithm": 26.7, "recursive": 64.3, "squaring": 21.8},
+    {"n": 10000000, "repeated": null, "logarithm": 26.7, "recursive": 78.3, "squaring": 26.3},
+    {"n": 100000000, "repeated": null, "logarithm": 26.7, "recursive": 88.2, "squaring": 29.7},
+    {"n": 2147483647, "repeated": null, "logarithm": 26.7, "recursive": 105.7, "squaring": 35.4}
+  ]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>to_ascii_lowercase and eq_ignore_ascii_case</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">to_ascii_lowercase and eq_ignore_ascii_case</h1><p>Pretvaranje engleskih slova u mala ili velika, i poređenje koje zanemaruje veličinu slova.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/primitive.u8.html#method.to_ascii_lowercase" target="_blank" rel="noopener">u8::to_ascii_lowercase ↗</a><a href="https://doc.rust-lang.org/std/primitive.u8.html#method.eq_ignore_ascii_case" target="_blank" rel="noopener">u8::eq_ignore_ascii_case ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.eq_ignore_ascii_case" target="_blank" rel="noopener">str::eq_ignore_ascii_case ↗</a><a href="https://doc.rust-lang.org/std/primitive.str.html#method.make_ascii_lowercase" target="_blank" rel="noopener">str::make_ascii_lowercase ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>to_ascii_lowercase</code> vraća malo slovo za veliko englesko slovo, a sve ostalo vraća nepromenjeno. <code>to_ascii_uppercase</code> radi obrnuto. Postoje za <code>u8</code>, <code>char</code>, <code>str</code> i <code>[u8]</code>.</p>
+<pre>assert_eq!(<span class="t-num">b'Q'</span>.to_ascii_lowercase(), <span class="t-num">b'q'</span>);
+assert_eq!(<span class="t-num">b'q'</span>.to_ascii_lowercase(), <span class="t-num">b'q'</span>);
+assert_eq!(<span class="t-num">b'7'</span>.to_ascii_lowercase(), <span class="t-num">b'7'</span>); <span class="t-com">// nije slovo, ostaje</span>
+assert_eq!(<span class="t-num">'Ž'</span>.to_ascii_lowercase(), <span class="t-num">'Ž'</span>);   <span class="t-com">// nije ASCII, ostaje</span>
+assert_eq!(<span class="t-num">"Ana VOLI"</span>.to_ascii_lowercase(), <span class="t-num">"ana voli"</span>);</pre>
+<p>Na <code>u8</code> i <code>char</code> vraća novu vrednost, a na <code>str</code> nov <code>String</code>. Kad kopija nije potrebna, <code>make_ascii_lowercase</code> menja na mestu:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> s = <span class="t-ty">String</span>::from(<span class="t-num">"Panama"</span>);
+s.make_ascii_lowercase();
+assert_eq!(s, <span class="t-num">"panama"</span>);</pre></div></section>
+<section><h3>Kako radi</h3><div><p>Veliko i malo slovo se u ASCII razlikuju za tačno 32, a to je jedan bit, treći sleva:</p>
+<div class="strip"><div class="step"><span>A = 65</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c active"><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>a = 97</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c compare"><b>1</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Zato je pretvaranje samo postavljanje tog bita, i to samo ako je bajt veliko slovo. Iz istog razloga se nikad ne pokvari znak koji nije slovo: on se ne dira.</p></div></section>
+<section><h3>Poređenje bez obzira na veličinu</h3><div><p><code>eq_ignore_ascii_case</code> poredi kao da su obe strane prvo pretvorene u mala slova, ali bez pravljenja kopije:</p>
+<pre>assert!(<span class="t-num">b'a'</span>.eq_ignore_ascii_case(&amp;<span class="t-num">b'A'</span>));
+assert!(!<span class="t-num">b'a'</span>.eq_ignore_ascii_case(&amp;<span class="t-num">b'b'</span>));
+assert!(<span class="t-num">"Content-Type"</span>.eq_ignore_ascii_case(<span class="t-num">"content-type"</span>));
+assert!(!<span class="t-num">"ab"</span>.eq_ignore_ascii_case(<span class="t-num">"abc"</span>));</pre>
+<p>Za <code>str</code> je to pravo poređenje za HTTP zaglavlja, nazive fajlova na Windows-u i komande koje korisnik kuca. Nije za imena na srpskom: <code>&quot;Č&quot;</code> i <code>&quot;č&quot;</code> po ovom pravilu nisu isti.</p></div></section>
+<section><h3>Unicode verzija</h3><div><p><code>char::to_lowercase</code> (bez <code>ascii</code>) zna sva pisma, ali vraća iterator, jer jedno veliko slovo ponekad postaje dva mala. <code>str::to_lowercase</code> pravi <code>String</code>. Obe su sporije, i potrebne su samo za tekst van ASCII.</p>
+<pre><span class="t-kw">let</span> s: <span class="t-ty">String</span> = <span class="t-num">'Ž'</span>.to_lowercase().collect();
+assert_eq!(s, <span class="t-num">"ž"</span>);
+assert_eq!(<span class="t-num">"ČAJ"</span>.to_lowercase(), <span class="t-num">"čaj"</span>);</pre></div></section>
+<section><h3>Gde se vidi na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0125_valid_palindrome/index.html#pokazivaci">Valid Palindrome</a> dva pokazivača porede znakove sa <code>eq_ignore_ascii_case</code>, a <a href="../problems/leetcode_0125_valid_palindrome/index.html#kopija">očišćena kopija</a> sva slova unapred pretvori sa <code>to_ascii_lowercase</code>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><code>to_ascii_lowercase</code> na <code>u8</code> vraća vrednost; poziv bez upotrebe rezultata ne menja ništa. Clippy to prijavljuje.</li><li>Poređenje <code>a.to_ascii_lowercase() == b.to_ascii_lowercase()</code> nad dva <code>str</code> pravi dve kopije. <code>eq_ignore_ascii_case</code> ne pravi nijednu.</li><li>Za uređivanje bez obzira na veličinu slova nema gotove metode; ključ je <code>|s| s.to_ascii_lowercase()</code> u <code>sort_by_key</code>, ili poređenje bajt po bajt sa <code>cmp</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0125_valid_palindrome/index.html">125. Valid Palindrome</a>: Proveri da li je tekst palindrom kad se zadrže samo slova i cifre, bez obzira na veličinu slova.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="is-ascii-alphanumeric.html">is_ascii_alphanumeric</a><a class="tag" href="string.html">String</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":104,"of":117,"prev":{"name":"take_while","href":"take-while.html"},"next":{"name":"trailing_zeros and count_ones","href":"trailing-zeros-i-count-ones.html"}}]);</script>
+</body>
+</html>

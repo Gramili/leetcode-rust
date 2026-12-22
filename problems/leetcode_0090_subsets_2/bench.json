@@ -1,0 +1,32 @@
+{
+  "distinct": [
+    {"n": 1, "hash_set": 154.0, "canonical_masks": 66.4, "backtracking": 89.8, "doubling": 81.9},
+    {"n": 2, "hash_set": 389.9, "canonical_masks": 137.1, "backtracking": 155.2, "doubling": 155.8},
+    {"n": 3, "hash_set": 875.7, "canonical_masks": 320.7, "backtracking": 317.2, "doubling": 320.4},
+    {"n": 4, "hash_set": 1873.2, "canonical_masks": 643.8, "backtracking": 646.2, "doubling": 640.1},
+    {"n": 6, "hash_set": 8261.8, "canonical_masks": 2474.3, "backtracking": 2346.9, "doubling": 2344.0},
+    {"n": 8, "hash_set": 33387.9, "canonical_masks": 7742.2, "backtracking": 6684.3, "doubling": 7374.8},
+    {"n": 10, "hash_set": 136902.2, "canonical_masks": 30020.3, "backtracking": 24196.3, "doubling": 24170.4},
+    {"n": 14, "hash_set": 2485726.0, "canonical_masks": 629610.4, "backtracking": 518776.7, "doubling": 474862.7}
+  ],
+  "pairs": [
+    {"n": 1, "hash_set": 157.9, "canonical_masks": 77.3, "backtracking": 77.6, "doubling": 83.1},
+    {"n": 2, "hash_set": 267.8, "canonical_masks": 104.0, "backtracking": 117.1, "doubling": 120.0},
+    {"n": 3, "hash_set": 640.2, "canonical_masks": 248.4, "backtracking": 257.9, "doubling": 259.9},
+    {"n": 4, "hash_set": 1342.0, "canonical_masks": 455.8, "backtracking": 442.7, "doubling": 440.3},
+    {"n": 6, "hash_set": 4953.3, "canonical_masks": 1164.8, "backtracking": 1094.5, "doubling": 1052.6},
+    {"n": 8, "hash_set": 20489.4, "canonical_masks": 2660.0, "backtracking": 2191.7, "doubling": 2088.9},
+    {"n": 10, "hash_set": 89347.9, "canonical_masks": 8095.3, "backtracking": 5988.3, "doubling": 5535.0},
+    {"n": 14, "hash_set": 1270141.8, "canonical_masks": 102629.7, "backtracking": 73344.1, "doubling": 67422.7}
+  ],
+  "equal": [
+    {"n": 1, "hash_set": 155.3, "canonical_masks": 65.7, "backtracking": 78.0, "doubling": 81.9},
+    {"n": 2, "hash_set": 269.6, "canonical_masks": 115.3, "backtracking": 117.0, "doubling": 119.5},
+    {"n": 3, "hash_set": 604.1, "canonical_masks": 140.3, "backtracking": 149.8, "doubling": 153.8},
+    {"n": 4, "hash_set": 1063.0, "canonical_masks": 220.6, "backtracking": 229.9, "doubling": 223.1},
+    {"n": 6, "hash_set": 3841.9, "canonical_masks": 339.2, "backtracking": 304.0, "doubling": 293.7},
+    {"n": 8, "hash_set": 15093.7, "canonical_masks": 698.2, "backtracking": 479.2, "doubling": 462.3},
+    {"n": 10, "hash_set": 61456.1, "canonical_masks": 1525.1, "backtracking": 674.2, "doubling": 669.1},
+    {"n": 14, "hash_set": 1058791.4, "canonical_masks": 14521.2, "backtracking": 1486.7, "doubling": 1357.0}
+  ]
+}

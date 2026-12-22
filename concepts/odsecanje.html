@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruning</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Pruning</h1><p><b>Odsecanje.</b> Pre ulaska u granu pretrage proveri da li ona uopšte može da uspe. Što je pitanje bolje, to je manje uzaludnog rada, ali i pitanje košta.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Pretraga koja isprobava sve mogućnosti liči na stablo: svaki izbor je grana, a iz nje se granaju sledeći izbori. Odsecanje je odluka da se u neku granu <b>ne uđe</b>, jer se unapred zna da iz nje ne može da izađe ništa korisno.</p>
+<p>Dobitak nije u jednom preskočenom koraku, nego u svemu ispod njega. Ako svaki izbor ima deset nastavaka, a ostalo je još pet izbora, jedna odsečena grana štedi sto hiljada listova.</p>
+<p>Osnovni oblik, provera pre rekurzivnog poziva, prikazan je na stranici <a href="vracanje-unazad.html">Vraćanje unazad</a>. Ovde je reč o tome <b>šta sve može da se pita</b>, koliko to košta i kada je bezbedno.</p></div></section>
+<section><h3>Uslov koji svako odsecanje mora da ispuni</h3><div><p>Odsecanje sme da odbaci granu samo ako ona <b>sigurno</b> nema rešenja. Pitanje zato sme da greši samo na jednu stranu:</p>
+<ul><li>kaže „možda“, a rešenja nema: izgubljeno je malo vremena;</li><li>kaže „nikako“, a rešenje postoji: rezultat je <b>pogrešan</b>.</li></ul>
+<p>Zato se uvek pita nešto što je <b>neophodno</b> za rešenje. Ako neophodan uslov nije ispunjen, kraj. Ako jeste, to još ništa ne garantuje i pretraga ide dalje.</p></div></section>
+<section><h3>Tri pitanja, sve bolja</h3><div><p>Neka se traže kombinacije sa zadatim zbirom, od pozitivnih brojeva, a svaki sme da se uzme više puta. Pre svakog izbora može da se pita:</p>
+<ol><li><b>Da li ovaj broj staje?</b> Gleda se samo jedan korak unapred.</li><li><b>Da li staje ijedan od preostalih?</b> Ako su brojevi sortirani, dovoljno je pogledati prvi: kad on ne staje, ne staje nijedan. Umesto jedne grane otpada ceo ostatak petlje.</li><li><b>Da li ostatak može tačno da se složi?</b> Ovo je pravo pitanje, jer se na njega odgovara za celu granu, do dna.</li></ol>
+<p>Prva dva su jeftina, ali kratkovida. Za brojeve 4, 6 i 8 i zbir 21 oba dugo govore „može“, iako od parnih brojeva neparan zbir ne nastaje nikad.</p>
+<p>Sledeći kod broji pozive za drugo i treće pitanje:</p>
+<pre><span class="t-com">/// Vraća (broj rešenja, broj poziva). Brojevi su sortirani.</span>
+<span class="t-kw">fn</span> plain(nums: &amp;[<span class="t-ty">usize</span>], left: <span class="t-ty">usize</span>) -&gt; (<span class="t-ty">u32</span>, <span class="t-ty">u32</span>) {
+    <span class="t-kw">if</span> left == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> (<span class="t-num">1</span>, <span class="t-num">1</span>);
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> found, <span class="t-kw">mut</span> calls) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> nums.iter().enumerate() {
+        <span class="t-kw">if</span> x &gt; left {
+            <span class="t-kw">break</span>; <span class="t-com">// drugo pitanje: ne staje ni ovaj ni ijedan veći</span>
+        }
+        <span class="t-kw">let</span> (f, c) = plain(&amp;nums[i..], left - x);
+        found += f;
+        calls += c;
+    }
+    (found, calls)
+}
+
+<span class="t-com">/// Isto, ali can[i][s] kaže da li se s može složiti od nums[i..].</span>
+<span class="t-kw">fn</span> informed(nums: &amp;[<span class="t-ty">usize</span>], can: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt;], left: <span class="t-ty">usize</span>) -&gt; (<span class="t-ty">u32</span>, <span class="t-ty">u32</span>) {
+    <span class="t-kw">if</span> left == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> (<span class="t-num">1</span>, <span class="t-num">1</span>);
+    }
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> found, <span class="t-kw">mut</span> calls) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> nums.iter().enumerate() {
+        <span class="t-com">// treće pitanje: da li ostatak uopšte može da se složi</span>
+        <span class="t-kw">if</span> x &lt;= left &amp;&amp; can[i][left - x] {
+            <span class="t-kw">let</span> (f, c) = informed(&amp;nums[i..], &amp;can[i..], left - x);
+            found += f;
+            calls += c;
+        }
+    }
+    (found, calls)
+}
+
+<span class="t-kw">fn</span> table(nums: &amp;[<span class="t-ty">usize</span>], target: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> can = vec![vec![<span class="t-kw">false</span>; target + <span class="t-num">1</span>]; nums.len() + <span class="t-num">1</span>];
+    can[nums.len()][<span class="t-num">0</span>] = <span class="t-kw">true</span>;
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> (<span class="t-num">0</span>..nums.len()).rev() {
+        <span class="t-kw">for</span> s <span class="t-kw">in</span> <span class="t-num">0</span>..=target {
+            <span class="t-kw">let</span> x = nums[i];
+            can[i][s] = can[i + <span class="t-num">1</span>][s] || (s &gt;= x &amp;&amp; can[i][s - x]);
+        }
+    }
+    can
+}
+
+<span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">6</span>, <span class="t-num">8</span>];
+
+<span class="t-com">// Neparan zbir: rešenja nema, a pitanje „da li staje“ to ne vidi.</span>
+assert_eq!(plain(&amp;nums, <span class="t-num">21</span>), (<span class="t-num">0</span>, <span class="t-num">23</span>));
+assert_eq!(informed(&amp;nums, &amp;table(&amp;nums, <span class="t-num">21</span>), <span class="t-num">21</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>));
+
+<span class="t-com">// Kad rešenja ima, treće pitanje ide samo putevima do njih.</span>
+assert_eq!(plain(&amp;nums, <span class="t-num">20</span>), (<span class="t-num">5</span>, <span class="t-num">23</span>));
+assert_eq!(informed(&amp;nums, &amp;table(&amp;nums, <span class="t-num">20</span>), <span class="t-num">20</span>), (<span class="t-num">5</span>, <span class="t-num">14</span>));</pre>
+<p>Na delu se razlika vidi u zadatku <a href="../problems/leetcode_0039_combination_sum/index.html#dostizni">Combination Sum</a>, gde je cela tabela spakovana u bitove, i u zadatku <a href="../problems/leetcode_0040_combination_sum_2/index.html#dostizni">Combination Sum II</a>.</p></div></section>
+<section><h3>Savršeno pitanje menja složenost</h3><div><p>Obično odsecanje samo smanji broj koraka, a najgori slučaj ostane isti. Treće pitanje radi nešto više. Ono je <b>tačno</b>, a ne samo neophodno: kaže „može“ samo kad rešenje zaista postoji.</p>
+<p>Tada svaki poziv vodi do bar jednog rezultata. Ako rezultata ima <code>K</code>, a put do svakog je dug najviše <code>h</code>, poziva je najviše <code>h · K</code>, i još početni. Vreme zavisi od veličine odgovora, a ne od veličine prostora koji se pretražuje.</p>
+<p>Takvo pitanje postoji samo kad ima jeftin odgovor. Ovde ga ima jer zavisi od dve male stvari: od kog broja se bira i koliko nedostaje. Kod <a href="../problems/leetcode_0022_generate_parentheses/index.html#vracanje">ispravnih zagrada</a> je još lakše: dovoljno je uporediti dva brojača, pa uzaludnih grana uopšte nema.</p>
+<p>Tačan odgovor nekad daje i obična formula. U zadatku <a href="../problems/leetcode_0216_combination_sum_3/index.html#vracanje">Combination Sum III</a> preostale cifre su uzastopni brojevi, pa se od njih može dobiti <b>svaki</b> zbir između najmanjeg i najvećeg. Dva poređenja su tada dovoljna, bez ikakve tabele. Čim među brojevima ima rupa, isto pitanje je opet samo neophodno.</p>
+<p>Suprotan primer je <a href="../problems/leetcode_0087_scramble_string/index.html#slova">Scramble String</a>. Pitanje „imaju li delovi ista slova“ je samo neophodno. Na običnim rečima preskoči skoro sve, a kad se slova ponavljaju, broj poziva opet naglo raste.</p></div></section>
+<section><h3>Pitanje takođe košta</h3><div><p>Svako odsecanje se plaća, i to na svakom čvoru, i onda kad ništa ne odseče. Isplati se kad važi bar jedno:</p>
+<ul><li>odgovor je samo jedno poređenje;</li><li>odgovor se priprema <b>jednom</b>, pre pretrage, a posle se samo čita;</li><li>odsečeni deo je mnogo veći od cene pitanja.</li></ul>
+<p>Pravilo koje pomaže: jeftina pitanja prvo, skupa posle, a sve što ne zavisi od trenutnog stanja izračunati unapred.</p></div></section>
+<section><h3>Red kojim se bira</h3><div><p>Isto pitanje odseca više ako se nezgodni izbori naprave ranije. Grana odsečena blizu korena je velika, a ona pri dnu je sitna. Zato se često počinje od onoga što ima <b>najmanje</b> mogućnosti.</p>
+<p>Sortiranje ima istu ulogu. Kad brojevi rastu, prvi koji ne staje završava petlju, pa <code>continue</code> postaje <code>break</code>:</p>
+<pre><span class="t-kw">let</span> left = <span class="t-num">7</span>;
+<span class="t-kw">let</span> sorted = [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">12</span>, <span class="t-num">40</span>];
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> looked = <span class="t-num">0</span>;
+<span class="t-kw">for</span> x <span class="t-kw">in</span> sorted {
+    looked += <span class="t-num">1</span>;
+    <span class="t-kw">if</span> x &gt; left {
+        <span class="t-kw">break</span>;
+    }
+}
+assert_eq!(looked, <span class="t-num">4</span>); <span class="t-com">// 9, 12 i 40 se i ne pogledaju</span></pre>
+<p>Bez sortiranja bi isti <code>break</code> bio greška, jer iza prevelikog broja može da stoji mali.</p></div></section>
+<section><h3>Odsecanje po najboljem do sada</h3><div><p>Kad se ne traže sva rešenja nego samo najbolje, postoji još jedno pitanje: <b>može li ova grana da pobedi ono što već imam?</b> Ako ni u najboljem slučaju ne može, nema razloga da se uđe. Taj postupak se na engleskom zove <i>branch and bound</i>.</p>
+<pre><span class="t-com">/// Najmanje brojeva sa zadatim zbirom; best je najbolje do sada.</span>
+<span class="t-kw">fn</span> fewest(nums: &amp;[<span class="t-ty">u32</span>], left: <span class="t-ty">u32</span>, used: <span class="t-ty">u32</span>, best: &amp;<span class="t-kw">mut</span> <span class="t-ty">u32</span>) {
+    <span class="t-kw">if</span> left == <span class="t-num">0</span> {
+        *best = used.min(*best);
+        <span class="t-kw">return</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>((&amp;x, rest)) = nums.split_first() <span class="t-kw">else</span> {
+        <span class="t-kw">return</span>;
+    };
+    <span class="t-com">// Najveći preostali je x, pa treba bar left / x brojeva, naviše.</span>
+    <span class="t-kw">if</span> used + left.div_ceil(x) &gt;= *best {
+        <span class="t-kw">return</span>;
+    }
+    <span class="t-kw">if</span> x &lt;= left {
+        fewest(nums, left - x, used + <span class="t-num">1</span>, best);
+    }
+    fewest(rest, left, used, best);
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> best = <span class="t-ty">u32</span>::<span class="t-ty">MAX</span>;
+fewest(&amp;[<span class="t-num">7</span>, <span class="t-num">5</span>, <span class="t-num">1</span>], <span class="t-num">18</span>, <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> best); <span class="t-com">// brojevi opadaju</span>
+assert_eq!(best, <span class="t-num">4</span>); <span class="t-com">// 7 + 5 + 5 + 1</span></pre>
+<p>Procena mora da bude <b>optimistična</b>: sme da obeća bolje nego što će biti, ali nikad gore. Inače odbaci i najbolje rešenje.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Odsecanje koje se oslanja na pretpostavku.</b> „Zbir je već prevelik, dakle kraj“ važi samo ako nema negativnih brojeva. Sa njima zbir može i da se smanji.</li><li><b><code>break</code> umesto <code>continue</code>.</b> <code>break</code> tvrdi da ne valja ni ovaj ni ijedan sledeći izbor. Ako važi samo za ovaj, rešenja se gube bez ikakve poruke.</li><li><b>Duplikati nisu isto.</b> <a href="preskakanje-duplikata.html">Preskakanje jednakih</a> takođe ne ulazi u granu, ali iz drugog razloga: u njoj rešenja ima, samo su već nađena.</li><li><b>Merenje na jednom primeru.</b> Na ulazu gde skoro svaka grana uspeva odsecanje nema šta da odseče. Meri i ulaz bez ijednog rešenja, jer se tu vidi najveća razlika.</li></ul>
+<p>Najbolja provera ispravnosti je pretraga bez ikakvog odsecanja, na malim slučajnim ulazima. Rezultat mora da bude isti, samo sporiji.</p>
+<p>Kod <a href="n-dama.html">n dama</a> za n = 9 ostane 8.393 postavljanja, umesto 362.880 potpunih tabli.</p>
+<p>Najkraći primer je u zadatku <a href="../problems/leetcode_0077_combinations/index.html#vracanje">Combinations</a>: celo odsecanje je u gornjoj granici petlje, jer se broj posle koga ne bi ostalo dovoljno većih ni ne proba.</p>
+<p>Isto tako može da se odseca po <b>dužini ostatka</b>. U zadatku <a href="../problems/leetcode_0093_restore_ip_addresses/index.html#vracanje">Restore IP Addresses</a> preostali delovi adrese primaju najmanje po jednu, a najviše po tri cifre. Ako je ostatak kraći ili duži od toga, grana se napušta bez ijedne dalje provere. <a href="../problems/leetcode_0093_restore_ip_addresses/index.html#tri_duzine">Izabrano rešenje</a> ide i korak dalje: takvu dužinu ni ne bira.</p>
+<p>Odsecanje može da bude i <b>sve jače dok pretraga traje</b>. U zadatku <a href="../problems/leetcode_0212_word_search_2/index.html#skracivanje">Word Search II</a> se iz stabla reči skida svaka grana u kojoj je sve već nađeno, pa se isti putevi ne obilaze ponovo. Tamo se vidi i kada ni to ne pomaže: kad reč ne postoji, nema šta da se skine.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0040_combination_sum_2/index.html">40. Combination Sum II</a>: Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju</li><li><a href="../problems/leetcode_0051_n_queens/index.html">51. N-Queens</a>: Postavi n dama na tablu n × n da se nijedne dve ne gledaju, i vrati sve takve table.</li><li><a href="../problems/leetcode_0052_n_queens_2/index.html">52. N-Queens II</a>: Na koliko načina n dama može da stane na tablu n × n, a da se nijedne dve ne gledaju.</li><li><a href="../problems/leetcode_0077_combinations/index.html">77. Combinations</a>: Sve kombinacije od k brojeva izabranih između 1 i n</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0087_scramble_string/index.html">87. Scramble String</a>: Može li reč da nastane od druge ponavljanjem podele na dva dela i zamene mesta</li><li><a href="../problems/leetcode_0093_restore_ip_addresses/index.html">93. Restore IP Addresses</a>: Vrati tri tačke u niz cifara tako da nastanu sve ispravne IP adrese.</li><li><a href="../problems/leetcode_0111_min_depth/index.html">111. Minimum Depth of Binary Tree</a>: Nađi broj čvorova na najkraćem putu od korena do lista binarnog stabla.</li><li><a href="../problems/leetcode_0131_palindrome_partitioning/index.html">131. Palindrome Partitioning</a>: Nabroj sve podele teksta na delove koji su palindromi.</li><li><a href="../problems/leetcode_0140_word_break_2/index.html">140. Word Break II</a>: Sve rečenice koje nastaju kad se tekst bez razmaka iseče na reči iz rečnika.</li><li><a href="../problems/leetcode_0163_missing_ranges/index.html">163. Missing Ranges</a>: Opsezi vrednosti između lower i upper kojih nema u uređenom nizu.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li><li><a href="../problems/leetcode_0216_combination_sum_3/index.html">216. Combination Sum III</a>: Svi izbori k različitih cifara od 1 do 9 čiji je zbir n.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="kombinacije.html">Combinations</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="problem-ranca.html">Knapsack</a><a class="tag" href="n-dama.html">N-Queens</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="simetrija.html">Symmetry</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":98,"of":145,"prev":{"name":"Prefix sums","href":"prefiksni-zbirovi.html"},"next":{"name":"Quickselect","href":"izbor-k-tog-elementa.html"}}]);</script>
+</body>
+</html>

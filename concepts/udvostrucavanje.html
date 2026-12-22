@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doubling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Doubling</h1><p><b>Udvostručavanje.</b> Korak se u svakom krugu udvostruči, pa se i do ogromnih vrednosti stiže za nekoliko desetina koraka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Broj sabran sam sa sobom postaje dvostruko veći. Ako se to ponavlja, vrednosti rastu vrlo brzo:</p>
+<div class="strip"><div class="step"><span>posle k koraka</span><div class="cells"><span class="c "><b>1</b><small>0</small></span><span class="c "><b>2</b><small>1</small></span><span class="c "><b>4</b><small>2</small></span><span class="c "><b>8</b><small>3</small></span><span class="c "><b>16</b><small>4</small></span><span class="c "><b>32</b><small>5</small></span><span class="c "><b>64</b><small>6</small></span><span class="c "><b>128</b><small>7</small></span></div></div></div>
+<p>Posle 10 koraka se stigne do hiljadu, posle 20 do milion, a posle 30 do milijarde. Kad god posao može da se podeli na komade veličine 1, 2, 4, 8, umesto n koraka ih je potrebno oko log n.</p></div></section>
+<section><h3>Sastavljanje broja od stepena dvojke</h3><div><p>Svaki pozitivan ceo broj je zbir različitih stepena dvojke: 13 = 8 + 4 + 1. To je isto što i njegov binarni zapis, <code>1101</code>. Zato se svaki umnožak može sastaviti od udvostručenih komada:</p>
+<pre><span class="t-com">/// a * b bez množenja: sabiraju se udvostručeni komadi broja a.</span>
+<span class="t-kw">fn</span> multiply(a: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> b: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> chunk, <span class="t-kw">mut</span> sum) = (a, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> b &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> b &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            sum += chunk; <span class="t-com">// ovaj stepen dvojke ulazi u zbir</span>
+        }
+        chunk += chunk;
+        b &gt;&gt;= <span class="t-num">1</span>;
+    }
+    sum
+}
+
+assert_eq!(multiply(<span class="t-num">7</span>, <span class="t-num">13</span>), <span class="t-num">91</span>); <span class="t-com">// 7 * (8 + 4 + 1)</span></pre>
+<p>Za b = 13 su dovoljna četiri kruga umesto trinaest sabiranja.</p></div></section>
+<section><h3>Obrnuto: deljenje</h3><div><p>Kad se količnik ne zna, kreće se od najvećeg komada koji staje. U zadatku <a href="../problems/leetcode_0029_divide_integers/index.html#udvostrucavanje">Divide Two Integers</a> se delilac udvostručuje dok staje u ostatak, oduzme se, i postupak se ponovi. Najveći komad je uvek veći od polovine ostatka, pa se ostatak u svakom krugu bar prepolovi.</p>
+<pre><span class="t-kw">fn</span> divide(<span class="t-kw">mut</span> rest: <span class="t-ty">u32</span>, step: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> quotient = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> rest &gt;= step {
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> chunk, <span class="t-kw">mut</span> times) = (step, <span class="t-num">1</span>);
+        <span class="t-kw">while</span> rest - chunk &gt;= chunk {
+            chunk += chunk;
+            times += times;
+        }
+        rest -= chunk;
+        quotient += times;
+    }
+    quotient
+}
+
+assert_eq!(divide(<span class="t-num">100</span>, <span class="t-num">7</span>), <span class="t-num">14</span>); <span class="t-com">// 8 + 4 + 2</span></pre></div></section>
+<section><h3>Stepenovanje</h3><div><p>Isti trik radi i sa množenjem. Umesto sabiranja broja sa sobom, množi se sam sa sobom, i izložilac se prepolovi:</p>
+<pre><span class="t-com">/// base na exponent, u oko log(exponent) množenja.</span>
+<span class="t-kw">fn</span> power(<span class="t-kw">mut</span> base: <span class="t-ty">u64</span>, <span class="t-kw">mut</span> exponent: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> exponent &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> exponent &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result *= base;
+        }
+        exponent &gt;&gt;= <span class="t-num">1</span>;
+        <span class="t-kw">if</span> exponent &gt; <span class="t-num">0</span> {
+            base *= base;
+        }
+    }
+    result
+}
+
+assert_eq!(power(<span class="t-num">3</span>, <span class="t-num">13</span>), 3_u64.pow(<span class="t-num">13</span>));</pre>
+<p>Više o tome je na stranici <a href="brzo-stepenovanje.html">Brzo stepenovanje</a>, a na delu je u zadatku <a href="../problems/leetcode_0050_pow/index.html#kvadriranje">Pow(x, n)</a>.</p></div></section>
+<section><h3>Spisak koji se udvostručuje</h3><div><p>Ponekad se ne udvostručuje broj, nego ceo spisak. U zadatku <a href="../problems/leetcode_0078_subsets/index.html#udvostrucavanje">Subsets</a> svaki novi element napravi kopiju svih dosadašnjih <a href="podskupovi.html">podskupova</a>. Posle n elemenata ih je 2ⁿ. Isti rast koji je gore bio prednost ovde je upozorenje: toliki je i sam rezultat. Kad se element ponavlja, kopira se samo poslednji dodat deo spiska, pa rast prestaje da bude dvostruk: vidi <a href="../problems/leetcode_0090_subsets_2/index.html#udvostrucavanje">Subsets II</a>.</p></div></section>
+<section><h3>Skokovi kroz sortiran niz</h3><div><p>Udvostručavanje pomaže i kad se traži granica, a ne zna se koliko je daleko. Skače se 1, 2, 4, 8 mesta dok uslov važi. Kad prestane, granica je između poslednja dva skoka, i nađe se <a href="binarna-pretraga.html">binarnom pretragom</a>.</p>
+<div class="strip"><div class="step"><span>skokovi od mesta 0</span><div class="cells"><span class="c active"><b>5</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>5</b></span><span class="c "><b>5</b></span><span class="c compare"><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span><span class="c found"><b>8</b></span></div></div></div>
+<p>Prvi skok koji promaši je na mesto 8, a poslednji uspešan je bio na mesto 4. Pretražuje se samo deo između njih.</p>
+<pre><span class="t-com">/// Koliko uzastopnih jednakih ima na početku sortiranog niza.</span>
+<span class="t-kw">fn</span> run_length(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> step = <span class="t-num">1</span>;
+    <span class="t-kw">while</span> step &lt; nums.len() &amp;&amp; nums[step] == nums[<span class="t-num">0</span>] {
+        step *= <span class="t-num">2</span>;
+    }
+    <span class="t-kw">let</span> from = step / <span class="t-num">2</span>;
+    <span class="t-kw">let</span> to = step.min(nums.len());
+    from + nums[from..to].partition_point(|&amp;x| x == nums[<span class="t-num">0</span>])
+}
+
+assert_eq!(run_length(&amp;[<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">8</span>]), <span class="t-num">7</span>);
+assert_eq!(run_length(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]), <span class="t-num">1</span>);</pre>
+<p>Cena zavisi od udaljenosti granice, a ne od dužine niza. Ako je granica blizu, posao je gotov u dva ili tri koraka. Postupak se naziva i eksponencijalna pretraga, a koristi ga jedno od rešenja za <a href="../problems/leetcode_0026_remove_duplicates/index.html#skokovi">Remove Duplicates</a>.</p></div></section>
+<section><h3>Rast niza</h3><div><p><code>Vec</code> koristi istu ideju. Kad se popuni, zauzme dvostruko veću memoriju i preseli elemente. Selidba je skupa, ali je sve ređa: za milion dodavanja ih ima dvadesetak. Zato je dodavanje u proseku O(1). Više o tome: <a href="vec.html">Vec</a>.</p></div></section>
+<section><h3>Prekoračenje</h3><div><p>Vrednost koja se udvostručuje brzo stigne do granice tipa. Uslov napisan na najprirodniji način tada pukne baš u proveri:</p>
+<pre><span class="t-kw">let</span> rest = 4_000_000_000_u32;
+<span class="t-kw">let</span> chunk = 3_000_000_000_u32;
+
+assert_eq!(chunk.checked_add(chunk), <span class="t-ty">None</span>); <span class="t-com">// chunk + chunk ne staje u u32</span>
+assert!(rest - chunk &lt; chunk);              <span class="t-com">// isto pitanje, bez prekoračenja</span></pre>
+<p>Uslovi <code>chunk + chunk &lt;= rest</code> i <code>chunk &lt;= rest - chunk</code> znače isto, ali drugi ne pravi broj veći od onih koji već postoje.</p></div></section>
+<section><h3>Samo sa označenim 32-bitnim brojevima</h3><div><p>Zadatak <a href="../problems/leetcode_0029_divide_integers/index.html#zadatak">29</a> pretpostavlja okruženje koje čuva samo vrednosti iz opsega <code>i32</code>. Rešenja na toj stranici koriste <code>u32</code>, koji je takođe 32-bitni, ali sadrži i brojeve van tog opsega.</p>
+<p>Najstroža varijanta radi sa <b>negativnim</b> brojevima. Njih u <code>i32</code> ima jedan više, pa svaki pozitivan broj ima negativan par, a obrnuto ne važi. Sve je isto, samo je ogledalo: komad staje kad je <b>veći ili jednak</b> ostatku.</p>
+<pre><span class="t-kw">fn</span> divide(dividend: <span class="t-ty">i32</span>, divisor: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> negative = (dividend &lt; <span class="t-num">0</span>) != (divisor &lt; <span class="t-num">0</span>);
+
+    <span class="t-com">// Oba broja postaju negativna; to uvek staje u i32.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> rest = <span class="t-kw">if</span> dividend &gt; <span class="t-num">0</span> { -dividend } <span class="t-kw">else</span> { dividend };
+    <span class="t-kw">let</span> step = <span class="t-kw">if</span> divisor &gt; <span class="t-num">0</span> { -divisor } <span class="t-kw">else</span> { divisor };
+
+    <span class="t-com">// I količnik se skuplja kao negativan.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> quotient = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> rest &lt;= step {
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> chunk, <span class="t-kw">mut</span> times) = (step, -<span class="t-num">1</span>);
+        <span class="t-kw">while</span> rest - chunk &lt;= chunk {
+            chunk += chunk;
+            times += times;
+        }
+        rest -= chunk;
+        quotient += times;
+    }
+
+    <span class="t-kw">if</span> negative {
+        quotient
+    } <span class="t-kw">else</span> {
+        <span class="t-com">// Jedino -2147483648 nema pozitivan par.</span>
+        quotient.checked_neg().unwrap_or(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>)
+    }
+}
+
+assert_eq!(divide(<span class="t-num">10</span>, <span class="t-num">3</span>), <span class="t-num">3</span>);
+assert_eq!(divide(<span class="t-num">7</span>, -<span class="t-num">3</span>), -<span class="t-num">2</span>);
+assert_eq!(divide(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, -<span class="t-num">1</span>), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>);
+assert_eq!(divide(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-num">1</span>), <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+assert_eq!(divide(<span class="t-ty">i32</span>::<span class="t-ty">MIN</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>), <span class="t-num">1</span>);
+assert_eq!(divide(<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad komadi ne mogu da se spoje.</b> Iz odgovora za 8 mora da se dobije odgovor za 16. Ako svaki korak zavisi od svih prethodnih, nema šta da se udvostruči.</li><li><b>Kad je n malo.</b> Za deset koraka je obična petlja kraća i često brža.</li><li><b>Kad vrednost mora da pogodi tačno.</b> Udvostručavanje preskače vrednosti između stepena dvojke, pa uvek ide u paru sa drugim korakom koji popravlja: oduzimanjem, polovljenjem ili dodavanjem jedinice.</li></ul>
+<p>Skokovi koji se udvostručuju nalaze i kraj grupe u zadatku <a href="../problems/leetcode_0034_first_last_position/index.html#skokovi">Find First and Last Position</a>, i kraj opsega uzastopnih brojeva u zadatku <a href="../problems/leetcode_0228_summary_ranges/index.html#skokovi">Summary Ranges</a>. Cena tada zavisi od dužine grupe, a ne od dužine celog niza.</p>
+<p>U zadatku <a href="../problems/leetcode_0221_maximal_square/index.html#bitovi">Maximal Square</a> se udvostručuje strana kvadrata: četiri puna kvadrata strane s pokrivaju jedan strane 2s. Posle prvog neuspeha korak se polovi.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0026_remove_duplicates/index.html">26. Remove Duplicates from Sorted Array</a>: U sortiranom nizu ostavi svaku vrednost samo jednom.</li><li><a href="../problems/leetcode_0029_divide_integers/index.html">29. Divide Two Integers</a>: Podeli dva cela broja bez množenja, deljenja i ostatka.</li><li><a href="../problems/leetcode_0034_first_last_position/index.html">34. Find First and Last Position of Element in Sorted Array</a>: Nađi prvo i poslednje mesto broja u sortiranom nizu sa ponavljanjima.</li><li><a href="../problems/leetcode_0039_combination_sum/index.html">39. Combination Sum</a>: Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta</li><li><a href="../problems/leetcode_0050_pow/index.html">50. Pow(x, n)</a>: Izračunaj x na n za decimalan broj x i bilo koji 32-bitni ceo broj n.</li><li><a href="../problems/leetcode_0070_climbing_stairs/index.html">70. Climbing Stairs</a>: Na koliko načina se može popeti uz n stepenika, skokovima od jednog ili dva.</li><li><a href="../problems/leetcode_0078_subsets/index.html">78. Subsets</a>: Svi podskupovi niza različitih brojeva, zajedno sa praznim i celim</li><li><a href="../problems/leetcode_0080_remove_duplicates_2/index.html">80. Remove Duplicates from Sorted Array II</a>: U sortiranom nizu ostavi svaku vrednost najviše dvaput.</li><li><a href="../problems/leetcode_0089_gray_code/index.html">89. Gray Code</a>: Poređaj sve n-bitne brojeve tako da se susedni razlikuju u tačno jednom bitu</li><li><a href="../problems/leetcode_0090_subsets_2/index.html">90. Subsets II</a>: Svi različiti podskupovi niza u kome brojevi mogu da se ponavljaju</li><li><a href="../problems/leetcode_0221_maximal_square/index.html">221. Maximal Square</a>: Površina najvećeg kvadrata od samih jedinica u mreži nula i jedinica.</li><li><a href="../problems/leetcode_0228_summary_ranges/index.html">228. Summary Ranges</a>: Uređen niz različitih brojeva zapisati najkraćim spiskom opsega a-&gt;b koji pokrivaju tačno te brojeve.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="grejov-kod.html">Gray code</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="stepenovanje-matrice.html">Matrix exponentiation</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="podskupovi.html">Subsets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":37,"of":145,"prev":{"name":"Divide and conquer","href":"podeli-pa-vladaj.html"},"next":{"name":"DP over prefixes","href":"dp-nad-prefiksima.html"}}]);</script>
+</body>
+</html>

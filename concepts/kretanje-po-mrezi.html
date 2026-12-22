@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Grid traversal</h1><p><b>Kretanje po mreži.</b> Zadaci u kojima se ide sa polja na susedno polje tabele: koliko ima puteva, koji je najjeftiniji, dokle se stiže.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>O čemu je reč</h3><div><p>Data je tabela, i sa svakog polja se može preći na neko od susednih. Pitanja su uvek slična:</p>
+<ul><li><b>Koliko</b> ima različitih puteva od jednog ugla do drugog?</li><li>Koji put je <b>najjeftiniji</b>, ako svako polje ima cenu?</li><li><b>Da li</b> se do cilja uopšte može stići, i za koliko koraka?</li></ul>
+<p>Pre izbora postupka treba odgovoriti na jedno: <b>u kojim smerovima se sme ići?</b> Od toga zavisi skoro sve.</p></div></section>
+<section><h3>Samo udesno i nadole</h3><div><p>Ovde nazad nema, pa nijedan put ne može da se vrti u krug. Zato postoji redosled u kom su svi prethodnici nekog polja obrađeni pre njega: red po red, sleva nadesno. Rešenje je tada obična petlja.</p>
+<p>U polje (r, c) se stiže samo iz (r − 1, c) i iz (r, c − 1). Sve ostalo je pitanje šta se sa ta dva odgovora radi:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje</th><th>Pravilo za polje</th><th>Na ivici, gde suseda nema</th></tr></thead><tbody><tr><td>Broj puteva</td><td>gornji + levi</td><td>0</td></tr><tr><td>Najmanji zbir cena</td><td>min(gornji, levi) + cena</td><td>beskonačno</td></tr><tr><td>Da li je dostižno</td><td>gornji ili levi</td><td>ne</td></tr></tbody></table></div>
+<pre><span class="t-com">/// Spaja dva suseda po zadatom pravilu; `outside` važi van tabele.</span>
+<span class="t-kw">fn</span> fill(
+    cost: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;],
+    outside: <span class="t-ty">i64</span>,
+    start: <span class="t-ty">i64</span>,
+    rule: <span class="t-kw">fn</span>(<span class="t-ty">i64</span>, <span class="t-ty">i64</span>, <span class="t-ty">i64</span>) -&gt; <span class="t-ty">i64</span>,
+) -&gt; <span class="t-ty">i64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> row = vec![outside; cost[<span class="t-num">0</span>].len()];
+    row[<span class="t-num">0</span>] = start; <span class="t-com">// ulaz u tabelu, iznad prvog polja</span>
+    <span class="t-kw">for</span> line <span class="t-kw">in</span> cost {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> left = outside;
+        <span class="t-kw">for</span> (above, &amp;here) <span class="t-kw">in</span> row.iter_mut().zip(line) {
+            left = rule(*above, left, here);
+            *above = left;
+        }
+    }
+    row[row.len() - <span class="t-num">1</span>]
+}
+
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">1</span>], vec![<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">1</span>], vec![<span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]];
+<span class="t-kw">let</span> paths = fill(&amp;grid, <span class="t-num">0</span>, <span class="t-num">1</span>, |up, left, _| up + left);
+<span class="t-kw">let</span> cheapest = fill(&amp;grid, <span class="t-ty">i64</span>::<span class="t-ty">MAX</span>, <span class="t-num">0</span>, |up, left, cost| up.min(left) + cost);
+assert_eq!((paths, cheapest), (<span class="t-num">6</span>, <span class="t-num">7</span>));</pre>
+<p>Ista petlja, dva zadatka. Broj puteva je <a href="../problems/leetcode_0062_unique_paths/index.html#jedan_red">Unique Paths</a>, a najmanji zbir <a href="../problems/leetcode_0064_minimum_path_sum/index.html#jedan_red">Minimum Path Sum</a>. Zašto je dovoljan jedan red piše na stranici <a href="jedan-red-tabele.html">Jedan red tabele</a>.</p></div></section>
+<section><h3>Vrednost van tabele</h3><div><p>Poslednja kolona u tabeli iznad je mesto gde se najviše greši. Polje koje ne postoji mora da dobije vrednost koja <b>ništa ne menja</b>: nulu kad se sabira, a beskonačno kad se traži minimum. Nula u minimumu bi bila najbolji sused, i svi putevi bi „ulazili“ kroz ivicu.</p>
+<div class="strip"><div class="step"><span>broj puteva: van tabele 0</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>0</b><small>gore</small></span><span class="c compare"><b>4</b><small>levo</small></span><span class="word">→</span><span class="c found"><b>4</b></span></div></div><div class="step"><span>najmanji zbir: van tabele ∞</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>∞</b><small>gore</small></span><span class="c compare"><b>4</b><small>levo</small></span><span class="word">→</span><span class="c found"><b>4+cena</b></span></div></div></div>
+<p>Mreža ne mora da bude pravougaona. U zadatku <a href="../problems/leetcode_0120_triangle/index.html">Triangle</a> je svaki red za jedan duži od prethodnog. Ako se tabela popunjava od dna, oba suseda uvek postoje i vrednost van tabele nije ni potrebna.</p></div></section>
+<section><h3>Prepreke</h3><div><p>Polje na koje se ne sme ne traži nov postupak. Za brojanje puteva dobija 0, za najmanji zbir beskonačno. Susedi to pročitaju kao i svaki drugi broj. U zadatku <a href="../problems/leetcode_0063_unique_paths_2/index.html#jedan_red">Unique Paths II</a> se tako rešavaju i prepreke na samoj ivici, koje prekidaju ceo red ili kolonu iza sebe.</p>
+<p>Prepreke prave i <b>ćorsokake</b>, polja do kojih se može stići, ali sa njih nikud. Broj puteva do njih ume da bude ogroman, mada u odgovor ne ulazi. Zbog toga je tamo potreban <a href="wrapping-add.html">wrapping_add</a>.</p>
+<p>Nekad nije zatvoreno polje, nego pojedinačan <b>korak</b>. U zadatku <a href="../problems/leetcode_0097_interleaving_string/index.html#jedan_red">Interleaving String</a> se nadole ili udesno sme samo ako se slovo slaže.</p></div></section>
+<section><h3>Sva četiri smera</h3><div><p>Čim se sme i nazad, redosled „red po red“ više ne važi: gornji sused može da zavisi od donjeg. Petlja bi čitala polja koja nisu gotova. Tada se bira drugačije:</p>
+<ul><li><b>Svaki korak vredi isto:</b> <a href="pretraga-u-sirinu.html">pretraga u širinu</a>.</li><li><b>Polja imaju cene koje nisu negativne:</b> <a href="dajkstrin-algoritam.html">Dajkstrin algoritam</a>.</li><li><b>Traži se samo šta je povezano</b>, ili koliko ima odvojenih delova: <a href="popunjavanje-oblasti.html">popunjavanje oblasti</a>, kao u zadatku <a href="../problems/leetcode_0200_number_of_islands/index.html#poplava">Number of Islands</a>.</li><li><b>Traže se svi putevi, ili put bez ponavljanja polja:</b> <a href="vracanje-unazad.html">vraćanje unazad</a>. Broj takvih puteva raste eksponencijalno.</li></ul></div></section>
+<section><h3>Susedi u kodu</h3><div><p>Za četiri smera se susedi obično obilaze kroz spisak pomeraja. Indeksi su <code>usize</code>, pa oduzimanje na nultom redu ne sme da se uradi običnim minusom. Pomaže <a href="checked-add-signed.html">checked_add_signed</a>:</p>
+<pre><span class="t-kw">fn</span> neighbours(at: (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>), rows: <span class="t-ty">usize</span>, cols: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)&gt; {
+    [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, -<span class="t-num">1</span>), (-<span class="t-num">1</span>, <span class="t-num">0</span>)]
+        .into_iter()
+        .filter_map(|(dr, dc)| {
+            <span class="t-kw">let</span> r = at.<span class="t-num">0</span>.checked_add_signed(dr)?; <span class="t-com">// None iznad tabele</span>
+            <span class="t-kw">let</span> c = at.<span class="t-num">1</span>.checked_add_signed(dc)?; <span class="t-com">// None levo od nje</span>
+            (r &lt; rows &amp;&amp; c &lt; cols).then_some((r, c))
+        })
+        .collect()
+}
+
+assert_eq!(neighbours((<span class="t-num">0</span>, <span class="t-num">0</span>), <span class="t-num">3</span>, <span class="t-num">3</span>), [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)]);
+assert_eq!(neighbours((<span class="t-num">1</span>, <span class="t-num">1</span>), <span class="t-num">3</span>, <span class="t-num">3</span>).len(), <span class="t-num">4</span>);
+assert!(neighbours((<span class="t-num">0</span>, <span class="t-num">0</span>), <span class="t-num">1</span>, <span class="t-num">1</span>).is_empty());</pre>
+<p>Kad se ide samo udesno i nadole, ovo nije potrebno: dovoljne su provere <code>r + 1 &lt; rows</code> i <code>c + 1 &lt; cols</code>.</p></div></section>
+<section><h3>Okvir oko mreže</h3><div><p>Provera ivice može i da nestane. Mreža se prepiše u jedan niz, sa po jednim redom neprolaznih polja iznad i ispod i jednim takvim poljem ispred svakog reda. Tada svako pravo polje ima sva četiri suseda, a oni sa druge strane ivice prosto nisu prolazni:</p>
+<pre><span class="t-kw">let</span> rows = [<span class="t-num">"110"</span>, <span class="t-num">"011"</span>];
+<span class="t-kw">let</span> width = <span class="t-num">3</span> + <span class="t-num">1</span>; <span class="t-com">// polje okvira, pa tri prava</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> open = vec![<span class="t-kw">false</span>; (rows.len() + <span class="t-num">2</span>) * width];
+<span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> rows.iter().enumerate() {
+    <span class="t-kw">for</span> (c, cell) <span class="t-kw">in</span> row.bytes().enumerate() {
+        open[(r + <span class="t-num">1</span>) * width + c + <span class="t-num">1</span>] = cell == <span class="t-num">b'1'</span>;
+    }
+}
+<span class="t-kw">let</span> around = |at: <span class="t-ty">usize</span>| [at - width, at + width, at - <span class="t-num">1</span>, at + <span class="t-num">1</span>];
+<span class="t-kw">let</span> free = |at: <span class="t-ty">usize</span>| around(at).into_iter().filter(|&amp;next| open[next]).count();
+assert_eq!(free(width + <span class="t-num">1</span>), <span class="t-num">1</span>); <span class="t-com">// ugao (0, 0): samo desni sused</span>
+assert_eq!(free(<span class="t-num">2</span> * width + <span class="t-num">3</span>), <span class="t-num">1</span>); <span class="t-com">// ugao (1, 2): samo levi</span></pre>
+<p>Desno od poslednje kolone okvir nije potreban: iza kraja reda u nizu odmah dolazi početno polje sledećeg, a ono je već neprolazno. Cena je kopija mreže. Tako radi <a href="../problems/leetcode_0200_number_of_islands/index.html#poplava">izabrano rešenje</a> zadatka 200.</p></div></section>
+<section><h3>Koliko puteva ima</h3><div><p>Bez prepreka, i samo udesno i nadole, put je izbor mesta za korake nadole. Broj puteva je <a href="binomni-koeficijenti.html">binomni koeficijent</a>, i tabela uopšte ne treba. To je <a href="../problems/leetcode_0062_unique_paths/index.html#formula">izabrano rešenje</a> zadatka Unique Paths.</p>
+<p>Broj raste veoma brzo: 6 puteva za 3 × 3, 48.620 za 10 × 10, a oko 600 miliona za 17 × 17. Zato rešenje koje obilazi puteve jedan po jedan otpada već za male tabele.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Broj koraka je za jedan manji od broja polja.</b> Kroz m redova se prolazi sa m − 1 koraka.</li><li><b>Pohlepan korak ne valja.</b> Jeftiniji sused ume da vodi u skup deo tabele. Primer: <a href="../problems/leetcode_0064_minimum_path_sum/index.html#zadatak">zadatak 64</a>.</li><li><b>Start i cilj su obična polja.</b> Mogu da budu prepreke, mogu da imaju cenu, i mogu da budu isto polje.</li><li><b>Redovi i kolone.</b> Prvi indeks je red, dakle y, a ne x. Ako je tabela kvadratna, zamena se ne vidi u testovima, pa probaj i sa 2 × 5.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0062_unique_paths/index.html">62. Unique Paths</a>: Na koliko načina se, samo udesno i nadole, stiže iz gornjeg levog u donji desni ugao tabele.</li><li><a href="../problems/leetcode_0063_unique_paths_2/index.html">63. Unique Paths II</a>: Broj puteva udesno i nadole kroz tabelu u kojoj su neka polja zauzeta.</li><li><a href="../problems/leetcode_0064_minimum_path_sum/index.html">64. Minimum Path Sum</a>: Najmanji zbir cena na putu udesno i nadole kroz tabelu.</li><li><a href="../problems/leetcode_0072_edit_distance/index.html">72. Edit Distance</a>: Najmanji broj dodavanja, brisanja i zamena slova od jedne reči do druge.</li><li><a href="../problems/leetcode_0079_word_search/index.html">79. Word Search</a>: Može li reč da se pročita idući po susednim poljima table, bez ponavljanja polja?</li><li><a href="../problems/leetcode_0096_unique_bst/index.html">96. Unique Binary Search Trees</a>: Broj različitih stabala pretrage sa brojevima od 1 do n</li><li><a href="../problems/leetcode_0097_interleaving_string/index.html">97. Interleaving String</a>: Može li treća reč da nastane mešanjem prve dve, a da slova svake zadrže redosled.</li><li><a href="../problems/leetcode_0120_triangle/index.html">120. Triangle</a>: Najmanji zbir brojeva na putu od vrha trougla do dna, ako se silazi samo na susedna polja.</li><li><a href="../problems/leetcode_0130_surrounded_regions/index.html">130. Surrounded Regions</a>: Sve oblasti O koje ne dodiruju ivicu table postaju X; tabla se menja na mestu.</li><li><a href="../problems/leetcode_0174_dungeon_game/index.html">174. Dungeon Game</a>: Najmanje početno zdravlje sa kojim se kroz mrežu stiže do cilja, a da nigde ne padne ispod 1.</li><li><a href="../problems/leetcode_0200_number_of_islands/index.html">200. Number of Islands</a>: Broj ostrva u mreži kopna i vode; ostrvo je kopno povezano gore, dole, levo i desno.</li><li><a href="../problems/leetcode_0212_word_search_2/index.html">212. Word Search II</a>: Sve reči iz spiska koje mogu da se pročitaju po susednim poljima table, bez ponavljanja polja.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="binomni-koeficijenti.html">Binomial coefficients</a><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="dajkstrin-algoritam.html">Dijkstra's algorithm</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="preplitanje.html">Interleaving</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="jedan-red-tabele.html">Rolling array</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":22,"of":50,"prev":{"name":"Gray code","href":"grejov-kod.html"},"next":{"name":"Hash table","href":"hes-tabela.html"}}]);</script>
+</body>
+</html>

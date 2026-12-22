@@ -1,0 +1,23 @@
+{
+  "uniform": [
+    {"n": 10, "successor": 138.9, "sort_scan": 62.3, "radix_sort": 963.0, "buckets": 138.2},
+    {"n": 100, "successor": 12126.7, "sort_scan": 779.0, "radix_sort": 1815.7, "buckets": 758.0},
+    {"n": 1000, "successor": 937143.5, "sort_scan": 11800.3, "radix_sort": 9999.3, "buckets": 7243.2},
+    {"n": 10000, "successor": null, "sort_scan": 153617.2, "radix_sort": 93310.0, "buckets": 74392.9},
+    {"n": 100000, "successor": null, "sort_scan": 1792773.2, "radix_sort": 1066530.7, "buckets": 930901.1}
+  ],
+  "dense": [
+    {"n": 10, "successor": 133.6, "sort_scan": 57.1, "radix_sort": 421.3, "buckets": 131.3},
+    {"n": 100, "successor": 11555.8, "sort_scan": 747.6, "radix_sort": 861.8, "buckets": 730.7},
+    {"n": 1000, "successor": 919576.0, "sort_scan": 11103.2, "radix_sort": 7752.6, "buckets": 6652.6},
+    {"n": 10000, "successor": null, "sort_scan": 151259.3, "radix_sort": 60729.2, "buckets": 67743.2},
+    {"n": 100000, "successor": null, "sort_scan": 1805099.5, "radix_sort": 973686.3, "buckets": 886935.1}
+  ],
+  "clusters": [
+    {"n": 10, "successor": 134.3, "sort_scan": 61.2, "radix_sort": 942.1, "buckets": 134.3},
+    {"n": 100, "successor": 11849.4, "sort_scan": 752.9, "radix_sort": 1877.7, "buckets": 752.1},
+    {"n": 1000, "successor": 922220.0, "sort_scan": 11244.3, "radix_sort": 10436.6, "buckets": 6775.6},
+    {"n": 10000, "successor": null, "sort_scan": 148949.4, "radix_sort": 96194.0, "buckets": 67355.9},
+    {"n": 100000, "successor": null, "sort_scan": 1779387.4, "radix_sort": 1115306.9, "buckets": 768363.9}
+  ]
+}

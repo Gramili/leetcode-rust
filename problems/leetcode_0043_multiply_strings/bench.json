@@ -1,0 +1,26 @@
+{
+  "equal": [
+    {"n": 10, "row_by_row": 787.1, "positions": 472.5, "karatsuba": 298.8, "blocks": 293.3},
+    {"n": 20, "row_by_row": 2560.7, "positions": 1617.0, "karatsuba": 503.2, "blocks": 398.2},
+    {"n": 50, "row_by_row": 13166.8, "positions": 9979.5, "karatsuba": 1040.5, "blocks": 833.0},
+    {"n": 100, "row_by_row": 42859.2, "positions": 36148.7, "karatsuba": 1933.7, "blocks": 1551.4},
+    {"n": 200, "row_by_row": 193072.3, "positions": 161047.3, "karatsuba": 4686.4, "blocks": 3110.6},
+    {"n": 500, "row_by_row": 1003370.7, "positions": 848904.6, "karatsuba": 12914.1, "blocks": 9283.4},
+    {"n": 1000, "row_by_row": 3960256.1, "positions": 3392809.6, "karatsuba": 33240.6, "blocks": 24257.6},
+    {"n": 2000, "row_by_row": 15835424.5, "positions": 13579827.1, "karatsuba": 82577.2, "blocks": 69900.0},
+    {"n": 5000, "row_by_row": null, "positions": null, "karatsuba": 284538.9, "blocks": 342162.9},
+    {"n": 10000, "row_by_row": null, "positions": null, "karatsuba": 835400.8, "blocks": 1260182.8}
+  ],
+  "short": [
+    {"n": 10, "row_by_row": 916.7, "positions": 454.7, "karatsuba": 316.9, "blocks": 297.1},
+    {"n": 20, "row_by_row": 1372.2, "positions": 876.1, "karatsuba": 509.2, "blocks": 398.3},
+    {"n": 50, "row_by_row": 2981.3, "positions": 1989.6, "karatsuba": 937.5, "blocks": 602.8},
+    {"n": 100, "row_by_row": 5453.5, "positions": 3810.1, "karatsuba": 1575.9, "blocks": 887.0},
+    {"n": 200, "row_by_row": 10334.3, "positions": 7506.7, "karatsuba": 3508.9, "blocks": 1543.5},
+    {"n": 500, "row_by_row": 24961.9, "positions": 18427.9, "karatsuba": 11035.3, "blocks": 3378.9},
+    {"n": 1000, "row_by_row": 49578.1, "positions": 36769.4, "karatsuba": 28800.0, "blocks": 6701.4},
+    {"n": 2000, "row_by_row": 98403.2, "positions": 73317.6, "karatsuba": 77789.4, "blocks": 12567.1},
+    {"n": 5000, "row_by_row": 244506.3, "positions": 182897.7, "karatsuba": 298855.7, "blocks": 30729.7},
+    {"n": 10000, "row_by_row": 503168.0, "positions": 365750.3, "karatsuba": 857986.4, "blocks": 60969.5}
+  ]
+}

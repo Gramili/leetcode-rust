@@ -1,0 +1,23 @@
+{
+  "none": [
+    {"n": 10, "pairs": 57.8, "sort": 89.7, "radix_sort": 583.7, "hash_set": 404.3, "fast_set": 124.6},
+    {"n": 100, "pairs": 1016.9, "sort": 934.4, "radix_sort": 1522.2, "hash_set": 3406.6, "fast_set": 863.2},
+    {"n": 1000, "pairs": 51604.9, "sort": 12066.8, "radix_sort": 9916.6, "hash_set": 44577.9, "fast_set": 9351.5},
+    {"n": 10000, "pairs": 4109567.8, "sort": 148636.0, "radix_sort": 97725.9, "hash_set": 395484.9, "fast_set": 92320.4},
+    {"n": 100000, "pairs": null, "sort": 1763999.8, "radix_sort": 1122678.8, "hash_set": 4015328.5, "fast_set": 1377028.2}
+  ],
+  "end": [
+    {"n": 10, "pairs": 57.7, "sort": 82.5, "radix_sort": 595.9, "hash_set": 452.2, "fast_set": 133.4},
+    {"n": 100, "pairs": 996.2, "sort": 883.3, "radix_sort": 1485.1, "hash_set": 3481.1, "fast_set": 856.2},
+    {"n": 1000, "pairs": 51476.8, "sort": 11595.0, "radix_sort": 9333.8, "hash_set": 45132.7, "fast_set": 7981.9},
+    {"n": 10000, "pairs": 4111002.9, "sort": 143497.6, "radix_sort": 92620.7, "hash_set": 392300.2, "fast_set": 89317.4},
+    {"n": 100000, "pairs": null, "sort": 1722027.2, "radix_sort": 1105970.0, "hash_set": 4013652.2, "fast_set": 1377098.0}
+  ],
+  "start": [
+    {"n": 10, "pairs": 15.6, "sort": 84.6, "radix_sort": 594.1, "hash_set": 73.7, "fast_set": 52.8},
+    {"n": 100, "pairs": 22.8, "sort": 883.3, "radix_sort": 1523.3, "hash_set": 79.7, "fast_set": 65.4},
+    {"n": 1000, "pairs": 28.4, "sort": 11562.5, "radix_sort": 9453.4, "hash_set": 86.3, "fast_set": 140.7},
+    {"n": 10000, "pairs": 76.6, "sort": 143836.3, "radix_sort": 91485.9, "hash_set": 137.2, "fast_set": 441.1},
+    {"n": 100000, "pairs": 9935.4, "sort": 1729482.5, "radix_sort": 1090850.2, "hash_set": 10050.4, "fast_set": 24599.2}
+  ]
+}

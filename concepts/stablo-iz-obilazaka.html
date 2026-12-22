@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree from traversals</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Tree from traversals</h1><p><b>Stablo iz obilazaka.</b> Od dva zapisa istog stabla, od kojih je jedan inorder, stablo se vraća jednoznačno. Jedan zapis daje korene, a inorder granice.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p><a href="obilazak-stabla.html">Obilazak</a> od stabla napravi niz vrednosti. Pitanje je može li i nazad: ako je dat samo niz, koje je stablo u pitanju? Od <b>jednog</b> običnog obilaska ne može. Od dva, ako se pametno izaberu, može, i to u linearnom vremenu.</p>
+<p>Isto razmišljanje je korisno i kad se stablo negde upisuje: odmah se vidi šta u zapisu mora da postoji da bi se iz njega stablo moglo vratiti.</p></div></section>
+<section><h3>Zašto jedan obilazak nije dovoljan</h3><div><p>Preorder <code>1 2</code> imaju dva različita stabla: 2 kao levo dete i 2 kao desno dete. Čvorova je isto, vrednosti su iste, a oblik se ne vidi.</p>
+<div class="strip"><div class="step"><span>preorder, u oba slučaja  </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>inorder, 2 je levo dete  </span><div class="cells"><span class="c "><b>2</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>inorder, 2 je desno dete </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span></div></div></div>
+<p>Inorder ih razlikuje, ali ni on sam ne bi bio dovoljan: iz <code>2 1</code> se ne zna da li je koren 1 ili 2.</p></div></section>
+<section><h3>Ko daje koren, a ko granicu</h3><div><p>Dva zapisa imaju različite uloge:</p>
+<ul><li><b>Preorder</b> (čvor, levo, desno) ima koren na <b>početku</b>.</li><li><b>Postorder</b> (levo, desno, čvor) ima koren na <b>kraju</b>.</li><li><b>Inorder</b> (levo, čvor, desno) ima levo podstablo ispred korena, a desno iza njega.</li></ul>
+<p>Znači, prvi ili drugi kaže <i>ko</i> je koren, a inorder kaže <i>šta je na kojoj strani</i>. Kad se oba niza preseku na tom mestu, ostanu dva manja para, i isto pravilo važi za njih.</p>
+<div class="strip"><div class="step"><span>preorder</span><div class="cells"><span class="c active"><b>3</b><small>koren</small></span><span class="c compare"><b>9</b><small>levo</small></span><span class="c "><b>20</b><small>desno</small></span><span class="c "><b>15</b><small>desno</small></span><span class="c "><b>7</b><small>desno</small></span></div></div><div class="step"><span>inorder </span><div class="cells"><span class="c compare"><b>9</b><small>levo</small></span><span class="c active"><b>3</b><small>koren</small></span><span class="c "><b>15</b><small>desno</small></span><span class="c "><b>20</b><small>desno</small></span><span class="c "><b>7</b><small>desno</small></span></div></div></div>
+<p>Usput je dokazano i da je stablo jedino: ni na jednom mestu nije bilo izbora.</p></div></section>
+<section><h3>Koji parovi su dovoljni</h3><div><div class="scroll"><table><thead><tr><th>Šta je dato</th><th>Da li određuje stablo</th></tr></thead><tbody><tr><td>preorder i inorder</td><td>da</td></tr><tr><td>postorder i inorder</td><td>da</td></tr><tr><td>zapis po nivoima i inorder</td><td>da, prvi broj je koren</td></tr><tr><td>preorder i postorder</td><td>ne uvek</td></tr><tr><td>samo jedan obilazak</td><td>ne</td></tr><tr><td>jedan obilazak sa oznakama za prazna mesta</td><td>da za preorder i postorder, ne za inorder</td></tr><tr><td>samo preorder, ali <a href="binarno-stablo-pretrage.html">stabla pretrage</a></td><td>da</td></tr></tbody></table></div>
+<p>Preorder i postorder zajedno ne pomažu kad neki čvor ima samo jedno dete. Stabla od 1 i 2 iz prvog primera imaju isti preorder, <code>1 2</code>, i isti postorder, <code>2 1</code>, bez obzira na stranu. Ako svaki čvor ima ili dva deteta ili nijedno, ta dva zapisa jesu dovoljna.</p>
+<p>Sve ovo važi samo kad su <b>vrednosti različite</b>. Kad se koren pojavi dvaput u inorderu, ne zna se gde se seče.</p></div></section>
+<section><h3>Osnovni postupak</h3><div><p>Najpreglednije je sečenje isečaka. Koren se u inorderu traži redom:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> build(preorder: &amp;[<span class="t-ty">i32</span>], inorder: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt; {
+    <span class="t-kw">let</span> (&amp;val, rest) = preorder.split_first()?;
+    <span class="t-kw">let</span> left_len = inorder.iter().position(|&amp;x| x == val)?;
+    <span class="t-kw">let</span> (left_pre, right_pre) = rest.split_at(left_len);
+    <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> {
+        val,
+        left: build(left_pre, &amp;inorder[..left_len]),
+        right: build(right_pre, &amp;inorder[left_len + <span class="t-num">1</span>..]),
+    }))
+}
+
+<span class="t-kw">let</span> root = build(&amp;[<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">20</span>, <span class="t-num">15</span>, <span class="t-num">7</span>], &amp;[<span class="t-num">9</span>, <span class="t-num">3</span>, <span class="t-num">15</span>, <span class="t-num">20</span>, <span class="t-num">7</span>]).unwrap();
+<span class="t-kw">let</span> right = root.right.as_ref().unwrap();
+assert_eq!((root.val, right.val), (<span class="t-num">3</span>, <span class="t-num">20</span>));
+assert_eq!(right.left.as_ref().unwrap().val, <span class="t-num">15</span>);</pre>
+<p>Traženje korena je skriveni trošak. Za lanac ulevo je koren uvek na kraju isečka, pa je posao O(n²). Vidi se na delu u zadatku <a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html#secenje">105</a>.</p>
+<p>Uobičajen lek je <a href="hes-tabela.html">heš tabela</a> koja za svaku vrednost pamti mesto u inorderu. Vreme je tada O(n), a cena je O(n) memorije.</p></div></section>
+<section><h3>Bez traženja: granica</h3><div><p>Zapravo nije potrebno znati <i>gde</i> je koren, nego samo <i>kada je podstablo gotovo</i>. Levo podstablo čvora x se u inorderu završava tik pre broja x. Zato se gradi dok na red ne dođe x:</p>
+<pre><span class="t-kw">use</span> std::iter::<span class="t-ty">Peekable</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-kw">fn</span> build(
+    roots: &amp;<span class="t-kw">mut</span> <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt;,
+    order: &amp;<span class="t-kw">mut</span> <span class="t-ty">Peekable</span>&lt;<span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt;&gt;,
+    stop: <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt;,
+) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt; {
+    <span class="t-kw">if</span> order.peek().copied() == stop {
+        <span class="t-kw">return</span> <span class="t-ty">None</span>; <span class="t-com">// na redu je granica: podstablo je prazno</span>
+    }
+    <span class="t-kw">let</span> val = roots.next()?;
+    <span class="t-kw">let</span> left = build(roots, order, <span class="t-ty">Some</span>(val)); <span class="t-com">// do samog korena</span>
+    order.next(); <span class="t-com">// preskoči koren</span>
+    <span class="t-kw">let</span> right = build(roots, order, stop); <span class="t-com">// do granice celog podstabla</span>
+    <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }))
+}
+
+<span class="t-kw">let</span> preorder = [<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">20</span>, <span class="t-num">15</span>, <span class="t-num">7</span>].into_iter();
+<span class="t-kw">let</span> inorder = [<span class="t-num">9</span>, <span class="t-num">3</span>, <span class="t-num">15</span>, <span class="t-num">20</span>, <span class="t-num">7</span>].into_iter();
+<span class="t-kw">let</span> root = build(&amp;<span class="t-kw">mut</span> { preorder }, &amp;<span class="t-kw">mut</span> inorder.peekable(), <span class="t-ty">None</span>).unwrap();
+assert_eq!(root.left.as_ref().unwrap().val, <span class="t-num">9</span>);
+assert_eq!(root.right.as_ref().unwrap().val, <span class="t-num">20</span>);</pre>
+<p>Na kraju niza <a href="peekable.html"><code>peek</code></a> daje <code>None</code>, a to je i početna granica, pa kraj nije poseban slučaj. Oba niza se pročitaju jednom, a od memorije se troše samo otvoreni pozivi. Korak po korak: <a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html#granica">105</a>.</p></div></section>
+<section><h3>Postorder: sve isto, samo otpozadi</h3><div><p>Postorder je levo, desno, čvor. Pročitan <b>od kraja</b> je čvor, desno, levo. To je preorder u kom su strane zamenile mesta:</p>
+<div class="strip"><div class="step"><span>postorder, sleva nadesno</span><div class="cells"><span class="c "><b>9</b></span><span class="c "><b>15</b></span><span class="c "><b>7</b></span><span class="c "><b>20</b></span><span class="c found"><b>3</b><small>koren</small></span></div></div><div class="step"><span>isti niz, otpozadi      </span><div class="cells"><span class="c found"><b>3</b><small>koren</small></span><span class="c active"><b>20</b><small>desno</small></span><span class="c "><b>7</b></span><span class="c "><b>15</b></span><span class="c "><b>9</b><small>levo</small></span></div></div></div>
+<p>Zato važi isti postupak sa dve izmene: oba niza se čitaju od kraja, i prvo se gradi <b>desno</b> podstablo. Ko ostavi levo na prvom mestu, dobije stablo u kom su sve strane zamenjene. Ceo primer je u zadatku <a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html#granica">106</a>.</p>
+<p>Postorder ima i svoju prednost. Čitan od početka, daje decu pre roditelja, pa stablo može da se sastavlja <b>odozdo</b>: gotova podstabla čekaju na steku dok ne stigne njihov roditelj. To je drugačiji postupak, bez rekurzije, i vidi se u istom zadatku, u sceni <a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html#gotova">gotova podstabla</a>.</p></div></section>
+<section><h3>Kad je inorder poznat unapred</h3><div><p>Kod stabla pretrage inorder ne mora ni da se pošalje, jer je to uređen niz istih vrednosti. Dovoljan je preorder, a granica je najveća dozvoljena vrednost:</p>
+<pre><span class="t-kw">fn</span> inorder_from_preorder(
+    roots: &amp;<span class="t-kw">mut</span> <span class="t-ty">Peekable</span>&lt;<span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt;&gt;,
+    limit: <span class="t-ty">i32</span>,
+    out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+) {
+    <span class="t-kw">let</span> <span class="t-ty">Some</span>(val) = roots.next_if(|&amp;val| val &lt; limit) <span class="t-kw">else</span> { <span class="t-kw">return</span> };
+    inorder_from_preorder(roots, val, out); <span class="t-com">// levo: sve manje od korena</span>
+    out.push(val);
+    inorder_from_preorder(roots, limit, out); <span class="t-com">// desno: do stare granice</span>
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">let</span> preorder = [<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">6</span>];
+inorder_from_preorder(&amp;<span class="t-kw">mut</span> preorder.into_iter().peekable(), <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, &amp;<span class="t-kw">mut</span> out);
+assert_eq!(out, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">8</span>]);</pre></div></section>
+<section><h3>Poređenje</h3><div><div class="scroll"><table><thead><tr><th>Način</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>sečenje i traženje redom</td><td>O(n²) u najgorem slučaju</td><td>O(h)</td></tr><tr><td>heš tabela sa mestima</td><td>O(n)</td><td>O(n)</td></tr><tr><td>granica, rekurzivno</td><td>O(n)</td><td>O(h)</td></tr><tr><td>sopstveni stek</td><td>O(n)</td><td>O(h)</td></tr></tbody></table></div>
+<p>Sopstveni stek je postupak sa granicom napisan kao petlja. Vredi kad je stablo toliko duboko da rekurzija nije bezbedna.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled poziva.</b> Deca se grade onim redom kojim zapis daje korene: kod preordera prvo levo, a kod postordera otpozadi prvo desno.</li><li><b>Prazno podstablo ne troši koren.</b> Provera mora da bude pre čitanja sledećeg broja.</li><li><b>Koren u inorderu ne pripada nijednoj strani.</b> Mora da se preskoči tačno jednom.</li><li><b>Ponovljene vrednosti.</b> Tada nijedan od ovih postupaka ne važi.</li><li><b>Neispravan ulaz.</b> Dva niza sa istim brojevima ne moraju da pripadaju istom stablu. Za podatke spolja to treba proveriti, na primer tako što se od dobijenog stabla ponovo naprave oba zapisa.</li></ul></div></section>
+<section><h3>Kada ga ne koristiti</h3><div><p>Kad sam pravi zapis, dva obilaska nisu dobar izbor: svaka vrednost se piše dvaput, a ponovljene vrednosti nisu dozvoljene. Jedan preorder sa oznakom za prazno mesto je kraći, dozvoljava ponavljanje i čita se jednim prolazom. Takav zapis je <a href="kanonski-oblik.html">kanonski oblik</a> iz zadatka <a href="../problems/leetcode_0100_same_tree/index.html#zapis">100</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0105_tree_from_preorder_inorder/index.html">105. Construct Binary Tree from Preorder and Inorder Traversal</a>: Napravi binarno stablo od njegovog preorder i inorder zapisa.</li><li><a href="../problems/leetcode_0106_tree_from_inorder_postorder/index.html">106. Construct Binary Tree from Inorder and Postorder Traversal</a>: Napravi binarno stablo od njegovog inorder i postorder zapisa.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="hes-tabela.html">Hash table</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":134,"of":145,"prev":{"name":"Three-color DFS","href":"dfs-sa-tri-boje.html"},"next":{"name":"Tree rotation","href":"rotacija-stabla.html"}}]);</script>
+</body>
+</html>

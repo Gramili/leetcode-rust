@@ -1,0 +1,32 @@
+{
+  "letters": [
+    {"n": 5, "recursion": 67.5, "table_dp": 253.2, "bfs": 301.4, "expand_center": 60.0},
+    {"n": 10, "recursion": 197.6, "table_dp": 479.2, "bfs": 578.3, "expand_center": 80.4},
+    {"n": 15, "recursion": 488.8, "table_dp": 783.6, "bfs": 943.6, "expand_center": 102.5},
+    {"n": 20, "recursion": 1012.1, "table_dp": 1208.4, "bfs": 1149.0, "expand_center": 134.4},
+    {"n": 100, "recursion": null, "table_dp": 15535.7, "bfs": 7573.2, "expand_center": 484.8},
+    {"n": 300, "recursion": null, "table_dp": 100722.6, "bfs": 23425.5, "expand_center": 1498.2},
+    {"n": 1000, "recursion": null, "table_dp": 1323001.4, "bfs": 71275.6, "expand_center": 4426.0},
+    {"n": 2000, "recursion": null, "table_dp": 5183156.3, "bfs": 135784.9, "expand_center": 8755.8}
+  ],
+  "two": [
+    {"n": 5, "recursion": 119.8, "table_dp": 271.3, "bfs": 340.1, "expand_center": 74.7},
+    {"n": 10, "recursion": 1480.6, "table_dp": 614.8, "bfs": 763.7, "expand_center": 130.3},
+    {"n": 15, "recursion": 14809.8, "table_dp": 1285.8, "bfs": 1271.6, "expand_center": 201.9},
+    {"n": 20, "recursion": 160846.7, "table_dp": 1857.4, "bfs": 1716.3, "expand_center": 264.5},
+    {"n": 100, "recursion": null, "table_dp": 24003.9, "bfs": 11381.7, "expand_center": 1300.7},
+    {"n": 300, "recursion": null, "table_dp": 207294.6, "bfs": 40039.0, "expand_center": 3988.7},
+    {"n": 1000, "recursion": null, "table_dp": 2971454.2, "bfs": 116736.1, "expand_center": 12897.6},
+    {"n": 2000, "recursion": null, "table_dp": 12537145.6, "bfs": 219860.7, "expand_center": 25541.6}
+  ],
+  "same": [
+    {"n": 5, "recursion": 168.7, "table_dp": 269.1, "bfs": 342.8, "expand_center": 72.5},
+    {"n": 10, "recursion": 5470.5, "table_dp": 561.5, "bfs": 964.7, "expand_center": 144.1},
+    {"n": 15, "recursion": 175346.6, "table_dp": 949.9, "bfs": 1972.0, "expand_center": 255.6},
+    {"n": 20, "recursion": 5696984.8, "table_dp": 1518.4, "bfs": 3086.9, "expand_center": 410.4},
+    {"n": 100, "recursion": null, "table_dp": 27594.7, "bfs": 49313.6, "expand_center": 9176.9},
+    {"n": 300, "recursion": null, "table_dp": 217552.3, "bfs": 525346.8, "expand_center": 79049.6},
+    {"n": 1000, "recursion": null, "table_dp": 2700518.2, "bfs": 8310834.3, "expand_center": 853045.0},
+    {"n": 2000, "recursion": null, "table_dp": 12852819.7, "bfs": 39089778.5, "expand_center": 3388421.2}
+  ]
+}

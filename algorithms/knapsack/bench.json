@@ -1,0 +1,47 @@
+{
+  "mala": [
+    {"n": 5, "subsets": 240.8, "subsets_bytes": 88, "table": 7267.6, "table_bytes": 48272, "one_row": 8159.0, "one_row_bytes": 8680, "halves": 373.2, "halves_bytes": 384},
+    {"n": 10, "subsets": 4216.0, "subsets_bytes": 184, "table": 17226.1, "table_bytes": 88568, "one_row": 20200.1, "one_row_bytes": 9384, "halves": 1106.7, "halves_bytes": 1536},
+    {"n": 15, "subsets": 133135.0, "subsets_bytes": 280, "table": 27516.0, "table_bytes": 128704, "one_row": 32594.4, "one_row_bytes": 10120, "halves": 2830.7, "halves_bytes": 3072},
+    {"n": 20, "subsets": 3372112.9, "subsets_bytes": 344, "table": 52180.1, "table_bytes": 169128, "one_row": 44403.2, "one_row_bytes": 10760, "halves": 6104.3, "halves_bytes": 3840},
+    {"n": 25, "subsets": 108022007.9, "subsets_bytes": 368, "table": 83538.6, "table_bytes": 209168, "one_row": 57438.9, "one_row_bytes": 11400, "halves": 13368.6, "halves_bytes": 6144},
+    {"n": 30, "subsets": null, "table": 108498.0, "table_bytes": 249400, "one_row": 70305.5, "one_row_bytes": 12232, "halves": 20834.6, "halves_bytes": 7680},
+    {"n": 40, "subsets": null, "table": 165331.3, "table_bytes": 330248, "one_row": 96427.0, "one_row_bytes": 13512, "halves": 46088.4, "halves_bytes": 21504},
+    {"n": 100, "subsets": null, "table": 486916.2, "table_bytes": 812648, "one_row": 252097.2, "one_row_bytes": 21576, "halves": 497978.9, "halves_bytes": 67440},
+    {"n": 300, "subsets": null, "table": 1498764.4, "table_bytes": 2425768, "one_row": 744292.8, "one_row_bytes": 49480, "halves": null},
+    {"n": 1000, "subsets": null, "table": 5116121.6, "table_bytes": 8046728, "one_row": 2394958.9, "one_row_bytes": 142152, "halves": null}
+  ],
+  "velika": [
+    {"n": 5, "subsets": 217.9, "subsets_bytes": 80, "table": 24124724.6, "table_bytes": 48000272, "one_row": 7842679.5, "one_row_bytes": 8625080, "halves": 351.3, "halves_bytes": 384},
+    {"n": 10, "subsets": 4426.7, "subsets_bytes": 120, "table": 51855737.4, "table_bytes": 88000568, "one_row": 20545682.1, "one_row_bytes": 9250184, "halves": 973.3, "halves_bytes": 1344},
+    {"n": 15, "subsets": 126366.7, "subsets_bytes": 304, "table": 78823492.1, "table_bytes": 128000704, "one_row": 33132430.9, "one_row_bytes": 9875320, "halves": 2932.8, "halves_bytes": 1920},
+    {"n": 20, "subsets": 3645152.9, "subsets_bytes": 336, "table": 110229714.1, "table_bytes": 168001128, "one_row": 46197787.2, "one_row_bytes": 10500360, "halves": 6978.1, "halves_bytes": 3840},
+    {"n": 25, "subsets": 84424306.1, "subsets_bytes": 376, "table": null, "one_row": 57811205.6, "one_row_bytes": 11125400, "halves": 12742.2, "halves_bytes": 6144},
+    {"n": 30, "subsets": null, "table": null, "one_row": 65841417.4, "one_row_bytes": 11750632, "halves": 22311.7, "halves_bytes": 7680},
+    {"n": 40, "subsets": null, "table": null, "one_row": 81529665.9, "one_row_bytes": 13000712, "halves": 41854.4, "halves_bytes": 17136},
+    {"n": 100, "subsets": null, "table": null, "one_row": 213591842.5, "one_row_bytes": 20501576, "halves": 562727.4, "halves_bytes": 99360}
+  ],
+  "ista": [
+    {"n": 5, "subsets": 212.7, "subsets_bytes": 48, "table": 1205646.0, "table_bytes": 4800272, "one_row": 665092.2, "one_row_bytes": 862560, "halves": 319.0, "halves_bytes": 224},
+    {"n": 10, "subsets": 3735.0, "subsets_bytes": 192, "table": 2631883.9, "table_bytes": 8800568, "one_row": 1764253.1, "one_row_bytes": 925144, "halves": 1611.2, "halves_bytes": 1920},
+    {"n": 15, "subsets": 140936.1, "subsets_bytes": 256, "table": 4346691.8, "table_bytes": 12800608, "one_row": 3231878.4, "one_row_bytes": 987664, "halves": 10495.3, "halves_bytes": 15120},
+    {"n": 20, "subsets": 4210053.9, "subsets_bytes": 336, "table": 6947331.9, "table_bytes": 16801128, "one_row": 4988362.1, "one_row_bytes": 1050280, "halves": 62629.0, "halves_bytes": 73728},
+    {"n": 25, "subsets": 107537499.1, "subsets_bytes": 496, "table": 8212331.4, "table_bytes": 20801168, "one_row": 6095178.9, "one_row_bytes": 1112800, "halves": 351649.0, "halves_bytes": 487872},
+    {"n": 30, "subsets": null, "table": 8428479.6, "table_bytes": 24801208, "one_row": 6122712.5, "one_row_bytes": 1175320, "halves": 1754196.4, "halves_bytes": 2270424},
+    {"n": 40, "subsets": null, "table": 26020526.1, "table_bytes": 32802248, "one_row": 7994489.6, "one_row_bytes": 1300552, "halves": 14249946.4, "halves_bytes": 9337608},
+    {"n": 100, "subsets": null, "table": 63231776.9, "table_bytes": 80804648, "one_row": 18967861.2, "one_row_bytes": 2051176, "halves": 106544003.0, "halves_bytes": 16904256}
+  ],
+  "nosivost": [
+    {"n": 1000, "one_row": 60403.2, "one_row_bytes": 12040, "value": 46375.6, "value_bytes": 8008, "halves": 19798.1, "halves_bytes": 11328},
+    {"n": 10000, "one_row": 583290.3, "one_row_bytes": 118072, "value": 463387.4, "value_bytes": 80008, "halves": 18148.4, "halves_bytes": 7680},
+    {"n": 100000, "one_row": 5789550.9, "one_row_bytes": 1175512, "value": 4661992.2, "value_bytes": 800008, "halves": 17757.9, "halves_bytes": 7680},
+    {"n": 1000000, "one_row": 59472413.0, "one_row_bytes": 11750440, "value": 48015353.0, "value_bytes": 8000008, "halves": 17794.7, "halves_bytes": 7680},
+    {"n": 10000000, "one_row": 746498282.1, "one_row_bytes": 117500632, "value": 707714029.9, "value_bytes": 80000008, "halves": 21850.5, "halves_bytes": 5376}
+  ],
+  "ogromna": [
+    {"n": 10, "subsets": 4207.5, "subsets_bytes": 160, "halves": 1037.9, "halves_bytes": 1344, "same": 1700.5, "same_bytes": 1920},
+    {"n": 20, "subsets": 4424386.4, "subsets_bytes": 520, "halves": 6313.6, "halves_bytes": 3840, "same": 61779.0, "same_bytes": 71616},
+    {"n": 30, "halves": 23749.1, "halves_bytes": 10752, "same": 2170334.1, "same_bytes": 2359296},
+    {"n": 40, "halves": 45147.2, "halves_bytes": 15360, "same": 111280678.5, "same_bytes": 62914560}
+  ]
+}

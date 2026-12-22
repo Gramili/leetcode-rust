@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0041_first_missing_positive"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
