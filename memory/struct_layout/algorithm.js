@@ -118,7 +118,7 @@
         <p>Za običan Rust kod ne piši ništa: prevodilac polja poređa dobro. <code>repr(C)</code> stavi kad memoriju čita neko van Rusta, i tada sam pazi na redosled.</p>`,
       article: [
         ["Kako da proveriš svoj tip", `<p><code>std::mem::size_of::&lt;T&gt;()</code>, <code>align_of::&lt;T&gt;()</code> i <code>offset_of!(T, polje)</code>. Sva mesta sa ovih slika su tako proverena, u <code>src/lib.rs</code>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: isto pitanje kad tip ima više varijanti.</li><li><a href="../vec_growth/index.html"><b>Vec growth</b></a>: kako elementi stoje jedan do drugog.</li><li><a href="../generics/index.html"><b>Generics and monomorphization</b></a>: ista struktura za <code>u8</code> i za <code>u64</code> ima dva rasporeda.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../zero_sized/index.html"><b>Zero-sized types</b></a>: vrednosti koje ne zauzimaju ni jedan bajt.</li><li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: isto pitanje kad tip ima više varijanti.</li><li><a href="../vec_growth/index.html"><b>Vec growth</b></a>: kako elementi stoje jedan do drugog.</li><li><a href="../generics/index.html"><b>Generics and monomorphization</b></a>: ista struktura za <code>u8</code> i za <code>u64</code> ima dva rasporeda.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/reference/type-layout.html" target="_blank" rel="noopener">Type layout</a> u Rust Reference i <a href="https://doc.rust-lang.org/std/mem/macro.offset_of.html" target="_blank" rel="noopener">offset_of!</a>.</p>`],
       ],
     },

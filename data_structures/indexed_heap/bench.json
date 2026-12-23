@@ -1,0 +1,30 @@
+{
+  "izmene": [
+    { "n": 10, "scan": 5.71, "lazy": 45.27, "tidy": 31.30, "std": null, "tree": 58.86, "indexed": 20.61 },
+    { "n": 100, "scan": 17.06, "lazy": 60.18, "tidy": 38.04, "std": null, "tree": 133.84, "indexed": 29.65 },
+    { "n": 1000, "scan": 132.89, "lazy": 100.70, "tidy": 40.07, "std": null, "tree": 149.61, "indexed": 29.15 },
+    { "n": 10000, "scan": 1078.58, "lazy": 147.54, "tidy": 44.50, "std": null, "tree": 185.39, "indexed": 34.85 },
+    { "n": 100000, "scan": null, "lazy": 226.61, "tidy": 69.09, "std": null, "tree": 265.19, "indexed": 51.82 }
+  ],
+  "retko": [
+    { "n": 10, "scan": 14.35, "lazy": 19.51, "tidy": 20.15, "std": null, "tree": 34.84, "indexed": 17.46 },
+    { "n": 100, "scan": 78.83, "lazy": 28.32, "tidy": 28.41, "std": null, "tree": 53.13, "indexed": 28.09 },
+    { "n": 1000, "scan": 627.13, "lazy": 36.20, "tidy": 36.98, "std": null, "tree": 63.62, "indexed": 39.15 },
+    { "n": 10000, "scan": 6134.39, "lazy": 56.66, "tidy": 57.06, "std": null, "tree": 78.69, "indexed": 53.69 },
+    { "n": 100000, "scan": null, "lazy": 92.54, "tidy": 93.64, "std": null, "tree": 106.59, "indexed": 79.54 }
+  ],
+  "dijkstra": [
+    { "n": 10, "scan": 38.52, "lazy": 67.08, "tidy": 69.27, "std": 59.68, "tree": 100.32, "indexed": 51.62 },
+    { "n": 100, "scan": 257.94, "lazy": 112.40, "tidy": 115.26, "std": 103.10, "tree": 173.80, "indexed": 95.10 },
+    { "n": 1000, "scan": 1161.33, "lazy": 173.48, "tidy": 176.97, "std": 160.96, "tree": 273.97, "indexed": 149.41 },
+    { "n": 10000, "scan": 23103.46, "lazy": 270.46, "tidy": 274.49, "std": 251.05, "tree": 368.70, "indexed": 222.72 },
+    { "n": 100000, "scan": null, "lazy": 449.61, "tidy": 435.16, "std": 393.26, "tree": 523.92, "indexed": 322.38 }
+  ],
+  "memorija": [
+    { "n": 10, "scan": 16.00, "lazy": 220.80, "tidy": 118.40, "std": null, "tree": 35.20, "indexed": 33.60 },
+    { "n": 100, "scan": 16.00, "lazy": 179.84, "tidy": 56.96, "std": null, "tree": 51.52, "indexed": 28.48 },
+    { "n": 1000, "scan": 16.00, "lazy": 147.07, "tidy": 48.77, "std": null, "tree": 45.47, "indexed": 24.38 },
+    { "n": 10000, "scan": 16.00, "lazy": 120.86, "tidy": 68.43, "std": null, "tree": 44.65, "indexed": 34.21 },
+    { "n": 100000, "scan": 16.00, "lazy": 183.77, "tidy": 57.94, "std": null, "tree": 44.29, "indexed": 28.97 }
+  ]
+}

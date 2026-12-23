@@ -137,7 +137,7 @@
         <p>Enum je velik koliko njegova najveća varijanta, i još oznaka ako za nju nema slobodne vrednosti.</p>`,
       article: [
         ["Kada o ovome misliti", `<p>Retko. Za jednu promenljivu osam bajtova ne znači ništa. Značajno je za tip kog u memoriji ima mnogo: element velikog niza, čvor stabla, poruka u redu.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../struct_layout/index.html"><b>Struct layout and padding</b></a>: otkud prazni bajtovi.</li><li><a href="../../concepts/option-box.html"><b>Option&lt;Box&gt;</b></a>: kako se sa njim radi u listama.</li><li><a href="../../concepts/enum.html"><b>enum</b></a>: kao deo jezika.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../zero_sized/index.html"><b>Zero-sized types</b></a>: vrednosti koje ne zauzimaju ni jedan bajt.</li><li><a href="../struct_layout/index.html"><b>Struct layout and padding</b></a>: otkud prazni bajtovi.</li><li><a href="../../concepts/option-box.html"><b>Option&lt;Box&gt;</b></a>: kako se sa njim radi u listama.</li><li><a href="../../concepts/enum.html"><b>enum</b></a>: kao deo jezika.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/option/index.html#representation" target="_blank" rel="noopener">std::option, Representation</a> i <a href="https://doc.rust-lang.org/std/num/struct.NonZero.html" target="_blank" rel="noopener">NonZero</a>.</p>`],
       ],
     },

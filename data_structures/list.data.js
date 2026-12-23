@@ -95,6 +95,26 @@ window.LC_LIST = {
    "best": "HyperLogLog"
   },
   {
+   "title": "Indexed heap",
+   "summary": "Red po roku u kom se rok menja dok ključ čeka: uz gomilu stoji i niz sa mestom svakog ključa, pa izmena popravi jedan put, bez traženja.",
+   "page": "indexed_heap/index.html",
+   "group": "Queues",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 4,
+   "best": "Indexed heap"
+  },
+  {
+   "title": "Interval tree",
+   "summary": "Koji se termini preklapaju sa zadatim, dok se termini dodaju: uravnoteženo stablo po početku u kome svaki čvor pamti najveći kraj u svom podstablu.",
+   "page": "interval_tree/index.html",
+   "group": "Range queries",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Interval tree"
+  },
+  {
    "title": "K-d tree",
    "summary": "Najbliža tačka i tačke u pravougaoniku: ravan se deli po medijani, čas po x, čas po y, a polovina koju krug ne dodiruje se preskače.",
    "page": "kd_tree/index.html",
@@ -123,6 +143,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "LSM tree"
+  },
+  {
+   "title": "Persistent vector",
+   "summary": "Niz čije stare verzije ostaju čitljive: sve dele iste delove, a izmena prepiše samo put od korena do jednog lista.",
+   "page": "persistent_vector/index.html",
+   "group": "Persistent",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Persistent vector"
   },
   {
    "title": "Red-black tree",
@@ -185,6 +215,26 @@ window.LC_LIST = {
    "best": "Slab sa generacijama"
   },
   {
+   "title": "Suffix array",
+   "summary": "Isti dugačak tekst, a mnogo različitih reči: svi završeci uređeni kao u rečniku, pa se svako pojavljivanje nalazi polovljenjem. Niz se pravi udvostručavanjem, O(n log n).",
+   "page": "suffix_array/index.html",
+   "group": "Strings",
+   "time": "O(m · log n)",
+   "space": "O(n)",
+   "solutions": 4,
+   "best": "Suffix array"
+  },
+  {
+   "title": "Timing wheel",
+   "summary": "Mnogo isteka od kojih se većina otkaže: tajmer čeka u kanti po najvišoj cifri koja se razlikuje od sata, a finije se razvrstava tek kad se vreme približi.",
+   "page": "timing_wheel/index.html",
+   "group": "Queues",
+   "time": "O(1)",
+   "space": "O(n)",
+   "solutions": 4,
+   "best": "Krugovi po ciframa"
+  },
+  {
    "title": "Trie",
    "summary": "Skup reči u kome se po ključu hoda slovo po slovo: zajednički počeci se pišu jednom, pa broj reči sa zadatim početkom ne zavisi od veličine skupa.",
    "page": "trie/index.html",
@@ -218,6 +268,7 @@ window.LC_LIST = {
   "O(dužina reči)",
   "O(log n) prosečno, O(n) najgore",
   "O(log² n) prosečno, O(n) najgore",
+  "O(m · log n)",
   "O(n) bitova",
   "O(raspon / 64)",
   "O(slova)",

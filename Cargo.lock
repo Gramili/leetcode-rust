@@ -220,6 +220,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_indexed_heap"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_interval_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_kd_tree"
 version = "0.1.0"
 dependencies = [
@@ -235,6 +249,13 @@ dependencies = [
 
 [[package]]
 name = "ds_lsm_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_persistent_vector"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -279,6 +300,20 @@ dependencies = [
 
 [[package]]
 name = "ds_slab_generations"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_suffix_array"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_timing_wheel"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -1744,6 +1779,10 @@ name = "mem_enum_size"
 version = "0.1.0"
 
 [[package]]
+name = "mem_fn_traits"
+version = "0.1.0"
+
+[[package]]
 name = "mem_for_loop"
 version = "0.1.0"
 
@@ -1776,6 +1815,10 @@ name = "mem_partial_moves"
 version = "0.1.0"
 
 [[package]]
+name = "mem_raw_pointers"
+version = "0.1.0"
+
+[[package]]
 name = "mem_rc_counts"
 version = "0.1.0"
 
@@ -1800,6 +1843,10 @@ name = "mem_shared_state"
 version = "0.1.0"
 
 [[package]]
+name = "mem_shared_strings"
+version = "0.1.0"
+
+[[package]]
 name = "mem_static_memory"
 version = "0.1.0"
 
@@ -1813,6 +1860,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_take_replace_swap"
+version = "0.1.0"
+
+[[package]]
+name = "mem_temporaries"
 version = "0.1.0"
 
 [[package]]
@@ -1833,6 +1884,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_vec_of_strings"
+version = "0.1.0"
+
+[[package]]
+name = "mem_zero_sized"
 version = "0.1.0"
 
 [[package]]

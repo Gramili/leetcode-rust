@@ -13,6 +13,11 @@ window.LC_NAV = {
    "page": "drop_order/index.html"
   },
   {
+   "title": "Fn, FnMut and FnOnce",
+   "group": "Ownership",
+   "page": "fn_traits/index.html"
+  },
+  {
    "title": "for loop: v, &v and &mut v",
    "group": "Ownership",
    "page": "for_loop/index.html"
@@ -36,6 +41,11 @@ window.LC_NAV = {
    "title": "Lifetimes",
    "group": "Borrowing",
    "page": "lifetimes/index.html"
+  },
+  {
+   "title": "Raw pointers",
+   "group": "Borrowing",
+   "page": "raw_pointers/index.html"
   },
   {
    "title": "Reborrowing",
@@ -66,6 +76,11 @@ window.LC_NAV = {
    "title": "Recursion and stack overflow",
    "group": "Stack",
    "page": "recursion/index.html"
+  },
+  {
+   "title": "Temporaries",
+   "group": "Stack",
+   "page": "temporaries/index.html"
   },
   {
    "title": "Array, Vec and boxed slice",
@@ -113,6 +128,11 @@ window.LC_NAV = {
    "page": "rc_counts/index.html"
   },
   {
+   "title": "Rc<str>, Box<str> and String",
+   "group": "Smart pointers",
+   "page": "shared_strings/index.html"
+  },
+  {
    "title": "Static memory",
    "group": "Static",
    "page": "static_memory/index.html"
@@ -131,6 +151,11 @@ window.LC_NAV = {
    "title": "Struct layout and padding",
    "group": "Layout",
    "page": "struct_layout/index.html"
+  },
+  {
+   "title": "Zero-sized types",
+   "group": "Layout",
+   "page": "zero_sized/index.html"
   },
   {
    "title": "Async functions and futures",

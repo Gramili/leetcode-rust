@@ -3,6 +3,11 @@ window.LC_NAV = {
  "title": "Data structures",
  "items": [
   {
+   "title": "Suffix array",
+   "group": "Strings",
+   "page": "suffix_array/index.html"
+  },
+  {
    "title": "Bloom filter",
    "group": "Hashing",
    "page": "bloom_filter/index.html"
@@ -28,9 +33,19 @@ window.LC_NAV = {
    "page": "binary_heap/index.html"
   },
   {
+   "title": "Indexed heap",
+   "group": "Queues",
+   "page": "indexed_heap/index.html"
+  },
+  {
    "title": "Ring buffer",
    "group": "Queues",
    "page": "ring_buffer/index.html"
+  },
+  {
+   "title": "Timing wheel",
+   "group": "Queues",
+   "page": "timing_wheel/index.html"
   },
   {
    "title": "LRU cache",
@@ -78,6 +93,11 @@ window.LC_NAV = {
    "page": "fenwick_tree/index.html"
   },
   {
+   "title": "Interval tree",
+   "group": "Range queries",
+   "page": "interval_tree/index.html"
+  },
+  {
    "title": "K-d tree",
    "group": "Range queries",
    "page": "kd_tree/index.html"
@@ -91,6 +111,11 @@ window.LC_NAV = {
    "title": "Slab with generations",
    "group": "Arenas",
    "page": "slab_generations/index.html"
+  },
+  {
+   "title": "Persistent vector",
+   "group": "Persistent",
+   "page": "persistent_vector/index.html"
   },
   {
    "title": "Gap buffer",

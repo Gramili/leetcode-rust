@@ -353,12 +353,12 @@
       ["Izmena elementa koji već čeka", `
         <p>Gomila ne zna gde je koji element. Zato se važnost ne menja na mestu, nego se uradi jedno od dva:</p>
         <ul><li><b>Odloženo brisanje</b>, na slici. Najmanje koda, i radi sa gotovim ${code("BinaryHeap")}-om.</li>
-        <li><b>Evidencija mesta.</b> Uz gomilu ide niz ili mapa „element → mesto“, koja se ispravlja pri svakoj zameni. Tada se element promeni na mestu i popne ili potone u O(log n). Zapisa nema viška, ali svaka zamena košta više.</li></ul>
+        <li><b>Evidencija mesta.</b> Uz gomilu ide niz ili mapa „element → mesto“, koja se ispravlja pri svakoj zameni. Tada se element promeni na mestu i popne ili potone u O(log n). Zapisa nema viška, ali svaka zamena košta više. Taj oblik je napravljen i izmeren na stranici ${page("data_structures/indexed_heap", "Indexed heap")}.</li></ul>
         <p>Nikako ne menjati važnost elementa dok je u gomili, na primer kroz ${page("rust_patterns/interior_mutability", "RefCell")}: pravilo se tada pokvari, a gomila to ne primeti. Dokumentacija za ${code("BinaryHeap")} to navodi kao logičku grešku.</p>`],
       ["Analogija", `
         <p>Turnir u kom pobednik ide u sledeće kolo. Na kraju se zna ko je najbolji, ali ne i ko je drugi: to može da bude svako ko je izgubio baš od pobednika, i u prvom kolu. Kad pobednik ode, ne igra se ceo turnir ponovo, nego samo mečevi na putu kojim je on prošao.</p>`],
       ["Veze sa drugim strukturama", `
-        <ul><li><b>${concept("binaryheap", "BinaryHeap")}</b> je gotova struktura iz standardne biblioteke, sa najvećim na vrhu.</li>
+        <ul><li><a href="../timing_wheel/index.html"><b>Timing wheel</b></a>: kad je važnost vreme isteka, a većina se otkaže.</li><li><a href="../indexed_heap/index.html"><b>Indexed heap</b></a>: kad se važnost elementa menja i posle ubacivanja.</li><li><b>${concept("binaryheap", "BinaryHeap")}</b> je gotova struktura iz standardne biblioteke, sa najvećim na vrhu.</li>
         <li><b>${page(HEAPSORT, "Heapsort")}</b> koristi istu gomilu da uredi niz u mestu; ${page(DIJKSTRA, "Dijkstra")} kao red po udaljenosti.</li>
         <li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b> je red po vremenu dolaska: tamo redosled ne zavisi od vrednosti, pa su obe operacije O(1).</li>
         <li><b>${page("data_structures/b_tree", "B-tree")}</b> čuva pun redosled; može sve što i gomila, i više od toga, za veću cenu po operaciji.</li>

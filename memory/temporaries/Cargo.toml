@@ -1,0 +1,5 @@
+[package]
+name = "mem_temporaries"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

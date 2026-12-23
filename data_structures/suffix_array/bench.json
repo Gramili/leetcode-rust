@@ -1,0 +1,37 @@
+{
+  "retka": [
+    { "n": 100, "scan": 259.65, "trigrams": 341.01, "sorted": 149.12, "suffix_array": 158.93 },
+    { "n": 1000, "scan": 1120.40, "trigrams": 366.48, "sorted": 232.85, "suffix_array": 227.66 },
+    { "n": 10000, "scan": 10058.77, "trigrams": 487.95, "sorted": 290.91, "suffix_array": 272.03 },
+    { "n": 100000, "scan": 92334.96, "trigrams": 937.92, "sorted": 494.65, "suffix_array": 486.24 },
+    { "n": 1000000, "scan": 905579.12, "trigrams": 4488.28, "sorted": 1143.04, "suffix_array": 1284.82 }
+  ],
+  "nema": [
+    { "n": 100, "scan": 147.81, "trigrams": 355.94, "sorted": 152.48, "suffix_array": 150.35 },
+    { "n": 1000, "scan": 1004.42, "trigrams": 372.64, "sorted": 196.11, "suffix_array": 189.63 },
+    { "n": 10000, "scan": 9104.64, "trigrams": 388.36, "sorted": 252.62, "suffix_array": 253.07 },
+    { "n": 100000, "scan": 86606.07, "trigrams": 395.11, "sorted": 417.31, "suffix_array": 411.62 },
+    { "n": 1000000, "scan": 853501.94, "trigrams": 397.09, "sorted": 644.14, "suffix_array": 663.27 }
+  ],
+  "cesta": [
+    { "n": 100, "scan": 104.50, "trigrams": 329.69, "sorted": 116.84, "suffix_array": 121.08 },
+    { "n": 1000, "scan": 1090.98, "trigrams": 3210.53, "sorted": 284.51, "suffix_array": 300.86 },
+    { "n": 10000, "scan": 13607.07, "trigrams": 31613.92, "sorted": 2006.66, "suffix_array": 1990.55 },
+    { "n": 100000, "scan": 181802.20, "trigrams": 313624.47, "sorted": 21933.32, "suffix_array": 22025.94 },
+    { "n": 1000000, "scan": 1850887.25, "trigrams": 3115031.50, "sorted": 287391.62, "suffix_array": 251245.06 }
+  ],
+  "pravljenje": [
+    { "n": 100, "scan": 0.71, "trigrams": 109.90, "sorted": 53.32, "suffix_array": 40.19 },
+    { "n": 1000, "scan": 0.39, "trigrams": 74.64, "sorted": 69.54, "suffix_array": 31.88 },
+    { "n": 10000, "scan": 0.36, "trigrams": 50.87, "sorted": 96.77, "suffix_array": 47.32 },
+    { "n": 100000, "scan": 0.36, "trigrams": 37.73, "sorted": 116.15, "suffix_array": 73.89 },
+    { "n": 1000000, "scan": 0.50, "trigrams": 35.14, "sorted": 149.43, "suffix_array": 212.61 }
+  ],
+  "isti_znak": [
+    { "n": 100, "scan": 0.70, "trigrams": 31.61, "sorted": 7.88, "suffix_array": 40.86 },
+    { "n": 1000, "scan": 0.38, "trigrams": 28.62, "sorted": 20.12, "suffix_array": 44.58 },
+    { "n": 10000, "scan": 0.36, "trigrams": 29.06, "sorted": 142.60, "suffix_array": 60.25 },
+    { "n": 100000, "scan": 0.36, "trigrams": 28.89, "sorted": 1806.31, "suffix_array": 84.43 },
+    { "n": 1000000, "scan": 0.57, "trigrams": 32.43, "sorted": null, "suffix_array": 132.14 }
+  ]
+}

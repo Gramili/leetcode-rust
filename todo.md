@@ -126,7 +126,7 @@ Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), br
 
 ## Memory: primeri
 
-Celina `memory/` ima 30 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Deset novih (21–30) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+Celina `memory/` ima 35 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Petnaest novih (21–35) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
 
 Prvih šest (preporuka):
 - [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
@@ -153,10 +153,15 @@ Dodato 22. 12. 2026:
 - [x] 28. Nested and flat Vec: tabela kao niz nizova i kao jedan blok → `memory/nested_flat_vec`
 - [x] 29. HashMap in memory: šta je na stack-u, šta u tabeli, a šta posebno na heap-u → `memory/hash_map_layout`
 - [x] 30. Async functions and futures: stanje koje preživi `.await`, i zašto `Pin` → `memory/async_futures`
+- [x] 31. Fn, FnMut and FnOnce: šta poziv radi sa closure-om (nastavlja 3) → `memory/fn_traits`
+- [x] 32. Temporaries: gde stoji i kad nestaje vrednost bez imena → `memory/temporaries`
+- [x] 33. Zero-sized types: `()`, `PhantomData` i `Vec<()>` → `memory/zero_sized`
+- [x] 34. Rc<str>, Box<str> and String: isti tekst u četiri oblika → `memory/shared_strings`
+- [x] 35. Raw pointers: adresa bez pravila, i predaja vlasništva → `memory/raw_pointers`
 
 ## Data structures: sledeće strukture
 
-Celina `data_structures/` ima 20 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
+Celina `data_structures/` ima 25 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
 
 Prvih pet (preporuka):
 - [x] 1. Binary heap: stablo smešteno u niz, najmanji je uvek na vrhu (delom u `algorithms/heapsort`) → `data_structures/binary_heap`
@@ -178,6 +183,11 @@ Dodato 22. 12. 2026, na zahtev korisnika:
 - [x] 13. Rope: dugačak tekst kao stablo komada → `data_structures/rope`
 - [x] 14. K-d tree: najbliža tačka i pravougaonik → `data_structures/kd_tree`
 - [x] 15. LSM tree: dopisivanje pa spajanje, naspram izmene na mestu → `data_structures/lsm_tree`
+- [x] 16. Indexed heap: važnost se menja i posle ubacivanja → `data_structures/indexed_heap`
+- [x] 17. Timing wheel: mnogo tajmera, većina se otkaže → `data_structures/timing_wheel`
+- [x] 18. Interval tree: koji termini se preklapaju → `data_structures/interval_tree`
+- [x] 19. Suffix array: mnogo upita nad istim tekstom → `data_structures/suffix_array`
+- [x] 20. Persistent vector: nova verzija, a stara ostaje → `data_structures/persistent_vector`
 
 Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve stranice, povezane međusobno. Postojećem B-tree nedostaje brisanje; to je posebna dopuna.
 

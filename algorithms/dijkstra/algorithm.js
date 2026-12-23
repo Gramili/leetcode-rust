@@ -275,7 +275,7 @@
         <ul><li><b><a href="../bellman_ford/index.html">Bellman-Ford</a>.</b> Popravlja sve ivice V − 1 puta, O(V · E). Sporiji je, ali dozvoljava negativne cene i otkriva krug koji stalno pojeftinjuje. Pravi izbor čim negativne cene postoje.</li>
         <li><b><a href="../floyd_warshall/index.html">Floyd-Warshall</a>.</b> Najkraći putevi između svih parova, O(V³), u tri ugnežđene petlje.</li>
         <li><b>Pregled svih sa spiskom suseda.</b> Ista ideja kao prvo rešenje, sa manje memorije, ali i dalje O(V²).</li>
-        <li><b>Gomila koja ume da smanji cenu unosa.</b> Nema zastarelih unosa, ali mora da pamti gde je koji čvor. U Rustu za to nema tipa u standardnoj biblioteci.</li></ul>`],
+        <li><b>Gomila koja ume da smanji cenu unosa.</b> Nema zastarelih unosa, ali mora da pamti gde je koji čvor. U Rustu za to nema tipa u standardnoj biblioteci; napravljena je, i izmerena i na ovom algoritmu, na stranici <a href="../../data_structures/indexed_heap/index.html">Indexed heap</a>.</li></ul>`],
     ],
   };
 

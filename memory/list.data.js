@@ -75,6 +75,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Fn, FnMut and FnOnce",
+   "summary": "Šta poziv radi sa closure-om (zatvorenjem): gleda ga, menja ili potroši. Zašto neki closure sme da se zove samo jednom, i kad ide na heap.",
+   "page": "fn_traits/index.html",
+   "group": "Ownership",
+   "time": "",
+   "space": "",
+   "solutions": 7,
+   "best": ""
+  },
+  {
    "title": "for loop: v, &v and &mut v",
    "summary": "Tri zapisa iste petlje: jedan samo gleda niz, drugi ga menja, a treći ga potroši.",
    "page": "for_loop/index.html",
@@ -155,6 +165,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Raw pointers",
+   "summary": "Adresa bez pravila koja važe za pozajmice: ko sme da je napravi, ko da čita kroz nju, i ko oslobađa vrednost kad vlasnika nema.",
+   "page": "raw_pointers/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
    "title": "Rc, cycles and Weak",
    "summary": "Brojač vlasnika uživo: kada pada na nulu, zašto krug nikad ne padne, i kako to rešava slaba veza.",
    "page": "rc_counts/index.html",
@@ -215,6 +235,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Rc<str>, Box<str> and String",
+   "summary": "Isti tekst u četiri oblika: šta je na stack-u, koliko je skokova do slova, šta radi clone, i koliko košta prelaz iz String u Rc<str>.",
+   "page": "shared_strings/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 7,
+   "best": ""
+  },
+  {
    "title": "Static memory",
    "summary": "Treći prostor, pored stack-a i heap-a: tekst između navodnika i promenljive static, koji postoje od početka do kraja programa.",
    "page": "static_memory/index.html",
@@ -252,6 +282,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Temporaries",
+   "summary": "Vrednost bez imena: gde stoji, kada nestaje, kad joj let & produži život, i šta je promenilo izdanje 2024.",
+   "page": "temporaries/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   },
   {
@@ -302,6 +342,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Zero-sized types",
+   "summary": "Vrednosti od 0 bajtova: zašto Vec<()> i Box<()> ne traže memoriju, a Rc<()> traži, zašto je skup mapa bez vrednosti, i čemu služi PhantomData.",
+   "page": "zero_sized/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   }
  ],

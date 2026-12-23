@@ -422,7 +422,7 @@
       ["Analogija", `
         <p>Red vožnje sa brzim i sporim stanicama. Na svakoj liniji mora da bude isti broj velikih stanica, a između dve velike sme da se umetne najviše jedna mala. Linije tada nisu iste dužine, ali nijedna ne može da bude više nego dvostruko duža od druge. Nova stanica se uvek otvara kao mala, jer velika bi pokvarila račun za celu liniju.</p>`],
       ["Veze sa drugim strukturama", `
-        <ul><li><b>${page("data_structures/b_tree", "B-tree")}</b>: ista ravnoteža sa širim čvorovima, i manje skokova kroz memoriju.</li>
+        <ul><li><a href="../interval_tree/index.html"><b>Interval tree</b></a>: stablo pretrage kome svaki čvor pamti i najveći kraj ispod sebe.</li><li><b>${page("data_structures/b_tree", "B-tree")}</b>: ista ravnoteža sa širim čvorovima, i manje skokova kroz memoriju.</li>
         <li><b>${page("data_structures/skip_list", "Skip list")}</b>: ravnoteža iz slučajnosti umesto iz pravila.</li>
         <li><b>${page("data_structures/segment_tree", "Segment tree")}</b>: uz svako podstablo stoji gotov odgovor. Ista ideja može da se doda i ovde, kad treba i ubacivanje u sredinu.</li>
         <li><b>${concept("rotacija-stabla", "Rotacija stabla")}</b> i ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}: korak i cilj, objašnjeni nezavisno od boja.</li></ul>`],

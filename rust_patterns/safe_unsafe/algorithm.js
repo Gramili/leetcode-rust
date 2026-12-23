@@ -378,6 +378,7 @@
           <ul><li><a href="../split_borrows/index.html"><b>Split borrows instead of borrowing all of self</b></a>: kad je dovoljno razdvojiti polja, bez ijednog <code>unsafe</code>.</li>
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: provera na ulazu, a posle toga tip kao dokaz.</li>
           <li><a href="../raii_guard/index.html"><b>RAII guard instead of manual cleanup</b></a>: kad je uslov „ovo mora da se vrati“. Bezbednost ne sme da zavisi od toga da li se <code>drop</code> izvršio.</li>
+          <li><a href="../../memory/raw_pointers/index.html"><b>Raw pointers</b></a>: šta je gola adresa, red po red, na stack-u i heap-u.</li>
           <li><a href="../../memory/self_reference/index.html"><b>Self-referential struct</b></a>: oblik koji mami na gole pokazivače, a rešava se i bez njih.</li>
           <li><a href="../../concepts/split-at-mut.html"><b>split_at_mut</b></a>: upotreba gotove funkcije, sa primerima iz zadataka.</li></ul>`],
         ["Dokumentacija", `

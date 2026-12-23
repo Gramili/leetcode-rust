@@ -149,7 +149,7 @@
         <p>Uzimaj ih ovim redom. <code>RefCell</code> dolazi na red tek kad znaš da je raspored ispravan, a prevodilac to ne može da vidi.</p>`,
       article: [
         ["Kad je dovoljno manje", `<p>Za male vrednosti koje se cele prepisuju (brojač, zastavica) dovoljan je <code>Cell</code>: nema brojača, jer ne daje pogled na unutrašnjost. Za vrednost koja se upiše jednom tu je <code>OnceCell</code>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravilo koje proverava prevodilac.</li><li><a href="../../rust_patterns/interior_mutability/index.html"><b>Interior mutability</b></a>: kako se koristi u stvarnom kodu.</li><li><a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: kao pojam, sa zadacima.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../temporaries/index.html"><b>Temporaries</b></a>: zašto čuvar bez imena ume da potraje duže nego što izgleda.</li><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravilo koje proverava prevodilac.</li><li><a href="../../rust_patterns/interior_mutability/index.html"><b>Interior mutability</b></a>: kako se koristi u stvarnom kodu.</li><li><a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: kao pojam, sa zadacima.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/cell/struct.RefCell.html" target="_blank" rel="noopener">RefCell</a>, <a href="https://doc.rust-lang.org/std/cell/index.html" target="_blank" rel="noopener">std::cell</a> i <a href="https://doc.rust-lang.org/book/ch15-05-interior-mutability.html" target="_blank" rel="noopener">RefCell&lt;T&gt; and the Interior Mutability Pattern</a>.</p>`],
       ],
     },

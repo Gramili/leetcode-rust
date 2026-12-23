@@ -377,7 +377,7 @@
       ["Analogija", `
         <p>Direktor kaže načelniku: „svi u tvom sektoru dobijaju tri hiljade više“. Načelnik odmah ispravi ukupan iznos za sektor i zapiše poruku, ali ne obilazi kancelarije. Kad neko dođe da pita za jedno odeljenje, poruka se prenese samo šefovima odeljenja. Ako u međuvremenu stigne još jedna povišica, dve poruke postanu jedna.</p>`],
       ["Veze sa drugim strukturama", `
-        <ul><li><b>${page("data_structures/fenwick_tree", "Fenwick tree")}</b>: ista podela na delove po stepenima dvojke, ali bez polovine čvorova. Izbačeni su baš oni koji se dobijaju oduzimanjem, i zato ume samo ono što može da se oduzme.</li>
+        <ul><li><a href="../interval_tree/index.html"><b>Interval tree</b></a>: pita koji se termini preklapaju, a ne koliki je zbir opsega.</li><li><b>${page("data_structures/fenwick_tree", "Fenwick tree")}</b>: ista podela na delove po stepenima dvojke, ali bez polovine čvorova. Izbačeni su baš oni koji se dobijaju oduzimanjem, i zato ume samo ono što može da se oduzme.</li>
         <li><b>${page("data_structures/binary_heap", "Binary heap")}</b>: i tamo je najmanji na vrhu, ali samo za ceo skup, ne za opseg.</li>
         <li><b>${page("data_structures/red_black_tree", "Red-black tree")}</b> i ${page("data_structures/b_tree", "B-tree")} mogu uz svako podstablo da nose isti takav zbirni podatak. Tada rade i dodavanje u sredinu i pitanje za opseg.</li>
         <li><b>${page("algorithms/merge_sort", "Merge sort")}</b> ima isto stablo polovina, samo ga prođe jednom i ne čuva.</li></ul>`],

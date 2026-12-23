@@ -14,7 +14,7 @@ bench: tekst-u-tekstu, tekst-u-tekstu-ponavljanja
 **Drugačije ako**
 - trebaju i pojavljivanja koja se preklapaju (DNK, obrasci): `overlapping_positions`, ista pretraga koja nastavlja jedno slovo dalje. Sme dok su pogoci retki ili je traženi tekst kratak. Dugačak traženi tekst koji se stalno ponavlja (kao „aaaa“) to usporava na O(n · m): tada KMP iz `algorithms/kmp`, koji nađe i preklopljena mesta u jednom prolazu.
 - traži se mnogo reči odjednom: paket `aho-corasick` (nije meren ovde).
-- isti tekst se pretražuje stalno: napravi indeks reč → mesta, ili koristi pretraživač.
+- isti tekst se pretražuje stalno: napravi indeks reč → mesta, ili koristi pretraživač. Kad se traži i deo reči, a tekst se ne menja: niz završetaka iz `data_structures/suffix_array`. Priprema se isplati tek posle mnogo upita.
 - velika i mala slova su ista: prevedi oba teksta, ali pazi da se time mogu pomeriti mesta.
 - druga biblioteka nema garanciju za najgori slučaj: KMP iz zadatka 28.
 

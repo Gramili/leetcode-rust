@@ -119,7 +119,7 @@
         <li><b><code>let _ = vrednost()</code></b>: odmah, na kraju tog reda, jer <code>_</code> nije promenljiva.</li></ul>`,
       article: [
         ["Zašto je to važno van memorije", `<p>Isto pravilo zatvara fajlove, otključava brave i vraća veze. O tome je <a href="../../rust_patterns/raii_guard/index.html">RAII guard</a>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../box_list/index.html"><b>Box and linked nodes</b></a>: kad nestajanje jednog povuče ceo lanac.</li><li><a href="../rc_counts/index.html"><b>Rc, cycles and Weak</b></a>: kad vlasnika ima više.</li><li><a href="../../concepts/drop.html"><b>Drop</b></a>: kao pojam.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../temporaries/index.html"><b>Temporaries</b></a>: kad nestaje vrednost kojoj nisi dao ime.</li><li><a href="../box_list/index.html"><b>Box and linked nodes</b></a>: kad nestajanje jednog povuče ceo lanac.</li><li><a href="../rc_counts/index.html"><b>Rc, cycles and Weak</b></a>: kad vlasnika ima više.</li><li><a href="../../concepts/drop.html"><b>Drop</b></a>: kao pojam.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/reference/destructors.html" target="_blank" rel="noopener">Destructors</a>, <a href="https://doc.rust-lang.org/std/mem/fn.drop.html" target="_blank" rel="noopener">std::mem::drop</a> i <a href="https://doc.rust-lang.org/error_codes/E0040.html" target="_blank" rel="noopener">E0040</a>.</p>`],
       ],
     },

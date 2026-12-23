@@ -422,7 +422,7 @@
           <li><b>Protiv:</b> dve grane koje završe u različitim stanjima ne mogu da se spoje u jednu promenljivu.</li>
           <li><b>Protiv:</b> tip ne zna šta se stvarno desilo. Ako server sam prekine vezu, <code>Connection&lt;LoggedIn&gt;</code> i dalje postoji. Zato bi u pravoj mreži i <code>send</code> vraćao <code>Result</code>. Tip čuva redosled u <i>tvom</i> kodu, a ne stanje spoljnog sveta.</li></ul>`],
         ["Veze sa drugim stranicama", `
-          <ul><li><a href="../../patterns/state/index.html"><b>State</b></a>: par ovoj stranici. Isti graf prelaza, ali stanje se menja i proverava dok program radi.</li>
+          <ul><li><a href="../../memory/zero_sized/index.html"><b>Zero-sized types</b></a>: zašto <code>PhantomData</code> ne zauzima ni bajt.</li><li><a href="../../patterns/state/index.html"><b>State</b></a>: par ovoj stranici. Isti graf prelaza, ali stanje se menja i proverava dok program radi.</li>
           <li><a href="../../patterns/builder/index.html"><b>Builder</b></a>: kad su neki delovi obavezni, stanje u tipu može da sakrije <code>build</code> dok svi ne budu zadati.</li>
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: ista misao za podatke. Tip je dokaz da je provera prošla.</li>
           <li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: i tamo se tip uvodi zbog značenja, a ne zbog podataka.</li>

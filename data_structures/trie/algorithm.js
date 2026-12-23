@@ -360,8 +360,8 @@
         <li><b>Brojanje po početku, često i nad mnogo reči.</b> Broj piše u čvoru.</li>
         <li><b>Igre i provera reči slovo po slovo.</b> Pretraga po tabli može da odustane čim početak ne postoji.</li>
         <li><b>Ne</b> samo za pitanje da li je reč u skupu: za to je ${concept("hashset", "HashSet")} jednostavniji.</li>
-        <li><b>Ne</b> za pogodak u sredini reči. Za to služi sufiksno stablo ili indeks po delovima reči.</li></ul>`],
-      ["Veze sa drugim strukturama", `<ul><li>${concept("trie", "Trie")} je stranica pojma, sa spiskom zadataka u kojima se koristi.</li>
+        <li><b>Ne</b> za pogodak u sredini reči. Za to služi sufiksno stablo, njegov štedljiviji oblik <a href="../suffix_array/index.html#udvostrucavanje">suffix array</a>, ili indeks po delovima reči.</li></ul>`],
+      ["Veze sa drugim strukturama", `<ul><li><a href="../suffix_array/index.html"><b>Suffix array</b></a>: kad se traži bilo gde u tekstu, a ne samo od početka reči.</li><li>${concept("trie", "Trie")} je stranica pojma, sa spiskom zadataka u kojima se koristi.</li>
         <li><a href="../b_tree/index.html">B-stablo</a> bira dete poređenjem celog ključa, a trie jednim njegovim slovom. Zato dubina B-stabla zavisi od broja ključeva, a dubina stabla slova od njihove dužine.</li>
         <li><a href="../hash_map/index.html">Hash map</a> nalazi ceo ključ, ali ne zna ništa o početku ni o redosledu.</li>
         <li>${concept("btreeset", "BTreeSet")} sa opsegom od zadatog početka je gotova zamena za uređen niz kad se reči stalno dodaju.</li>

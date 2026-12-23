@@ -1,0 +1,14 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "after_drop": "pub fn run(n: i32) -> String {\n    let boxed = Box::new(n);\n    let p: *const i32 = &raw const *boxed;\n    // SAFETY: boxed u ovom redu još postoji.\n    let before = unsafe { *p };\n    drop(boxed);\n    // Čitanje kroz p bi od ovog reda bilo nedefinisano ponašanje.\n    let null = p.is_null();\n    format!(\"{before}, null: {null}\")\n}\n",
+  "handover": "fn open(n: i32) -> *mut i32 {\n    let boxed = Box::new(n);\n    // Box nestaje bez oslobađanja. Ostaje samo adresa.\n    Box::into_raw(boxed)\n}\n\n/// # Safety\n///\n/// `p` mora da bude iz `open`, i sme da se vrati samo jednom.\nunsafe fn close(p: *mut i32) -> i32 {\n    // SAFETY: baš to traži uslov iznad.\n    let back = unsafe { Box::from_raw(p) };\n    *back\n}\n\npub fn run(n: i32) -> i32 {\n    let p = open(n);\n    // SAFETY: p je iz open, i još nije vraćen.\n    unsafe { *p += 1 };\n    // SAFETY: isto, a posle ovog reda se p više ne koristi.\n    let last = unsafe { close(p) };\n    last * 2\n}\n",
+  "leak": "pub fn run(n: i32) -> i32 {\n    let boxed = Box::new(n);\n    let p = Box::into_raw(boxed);\n    // SAFETY: vrednost je na heap-u i niko je nije oslobodio.\n    let seen = unsafe { *p };\n    // Nedostaje Box::from_raw(p), a prevodilac to ne primećuje.\n    seen + 1\n}\n",
+  "non_null": "use std::ptr::{NonNull, null_mut};\n\npub fn run(n: i32) -> String {\n    let mut value = n;\n    let plain: Option<*mut i32> = Some(&raw mut value);\n    let full: Option<NonNull<i32>> = NonNull::new(&raw mut value);\n    let none: Option<NonNull<i32>> = NonNull::new(null_mut());\n    if let Some(p) = full {\n        // SAFETY: adresa je od value, koja postoji do kraja funkcije.\n        unsafe { *p.as_ptr() += 1 };\n    }\n    let sizes = (size_of_val(&plain), size_of_val(&none));\n    format!(\"{value}, {} i {}\", sizes.0, sizes.1)\n}\n",
+  "two_addresses": "pub fn run(n: i32) -> i32 {\n    let mut value = n;\n    // Samo adresa: nije pozajmica, pa niko ne prati dokle važi.\n    let p: *mut i32 = &raw mut value;\n    // Pokazivač je Copy. Druga adresa istog mesta je dozvoljena.\n    let q = p;\n    // SAFETY: value postoji do kraja funkcije, i samo je ova nit dira.\n    unsafe {\n        *p += 1;\n        *q *= 2;\n    }\n    value\n}\n",
+  "no_unsafe": "pub fn run(n: i32) -> i32 {\n    let value = n;\n    let p: *const i32 = &raw const value;\n    // Bezbedan kod sme da napravi adresu, ali ne i da kroz nju čita.\n    let seen = *p;\n    seen + 1\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let count = 7;\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(count);\n\n    println!(\"{count} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

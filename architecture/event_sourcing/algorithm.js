@@ -431,6 +431,7 @@
           <li><a href="../events/index.html"><b>Events between modules</b></a>: isti spisak, a druga svrha, da se drugi moduli obaveste.</li>
           <li><a href="../outbox/index.html"><b>Transactional outbox</b></a>: kako da događaj sigurno stigne i napolje.</li>
           <li><a href="../functional_core/index.html"><b>Functional core, imperative shell</b></a>: zbir je čista funkcija, a upis i pošta su oko nje.</li>
+          <li><a href="../../data_structures/persistent_vector/index.html"><b>Persistent vector</b></a>: čuva svaku verziju stanja, a verzije dele ono što se nije promenilo.</li>
           <li><a href="../../patterns/memento/index.html"><b>Memento</b></a> čuva stanja, a ne promene. Snimak je njegov rođak.</li></ul>`],
       ],
     },

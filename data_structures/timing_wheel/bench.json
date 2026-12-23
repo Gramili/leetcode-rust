@@ -1,0 +1,30 @@
+{
+  "server": [
+    { "n": 10, "heap": 57.85, "ordered": 61.56, "wheel": 438.11, "levels": 31.29 },
+    { "n": 100, "heap": 75.09, "ordered": 121.49, "wheel": 69.44, "levels": 21.86 },
+    { "n": 1000, "heap": 94.52, "ordered": 154.31, "wheel": 38.71, "levels": 23.24 },
+    { "n": 10000, "heap": 112.51, "ordered": 229.92, "wheel": 47.64, "levels": 23.38 },
+    { "n": 100000, "heap": 204.17, "ordered": 272.41, "wheel": 50.26, "levels": 34.52 }
+  ],
+  "gust": [
+    { "n": 10, "heap": 63.87, "ordered": 67.16, "wheel": 404614.18, "levels": 28.99 },
+    { "n": 100, "heap": 81.13, "ordered": 126.85, "wheel": 42727.17, "levels": 29.14 },
+    { "n": 1000, "heap": 98.00, "ordered": 158.47, "wheel": 5004.43, "levels": 26.04 },
+    { "n": 10000, "heap": 116.48, "ordered": 204.32, "wheel": 1391.59, "levels": 27.11 },
+    { "n": 100000, "heap": 197.03, "ordered": 221.48, "wheel": 965.39, "levels": 33.55 }
+  ],
+  "isticu": [
+    { "n": 10, "heap": 6957.00, "ordered": 8049.20, "wheel": 12427.65, "levels": 6127.59 },
+    { "n": 100, "heap": 736.81, "ordered": 1043.43, "wheel": 1322.53, "levels": 670.17 },
+    { "n": 1000, "heap": 139.17, "ordered": 226.39, "wheel": 221.06, "levels": 113.88 },
+    { "n": 10000, "heap": 113.17, "ordered": 163.45, "wheel": 82.60, "levels": 53.33 },
+    { "n": 100000, "heap": 175.51, "ordered": 200.96, "wheel": 54.84, "levels": 52.72 }
+  ],
+  "memorija": [
+    { "n": 10, "heap": 835.20, "ordered": 35.20, "wheel": 11787.20, "levels": 314.40 },
+    { "n": 100, "heap": 671.36, "ordered": 49.60, "wheel": 1672.32, "levels": 53.04 },
+    { "n": 1000, "heap": 540.29, "ordered": 45.86, "wheel": 261.54, "levels": 26.90 },
+    { "n": 10000, "heap": 854.86, "ordered": 46.04, "wheel": 99.35, "levels": 24.29 },
+    { "n": 100000, "heap": 687.09, "ordered": 45.69, "wheel": 77.40, "levels": 24.03 }
+  ]
+}

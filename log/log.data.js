@@ -4612,6 +4612,69 @@ window.LC_LOG = {
      }
     ]
    }
+  },
+  {
+   "when": "2026-12-22 17:24",
+   "done": "2026-12-22 18:00",
+   "title": "Još po pet u Data structures i Memory",
+   "summary": "Pet struktura sa merenjem i pet stranica o memoriji, među njima Fn, FnMut i FnOnce.",
+   "session": "02b5a956",
+   "links": {
+    "data_structures": [
+     {
+      "label": "Indexed heap",
+      "name": "Indexed heap",
+      "href": "../data_structures/indexed_heap/index.html"
+     },
+     {
+      "label": "Timing wheel",
+      "name": "Timing wheel",
+      "href": "../data_structures/timing_wheel/index.html"
+     },
+     {
+      "label": "Interval tree",
+      "name": "Interval tree",
+      "href": "../data_structures/interval_tree/index.html"
+     },
+     {
+      "label": "Suffix array",
+      "name": "Suffix array",
+      "href": "../data_structures/suffix_array/index.html"
+     },
+     {
+      "label": "Persistent vector",
+      "name": "Persistent vector",
+      "href": "../data_structures/persistent_vector/index.html"
+     }
+    ],
+    "memory": [
+     {
+      "label": "Fn, FnMut and FnOnce",
+      "name": "Fn, FnMut and FnOnce",
+      "href": "../memory/fn_traits/index.html"
+     },
+     {
+      "label": "Temporaries",
+      "name": "Temporaries",
+      "href": "../memory/temporaries/index.html"
+     },
+     {
+      "label": "Zero-sized types",
+      "name": "Zero-sized types",
+      "href": "../memory/zero_sized/index.html"
+     },
+     {
+      "label": "Rc<str>, Box<str> and String",
+      "name": "Rc<str>, Box<str> and String",
+      "href": "../memory/shared_strings/index.html"
+     },
+     {
+      "label": "Raw pointers",
+      "name": "Raw pointers",
+      "href": "../memory/raw_pointers/index.html"
+     }
+    ]
+   }
   }
  ]
 };
