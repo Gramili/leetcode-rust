@@ -85,7 +85,7 @@ Niz `parent` traži redne brojeve. Kad su elementi nešto drugo (tekst, veliki b
 
 ## Koliko je grupa ostalo
 
-Grupe ne moraju da se prebrojavaju na kraju. Brojač se poveća za jedan kad stigne nov element, a smanji kad `union` vrati `true`, dakle samo kad su spojene dve različite grupe. Veza unutar iste grupe zatvara krug i ne menja ništa. Tako je broj tačan posle svakog koraka, a ne samo na kraju. Korak po korak: [Number of Islands](problem:0200#skupovi).
+Grupe ne moraju da se prebrojavaju na kraju. Brojač se poveća za jedan kad stigne nov element, a smanji kad `union` vrati `true`, dakle samo kad su spojene dve različite grupe. Veza unutar iste grupe zatvara krug i ne menja ništa. Tako je broj tačan posle svakog koraka, a ne samo na kraju. Korak po korak: [Number of Islands](problem:0200#skupovi). U nastavku tog zadatka se odgovor traži baš posle svakog novog polja, i tamo je [Union-Find izabrano rešenje](problem:0305#skupovi). Kad se kreće od n čvorova i spiska veza, brojač je na početku n: [Number of Connected Components](problem:0323#skupovi).
 
 Kad elementi stižu redom, a novi mogu da se vežu samo za poslednjih nekoliko, starije ne treba ni čuvati. [Rešenje „Red po red“ istog zadatka](problem:0200#dva-reda) pamti grupe samo jednog reda mreže i posle svakog reda im deli nova imena.
 
@@ -95,7 +95,7 @@ Kad je pitanje „da li je element povezan sa *bilo čim* iz neke cele kategorij
 
 ## Kada je bolja pretraga
 
-Kad su sve veze poznate unapred i treba samo jednom podeliti elemente u grupe, [pretraga u dubinu](pojam:pretraga-u-dubinu) ili [popunjavanje oblasti](pojam:popunjavanje-oblasti) daju isto, uz manje pisanja i obično brže: svaki element se obiđe jednom, bez traženja korena. Disjunktni skupovi su na svom terenu kad veze **stižu jedna po jedna**, a pitanja se postavljaju između njih: da li nova ivica pravi krug (Kruskalov algoritam, zadatak [Graph Valid Tree](problem:0261#skupovi)), koliko je grupa ostalo posle svake vesti, kada su se dva elementa prvi put spojila.
+Kad su sve veze poznate unapred i treba samo jednom podeliti elemente u grupe, [pretraga u dubinu](pojam:pretraga-u-dubinu) ili [popunjavanje oblasti](pojam:popunjavanje-oblasti) daju isto, uz manje pisanja i obično brže: svaki element se obiđe jednom, bez traženja korena. To važi kad se susedi znaju bez pripreme, kao u mreži polja. Kad je dat samo spisak veza, obilazak prvo mora da napravi spisak suseda, i tada je [Union-Find brži](problem:0323#skupovi). Disjunktni skupovi su na svom terenu kad veze **stižu jedna po jedna**, a pitanja se postavljaju između njih: da li nova ivica pravi krug (Kruskalov algoritam, zadatak [Graph Valid Tree](problem:0261#skupovi)), koliko je grupa ostalo posle svake vesti, kada su se dva elementa prvi put spojila.
 
 ## Zamke
 

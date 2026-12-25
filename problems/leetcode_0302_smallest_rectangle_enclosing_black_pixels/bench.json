@@ -1,0 +1,26 @@
+{
+  "blob": [
+    {"n": 5, "full_scan": 116.8, "flood": 197.9, "binary_search": 116.5, "trimmed_scan": 114.2, "walk_out": 119.6, "gallop": 132.3, "only_drop": 68.5},
+    {"n": 10, "full_scan": 285.5, "flood": 587.4, "binary_search": 239.3, "trimmed_scan": 231.6, "walk_out": 255.9, "gallop": 278.1, "only_drop": 125.7},
+    {"n": 30, "full_scan": 1329.6, "flood": 3266.6, "binary_search": 620.0, "trimmed_scan": 803.6, "walk_out": 723.4, "gallop": 692.8, "only_drop": 348.8},
+    {"n": 100, "full_scan": 11459.0, "flood": 24511.2, "binary_search": 4063.4, "trimmed_scan": 6892.6, "walk_out": 4754.5, "gallop": 4296.6, "only_drop": 3298.4}
+  ],
+  "dot": [
+    {"n": 5, "full_scan": 100.6, "flood": 100.2, "binary_search": 101.2, "trimmed_scan": 112.2, "walk_out": 90.4, "gallop": 94.6, "only_drop": 68.5},
+    {"n": 10, "full_scan": 201.9, "flood": 153.9, "binary_search": 190.1, "trimmed_scan": 230.7, "walk_out": 152.8, "gallop": 159.1, "only_drop": 124.8},
+    {"n": 30, "full_scan": 794.3, "flood": 379.1, "binary_search": 486.4, "trimmed_scan": 731.3, "walk_out": 387.6, "gallop": 396.5, "only_drop": 352.2},
+    {"n": 100, "full_scan": 8119.3, "flood": 3483.4, "binary_search": 3757.5, "trimmed_scan": 5293.4, "walk_out": 3518.5, "gallop": 3443.9, "only_drop": 3398.6}
+  ],
+  "thin": [
+    {"n": 5, "full_scan": 103.8, "flood": 204.9, "binary_search": 98.4, "trimmed_scan": 83.0, "walk_out": 116.0, "gallop": 113.5, "only_drop": 68.6},
+    {"n": 10, "full_scan": 213.6, "flood": 362.9, "binary_search": 194.3, "trimmed_scan": 152.4, "walk_out": 244.8, "gallop": 225.1, "only_drop": 125.3},
+    {"n": 30, "full_scan": 969.6, "flood": 1019.3, "binary_search": 549.9, "trimmed_scan": 437.6, "walk_out": 1067.2, "gallop": 679.7, "only_drop": 348.6},
+    {"n": 100, "full_scan": 8480.7, "flood": 5758.8, "binary_search": 4106.5, "trimmed_scan": 3430.4, "walk_out": 9769.0, "gallop": 4754.6, "only_drop": 3408.4}
+  ],
+  "full": [
+    {"n": 5, "full_scan": 119.9, "flood": 487.1, "binary_search": 90.8, "trimmed_scan": 76.6, "walk_out": 97.7, "gallop": 100.6, "only_drop": 69.0},
+    {"n": 10, "full_scan": 317.0, "flood": 1406.8, "binary_search": 157.7, "trimmed_scan": 133.5, "walk_out": 176.9, "gallop": 176.7, "only_drop": 124.9},
+    {"n": 30, "full_scan": 1926.2, "flood": 9761.9, "binary_search": 407.7, "trimmed_scan": 366.1, "walk_out": 532.1, "gallop": 454.2, "only_drop": 348.1},
+    {"n": 100, "full_scan": 20901.6, "flood": 100953.0, "binary_search": 3422.4, "trimmed_scan": 3352.7, "walk_out": 4000.0, "gallop": 3505.2, "only_drop": 3455.9}
+  ]
+}

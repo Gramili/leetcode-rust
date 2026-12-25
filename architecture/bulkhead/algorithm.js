@@ -454,7 +454,7 @@
           <ul><li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a>: druga polovina iste zaštite. Pregrada ograniči čekanje, prekidač prestane da zove.</li>
           <li><a href="../pipes_filters/index.html"><b>Pipes and filters</b></a>: i tamo mesta ima izbrojano, ali pun kanal <i>uspori</i> pošiljaoca. Tamo je čekanje rešenje, a ovde kvar, jer kupac ispred ekrana ne može da se uspori.</li>
           <li><a href="../modular_monolith/index.html"><b>Modular monolith</b></a>: moduli podele kod i podatke, ali i dalje dele radnike. Pregrada deli i njih.</li>
-          <li><a href="../../patterns/proxy/index.html"><b>Proxy</b></a>: pregrada često stoji u zameniku servisa, zajedno sa prekidačem i rokom.</li></ul>`],
+          <li><a href="../../patterns/proxy/index.html"><b>Proxy</b></a>: pregrada često stoji u zameniku servisa, zajedno sa prekidačem i rokom.</li><li><a href="../rate_limiter/index.html"><b>Rate limiter</b></a>: ograničava koliko zahteva stiže u jedinici vremena, a ne koliko ih se istovremeno obrađuje.</li><li><a href="../deadline_propagation/index.html"><b>Deadline propagation</b></a>: da radnik ne radi za kupca koji je već otišao.</li></ul>`],
       ],
     },
   });

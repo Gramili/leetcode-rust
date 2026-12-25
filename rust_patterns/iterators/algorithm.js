@@ -323,7 +323,7 @@
           <ul><li><a href="../custom_iterator/index.html"><b>Custom iterator instead of returning a Vec</b></a>: kako se napiše sopstveni izvor za ovakav lanac.</li>
           <li><a href="../../patterns/iterator/index.html"><b>Iterator</b></a> iz knjige: kako se pravi sopstveni tip sa <code>next()</code>.</li>
           <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: <code>readings.next()?</code> je isti upitnik, samo nad <code>Option</code>.</li>
-          <li><a href="../../patterns/decorator/index.html"><b>Decorator</b></a>: adapter je omotač sa istim interfejsom.</li></ul>`],
+          <li><a href="../../patterns/decorator/index.html"><b>Decorator</b></a>: adapter je omotač sa istim interfejsom.</li><li><a href="../retain_drain/index.html"><b>Retain and drain instead of removing in a loop</b></a>: izbacivanje po uslovu bez računanja indeksa.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/iter/index.html" target="_blank" rel="noopener">std::iter</a>, <a href="https://doc.rust-lang.org/std/primitive.slice.html#method.windows" target="_blank" rel="noopener">slice::windows</a> i poglavlje <a href="https://doc.rust-lang.org/book/ch13-02-iterators.html" target="_blank" rel="noopener">Processing a Series of Items with Iterators</a>.</p>`],
       ],

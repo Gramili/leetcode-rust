@@ -1,0 +1,26 @@
+{
+  "half": [
+    {"n": 10, "plain": 14.5, "corner": 19.2, "rows": 11.3, "fenwick": 20.7, "columns": 12.4},
+    {"n": 50, "plain": 51.4, "corner": 89.8, "rows": 19.6, "fenwick": 32.5, "columns": 23.0},
+    {"n": 100, "plain": 120.8, "corner": 248.1, "rows": 28.8, "fenwick": 39.6, "columns": 39.4},
+    {"n": 200, "plain": 371.6, "corner": 910.0, "rows": 64.5, "fenwick": 50.1, "columns": 91.8},
+    {"n": 500, "plain": 2392.6, "corner": 6695.2, "rows": 286.1, "fenwick": 74.0, "columns": 296.5},
+    {"n": 1000, "plain": 9112.7, "corner": 26994.6, "rows": 1015.2, "fenwick": 114.7, "columns": 1466.4}
+  ],
+  "reads": [
+    {"n": 10, "plain": 26.6, "corner": 4.4, "rows": 10.9, "fenwick": 24.2, "columns": 13.2},
+    {"n": 50, "plain": 100.4, "corner": 5.8, "rows": 22.5, "fenwick": 40.8, "columns": 21.3},
+    {"n": 100, "plain": 239.8, "corner": 9.4, "rows": 37.8, "fenwick": 48.7, "columns": 26.5},
+    {"n": 200, "plain": 724.9, "corner": 23.0, "rows": 109.3, "fenwick": 61.1, "columns": 33.6},
+    {"n": 500, "plain": 4797.8, "corner": 140.5, "rows": 465.9, "fenwick": 93.6, "columns": 72.0},
+    {"n": 1000, "plain": 17989.4, "corner": 556.6, "rows": 1906.8, "fenwick": 138.7, "columns": 155.8}
+  ],
+  "writes": [
+    {"n": 10, "plain": 2.6, "corner": 34.4, "rows": 11.1, "fenwick": 17.4, "columns": 12.0},
+    {"n": 50, "plain": 3.4, "corner": 176.7, "rows": 15.9, "fenwick": 25.6, "columns": 26.1},
+    {"n": 100, "plain": 5.0, "corner": 465.0, "rows": 19.2, "fenwick": 31.0, "columns": 55.2},
+    {"n": 200, "plain": 10.6, "corner": 1699.1, "rows": 28.5, "fenwick": 42.7, "columns": 154.4},
+    {"n": 500, "plain": 52.1, "corner": 13412.9, "rows": 66.6, "fenwick": 49.9, "columns": 533.9},
+    {"n": 1000, "plain": 187.5, "corner": 54001.6, "rows": 138.4, "fenwick": 96.4, "columns": 2816.7}
+  ]
+}

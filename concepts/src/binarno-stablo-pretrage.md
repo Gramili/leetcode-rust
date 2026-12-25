@@ -76,6 +76,39 @@ Važi i obrnuto: ako obilazak daje strogo rastući niz, stablo je ispravno. Zato
 
 Prvo pitanje je zadatak [98](problem:0098#prethodni), a poslednje zadatak [99](problem:0099#padovi). Sam obilazak je opisan na stranici [Obilazak stabla](pojam:obilazak-stabla).
 
+## Svako podstablo je uzastopan deo
+
+U istom obilasku se jedno podstablo prođe celo pre nego što se iz njega izađe. Zato su mu vrednosti u nizu jedna do druge, i pravilo važi za svaki deo posebno: podstablo je stablo pretrage tačno onda kad **njegov deo** raste. Niz može da se ne čuva, dovoljno je pamtiti gde je počeo rast koji još traje:
+
+```rust
+struct Node { val: i32, left: Option<Box<Node>>, right: Option<Box<Node>> }
+
+/// Stanje: koliko je pročitano, poslednja vrednost, gde je počeo rast.
+/// Upisuje vrhove svih podstabala koja su stabla pretrage.
+fn visit(spot: &Option<Box<Node>>, at: &mut (usize, i32, usize), tops: &mut Vec<i32>) {
+    let Some(node) = spot else { return };
+    let first = at.0; // pre leve strane: tu počinje deo ovog podstabla
+    visit(&node.left, at, tops);
+    if node.val <= at.1 {
+        at.2 = at.0;
+    }
+    (at.0, at.1) = (at.0 + 1, node.val);
+    visit(&node.right, at, tops);
+    if at.2 <= first {
+        tops.push(node.val);
+    }
+}
+
+let node = |val, left, right| Some(Box::new(Node { val, left, right }));
+let small = node(5, node(1, None, None), node(8, None, None));
+let root = node(10, small, node(15, None, node(7, None, None)));
+let mut tops = Vec::new();
+visit(&root, &mut (0, i32::MIN, 0), &mut tops);
+assert_eq!(tops, [1, 8, 5, 7]); // 15 i 10 nisu, jer je 7 desno od njih
+```
+
+Tako radi izabrano rešenje zadatka [Largest BST Subtree](problem:0333#rastuci_deo).
+
 ## Preorder je takođe dovoljan
 
 Redosled čvor, levo, desno kod stabla pretrage određuje ceo oblik, jer vrednost sama kaže na koju stranu ide. Nije svaki niz takav: kad se jednom ode desno od čvora, ništa manje od njega više ne sme da stigne. Provera je u zadatku [255](problem:0255#stek).

@@ -1,0 +1,30 @@
+{
+  "each": [
+    {"n": 10, "on_demand": 554.5, "sorted_vec": 493.4, "two_heaps": 434.9, "counting": 35366.2},
+    {"n": 100, "on_demand": 20801.2, "sorted_vec": 4162.8, "two_heaps": 3742.1, "counting": 70936.4},
+    {"n": 1000, "on_demand": 1188899.1, "sorted_vec": 70807.4, "two_heaps": 36203.4, "counting": 425421.0},
+    {"n": 10000, "on_demand": 95817355.0, "sorted_vec": 3077685.0, "two_heaps": 442409.0, "counting": 4121063.0},
+    {"n": 25000, "on_demand": null, "sorted_vec": 19587708.0, "two_heaps": 1197352.8, "counting": 10544262.0}
+  ],
+  "rising": [
+    {"n": 10, "on_demand": 527.9, "sorted_vec": 398.9, "two_heaps": 343.5, "counting": 34958.2},
+    {"n": 100, "on_demand": 13059.7, "sorted_vec": 2055.3, "two_heaps": 2118.0, "counting": 64975.4},
+    {"n": 1000, "on_demand": 1161030.2, "sorted_vec": 24298.2, "two_heaps": 20238.0, "counting": 353159.7},
+    {"n": 10000, "on_demand": 95482132.5, "sorted_vec": 393245.3, "two_heaps": 284506.5, "counting": 3369712.0},
+    {"n": 25000, "on_demand": null, "sorted_vec": 984253.0, "two_heaps": 809784.2, "counting": 7995110.0}
+  ],
+  "falling": [
+    {"n": 10, "on_demand": 483.4, "sorted_vec": 413.8, "two_heaps": 342.1, "counting": 36092.9},
+    {"n": 100, "on_demand": 14688.5, "sorted_vec": 3519.9, "two_heaps": 2075.9, "counting": 77868.2},
+    {"n": 1000, "on_demand": 1190896.4, "sorted_vec": 93367.4, "two_heaps": 20436.7, "counting": 501718.8},
+    {"n": 10000, "on_demand": 95972743.5, "sorted_vec": 5775941.0, "two_heaps": 289842.1, "counting": 4737731.5},
+    {"n": 25000, "on_demand": null, "sorted_vec": 39539481.0, "two_heaps": 831308.2, "counting": 11973424.0}
+  ],
+  "once": [
+    {"n": 10, "on_demand": 263.7, "sorted_vec": 273.5, "two_heaps": 290.6, "counting": 31742.6},
+    {"n": 100, "on_demand": 1122.1, "sorted_vec": 3133.4, "two_heaps": 3037.7, "counting": 32390.1},
+    {"n": 1000, "on_demand": 6261.6, "sorted_vec": 67036.2, "two_heaps": 32532.0, "counting": 36414.1},
+    {"n": 10000, "on_demand": 59082.8, "sorted_vec": 3071539.5, "two_heaps": 372590.8, "counting": 81023.1},
+    {"n": 25000, "on_demand": 162336.8, "sorted_vec": 19445379.0, "two_heaps": 1039414.8, "counting": 154408.9}
+  ]
+}

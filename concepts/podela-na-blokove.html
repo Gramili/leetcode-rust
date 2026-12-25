@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square root decomposition</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Square root decomposition</h1><p><b>Podela na blokove.</b> Niz se podeli na oko √n blokova i uz svaki se čuva gotov odgovor. Pitanje uzme cele blokove, a ivice pređe element po element.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Između „ne pamti ništa“ i „pamti sve“ postoji sredina: podeli niz na blokove i za svaki zapamti samo jedan odgovor. Deo niza se tada raspada na tri komada: početak nepotpunog bloka, nekoliko celih, i ostatak poslednjeg.</p>
+<div class="strip"><div class="step"><span>niz, blokovi po 4   </span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>-2</b></span><span class="c active"><b>7</b></span><span class="c active"><b>3</b></span><span class="c compare"><b>5</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>-6</b></span><span class="c compare"><b>8</b></span><span class="c active"><b>2</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>zbirovi blokova     </span><div class="cells"><span class="c "><b>12</b></span><span class="c found"><b>8</b></span><span class="c "><b>8</b></span></div></div></div>
+<p>Zbir označenog dela je 8 iz tabele, i još četiri broja sa ivica: −2, 7, 3 i 2. Nijedan broj iz srednjeg bloka nije pročitan.</p>
+<p>Ovo nije najbrža tehnika za čist zbir. Njena vrednost je što <b>za blok može da se zapamti skoro bilo šta</b>, a kod ostaje nekoliko petlji.</p></div></section>
+<section><h3>Zašto baš koren</h3><div><p>Neka je u bloku s elemenata. Pitanje pređe najviše dve ivice, svaka kraća od s, i najviše n/s celih blokova. Kad s raste, prvi deo posla raste, a drugi opada. Izjednače se kad je s oko √n, i tada su oba O(√n).</p>
+<p>Ne mora da bude tačno koren. Ako su ivice skupe, a blokovi jeftini, uzmu se manji blokovi. Ako uz svaki blok stoji mnogo memorije, uzmu se veći. Svaka dužina daje tačan odgovor, pa se najbolja može naći merenjem.</p></div></section>
+<section><h3>Kad stabla zapnu: broj manjih od x u delu</h3><div><p>Koliko porudžbina od mesta a do mesta b vredi manje od x, uz izmene? Iz odgovora za dve polovine se odgovor lako sabere, ali ga čvor ne može imati spremnog, jer x nije unapred poznat. Blok može da čuva <b>svoje elemente uređene</b>, i na pitanje odgovori polovljenjem:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Blocks</span> {
+    items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    sorted: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, <span class="t-com">// isti brojevi, uređeni unutar svakog bloka</span>
+    size: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Blocks</span> {
+    <span class="t-kw">fn</span> new(items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;, size: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> sorted = items.clone();
+        sorted.chunks_mut(size).for_each(|block| block.sort_unstable());
+        <span class="t-ty">Blocks</span> { items, sorted, size }
+    }
+    <span class="t-kw">fn</span> set(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>, value: <span class="t-ty">i32</span>) {
+        <span class="t-kw">self</span>.items[at] = value;
+        <span class="t-com">// Uređuje se iznova samo jedan blok.</span>
+        <span class="t-kw">let</span> from = at / <span class="t-kw">self</span>.size * <span class="t-kw">self</span>.size;
+        <span class="t-kw">let</span> to = (from + <span class="t-kw">self</span>.size).min(<span class="t-kw">self</span>.items.len());
+        <span class="t-kw">self</span>.sorted[from..to].copy_from_slice(&amp;<span class="t-kw">self</span>.items[from..to]);
+        <span class="t-kw">self</span>.sorted[from..to].sort_unstable();
+    }
+    <span class="t-com">/// Koliko ih je manjih od `x` na mestima od `from` do `to`, bez `to`.</span>
+    <span class="t-kw">fn</span> below(&amp;<span class="t-kw">self</span>, from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>, x: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+        <span class="t-kw">let</span> loose = |part: &amp;[<span class="t-ty">i32</span>]| part.iter().filter(|&amp;&amp;v| v &lt; x).count();
+        <span class="t-kw">let</span> (first, last) = (from.div_ceil(<span class="t-kw">self</span>.size), to / <span class="t-kw">self</span>.size);
+        <span class="t-kw">if</span> first &gt;= last {
+            <span class="t-kw">return</span> loose(&amp;<span class="t-kw">self</span>.items[from..to]);
+        }
+        <span class="t-kw">let</span> (start, end) = (first * <span class="t-kw">self</span>.size, last * <span class="t-kw">self</span>.size);
+        <span class="t-kw">let</span> whole: <span class="t-ty">usize</span> = <span class="t-kw">self</span>.sorted[start..end]
+            .chunks(<span class="t-kw">self</span>.size)
+            .map(|block| block.partition_point(|&amp;v| v &lt; x))
+            .sum();
+        loose(&amp;<span class="t-kw">self</span>.items[from..start]) + whole + loose(&amp;<span class="t-kw">self</span>.items[end..to])
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> orders = <span class="t-ty">Blocks</span>::new(vec![<span class="t-num">40</span>, <span class="t-num">15</span>, <span class="t-num">70</span>, <span class="t-num">25</span>, <span class="t-num">90</span>, <span class="t-num">10</span>, <span class="t-num">55</span>, <span class="t-num">30</span>, <span class="t-num">65</span>], <span class="t-num">3</span>);
+assert_eq!(orders.below(<span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">50</span>), <span class="t-num">4</span>); <span class="t-com">// 15, 25, 10 i 30</span>
+orders.set(<span class="t-num">4</span>, <span class="t-num">20</span>);
+assert_eq!(orders.below(<span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">50</span>), <span class="t-num">5</span>);
+assert_eq!(orders.below(<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">50</span>), <span class="t-num">1</span>); <span class="t-com">// nijedan ceo blok</span></pre>
+<p>Isto rade i podaci na disku: uz svaki veći komad fajla stoji najmanja i najveća vrednost, pa se ceo komad preskoči kad ne može da sadrži traženo.</p></div></section>
+<section><h3>Blokovi u vremenu</h3><div><p>Podeliti se mogu i <b>izmene</b>. Gotovi <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a> se ne diraju posle svake, nego se izmene slažu na spisak. Pitanje uzme zbir iz gotovih i ispravi ga prema spisku. Kad spisak naraste, zbirovi se naprave iznova:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Delayed</span> {
+    sums: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;,
+    waiting: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">i64</span>)&gt;, <span class="t-com">// (mesto, za koliko)</span>
+    limit: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Delayed</span> {
+    <span class="t-kw">fn</span> add(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>, delta: <span class="t-ty">i64</span>) {
+        <span class="t-kw">self</span>.waiting.push((at, delta));
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.waiting.len() &lt; <span class="t-kw">self</span>.limit {
+            <span class="t-kw">return</span>;
+        }
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> change = vec![<span class="t-num">0</span>; <span class="t-kw">self</span>.sums.len()];
+        <span class="t-kw">for</span> (at, delta) <span class="t-kw">in</span> <span class="t-kw">self</span>.waiting.drain(..) {
+            change[at + <span class="t-num">1</span>] += delta;
+        }
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+        <span class="t-kw">for</span> (sum, delta) <span class="t-kw">in</span> <span class="t-kw">self</span>.sums.iter_mut().zip(change) {
+            total += delta;
+            *sum += total;
+        }
+    }
+    <span class="t-kw">fn</span> sum(&amp;<span class="t-kw">self</span>, from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i64</span> {
+        <span class="t-kw">let</span> late = <span class="t-kw">self</span>.waiting.iter().filter(|(at, _)| (from..to).contains(at));
+        <span class="t-kw">self</span>.sums[to] - <span class="t-kw">self</span>.sums[from] + late.map(|(_, delta)| delta).sum::&lt;<span class="t-ty">i64</span>&gt;()
+    }
+}
+
+<span class="t-com">// Niz 5 3 8 2, i najviše dve izmene na čekanju.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> d = <span class="t-ty">Delayed</span> { sums: vec![<span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">16</span>, <span class="t-num">18</span>], waiting: vec![], limit: <span class="t-num">2</span> };
+d.add(<span class="t-num">1</span>, <span class="t-num">10</span>);
+assert_eq!(d.sum(<span class="t-num">0</span>, <span class="t-num">2</span>), <span class="t-num">18</span>); <span class="t-com">// 8 iz gotovih, 10 sa spiska</span>
+d.add(<span class="t-num">3</span>, -<span class="t-num">2</span>);
+assert!(d.waiting.is_empty()); <span class="t-com">// zbirovi su napravljeni iznova</span>
+assert_eq!(d.sum(<span class="t-num">1</span>, <span class="t-num">4</span>), <span class="t-num">21</span>);</pre>
+<p>Ovo je čest oblik i van zadataka: veliki uređen deo koji se retko prepravlja, i uz njega mali spisak novih promena.</p></div></section>
+<section><h3>Kad su sva pitanja poznata unapred</h3><div><p>Pitanja mogu da se urede tako da se od jednog do drugog stiže malim pomeranjem ivica: prvo po bloku u kom počinju, a unutar bloka po kraju. Odgovor se onda samo dopunjava za element koji uđe i ispravlja za onaj koji izađe. To je poznato kao Moov algoritam (<i>Mo's algorithm</i>). Koristi se za broj različitih u delu, koji nijedno stablo ne može da spoji od polovina. Niz pri tom ne sme da se menja.</p></div></section>
+<section><h3>Prema stablima</h3><div><div class="scroll"><table><thead><tr><th></th><th>Izmena</th><th>Pitanje</th><th>Šta traži od problema</th></tr></thead><tbody><tr><td><a href="fenvikovo-stablo.html">Fenvikovo stablo</a></td><td>O(log n)</td><td>O(log n)</td><td>da može da se oduzme</td></tr><tr><td><a href="segmentno-stablo.html">segmentno stablo</a></td><td>O(log n)</td><td>O(log n)</td><td>da se dva dela spoje</td></tr><tr><td>blokovi</td><td>O(1) za zbir</td><td>O(√n)</td><td>da blok odgovori sam za sebe</td></tr></tbody></table></div>
+<p>U merenju uz zadatak <a href="../problems/leetcode_0307_range_sum_query_mutable/index.html#poredjenje">Range Sum Query - Mutable</a> blokovi su od hiljadu brojeva naviše brži od segmentnog stabla, iako imaju goru složenost: ivice i zbirovi se čitaju redom. Od Fenvikovog stabla gube kad se pozivi smenjuju, a pobeđuju kad izmena ima mnogo više. Kako tri komada izgledaju na nizu, vidi se u <a href="../problems/leetcode_0307_range_sum_query_mutable/index.html#blokovi">istom zadatku</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Deo bez ijednog celog bloka.</b> Tada ivice ne smeju da se računaju odvojeno, jer bi se neki elementi uzeli dvaput. To je uslov <code>first &gt;= last</code> u kodu.</li><li><b>Poslednji blok je kraći.</b> Kraj bloka je manji od <code>(b + 1) * s</code> i dužine niza.</li><li><b>Zapamćen odgovor zastareva.</b> Svaka izmena elementa mora da dotakne i njegov blok. Dva niza menja uvek ista funkcija.</li><li><b>√n nije malo.</b> Za milion elemenata je hiljadu, prema dvadesetak kod stabla. Za čist zbir uz mnogo pitanja uzmi Fenvikovo stablo.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0307_range_sum_query_mutable/index.html">307. Range Sum Query - Mutable</a>: Zbir dela niza, na zahtev, dok se između pitanja pojedini brojevi menjaju.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz.html">Array</a><a class="tag" href="sabiranje-po-blokovima.html">Block-wise addition</a><a class="tag" href="gruba-sila.html">Brute force</a><a class="tag" href="chunks.html">chunks</a><a class="tag" href="fenvikovo-stablo.html">Fenwick tree</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="segmentno-stablo.html">Segment tree</a><a class="tag" href="kante-po-vrednosti.html">Value buckets</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":150,"of":176,"prev":{"name":"Sprague-Grundy theorem","href":"sprag-grandi.html"},"next":{"name":"Stable partition","href":"stabilna-podela.html"}}]);</script>
+</body>
+</html>

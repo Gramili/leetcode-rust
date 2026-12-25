@@ -118,8 +118,10 @@ Napiši i [grubu silu](pojam:gruba-sila), pa oba rešenja pusti na hiljade malih
 
 ## Kada ne pomaže
 
-- **Izbor menja šta je kasnije moguće**, kao kod kovanica. Tada ide dinamičko programiranje.
+- **Izbor menja šta je kasnije moguće**, kao kod kovanica u zadatku [Coin Change](problem:0322#zadatak). Tada ide dinamičko programiranje.
 - **Traže se sva rešenja**, a ne jedno najbolje. Pohlepni postupak ih po prirodi preskače.
 - **Pravilo zavisi od budućih podataka.** Ako se ne može odlučiti samo iz onoga što je do sada pročitano, pravilo nije pohlepno.
 
 U zadatku [Wildcard Matching](problem:0044#poslednja_zvezdica) je dovoljno popravljati samo poslednju zvezdicu. U zadatku [Jump Game II](problem:0045#slojevi) se ne bira skok, nego se prati dokle se može stići sa celog sloja.
+
+U zadatku [Patching Array](problem:0330#domet) se pamti samo dokle su svi zbirovi pokriveni, a dodaje se baš prvi koji nedostaje. Izbor je bezbedan jer veći domet nikad ne smeta: sve što može sa manjim, može i sa većim.

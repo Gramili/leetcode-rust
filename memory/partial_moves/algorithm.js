@@ -197,7 +197,7 @@
           <li><a href="../drop_order/index.html"><b>Drop order</b></a>: red nestajanja promenljivih i elemenata niza.</li>
           <li><a href="../vec_of_strings/index.html"><b>Vec of strings</b></a>: zašto element niza ne može da ode kao polje.</li>
           <li><a href="../self_reference/index.html"><b>Self-referential struct</b></a>: šta je sa pogledom kad se struktura preseli.</li>
-          <li><a href="../../concepts/drop.html"><b>Drop</b></a>: kao pojam.</li></ul>`],
+          <li><a href="../../concepts/drop.html"><b>Drop</b></a>: kao pojam.</li><li><a href="../binding_modes/index.html"><b>Pattern binding modes</b></a>: šta obrazac premesti, a šta samo pogleda.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/rust-by-example/scope/move/partial_move.html" target="_blank" rel="noopener">Partial moves</a>, <a href="https://doc.rust-lang.org/reference/destructors.html" target="_blank" rel="noopener">Destructors</a>, <a href="https://doc.rust-lang.org/error_codes/E0382.html" target="_blank" rel="noopener">E0382</a>, <a href="https://doc.rust-lang.org/error_codes/E0507.html" target="_blank" rel="noopener">E0507</a> i <a href="https://doc.rust-lang.org/error_codes/E0509.html" target="_blank" rel="noopener">E0509</a>.</p>`],
       ],
     },

@@ -1,0 +1,5 @@
+[package]
+name = "pat_hash_eq_contract"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

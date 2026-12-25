@@ -341,7 +341,7 @@
           <li><a href="../idempotency/index.html"><b>Idempotency</b></a> štiti od istog posla urađenog dvaput. Redni broj štiti od zastarelog posla. Kad B ponovi ono što je A već poslao napolje, treba i ono prvo.</li>
           <li><a href="../outbox/index.html"><b>Transactional outbox</b></a>: pošiljalac poruka je tipičan posao koji sme da radi jedan. Tamo je dvostruko slanje već dozvoljeno, pa je zakup samo ušteda, i redni broj ne mora da postoji.</li>
           <li><a href="../../memory/shared_state/index.html"><b>Arc i Mutex</b></a> i <a href="../../rust_patterns/lock_scope/index.html"><b>Short lock scope</b></a>: isto pitanje u jednom programu, gde rok ne postoji.</li>
-          <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a> takođe donosi odluku po isteku vremena, ali pogrešna odluka tamo ne kvari podatke.</li></ul>`],
+          <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a> takođe donosi odluku po isteku vremena, ali pogrešna odluka tamo ne kvari podatke.</li><li><a href="../quorum/index.html"><b>Quorum reads and writes</b></a>: šta znači da se većina kopija složila.</li></ul>`],
       ],
     },
   });

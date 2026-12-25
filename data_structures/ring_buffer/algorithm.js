@@ -233,7 +233,7 @@
       ["Šta je izostavljeno", `
         <ul><li><b>Povezana lista.</b> Ulaz i izlaz su O(1) i bez rasta, ali je svaki element posebna alokacija. Zašto je to skupo vidi se na stranici <a href="../../memory/box_list/index.html">o listi na heap-u</a>.</li>
         <li><b>Prozor bez kruga.</b> ${code("Vec")} i brojač početka, pa se povremeno obrišu svi potrošeni odjednom. U proseku je O(1), ali opet sa retkim skupim potezom, kao dva steka.</li>
-        <li><b>Prsten između niti.</b> Jedan piše, drugi čita, bez zaključavanja. Raspored je isti, a težina je u redosledu upisa u memoriju, što je druga tema.</li></ul>`],
+        <li><b>Prsten između niti.</b> Jedan piše, drugi čita, bez zaključavanja. Raspored je isti, a težina je u redosledu upisa u memoriju, što je druga tema.</li><li><a href="../../memory/vec_deque_ring/index.html"><b>VecDeque in memory</b></a>: gotov tip iz std, i njegova dva dela u memoriji.</li></ul>`],
     ],
   };
 

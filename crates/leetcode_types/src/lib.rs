@@ -390,9 +390,70 @@ pub fn cycle_free(head: &CycleList) {
     }
 }
 
+/// Broj ili spisak istih takvih stavki (zadaci 339, 341, 364 i 385).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum NestedInteger {
+    Int(i32),
+    List(Vec<NestedInteger>),
+}
+
+/// Stavke iz LeetCode zapisa, npr. `[[1,1],2,[1,1]]`. Spoljni spisak se podrazumeva,
+/// kako ga dobijaju zadaci 339, 341 i 364. Bez rekurzije, pa radi za svaku dubinu.
+pub fn nested_from(text: &str) -> Vec<NestedInteger> {
+    let mut open: Vec<Vec<NestedInteger>> = vec![Vec::new()];
+    let mut rest = text;
+    while let Some(first) = rest.chars().next() {
+        match first {
+            '[' => open.push(Vec::new()),
+            ']' => {
+                let done = open.pop().expect("zagrada viška");
+                let around = open.last_mut().expect("zagrada viška");
+                around.push(NestedInteger::List(done));
+            }
+            '-' | '0'..='9' => {
+                let end = rest[1..].find([',', ']']).map_or(rest.len(), |i| i + 1);
+                let number = rest[..end].trim().parse().expect("broj");
+                open.last_mut()
+                    .expect("spoljni spisak")
+                    .push(NestedInteger::Int(number));
+                rest = &rest[end..];
+                continue;
+            }
+            _ => {}
+        }
+        rest = &rest[first.len_utf8()..];
+    }
+    let mut whole = open.pop().expect("spoljni spisak");
+    match whole.pop() {
+        Some(NestedInteger::List(items)) if whole.is_empty() && open.is_empty() => items,
+        _ => panic!("nije jedan spisak: {text}"),
+    }
+}
+
+/// Zapis jedne stavke kao na LeetCode-u, bez razmaka.
+pub fn nested_to_string(item: &NestedInteger) -> String {
+    match item {
+        NestedInteger::Int(number) => number.to_string(),
+        NestedInteger::List(items) => {
+            let inside: Vec<String> = items.iter().map(nested_to_string).collect();
+            format!("[{}]", inside.join(","))
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nested_integers_round_trip() {
+        for text in ["[]", "[[]]", "[[1,1],2,[1,1]]", "[1,[4,[-6]]]", "[-7]"] {
+            let items = nested_from(text);
+            assert_eq!(nested_to_string(&NestedInteger::List(items)), text);
+        }
+        let spaced = nested_from("[1, [2, 3]]");
+        assert_eq!(spaced, nested_from("[1,[2,3]]"));
+    }
 
     #[test]
     fn tree_round_trip() {

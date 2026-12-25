@@ -1,0 +1,23 @@
+{
+  "hub": [
+    {"n": 10, "backtracking": 1903.5, "look_ahead": 4257.5, "hierholzer": 1632.0, "hash_map": 2783.0, "recursive": 2541.2, "coded_backtracking": 1423.2},
+    {"n": 20, "backtracking": 4375.6, "look_ahead": 13681.2, "hierholzer": 3121.6, "hash_map": 5438.8, "recursive": 5107.0, "coded_backtracking": 2848.4},
+    {"n": 30, "backtracking": 6825.4, "look_ahead": 26762.8, "hierholzer": 4555.6, "hash_map": 10281.5, "recursive": 10081.8, "coded_backtracking": 4237.2},
+    {"n": 100, "backtracking": 36301.0, "look_ahead": 279966.0, "hierholzer": 22442.7, "hash_map": 33881.1, "recursive": 34517.4, "coded_backtracking": 23174.6},
+    {"n": 300, "backtracking": 149412.8, "look_ahead": 2739806.5, "hierholzer": 72058.9, "hash_map": 108197.8, "recursive": 108989.4, "coded_backtracking": 86745.0}
+  ],
+  "random": [
+    {"n": 10, "backtracking": 1994.4, "look_ahead": 6024.8, "hierholzer": 1686.5, "hash_map": 2476.4, "recursive": 2192.2, "coded_backtracking": 1463.6},
+    {"n": 20, "backtracking": 4615.2, "look_ahead": 21841.4, "hierholzer": 3191.7, "hash_map": 5009.3, "recursive": 4172.8, "coded_backtracking": 2739.9},
+    {"n": 30, "backtracking": null, "look_ahead": 39400.7, "hierholzer": 4100.0, "hash_map": 6470.4, "recursive": 6121.1, "coded_backtracking": null},
+    {"n": 100, "backtracking": null, "look_ahead": 412262.6, "hierholzer": 19771.8, "hash_map": 26403.6, "recursive": 26280.0, "coded_backtracking": null},
+    {"n": 300, "backtracking": null, "look_ahead": 4247908.2, "hierholzer": 59331.5, "hash_map": 81500.8, "recursive": 85518.6, "coded_backtracking": null}
+  ],
+  "trap": [
+    {"n": 10, "backtracking": 4469.6, "look_ahead": 3526.3, "hierholzer": 1424.1, "hash_map": 2391.3, "recursive": 2044.3, "coded_backtracking": 1881.5},
+    {"n": 20, "backtracking": 28615806.4, "look_ahead": 12431.7, "hierholzer": 3220.5, "hash_map": 5506.6, "recursive": 5220.7, "coded_backtracking": 7498643.2},
+    {"n": 30, "backtracking": null, "look_ahead": 20190.5, "hierholzer": 4045.9, "hash_map": 8976.8, "recursive": 8901.7, "coded_backtracking": null},
+    {"n": 100, "backtracking": null, "look_ahead": 184390.1, "hierholzer": 19685.5, "hash_map": 30021.2, "recursive": 30692.3, "coded_backtracking": null},
+    {"n": 300, "backtracking": null, "look_ahead": 1723938.8, "hierholzer": 61089.1, "hash_map": 96465.1, "recursive": 94932.9, "coded_backtracking": null}
+  ]
+}

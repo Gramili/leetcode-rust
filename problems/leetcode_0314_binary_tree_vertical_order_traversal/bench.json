@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "sort_all": 682.3, "column_map": 715.1, "two_ends": 633.0, "count_first": 587.5},
+    {"n": 30, "sort_all": 1686.6, "column_map": 1693.0, "two_ends": 1473.0, "count_first": 1137.2},
+    {"n": 100, "sort_all": 5050.1, "column_map": 5260.8, "two_ends": 4223.9, "count_first": 2406.6},
+    {"n": 1000, "sort_all": 45023.8, "column_map": 44294.2, "two_ends": 30714.2, "count_first": 19179.9}
+  ],
+  "full": [
+    {"n": 10, "sort_all": 600.3, "column_map": 636.1, "two_ends": 546.2, "count_first": 502.9},
+    {"n": 30, "sort_all": 1135.5, "column_map": 1419.9, "two_ends": 1213.3, "count_first": 897.9},
+    {"n": 100, "sort_all": 3823.7, "column_map": 3923.5, "two_ends": 3472.1, "count_first": 2070.8},
+    {"n": 1000, "sort_all": 28726.5, "column_map": 32503.1, "two_ends": 25588.3, "count_first": 14752.1}
+  ],
+  "chain": [
+    {"n": 10, "sort_all": 879.5, "column_map": 899.8, "two_ends": 851.2, "count_first": 669.4},
+    {"n": 30, "sort_all": 2274.7, "column_map": 3034.6, "two_ends": 2338.4, "count_first": 1759.8},
+    {"n": 100, "sort_all": 7874.5, "column_map": 9470.6, "two_ends": 7506.5, "count_first": 5750.8},
+    {"n": 1000, "sort_all": 66734.3, "column_map": 99935.4, "two_ends": 67818.5, "count_first": 57193.8}
+  ]
+}

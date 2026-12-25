@@ -1,9 +1,9 @@
 ---
 title: Najboljih k od svega, jedan k-ti, ili percentil
 when: Iz velikog spiska ili toka treba samo nekoliko najvećih ili najmanjih (deset najsporijih zahteva, sto najskupljih porudžbina), ili jedna granica (medijana, p95, prag za najboljih 5 %), a ostatak ne mora da bude uređen.
-signals: top k, top-k, top 10, najvećih k, k-ti najveći, najboljih n, najviših n ocena, n najskupljih, najsporiji zahtevi, najveće latencije, najveći fajlovi, najnovijih n iz celog dnevnika, medijana, percentil, p95, p99, prag za najboljih, rang lista, sort pa limit, sort pa prvih n, slice posle sortiranja, kth largest, kth smallest, nth element, largest n, smallest n, slowest requests, biggest files, leaderboard, median, percentile, quantile, latency percentile, quickselect, select_nth_unstable, nlargest, priority queue, sort then take, order by limit
+signals: top k, top-k, top 10, najvećih k, k-ti najveći, najboljih n, najviših n ocena, n najskupljih, najsporiji zahtevi, najveće latencije, najveći fajlovi, najnovijih n iz celog dnevnika, medijana, percentil, p95, p99, prag za najboljih, rang lista, sort pa limit, sort pa prvih n, slice posle sortiranja, kth largest, kth smallest, nth element, largest n, smallest n, slowest requests, biggest files, leaderboard, median, running median, streaming median, tekuća medijana, najmanji zbir udaljenosti, gde postaviti skladište, percentile, quantile, latency percentile, quickselect, select_nth_unstable, nlargest, priority queue, sort then take, order by limit
 code: top_k
-problems: 0177, 0215
+problems: 0177, 0215, 0295, 0296
 ---
 **Prvo proveri**
 - Jesu li podaci u bazi? Onda `ORDER BY ... DESC LIMIT k`, uz indeks na toj koloni, a za percentil `percentile_disc` gde postoji. Ne povlači tabelu u program zbog deset redova.
@@ -18,6 +18,8 @@ problems: 0177, 0215
 **Drugačije ako**
 - treba samo jedan zapis na k-tom mestu: `kth_best`, bez uređivanja ičega.
 - treba medijana, p95 ili p99,9: `percentile`, u hiljaditim delovima (950, 999). Za više percentila istog niza uredi jednom, pa čitaj po mestu.
+- medijana se traži **stalno**, posle skoro svakog novog zapisa, a svi staju u memoriju: dva hipa, manja polovina sa najvećim na vrhu i veća sa najmanjim (rešenje `two_heaps` u zadatku 295). Ako se pita samo jednom, na kraju, to je sporije od `percentile`. Kad se stari zapisi i brišu, dva hipa nisu dovoljna: do nekoliko stotina zapisa drži uređen niz, a za više dva uređena skupa.
+- traži se mesto ili vrednost sa **najmanjim zbirom udaljenosti** do svih (skladište duž puta, zajednički termin): to je medijana, a ne prosek, dakle `percentile` sa 500. Kad se ide po ulicama, red i kolona se računaju svako za sebe (zadatak 296). Za vazdušnu liniju ne važi.
 - traže se najmanji ili najstariji: isti pozivi, a rang je `std::cmp::Reverse(vrednost)`.
 - k je veliki deo toka i ne staje u memoriju, ili je dovoljan približan percentil za stalno praćenje: histogram sa unapred zadatim granicama. Za cele brojeve iz malog opsega brojač po vrednosti je i tačan (rešenje `counting` u zadatku 215).
 - zapisi se i dodaju i **brišu**, a lista najboljih mora stalno da važi: gomila od k ne pomaže, jer se ne zna ko je sledeći kad neko ispadne. Treba uređen skup svih (`BTreeSet`).

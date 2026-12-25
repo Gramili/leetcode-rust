@@ -1,0 +1,5 @@
+[package]
+name = "pat_io_traits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

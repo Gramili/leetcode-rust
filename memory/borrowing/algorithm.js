@@ -129,7 +129,7 @@
           <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: kad vlasništvo zaista prelazi.</li>
           <li><a href="../lifetimes/index.html"><b>Lifetimes</b></a>: kako se trajanje pozajmice piše u potpisu, i šta znači <code>'a</code>.</li>
           <li><a href="../../rust_patterns/split_borrows/index.html"><b>Split borrows</b></a>: kad dve pozajmice smetaju jedna drugoj, a ne bi morale.</li>
-          <li><a href="../../concepts/zivotni-vek.html"><b>Životni vek</b></a>: kao pojam, sa zadacima.</li></ul>`],
+          <li><a href="../../concepts/zivotni-vek.html"><b>Životni vek</b></a>: kao pojam, sa zadacima.</li><li><a href="../mutable_slices/index.html"><b>Mutable sub-slices</b></a>: dva <code>&amp;mut</code> u isti blok, kad se delovi ne preklapaju.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html" target="_blank" rel="noopener">References and Borrowing</a>, <a href="https://doc.rust-lang.org/error_codes/E0505.html" target="_blank" rel="noopener">E0505</a> i <a href="https://doc.rust-lang.org/error_codes/E0515.html" target="_blank" rel="noopener">E0515</a>.</p>`],
       ],
     },

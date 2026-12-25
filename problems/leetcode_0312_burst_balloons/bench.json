@@ -1,0 +1,12 @@
+{
+  "n": [
+    {"n": 1, "all_orders": 28.4, "subsets": 51.5, "last_balloon": 129.1, "memo": 136.1, "by_rows": 150.1},
+    {"n": 3, "all_orders": 142.4, "subsets": 101.5, "last_balloon": 189.6, "memo": 273.6, "by_rows": 237.3},
+    {"n": 5, "all_orders": 2955.1, "subsets": 507.8, "last_balloon": 315.2, "memo": 696.9, "by_rows": 377.0},
+    {"n": 8, "all_orders": 988068.8, "subsets": 5470.9, "last_balloon": 539.7, "memo": 1610.9, "by_rows": 717.4},
+    {"n": 10, "all_orders": 88859259.0, "subsets": 59572.0, "last_balloon": 810.8, "memo": 2723.1, "by_rows": 1063.5},
+    {"n": 20, "all_orders": null, "subsets": 89916396.0, "last_balloon": 3285.1, "memo": 16256.6, "by_rows": 3665.3},
+    {"n": 100, "all_orders": null, "subsets": null, "last_balloon": 264257.7, "memo": 1628572.3, "by_rows": 148622.9},
+    {"n": 300, "all_orders": null, "subsets": null, "last_balloon": 6781466.0, "memo": 42499136.0, "by_rows": 2818377.0}
+  ]
+}

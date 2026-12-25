@@ -72,7 +72,7 @@ Potrebne su dve stvari.
 1. **Svaki način rešavanja ima poslednji (ili prvi) korak**, i taj korak deli interval na jednom od isprobanih mesta. Zato nijedna mogućnost nije preskočena.
 2. **Delovi su posle toga nezavisni.** Šta se radi u levom ne utiče na to šta je moguće u desnom. Zato je dovoljno uzeti najbolji odgovor za svaki, bez pamćenja kako je nastao.
 
-Kad druga tačka ne važi, postupak daje pogrešan rezultat. Tada se obično menja pitanje. Poznat primer je uklanjanje iz sredine niza, gde se posle uklanjanja delovi spoje. Ako se umesto prvog uklonjenog člana bira **poslednji**, delovi ponovo postaju nezavisni.
+Kad druga tačka ne važi, postupak daje pogrešan rezultat. Tada se obično menja pitanje. Poznat primer je uklanjanje iz sredine niza, gde se posle uklanjanja delovi spoje. Ako se umesto prvog uklonjenog člana bira **poslednji**, delovi ponovo postaju nezavisni. Tako se rešava [Burst Balloons](problem:0312#poslednji), a [prva scena](problem:0312#zadatak) pokazuje zašto prvi izbor ne uspeva.
 
 ## Zamka: redosled petlji
 
@@ -155,6 +155,42 @@ Broj polja je i dalje O(n²), ali posao više nije O(n³): spiskovi rastu kao [K
 Stvarni broj koraka je osetno manji od n³. Kod podele na jednom mestu se probaju tačno (n³ − n) / 6 parova, pa za n = 100 to nije milion nego 166.650.
 
 Memorija je O(n²), i teško se smanjuje. Trik sa [jednim redom tabele](pojam:jedan-red-tabele) ovde ne pomaže, jer podela čita delove **svih** kraćih dužina, a ne samo prethodne. Kod skidanja sa krajeva je drugačije: tu su dovoljna dva prethodna reda.
+
+## Brže čitanje iste tabele
+
+Petlja po mestu podele čita jedan deo duž reda tabele, a drugi **niz kolonu**. Kolona je u memoriji razbacana, pa je to za veliko n najsporiji deo posla. Kad leva granica ide unazad, petlje po podeli i po desnoj granici smeju da zamene mesta: za izabranu podelu se odjednom poprave sva polja istog reda.
+
+```rust
+/// Kao cheapest_merge, ali deo je [l, r), i sve se čita po redovima.
+fn by_rows(piles: &[u32]) -> u32 {
+    let n = piles.len();
+    let mut sums = vec![0];
+    for p in piles {
+        sums.push(sums[sums.len() - 1] + p);
+    }
+    let mut cost = vec![vec![u32::MAX; n + 1]; n + 1];
+    for l in (0..n).rev() {
+        cost[l][l + 1] = 0;
+        let (upper, done) = cost.split_at_mut(l + 1);
+        let row = &mut upper[l];
+        for k in l + 1..n {
+            // svi kandidati za (l, k) su već probani: podele su bile manje od k
+            let left = row[k];
+            let right = &done[k - l - 1];
+            for r in k + 1..=n {
+                row[r] = row[r].min(left + right[r] + sums[r] - sums[l]);
+            }
+        }
+    }
+    cost[0][n]
+}
+
+assert_eq!(by_rows(&[3, 4, 5]), 19);
+assert_eq!(by_rows(&[4, 1, 1, 4]), 18);
+assert_eq!(by_rows(&[7]), 0);
+```
+
+Broj koraka je isti. Koliko se time dobija izmereno je [kod balona](problem:0312#poredjenje).
 
 ## Odozdo ili odozgo
 

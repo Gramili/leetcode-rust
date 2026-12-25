@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0300_longest_increasing_subsequence"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,7 +1,7 @@
 ---
 title: partition_point
 summary: Binarna pretraga koja vraća granicu, odnosno mesto od kog uslov prestaje da važi.
-related: binarna-pretraga, isecak, ordering, sortiranje, binary-search, rotiran-niz, pretraga-bez-grananja, intervali, is-some-and-i-is-none-or, partition
+related: binarna-pretraga, isecak, ordering, sortiranje, binary-search, rotiran-niz, pretraga-bez-grananja, intervali, is-some-and-i-is-none-or, partition, najduzi-rastuci-podniz
 docs: slice::partition_point | https://doc.rust-lang.org/std/primitive.slice.html#method.partition_point
 docs: slice::binary_search | https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search
 ---

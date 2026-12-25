@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0334_increasing_triplet_subsequence"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

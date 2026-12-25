@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Median</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Median</h1><p><b>Medijana.</b> Srednji broj po veličini. Daje najmanji zbir udaljenosti do svih ostalih, i ne pomera se zbog jednog dalekog podatka.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Medijana je broj u sredini uređenog spiska: isto toliko ih je ispred i iza njega. Kad je brojeva paran broj, u sredini su dva, pa se obično uzima njihov prosek.</p>
+<div class="strip"><div class="step"><span>neparno</span><div class="cells"><span class="c "><b>35</b></span><span class="c "><b>80</b></span><span class="c found"><b>240</b></span><span class="c "><b>620</b></span><span class="c "><b>910</b></span></div></div><div class="step"><span>parno</span><div class="cells"><span class="c "><b>35</b></span><span class="c "><b>50</b></span><span class="c found"><b>80</b></span><span class="c found"><b>240</b></span><span class="c "><b>620</b></span><span class="c "><b>910</b></span></div></div></div>
+<p>U prvom redu medijana je 240, a u drugom (80 + 240) / 2 = 160.</p>
+<pre><span class="t-kw">fn</span> median(numbers: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">f64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sorted = numbers.to_vec();
+    sorted.sort_unstable();
+    <span class="t-kw">let</span> n = sorted.len();
+    <span class="t-com">// Kad je n neparan, oba mesta su ista.</span>
+    <span class="t-ty">f64</span>::from(sorted[(n - <span class="t-num">1</span>) / <span class="t-num">2</span>] + sorted[n / <span class="t-num">2</span>]) / <span class="t-num">2</span>.<span class="t-num">0</span>
+}
+
+assert_eq!(median(&amp;[<span class="t-num">620</span>, <span class="t-num">35</span>, <span class="t-num">240</span>, <span class="t-num">910</span>, <span class="t-num">80</span>]), <span class="t-num">240</span>.<span class="t-num">0</span>);
+assert_eq!(median(&amp;[<span class="t-num">620</span>, <span class="t-num">35</span>, <span class="t-num">240</span>, <span class="t-num">910</span>, <span class="t-num">80</span>, <span class="t-num">50</span>]), <span class="t-num">160</span>.<span class="t-num">0</span>);</pre>
+<p>Mesta <code>(n - 1) / 2</code> i <code>n / 2</code> pokrivaju oba slučaja bez grananja.</p></div></section>
+<section><h3>Medijana i prosek</h3><div><p>Prosek zavisi od toga <b>koliko</b> je ko daleko, a medijana samo od toga <b>sa koje je strane</b>. Zato jedan pogrešan ili izuzetan podatak pomeri prosek koliko god hoće, a medijanu jedva:</p>
+<pre><span class="t-kw">let</span> usual = [<span class="t-num">10</span>, <span class="t-num">11</span>, <span class="t-num">12</span>, <span class="t-num">13</span>, <span class="t-num">14</span>];
+<span class="t-kw">let</span> spoiled = [<span class="t-num">10</span>, <span class="t-num">11</span>, <span class="t-num">12</span>, <span class="t-num">13</span>, <span class="t-num">1400</span>];
+
+<span class="t-kw">let</span> mean = |a: &amp;[<span class="t-ty">i32</span>]| a.iter().sum::&lt;<span class="t-ty">i32</span>&gt;() / a.len() <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+assert_eq!((mean(&amp;usual), usual[<span class="t-num">2</span>]), (<span class="t-num">12</span>, <span class="t-num">12</span>));
+assert_eq!((mean(&amp;spoiled), spoiled[<span class="t-num">2</span>]), (<span class="t-num">289</span>, <span class="t-num">12</span>)); <span class="t-com">// medijana ista</span></pre>
+<p>Za plate, cene stanova i vreme odgovora servera se zato navodi medijana. Prosek ostaje pravi izbor kad je važan <b>ukupan zbir</b>: koliko će struje potrošiti svi uređaji zajedno, na primer.</p></div></section>
+<section><h3>Najmanji zbir udaljenosti</h3><div><p>Kuće su duž jedne ulice. Gde postaviti stanicu, da svi zajedno najmanje hodaju? Odgovor je medijana. Postoje dva kratka dokaza, i oba vredi znati.</p>
+<p><b>Pomeranje.</b> Neka je levo od stanice L kuća, a desno D. Pomeri stanicu za korak udesno: L kuća hoda korak više, D korak manje. Zbir se promeni za L − D. Dok je desno više kuća, pomeranje udesno se isplati. Staje se kad se strane izjednače, a to je sredina.</p>
+<p><b>Uparivanje.</b> Upari prvu kuću sa poslednjom, drugu sa pretposlednjom, i tako redom:</p>
+<div class="strip"><div class="step"><span>kuće</span><div class="cells"><span class="c active"><b>0</b></span><span class="c compare"><b>0</b></span><span class="c found"><b>1</b></span><span class="c compare"><b>1</b></span><span class="c active"><b>6</b></span></div></div><div class="step"><span>par spolja</span><div class="cells"><span class="c active"><b>0</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>6</b></span></div></div><div class="step"><span>par unutra</span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>0</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div></div>
+<p>Dve kuće jednog para hodaju zajedno bar koliko je razmak između njih, a tačno toliko kad je stanica između. Sredina je između kod <b>svakog</b> para. Zato je zbir razmaka najmanji mogući zbir, i medijana ga dostiže:</p>
+<pre><span class="t-kw">fn</span> walk(homes: &amp;[<span class="t-ty">i32</span>], stop: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">i32</span> {
+    homes.iter().map(|h| (h - stop).abs()).sum()
+}
+
+<span class="t-kw">let</span> homes = [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">6</span>]; <span class="t-com">// uređene</span>
+<span class="t-kw">let</span> best = (<span class="t-num">0</span>..=<span class="t-num">6</span>).map(|stop| walk(&amp;homes, stop)).min();
+assert_eq!(best, <span class="t-ty">Some</span>(walk(&amp;homes, homes[<span class="t-num">2</span>]))); <span class="t-com">// medijana, 1</span>
+
+<span class="t-com">// Isti zbir iz parova: (6 - 0) + (1 - 0).</span>
+<span class="t-kw">let</span> pairs: <span class="t-ty">i32</span> = (<span class="t-num">0</span>..homes.len() / <span class="t-num">2</span>)
+    .map(|i| homes[homes.len() - <span class="t-num">1</span> - i] - homes[i])
+    .sum();
+assert_eq!(best, <span class="t-ty">Some</span>(pairs));
+
+<span class="t-com">// Prosek je 1,6, zaokruženo 2, i lošiji je.</span>
+assert_eq!((walk(&amp;homes, <span class="t-num">1</span>), walk(&amp;homes, <span class="t-num">2</span>)), (<span class="t-num">7</span>, <span class="t-num">10</span>));</pre>
+<p>Kad je kuća paran broj, svako mesto između dve srednje je jednako dobro.</p></div></section>
+<section><h3>Šta prosek čini najmanjim</h3><div><p>I prosek je najbolji, ali po drugoj meri: on daje najmanji zbir <b>kvadrata</b> udaljenosti. Kvadrat kažnjava velike udaljenosti mnogo jače, pa prosek popušta najdaljem. Ko pomeša te dve mere, dobije rešenje koje na simetričnim primerima radi, a na ostalim ne.</p>
+<p>Treća mera je <b>najveća</b> udaljenost. Nju najmanjom čini sredina između najmanjeg i najvećeg broja, a ostali brojevi ne utiču uopšte.</p>
+<div class="scroll"><table><thead><tr><th>Šta treba da bude najmanje</th><th>Najbolje mesto</th></tr></thead><tbody><tr><td>zbir udaljenosti</td><td>medijana</td></tr><tr><td>zbir kvadrata udaljenosti</td><td>prosek</td></tr><tr><td>najveća udaljenost</td><td>sredina između krajnjih</td></tr></tbody></table></div></div></section>
+<section><h3>Dve ose</h3><div><p>Kad se ide po ulicama, dakle gore-dole i levo-desno, put je zbir dva nezavisna dela. Najbolje mesto je tada srednji red i srednja kolona, svako za sebe. Korak po korak je to u zadatku <a href="../problems/leetcode_0296_best_meeting_point/index.html#medijane">Best Meeting Point</a>. Isti zbir može da se dobije i bez medijane, kao <a href="../problems/leetcode_0296_best_meeting_point/index.html#prelasci">broj prelazaka preko linija</a>.</p>
+<p>Za vazdušnu liniju ovo <b>ne važi</b>: tamo ose nisu nezavisne.</p></div></section>
+<section><h3>Kako se računa</h3><div><div class="scroll"><table><thead><tr><th>Situacija</th><th>Način</th><th>Vreme</th></tr></thead><tbody><tr><td>ceo spisak, jednom</td><td><a href="izbor-k-tog-elementa.html">select_nth_unstable</a></td><td>O(n)</td></tr><tr><td>spisak je već uređen</td><td>pročitaj sredinu</td><td>O(1)</td></tr><tr><td>dva uređena spiska</td><td><a href="../problems/leetcode_0004_median/index.html#podela">podela oba</a></td><td>O(log min(m, n))</td></tr><tr><td>brojevi stižu, a pita se stalno</td><td><a href="dva-hipa.html">dva hipa</a></td><td>O(log n) po broju</td></tr><tr><td>vrednosti iz malog raspona</td><td><a href="prebrojavanje.html">prebrojavanje</a></td><td>O(raspon) po pitanju</td></tr></tbody></table></div>
+<p>Četvrti red, sa merenjem svih načina, je zadatak <a href="../problems/leetcode_0295_find_median_from_data_stream/index.html#dva_hipa">Find Median from Data Stream</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Celobrojni prosek dva srednja.</b> <code>(1 + 2) / 2</code> je u celim brojevima 1, a medijana je 1,5.</li><li><b>Prelivanje.</b> Zbir dva velika broja tipa <code>i32</code> ne mora da stane u <code>i32</code>. Tada pretvori u <code>f64</code> ili <code>i64</code> pre sabiranja.</li><li><b>Srednji po mestu u ulazu.</b> Sredina neuređenog spiska nije medijana.</li><li><b>Dve srednje.</b> Ako treba postojeći podatak, a ne prosek (medijana datuma, na primer), odluči unapred da li se uzima leva ili desna.</li><li><b>Medijane se ne spajaju.</b> Medijana medijana po danima nije medijana cele nedelje. Zbirovi i brojevi mogu da se sabiraju, a medijana traži sve podatke, ili bar njihov histogram.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0295_find_median_from_data_stream/index.html">295. Find Median from Data Stream</a>: Brojevi stižu jedan po jedan, a u svakom trenutku može da se traži medijana svih do tada.</li><li><a href="../problems/leetcode_0296_best_meeting_point/index.html">296. Best Meeting Point</a>: U tabeli su kuće prijatelja; nađi najmanji mogući zbir puteva do zajedničkog mesta susreta.</li><li><a href="../problems/leetcode_0324_wiggle_sort_2/index.html">324. Wiggle Sort II</a>: Preuredi niz u mestu tako da naizmenično strogo raste i strogo opada.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="f64.html">f64</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="dva-hipa.html">Two heaps</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":36,"of":57,"prev":{"name":"Matrix","href":"matrica.html"},"next":{"name":"Modular arithmetic","href":"modularna-aritmetika.html"}}]);</script>
+</body>
+</html>

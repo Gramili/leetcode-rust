@@ -2,7 +2,7 @@
 title: Topological sort
 serbian: Topološko sortiranje
 summary: Redosled stavki u kom svaka dolazi posle svih od kojih zavisi. Postoji tačno onda kad zavisnosti nemaju krug.
-related: graf, kanov-algoritam, dfs-sa-tri-boje, ponavljanje-prolaza, pretraga-u-dubinu, red
+related: graf, kanov-algoritam, dfs-sa-tri-boje, ponavljanje-prolaza, pretraga-u-dubinu, red, usmeren-graf-bez-krugova
 ---
 ## Šta je
 
@@ -19,7 +19,7 @@ Reč „sortiranje“ ume da zavara. Ovde se ne porede vrednosti. Za dve stavke 
 
 ## Kada redosled postoji
 
-Postoji tačno onda kad graf **nema krug**. Oba smera te tvrdnje su kratka.
+Postoji tačno onda kad graf **nema krug**, dakle kad je [usmeren graf bez krugova](pojam:usmeren-graf-bez-krugova). Oba smera te tvrdnje su kratka.
 
 Ako krug postoji, među njegovim članovima jedan bi morao da bude prvi u redu. Ali i u njega ulazi strelica iz prethodnog člana kruga, koji stoji desno. Ta strelica ide ulevo, i redosled nije ispravan.
 

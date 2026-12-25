@@ -88,6 +88,8 @@ Više o tome je na stranici [Brzo stepenovanje](pojam:brzo-stepenovanje), a na d
 
 Ponekad se ne udvostručuje broj, nego ceo spisak. U zadatku [Subsets](problem:0078#udvostrucavanje) svaki novi element napravi kopiju svih dosadašnjih [podskupova](pojam:podskupovi). Posle n elemenata ih je 2ⁿ. Isti rast koji je gore bio prednost ovde je upozorenje: toliki je i sam rezultat. Kad se element ponavlja, kopira se samo poslednji dodat deo spiska, pa rast prestaje da bude dvostruk: vidi [Subsets II](problem:0090#udvostrucavanje).
 
+Kopija ne mora da bude ista. U zadatku [Counting Bits](problem:0338#udvostrucavanje) se gotov početak niza prepiše iza sebe, a svaki broj uveća za jedan, jer brojevi od 2ᵏ do 2ᵏ⁺¹ − 1 imaju tačno jednu jedinicu više od onih ispod 2ᵏ. Pošto se čita samo gotov deo, prevodilac sabira više mesta jednom naredbom.
+
 ## Skokovi kroz sortiran niz
 
 Udvostručavanje pomaže i kad se traži granica, a ne zna se koliko je daleko. Skače se 1, 2, 4, 8 mesta dok uslov važi. Kad prestane, granica je između poslednja dva skoka, i nađe se [binarnom pretragom](pojam:binarna-pretraga).
@@ -175,6 +177,10 @@ assert_eq!(divide(i32::MIN, 1), i32::MIN);
 assert_eq!(divide(i32::MIN, i32::MIN), 1);
 assert_eq!(divide(i32::MAX, i32::MIN), 0);
 ```
+
+## Domet koji se udvostručuje
+
+U zadatku [Patching Array](problem:0330#domet) se traži da svaki broj od 1 do n bude zbir nekih elemenata. Ako su pokriveni svi do r, dodavanje broja r + 1 pokrije sve do 2r + 1. Zato je i za granicu preko dve milijarde dovoljan 31 dodatak.
 
 ## Kada ne pomaže
 

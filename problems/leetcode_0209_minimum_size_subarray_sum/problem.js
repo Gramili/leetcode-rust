@@ -305,7 +305,7 @@ while sum >= target {
       date: "2026-12-20",
       card: "najduzi-deo",
       summary: "Dužina najkraćeg neprekidnog dela pozitivnih brojeva čiji je zbir najmanje zadati cilj, ili 0.",
-      topics: ["Sliding window", "Array", "Subarray"],
+      topics: ["Sliding window", "Array", "Subsequence and subarray"],
       techniques: ["Binary search", "Brute force", "Sliding window", "Prefix sums"],
       structures: ["Vec"],
       rust: ["enumerate", "Slice", "partition_point", "sum and product", "with_capacity", "zip"],

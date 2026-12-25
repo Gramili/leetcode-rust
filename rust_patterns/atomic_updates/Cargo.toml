@@ -1,0 +1,5 @@
+[package]
+name = "pat_atomic_updates"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

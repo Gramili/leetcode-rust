@@ -1,0 +1,30 @@
+{
+  "short": [
+    {"n": 10, "brute_force": 680.9, "word_map": 2293.0, "rolling_hash": 2782.5, "trie": 1760.9},
+    {"n": 100, "brute_force": 45917.8, "word_map": 27633.8, "rolling_hash": 28030.2, "trie": 19731.9},
+    {"n": 1000, "brute_force": 4404219.0, "word_map": 280406.7, "rolling_hash": 282490.2, "trie": 238366.1},
+    {"n": 3000, "brute_force": 42781618.0, "word_map": 924467.0, "rolling_hash": 916715.0, "trie": 743483.9},
+    {"n": 5000, "brute_force": 120634896.0, "word_map": 1575017.8, "rolling_hash": 1538685.2, "trie": 1331214.0}
+  ],
+  "long": [
+    {"n": 10, "brute_force": 817.0, "word_map": 24295.8, "rolling_hash": 44369.9, "trie": 12194.6},
+    {"n": 100, "brute_force": 46118.0, "word_map": 244654.2, "rolling_hash": 420549.5, "trie": 121254.8},
+    {"n": 1000, "brute_force": 4436449.5, "word_map": 2473290.0, "rolling_hash": 4170507.0, "trie": 1209743.2},
+    {"n": 3000, "brute_force": 45795959.0, "word_map": 7508686.0, "rolling_hash": 12581498.0, "trie": 4578499.0},
+    {"n": 5000, "brute_force": 146285779.0, "word_map": 12449924.0, "rolling_hash": 20942625.0, "trie": 7879245.0}
+  ],
+  "almost": [
+    {"n": 10, "brute_force": 21153.3, "word_map": 695558.4, "rolling_hash": 158023.5, "trie": 78548.7},
+    {"n": 100, "brute_force": 2270194.5, "word_map": 7042075.0, "rolling_hash": 1659682.4, "trie": 773017.7},
+    {"n": 1000, "brute_force": 234785452.0, "word_map": 72475554.0, "rolling_hash": 16292262.0, "trie": 7671827.5},
+    {"n": 3000, "brute_force": 2103346839.0, "word_map": 221846978.0, "rolling_hash": 53569331.0, "trie": 27133959.0},
+    {"n": 5000, "brute_force": 6148163033.0, "word_map": 377387320.0, "rolling_hash": 86992259.0, "trie": 45440415.0}
+  ],
+  "twins": [
+    {"n": 10, "brute_force": 895.6, "word_map": 27512.3, "rolling_hash": 47438.1, "trie": 55766.2},
+    {"n": 100, "brute_force": 50772.1, "word_map": 255739.2, "rolling_hash": 424338.2, "trie": 512606.3},
+    {"n": 1000, "brute_force": 4315141.0, "word_map": 2614449.5, "rolling_hash": 4253404.5, "trie": 13885300.5},
+    {"n": 3000, "brute_force": 49239594.0, "word_map": 7646127.0, "rolling_hash": 13146486.0, "trie": 38025661.0},
+    {"n": 5000, "brute_force": 163989255.0, "word_map": 13034047.0, "rolling_hash": 23049702.0, "trie": 60609615.0}
+  ]
+}

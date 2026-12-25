@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTreeMap</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>BTreeMap</h1><p><b>Uređena mapa.</b> Mapa iz standardne biblioteke koja ključeve drži uređene; upis i pretraga su O(log n), a prolaz ide od najmanjeg ka najvećem ključu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p><code>BTreeMap&lt;K, V&gt;</code> čuva parove ključ i vrednost, kao i <a href="hashmap.html">HashMap</a>, ali su ključevi uvek uređeni. Uzima se kad je redosled ključeva deo odgovora, a ne samo sredstvo da se nešto nađe:</p>
+<ul><li>vrednosti treba ispisati po danima, kolonama ili ocenama, od najmanje ka najvećoj;</li><li>pita se šta je između dva ključa, ili koji je prvi ključ posle zadatog;</li><li>stalno treba najmanji ili najveći ključ, a mapa se usput menja.</li></ul>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeMap</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> by_day: <span class="t-ty">BTreeMap</span>&lt;<span class="t-ty">u32</span>, <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt;&gt; = <span class="t-ty">BTreeMap</span>::new();
+<span class="t-kw">for</span> (day, name) <span class="t-kw">in</span> [(<span class="t-num">12</span>, <span class="t-num">"Ana"</span>), (<span class="t-num">3</span>, <span class="t-num">"Vuk"</span>), (<span class="t-num">12</span>, <span class="t-num">"Iva"</span>), (<span class="t-num">7</span>, <span class="t-num">"Mia"</span>)] {
+    by_day.entry(day).or_default().push(name);
+}
+<span class="t-com">// Redosled upisa je bio 12, 3, 12, 7, a prolaz ide po ključu.</span>
+<span class="t-kw">let</span> days: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = by_day.keys().copied().collect();
+assert_eq!(days, [<span class="t-num">3</span>, <span class="t-num">7</span>, <span class="t-num">12</span>]);
+<span class="t-com">// Unutar jednog ključa ostaje redosled dopisivanja.</span>
+assert_eq!(by_day[&amp;<span class="t-num">12</span>], [<span class="t-num">"Ana"</span>, <span class="t-num">"Iva"</span>]);</pre>
+<p>U zadatku <a href="../problems/leetcode_0314_binary_tree_vertical_order_traversal/index.html#mapa">Binary Tree Vertical Order Traversal</a> ključ je broj kolone, i sme da bude negativan. Na kraju su kolone već poređane sleva nadesno.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Unutra je B-stablo: <a href="uravnotezeno-stablo.html">uravnoteženo stablo</a> u kom svaki čvor drži više ključeva jedan do drugog, u Rustu najviše 11. Zato je stablo plitko, a pretraga unutar čvora čita susednu memoriju. Pri upisu se pun čvor podeli na dva, pa sva dna ostaju na istoj dubini.</p>
+<p>Kako takvo stablo raste, korak po korak, pokazuje stranica o B-stablu u celini struktura napravljenih od nule.</p>
+<div class="scroll"><table><thead><tr><th>Operacija</th><th>BTreeMap</th><th>HashMap</th></tr></thead><tbody><tr><td>upis, čitanje, brisanje</td><td>O(log n)</td><td>O(1) u proseku</td></tr><tr><td>najmanji ili najveći ključ</td><td>O(log n)</td><td>O(n)</td></tr><tr><td>ključevi od a do b</td><td>O(log n + broj nađenih)</td><td>O(n)</td></tr><tr><td>prolaz kroz sve</td><td>uređen</td><td>proizvoljan redosled</td></tr></tbody></table></div></div></section>
+<section><h3>Opseg i ivice</h3><div><pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeMap</span>;
+
+<span class="t-kw">let</span> prices = <span class="t-ty">BTreeMap</span>::from([(<span class="t-num">1</span>, <span class="t-num">100</span>), (<span class="t-num">10</span>, <span class="t-num">120</span>), (<span class="t-num">20</span>, <span class="t-num">90</span>)]);
+
+<span class="t-com">// Poslednja cena koja je važila 15. dana: najveći ključ koji nije veći.</span>
+assert_eq!(prices.range(..=<span class="t-num">15</span>).next_back(), <span class="t-ty">Some</span>((&amp;<span class="t-num">10</span>, &amp;<span class="t-num">120</span>)));
+<span class="t-com">// Prva promena posle 10. dana.</span>
+assert_eq!(prices.range(<span class="t-num">11</span>..).next(), <span class="t-ty">Some</span>((&amp;<span class="t-num">20</span>, &amp;<span class="t-num">90</span>)));
+<span class="t-com">// Krajevi.</span>
+assert_eq!(prices.first_key_value(), <span class="t-ty">Some</span>((&amp;<span class="t-num">1</span>, &amp;<span class="t-num">100</span>)));
+assert_eq!(prices.last_key_value(), <span class="t-ty">Some</span>((&amp;<span class="t-num">20</span>, &amp;<span class="t-num">90</span>)));</pre>
+<p>Pitanje „šta je važilo u tom trenutku“ je najčešći razlog da se <code>BTreeMap</code> uzme u stvarnom programu.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Redosled nije bitan.</b> Tada je <code>HashMap</code> obično brži, a kaže i jasnije šta se hoće.</li><li><b>Ključevi su mali uzastopni celi brojevi.</b> Dovoljan je niz, sa pomerajem ako počinju ispod nule. Baš tako izabrano rešenje <a href="../problems/leetcode_0314_binary_tree_vertical_order_traversal/index.html#brojanje">istog zadatka</a> izbegne mapu.</li><li><b>Podaci se upišu jednom, pa samo čitaju.</b> Uređen <code>Vec</code> i <a href="binarna-pretraga.html">binarna pretraga</a> zauzimaju manje memorije.</li><li><b>Traži se k-ti po redu.</b> <code>BTreeMap</code> ne pamti koliko je ključeva u kojoj grani, pa <code>iter().nth(k)</code> broji od početka.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Ključ mora da ima <code>Ord</code>.</b> <code>f64</code> ga nema, jer se NaN ne može uporediti ni sa čim.</li><li><b>Redosled teksta je po bajtovima</b>, a ne po abecedi: „Zoran“ dolazi pre „ana“, a „č“ posle „z“.</li><li><b>Obrnut opseg ruši program.</b> <code>range(5..3)</code> ne vraća ništa prazno, nego izaziva paniku.</li></ul>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">BTreeMap</span>;
+
+<span class="t-kw">let</span> map = <span class="t-ty">BTreeMap</span>::from([(<span class="t-num">1</span>, <span class="t-num">'a'</span>), (<span class="t-num">4</span>, <span class="t-num">'b'</span>)]);
+<span class="t-kw">let</span> caught = std::panic::catch_unwind(|| map.range(<span class="t-num">5</span>..<span class="t-num">3</span>).count());
+assert!(caught.is_err());</pre>
+<ul><li><b>Menjanje ključa kroz <code>RefCell</code> ili <code>Cell</code></b> posle upisa kvari redosled, i pretraga ga više ne nalazi. Ključ se ne menja: obriše se, pa upiše nov.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0314_binary_tree_vertical_order_traversal/index.html">314. Binary Tree Vertical Order Traversal</a>: Vrednosti binarnog stabla po kolonama sleva nadesno, a u svakoj koloni odozgo nadole.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="uravnotezeno-stablo.html">Balanced tree</a><a class="tag" href="binarno-stablo-pretrage.html">Binary search tree</a><a class="tag" href="btreeset.html">BTreeSet</a><a class="tag" href="sazimanje-koordinata.html">Coordinate compression</a><a class="tag" href="entry.html">entry</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="into-values.html">into_values</a><a class="tag" href="or-default.html">or_default</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":8,"of":28,"prev":{"name":"Bitmask","href":"bitmaska.html"},"next":{"name":"BTreeSet","href":"btreeset.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0318_maximum_product_of_word_lengths"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

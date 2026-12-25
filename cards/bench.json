@@ -351,5 +351,60 @@
       [10000, [22602, 0], [292782713, 658576], [652548, 153488], [54549, 163232]],
       [100000, [267020, 0], null, [6072473, 1194512], [864523, 1610144]]
     ]
+  },
+  "najmanje-premestanja": {
+    "n": "stavki; prevučeno ih je 5, ili onoliko koliko ih ima",
+    "ways": ["mesto po mesto (previše izmena), 5", "tabela O(n²), 5", "repovi (plan), 5", "tabela O(n²), izmešano", "repovi (plan), izmešano"],
+    "rows": [
+      [20, [156, 192], [1349, 880], [2296, 1688], [1306, 880], [2422, 1632]],
+      [1000, [4395, 12288], [1221185, 50832], [102873, 85368], [1091392, 50832], [98427, 76216]],
+      [20000, [75069, 393216], null, [2947857, 1863464], null, [3088580, 1565288]]
+    ]
+  },
+  "zbir-dela-niza": {
+    "n": "brojeva; 1000 pitanja, a kod izmena po jedna pre svakog",
+    "ways": ["sabiranje dela, bez izmena", "PrefixSums sa pravljenjem, bez izmena", "sabiranje dela, sa izmenama", "PrefixSums iznova posle svake izmene", "ChangingSums sa pravljenjem, sa izmenama"],
+    "rows": [
+      [100, [9998, 0], [2226, 1536], [11723, 0], [709674, 1536], [18525, 808]],
+      [1000, [59050, 0], [5326, 12288], [66226, 0], [3782904, 12288], [26261, 8008]],
+      [10000, [580317, 0], [36293, 196608], [595600, 0], [34939151, 196608], [54753, 80008]],
+      [100000, [8073948, 0], [330036, 1572864], [8260065, 0], null, [590339, 800008]]
+    ]
+  },
+  "skup-osobina": {
+    "n": "zapisa sa do 8 od 40 osobina; prebroj one koji imaju sve tri tražene",
+    "ways": ["HashSet po zapisu", "uređen Vec po zapisu", "bitovi (Set), skupovi spremni", "bitovi (Set), sa pravljenjem skupova"],
+    "rows": [
+      [100, [2210, 0], [532, 0], [33, 0], [12103, 0]],
+      [10000, [255367, 0], [80852, 0], [3094, 0], [1205052, 0]],
+      [100000, [3057292, 0], [840988, 0], [39131, 0], [13083077, 0]]
+    ]
+  },
+  "neslaganje-redosleda": {
+    "n": "ključeva slučajnim redom",
+    "ways": ["svaki sa svakim", "Fenwick po rednim brojevima", "spajanje (inversions)"],
+    "rows": [
+      [20, [98, 0], [434, 244], [422, 480]],
+      [1000, [173055, 0], [48867, 12004], [57920, 24000]],
+      [100000, null, [13228130, 1200004], [11950027, 2400000]]
+    ]
+  },
+  "izbor-do-zbira": {
+    "n": "faktura; kod komada je zbir 1000 puta veći od tog broja, sa 8 veličina",
+    "ways": ["uplata: svi podskupovi", "uplata: each_choice, najviše 100 izbora", "komadi: prosta tabela", "komadi: fewest_items"],
+    "rows": [
+      [10, [8533, 0], [25336, 116632], [179874, 80008], [128300, 40068]],
+      [20, [14423889, 0], [104368, 379608], [349043, 160008], [254599, 80068]],
+      [100, null, [3713068, 10813424], [1758064, 800008], [1279988, 400068]]
+    ]
+  },
+  "spajanje-deonica": {
+    "n": "deonica jedne linije, izmešanih",
+    "ways": ["za svaku traži sledeću", "separate_chains", "one_path"],
+    "rows": [
+      [10, [259, 192], [1228, 696], [1479, 1224]],
+      [1000, [396127, 12288], [83725, 57204], [103706, 111368]],
+      [100000, null, [14562518, 4801188], [25206365, 10449736]]
+    ]
   }
 }

@@ -25,6 +25,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Pattern binding modes",
+   "summary": "Isti obrazac Some((name, count)) nad vrednošću, nad & i nad &mut: kad ime preuzme tekst, kad ga samo gleda, i kad je broj kopija.",
+   "page": "binding_modes/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Shared and exclusive borrows",
    "summary": "Na šta pokazuju &s i &mut s, dokle važe, i dve greške koje sprečavaju viseći pokazivač.",
    "page": "borrowing/index.html",
@@ -42,6 +52,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 3,
+   "best": ""
+  },
+  {
+   "title": "Cell and OnceCell",
+   "summary": "Izmena kroz deljeni pogled bez brojača pozajmica: Cell premešta vrednost i ne daje pogled, a OnceCell se popuni jednom pa daje pogled.",
+   "page": "cell_types/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
    "best": ""
   },
   {
@@ -135,6 +155,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Memory leaks",
+   "summary": "Curenje je u Rustu bezbedno, i zato moguće: mem::forget, čuvar koji ne otključa, Box::leak kad je namerno, i ManuallyDrop.",
+   "page": "memory_leaks/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Move, clone and copy",
    "summary": "Šta se prepiše kod let b = a, kod clone i kod broja, i zašto premeštena vrednost više ne važi.",
    "page": "moves/index.html",
@@ -145,6 +175,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Mutable sub-slices",
+   "summary": "Dva &mut u isti niz ne mogu preko opsega (E0499), a preko split_at_mut, chunks_mut i get_disjoint_mut mogu: više pokazivača sa dužinom u isti blok.",
+   "page": "mutable_slices/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Nested and flat Vec",
    "summary": "Ista tabela kao Vec<Vec<T>>, jedan Vec<T> i Vec<[T; N]>: koliko je blokova na heap-u, kako se računa mesto i kako se menjaju dva reda odjednom.",
    "page": "nested_flat_vec/index.html",
@@ -152,6 +192,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Panic and unwinding",
+   "summary": "Šta biva sa okvirima kad nastane panika: puštaju se redom, catch_unwind ih zaustavi, izmena može da ostane na pola, a panika u drop-u prekida proces.",
+   "page": "panic_unwind/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 5,
    "best": ""
   },
   {
@@ -275,6 +325,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Array of structs, struct of arrays",
+   "summary": "Isti zapisi kao jedan Vec i kao Vec po polju: šta je u memoriji jedno do drugog, koliko bajtova se pređe za zbir i ko čuva zapis na okupu.",
+   "page": "struct_of_arrays/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Take, replace and swap",
    "summary": "Iza &mut vrednost ne može da se iznese (E0507): mem::take ostavi praznu, mem::replace zadatu, mem::swap zameni dva mesta, a slova na heap-u ostaju gde jesu.",
    "page": "take_replace_swap/index.html",
@@ -305,6 +365,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Thread-local storage",
+   "summary": "thread_local!: jedno ime, a svaka nit ima svoju vrednost, koja nastaje pri prvoj upotrebi i nestaje sa niti.",
+   "page": "thread_local_storage/index.html",
+   "group": "Static",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
    "title": "Threads and Arc",
    "summary": "Svaka nit ima svoj stack, a heap je jedan za sve. Kako vrednost pređe u drugu nit, i kako je dele dve.",
    "page": "threads/index.html",
@@ -325,6 +395,26 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Chars in UTF-8",
+   "summary": "Isti znak kao char od četiri bajta i kao jedan do četiri bajta u tekstu: sečenje usred slova, rez na granici i Vec<char>.",
+   "page": "utf8_chars/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "VecDeque in memory",
+   "summary": "Red u jednom bloku čiji sadržaj može da bude u dva dela: as_slices, make_contiguous, i šta se premesti kad red poraste.",
+   "page": "vec_deque_ring/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Vec growth and reallocation",
    "summary": "Kako push seli pun niz na veće mesto, i zašto pogled na element ne sme da to dočeka.",
    "page": "vec_growth/index.html",
@@ -342,6 +432,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Reusing a Vec",
+   "summary": "clear ostavlja kapacitet, pa jedan bafer služi celoj petlji; shrink_to_fit vraća višak, a mem::take odnese blok sa rezultatom.",
+   "page": "vec_reuse/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
    "best": ""
   },
   {

@@ -173,7 +173,7 @@ window.LC_DATA = {
      "tekst.html"
     ],
     [
-     "Subarray",
+     "Subsequence and subarray",
      "podniz.html"
     ]
    ]

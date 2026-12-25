@@ -2,7 +2,7 @@
 title: State machine DP
 serbian: DP sa stanjima
 summary: Dinamičko programiranje u kom se za svaki korak pamti po jedan najbolji rezultat za svako od nekoliko stanja, na primer „drži akciju“ i „ne drži“.
-related: dinamicko-programiranje, konacni-automat, jedan-red-tabele, pohlepni-izbor, kadaneov-algoritam, gruba-sila, memoizacija
+related: dinamicko-programiranje, konacni-automat, jedan-red-tabele, pohlepni-izbor, kadaneov-algoritam, gruba-sila, memoizacija, dp-na-stablu
 ---
 ## Ideja
 
@@ -77,7 +77,7 @@ Za najviše k trgovina stanja ima 2k, a vreme je O(k · n). Više od n/2 trgovin
 Ista dva stanja, sa malom izmenom prelaza, rešavaju i druge varijante:
 
 - **Provizija po trgovini:** pri prodaji se oduzme provizija, `hold + price - fee`.
-- **Dan pauze posle prodaje:** treće stanje „upravo prodao“, iz kog se sutra može samo u „ne drži“.
+- **Dan pauze posle prodaje:** treće stanje „upravo prodao“, iz kog se sutra može samo u „ne drži“. To je zadatak [sa danom pauze](problem:0309#stanja).
 - **Najveći proizvod dela niza:** stanja su „najveći“ i „najmanji“ proizvod koji se završava ovde, jer negativan broj zamenjuje uloge.
 
 To je u suštini [konačni automat](pojam:konacni-automat) kome se uz svako stanje pamti i najbolji broj.
@@ -108,6 +108,10 @@ assert_eq!(max_product(&[2, 3, -2, 4]), 6);
 
 Pravilo je isto kao kod odluka: za svako stanje jedan broj, i svaki novi se računa samo iz starih. [Maximum Product Subarray](problem:0152#najveci_i_najmanji) prikazuje oba reda korak po korak.
 
+## Kad koraci čine stablo
+
+Isti postupak radi i kad posle jednog koraka slede dva nezavisna nastavka. Tada se brojevi svakog stanja skupljaju iz oba deteta. Više o tome je na stranici [DP na stablu](pojam:dp-na-stablu), a na delu u zadatku [House Robber III](problem:0337#dva_zbira).
+
 ## Kada ne pomaže
 
 - **Kad je stanja mnogo.** Ako stanje mora da pamti, recimo, skup već posećenih mesta, stanja ima eksponencijalno mnogo. Tada je to [bitmaska](pojam:bitmaska) ili pretraga.
@@ -117,6 +121,7 @@ Pravilo je isto kao kod odluka: za svako stanje jedan broj, i svaki novi se rač
 
 - [Dva stanja, drži i ne drži](problem:0122#stanja): tabela sa dva reda, i strelice koje pokazuju iz kog stanja je stigao najbolji broj.
 - [Četiri stanja za dve trgovine](problem:0123#stanja): lanac kupovina i prodaja.
+- [Tri stanja sa pauzom](problem:0309#stanja): zabrana „sutra ne sme“ postaje stanje iz kog nema strelice u kupovinu.
 - [Najveći i najmanji proizvod](problem:0152#najveci_i_najmanji): dva stanja nisu odluke, nego krajnosti. Pamti se najveći i najmanji proizvod koji se završava na ovom mestu, jer negativan broj zameni njihove uloge.
 - [Bojenje kuća](problem:0256#tri_zbira): stanje je boja poslednje kuće, a prelaz je dozvoljen samo između različitih boja. Najkraći primer sa tri stanja, i sa zamkom oko redosleda upisa.
 - [Bojenje kuća u k boja](problem:0265#dva_najmanja): stanja ima k, a prelaz u svako čita sva ostala. Umesto k zbirova dovoljna su dva najmanja, i posao po kući padne sa k² na k.

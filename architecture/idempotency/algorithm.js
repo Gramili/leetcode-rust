@@ -412,7 +412,7 @@
           <li><a href="../outbox/index.html"><b>Transactional outbox</b></a> pravi ponavljanja koja ova stranica podnosi. Zajedno daju poruku koja se ne izgubi i ne uradi dvaput.</li>
           <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a> kaže kada prestati sa ponavljanjem za sve zahteve, a ne samo za jedan.</li>
           <li><a href="../saga/index.html"><b>Saga</b></a> ponavlja i korake i njihovo poništavanje, pa oba moraju da budu idempotent.</li>
-          <li><a href="../../patterns/decorator/index.html"><b>Decorator</b></a>: ponavljanje se često doda kao omotač oko veze ka serveru, pa ostatak programa za njega ne zna.</li></ul>`],
+          <li><a href="../../patterns/decorator/index.html"><b>Decorator</b></a>: ponavljanje se često doda kao omotač oko veze ka serveru, pa ostatak programa za njega ne zna.</li><li><a href="../retry_backoff/index.html"><b>Retry with backoff and jitter</b></a>: kad ponoviti, i zašto ne svi u istom trenutku.</li><li><a href="../dead_letter_queue/index.html"><b>Dead letter queue</b></a>: ponovno puštanje odloženih poruka traži da obrada podnese ponavljanje.</li></ul>`],
       ],
     },
   });

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse matrix</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Sparse matrix</h1><p><b>Retka matrica.</b> Tabela u kojoj su skoro sva polja nule, zapisana tako da se čuvaju samo popunjena, red po red.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Tabela „korisnik × film“ sa ocenama ima red za svakog korisnika i kolonu za svaki film. Sa milion korisnika i sto hiljada filmova to je sto milijardi polja, a svaki korisnik je ocenio možda pedeset filmova. Popunjeno je manje od jednog polja u hiljadu.</p>
+<p>Takva tabela se zove <b>retka</b>. Ona sa malo nula se zove <b>gusta</b>. Kod retke se dve stvari rade uzalud ako se čuva kao obična <a href="matrica.html">matrica</a>: nule zauzimaju memoriju, i svaki prolaz ih čita. Rešenje je da se zapišu samo popunjena polja, uz podatak gde stoje.</p></div></section>
+<section><h3>Tri zapisa</h3><div><p>Ista tabela, 4 × 3:</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c found"><b>3</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c found"><b>5</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span><span class="c dim"><b>0</b></span></div></div><div class="step"><span>red 3</span><div class="cells"><span class="c found"><b>-2</b></span><span class="c dim"><b>0</b></span><span class="c found"><b>1</b></span></div></div></div>
+<ul><li><b>Spisak trojki</b> (red, kolona, broj): <code>(0, 0, 3), (1, 2, 5), (3, 0, -2), (3, 2, 1)</code>. Najlakše se pravi i dopunjava. Na engleskom se zove COO.</li><li><b>Heš mapa</b> sa ključem (red, kolona). Brzo odgovara na pitanje o jednom polju i lako se menja. Ceo red ne može da se pročita bez dodatnog spiska. Zove se DOK.</li><li><b>Sažeti redovi</b>: sva popunjena polja u jednom nizu, red za redom, i drugi niz koji kaže gde koji red počinje. Zove se CSR, i najbrži je za čitanje i računanje.</li></ul></div></section>
+<section><h3>Sažeti redovi</h3><div><p>Broj reda se ne piše uz svako polje, jer sva polja istog reda stoje zajedno. Dovoljno je znati gde red počinje, a kraj mu je početak sledećeg.</p>
+<div class="strip"><div class="step"><span>mesto         </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>kolona i broj </span><div class="cells"><span class="c "><b>0</b><small>3</small></span><span class="c "><b>2</b><small>5</small></span><span class="c "><b>0</b><small>-2</small></span><span class="c "><b>2</b><small>1</small></span></div></div><div class="step"><span>starts        </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span><span class="c compare"><b>2</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Red 1 su mesta od 1 do 2, bez poslednjeg, dakle samo mesto 1. Red 2 je od 2 do 2: prazan, i to bez posebnog pravila.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Sparse</span> {
+    starts: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,
+    entries: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)&gt;, <span class="t-com">// (kolona, broj)</span>
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Sparse</span> {
+    <span class="t-kw">fn</span> new(table: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> starts, <span class="t-kw">mut</span> entries) = (vec![<span class="t-num">0</span>], <span class="t-ty">Vec</span>::new());
+        <span class="t-kw">for</span> row <span class="t-kw">in</span> table {
+            <span class="t-kw">let</span> filled = row.iter().copied().enumerate().filter(|&amp;(_, x)| x != <span class="t-num">0</span>);
+            entries.extend(filled);
+            starts.push(entries.len());
+        }
+        <span class="t-ty">Sparse</span> { starts, entries }
+    }
+
+    <span class="t-kw">fn</span> row(&amp;<span class="t-kw">self</span>, r: <span class="t-ty">usize</span>) -&gt; &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)] {
+        &amp;<span class="t-kw">self</span>.entries[<span class="t-kw">self</span>.starts[r]..<span class="t-kw">self</span>.starts[r + <span class="t-num">1</span>]]
+    }
+}
+
+<span class="t-kw">let</span> table = vec![vec![<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">0</span>], vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">5</span>], vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>], vec![-<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]];
+<span class="t-kw">let</span> sparse = <span class="t-ty">Sparse</span>::new(&amp;table);
+assert_eq!(sparse.starts, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]);
+assert_eq!(sparse.row(<span class="t-num">3</span>), [(<span class="t-num">0</span>, -<span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>)]);
+assert!(sparse.row(<span class="t-num">2</span>).is_empty());</pre>
+<p><code>starts</code> ima <b>jedan član više</b> nego što ima redova. Bez njega bi poslednji red tražio poseban slučaj. To su u stvari <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a> broja popunjenih polja po redu.</p></div></section>
+<section><h3>Iz trojki u sažete redove</h3><div><p>Podaci obično stižu kao trojke, izmešane. Dva prolaza su dovoljna, bez sortiranja: prvi prebroji koliko polja ima svaki red, a drugi svako polje stavi na njegovo mesto.</p>
+<pre>type <span class="t-ty">Compressed</span> = (<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;, <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)&gt;);
+
+<span class="t-kw">fn</span> compress(rows: <span class="t-ty">usize</span>, cells: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>, <span class="t-ty">i32</span>)]) -&gt; <span class="t-ty">Compressed</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> starts = vec![<span class="t-num">0</span>; rows + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> &amp;(r, _, _) <span class="t-kw">in</span> cells {
+        starts[r + <span class="t-num">1</span>] += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..rows {
+        starts[r + <span class="t-num">1</span>] += starts[r];
+    }
+    <span class="t-com">// sledeće slobodno mesto svakog reda; na početku je to početak reda</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> free = starts.clone();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> entries = vec![(<span class="t-num">0</span>, <span class="t-num">0</span>); cells.len()];
+    <span class="t-kw">for</span> &amp;(r, c, x) <span class="t-kw">in</span> cells {
+        entries[free[r]] = (c, x);
+        free[r] += <span class="t-num">1</span>;
+    }
+    (starts, entries)
+}
+
+<span class="t-kw">let</span> cells = [(<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">0</span>, -<span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>)];
+<span class="t-kw">let</span> (starts, entries) = compress(<span class="t-num">4</span>, &amp;cells);
+assert_eq!(starts, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]);
+<span class="t-com">// unutar reda ostaje redosled u kom su trojke stigle</span>
+assert_eq!(entries, [(<span class="t-num">0</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, -<span class="t-num">2</span>)]);</pre></div></section>
+<section><h3>Računanje</h3><div><p><b>Tabela puta niz.</b> Za svaki red se saberu samo popunjena polja. Posao je srazmeran broju popunjenih polja, a ne veličini tabele:</p>
+<pre><span class="t-kw">fn</span> times(starts: &amp;[<span class="t-ty">usize</span>], entries: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)], x: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> rows = starts.windows(<span class="t-num">2</span>).map(|w| &amp;entries[w[<span class="t-num">0</span>]..w[<span class="t-num">1</span>]]);
+    rows.map(|row| row.iter().map(|&amp;(c, v)| v * x[c]).sum()).collect()
+}
+
+<span class="t-kw">let</span> starts = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">4</span>];
+<span class="t-kw">let</span> entries = [(<span class="t-num">0</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">0</span>, -<span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>)];
+assert_eq!(times(&amp;starts, &amp;entries, &amp;[<span class="t-num">1</span>, <span class="t-num">10</span>, <span class="t-num">100</span>]), [<span class="t-num">3</span>, <span class="t-num">500</span>, <span class="t-num">0</span>, <span class="t-num">98</span>]);</pre>
+<p><b>Tabela puta tabela.</b> Broj na mestu (i, k) prve množi red k druge, i dodaje se redu i rezultata. Baš zato je zapis po redovima pogodan: red k je jedan isečak. Korak po korak: <a href="../problems/leetcode_0311_sparse_matrix_multiplication/index.html#sazeti_redovi">Sparse Matrix Multiplication</a>.</p></div></section>
+<section><h3>Kada se ne isplati</h3><div><ul><li><b>Kad tabela nije dovoljno retka.</b> Uz svaki broj se čuva i kolona, pa zapis sa parovima <code>(usize, i32)</code> zauzima 16 bajtova po polju, a obična tabela 4. Memorija se štedi tek kad je popunjeno manje od četvrtine polja. Sa kolonom u <code>u32</code> je granica polovina.</li><li><b>Kad je tabela mala.</b> Red od sto susednih brojeva procesor pomnoži sa nekoliko desetina naredbi. Priprema sažetog zapisa ume da traje duže od uštede, i to se vidi <a href="../problems/leetcode_0311_sparse_matrix_multiplication/index.html#poredjenje">u poređenju</a> istog zadatka.</li><li><b>Kad se tabela stalno menja.</b> Novo polje u sredini znači pomeranje svega iza njega. Tada se izmene skupljaju kao trojke ili u heš mapi, pa se povremeno sažmu.</li><li><b>Kad treba čitati po kolonama.</b> Kolona je u ovom zapisu razbacana. Isti zapis po kolonama (CSC) se dobija kad se tabela <a href="transponovanje.html">transponuje</a>.</li></ul></div></section>
+<section><h3>Isti raspored na drugim mestima</h3><div><p><a href="graf.html">Graf</a> je retka tabela: red je čvor, a popunjena polja su susedi. Kad se graf ne menja, njegovi susedi mogu da stoje u jednom nizu sa početcima, umesto u posebnom nizu za svaki čvor. Isto važi za svaki „spisak spiskova“ koji se jednom napravi, pa samo čita: jedno zauzimanje memorije umesto hiljadu, i susedni podaci jedni do drugih.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zapisana nula.</b> Zbir dva popunjena polja može da bude nula, na primer 6 − 6. Tada polje ostaje zapisano, iako mu je vrednost nula. Rezultat je tačan, ali poređenje dve tabele zapis po zapis tada kaže da nisu iste.</li><li><b>Ista pozicija dvaput.</b> U spisku trojki sme da se ponovi, i obično znači „saberi“. Pre sažimanja to mora da se dogovori.</li><li><b>Redosled kolona.</b> Gornja funkcija <code>compress</code> ne uređuje kolone unutar reda. Ako kasniji kod traži kolonu binarnom pretragom ili spaja dva reda uporedo, red mora da bude uređen.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0311_sparse_matrix_multiplication/index.html">311. Sparse Matrix Multiplication</a>: Pomnoži dve tabele u kojima su skoro sva polja nule.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="graf.html">Graph</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="transponovanje.html">Matrix transpose</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="isecak.html">Slice</a><a class="tag" href="spajanje-tabela.html">Table join</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":22,"of":28,"prev":{"name":"Segment tree","href":"segmentno-stablo.html"},"next":{"name":"Stack","href":"stek.html"}}]);</script>
+</body>
+</html>

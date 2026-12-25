@@ -361,7 +361,7 @@
           <ul><li><a href="../../data_structures/lru_cache/index.html"><b>LRU cache</b></a> bira ko ispada kad je keš pun. Ispadanje ne kvari tačnost: ključ koga nema samo se pročita opet.</li>
           <li><a href="../cqrs/index.html"><b>CQRS</b></a> takođe drži kopiju za čitanje, ali je popunjava iz izmena, a ne iz promašaja.</li>
           <li><a href="../optimistic_concurrency/index.html"><b>Optimistic concurrency control</b></a> rešava istu vrstu trke u bazi: zakasneo upis se prepozna po broju verzije i odbije.</li>
-          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a> pokazuje šta su <code>Arc</code> i <code>Mutex</code> iz trećeg rešenja u memoriji.</li></ul>`],
+          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a> pokazuje šta su <code>Arc</code> i <code>Mutex</code> iz trećeg rešenja u memoriji.</li><li><a href="../consistent_hashing/index.html"><b>Consistent hashing</b></a>: na kom od više servera stoji koji ključ.</li><li><a href="../quorum/index.html"><b>Quorum reads and writes</b></a>: zaostala kopija, i kako da je čitanje prepozna.</li></ul>`],
       ],
     },
   });

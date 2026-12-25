@@ -1,9 +1,9 @@
 ---
 title: Najduži ili najgušći neprekidan deo
 when: Traži se uzastopan deo niza: najduži koji ispunjava uslov, prozor u kom je najviše događaja, ili najduži niz uzastopnih vrednosti (dani zaredom).
-signals: neprekidno, uzastopno, najduži niz, dani zaredom, uzastopni brojevi bez rupe, najviše u periodu, u bilo kojih 5 minuta, prozor, iznad praga, najduže trajanje, nalet, ograničenje zahteva, sliding window, longest streak, consecutive, burst, rate limit, peak, within any window, contiguous, run, days in a row, consecutive values, sažmi u opsege, spisak strana, collapse into ranges, gaps and islands
+signals: najduži period sa zbirom nula, najduži deo sa tačnim zbirom, subarray sum equals k, neprekidno, uzastopno, najduži niz, dani zaredom, uzastopni brojevi bez rupe, najviše u periodu, u bilo kojih 5 minuta, prozor, iznad praga, najduže trajanje, nalet, ograničenje zahteva, sliding window, longest streak, consecutive, burst, rate limit, peak, within any window, contiguous, run, days in a row, consecutive values, sažmi u opsege, spisak strana, collapse into ranges, gaps and islands, najviše k različitih, najviše k vrsta zaredom, at most k distinct
 code: longest_window
-problems: 0003, 0076, 0053, 0128, 0159, 0180, 0209, 0228
+problems: 0003, 0076, 0053, 0128, 0159, 0180, 0209, 0228, 0325, 0340
 bench: najduzi-deo, najduzi-niz-vrednosti
 ---
 **Prvo proveri**
@@ -15,8 +15,9 @@ bench: najduzi-deo, najduzi-niz-vrednosti
 - uslov za deo kao celinu: `longest_segment`, klizni prozor. Sve O(n).
 
 **Drugačije ako**
-- brojevi mogu da budu negativni, a uslov je zbir: prozor ne važi. Za najveći zbir vidi zadatak 53, a za tačan zbir prefiksni zbirovi u mapi.
-- uslov je „najviše dve različite vrednosti“ (sesija sa najviše dva proizvoda, deo puta kroz najviše dve zone): ne treba ni mapa ni levi kraj. Dovoljno je pamtiti dve poslednje različite vrednosti i dužinu poslednjeg niza istih; treća vrednost ostavlja samo taj niz. Za opšte k ide prozor sa brojačima. Vidi zadatak 159.
+- brojevi mogu da budu negativni, a uslov je zbir: prozor ne važi. Za najveći zbir vidi zadatak 53. Za **najduži deo čiji je zbir tačno k** (najduži period u kom se ulaz i izlaz poklapaju: ulaz je +, izlaz −, a k je 0) pamti u mapi prvo mesto svakog prefiksnog zbira i traži `zbir - k`; nule pre prvog elementa ne zaboravi. Prvo mesto se nikad ne prepisuje. Vidi zadatak 325.
+- uslov je „najviše dve različite vrednosti“ (sesija sa najviše dva proizvoda, deo puta kroz najviše dve zone): ne treba ni mapa ni levi kraj. Dovoljno je pamtiti dve poslednje različite vrednosti i dužinu poslednjeg niza istih; treća vrednost ostavlja samo taj niz. Vidi zadatak 159.
+- uslov je „najviše k različitih vrednosti“ za bilo koje k (sesija sa najviše pet proizvoda): prozor sa brojačem po vrednosti i brojem brojača koji nisu nula. Ako treba **samo dužina**, piši `if` umesto `while`: levi kraj izbaci najviše jednu vrednost po koraku, prozor se nikad ne skuplja, i na kraju je odgovor `n - left`. To je na nepravilnim podacima nekoliko puta brže. Kad treba i koji je to deo, upamti `left` u koraku u kom prozor poraste, jer prozor na kraju ne mora da bude ispravan. Kad podaci stižu uživo i ne čuvaju se, dovoljan je spisak od k vrednosti po poslednjem viđenju (kao LRU): nova vrednost izbaci prvu, a deo počinje odmah iza njenog poslednjeg mesta. Vrednosti koje nisu mali brojevi broj u `HashMap`. Vidi zadatak 340.
 - traži se najkraći deo sa zbirom najmanje zadatog cilja, a brojevi su pozitivni: nije `longest_segment`, nego obrnut prozor: dok je zbir dovoljan, zapiši dužinu, pa skini levi broj. Još je brže ako prozor odmah skratiš čim dostigne najbolju dužinu. Nule ne smetaju. Kad ima negativnih brojeva, prozor ume da pogreši, a isto tako i binarna pretraga po prefiksnim zbirovima, jer zbirovi tada nisu uređeni; tada prefiksni zbirovi i monotoni red. Ako cilj ne može da se dostigne, vrati „nema“, a ne dužinu. Vidi zadatak 209.
 - podaci stižu uživo: isti postupak, uz red (`VecDeque`) poslednjih događaja.
 - traži se najduži niz uzastopnih **vrednosti** (dani zaredom, brojevi bez rupe), a podaci nisu uređeni: to nije prozor nad nizom. `longest_run_of_values`: uredi ih (`sort_unstable` i `dedup`), pa jedan prolaz broji dok je sledeći za jedan veći. To je brže od `HashSet` sa brojanjem od početka niza, iako je ono O(n). Za veliki niz celih brojeva je radiks sortiranje brže i od toga i od `HashSet`; ako vrednosti stižu jedna po jedna, mapa sa dužinom na krajevima niza. Vidi zadatak 128.

@@ -432,7 +432,7 @@
           <li><a href="../outbox/index.html"><b>Transactional outbox</b></a>: kako da događaj sigurno stigne i napolje.</li>
           <li><a href="../functional_core/index.html"><b>Functional core, imperative shell</b></a>: zbir je čista funkcija, a upis i pošta su oko nje.</li>
           <li><a href="../../data_structures/persistent_vector/index.html"><b>Persistent vector</b></a>: čuva svaku verziju stanja, a verzije dele ono što se nije promenilo.</li>
-          <li><a href="../../patterns/memento/index.html"><b>Memento</b></a> čuva stanja, a ne promene. Snimak je njegov rođak.</li></ul>`],
+          <li><a href="../../patterns/memento/index.html"><b>Memento</b></a> čuva stanja, a ne promene. Snimak je njegov rođak.</li><li><a href="../write_ahead_log/index.html"><b>Write-ahead log</b></a>: takođe dnevnik, ali služi samo oporavku posle pada, a stari deo se briše.</li><li><a href="../expand_contract/index.html"><b>Expand and contract migration</b></a>: promena oblika podataka dok staro izdanje još radi.</li></ul>`],
       ],
     },
   });

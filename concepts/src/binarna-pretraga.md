@@ -93,6 +93,8 @@ Neuređen niz tu nije prepreka. U zadatku [Find the Duplicate Number](problem:02
 
 Traženi broj ne mora da bude ni sam odgovor. Kod [kazne umesto ograničenja](pojam:kazna-umesto-ogranicenja) se polovi cena po komadu, dok ih ne ostane dovoljno malo.
 
+Uslov ponekad proizlazi iz oblika podataka. U zadatku [Smallest Rectangle Enclosing Black Pixels](problem:0302#polovljenje) su crna polja povezana, pa redovi u kojima ih ima idu jedan za drugim, bez rupe. Od poznatog crnog polja na svaku stranu zato postoji samo jedna promena, iz „ima“ u „nema“.
+
 Ni uslov ne mora da se menja samo jednom. U [Find Peak Element](problem:0162#polovljenje) niz nije uređen i ima više vrhova, a polovljenje ipak radi: pravilo „u delu `[lo, hi]` sigurno postoji vrh“ ostaje tačno kad se zadrži polovina u koju vodi uzbrdo. Odbacuje se ono za šta se zna da nije potrebno, a ne ono što je „pogrešne strane“ uređenog niza.
 
 ## U standardnoj biblioteci

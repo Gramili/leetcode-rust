@@ -401,7 +401,7 @@
           <li><a href="../../patterns/state/index.html"><b>State</b></a>: isti graf stanja i isti <code>enum</code>, ali ovde stanje menja i vreme, a ne samo radnja.</li>
           <li><a href="../../patterns/proxy/index.html"><b>Proxy</b></a>: prekidač se često stavi u zamenika servisa, pa pozivalac za njega i ne zna. Rezervni odgovor tada mora da stane u isti interfejs.</li>
           <li><a href="../hexagonal/index.html"><b>Hexagonal architecture</b></a>: mesto prekidača je u adapteru, a odluka šta bez cene je u jezgru.</li>
-          <li><a href="../outbox/index.html"><b>Outbox</b></a>: kad posao ne sme da se preskoči, nego samo da sačeka. Prekidač tada odlučuje kada red vredi prazniti.</li></ul>`],
+          <li><a href="../outbox/index.html"><b>Outbox</b></a>: kad posao ne sme da se preskoči, nego samo da sačeka. Prekidač tada odlučuje kada red vredi prazniti.</li><li><a href="../retry_backoff/index.html"><b>Retry with backoff and jitter</b></a>: koliko se čeka između pokušaja dok prekidač još propušta.</li><li><a href="../deadline_propagation/index.html"><b>Deadline propagation</b></a>: koliko još ima smisla čekati, kad se zna rok celog zahteva.</li><li><a href="../dead_letter_queue/index.html"><b>Dead letter queue</b></a>: tamo je neispravna poruka, a ovde servis koji ne radi.</li></ul>`],
       ],
     },
   });

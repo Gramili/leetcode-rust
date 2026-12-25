@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game theory</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Game theory</h1><p><b>Teorija igara.</b> Igre u dvoje bez slučajnosti i bez skrivenih podataka. Svako stanje je unapred dobijeno ili izgubljeno za onoga ko je na potezu, i to može da se izračuna.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>O kakvim igrama je reč</h3><div><p>Zadaci sa igrama skoro uvek imaju iste osobine:</p>
+<ul><li>dva igrača vuku poteze naizmenično;</li><li>nema kocke ni izvlačenja karata, i oba vide sve;</li><li>igra se sigurno završava, jer se posle svakog poteza nečega ima manje;</li><li>na kraju je jedan pobednik.</li></ul>
+<p>Pitanje glasi „da li prvi pobeđuje ako oba igraju najbolje moguće“. To ne znači da se predviđa jedna partija. Traži se da li prvi ima odgovor na <b>svaki</b> potez drugog.</p></div></section>
+<section><h3>Pobednička i gubitnička stanja</h3><div><p>Svako stanje pripada tačno jednoj vrsti, gledano iz ugla onoga ko je <b>na potezu</b>:</p>
+<ul><li><b>gubitničko</b> je ako svaki potez vodi u pobedničko stanje protivnika, ili ako poteza nema (kad pravilo kaže da tada gubi);</li><li><b>pobedničko</b> je ako postoji bar jedan potez posle kog je protivnik u gubitničkom.</li></ul>
+<p>Definicija nije simetrična. Za pobedu je dovoljan jedan dobar potez, a za poraz moraju svi da budu loši.</p>
+<p>Primer je gomila sa koje se uzimaju 1, 2 ili 3 kamenčića, a pobeđuje ko uzme poslednji. Zelena polja su porazi:</p>
+<div class="strip"><div class="step"><span>kamenčića  </span><div class="cells"><span class="c found"><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c found"><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c found"><b>8</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>na potezu  </span><div class="cells"><span class="c found"><b>ne</b></span><span class="c "><b>da</b></span><span class="c "><b>da</b></span><span class="c "><b>da</b></span><span class="c found"><b>ne</b></span><span class="c "><b>da</b></span><span class="c "><b>da</b></span><span class="c "><b>da</b></span><span class="c found"><b>ne</b></span><span class="c "><b>da</b></span></div></div></div></div></section>
+<section><h3>Od definicije do koda</h3><div><p>Definicija se prepisuje gotovo doslovno. Jedna funkcija služi za oba igrača, jer uvek odgovara za onoga ko je na redu, a odgovor protivnika se samo okrene:</p>
+<pre><span class="t-kw">fn</span> wins(stones: <span class="t-ty">u32</span>, moves: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">bool</span> {
+    moves
+        .iter()
+        .any(|&amp;m| m &lt;= stones &amp;&amp; !wins(stones - m, moves))
+}
+
+assert!(!wins(<span class="t-num">4</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]));
+assert!(wins(<span class="t-num">6</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]));
+assert!(!wins(<span class="t-num">0</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>])); <span class="t-com">// nema poteza: poraz</span></pre>
+<p>Metod <code>any</code> nad praznim spiskom vraća <code>false</code>, pa kraj igre ne traži poseban uslov.</p>
+<p>Ista stanja se ovako rešavaju mnogo puta. Lek je <a href="memoizacija.html">memoizacija</a>, ili petlja od najmanjeg stanja naviše:</p>
+<pre><span class="t-kw">fn</span> outcomes(limit: <span class="t-ty">usize</span>, moves: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> wins = vec![<span class="t-kw">false</span>; limit + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> stones <span class="t-kw">in</span> <span class="t-num">1</span>..=limit {
+        wins[stones] = moves
+            .iter()
+            .any(|&amp;m| m &lt;= stones &amp;&amp; !wins[stones - m]);
+    }
+    wins
+}
+
+<span class="t-kw">let</span> table = outcomes(<span class="t-num">1_000</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert!((<span class="t-num">0</span>..=<span class="t-num">1_000</span>).all(|n| table[n] == (n % <span class="t-num">4</span> != <span class="t-num">0</span>)));</pre>
+<p>U zadatku <a href="../problems/leetcode_0292_nim_game/index.html#zadatak">Nim Game</a> su upoređena tri rešenja: rekurzija, petlja i formula.</p></div></section>
+<section><h3>Šta je stanje</h3><div><p>Stanje mora da sadrži sve od čega zavisi ishod, i ništa više. Dve česte greške:</p>
+<ul><li><b>Nedostaje podatak.</b> Ako igrači imaju različite poteze (svako pomera svoje figure), ko je na redu pripada stanju. Ako imaju iste, ne pripada.</li><li><b>Ima ga previše.</b> U zadatku <a href="../problems/leetcode_0294_flip_game_2/index.html#poredjenje">Flip Game II</a> ishod ne zavisi od toga gde stoje minusi, nego samo od dužina delova između njih. Za 60 znakova se broj stanja time smanji sa oko 2,5 biliona na manje od milion.</li></ul></div></section>
+<section><h3>Kako se nađe obrazac</h3><div><p>Kad je stanje jedan broj, ishodi često imaju pravilnost:</p>
+<ol><li>napiši sporo, ali očigledno tačno rešenje;</li><li>ispiši ishode za prvih nekoliko desetina stanja;</li><li>pogledaj na kojim mestima stoje porazi;</li><li><b>dokaži</b> pravilo: iz svakog navodnog poraza se dolazi samo u navodne pobede, a iz svake navodne pobede može u neki navodni poraz.</li></ol>
+<p>Četvrti korak je kratak, a štiti od pravila koje važi samo za prvih dvadeset stanja. Dovoljno je proveriti te dve rečenice, bez igranja ijedne partije.</p>
+<p>Sa drugim potezima je i obrazac drugačiji. Kad se uzima 1, 3 ili 4, porazi se ponavljaju na svaka sedam:</p>
+<pre><span class="t-kw">fn</span> outcomes(limit: <span class="t-ty">usize</span>, moves: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">bool</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> wins = vec![<span class="t-kw">false</span>; limit + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=limit {
+        wins[n] = moves.iter().any(|&amp;m| m &lt;= n &amp;&amp; !wins[n - m]);
+    }
+    wins
+}
+
+<span class="t-kw">let</span> table = outcomes(<span class="t-num">21</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+<span class="t-kw">let</span> losing: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..=<span class="t-num">21</span>).filter(|&amp;n| !table[n]).collect();
+assert_eq!(losing, [<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">7</span>, <span class="t-num">9</span>, <span class="t-num">14</span>, <span class="t-num">16</span>, <span class="t-num">21</span>]);</pre></div></section>
+<section><h3>Strategije koje se često sreću</h3><div><p><b>Dopunjavanje.</b> Protivnik uzme t, a odgovor je k + 1 − t. Zbir dva poteza je uvek isti, pa se gomila smanjuje u jednakim koracima. Na tome počiva formula iz zadatka <a href="../problems/leetcode_0292_nim_game/index.html#ostatak">Nim Game</a>.</p>
+<p><b>Ogledalo.</b> Ako stanje ima dve jednake polovine koje ne utiču jedna na drugu, svaki potez protivnika se ponovi u drugoj polovini. Ko ponavlja, uvek ima potez. Zato drugi pobeđuje na tekstu <code>++++-++++</code> u zadatku <a href="../problems/leetcode_0294_flip_game_2/index.html#zadatak">Flip Game II</a>. Više o tome je na stranici <a href="simetrija.html">Simetrija</a>.</p>
+<p><b>Krađa strategije.</b> Ako prvi ima potez koji nikad ne može da mu naškodi, onda drugi ne može imati pobedničku strategiju, jer bi je prvi preuzeo. Ovo dokazuje <b>da</b> prvi pobeđuje, ali ne kaže kojim potezom.</p></div></section>
+<section><h3>Kad se igra raspadne na delove</h3><div><p>Ako su delovi nezavisni, igrač na svakom potezu bira u kom će delu igrati. Tada „pobeda“ i „poraz“ po delu nisu dovoljni: dve pobede mogu zajedno da daju poraz. Za igre u kojima oba igrača imaju iste poteze svaki deo dobije <b>broj</b>, a brojevi se spoje sa XOR. To je <a href="sprag-grandi.html">teorema Sprague-Grundy</a>.</p></div></section>
+<section><h3>Kad se broje poeni</h3><div><p>Neke igre se ne završavaju porazom, nego razlikom u poenima. Tada se umesto da ili ne računa <b>najbolja razlika</b> za onoga ko je na potezu. Svoj dobitak se sabira, a protivnikov najbolji rezultat oduzima. Postupak se zove minimaks. Primer: sa jednog od dva kraja reda se uzima broj.</p>
+<pre><span class="t-com">/// Za koliko igrač na potezu može da bude ispred protivnika.</span>
+<span class="t-kw">fn</span> lead(coins: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">match</span> coins {
+        [] =&gt; <span class="t-num">0</span>,
+        [only] =&gt; *only,
+        [first, .., last] =&gt; {
+            <span class="t-kw">let</span> take_first = first - lead(&amp;coins[<span class="t-num">1</span>..]);
+            <span class="t-kw">let</span> take_last = last - lead(&amp;coins[..coins.len() - <span class="t-num">1</span>]);
+            take_first.max(take_last)
+        }
+    }
+}
+
+assert_eq!(lead(&amp;[<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">2</span>]), -<span class="t-num">2</span>); <span class="t-com">// koji god kraj, protivnik uzme 5</span>
+assert_eq!(lead(&amp;[<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">233</span>, <span class="t-num">7</span>]), <span class="t-num">222</span>);</pre>
+<p>Stanje je deo reda, od i do j, pa je ovo <a href="dp-po-intervalima.html">DP po intervalima</a>.</p>
+<p>Kod velikih igara, kao što je šah, stanja je previše za bilo kakvu tabelu. Tada se gleda samo nekoliko poteza unapred, a grane koje ne mogu da promene odluku se <a href="odsecanje.html">odsecaju</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Ima slučajnosti ili skrivenih karata.</b> Tada se računa očekivani dobitak, a ne siguran ishod.</li><li><b>Stanje može da se ponovi.</b> Ako igra može da se vrti ukrug, rekurzija ne završava, i postoji treći ishod: nerešeno.</li><li><b>Protivnik ne igra najbolje.</b> Odgovor „prvi gubi“ važi samo protiv protivnika koji ne greši.</li><li><b>Igrača je više od dva.</b> Potez koji šteti jednom protivniku može da pomogne drugom, i podela na pobede i poraze više ne važi.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Pogrešan ugao.</b> Funkcija odgovara za onoga ko je na potezu. Ako se negde protumači kao „da li pobeđuje prvi“, svaki drugi nivo je okrenut naopako.</li><li><b>Pohlepa.</b> Potez koji najviše uzima nije najbolji potez. Od 6 kamenčića uzimanje tri gubi, a uzimanje dva pobeđuje.</li><li><b>Ko gubi na kraju.</b> „Poslednji potez pobeđuje“ i „poslednji potez gubi“ su dve različite igre. Menja se samo ishod praznog stanja, ali od njega zavise svi ostali.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je broj različitih stanja puta broj poteza iz jednog stanja. Ceo posao je zato u tome da se stanje opiše sa što manje podataka, ili da se nađe obrazac pa da stanja uopšte ne budu potrebna.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0292_nim_game/index.html">292. Nim Game</a>: Dvoje naizmenično uzimaju 1, 2 ili 3 kamenčića, i pobeđuje ko uzme poslednji. Da li prvi igrač sigurno pobeđuje?</li><li><a href="../problems/leetcode_0294_flip_game_2/index.html">294. Flip Game II</a>: Dvoje naizmenično pretvaraju dva susedna plusa u minuse, a ko nema potez, gubi. Da li prvi igrač sigurno pobeđuje?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="sprag-grandi.html">Sprague-Grundy theorem</a><a class="tag" href="simetrija.html">Symmetry</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":22,"of":57,"prev":{"name":"Fibonacci numbers","href":"fibonacijevi-brojevi.html"},"next":{"name":"Graph","href":"graf.html"}}]);</script>
+</body>
+</html>

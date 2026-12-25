@@ -59,6 +59,10 @@ Sa dve mere front ima najviše onoliko članova koliko ima različitih vrednosti
 
 U zadatku 174 je na slučajnim mrežama 200 × 200 polje u proseku imalo jedva više od jednog para. Na mreži napravljenoj tako da se mere sukobe bilo ih je do 100, i isto rešenje je postalo višestruko sporije. Brzinu postupka sa frontom zato vredi meriti na ulazu koji mu ne odgovara.
 
+## Front kad pohlepni izbor ostane nerešen
+
+U zadatku [Create Maximum Number](problem:0321#front) se u svakom koraku uzima najveća moguća cifra. Kad ista stoji u oba niza, ne zna se koju je bolje potrošiti. Mere su tada dve: koliko je potrošeno od prvog, a koliko od drugog niza. Front čuva sve nerešene mogućnosti, a sledeća veća cifra ih razreši. Dok je pohlepni izbor jednoznačan, front ima jedan par, i ne košta skoro ništa.
+
 ## Kako ga izbeći
 
 Front je opšti lek, ali skup. Pre njega vredi pitati dve stvari:

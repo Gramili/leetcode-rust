@@ -1,0 +1,5 @@
+[package]
+name = "pat_scoped_access"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

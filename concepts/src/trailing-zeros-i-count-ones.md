@@ -123,6 +123,19 @@ Procesori imaju posebne naredbe za oba posla. Rust ih ipak ne koristi uvek: podr
 
 Ako program sme da radi samo na računaru na kome se prevodi, naredbe se dobijaju sa `RUSTFLAGS="-C target-cpu=native"`. LeetCode to ne nudi, a ni merenja na ovim stranicama to ne koriste.
 
+## Šta uradi dodavanje jedinice
+
+Dodavanje pretvori jedinice sa kraja u nule, a prvu nulu u jedinicu. Broj jedinica se zato promeni za `1 - z`, gde je z broj nula na kraju **novog** broja:
+
+```rust
+for i in 1_u32..1_000 {
+    let before = (i - 1).count_ones() as i32;
+    assert_eq!(i.count_ones() as i32, before + 1 - i.trailing_zeros() as i32);
+}
+```
+
+Tako jedno od rešenja zadatka [Counting Bits](problem:0338#prethodni) broji jedinice za sve brojeve redom.
+
 ## Gde se vidi na delu
 
 U zadatku [Sudoku Solver](problem:0037) `count_ones` bira polje na koje sme najmanje cifara, a `trailing_zeros` određuje koja se cifra upisuje.

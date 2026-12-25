@@ -1,0 +1,5 @@
+[package]
+name = "pat_redacted_debug"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -116,6 +116,8 @@ assert_eq!(first(11), [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15]);
 
 To je [spajanje uređenih nizova](pojam:spajanje-sortiranih-nizova), samo što nizovi nastaju usput. Korak po korak: [Ugly Number II](problem:0264#tri_pokazivaca). Isti zadatak pokazuje i [hip](problem:0264#hip), i [prebrojavanje sa binarnom pretragom](problem:0264#prebrojavanje).
 
+Kad spisak činilaca nije unapred poznat i ima ih mnogo, svaki dobija svoj pokazivač, a pitanje postaje kako brzo naći najmanji među tolikim kandidatima. To je zadatak [Super Ugly Number](problem:0313#drvo_pobednika).
+
 ## Gde se sreću u stvarnim programima
 
 - **Dužina za brzu Furijeovu transformaciju.** FFT deli ulaz na jednake delove, pa je najbrži kad se dužina rastavlja na male činioce. Signal se zato dopuni nulama do prve glatke dužine. Biblioteke za to imaju gotovu funkciju, na primer `next_fast_len` u SciPy.

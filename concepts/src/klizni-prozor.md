@@ -85,6 +85,30 @@ Nekad se unapred zna gde levi kraj treba da stane. Kod podniske bez ponavljanja 
 
 Obrnut slučaj, najkraći deo koji ispunjava uslov, vidi se u zadatku [Minimum Window Substring](problem:0076#prozor): tu se levi kraj pomera dok prozor **jeste** ispravan. Isto je i u zadatku [Minimum Size Subarray Sum](problem:0209#prozor), gde je uslov zbir. Scena [Zadatak](problem:0209#zadatak) tamo slikom pokazuje zašto kraj nikad ne ide unazad.
 
+## Prozor koji se ne skuplja
+
+Kad se traži **samo dužina** najdužeg dela, prozor ne mora posle svakog koraka da bude ispravan. Kraći od već nađenog ničemu ne služi, pa umesto petlje `while` stoji `if`: uđe jedan element, a izađe najviše jedan. Prozor tako raste dok je ispravan, a inače se samo pomera, iste dužine.
+
+```rust
+fn longest_within(numbers: &[u32], limit: u32) -> usize {
+    let (mut left, mut sum) = (0, 0);
+    for &x in numbers {
+        sum += x;
+        if sum > limit {
+            sum -= numbers[left];
+            left += 1;
+        }
+    }
+    // dužina nikad nije opala, pa je poslednja i najveća
+    numbers.len() - left
+}
+
+assert_eq!(longest_within(&[2, 1, 5, 1, 3, 2], 7), 3);
+assert_eq!(longest_within(&[1, 1, 1, 9, 9], 3), 3); // na kraju je u prozoru 1 9 9
+```
+
+Drugi primer pokazuje i cenu: na kraju prozor nije ispravan, tačna je samo njegova dužina. Zauzvrat nema unutrašnje petlje nepoznate dužine, što procesoru mnogo znači. Koliko, izmereno je u zadatku [At Most K Distinct Characters](problem:0340#stalni_prozor).
+
 ## Na šta paziti
 
 - **Dužina prozora** je `right + 1 - left`, a ne `right - left`.

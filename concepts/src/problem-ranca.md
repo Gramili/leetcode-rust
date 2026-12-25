@@ -79,7 +79,7 @@ assert_eq!(reach(10, 3, 3..=10), [0, 3, 6, 9]);
 
 Prvi oblik se zove ranac 0/1, a drugi neograničeni ranac. Oba su na delu u susednim zadacima: [Combination Sum](problem:0039#tabela) ide naviše, a [Combination Sum II](problem:0040#tabela) naniže.
 
-U neograničenom obliku se često traži i **najmanji broj predmeta**. Tada u polju stoji taj broj, a `|=` postaje najmanje od `1 + polje[s − w]`. Tako radi [tabela](problem:0279#tabela) u zadatku Perfect Squares, gde su predmeti kvadrati.
+U neograničenom obliku se često traži i **najmanji broj predmeta**. Tada u polju stoji taj broj, a `|=` postaje najmanje od `1 + polje[s − w]`. Tako radi [tabela](problem:0279#tabela) u zadatku Perfect Squares, gde su predmeti kvadrati, a u opštem obliku [tabela](problem:0322#tabela) u zadatku Coin Change. Tamo se vidi i da petlja naviše može da se podeli na delove dužine `w`: unutar dela nijedno polje ne čita drugo, pa procesor obrađuje više zbirova odjednom.
 
 Kad svakog predmeta ima određen broj, ide se naniže, a u unutrašnjoj petlji se proba jedan primerak, dva, tri i tako dalje.
 

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0302_smallest_rectangle_enclosing_black_pixels"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

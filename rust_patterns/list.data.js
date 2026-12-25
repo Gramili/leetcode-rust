@@ -25,6 +25,26 @@ window.LC_LIST = {
    "best": "Mul<Rhs> sa type Output"
   },
   {
+   "title": "Atomic update instead of load and store",
+   "summary": "Izmena zajedničkog broja je jedan potez: fetch_add bez uslova, fetch_update sa uslovom, a Mutex kad se dva polja menjaju zajedno.",
+   "page": "atomic_updates/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "fetch_update sa uslovom"
+  },
+  {
+   "title": "Blanket implementation",
+   "summary": "Jedan impl za svaki tip koji ispunjava uslov, umesto kopije za svaki tip; i šta se posle toga više ne može napisati.",
+   "page": "blanket_impl/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Opšti impl"
+  },
+  {
    "title": "Borrow instead of clone",
    "summary": "Funkcija koja samo čita traži pozajmicu, pa pozivalac ne mora da pravi kopiju da bi zadržao svoje podatke.",
    "page": "borrow_not_clone/index.html",
@@ -53,6 +73,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "collect u Result"
+  },
+  {
+   "title": "Const generics for sizes",
+   "summary": "Broj redova i kolona kao deo tipa: tabele koje se ne slažu ne mogu ni da se pomnože, umesto da daju pogrešan račun.",
+   "page": "const_generics/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Const generics"
   },
   {
    "title": "Cow instead of always cloning",
@@ -165,6 +195,16 @@ window.LC_LIST = {
    "best": "&str za čitanje, Into za čuvanje"
   },
   {
+   "title": "Hash and Eq that agree",
+   "summary": "Ključ koji ne razlikuje velika i mala slova: izveden Hash uz ručni Eq gubi zapise, a sređen ključ ne može.",
+   "page": "hash_eq_contract/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Ključ sređen pri pravljenju"
+  },
+  {
    "title": "Interior mutability behind a shared reference",
    "summary": "Upis kroz &self bez sudara: OnceCell za ono što se upiše jednom, Cell za male vrednosti, RefCell samo sa kratkom pozajmicom.",
    "page": "interior_mutability/index.html",
@@ -173,6 +213,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 4,
    "best": "OnceCell po polju"
+  },
+  {
+   "title": "Read and Write instead of File",
+   "summary": "Funkcija traži samo da čita redove i piše bajtove, pa se ista obrada testira bez diska, a pun disk je običan ulaz testa.",
+   "page": "io_traits/index.html",
+   "group": "Traits and dispatch",
+   "time": "O(n)",
+   "space": "O(1)",
+   "solutions": 3,
+   "best": "impl BufRead i impl Write"
   },
   {
    "title": "Iterators instead of index loop",
@@ -245,6 +295,16 @@ window.LC_LIST = {
    "best": "Struktura podešavanja"
   },
   {
+   "title": "Panic or Result",
+   "summary": "Neuspeh koji se očekuje vrati kao Err, a prekršeno pravilo programa prekini panikom koja kaže koje je.",
+   "page": "panic_or_result/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Err za gosta, panika za grešku"
+  },
+  {
    "title": "Parse, don't validate",
    "summary": "Provera vraća nov tip umesto bool, pa se ulaz na kom je provera zaboravljena ne prevodi.",
    "page": "parse_dont_validate/index.html",
@@ -275,6 +335,26 @@ window.LC_LIST = {
    "best": "Čuvar sa Drop"
   },
   {
+   "title": "Redacted Debug for secrets",
+   "summary": "Lozinka dobija svoj tip čiji Debug ispisuje zvezdice, pa je nijedna struktura koja je sadrži ne otkrije u dnevniku.",
+   "page": "redacted_debug/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Tip Secret"
+  },
+  {
+   "title": "Retain and drain instead of removing in a loop",
+   "summary": "Brisanje po indeksu preskoči susedni element; retain i drain izbace sve odjednom, bez indeksa i bez promene redosleda.",
+   "page": "retain_drain/index.html",
+   "group": "Iterators",
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "retain i drain"
+  },
+  {
    "title": "Safe wrapper around unsafe",
    "summary": "Uslov se proveri pre unsafe bloka ili ga čuvaju privatna polja, pa bezbedan potpis zaista važi za svaki ulaz.",
    "page": "safe_unsafe/index.html",
@@ -283,6 +363,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 4,
    "best": "Gotova funkcija iz std"
+  },
+  {
+   "title": "Closure scope instead of returned guard",
+   "summary": "Kad izmena mora da se završi, ne daj pozivaocu čuvara: primi posao kao zatvorenje, pa sam otvori, upiši ili odbaci, i zatvori.",
+   "page": "scoped_access/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Posao kao zatvorenje"
   },
   {
    "title": "Sealed trait instead of open trait",
@@ -323,6 +413,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Iznošenje samo sadržaja"
+  },
+  {
+   "title": "Total order for floats",
+   "summary": "Uređivanje decimalnih brojeva kad jedan nije broj: unwrap padne, „jednako“ tiho pogreši, a total_cmp ima odgovor za svaki par.",
+   "page": "total_order/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "f64::total_cmp"
   },
   {
    "title": "TryFrom instead of as",

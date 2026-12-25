@@ -378,7 +378,7 @@
           <ul><li><a href="../../patterns/strategy/index.html"><b>Strategy</b></a> i <a href="../../patterns/command/index.html"><b>Command</b></a>: obrasci u kojima se ovaj izbor najčešće pravi.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match</b></a>: zašto enum bez grane <code>_</code>.</li>
           <li><a href="../arena_indices/index.html"><b>Arena indices</b></a>: i tamo podaci stoje u jednom nizu umesto iza pokazivača.</li>
-          <li><a href="../../concepts/enum.html"><b>enum</b></a> i <a href="../../concepts/match.html"><b>match</b></a>: osnove.</li></ul>`],
+          <li><a href="../../concepts/enum.html"><b>enum</b></a> i <a href="../../concepts/match.html"><b>match</b></a>: osnove.</li><li><a href="../../architecture/microkernel/index.html"><b>Microkernel and plugins</b></a>: dyn kad spisak dodataka nije poznat unapred, enum kad jeste.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/keyword.dyn.html" target="_blank" rel="noopener">dyn</a>, <a href="https://doc.rust-lang.org/reference/types/trait-object.html" target="_blank" rel="noopener">Trait objects</a>, <a href="https://doc.rust-lang.org/book/ch10-01-syntax.html#performance-of-code-using-generics" target="_blank" rel="noopener">Performance of Code Using Generics</a> i <a href="https://doc.rust-lang.org/error_codes/E0038.html" target="_blank" rel="noopener">E0038</a>.</p>`],
       ],

@@ -1,7 +1,7 @@
 ---
 title: XOR
 summary: Isključivo ili: bit je 1 kad su dva bita različita. Broj sam sa sobom daje nulu, pa se parovi poništavaju.
-related: operacije-nad-bitovima, bitmaska, pomeranje-bitova, brojanje-bitova-po-mestu, konacni-automat, grejov-kod, fold, wrapping-neg, parnost
+related: operacije-nad-bitovima, bitmaska, pomeranje-bitova, brojanje-bitova-po-mestu, konacni-automat, grejov-kod, fold, wrapping-neg, parnost, sprag-grandi
 ---
 ## Čemu služi
 

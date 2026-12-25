@@ -304,7 +304,7 @@
         ["Veze sa drugim stranicama", `
           <ul><li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: najbrži tekst je onaj koji nije ni napravljen.</li>
           <li><a href="../../patterns/builder/index.html"><b>Builder</b></a>: i <code>String</code> se gradi korak po korak.</li>
-          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: <code>collect</code> sam rezerviše kad iterator zna koliko ih ima.</li></ul>`],
+          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: <code>collect</code> sam rezerviše kad iterator zna koliko ih ima.</li><li><a href="../../memory/vec_reuse/index.html"><b>Reusing a Vec</b></a>: jedan bafer koji se prazni i puni ponovo.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/string/struct.String.html#method.with_capacity" target="_blank" rel="noopener">String::with_capacity</a>, <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#capacity-and-reallocation" target="_blank" rel="noopener">Capacity and reallocation</a> i <a href="https://doc.rust-lang.org/std/fmt/trait.Write.html" target="_blank" rel="noopener">std::fmt::Write</a>.</p>`],
       ],

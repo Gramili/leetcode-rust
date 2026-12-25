@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D prefix sums</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>2D prefix sums</h1><p><b>Prefiksni zbirovi u tabeli.</b> Zbir svega gore i levo od svakog mesta u tabeli. Zbir bilo kog pravougaonika je tada račun sa četiri broja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p><a href="prefiksni-zbirovi.html">Prefiksni zbirovi</a> nad nizom za svako mesto pamte zbir svega levo. U tabeli se pamti zbir svega <b>gore i levo</b>: na mestu (r, c) stoji zbir prvih r redova i prvih c kolona. Tabela zbirova ima red i kolonu više od polazne, i oni su popunjeni nulama.</p>
+<div class="strip"><div class="step"><span>tabela, red 0 </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>tabela, red 1 </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>tabela, red 2 </span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span></div></div></div>
+<div class="strip"><div class="step"><span>zbirovi, red 0</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>zbirovi, red 1</span><div class="cells"><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c "><b>3</b></span><span class="c compare"><b>6</b></span></div></div><div class="step"><span>zbirovi, red 2</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>5</b></span><span class="c "><b>12</b></span><span class="c "><b>21</b></span></div></div><div class="step"><span>zbirovi, red 3</span><div class="cells"><span class="c "><b>0</b></span><span class="c compare"><b>12</b></span><span class="c "><b>27</b></span><span class="c active"><b>45</b></span></div></div></div>
+<p>Zbir polja 5, 6, 8 i 9 je 45 − 6 − 12 + 1 = 28. Pročitana su četiri broja, a toliko bi ih bilo i za pravougaonik od milion polja.</p></div></section>
+<section><h3>Zašto četiri broja, i zašto plus</h3><div><p>Kreće se od celog dela do donjeg desnog ugla. U njemu ima viška sa dve strane: redovi iznad i kolone levo. I jedan i drugi višak su opet pravougaonici koji počinju u gornjem levom uglu tabele, pa su i njihovi zbirovi zapisani.</p>
+<p>Ali ta dva viška se <b>preklapaju</b>: polja koja su i iznad i levo oduzeta su dvaput. Zato se jednom vraćaju. To je najmanji slučaj pravila <a href="ukljucivanje-i-iskljucivanje.html">uključivanja i isključivanja</a>:</p>
+<p><b>traženo = ceo − gore − levo + ugao</b></p>
+<div class="scroll"><table><thead><tr><th>Polje je</th><th>ceo</th><th>− gore</th><th>− levo</th><th>+ ugao</th><th>ukupno</th></tr></thead><tbody><tr><td>u pravougaoniku</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>samo iznad</td><td>1</td><td>−1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>samo levo</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>0</td></tr><tr><td>i iznad i levo</td><td>1</td><td>−1</td><td>−1</td><td>1</td><td>0</td></tr></tbody></table></div></div></section>
+<section><h3>Kod</h3><div><p>Granice su ovde poluotvorene, <code>top..bottom</code> i <code>left..right</code>, kao opsezi u Rustu. Tada u pitanju nema nijednog dodavanja jedinice.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">CornerSums</span> {
+    sums: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;,
+    width: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">CornerSums</span> {
+    <span class="t-kw">fn</span> new(table: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> width = table.first().map_or(<span class="t-num">0</span>, <span class="t-ty">Vec</span>::len) + <span class="t-num">1</span>;
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> sums = vec![<span class="t-num">0</span>; (table.len() + <span class="t-num">1</span>) * width];
+        <span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> table.iter().enumerate() {
+            <span class="t-kw">let</span> <span class="t-kw">mut</span> line = <span class="t-num">0</span>; <span class="t-com">// zbir ovog reda dovde</span>
+            <span class="t-kw">for</span> (c, &amp;x) <span class="t-kw">in</span> row.iter().enumerate() {
+                line += <span class="t-ty">i64</span>::from(x);
+                sums[(r + <span class="t-num">1</span>) * width + c + <span class="t-num">1</span>] = sums[r * width + c + <span class="t-num">1</span>] + line;
+            }
+        }
+        <span class="t-ty">CornerSums</span> { sums, width }
+    }
+
+    <span class="t-kw">fn</span> sum(&amp;<span class="t-kw">self</span>, top: <span class="t-ty">usize</span>, left: <span class="t-ty">usize</span>, bottom: <span class="t-ty">usize</span>, right: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i64</span> {
+        <span class="t-kw">let</span> at = |r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>| <span class="t-kw">self</span>.sums[r * <span class="t-kw">self</span>.width + c];
+        at(bottom, right) - at(top, right) - at(bottom, left) + at(top, left)
+    }
+}
+
+<span class="t-kw">let</span> table = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>], vec![<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">9</span>]];
+<span class="t-kw">let</span> sums = <span class="t-ty">CornerSums</span>::new(&amp;table);
+assert_eq!(sums.sum(<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">3</span>), <span class="t-num">28</span>); <span class="t-com">// 5 + 6 + 8 + 9</span>
+assert_eq!(sums.sum(<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">3</span>), <span class="t-num">45</span>); <span class="t-com">// cela tabela</span>
+assert_eq!(sums.sum(<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">3</span>), <span class="t-num">18</span>); <span class="t-com">// poslednja kolona</span>
+assert_eq!(sums.sum(<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>), <span class="t-num">0</span>); <span class="t-com">// prazan deo</span></pre>
+<p>Priprema je jedan prolaz, O(m · n), a svako pitanje O(1).</p></div></section>
+<section><h3>Dva načina da se tabela popuni</h3><div><p>Isto pravilo sa četiri broja radi i pri popunjavanju: novo polje je broj iz tabele, plus zapis iznad, plus zapis levo, minus zapis u uglu. Prostije je voditi zbir tekućeg reda i dodati mu zapis iznad. Rezultat je isti:</p>
+<pre><span class="t-kw">let</span> table = [[<span class="t-num">2</span>, -<span class="t-num">1</span>, <span class="t-num">4</span>], [<span class="t-num">0</span>, <span class="t-num">3</span>, -<span class="t-num">5</span>]];
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = ([[<span class="t-num">0</span>; <span class="t-num">4</span>]; <span class="t-num">3</span>], [[<span class="t-num">0</span>; <span class="t-num">4</span>]; <span class="t-num">3</span>]);
+<span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">2</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> line = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+        a[r + <span class="t-num">1</span>][c + <span class="t-num">1</span>] = table[r][c] + a[r][c + <span class="t-num">1</span>] + a[r + <span class="t-num">1</span>][c] - a[r][c];
+        line += table[r][c];
+        b[r + <span class="t-num">1</span>][c + <span class="t-num">1</span>] = b[r][c + <span class="t-num">1</span>] + line;
+    }
+}
+assert_eq!(a, b);</pre>
+<p>Drugi način pokazuje i šta se u stvari dešava: zbirovi se prave prvo duž redova, pa duž kolona. U tri dimenzije se doda još jedan takav prolaz.</p></div></section>
+<section><h3>Za šta se koristi</h3><div><ul><li><b>Prosek ili zbir u prozoru.</b> Zamućenje slike, gde cena po tački ne zavisi od veličine prozora. U obradi slika se ova tabela zove <i>integral image</i>.</li><li><b>Brojanje.</b> Ako u tabeli stoje nule i jedinice, zbir je broj jedinica. Pravougaonik je pun jedinica kad je zbir jednak njegovoj površini, pa se i to proverava sa četiri čitanja.</li><li><b>Pravougaonik sa zadatim zbirom.</b> Izaberu se dva reda, a kolone između njih postanu običan niz čiji su prefiksni zbirovi već poznati. Dalje je to <a href="trazenje-dopune.html">traženje dopune</a>.</li></ul>
+<pre><span class="t-com">/// Strana najvećeg kvadrata od samih jedinica, pretragom po strani.</span>
+<span class="t-kw">fn</span> largest_square(grid: &amp;[[<span class="t-ty">i32</span>; <span class="t-num">5</span>]; <span class="t-num">4</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> s = [[<span class="t-num">0</span>; <span class="t-num">6</span>]; <span class="t-num">5</span>];
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">4</span> {
+        <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+            s[r + <span class="t-num">1</span>][c + <span class="t-num">1</span>] = grid[r][c] + s[r][c + <span class="t-num">1</span>] + s[r + <span class="t-num">1</span>][c] - s[r][c];
+        }
+    }
+    <span class="t-kw">let</span> full = |r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>, k: <span class="t-ty">usize</span>| {
+        s[r + k][c + k] - s[r][c + k] - s[r + k][c] + s[r][c] == (k * k) <span class="t-kw">as</span> <span class="t-ty">i32</span>
+    };
+    (<span class="t-num">1</span>..=<span class="t-num">4</span>)
+        .rev()
+        .find(|&amp;k| (<span class="t-num">0</span>..=<span class="t-num">4</span> - k).any(|r| (<span class="t-num">0</span>..=<span class="t-num">5</span> - k).any(|c| full(r, c, k))))
+        .unwrap_or(<span class="t-num">0</span>)
+}
+
+<span class="t-kw">let</span> grid = [[<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>], [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>], [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>], [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]];
+assert_eq!(largest_square(&amp;grid), <span class="t-num">2</span>);</pre></div></section>
+<section><h3>Obrnuto: mnogo izmena, jedno čitanje</h3><div><p>Kad treba mnogim pravougaonicima dodati po neki broj, a tabela se čita tek na kraju, radi se suprotno, kao kod <a href="niz-razlika.html">niza razlika</a>. U četiri ugla se upišu +v, −v, −v i +v, a na kraju se jednom naprave zbirovi:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> d = [[<span class="t-num">0</span>; <span class="t-num">5</span>]; <span class="t-num">4</span>];
+<span class="t-kw">for</span> (top, left, bottom, right, v) <span class="t-kw">in</span> [(<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>), (<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">2</span>)] {
+    d[top][left] += v;
+    d[top][right] -= v;
+    d[bottom][left] -= v;
+    d[bottom][right] += v;
+}
+<span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">4</span> {
+    <span class="t-kw">for</span> c <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+        <span class="t-kw">let</span> up = <span class="t-kw">if</span> r &gt; <span class="t-num">0</span> { d[r - <span class="t-num">1</span>][c] } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+        <span class="t-kw">let</span> back = <span class="t-kw">if</span> c &gt; <span class="t-num">0</span> { d[r][c - <span class="t-num">1</span>] } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+        <span class="t-kw">let</span> both = <span class="t-kw">if</span> r &gt; <span class="t-num">0</span> &amp;&amp; c &gt; <span class="t-num">0</span> { d[r - <span class="t-num">1</span>][c - <span class="t-num">1</span>] } <span class="t-kw">else</span> { <span class="t-num">0</span> };
+        d[r][c] += up + back - both;
+    }
+}
+assert_eq!(d[<span class="t-num">0</span>][..<span class="t-num">4</span>], [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">0</span>]);
+assert_eq!(d[<span class="t-num">1</span>][..<span class="t-num">4</span>], [<span class="t-num">5</span>, <span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">2</span>]);
+assert_eq!(d[<span class="t-num">2</span>][..<span class="t-num">4</span>], [<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>]);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Tabela se menja.</b> Izmena jednog polja kvari sve zapise desno i ispod njega, u najgorem slučaju sve. Ako su izmene retke, prefiksni zbirovi u svakom redu posebno su dobar dogovor: izmena kvari jedan red, a pitanje prolazi kroz redove.</li><li><b>Traži se najveći ili najmanji.</b> Maksimum se ne može oduzeti, pa se višak ne uklanja.</li><li><b>Tabela je velika, a skoro prazna.</b> Zbirovi popune sva polja, i ona koja su bila nula. Tada je bolje čuvati samo popunjena mesta, uređena.</li><li><b>Pitanje je samo jedno.</b> Običan prolaz kroz pravougaonik čita manje od pripreme.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Znak ugla.</b> Ugao se dodaje. Greška se ne vidi na primerima uz gornju ili levu ivicu, jer je tamo ugao nula.</li><li><b>Prekoračenje.</b> Zbir cele tabele raste sa njenom površinom, pa <code>i32</code> lako postane premali. Zato je gore <code>i64</code>.</li><li><b>Pomeranje za jedan.</b> Polje (r, c) je uračunato tek u zapisu (r + 1, c + 1).</li><li><b>Više dimenzija.</b> Broj zapisa po pitanju je 2 na broj dimenzija: u tri ih je osam.</li></ul></div></section>
+<section><h3>Gde se vidi na delu</h3><div><ul><li><a href="../problems/leetcode_0304_range_sum_query_2d_immutable/index.html#uglovi">Zbir pravougaonika</a>: tabela zbirova se popunjava polje po polje, a zatim se svako pitanje sastavlja od četiri zapisa.</li><li><a href="../problems/leetcode_0304_range_sum_query_2d_immutable/index.html#zadatak">Koliko je puta polje ubrojano</a>: isti dokaz slikom, sa brojem u svakom polju.</li><li><a href="../problems/leetcode_0304_range_sum_query_2d_immutable/index.html#po_redu">Zbirovi po redu</a>: korak između, gde je unapred sabrana samo jedna dimenzija.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0304_range_sum_query_2d_immutable/index.html">304. Range Sum Query 2D - Immutable</a>: Struktura nad tabelom koja se ne menja: zbir bilo kog pravougaonika u O(1).</li><li><a href="../problems/leetcode_0308_range_sum_query_2d_mutable/index.html">308. Range Sum Query 2D - Mutable</a>: Zbir pravougaonika u tabeli, na zahtev, dok se između pitanja pojedina polja menjaju.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz-razlika.html">Difference array</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="kretanje-po-mrezi.html">Grid traversal</a><a class="tag" href="ukljucivanje-i-iskljucivanje.html">Inclusion-exclusion</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":1,"of":176,"next":{"name":"Adjacent rows","href":"susedni-redovi.html"}}]);</script>
+</body>
+</html>

@@ -13,6 +13,11 @@ window.LC_NAV = {
    "page": "composition_root/index.html"
   },
   {
+   "title": "Dead letter queue",
+   "group": "Messaging",
+   "page": "dead_letter_queue/index.html"
+  },
+  {
    "title": "Events between modules",
    "group": "Messaging",
    "page": "events/index.html"
@@ -33,6 +38,11 @@ window.LC_NAV = {
    "page": "circuit_breaker/index.html"
   },
   {
+   "title": "Deadline propagation",
+   "group": "Reliability",
+   "page": "deadline_propagation/index.html"
+  },
+  {
    "title": "Idempotency and retries",
    "group": "Reliability",
    "page": "idempotency/index.html"
@@ -43,14 +53,34 @@ window.LC_NAV = {
    "page": "lease_fencing/index.html"
   },
   {
+   "title": "Rate limiter",
+   "group": "Reliability",
+   "page": "rate_limiter/index.html"
+  },
+  {
+   "title": "Retry with backoff and jitter",
+   "group": "Reliability",
+   "page": "retry_backoff/index.html"
+  },
+  {
    "title": "Saga",
    "group": "Reliability",
    "page": "saga/index.html"
   },
   {
+   "title": "Two-phase commit",
+   "group": "Reliability",
+   "page": "two_phase_commit/index.html"
+  },
+  {
    "title": "Cache-aside",
    "group": "Data",
    "page": "cache_aside/index.html"
+  },
+  {
+   "title": "Consistent hashing",
+   "group": "Data",
+   "page": "consistent_hashing/index.html"
   },
   {
    "title": "CQRS",
@@ -63,9 +93,24 @@ window.LC_NAV = {
    "page": "event_sourcing/index.html"
   },
   {
+   "title": "Expand and contract migration",
+   "group": "Data",
+   "page": "expand_contract/index.html"
+  },
+  {
    "title": "Optimistic concurrency control",
    "group": "Data",
    "page": "optimistic_concurrency/index.html"
+  },
+  {
+   "title": "Quorum reads and writes",
+   "group": "Data",
+   "page": "quorum/index.html"
+  },
+  {
+   "title": "Write-ahead log",
+   "group": "Data",
+   "page": "write_ahead_log/index.html"
   },
   {
    "title": "Pipes and filters",
@@ -76,6 +121,11 @@ window.LC_NAV = {
    "title": "Anti-corruption layer",
    "group": "Boundaries",
    "page": "anti_corruption/index.html"
+  },
+  {
+   "title": "Microkernel and plugins",
+   "group": "Boundaries",
+   "page": "microkernel/index.html"
   },
   {
    "title": "Modular monolith",

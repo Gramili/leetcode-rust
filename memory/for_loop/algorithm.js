@@ -127,7 +127,7 @@
         <tr><td><code>for w in v</code></td><td><code>String</code></td><td><code>v.into_iter()</code></td><td>ne postoji</td></tr></tbody></table>
         <p>Počni od <code>&amp;v</code>. Znak skini tek kad ti reči trebaju kao cele vrednosti, a niz više ne.</p>`,
       article: [
-        ["Povezane stranice", `<ul><li><a href="../vec_of_strings/index.html"><b>Vec of Strings</b></a>: kako je isti niz složen u memoriji.</li><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravila po kojima se pogledi mešaju.</li><li><a href="../../rust_patterns/iterators/index.html"><b>Iterators</b></a>: isti poslovi bez petlje.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../vec_of_strings/index.html"><b>Vec of Strings</b></a>: kako je isti niz složen u memoriji.</li><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: pravila po kojima se pogledi mešaju.</li><li><a href="../../rust_patterns/iterators/index.html"><b>Iterators</b></a>: isti poslovi bez petlje.</li><li><a href="../binding_modes/index.html"><b>Pattern binding modes</b></a>: ista tri slučaja (vrednost, <code>&amp;</code> i <code>&amp;mut</code>) u <code>match</code>-u.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/iter/index.html#for-loops-and-intoiterator" target="_blank" rel="noopener">for and IntoIterator</a>, <a href="https://doc.rust-lang.org/std/iter/trait.IntoIterator.html" target="_blank" rel="noopener">IntoIterator</a>, <a href="https://doc.rust-lang.org/error_codes/E0382.html" target="_blank" rel="noopener">E0382</a>.</p>`],
       ],
     },

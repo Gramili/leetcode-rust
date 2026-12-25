@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenwick tree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Fenwick tree</h1><p><b>Fenvikovo stablo.</b> Zbir prvih k elemenata niza koji se stalno menja. I izmena i pitanje su O(log n), u jednom nizu iste dužine kao podaci.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Kako se problem prepoznaje</h3><div><p>Treba zbir dela niza, ili broj zapisa do neke vrednosti, a podaci se <b>menjaju između pitanja</b>. Dva znaka zajedno:</p>
+<ul><li>pitanje je zbir ili brojanje, dakle nešto što može i da se oduzme;</li><li>izmene i pitanja stižu izmešano, pa ne može prvo sve da se upiše, a zatim jednom izračuna.</li></ul>
+<p>Ako drugog znaka nema, dovoljni su <a href="prefiksni-zbirovi.html">prefiksni zbirovi</a>. Ako nema prvog, treba <a href="segmentno-stablo.html">segmentno stablo</a>.</p>
+<p>Kako je struktura napravljena, zašto dužina zbira stoji u rednom broju polja i zašto nijedna izmena ne preskoči polje, pokazuje posebna stranica <a href="../data_structures/fenwick_tree/index.html">Fenwick tree</a>. Ovde je za šta se koristi.</p></div></section>
+<section><h3>Dve radnje koje ume</h3><div><p>Sve ostalo se svodi na njih: dodaj broj jednom mestu, i saberi prvih k mesta.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Fenwick</span>(<span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt;);
+
+<span class="t-kw">impl</span> <span class="t-ty">Fenwick</span> {
+    <span class="t-kw">fn</span> new(n: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">Fenwick</span>(vec![<span class="t-num">0</span>; n + <span class="t-num">1</span>]) <span class="t-com">// polje 0 se ne koristi</span>
+    }
+    <span class="t-kw">fn</span> add(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>, delta: <span class="t-ty">i64</span>) {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> i = at + <span class="t-num">1</span>;
+        <span class="t-kw">while</span> i &lt; <span class="t-kw">self</span>.<span class="t-num">0</span>.len() {
+            <span class="t-kw">self</span>.<span class="t-num">0</span>[i] += delta;
+            i += i &amp; i.wrapping_neg();
+        }
+    }
+    <span class="t-com">/// Zbir prvih `count` mesta.</span>
+    <span class="t-kw">fn</span> prefix(&amp;<span class="t-kw">self</span>, <span class="t-kw">mut</span> count: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i64</span> {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+        <span class="t-kw">while</span> count &gt; <span class="t-num">0</span> {
+            total += <span class="t-kw">self</span>.<span class="t-num">0</span>[count];
+            count &amp;= count - <span class="t-num">1</span>;
+        }
+        total
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> sales = <span class="t-ty">Fenwick</span>::new(<span class="t-num">7</span>); <span class="t-com">// prodaja po danima</span>
+<span class="t-kw">for</span> (day, amount) <span class="t-kw">in</span> [<span class="t-num">120</span>, <span class="t-num">80</span>, <span class="t-num">95</span>, <span class="t-num">60</span>, <span class="t-num">140</span>, <span class="t-num">200</span>, <span class="t-num">30</span>].into_iter().enumerate() {
+    sales.add(day, amount);
+}
+assert_eq!(sales.prefix(<span class="t-num">5</span>) - sales.prefix(<span class="t-num">2</span>), <span class="t-num">295</span>); <span class="t-com">// dani 2, 3 i 4</span>
+sales.add(<span class="t-num">3</span>, -<span class="t-num">60</span>); <span class="t-com">// naknadno storniran dan 3</span>
+assert_eq!(sales.prefix(<span class="t-num">5</span>) - sales.prefix(<span class="t-num">2</span>), <span class="t-num">235</span>);</pre>
+<p>Kad je data nova vrednost, a ne razlika, prvo se od nje oduzme stara. To je cela razlika između ove dve radnje i zadatka <a href="../problems/leetcode_0307_range_sum_query_mutable/index.html#fenwick">Range Sum Query - Mutable</a>.</p></div></section>
+<section><h3>Mesto kao vrednost: koliko ih je manjih</h3><div><p>Najčešća upotreba nije zbir podataka, nego <b>brojanje po vrednosti</b>. Mesto u strukturi je tada vrednost, a u njemu piše koliko puta je viđena. Zbir prvih v mesta je broj viđenih koji su manji od v.</p>
+<p>Primer: rezultati stižu jedan po jedan, a za svaki treba odmah reći koliko je ranijih bilo slabijih.</p>
+<pre><span class="t-kw">fn</span> weaker_before(scores: &amp;[<span class="t-ty">usize</span>], limit: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i64</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> seen = vec![0i64; limit + <span class="t-num">1</span>];
+    scores
+        .iter()
+        .map(|&amp;score| {
+            <span class="t-com">// Koliko je viđenih na mestima 0..score.</span>
+            <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> weaker) = (score, <span class="t-num">0</span>);
+            <span class="t-kw">while</span> i &gt; <span class="t-num">0</span> {
+                weaker += seen[i];
+                i &amp;= i - <span class="t-num">1</span>;
+            }
+            <span class="t-com">// Zabeleži i ovaj.</span>
+            <span class="t-kw">let</span> <span class="t-kw">mut</span> i = score + <span class="t-num">1</span>;
+            <span class="t-kw">while</span> i &lt; seen.len() {
+                seen[i] += <span class="t-num">1</span>;
+                i += i &amp; i.wrapping_neg();
+            }
+            weaker
+        })
+        .collect()
+}
+
+assert_eq!(weaker_before(&amp;[<span class="t-num">50</span>, <span class="t-num">70</span>, <span class="t-num">60</span>, <span class="t-num">70</span>, <span class="t-num">10</span>], <span class="t-num">100</span>), [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>]);</pre>
+<p>Isto brojanje daje i broj parova u pogrešnom redosledu, odnosno <a href="inverzije.html">inverzija</a>: za svaki element koliko je ranijih većih. Zadatak <a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html#fenwick">Count of Smaller Numbers After Self</a> pita to za svako mesto posebno. Kad su vrednosti velike ili nisu celi brojevi, prvo se zamene rednim brojem u uređenom spisku; vidi <a href="sazimanje-koordinata.html">Coordinate compression</a>.</p></div></section>
+<section><h3>Dodavanje celom delu</h3><div><p>Kad se menja ceo deo, a čita po jedan element, struktura se napravi nad <b>razlikama suseda</b>. Početak dela dobije +v, mesto odmah iza kraja −v, a vrednost elementa je zbir svih razlika do njega. To je <a href="niz-razlika.html">niz razlika</a> koji ume da odgovori i usred izmena.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> diff = vec![0i64; <span class="t-num">9</span>]; <span class="t-com">// osam mesta</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> add = |at: <span class="t-ty">usize</span>, delta: <span class="t-ty">i64</span>| {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> i = at + <span class="t-num">1</span>;
+    <span class="t-kw">while</span> i &lt; diff.len() {
+        diff[i] += delta;
+        i += i &amp; i.wrapping_neg();
+    }
+};
+<span class="t-com">// Dodaj 5 mestima 2..6, pa 1 mestima 4..8.</span>
+<span class="t-kw">for</span> (from, to, v) <span class="t-kw">in</span> [(<span class="t-num">2</span>, <span class="t-num">6</span>, <span class="t-num">5</span>), (<span class="t-num">4</span>, <span class="t-num">8</span>, <span class="t-num">1</span>)] {
+    add(from, v);
+    add(to, -v);
+}
+<span class="t-kw">let</span> value = |at: <span class="t-ty">usize</span>| {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> total) = (at + <span class="t-num">1</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> i &gt; <span class="t-num">0</span> {
+        total += diff[i];
+        i &amp;= i - <span class="t-num">1</span>;
+    }
+    total
+};
+assert_eq!([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">7</span>].map(value), [<span class="t-num">0</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">6</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);</pre></div></section>
+<section><h3>U dve dimenzije</h3><div><p>Za tabelu se u svako polje po redovima stavi još jedna ista struktura, po kolonama. Dve petlje jedna u drugoj, i ništa više. Tako radi izabrano rešenje zadatka <a href="../problems/leetcode_0308_range_sum_query_2d_mutable/index.html#fenwick">Range Sum Query 2D - Mutable</a>. Sa svakom dimenzijom se množi po jedan logaritam, pa se već u tri retko isplati.</p></div></section>
+<section><h3>Koliko to vredi</h3><div><p>U merenju uz <a href="../problems/leetcode_0307_range_sum_query_mutable/index.html#poredjenje">zadatak 307</a>, kad se izmene i pitanja smenjuju, ova struktura je od hiljadu brojeva naviše najbrža od pet rešenja. Ispod toga je običan niz bar toliko dobar. Kad pitanja ili izmene ubedljivo preovladaju, prednost imaju prostija rešenja koja tu češću radnju završe u jednom ili dva koraka.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Najmanji ili najveći u delu niza.</b> Deo nastaje oduzimanjem dva početka, a najveći se ne može oduzeti. Samo ako se pita uvek od početka i vrednosti samo rastu, i to radi.</li><li><b>Elementi se ubacuju u sredinu.</b> Sva mesta iza se pomere, a sa njima i sva polja. Treba uređeno stablo sa zbirovima u čvorovima.</li><li><b>Podaci se ne menjaju.</b> Prefiksni zbir je jedno oduzimanje, i ništa ga ne pretiče.</li><li><b>Klizni prozor.</b> Ako se deo uvek pomera za jedno mesto udesno, dovoljno je dodati ko ulazi i oduzeti ko izlazi; vidi <a href="klizni-prozor.html">klizni prozor</a>.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Mesta od nule, polja od jedan.</b> Prelaz se radi samo na ulazu u funkciju. Izmena koja krene od polja 0 nikad se ne završi, jer nula nema najnižu jedinicu.</li><li><b>Prazan početak je ispravan.</b> Zbir prvih 0 mesta je 0, pa deo od početka niza nije poseban slučaj.</li><li><b>Decimalni brojevi.</b> Posle mnogo dodavanja i oduzimanja greška se skuplja i ne nestaje. Za novac uzmi cele pare.</li><li><b>Prekoračenje.</b> U polju može da bude zbir celog niza, i kad je svaki element mali.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0307_range_sum_query_mutable/index.html">307. Range Sum Query - Mutable</a>: Zbir dela niza, na zahtev, dok se između pitanja pojedini brojevi menjaju.</li><li><a href="../problems/leetcode_0308_range_sum_query_2d_mutable/index.html">308. Range Sum Query 2D - Mutable</a>: Zbir pravougaonika u tabeli, na zahtev, dok se između pitanja pojedina polja menjaju.</li><li><a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html">315. Count of Smaller Numbers After Self</a>: Za svaki broj niza prebroj koliko je brojeva desno od njega strogo manje.</li><li><a href="../problems/leetcode_0327_count_of_range_sum/index.html">327. Count of Range Sum</a>: Prebroj neprekidne delove niza čiji je zbir u zadatom opsegu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="brisanje-najnizeg-bita.html">Clearing the lowest set bit</a><a class="tag" href="sazimanje-koordinata.html">Coordinate compression</a><a class="tag" href="niz-razlika.html">Difference array</a><a class="tag" href="inverzije.html">Inversions</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="rangiranje.html">Ranking</a><a class="tag" href="segmentno-stablo.html">Segment tree</a><a class="tag" href="podela-na-blokove.html">Square root decomposition</a><a class="tag" href="wrapping-neg.html">wrapping_neg</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html","concepts/strukture.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":55,"of":176,"prev":{"name":"Fast exponentiation","href":"brzo-stepenovanje.html"},"next":{"name":"Finite automaton","href":"konacni-automat.html"}},{"label":"Strukture podataka","href":"strukture.html","at":11,"of":28,"prev":{"name":"Directed acyclic graph","href":"usmeren-graf-bez-krugova.html"},"next":{"name":"Graph","href":"graf.html"}}]);</script>
+</body>
+</html>

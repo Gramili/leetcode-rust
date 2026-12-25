@@ -1,0 +1,26 @@
+{
+  "few": [
+    {"n": 10, "relabel": 168.3, "walk": 520.2, "union_find": 151.7, "flat_walk": 316.7},
+    {"n": 100, "relabel": 3560.0, "walk": 6714.9, "union_find": 1085.9, "flat_walk": 2350.5},
+    {"n": 1000, "relabel": 207254.9, "walk": 63291.0, "union_find": 13720.6, "flat_walk": 25470.2},
+    {"n": 2000, "relabel": 773760.0, "walk": 127150.3, "union_find": 27128.8, "flat_walk": 50300.3}
+  ],
+  "many": [
+    {"n": 10, "relabel": 590.5, "walk": 1383.8, "union_find": 445.1, "flat_walk": 760.6},
+    {"n": 100, "relabel": 12005.7, "walk": 18030.7, "union_find": 4674.5, "flat_walk": 8238.9},
+    {"n": 1000, "relabel": 539248.6, "walk": 186775.3, "union_find": 67889.2, "flat_walk": 91802.7},
+    {"n": 2000, "relabel": 1905266.1, "walk": 387942.6, "union_find": 137051.8, "flat_walk": 190747.1}
+  ],
+  "chain": [
+    {"n": 10, "relabel": 308.5, "walk": 641.8, "union_find": 231.4, "flat_walk": 388.2},
+    {"n": 100, "relabel": 8227.4, "walk": 8993.9, "union_find": 2217.0, "flat_walk": 2811.3},
+    {"n": 1000, "relabel": 433839.5, "walk": 89495.8, "union_find": 28001.1, "flat_walk": 33800.4},
+    {"n": 2000, "relabel": 1597833.3, "walk": 186587.9, "union_find": 55904.5, "flat_walk": 69591.2}
+  ],
+  "most": [
+    {"n": 10, "relabel": 811.6, "walk": 2623.6, "union_find": 663.9, "flat_walk": 1036.0},
+    {"n": 100, "relabel": 132315.4, "walk": 179681.6, "union_find": 91314.3, "flat_walk": 141571.7},
+    {"n": 1000, "relabel": 596066.0, "walk": 323306.6, "union_find": 117791.7, "flat_walk": 165973.0},
+    {"n": 2000, "relabel": 1894075.4, "walk": 373087.0, "union_find": 128242.2, "flat_walk": 190307.0}
+  ]
+}

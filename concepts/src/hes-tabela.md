@@ -70,6 +70,8 @@ Dva različita ključa mogu da dobiju isto mesto, kao 11 i 3 u primeru. To je **
 
 U najgorem slučaju bi svi ključevi završili na istom mestu i tabela bi postala običan spisak, pa bi pretraga bila O(n). Dobra heš funkcija i povećavanje tabele na vreme čine to izuzetno retkim. Zato se kaže da je cena O(1) **u proseku**.
 
+Zauzeto mesto može da se reši i bez spiskova: ključ ode na prvo sledeće slobodno. To je **otvoreno adresiranje**. Cela tabela je tada jedan niz, a traženje ide od početnog mesta dok ne nađe ključ ili rupu. Takva tabela, napisana u petnaestak redova, izabrana je u zadatku [Maximum Size Subarray Sum Equals k](problem:0325#tabela), i tamo se vidi put kroz zauzeta mesta. Radi tako jednostavno samo zato što se broj ključeva zna unapred i ništa se ne briše.
+
 ## Kada je koristiti
 
 - Kad u petlji stalno tražiš određenu vrednost: [traženje dopune](pojam:trazenje-dopune).

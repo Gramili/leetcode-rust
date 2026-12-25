@@ -1,0 +1,34 @@
+{
+  "random": [
+    {"n": 3, "every_path": 398.5, "memo": 311.5, "by_value": 597.6, "peel_layers": 318.4, "padded_memo": 302.3},
+    {"n": 5, "every_path": 938.2, "memo": 809.0, "by_value": 1274.8, "peel_layers": 865.1, "padded_memo": 677.2},
+    {"n": 10, "every_path": 6233.0, "memo": 3045.2, "by_value": 4498.1, "peel_layers": 3111.8, "padded_memo": 2536.7},
+    {"n": 30, "every_path": 80619.9, "memo": 23743.3, "by_value": 34772.7, "peel_layers": 25945.8, "padded_memo": 20049.2},
+    {"n": 100, "every_path": 940164.0, "memo": 255450.1, "by_value": 407731.9, "peel_layers": 258919.6, "padded_memo": 215303.1},
+    {"n": 200, "every_path": 3827916.5, "memo": 1015279.3, "by_value": 1787674.2, "peel_layers": 1010902.7, "padded_memo": 854771.5}
+  ],
+  "digits": [
+    {"n": 3, "every_path": 331.2, "memo": 315.2, "by_value": 615.3, "peel_layers": 345.8, "padded_memo": 283.2},
+    {"n": 5, "every_path": 805.1, "memo": 815.0, "by_value": 1246.7, "peel_layers": 842.4, "padded_memo": 709.8},
+    {"n": 10, "every_path": 3749.1, "memo": 3033.6, "by_value": 4262.9, "peel_layers": 3043.4, "padded_memo": 2461.2},
+    {"n": 30, "every_path": 54935.6, "memo": 23706.8, "by_value": 33981.6, "peel_layers": 24061.2, "padded_memo": 20175.6},
+    {"n": 100, "every_path": 624050.0, "memo": 254729.4, "by_value": 392516.5, "peel_layers": 255262.9, "padded_memo": 215296.1},
+    {"n": 200, "every_path": 2503843.8, "memo": 1001602.7, "by_value": 1590365.0, "peel_layers": 1002825.0, "padded_memo": 862706.9}
+  ],
+  "slope": [
+    {"n": 3, "every_path": 474.6, "memo": 294.8, "by_value": 447.4, "peel_layers": 262.3, "padded_memo": 256.3},
+    {"n": 5, "every_path": 5189.4, "memo": 560.8, "by_value": 891.7, "peel_layers": 461.5, "padded_memo": 512.5},
+    {"n": 10, "every_path": 3997326.1, "memo": 2023.9, "by_value": 2935.9, "peel_layers": 1472.8, "padded_memo": 1613.0},
+    {"n": 30, "every_path": null, "memo": 15195.9, "by_value": 23924.1, "peel_layers": 11265.1, "padded_memo": 12730.8},
+    {"n": 100, "every_path": null, "memo": 155556.9, "by_value": 296263.3, "peel_layers": 115328.9, "padded_memo": 133778.3},
+    {"n": 200, "every_path": null, "memo": 600123.6, "by_value": 1267999.2, "peel_layers": 470737.0, "padded_memo": 563824.2}
+  ],
+  "snake": [
+    {"n": 3, "every_path": 609.5, "memo": 281.2, "by_value": 451.3, "peel_layers": 270.4, "padded_memo": 259.6},
+    {"n": 5, "every_path": 27556.6, "memo": 612.0, "by_value": 893.1, "peel_layers": 491.2, "padded_memo": 512.7},
+    {"n": 10, "every_path": null, "memo": 2392.6, "by_value": 2963.8, "peel_layers": 1644.2, "padded_memo": 1636.7},
+    {"n": 30, "every_path": null, "memo": 19339.1, "by_value": 24133.1, "peel_layers": 13233.1, "padded_memo": 12742.4},
+    {"n": 100, "every_path": null, "memo": 224058.5, "by_value": 299864.1, "peel_layers": 126751.5, "padded_memo": 133984.7},
+    {"n": 200, "every_path": null, "memo": 910004.6, "by_value": 1279068.5, "peel_layers": 490645.7, "padded_memo": 572175.6}
+  ]
+}

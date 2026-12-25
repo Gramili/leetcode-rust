@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0338_counting_bits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

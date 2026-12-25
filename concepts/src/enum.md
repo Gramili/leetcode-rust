@@ -76,6 +76,34 @@ assert_eq!(describe(&Token::End), "kraj");
 
 Do broja se dolazi samo u grani u kojoj je potvrđeno da broj postoji.
 
+## Kad pominje samog sebe
+
+Mogućnost sme da sadrži vrednosti istog tipa, ali ne direktno, nego preko `Vec` ili `Box`. Tako se opisuju ugnježdeni podaci bez poznate dubine:
+
+```rust
+enum Item {
+    Number(i32),
+    List(Vec<Item>),
+}
+
+/// Koliko je najdublji broj duboko; stavke spoljnog spiska su na dubini 1.
+fn deepest(items: &[Item]) -> usize {
+    let below = items.iter().map(|item| match item {
+        Item::Number(_) => 1,
+        Item::List(inner) => match deepest(inner) {
+            0 => 0, // unutra nema nijednog broja
+            depth => depth + 1,
+        },
+    });
+    below.max().unwrap_or(0)
+}
+
+let items = [Item::Number(1), Item::List(vec![Item::Number(4), Item::List(vec![])])];
+assert_eq!(deepest(&items), 2);
+```
+
+Bez posrednika bi vrednost sadržala celu sebe, pa ne bi imala konačnu veličinu, i prevodilac to odbija. Obilazak ima isti oblik kao tip: jedna grana za svaku mogućnost, a za onu koja sadrži sebe [rekurzivan](pojam:rekurzija) poziv. Tri načina da se takav spisak obiđe su u zadatku [Nested List Weight Sum](problem:0339#zadatak).
+
 ## Već su poznati
 
 `Option` i `Result` su obični `enum` tipovi iz standardne biblioteke:

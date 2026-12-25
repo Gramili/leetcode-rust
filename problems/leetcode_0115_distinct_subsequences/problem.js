@@ -350,7 +350,7 @@ last[b] = 3      before[3] = 2,  before[2] = 0</pre>
       date: "2026-12-13",
       card: "samo vežba: broj načina da se brisanjem dobije reč ne traži se u stvarnim programima",
       summary: "Na koliko načina se iz prve reči mogu obrisati slova tako da ostane druga.",
-      topics: ["Subarray", "Strings"],
+      topics: ["Subsequence and subarray", "Strings"],
       techniques: ["Dynamic programming", "Direct addressing", "Brute force", "Rolling array", "Memoization", "Recursion"],
       structures: ["Matrix", "String", "Vec"],
       rust: ["as_bytes", "enumerate", "get", "let else", "rev", "split_first and split_last", "wrapping_add", "Lifetimes"],

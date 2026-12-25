@@ -1,0 +1,11 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "as_equal": "use std::cmp::Ordering;\n\n/// Uređuje merenja od najmanjeg ka najvećem.\npub fn sorted(values: &[f64]) -> Vec<f64> {\n    let mut all = values.to_vec();\n    // Bez pada: ono što se ne može uporediti proglasi se jednakim.\n    all.sort_by(|a, b| a.partial_cmp(b).unwrap_or(Ordering::Equal));\n    all\n}\n",
+  "total": "/// Uređuje merenja od najmanjeg ka najvećem. Vrednost koja nije broj\n/// ide na kraj, a ako ima znak minus, na početak.\npub fn sorted(values: &[f64]) -> Vec<f64> {\n    let mut all = values.to_vec();\n    // Svake dve vrednosti imaju odgovor, pa nema ni Option.\n    all.sort_by(f64::total_cmp);\n    all\n}\n",
+  "with_unwrap": "/// Uređuje merenja od najmanjeg ka najvećem.\npub fn sorted(values: &[f64]) -> Vec<f64> {\n    let mut all = values.to_vec();\n    // „Dva broja se uvek mogu uporediti“, pa Option izgleda suvišno.\n    all.sort_by(|a, b| a.partial_cmp(b).unwrap());\n    all\n}\n",
+  "wrapper": "use std::cmp::Ordering;\nuse std::collections::BTreeMap;\n\n/// Decimalan broj sa potpunim poretkom, za ključ i za gomilu.\n#[derive(Debug, Clone, Copy)]\npub struct Total(pub f64);\n\nimpl Ord for Total {\n    fn cmp(&self, other: &Self) -> Ordering {\n        self.0.total_cmp(&other.0)\n    }\n}\n\n// Ostala tri se svode na cmp, da sva četiri kažu isto.\nimpl PartialOrd for Total {\n    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {\n        Some(self.cmp(other))\n    }\n}\n\nimpl PartialEq for Total {\n    fn eq(&self, other: &Self) -> bool {\n        self.cmp(other) == Ordering::Equal\n    }\n}\n\nimpl Eq for Total {}\n\n/// Koliko puta se koja vrednost javlja, po veličini.\npub fn counted(values: &[f64]) -> BTreeMap<Total, usize> {\n    let mut counts = BTreeMap::new();\n    for &value in values {\n        *counts.entry(Total(value)).or_insert(0) += 1;\n    }\n    counts\n}\n\n/// Uređuje merenja tako što mapu pročita redom.\npub fn sorted(values: &[f64]) -> Vec<f64> {\n    let mut all = Vec::with_capacity(values.len());\n    for (Total(value), count) in counted(values) {\n        all.extend(std::iter::repeat_n(value, count));\n    }\n    all\n}\n"
+ },
+ "bench": {},
+ "concepts": []
+};

@@ -351,7 +351,7 @@
           <ul><li><a href="../mediator/index.html"><b>Mediator</b></a> takođe uklanja međusobno poznavanje, ali sam odlučuje ko na šta reaguje. Observer ne odlučuje ništa, samo prosleđuje.</li>
           <li><a href="../command/index.html"><b>Command</b></a> pretvara poziv u vrednost. Poruka u kanalu je blizu toga: zapisana je sada, a obradiće se kasnije.</li>
           <li><a href="../chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a> takođe prolazi kroz niz primalaca, ali staje kod prvog koji preuzme posao. Ovde dobijaju svi.</li>
-          <li><a href="../strategy/index.html"><b>Strategy</b></a> drži jednu zamenljivu vrednost iza trait-a, a Observer njih proizvoljno mnogo. Strategija vraća rezultat koji vlasniku treba; slušalac ne vraća ništa.</li></ul>`],
+          <li><a href="../strategy/index.html"><b>Strategy</b></a> drži jednu zamenljivu vrednost iza trait-a, a Observer njih proizvoljno mnogo. Strategija vraća rezultat koji vlasniku treba; slušalac ne vraća ništa.</li><li><a href="../../memory/cell_types/index.html"><b>Cell and OnceCell</b></a>: izmena kroz deljeni pogled, kad je vrednost mala.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/observer" target="_blank" rel="noopener">Observer</a>.</p>`],
       ],

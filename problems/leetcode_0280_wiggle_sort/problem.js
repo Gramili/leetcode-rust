@@ -250,7 +250,7 @@
           <tr><td>jedan prolaz</td><td>samo ono što se traži: odnos suseda</td><td>O(n)</td><td>O(1)</td></tr></tbody></table>
           <p>Pravilo vredi i van ovog zadatka: svaki red koji se napravi, a ne traži se, plaćen je uzalud.</p>`],
         ["Kad treba strogo manje i strogo veće", `
-          <p>Tada jedan prolaz nije dovoljan. Za ${code("[1, 1, 2]")} on ostavi niz kakav jeste, a strogo ispravno bi bilo 1, 2, 1. Podela po medijani je dobar početak, uz pažnju da brojevi jednaki medijani ne dospeju jedan do drugog. To je zadatak 324.</p>`],
+          <p>Tada jedan prolaz nije dovoljan. Za ${code("[2, 2, 1, 1]")} on ostavi niz kakav jeste, a strogo ispravno bi bilo 1, 2, 1, 2. Podela po medijani je dobar početak, uz pažnju da brojevi jednaki medijani ne dospeju jedan do drugog. To je zadatak <a href="../leetcode_0324_wiggle_sort_2/index.html">324</a>.</p>`],
         ["Šta je izostavljeno", `
           <ul><li><b>Najveći od tri na svaki vrh</b>: za svako neparno mesto se zameni sa većim od dva suseda. Ista ideja, sa upola manje koraka, ali složenijim. Izmereno je, i na slučajnim brojevima je sporije od izabranog.</li>
           <li><b>Najmanji, pa najveći od preostalih</b>, naizmenično. Tačno je, ali svako biranje prolazi ceo ostatak, pa je O(n²).</li>

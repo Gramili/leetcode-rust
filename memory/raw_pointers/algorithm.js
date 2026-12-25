@@ -204,7 +204,7 @@
           <li><a href="../../rust_patterns/safe_unsafe/index.html"><b>Safe wrapper around unsafe</b></a>: gde stoji dokaz, i kako da spolja ne može da se pokvari.</li>
           <li><a href="../box_list/index.html"><b>Box and linked nodes</b></a>: lanac u kome je svaka adresa i vlasnik.</li>
           <li><a href="../self_reference/index.html"><b>Self-referential struct</b></a>: jedan od slučajeva zbog kojih se pokazivač poželi, i zašto ni on ne pomaže kad se struktura preseli.</li>
-          <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: slobodna vrednost umesto oznake.</li></ul>`],
+          <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: slobodna vrednost umesto oznake.</li><li><a href="../memory_leaks/index.html"><b>Memory leaks</b></a>: šta ostane na heap-u kad vlasništvo niko ne preuzme nazad.</li></ul>`],
         ["Dokumentacija", `<p>${doc("book/ch20-01-unsafe-rust.html", "Unsafe Rust")}, ${doc("std/primitive.pointer.html", "Primitive pointer")}, ${doc("std/ptr/index.html", "std::ptr")}, ${doc("std/ptr/struct.NonNull.html", "NonNull")}, ${doc("std/boxed/struct.Box.html#method.into_raw", "Box::into_raw")}, ${doc("reference/behavior-considered-undefined.html", "Behavior considered undefined")} i ${doc("error_codes/E0133.html", "E0133")}.</p>`],
       ],
     },

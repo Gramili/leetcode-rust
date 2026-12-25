@@ -2,11 +2,11 @@
 title: Quickselect
 serbian: Izbor k-tog elementa
 summary: Nađi element koji bi posle sortiranja bio na mestu k, a da se ostalo ne sortira.
-related: sortiranje, binarna-pretraga, dva-pokazivaca, isecak, binaryheap, holandska-zastava, prebrojavanje
+related: sortiranje, binarna-pretraga, dva-pokazivaca, isecak, binaryheap, holandska-zastava, prebrojavanje, medijana, dva-hipa
 ---
 ## Pitanje
 
-Koji je treći najmanji broj? Koja je medijana? Koji rezultat deli najboljih 10 % od ostalih? Sve su to ista pitanja: koji bi element bio na mestu k kad bi niz bio sortiran.
+Koji je treći najmanji broj? Koja je [medijana](pojam:medijana)? Koji rezultat deli najboljih 10 % od ostalih? Sve su to ista pitanja: koji bi element bio na mestu k kad bi niz bio sortiran.
 
 Najlakši odgovor je da se niz sortira i pročita mesto k. To košta O(n log n), a uredi i sve ono što niko nije pitao. Za jedan element je dovoljno manje.
 

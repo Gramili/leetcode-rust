@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 16, "recount": 2518.1, "relabel": 1541.5, "union_find": 796.5, "hash_sets": 5383.8, "one_array": 806.3},
+    {"n": 100, "recount": 71903.1, "relabel": 10297.9, "union_find": 4314.1, "hash_sets": 37931.5, "one_array": 4615.7},
+    {"n": 1024, "recount": 5287633.8, "relabel": 93201.5, "union_find": 49187.5, "hash_sets": 438223.8, "one_array": 53362.2},
+    {"n": 10000, "recount": null, "relabel": 944298.6, "union_find": 488191.0, "hash_sets": 4210720.0, "one_array": 527506.2}
+  ],
+  "rows": [
+    {"n": 16, "recount": 2479.1, "relabel": 1055.5, "union_find": 493.4, "hash_sets": 5101.0, "one_array": 463.2},
+    {"n": 100, "recount": 64405.8, "relabel": 6175.0, "union_find": 2872.5, "hash_sets": 36250.2, "one_array": 2632.2},
+    {"n": 1024, "recount": 5101149.2, "relabel": 56088.5, "union_find": 34978.0, "hash_sets": 405854.0, "one_array": 33188.4},
+    {"n": 10000, "recount": null, "relabel": 551067.2, "union_find": 341415.0, "hash_sets": 3984515.2, "one_array": 322958.2}
+  ],
+  "pairs": [
+    {"n": 16, "recount": 2301.2, "relabel": 1256.9, "union_find": 459.9, "hash_sets": 4009.9, "one_array": 436.3},
+    {"n": 100, "recount": 47815.6, "relabel": 8778.4, "union_find": 2557.0, "hash_sets": 26699.6, "one_array": 2398.3},
+    {"n": 1024, "recount": 4281514.8, "relabel": 93575.1, "union_find": 31808.9, "hash_sets": 286970.8, "one_array": 30996.0},
+    {"n": 10000, "recount": null, "relabel": 910601.9, "union_find": 317073.2, "hash_sets": 2809409.4, "one_array": 303964.6}
+  ],
+  "sparse": [
+    {"n": 16, "recount": 105100.7, "relabel": 2355.6, "union_find": 2911.5, "hash_sets": 2351.9, "one_array": 1699.7},
+    {"n": 100, "recount": 755151.0, "relabel": 8471.9, "union_find": 5230.6, "hash_sets": 14710.4, "one_array": 4182.9},
+    {"n": 1024, "recount": null, "relabel": 80296.1, "union_find": 33415.4, "hash_sets": 185766.1, "one_array": 34176.6},
+    {"n": 10000, "recount": null, "relabel": 936588.5, "union_find": 486902.6, "hash_sets": 4205496.4, "one_array": 528051.1}
+  ]
+}

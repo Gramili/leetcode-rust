@@ -365,7 +365,7 @@
           <ul><li><a href="../../patterns/adapter/index.html"><b>Adapter</b></a> je ista stvar u malom: prevod između dva interfejsa. Ovde ih ima na svakoj granici, i postoji pravilo ko propisuje interfejs.</li>
           <li><a href="../layered/index.html"><b>Layered architecture</b></a> slaže delove jedan na drugi, pa pravila obično stoje <i>iznad</i> baze i zavise od nje. Ovde baza zavisi od pravila.</li>
           <li><a href="../anti_corruption/index.html"><b>Anti-corruption layer</b></a> je adapter koji uz poziv prevodi i tuđe pojmove.</li>
-          <li><a href="../../patterns/strategy/index.html"><b>Strategy</b></a> takođe ubacuje zamenljiv deo, ali menja <i>način računanja</i>, a ne vezu ka spoljnom svetu.</li></ul>`],
+          <li><a href="../../patterns/strategy/index.html"><b>Strategy</b></a> takođe ubacuje zamenljiv deo, ali menja <i>način računanja</i>, a ne vezu ka spoljnom svetu.</li><li><a href="../microkernel/index.html"><b>Microkernel and plugins</b></a>: ugovor kroz koji se jezgru dodaju nove mogućnosti, a ne samo spoljni svet.</li><li><a href="../../rust_patterns/io_traits/index.html"><b>Read and Write instead of File</b></a>: najmanja granica prema disku, gotova u std.</li></ul>`],
       ],
     },
   });

@@ -2,7 +2,7 @@
 title: Leaf peeling
 serbian: Skidanje listova
 summary: Iz neusmerenog grafa se skida čvor po čvor koji ima samo jednu vezu. Stablo tako nestane celo, a ono što ostane sadrži krug.
-related: kanov-algoritam, graf, disjunktni-skupovi, xor, pretraga-u-dubinu, topolosko-sortiranje
+related: kanov-algoritam, graf, disjunktni-skupovi, xor, pretraga-u-dubinu, topolosko-sortiranje, centar-stabla, premestanje-korena
 ---
 ## Ideja
 
@@ -71,7 +71,7 @@ Ni red čekanja ne treba. Skidanje menja samo jednog suseda, pa novi list može 
 
 ## Šta još daje
 
-- **Sredina stabla.** Kad se listovi skidaju u krugovima, svi trenutni odjednom, poslednji preostali čvor (ili dva) je sredina najdužeg puta. Otuda se do svih ostalih stiže u najmanje koraka. Za to redosled jeste važan, pa je potreban red ili dva spiska.
+- **Sredina stabla.** Kad se listovi skidaju u krugovima, svi trenutni odjednom, poslednji preostali čvor (ili dva) je sredina najdužeg puta. Otuda se do svih ostalih stiže u najmanje koraka. Za to redosled jeste važan, pa je potreban red, ili niz listova sa granicom između krugova. Tako radi [izabrano rešenje](problem:0310#listovi) zadatka Minimum Height Trees, a zašto je to baš sredina piše na stranici [Tree center](pojam:centar-stabla).
 - **Obrada od dece ka roditeljima.** Svaki čvor se skine tek pošto su skinuti svi iza njega. Zato se pri skidanju u suseda može preneti zbir ili najveća vrednost, bez rekurzije i bez biranja korena.
 
 ## Kada ne pomaže

@@ -2,7 +2,7 @@
 title: Graph
 serbian: Graf
 summary: Čvorovi i veze među njima. Mnogi zadaci postaju laki tek kad se prepozna da su u stvari graf.
-related: pretraga-u-sirinu, dvosmerna-pretraga-u-sirinu, pretraga-u-dubinu, dajkstrin-algoritam, binarno-stablo, kretanje-po-mrezi, hashmap, vracanje-unazad, topolosko-sortiranje, skidanje-listova, eliminacija-kandidata
+related: pretraga-u-sirinu, dvosmerna-pretraga-u-sirinu, pretraga-u-dubinu, dajkstrin-algoritam, binarno-stablo, kretanje-po-mrezi, hashmap, vracanje-unazad, topolosko-sortiranje, skidanje-listova, eliminacija-kandidata, usmeren-graf-bez-krugova, ojlerov-put
 ---
 ## Šta je graf
 
@@ -65,6 +65,8 @@ Kad čvorovi nisu brojevi, nego reči ili stanja igre, prvo im se dodele brojevi
 | Svi najkraći putevi | pretraga u širinu, pa [vraćanje unazad](pojam:vracanje-unazad) |
 | Najjeftiniji put, grane sa cenom | Dajkstrin algoritam |
 | Redosled koji poštuje zavisnosti, ili krug u njima | [topološko sortiranje](pojam:topolosko-sortiranje) |
+| Najduži put, kad kruga nema | redom po slojevima; vidi [Directed acyclic graph](pojam:usmeren-graf-bez-krugova) |
+| Koliko odvojenih delova ima | Union-Find ili obilazak; vidi [zadatak 323](problem:0323#skupovi) |
 | Da li je neusmeren graf stablo, ili ima krug | [skidanje listova](pojam:skidanje-listova) ili [Union-Find](pojam:disjunktni-skupovi) |
 | Svi putevi, ili put sa posebnim uslovom | [pretraga u dubinu](pojam:pretraga-u-dubinu) |
 

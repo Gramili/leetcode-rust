@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 80.4, "sorted_sums": 181.2, "first_seen": 338.1, "open_addressing": 132.4, "fast_hasher": 161.7},
+    {"n": 100, "brute_force": 6146.6, "sorted_sums": 2145.8, "first_seen": 3058.7, "open_addressing": 926.3, "fast_hasher": 1276.8},
+    {"n": 1000, "brute_force": 577657.4, "sorted_sums": 24700.9, "first_seen": 29308.5, "open_addressing": 10002.4, "fast_hasher": 11667.8},
+    {"n": 10000, "brute_force": 57422455.2, "sorted_sums": 303515.2, "first_seen": 300463.3, "open_addressing": 79456.2, "fast_hasher": 120996.4},
+    {"n": 200000, "brute_force": null, "sorted_sums": 7795300.0, "first_seen": 8044970.0, "open_addressing": 2785971.0, "fast_hasher": 4074550.0}
+  ],
+  "steps": [
+    {"n": 10, "brute_force": 80.5, "sorted_sums": 177.1, "first_seen": 342.7, "open_addressing": 150.0, "fast_hasher": 163.6},
+    {"n": 100, "brute_force": 6105.4, "sorted_sums": 2068.5, "first_seen": 2770.4, "open_addressing": 559.3, "fast_hasher": 989.4},
+    {"n": 1000, "brute_force": 579286.1, "sorted_sums": 24038.9, "first_seen": 26075.0, "open_addressing": 4125.2, "fast_hasher": 8382.1},
+    {"n": 10000, "brute_force": 57368030.6, "sorted_sums": 283842.0, "first_seen": 258400.0, "open_addressing": 45583.1, "fast_hasher": 82948.2},
+    {"n": 200000, "brute_force": null, "sorted_sums": 6836496.0, "first_seen": 5193351.0, "open_addressing": 855950.0, "fast_hasher": 1648696.5}
+  ],
+  "positive": [
+    {"n": 10, "brute_force": 87.8, "sorted_sums": 90.6, "first_seen": 344.7, "open_addressing": 166.7, "fast_hasher": 168.1},
+    {"n": 100, "brute_force": 6099.4, "sorted_sums": 527.0, "first_seen": 3129.4, "open_addressing": 921.6, "fast_hasher": 1349.3},
+    {"n": 1000, "brute_force": 580462.1, "sorted_sums": 4791.0, "first_seen": 29209.3, "open_addressing": 10307.8, "fast_hasher": 12199.5},
+    {"n": 10000, "brute_force": 57441374.4, "sorted_sums": 52032.7, "first_seen": 294094.2, "open_addressing": 79416.1, "fast_hasher": 118829.1},
+    {"n": 200000, "brute_force": null, "sorted_sums": 1050408.0, "first_seen": 7694804.0, "open_addressing": 2762226.5, "fast_hasher": 3803648.0}
+  ]
+}

@@ -185,7 +185,7 @@ assert_eq!(max_except_each(&[5, 5, 1]), [5, 5, 5]);
 ## Kada ne pomaže
 
 - **Izostavlja se proizvoljan deo, a ne jedno mesto.** Za „sve osim od a do b“ su potrebna oba sačuvana niza: levo od a, desno od b. Jedan niz i jedan broj nisu dovoljni.
-- **Pitanje o proizvoljnom delu, bez obrnute operacije.** Prefiks i sufiks znaju samo delove koji dodiruju ivicu. Tada se koristi segmentno stablo, ili tabela delova čija je dužina stepen dvojke.
+- **Pitanje o proizvoljnom delu, bez obrnute operacije.** Prefiks i sufiks znaju samo delove koji dodiruju ivicu. Tada se koristi [segmentno stablo](pojam:segmentno-stablo), ili tabela delova čija je dužina stepen dvojke.
 - **Niz se menja između pitanja.** Promena na jednom mestu kvari leve proizvode svih mesta posle njega i desne svih pre njega. Segmentno stablo promenu obradi u O(log n).
 
 ## Zamke

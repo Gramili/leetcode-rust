@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0315_count_of_smaller_numbers_after_self"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

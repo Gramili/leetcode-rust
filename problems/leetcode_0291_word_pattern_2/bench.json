@@ -1,0 +1,26 @@
+{
+  "built": [
+    {"n": 8, "all_splits": 234.1, "maps": 753.1, "lengths": 193.4, "budget": 91.4},
+    {"n": 12, "all_splits": 1791.2, "maps": 2264.5, "lengths": 291.4, "budget": 185.1},
+    {"n": 16, "all_splits": 14710.4, "maps": 5353.1, "lengths": 532.5, "budget": 356.1},
+    {"n": 20, "all_splits": 145713.5, "maps": 13601.5, "lengths": 1014.7, "budget": 615.1}
+  ],
+  "noise": [
+    {"n": 8, "all_splits": 274.1, "maps": 946.2, "lengths": 181.1, "budget": 110.7},
+    {"n": 12, "all_splits": 2556.7, "maps": 3806.1, "lengths": 372.3, "budget": 244.9},
+    {"n": 16, "all_splits": 24848.4, "maps": 11484.6, "lengths": 894.7, "budget": 553.3},
+    {"n": 20, "all_splits": 272231.0, "maps": 39270.2, "lengths": 2227.9, "budget": 1226.6}
+  ],
+  "same": [
+    {"n": 8, "all_splits": 4490.5, "maps": 9645.2, "lengths": 4102.6, "budget": 1864.1},
+    {"n": 12, "all_splits": 54573.3, "maps": 49386.3, "lengths": 48328.9, "budget": 6161.3},
+    {"n": 16, "all_splits": 735270.8, "maps": 237152.1, "lengths": 640657.8, "budget": 16459.3},
+    {"n": 20, "all_splits": 10679381.0, "maps": 1002173.5, "lengths": 9043533.8, "budget": 44604.9}
+  ],
+  "easy": [
+    {"n": 8, "all_splits": 301.6, "maps": 1018.7, "lengths": 353.6, "budget": 223.2},
+    {"n": 12, "all_splits": 1078.5, "maps": 1382.5, "lengths": 1151.2, "budget": 391.9},
+    {"n": 16, "all_splits": 12858.1, "maps": 2187.0, "lengths": 5971.1, "budget": 616.6},
+    {"n": 20, "all_splits": 165507.3, "maps": 2561.6, "lengths": 36533.9, "budget": 890.7}
+  ]
+}

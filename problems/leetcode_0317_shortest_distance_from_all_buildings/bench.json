@@ -1,0 +1,26 @@
+{
+  "few": [
+    {"n": 5, "from_land": 5634.3, "from_buildings": 1063.1, "lower_bound": 1545.0},
+    {"n": 10, "from_land": 93375.3, "from_buildings": 5373.6, "lower_bound": 12818.2},
+    {"n": 25, "from_land": 3869149.4, "from_buildings": 26867.0, "lower_bound": 186524.6},
+    {"n": 50, "from_land": 66710164.6, "from_buildings": 97794.6, "lower_bound": 1567958.0}
+  ],
+  "many": [
+    {"n": 5, "from_land": 5773.6, "from_buildings": 1255.0, "lower_bound": 1495.0},
+    {"n": 10, "from_land": 84740.3, "from_buildings": 17178.0, "lower_bound": 21980.5},
+    {"n": 25, "from_land": 3610412.4, "from_buildings": 621220.1, "lower_bound": 531737.4},
+    {"n": 50, "from_land": 68117732.8, "from_buildings": 10107802.2, "lower_bound": 3377317.4}
+  ],
+  "streets": [
+    {"n": 5, "from_land": 3748.5, "from_buildings": 2327.8, "lower_bound": 2621.0},
+    {"n": 10, "from_land": 36893.4, "from_buildings": 16886.5, "lower_bound": 11088.1},
+    {"n": 25, "from_land": 1230794.6, "from_buildings": 616451.2, "lower_bound": 94522.3},
+    {"n": 50, "from_land": 17226628.0, "from_buildings": 8357708.0, "lower_bound": 524880.5}
+  ],
+  "detour": [
+    {"n": 5, "from_land": 3592.8, "from_buildings": 1445.7, "lower_bound": 3880.8},
+    {"n": 10, "from_land": 72713.3, "from_buildings": 2393.1, "lower_bound": 65979.3},
+    {"n": 25, "from_land": 3996192.5, "from_buildings": 9497.0, "lower_bound": 3402675.5},
+    {"n": 50, "from_land": 69956103.0, "from_buildings": 34264.5, "lower_bound": 56436470.0}
+  ]
+}

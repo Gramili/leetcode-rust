@@ -109,6 +109,8 @@ Vreme traženja ne zavisi od **broja reči**. Isto je za sto i za milion.
 
 Cena je memorija. Čvor sa 26 mesta po 8 bajtova zauzima preko 200 bajtova, a čuva jedno slovo. Uz to su čvorovi razbacani, pa procesor često čeka na memoriju.
 
+Dugačke reči tu cenu plaćaju uzalud: posle prvih nekoliko slova kroz svaki čvor prolazi samo jedna reč. Zato reč može da **sačeka u listu**. Čvorovi se prave samo dokle se reči poklapaju, a ostatak se čita iz same reči. Kad u list stigne druga reč, prva se spusti za jedan čvor. Tako radi [stablo obrnutih reči](problem:0336#stablo).
+
 ## Niz ili mapa za decu
 
 Niz od 26 mesta je najbrži, jer je slovo odmah indeks ([direktno adresiranje](pojam:direktno-adresiranje)). Kad znakovi mogu da budu bilo koji, deca se čuvaju u mapi. Ona prima svaki znak, ali je sporija. Ne štedi ni memoriju: i najmanja `HashMap` zauzme mesto za nekoliko zapisa, a većina čvorova ima jedno dete. U [zadatku 208](problem:0208#mapa_dece) je takvo stablo bilo veće od onog sa 26 mesta.

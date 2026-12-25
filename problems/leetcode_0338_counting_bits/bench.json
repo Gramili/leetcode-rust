@@ -1,0 +1,10 @@
+{
+  "all": [
+    {"n": 1, "each_number": 26.4, "neighbour": 32.0, "half": 39.4, "doubling": 43.6, "library": 33.9, "clear_lowest": 38.5, "pairs": 38.7},
+    {"n": 10, "each_number": 40.7, "neighbour": 43.8, "half": 48.2, "doubling": 59.1, "library": 45.1, "clear_lowest": 54.1, "pairs": 50.4},
+    {"n": 100, "each_number": 245.5, "neighbour": 185.9, "half": 150.4, "doubling": 136.5, "library": 113.6, "clear_lowest": 206.2, "pairs": 179.1},
+    {"n": 1000, "each_number": 3258.5, "neighbour": 1603.4, "half": 597.1, "doubling": 271.8, "library": 762.0, "clear_lowest": 1187.0, "pairs": 873.1},
+    {"n": 10000, "each_number": 42677.3, "neighbour": 15511.4, "half": 5647.1, "doubling": 2317.9, "library": 7012.3, "clear_lowest": 11733.9, "pairs": 8547.7},
+    {"n": 100000, "each_number": 546033.0, "neighbour": 155360.1, "half": 60067.2, "doubling": 36169.0, "library": 69871.8, "clear_lowest": 120519.5, "pairs": 88980.4}
+  ]
+}

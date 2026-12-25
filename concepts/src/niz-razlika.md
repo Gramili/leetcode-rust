@@ -2,7 +2,7 @@
 title: Difference array
 serbian: Niz razlika
 summary: Umesto vrednosti se pamte promene između suseda, pa dodavanje celom delu niza košta samo dva upisa.
-related: prefiksni-zbirovi, pokretna-linija, direktno-adresiranje, prebrojavanje, intervali, scan, sazimanje-koordinata
+related: prefiksni-zbirovi, fenvikovo-stablo, pokretna-linija, direktno-adresiranje, prebrojavanje, intervali, scan, sazimanje-koordinata
 ---
 ## Problem koji rešava
 
@@ -145,7 +145,7 @@ assert_eq!(d[3], [0; 5]);
 
 ## Kada ne pomaže
 
-- **Vrednost je potrebna usred naredbi.** Jedno čitanje traži sabiranje od početka, dakle O(n). Kad se izmene i čitanja smenjuju, odgovara Fenvikovo stablo (*Fenwick tree*) nad razlikama: i jedno i drugo je O(log n).
+- **Vrednost je potrebna usred naredbi.** Jedno čitanje traži sabiranje od početka, dakle O(n). Kad se izmene i čitanja smenjuju, odgovara [Fenvikovo stablo](pojam:fenvikovo-stablo) nad razlikama: i jedno i drugo je O(log n).
 - **Dodatak nije sabiranje.** „Postavi na v“ ili „uzmi veći“ ne može da se poništi na kraju dela. Za najveću vrednost koja važi treba [gomila](problem:0218#gomila).
 - **Naredbi je malo i kratke su.** Tada je obično popunjavanje jednostavnije i ne sporije.
 

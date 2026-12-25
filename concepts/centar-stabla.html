@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree center</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Tree center</h1><p><b>Centar stabla.</b> Čvor od kog je najdalji čvor najbliži. Leži na sredini najdužeg puta, pa ih u svakom stablu ima jedan ili dva.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Stablo je <a href="graf.html">graf</a> u kom je sve povezano, a kruga nema. Koren mu nije zadat, i svaki čvor može to da bude. Od izbora zavisi koliko je stablo visoko, dakle koliko je koraka do najdaljeg čvora.</p>
+<p><b>Centar</b> je čvor za koji je taj broj najmanji. Pitanje se javlja kad treba izabrati mesto od kog se do svih stiže što brže: odakle poslati poruku kroz mrežu, gde postaviti zajednički uređaj, koji čvor uzeti za koren da obilazak ne ide preduboko.</p></div></section>
+<section><h3>Najduži put i njegova sredina</h3><div><p>Najduži put u stablu se zove <b>prečnik</b>. Neka ima D veza. Važi dvoje:</p>
+<ul><li><b>Ni od jednog čvora se ne može bolje od D / 2.</b> Zbir udaljenosti od čvora do dva kraja prečnika je bar D, jer je D njihovo međusobno rastojanje. Bar jedan kraj je zato na bar pola puta.</li><li><b>Sredina prečnika to i postiže.</b> Kad bi neki čvor od sredine bio dalji od D / 2, od njega bi preko sredine do daljeg kraja išao put duži od najdužeg.</li></ul>
+<p>Za put od šest čvorova, ispod svakog je udaljenost do daljeg kraja:</p>
+<div class="strip"><div class="step"><span>paran broj čvorova, dva centra   </span><div class="cells"><span class="c "><b>0</b><small>5</small></span><span class="c "><b>1</b><small>4</small></span><span class="c found"><b>2</b><small>3</small></span><span class="c found"><b>3</b><small>3</small></span><span class="c "><b>4</b><small>4</small></span><span class="c "><b>5</b><small>5</small></span></div></div><div class="step"><span>neparan broj čvorova, jedan      </span><div class="cells"><span class="c "><b>0</b><small>4</small></span><span class="c "><b>1</b><small>3</small></span><span class="c found"><b>2</b><small>2</small></span><span class="c "><b>3</b><small>3</small></span><span class="c "><b>4</b><small>4</small></span></div></div></div>
+<p>Čvor van prečnika ne može da bude centar. Da bi stigao do daljeg kraja, mora prvo da izađe na prečnik, a to je bar jedan korak više nego sa mesta na koje izlazi.</p>
+<p>Otuda najvažnija osobina: <b>centar je jedan ili su dva, i tada su susedi</b>. Stablo može da ima više najdužih puteva, ali svi prolaze kroz isti centar.</p></div></section>
+<section><h3>Kako se nalazi</h3><div><p><b>Skidanjem listova u krugovima.</b> Svi listovi se skinu odjednom, pa svi novi, dok ne ostanu najviše dva čvora. U svakom krugu se visina svakog preostalog korena smanji za tačno jedan, pa najbolji ostaje najbolji. Najbrže je u merenju, i vidi se korak po korak u <a href="../problems/leetcode_0310_minimum_height_trees/index.html#listovi">izabranom rešenju</a> zadatka Minimum Height Trees. Osnovni postupak je na stranici <a href="skidanje-listova.html">Leaf peeling</a>.</p>
+<p><b>Iz dva obilaska.</b> Od bilo kog čvora <a href="pretraga-u-sirinu.html">pretragom u širinu</a> nađi najdalji, pa od njega opet najdalji. Između njih je prečnik, a centar je na sredini. Ovo je <a href="../problems/leetcode_0310_minimum_height_trees/index.html#najduzi-put">drugi način</a>, i jedini od dva koji usput daje i sam prečnik.</p>
+<p><b>Iz visina svih korena.</b> <a href="premestanje-korena.html">Premeštanje korena</a> izračuna visinu za svaki čvor, pa se uzme najmanja. Vredi kad visine trebaju i za nešto drugo.</p>
+<pre><span class="t-com">/// Koraci od `from` do svakog čvora stabla.</span>
+<span class="t-kw">fn</span> steps(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], from: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> far = vec![<span class="t-ty">usize</span>::<span class="t-ty">MAX</span>; next.len()];
+    far[from] = <span class="t-num">0</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> queue = vec![from];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> head &lt; queue.len() {
+        <span class="t-kw">let</span> here = queue[head];
+        head += <span class="t-num">1</span>;
+        <span class="t-kw">for</span> &amp;to <span class="t-kw">in</span> &amp;next[here] {
+            <span class="t-kw">if</span> far[to] == <span class="t-ty">usize</span>::<span class="t-ty">MAX</span> {
+                far[to] = far[here] + <span class="t-num">1</span>;
+                queue.push(to);
+            }
+        }
+    }
+    far
+}
+
+<span class="t-kw">fn</span> farthest(far: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">usize</span> {
+    (<span class="t-num">0</span>..far.len()).max_by_key(|&amp;v| far[v]).unwrap()
+}
+
+<span class="t-com">/// Centar: čvorovi čiji je dalji kraj prečnika najbliži.</span>
+<span class="t-kw">fn</span> center(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> one = farthest(&amp;steps(next, <span class="t-num">0</span>));
+    <span class="t-kw">let</span> from_one = steps(next, one);
+    <span class="t-kw">let</span> other = farthest(&amp;from_one);
+    <span class="t-kw">let</span> from_other = steps(next, other);
+    <span class="t-kw">let</span> half = from_one[other].div_ceil(<span class="t-num">2</span>);
+    (<span class="t-num">0</span>..next.len())
+        .filter(|&amp;v| from_one[v].max(from_other[v]) == half)
+        .collect()
+}
+
+<span class="t-com">// Čvor 1 ima najviše suseda (0, 2, 3, 4), a lanac 4, 5, 6, 7 vuče centar.</span>
+<span class="t-kw">let</span> edges = [(<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">1</span>, <span class="t-num">4</span>), (<span class="t-num">4</span>, <span class="t-num">5</span>), (<span class="t-num">5</span>, <span class="t-num">6</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>)];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> next = vec![<span class="t-ty">Vec</span>::new(); <span class="t-num">8</span>];
+<span class="t-kw">for</span> (a, b) <span class="t-kw">in</span> edges {
+    next[a].push(b);
+    next[b].push(a);
+}
+assert_eq!(center(&amp;next), [<span class="t-num">4</span>, <span class="t-num">5</span>]);</pre>
+<p>Uslov u poslednjem koraku se oslanja na to da je od svakog čvora stabla najdalji baš jedan od dva kraja prečnika. Zato je dovoljno gledati samo njih.</p></div></section>
+<section><h3>Centar nije težište</h3><div><p>Lako se zamene, a odgovaraju na različita pitanja:</p>
+<div class="scroll"><table><thead><tr><th></th><th>centar</th><th>težište</th></tr></thead><tbody><tr><td>šta je najmanje</td><td>udaljenost do najdaljeg čvora</td><td>veličina najvećeg dela kad se čvor izbaci</td></tr><tr><td>šta ga vuče</td><td>jedna dugačka grana</td><td>grana sa mnogo čvorova</td></tr><tr><td>gde leži</td><td>na sredini prečnika</td><td>gde i zbir svih udaljenosti ima najmanju vrednost</td></tr></tbody></table></div>
+<p>Zvezda sa sto listova i lancem od deset čvorova ima težište u sredini zvezde, a centar negde na lancu. Ako se do svakog mesta ide jednako često, pravo pitanje je težište. Ako je važan najgori slučaj, pravo je centar.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Graf ima krugove.</b> Dva obilaska tada mogu da daju premalo, a skidanje listova stane čim ostane krug. Mora da se meri iz svakog čvora.</li><li><b>Veze imaju različite dužine.</b> Dva obilaska rade i dalje, sa zbirom dužina umesto broja koraka. Skidanje u krugovima ne radi, a sredina može da padne i usred veze.</li><li><b>Broji se zbir udaljenosti, a ne najveća.</b> To je težište.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Čvor sa najviše suseda nije centar.</b> U primeru iznad je to 1, a do 7 ima četiri koraka.</li><li><b>Listovi se skidaju svi odjednom.</b> Kad se odmah nastavi od novog lista, jedna grana nestane pre nego što se druga načne, i ostane pogrešan čvor.</li><li><b>Stablo od jednog čvora</b> nema nijedan list, pa petlja koja traži listove ne nađe ništa. Centar je taj čvor.</li></ul></div></section>
+<section><h3>Isti trik kod povezane liste</h3><div><p>Lista je stablo bez grananja. Njena sredina se traži <a href="spori-i-brzi-pokazivac.html">sporim i brzim pokazivačem</a>, jer se kroz nju ide samo u jednom smeru. I tamo paran broj čvorova ima dve sredine, i mora da se odluči koja se uzima.</p></div></section>
+<section><h3>Složenost</h3><div><p>Sva tri načina su O(n) vremena i O(n) memorije. Merenje iz svakog čvora je O(n²).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0310_minimum_height_trees/index.html">310. Minimum Height Trees</a>: Koji čvorovi stabla, uzeti za koren, daju najmanju visinu; uvek su najviše dva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-sirinu.html">Breadth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="skidanje-listova.html">Leaf peeling</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="premestanje-korena.html">Rerooting</a><a class="tag" href="spori-i-brzi-pokazivac.html">Slow and fast pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":162,"of":176,"prev":{"name":"Three-color DFS","href":"dfs-sa-tri-boje.html"},"next":{"name":"Tree from traversals","href":"stablo-iz-obilazaka.html"}}]);</script>
+</body>
+</html>

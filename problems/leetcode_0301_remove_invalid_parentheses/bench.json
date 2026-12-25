@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 5, "levels": 1884.3, "keep_or_skip": 145.5, "first_excess": 226.9, "two_sides": 221.2},
+    {"n": 10, "levels": 22869.1, "keep_or_skip": 391.3, "first_excess": 496.4, "two_sides": 379.7},
+    {"n": 15, "levels": 194508.9, "keep_or_skip": 1089.0, "first_excess": 1200.3, "two_sides": 740.2},
+    {"n": 20, "levels": 1703100.7, "keep_or_skip": 3209.3, "first_excess": 3174.5, "two_sides": 1675.7},
+    {"n": 25, "levels": 7184989.7, "keep_or_skip": 6483.5, "first_excess": 6257.5, "two_sides": 3098.0}
+  ],
+  "few": [
+    {"n": 5, "levels": 964.0, "keep_or_skip": 166.1, "first_excess": 214.1, "two_sides": 205.0},
+    {"n": 10, "levels": 4177.9, "keep_or_skip": 347.2, "first_excess": 424.2, "two_sides": 308.2},
+    {"n": 15, "levels": 9018.5, "keep_or_skip": 682.3, "first_excess": 699.7, "two_sides": 434.6},
+    {"n": 20, "levels": 16965.0, "keep_or_skip": 1256.8, "first_excess": 1276.5, "two_sides": 643.5},
+    {"n": 25, "levels": 24186.9, "keep_or_skip": 2073.7, "first_excess": 2001.5, "two_sides": 842.2}
+  ],
+  "most": [
+    {"n": 5, "levels": 875.8, "keep_or_skip": 400.8, "first_excess": 478.5, "two_sides": 433.8},
+    {"n": 10, "levels": 7979.7, "keep_or_skip": 825.0, "first_excess": 1130.2, "two_sides": 695.3},
+    {"n": 15, "levels": 342310.3, "keep_or_skip": 3800.4, "first_excess": 4761.5, "two_sides": 2193.5},
+    {"n": 20, "levels": 3484769.5, "keep_or_skip": 21237.0, "first_excess": 29472.9, "two_sides": 16018.5},
+    {"n": 25, "levels": 5912508.0, "keep_or_skip": 25830.1, "first_excess": 37611.2, "two_sides": 21207.9}
+  ]
+}

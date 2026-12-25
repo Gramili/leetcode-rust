@@ -57,6 +57,10 @@ Sve što nije u sredini dolazi u paru. Zato se od datih slova palindrom može sl
 
 Leva polovina uz to određuje desnu. Ko nabraja sve palindrome, nabraja samo redoslede polovine: za 16 slova najviše 40.320, umesto milijardi. Vidi [Palindrome Permutation II](problem:0267#polovina).
 
+## Palindrom od dve reči
+
+Kad je spoj dve reči palindrom, duža nosi kraću pročitanu unazad, a ono što joj preostane je u sredini i mora i samo da bude palindrom: „sll“ + „s“ je „s“, „ll“, „s“. Zato za izabrano mesto sečenja postoji najviše jedan partner, i ne mora da se isprobava svaka reč sa svakom. Vidi [Palindrome Pairs](problem:0336#zadatak).
+
 ## Broj kao palindrom
 
 Broj se može pretvoriti u tekst, ali i ne mora. Cifre se skidaju sa kraja deljenjem sa 10, pa se od njih gradi obrnut broj. Dovoljno je obrnuti polovinu cifara i uporediti je sa drugom polovinom.

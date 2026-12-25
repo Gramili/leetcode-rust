@@ -1,7 +1,7 @@
 ---
 title: BTreeSet
 summary: Skup iz standardne biblioteke koji drži vrednosti uređeno; upit po opsegu i najbliži sused traju O(log n), a ne O(n).
-related: hashset, sortiranje, binarna-pretraga, klizni-prozor, kante-po-vrednosti, binarno-stablo-pretrage, uravnotezeno-stablo
+related: btreemap, hashset, sortiranje, binarna-pretraga, klizni-prozor, kante-po-vrednosti, binarno-stablo-pretrage, uravnotezeno-stablo
 ---
 ## Šta je
 

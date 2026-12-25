@@ -1,0 +1,120 @@
+//! Meri sva rešenja i upisuje `bench.json` pored `Cargo.toml`.
+//! `cargo run --release -p leetcode_0297_serialize_deserialize_binary_tree --example bench`
+//!
+//! n je broj čvorova; zadatak dozvoljava do 10.000. Četiri merenja:
+//! - `both`: nasumično stablo, oba koraka, jedan za drugim;
+//! - `write`: isto stablo, samo `serialize`;
+//! - `read`: isto stablo, samo `deserialize`;
+//! - `chain`: lanac, oba koraka.
+//!
+//! Vrednosti su nasumične, od -1000 do 1000. Pravljenje ulaza i oslobađanje
+//! oba stabla se ne mere.
+
+use leetcode_0297_serialize_deserialize_binary_tree::{Deserialize, SOLUTIONS, Serialize};
+use leetcode_types::bench::in_fresh_process;
+use leetcode_types::{Tree, TreeNode};
+use std::cell::RefCell;
+use std::hint::black_box;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+const SIZES: [usize; 4] = [10, 100, 1_000, 10_000];
+const ROUNDS: usize = 15;
+
+/// Niz nasumičnih brojeva; isto seme daje iste ulaze svim rešenjima.
+struct Random(u64);
+
+impl Random {
+    fn below(&mut self, limit: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        ((self.0 >> 20) % limit as u64) as usize
+    }
+}
+
+fn grow(chain: bool, n: usize, random: &mut Random) -> Tree {
+    if n == 0 {
+        return None;
+    }
+    let left = if chain {
+        (n - 1) * random.below(2)
+    } else {
+        random.below(n)
+    };
+    let mut node = TreeNode::new(random.below(2_001) as i32 - 1_000);
+    node.left = grow(chain, left, random);
+    node.right = grow(chain, n - 1 - left, random);
+    Some(Rc::new(RefCell::new(node)))
+}
+
+/// Medijana po stablu, u nanosekundama.
+fn measure(serialize: Serialize, deserialize: Deserialize, layout: &str, n: usize) -> f64 {
+    let mut random = Random(0x2545_F491_4F6C_DD1D);
+    // Svaki poziv u grupi dobija drugačije stablo, da procesor ne bi naučio
+    // napamet kuda grananja idu.
+    let size = 256.min(1 + 40_000 / n);
+    let mut samples: Vec<f64> = (0..ROUNDS)
+        .map(|_| {
+            let (mut spent, mut calls) = (Duration::ZERO, 0u32);
+            while spent < Duration::from_millis(6) {
+                // Veliki zahtev natera alokator da spoji komade oslobođene u
+                // prošlom krugu. Inače kasniji krugovi dobiju razbacana stabla.
+                drop(black_box(Vec::<u8>::with_capacity(100_000)));
+                let trees: Vec<Tree> = (0..size)
+                    .map(|_| grow(layout == "chain", n, &mut random))
+                    .collect();
+                let batch = trees.clone();
+                let mut results: Vec<Tree> = Vec::with_capacity(size);
+                // Kad se meri samo čitanje, poruke su spremne unapred.
+                let ready: Vec<String> = match layout {
+                    "read" => trees.iter().map(|tree| serialize(tree.clone())).collect(),
+                    _ => Vec::new(),
+                };
+                let mut written: Vec<String> = Vec::with_capacity(size);
+                let start = Instant::now();
+                match layout {
+                    "write" => written.extend(batch.into_iter().map(serialize)),
+                    "read" => results.extend(ready.into_iter().map(deserialize)),
+                    _ => results.extend(batch.into_iter().map(|t| deserialize(serialize(t)))),
+                }
+                spent += start.elapsed();
+                calls += size as u32;
+                black_box((written, results));
+            }
+            spent.as_nanos() as f64 / f64::from(calls)
+        })
+        .collect();
+    samples.sort_by(f64::total_cmp);
+    samples[ROUNDS / 2]
+}
+
+fn run_all() {
+    let mut sections = Vec::new();
+    for layout in ["both", "write", "read", "chain"] {
+        let mut rows = Vec::new();
+        for n in SIZES {
+            let mut fields = vec![format!("\"n\": {n}")];
+            for (name, serialize, deserialize) in SOLUTIONS {
+                let id = format!("{layout}/{n}/{name}");
+                let ns = in_fresh_process(&id, || measure(serialize, deserialize, layout, n));
+                println!("{layout:<6} n={n:>6}  {name:<9} {ns:>12.1} ns");
+                fields.push(format!("\"{name}\": {ns:.1}"));
+            }
+            rows.push(format!("    {{{}}}", fields.join(", ")));
+        }
+        sections.push(format!("  \"{layout}\": [\n{}\n  ]", rows.join(",\n")));
+    }
+    // Putanja se čita pri pokretanju: ona upisana pri prevođenju bi posle
+    // premeštanja projekta vodila na staro mesto.
+    let root = std::env::var("CARGO_MANIFEST_DIR").expect("pokreni kroz cargo run");
+    let path = format!("{root}/bench.json");
+    std::fs::write(&path, format!("{{\n{}\n}}\n", sections.join(",\n"))).expect("upis bench.json");
+    println!("-> {path}");
+}
+
+fn main() {
+    // Pravljenje i oslobađanje lanca od 10.000 čvorova je rekurzivno.
+    let big = std::thread::Builder::new().stack_size(64 << 20);
+    big.spawn(run_all).expect("nit").join().expect("merenje");
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serialization</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Serialization</h1><p><b>Serijalizacija.</b> Struktura iz memorije se pretvara u niz bajtova ili tekst, iz kog se kasnije vraća ista takva struktura.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>U memoriji su podaci povezani adresama: čvor stabla zna gde mu je dete, a <code>Vec</code> gde počinju elementi. Adresa važi samo unutar jednog programa, i samo dok on radi. Čim podaci treba da odu u fajl, u bazu, preko mreže ili u drugi proces, veze moraju da se zapišu drugačije.</p>
+<p><b>Serijalizacija</b> je pretvaranje strukture u jedan niz znakova ili bajtova. Obrnut korak, <b>deserijalizacija</b>, od tog niza pravi novu strukturu, jednaku početnoj. Reč dolazi od „serija“: sve što je bilo rasuto po memoriji staje u jedan red.</p></div></section>
+<section><h3>Jedino pravilo</h3><div><p>Poruka mora da bude jednoznačna: <b>različite strukture daju različite poruke</b>. Ako dve daju istu, čitač ne može da zna koja je bila, ma koliko pametan bio.</p>
+<p>Zato greška skoro uvek nastaje pri pisanju, a primeti se tek pri čitanju. Tipični primeri:</p>
+<ul><li>spojeni brojevi bez razdvajača: <code>1</code>, <code>23</code> i <code>12</code>, <code>3</code> daju <code>123</code>;</li><li>razdvajač koji se javlja i u sadržaju, o čemu govore <a href="escaping.html">Escaping</a> i <a href="prefiks-duzine.html">Length prefix</a>;</li><li>vrednosti bez oblika: kod stabla se vidi šta u čvorovima piše, ali ne i ko je čije dete.</li></ul></div></section>
+<section><h3>Oblik stabla</h3><div><p>Preorder je redosled čvor, levo, desno. Sam nije dovoljan, jer 2 kao levo i 2 kao desno dete daju isti niz. Dva su načina da se oblik doda:</p>
+<div class="strip"><div class="step"><span>vrednosti, za oba stabla</span><div class="cells"><span class="c compare"><b>1</b></span><span class="c compare"><b>2</b></span></div></div><div class="step"><span>prazna mesta, 2 je levo </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>#</b></span><span class="c active"><b>#</b></span><span class="c active"><b>#</b></span></div></div><div class="step"><span>prazna mesta, 2 je desno</span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>#</b></span><span class="c "><b>2</b></span><span class="c active"><b>#</b></span><span class="c active"><b>#</b></span></div></div></div>
+<p><b>Zapiši prazna mesta.</b> Svaki čvor tada ima tačno dva nastavka, pa makar bili i prazni. Stablo sa n čvorova ima n + 1 prazno mesto, dakle poruka ima 2n + 1 deo.</p>
+<p><b>Zapiši koliko dece ima.</b> Uz vrednost stoje dva bita, za levo i desno dete, a prazna mesta se ne pišu. Poruka ima n delova.</p></div></section>
+<section><h3>Čitanje bez rekurzije</h3><div><p>U preorderu je roditelj uvek ispred svojih potomaka. Kad se poruka čita <b>od kraja</b>, svaki čvor dolazi tek pošto su njegova podstabla već sastavljena. Dovoljan je stek gotovih podstabala:</p>
+<pre>#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    left: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+    right: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt;,
+}
+
+<span class="t-com">/// Vrednost, ima li levo dete, ima li desno.</span>
+type <span class="t-ty">Part</span> = (<span class="t-ty">i32</span>, <span class="t-ty">bool</span>, <span class="t-ty">bool</span>);
+
+<span class="t-kw">fn</span> write(node: &amp;<span class="t-ty">Node</span>, out: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">Part</span>&gt;) {
+    out.push((node.val, node.left.is_some(), node.right.is_some()));
+    <span class="t-kw">for</span> child <span class="t-kw">in</span> [&amp;node.left, &amp;node.right].into_iter().flatten() {
+        write(child, out);
+    }
+}
+
+<span class="t-com">/// `None` za neispravnu poruku: dete nedostaje, ili je nešto ostalo.</span>
+<span class="t-kw">fn</span> read(parts: &amp;[<span class="t-ty">Part</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> done: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Node</span>&gt;&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;(val, has_left, has_right) <span class="t-kw">in</span> parts.iter().rev() {
+        <span class="t-com">// desno je u poruci iza levog, pa je otpozadi stiglo ranije</span>
+        <span class="t-kw">let</span> left = <span class="t-kw">if</span> has_left { <span class="t-ty">Some</span>(done.pop()?) } <span class="t-kw">else</span> { <span class="t-ty">None</span> };
+        <span class="t-kw">let</span> right = <span class="t-kw">if</span> has_right { <span class="t-ty">Some</span>(done.pop()?) } <span class="t-kw">else</span> { <span class="t-ty">None</span> };
+        done.push(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left, right }));
+    }
+    <span class="t-kw">let</span> root = done.pop()?;
+    done.is_empty().then_some(root)
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Node</span> { val, left: <span class="t-ty">None</span>, right: <span class="t-ty">None</span> }));
+<span class="t-kw">let</span> tree = <span class="t-ty">Node</span> { val: <span class="t-num">5</span>, left: leaf(<span class="t-num">3</span>), right: leaf(<span class="t-num">3</span>) };
+<span class="t-kw">let</span> <span class="t-kw">mut</span> parts = <span class="t-ty">Vec</span>::new();
+write(&amp;tree, &amp;<span class="t-kw">mut</span> parts);
+assert_eq!(parts, [(<span class="t-num">5</span>, <span class="t-kw">true</span>, <span class="t-kw">true</span>), (<span class="t-num">3</span>, <span class="t-kw">false</span>, <span class="t-kw">false</span>), (<span class="t-num">3</span>, <span class="t-kw">false</span>, <span class="t-kw">false</span>)]);
+assert_eq!(read(&amp;parts), <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(tree)));
+
+assert_eq!(read(&amp;[(<span class="t-num">5</span>, <span class="t-kw">true</span>, <span class="t-kw">false</span>)]), <span class="t-ty">None</span>); <span class="t-com">// obećano dete ne postoji</span></pre>
+<p>Obe varijante, i treća po nivoima, su korak po korak prikazane u zadatku <a href="../problems/leetcode_0297_serialize_deserialize_binary_tree/index.html#jedan_znak">Serialize and Deserialize Binary Tree</a>.</p></div></section>
+<section><h3>Provera bez pravljenja</h3><div><p>Da li je poruka cela može da se sazna i bez ijednog čvora. Dovoljno je brojati <b>mesta koja čekaju</b>. Na početku je jedno, za koren. Čvor zauzme jedno mesto, a donese onoliko koliko dece ima:</p>
+<pre><span class="t-com">/// Za svaki čvor koliko dece ima, redom čvor pa cela njegova podstabla.</span>
+<span class="t-com">/// Vraća koliko delova zauzima prvo stablo, ili None ako je prekinuto.</span>
+<span class="t-kw">fn</span> tree_length(kids: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting = 1_usize;
+    <span class="t-kw">for</span> (i, k) <span class="t-kw">in</span> kids.iter().enumerate() {
+        waiting = (waiting - <span class="t-num">1</span>).checked_add(*k)?; <span class="t-com">// waiting je ovde bar 1</span>
+        <span class="t-kw">if</span> waiting == <span class="t-num">0</span> {
+            <span class="t-kw">return</span> <span class="t-ty">Some</span>(i + <span class="t-num">1</span>);
+        }
+    }
+    <span class="t-ty">None</span>
+}
+
+assert_eq!(tree_length(&amp;[<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert_eq!(tree_length(&amp;[<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]), <span class="t-ty">None</span>);       <span class="t-com">// jedno mesto još čeka</span>
+assert_eq!(tree_length(&amp;[<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">0</span>]), <span class="t-ty">Some</span>(<span class="t-num">2</span>)); <span class="t-com">// iza prvog je drugo stablo</span></pre>
+<p>Poruka je ispravna kad je vraćena dužina jednaka celoj dužini. Kad nije, zna se i gde počinje višak. Zapis sa oznakama za prazna mesta je poseban slučaj: broj je čvor sa dvoje dece, a taraba čvor bez dece. Korak po korak je u zadatku <a href="../problems/leetcode_0331_verify_preorder_serialization/index.html#slobodna_mesta">Verify Preorder Serialization of a Binary Tree</a>.</p></div></section>
+<section><h3>Tekst ili bajtovi</h3><div><div class="scroll"><table><thead><tr><th></th><th>Tekst</th><th>Bajtovi</th></tr></thead><tbody><tr><td>primer</td><td>JSON, CSV, <code>5,3,#,</code></td><td>broj u četiri bajta, spakovani bitovi</td></tr><tr><td>čitljivo čoveku</td><td>da</td><td>ne</td></tr><tr><td>veličina</td><td>veća</td><td>manja</td></tr><tr><td>brzina</td><td>brojevi se pretvaraju u cifre i nazad</td><td>brojevi se samo prepišu</td></tr><tr><td>granica podatka</td><td>razdvajač i izuzeci</td><td>stalna dužina, ili dužina ispred</td></tr></tbody></table></div>
+<p>Tekst se bira kad poruku neko gleda, menja rukom ili čita drugi program. Bajtovi se biraju kad je poruka velika ili česta. Kod bajtova mora da se dogovori i njihov redosled, što rade <a href="from-be-bytes-i-to-be-bytes.html">to_be_bytes i from_be_bytes</a>.</p></div></section>
+<section><h3>Provera</h3><div><p>Najjači test je krug: zapiši, pročitaj, uporedi sa početnim. Pusti ga na slučajnim strukturama, i obavezno na ovima:</p>
+<ul><li>prazna struktura, i ona sa jednim elementom;</li><li>ponovljene vrednosti, jer otkrivaju postupke koji se oslanjaju na to da su različite;</li><li>najmanja i najveća dozvoljena vrednost;</li><li>najdublji mogući oblik, zbog rekurzije.</li></ul>
+<p>Krug ne otkriva sve. Ako i pisanje i čitanje imaju istu grešku, ona se poništi. Zato vredi imati i bar jednu poruku upisanu u test znak po znak.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dubina.</b> Rekurzivno čitanje poruke iz tuđih ruku može da prepuni stack i obori program. Ili ograniči dubinu, ili čitaj sa sopstvenim stekom.</li><li><b>Poverenje.</b> Poruka spolja može da bude skraćena ili namerno pogrešna. Čitač tada treba da vrati grešku, kao <code>read</code> iznad, a ne da pukne ili tiho vrati nešto drugo.</li><li><b>Obećana dužina.</b> Ako poruka kaže da sledi milijardu elemenata, ne zauzimaj odmah memoriju za njih.</li><li><b>Verzija.</b> Fajl zapisan danas čitaće program od sledeće godine. Broj verzije na početku košta jedan bajt, a bez njega se stari i novi oblik ne razlikuju.</li><li><b>Deljeni delovi.</b> Kad dva mesta vode na isti čvor, običan obilazak ga zapiše dvaput, a krug obilazi beskonačno. Tada se čvorovi numerišu, pa se zapisuju brojevi; vidi <a href="mapa-starih-na-nove.html">Old-to-new map</a>.</li></ul></div></section>
+<section><h3>Veza sa kanonskim oblikom</h3><div><p>Ako jednake strukture uvek daju istu poruku, ona je i <a href="kanonski-oblik.html">kanonski oblik</a>: može da bude ključ u heš tabeli, ili da se dve strukture uporede kao dva teksta. Serijalizacija to sama po sebi ne garantuje. Na primer, isti JSON objekat sme da ima polja u različitom redosledu.</p></div></section>
+<section><h3>U svom programu</h3><div><p>U Rustu se za ovo najčešće uzima paket <code>serde</code>, sa formatom po izboru. Struktura dobije <code>#[derive(Serialize, Deserialize)]</code>, a kod se ne piše. Sopstveni zapis ima smisla kad je veličina presudna, kad je struktura preduboka za rekurziju, ili kad oblik poruke određuje neko drugi.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0297_serialize_deserialize_binary_tree/index.html">297. Serialize and Deserialize Binary Tree</a>: Binarno stablo pretvori u tekst, i iz tog teksta vrati isto stablo.</li><li><a href="../problems/leetcode_0331_verify_preorder_serialization/index.html">331. Verify Preorder Serialization of a Binary Tree</a>: Da li je tekst ispravan zapis binarnog stabla redom čvor, levo, desno? Stablo se ne pravi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bijekcija.html">Bijection</a><a class="tag" href="pakovanje-u-bite.html">Bit packing</a><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="escaping.html">Escaping</a><a class="tag" href="from-be-bytes-i-to-be-bytes.html">from_be_bytes and to_be_bytes</a><a class="tag" href="prefiks-duzine.html">Length prefix</a><a class="tag" href="rastavljanje-po-gramatici.html">Recursive descent parsing</a><a class="tag" href="stablo-iz-obilazaka.html">Tree from traversals</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":137,"of":176,"prev":{"name":"Self join","href":"samospajanje.html"},"next":{"name":"Shift-And","href":"shift-and.html"}}]);</script>
+</body>
+</html>

@@ -367,7 +367,7 @@ zajedno:          100 1000 1001      0, 3, 7 i 10</pre>`],
     number: 39, title: "Combination Sum", difficulty: "Srednje", url: "https://leetcode.com/problems/combination-sum/",
     meta: {
       date: "2026-12-13",
-      card: "čeka: Izbor stavki do zadatog zbira",
+      card: "izbor-do-zbira",
       summary: "Sve kombinacije datih brojeva čiji je zbir jednak traženom, kad isti broj sme da se uzme više puta",
       topics: ["Combinations", "Array", "Bit manipulation"],
       techniques: ["Dynamic programming", "Brute force", "Pruning", "Knapsack", "Recursion", "Doubling", "Backtracking"],

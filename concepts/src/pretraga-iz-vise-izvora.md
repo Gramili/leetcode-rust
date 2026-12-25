@@ -123,4 +123,4 @@ Nekad je zadato mnogo početaka i jedan cilj, na primer „koja je od pet ekipa 
 - **Svi izvori ulaze pre početka.** Ako drugi uđe tek kad se red isprazni, prvi dolazak više nije najkraći, pa brojevi moraju da se popravljaju.
 - **Oznaka pri ulasku u red**, a ne pri izlasku. Važi i za same izvore, inače isti izvor zadat dvaput uđe dvaput.
 - **Bez izvora** nema ni jednog broja. Mesta ostaju neoznačena, i to treba razlikovati od nule.
-- **Najbliži od svih, a ne zbir.** Ako se traži mesto sa najmanjim ukupnim putem do svih izvora, talasi ne smeju da se spoje. Tada ide posebna pretraga od svakog izvora.
+- **Najbliži od svih, a ne zbir.** Ako se traži mesto sa najmanjim ukupnim putem do svih izvora, talasi ne smeju da se spoje. Tada ide [posebna pretraga od svakog izvora](problem:0317#od_zgrada).

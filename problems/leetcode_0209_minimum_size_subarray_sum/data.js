@@ -132,7 +132,7 @@ window.LC_DATA = {
      "klizni-prozor.html"
     ],
     [
-     "Subarray",
+     "Subsequence and subarray",
      "podniz.html"
     ]
    ]

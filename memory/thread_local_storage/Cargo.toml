@@ -1,0 +1,5 @@
+[package]
+name = "mem_thread_local_storage"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

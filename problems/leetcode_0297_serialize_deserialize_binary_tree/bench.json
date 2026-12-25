@@ -1,0 +1,26 @@
+{
+  "both": [
+    {"n": 10, "preorder": 1549.9, "levels": 2060.2, "one_char": 811.7},
+    {"n": 100, "preorder": 13582.4, "levels": 16503.8, "one_char": 6400.2},
+    {"n": 1000, "preorder": 134103.2, "levels": 147354.5, "one_char": 63180.0},
+    {"n": 10000, "preorder": 1325397.2, "levels": 1535525.4, "one_char": 595791.6}
+  ],
+  "write": [
+    {"n": 10, "preorder": 683.8, "levels": 953.1, "one_char": 357.8},
+    {"n": 100, "preorder": 5347.4, "levels": 6764.7, "one_char": 2313.9},
+    {"n": 1000, "preorder": 46283.8, "levels": 68086.2, "one_char": 21720.6},
+    {"n": 10000, "preorder": 537565.3, "levels": 688790.0, "one_char": 178551.5}
+  ],
+  "read": [
+    {"n": 10, "preorder": 835.3, "levels": 1074.8, "one_char": 446.5},
+    {"n": 100, "preorder": 8902.6, "levels": 10812.0, "one_char": 5714.6},
+    {"n": 1000, "preorder": 86668.0, "levels": 104961.2, "one_char": 54537.1},
+    {"n": 10000, "preorder": 872533.4, "levels": 1018334.0, "one_char": 471107.7}
+  ],
+  "chain": [
+    {"n": 10, "preorder": 1503.9, "levels": 1816.2, "one_char": 761.9},
+    {"n": 100, "preorder": 14128.1, "levels": 15356.7, "one_char": 6217.0},
+    {"n": 1000, "preorder": 141510.3, "levels": 151124.0, "one_char": 69251.9},
+    {"n": 10000, "preorder": 1379605.4, "levels": 1532787.6, "one_char": 687532.9}
+  ]
+}

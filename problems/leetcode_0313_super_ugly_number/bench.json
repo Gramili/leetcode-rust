@@ -1,0 +1,24 @@
+{
+  "k4": [
+    {"n": 1, "check_each": 29.2, "pointers": 79.0, "winner_tree": 94.9, "heap": 75.8, "packed_heap": 85.5, "all_products": 40.8},
+    {"n": 10, "check_each": 1212.3, "pointers": 164.9, "winner_tree": 191.2, "heap": 211.4, "packed_heap": 183.6, "all_products": 431.2},
+    {"n": 100, "check_each": 1987965.8, "pointers": 1572.8, "winner_tree": 2058.5, "heap": 3040.9, "packed_heap": 2491.9, "all_products": 6080.6},
+    {"n": 1000, "check_each": null, "pointers": 15618.6, "winner_tree": 27606.2, "heap": 36283.1, "packed_heap": 31660.5, "all_products": 88055.8}
+  ],
+  "k30": [
+    {"n": 1, "check_each": 108.5, "pointers": 92.0, "winner_tree": 199.4, "heap": 170.4, "packed_heap": 133.7, "all_products": 41.0},
+    {"n": 10, "check_each": 3396.0, "pointers": 396.6, "winner_tree": 300.9, "heap": 317.8, "packed_heap": 237.4, "all_products": 1161.4},
+    {"n": 100, "check_each": 95047.9, "pointers": 4723.4, "winner_tree": 2399.7, "heap": 4119.9, "packed_heap": 2867.0, "all_products": 15582.7},
+    {"n": 1000, "check_each": 3371667.5, "pointers": 50854.2, "winner_tree": 34189.7, "heap": 63719.9, "packed_heap": 41118.3, "all_products": 249736.2},
+    {"n": 10000, "check_each": 88616782.0, "pointers": 547974.2, "winner_tree": 435606.9, "heap": 896774.0, "packed_heap": 562378.1, "all_products": 3633455.0},
+    {"n": 100000, "check_each": null, "pointers": 5921413.0, "winner_tree": 5601207.0, "heap": 11896112.0, "packed_heap": 7192602.0, "all_products": null}
+  ],
+  "k100": [
+    {"n": 1, "check_each": 338.1, "pointers": 133.1, "winner_tree": 375.2, "heap": 451.7, "packed_heap": 248.5, "all_products": 48.1},
+    {"n": 10, "check_each": 7965.1, "pointers": 933.7, "winner_tree": 508.3, "heap": 599.8, "packed_heap": 364.3, "all_products": 2900.3},
+    {"n": 100, "check_each": 119502.9, "pointers": 9756.7, "winner_tree": 2872.0, "heap": 4725.3, "packed_heap": 3428.1, "all_products": 31355.2},
+    {"n": 1000, "check_each": 2460807.0, "pointers": 100344.8, "winner_tree": 34007.2, "heap": 66790.5, "packed_heap": 46285.8, "all_products": 395428.4},
+    {"n": 10000, "check_each": 53700712.0, "pointers": 1033146.5, "winner_tree": 418538.3, "heap": 916161.4, "packed_heap": 623981.3, "all_products": 5952910.0},
+    {"n": 100000, "check_each": null, "pointers": 10772840.0, "winner_tree": 5161297.0, "heap": 11879422.0, "packed_heap": 7651647.0, "all_products": null}
+  ]
+}

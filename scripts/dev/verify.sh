@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Sve provere. Nezavisni delovi idu uporedo; ako neki padne, ispiše se ceo njegov izlaz i kraj je greška.
-#   scripts/dev/verify.sh
+#   scripts/dev/verify.sh             sve
+#   scripts/dev/verify.sh glavno      sve osim otvaranja stranica
+#   scripts/dev/verify.sh stranice    samo otvaranje stranica; kad je memorije malo: STRANICA=2
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 logs=$(mktemp -d); trap 'rm -rf "$logs"' EXIT
 export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-6}
 # Najviše toliko poslova odjednom; sledeći počinje čim se neki završi.
 limit=${POSLOVA:-7}
+part=${1:-sve}
+[[ $part =~ ^(sve|glavno|stranice)$ ]] || { echo "nepoznat deo: $part"; exit 1; }
 names=(); pids=()
 job() {
   local name=$1; shift
@@ -26,22 +30,26 @@ finish() {
 doctests() {
   RUSTC_BOOTSTRAP=1 cargo test --workspace --doc 2>&1 | awk '/^test result/ { ok += $4; bad += $6 } /FAILED|^error/ { print } END { print "testova prošlo:", ok, "palo:", bad }'
 }
+if [ "$part" != stranice ]; then
 job fmt cargo fmt --check
 job clippy cargo clippy -q --workspace --all-targets -- -D warnings
 # Ne običan `cargo test --workspace`: vidi CLAUDE.md, „Novi zadatak“.
 job testovi node scripts/dev/tests.mjs 4
 job doktestovi doctests
-# Prekoračenje se u release izdanju ponaša drugačije, pa taj paket ide i tako.
-job release cargo test -q --release -p pat_explicit_overflow --lib
+# Prekoračenje i `debug_assert` se u release izdanju ponašaju drugačije, pa ti paketi idu i tako.
+job release cargo test -q --release -p pat_explicit_overflow -p pat_panic_or_result --lib
 # Najduži delovi idu prvi, da na kraju niko ne ostane sam.
-for part in {1..8}; do job "memory $part" node scripts/dev/build_algorithms.mjs memory --deo=$part/8; done
-for part in {1..12}; do job "zadaci $part" node scripts/dev/build.mjs --deo=$part/12; done
+for i in {1..8}; do job "memory $i" node scripts/dev/build_algorithms.mjs memory --deo=$i/8; done
+for i in {1..12}; do job "zadaci $i" node scripts/dev/build.mjs --deo=$i/12; done
 for unit in algorithms data_structures patterns rust_patterns architecture; do job "$unit" node scripts/dev/build_algorithms.mjs "$unit"; done
 job putanje node scripts/dev/paths.mjs
 job kartice node scripts/dev/check_cards.mjs
 finish
 job log node scripts/dev/log.mjs
 finish
-job stranice node scripts/dev/check_pages.mjs
+fi
+if [ "$part" != glavno ]; then
+job stranice env POSLOVA="${STRANICA:-4}" node scripts/dev/check_pages.mjs
 finish
-echo "sve provere prošle"
+fi
+echo "provere prošle: $part"

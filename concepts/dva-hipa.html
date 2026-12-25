@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two heaps</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Two heaps</h1><p><b>Dva hipa.</b> Podaci podeljeni na manju i veću polovinu, svaka u svom hipu, sa vrhovima okrenutim ka granici. Zna se šta je na granici, a ostatak ostaje neuređen.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Brojevi stižu jedan po jedan, a u svakom trenutku treba znati koji je <b>u sredini</b>. Jedan <a href="binaryheap.html">hip</a> to ne ume: on zna samo najveći, a sredina je zatrpana negde ispod njega. Uređen niz ume, ali za svaki nov broj pomera sve iza njega.</p>
+<p>Potrebno je nešto između: dovoljno reda da se vidi sredina, a ne više od toga.</p></div></section>
+<section><h3>Raspored</h3><div><p>Brojevi se podele na dve grupe, tako da nijedan iz manje nije veći od nekog iz veće. Svaka grupa ide u svoj hip, a hipovi su okrenuti jedan ka drugom:</p>
+<ul><li>manja polovina, <code>low</code>, ima na vrhu <b>najveći</b> svoj broj;</li><li>veća polovina, <code>high</code>, ima na vrhu <b>najmanji</b> svoj broj.</li></ul>
+<div class="strip"><div class="step"><span>svi, uređeni</span><div class="cells"><span class="c "><b>35</b></span><span class="c "><b>50</b></span><span class="c active"><b>80</b><small>low</small></span><span class="c compare"><b>240</b><small>high</small></span><span class="c "><b>620</b></span><span class="c "><b>910</b></span></div></div><div class="step"><span>low, kako stoji u nizu</span><div class="cells"><span class="c active"><b>80</b><small>vrh</small></span><span class="c "><b>50</b></span><span class="c "><b>35</b></span></div></div><div class="step"><span>high, kako stoji u nizu</span><div class="cells"><span class="c compare"><b>240</b><small>vrh</small></span><span class="c "><b>620</b></span><span class="c "><b>910</b></span></div></div></div>
+<p>Dva vrha su dva broja uz samu granicu. Sve ispod njih je samo delimično uređeno, i zato je jeftino.</p></div></section>
+<section><h3>Dva pravila</h3><div><ol><li><b>Red:</b> vrh <code>low</code> nije veći od vrha <code>high</code>.</li><li><b>Veličina:</b> <code>low</code> ima isto brojeva kao <code>high</code>, ili jedan više.</li></ol>
+<p>Iz njih odmah sledi <a href="medijana.html">medijana</a>: ako je <code>low</code> veći, to je njegov vrh. Ako su jednaki, to je prosek dva vrha. Kome odgovara da veći bude <code>high</code>, može i tako, samo pravilo mora da bude jedno i stalno.</p></div></section>
+<section><h3>Dodavanje</h3><div><p>Pravilo o veličini kaže koja polovina sada raste. Pravilo o redu kaže koji broj u nju sme da uđe: onaj na strani granice koja joj pripada. Dovoljno je pogledati <b>vrh suprotne</b> polovine.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+<span class="t-kw">use</span> std::mem;
+
+#[derive(<span class="t-ty">Default</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Halves</span> {
+    low: <span class="t-ty">BinaryHeap</span>&lt;<span class="t-ty">i32</span>&gt;,
+    high: <span class="t-ty">BinaryHeap</span>&lt;<span class="t-ty">Reverse</span>&lt;<span class="t-ty">i32</span>&gt;&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Halves</span> {
+    <span class="t-kw">fn</span> add(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, x: <span class="t-ty">i32</span>) {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.low.len() == <span class="t-kw">self</span>.high.len() {
+            <span class="t-com">// Raste low: ulazi manji od x i vrha high.</span>
+            <span class="t-kw">let</span> moved = <span class="t-kw">match</span> <span class="t-kw">self</span>.high.peek_mut() {
+                <span class="t-ty">Some</span>(<span class="t-kw">mut</span> top) <span class="t-kw">if</span> x &gt; top.<span class="t-num">0</span> =&gt; mem::replace(&amp;<span class="t-kw">mut</span> top.<span class="t-num">0</span>, x),
+                _ =&gt; x,
+            };
+            <span class="t-kw">self</span>.low.push(moved);
+        } <span class="t-kw">else</span> {
+            <span class="t-com">// Raste high: ulazi veći od x i vrha low.</span>
+            <span class="t-kw">let</span> moved = <span class="t-kw">match</span> <span class="t-kw">self</span>.low.peek_mut() {
+                <span class="t-ty">Some</span>(<span class="t-kw">mut</span> top) <span class="t-kw">if</span> x &lt; *top =&gt; mem::replace(&amp;<span class="t-kw">mut</span> *top, x),
+                _ =&gt; x,
+            };
+            <span class="t-kw">self</span>.high.push(<span class="t-ty">Reverse</span>(moved));
+        }
+    }
+
+    <span class="t-com">/// Donja i gornja sredina; iste su kad je brojeva neparno.</span>
+    <span class="t-kw">fn</span> middle(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt; {
+        <span class="t-kw">let</span> low = *<span class="t-kw">self</span>.low.peek()?;
+        <span class="t-kw">match</span> <span class="t-kw">self</span>.high.peek() {
+            <span class="t-ty">Some</span>(&amp;<span class="t-ty">Reverse</span>(high)) <span class="t-kw">if</span> <span class="t-kw">self</span>.low.len() == <span class="t-kw">self</span>.high.len() =&gt; {
+                <span class="t-ty">Some</span>((low, high))
+            }
+            _ =&gt; <span class="t-ty">Some</span>((low, low)),
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> halves = <span class="t-ty">Halves</span>::default();
+assert_eq!(halves.middle(), <span class="t-ty">None</span>);
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">620</span>, <span class="t-num">35</span>, <span class="t-num">80</span>, <span class="t-num">240</span>, <span class="t-num">910</span>] {
+    halves.add(x);
+}
+assert_eq!(halves.middle(), <span class="t-ty">Some</span>((<span class="t-num">240</span>, <span class="t-num">240</span>)));
+halves.add(<span class="t-num">50</span>);
+assert_eq!(halves.middle(), <span class="t-ty">Some</span>((<span class="t-num">80</span>, <span class="t-num">240</span>)));</pre>
+<p>Korak po korak, sa oba hipa nacrtana kao stabla, je u zadatku <a href="../problems/leetcode_0295_find_median_from_data_stream/index.html#dva_hipa">Find Median from Data Stream</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka oba pravila važe, i neka raste <code>low</code>. Od svih brojeva u <code>high</code> i novog, granicu sme da pređe samo <b>najmanji</b>, inače bi u <code>high</code> ostao broj manji od nekog u <code>low</code>. Najmanji u <code>high</code> je na vrhu, pa je kandidat ili on ili novi. Jedno poređenje to razreši.</p>
+<p>Zato preko granice po dodavanju prelazi <b>najviše jedan</b> broj. Ostali ni ne saznaju da se nešto promenilo.</p></div></section>
+<section><h3>Oblik koji se češće viđa</h3><div><pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+<span class="t-kw">use</span> std::collections::<span class="t-ty">BinaryHeap</span>;
+
+<span class="t-kw">fn</span> add(low: &amp;<span class="t-kw">mut</span> <span class="t-ty">BinaryHeap</span>&lt;<span class="t-ty">i32</span>&gt;, high: &amp;<span class="t-kw">mut</span> <span class="t-ty">BinaryHeap</span>&lt;<span class="t-ty">Reverse</span>&lt;<span class="t-ty">i32</span>&gt;&gt;, x: <span class="t-ty">i32</span>) {
+    low.push(x);
+    <span class="t-kw">let</span> top = low.pop().unwrap(); <span class="t-com">// najveći iz low sigurno sme u high</span>
+    high.push(<span class="t-ty">Reverse</span>(top));
+    <span class="t-kw">if</span> high.len() &gt; low.len() {
+        <span class="t-kw">let</span> <span class="t-ty">Reverse</span>(back) = high.pop().unwrap();
+        low.push(back);
+    }
+}
+
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> low, <span class="t-kw">mut</span> high) = (<span class="t-ty">BinaryHeap</span>::new(), <span class="t-ty">BinaryHeap</span>::new());
+<span class="t-kw">for</span> x <span class="t-kw">in</span> [<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">4</span>] {
+    add(&amp;<span class="t-kw">mut</span> low, &amp;<span class="t-kw">mut</span> high, x);
+}
+assert_eq!(low.peek(), <span class="t-ty">Some</span>(&amp;<span class="t-num">4</span>));</pre>
+<p>Nema nijednog poređenja, i teško je pogrešiti: broj prosto prođe kroz oba hipa. Cena je tri do pet izmena hipa umesto najviše dve.</p></div></section>
+<section><h3>Koliko košta</h3><div><div class="scroll"><table><thead><tr><th>Radnja</th><th>Vreme</th></tr></thead><tbody><tr><td>dodavanje</td><td>O(log n)</td></tr><tr><td>pogled na granicu</td><td>O(1)</td></tr><tr><td>memorija</td><td>O(n), svaki broj je u tačno jednom hipu</td></tr></tbody></table></div></div></section>
+<section><h3>Ne mora da bude polovina</h3><div><p>Granica može da stoji bilo gde. Ako <code>low</code> drži 90 % brojeva, na granici je p90. Menja se samo pravilo o veličini. Jedan par hipova prati jednu granicu, pa za tri percentila treba više od dva hipa, ili drugačija struktura.</p>
+<p>Isti raspored se javlja i kad dve strane nisu polovine istog spiska. Na primer, poslovi koji još nisu dostupni čekaju u hipu po ceni, a oni koji su postali dostupni prelaze u hip po dobiti. I tu elementi prelaze jednu granicu, a zanimljivi su samo vrhovi.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Jedno pitanje, na kraju.</b> Tada je dovoljno skupiti sve i pozvati <a href="izbor-k-tog-elementa.html">select_nth_unstable</a>, što je linearno.</li><li><b>Treba bilo koji percentil, unapred nepoznat.</b> Hip ne zna šta je ispod vrha. Bolji je uređen niz, ili brojanje po vrednosti.</li><li><b>Brojevi se i brišu.</b> Hip ne ume da nađe broj u sredini. Može <a href="lenjo-brisanje.html">lenjo brisanje</a>, ali se tada veličine polovina moraju brojati posebno, samo za važeće. Često je jednostavniji par uređenih skupova (<a href="btreeset.html">BTreeSet</a>).</li><li><b>Tok bez kraja.</b> Oba hipa rastu sa brojem podataka. Za stalno praćenje servera se koristi brojanje po opsezima, koje ima stalnu veličinu.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Poređenje sa vrhom sopstvene polovine</b> nije dovoljno. Kad raste <code>low</code>, merodavan je vrh <code>high</code>.</li><li><b>Zaboravljen <a href="reverse.html">Reverse</a>.</b> Tada <code>high</code> na vrhu ima najveći broj, onaj najdalji od granice.</li><li><b>Popravljanje samo veličine.</b> Prebacivanje vrha iz veće u manju grupu čuva red. Ubacivanje novog broja u manju grupu, samo zato što je manja, ne čuva.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0295_find_median_from_data_stream/index.html">295. Find Median from Data Stream</a>: Brojevi stižu jedan po jedan, a u svakom trenutku može da se traži medijana svih do tada.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="btreeset.html">BTreeSet</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="lenjo-brisanje.html">Lazy deletion</a><a class="tag" href="medijana.html">Median</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="reverse.html">Reverse</a><a class="tag" href="dva-steka.html">Two stacks</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":169,"of":176,"prev":{"name":"Trie","href":"trie.html"},"next":{"name":"Two pointers","href":"dva-pokazivaca.html"}}]);</script>
+</body>
+</html>

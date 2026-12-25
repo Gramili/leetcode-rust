@@ -103,7 +103,7 @@
         <li><b>Niz se sam ne smanjuje.</b> <code>pop</code> i <code>clear</code> ostavljaju kapacitet; mesto vraća <code>shrink_to_fit</code>.</li></ul>`,
       article: [
         ["Isto važi i za String", `<p><code>String</code> je iznutra <code>Vec&lt;u8&gt;</code>. Koliko preseljenje košta kad se tekst sastavlja deo po deo, izmereno je na stranici <a href="../../rust_patterns/string_capacity/index.html">Reserve String capacity</a>.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: opšte pravilo iza greške E0502.</li><li><a href="../../concepts/vec.html"><b>Vec</b></a> i <a href="../../concepts/with-capacity.html"><b>with_capacity</b></a>: kao pojmovi.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../borrowing/index.html"><b>Shared and exclusive borrows</b></a>: opšte pravilo iza greške E0502.</li><li><a href="../../concepts/vec.html"><b>Vec</b></a> i <a href="../../concepts/with-capacity.html"><b>with_capacity</b></a>: kao pojmovi.</li><li><a href="../vec_reuse/index.html"><b>Reusing a Vec</b></a>: kako se jednom traženo mesto koristi ponovo.</li><li><a href="../vec_deque_ring/index.html"><b>VecDeque in memory</b></a>: red koji raste na obe strane.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#capacity-and-reallocation" target="_blank" rel="noopener">Capacity and reallocation</a>, <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#guarantees" target="_blank" rel="noopener">Guarantees</a> i <a href="https://doc.rust-lang.org/error_codes/E0502.html" target="_blank" rel="noopener">E0502</a>.</p>`],
       ],
     },

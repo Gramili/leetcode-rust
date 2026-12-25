@@ -400,7 +400,7 @@
           <li><a href="../../rust_patterns/iterators/index.html"><b>Iterators</b></a>: isti lanac bez niti, u kome izlaz vuče.</li>
           <li><a href="../../patterns/chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a> liči na crtežu, ali tamo jedna karika obično odgovori umesto ostalih. Ovde svaka stvar prođe kroz sve.</li>
           <li><a href="../events/index.html"><b>Events between modules</b></a>: tamo jedan događaj čita više njih, svako za sebe. Ovde svaku stvar uzme tačno jedan korak.</li>
-          <li><a href="../../data_structures/ring_buffer/index.html"><b>Ring buffer</b></a>: prirodan oblik za cev ograničene veličine, i za „baci najstariju“.</li></ul>`],
+          <li><a href="../../data_structures/ring_buffer/index.html"><b>Ring buffer</b></a>: prirodan oblik za cev ograničene veličine, i za „baci najstariju“.</li><li><a href="../microkernel/index.html"><b>Microkernel and plugins</b></a>: koraci koje dodaju drugi, kroz isti ugovor.</li></ul>`],
       ],
     },
   });

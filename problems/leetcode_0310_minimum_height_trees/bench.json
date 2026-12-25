@@ -1,0 +1,26 @@
+{
+  "tree": [
+    {"n": 10, "every_root": 2616.0, "longest_path": 696.8, "reroot": 563.9, "peel_layers": 280.7, "peel_lists": 838.4},
+    {"n": 100, "every_root": 190957.4, "longest_path": 4916.6, "reroot": 4606.0, "peel_layers": 2604.3, "peel_lists": 11615.4},
+    {"n": 1000, "every_root": 14012669.8, "longest_path": 50627.3, "reroot": 47517.3, "peel_layers": 31445.3, "peel_lists": 110022.7},
+    {"n": 20000, "every_root": null, "longest_path": 1454303.5, "reroot": 1339699.7, "peel_layers": 649757.5, "peel_lists": 2713317.3}
+  ],
+  "chain": [
+    {"n": 10, "every_root": 3325.5, "longest_path": 673.7, "reroot": 518.2, "peel_layers": 260.4, "peel_lists": 793.0},
+    {"n": 100, "every_root": 245615.9, "longest_path": 4025.6, "reroot": 3665.9, "peel_layers": 1902.5, "peel_lists": 10443.2},
+    {"n": 1000, "every_root": 24997676.0, "longest_path": 44587.6, "reroot": 38974.9, "peel_layers": 24784.3, "peel_lists": 102632.7},
+    {"n": 20000, "every_root": null, "longest_path": 1488338.0, "reroot": 1221472.0, "peel_layers": 521975.9, "peel_lists": 2965292.0}
+  ],
+  "star": [
+    {"n": 10, "every_root": 2523.7, "longest_path": 517.7, "reroot": 456.1, "peel_layers": 256.0, "peel_lists": 800.1},
+    {"n": 100, "every_root": 87587.3, "longest_path": 3183.0, "reroot": 3210.4, "peel_layers": 1911.8, "peel_lists": 8976.7},
+    {"n": 1000, "every_root": 5317053.0, "longest_path": 35953.2, "reroot": 34980.0, "peel_layers": 24123.8, "peel_lists": 79969.4},
+    {"n": 20000, "every_root": null, "longest_path": 916357.1, "reroot": 865406.8, "peel_layers": 507930.3, "peel_lists": 1973884.0}
+  ],
+  "ordered": [
+    {"n": 10, "every_root": 3084.4, "longest_path": 592.4, "reroot": 442.6, "peel_layers": 246.3, "peel_lists": 684.0},
+    {"n": 100, "every_root": 217721.1, "longest_path": 3386.9, "reroot": 3272.1, "peel_layers": 1877.5, "peel_lists": 8777.1},
+    {"n": 1000, "every_root": 21333840.0, "longest_path": 37886.1, "reroot": 35462.8, "peel_layers": 24795.8, "peel_lists": 84402.1},
+    {"n": 20000, "every_root": null, "longest_path": 796860.9, "reroot": 771085.0, "peel_layers": 493958.8, "peel_lists": 1757060.7}
+  ]
+}

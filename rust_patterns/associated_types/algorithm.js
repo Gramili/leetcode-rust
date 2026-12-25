@@ -317,7 +317,7 @@ note: multiple \`impl\`s satisfying
           <li><a href="../dispatch/index.html"><b>Enum, dyn or generics for dispatch</b></a>: kada trait uopšte treba da bude opšti, a kada <code>dyn</code>.</li>
           <li><a href="../custom_iterator/index.html"><b>Custom iterator instead of returning a Vec</b></a>: <code>type Item</code> u sopstvenom iteratoru.</li>
           <li><a href="../../patterns/abstract_factory/index.html"><b>Abstract Factory</b></a>: porodica delova vezana pridruženim tipovima.</li>
-          <li><a href="../../memory/generics/index.html"><b>Generics</b></a>: šta od opšteg koda ostane u gotovom programu.</li></ul>`],
+          <li><a href="../../memory/generics/index.html"><b>Generics</b></a>: šta od opšteg koda ostane u gotovom programu.</li><li><a href="../blanket_impl/index.html"><b>Blanket implementation</b></a>: kad se dva opšta <code>impl</code>-a sudare.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/book/ch20-02-advanced-traits.html" target="_blank" rel="noopener">Advanced Traits</a>, <a href="https://doc.rust-lang.org/reference/items/associated-items.html#associated-types" target="_blank" rel="noopener">Associated types</a>, <a href="https://doc.rust-lang.org/std/ops/trait.Mul.html" target="_blank" rel="noopener">std::ops::Mul</a>, <a href="https://doc.rust-lang.org/error_codes/E0283.html" target="_blank" rel="noopener">E0283</a> i <a href="https://doc.rust-lang.org/error_codes/E0119.html" target="_blank" rel="noopener">E0119</a>.</p>`],
       ],

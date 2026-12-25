@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eulerian path</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Eulerian path</h1><p><b>Ojlerov put.</b> Put kroz graf koji svaku vezu prelazi tačno jednom. Da li postoji vidi se iz broja veza po čvoru, a Hirholcerov postupak ga nađe u linearnom vremenu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je Ojlerov put</h3><div><p>Put kroz <a href="graf.html">graf</a> koji svaku <b>vezu</b> prelazi tačno jednom. Kroz isti čvor sme da prođe više puta. Ako se završi tamo gde je počeo, zove se Ojlerov krug.</p>
+<p>Ime je po Leonardu Ojleru, koji je 1736. rešio pitanje sedam mostova Kenigsberga: može li se prošetati preko svakog mosta tačno jednom? Odgovor je bio „ne“, i nije tražio isprobavanje šetnji, nego samo brojanje mostova.</p>
+<p>Slično pitanje, put koji svaki <b>čvor</b> obilazi tačno jednom, zove se Hamiltonov put. Zvuči kao isti zadatak, a za njega se ne zna nijedan brz postupak. Zato je prvo pitanje uvek: šta mora da se obiđe jednom, veze ili čvorovi?</p></div></section>
+<section><h3>Kada postoji</h3><div><p>Kroz čvor kroz koji se samo prolazi uđe se i izađe isti broj puta. Višak može da bude samo na početku i na kraju.</p>
+<p>Za veze sa smerom:</p>
+<ul><li><b>krug</b> postoji kad svaki čvor ima jednako ulaza i izlaza;</li><li><b>put</b> postoji i kad tačno jedan čvor ima jedan izlaz više (početak), a tačno jedan jedan ulaz više (kraj);</li><li>u oba slučaja se od početka mora moći stići do svake veze.</li></ul>
+<p>Za veze bez smera broji se koliko ih svaki čvor dodiruje. Krug postoji kad su svi ti brojevi parni, a put kad su neparna tačno dva: to su početak i kraj. U Kenigsbergu su neparna bila sva četiri dela grada.</p>
+<p>Za veze 0 → 1, 1 → 2, 2 → 0, 0 → 3:</p>
+<div class="strip"><div class="step"><span>čvor           </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>izlaza         </span><div class="cells"><span class="c compare"><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>ulaza          </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c found"><b>1</b></span></div></div></div>
+<p>Čvor 0 ima izlaz viška, pa je početak. Čvor 3 ima ulaz viška, pa je kraj. Drugačiji put ne postoji, kojim god redom da se ide.</p>
+<pre><span class="t-com">/// Početak Ojlerovog puta, ili None ako se brojevi ulaza i izlaza ne slažu.</span>
+<span class="t-com">/// Da li je sve povezano ovde se ne proverava.</span>
+<span class="t-kw">fn</span> start(n: <span class="t-ty">usize</span>, edges: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> balance = vec![0_i32; n]; <span class="t-com">// izlazi minus ulazi</span>
+    <span class="t-kw">for</span> &amp;(from, to) <span class="t-kw">in</span> edges {
+        balance[from] += <span class="t-num">1</span>;
+        balance[to] -= <span class="t-num">1</span>;
+    }
+    <span class="t-kw">if</span> balance.iter().any(|b| b.abs() &gt; <span class="t-num">1</span>) {
+        <span class="t-kw">return</span> <span class="t-ty">None</span>;
+    }
+    <span class="t-kw">let</span> extra: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).filter(|&amp;v| balance[v] == <span class="t-num">1</span>).collect();
+    <span class="t-kw">match</span> extra[..] {
+        <span class="t-com">// krug: može od bilo kog čvora koji ima vezu</span>
+        [] =&gt; edges.first().map(|e| e.<span class="t-num">0</span>),
+        [v] =&gt; <span class="t-ty">Some</span>(v),
+        _ =&gt; <span class="t-ty">None</span>,
+    }
+}
+
+assert_eq!(start(<span class="t-num">4</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, <span class="t-num">3</span>)]), <span class="t-ty">Some</span>(<span class="t-num">0</span>));
+assert_eq!(start(<span class="t-num">3</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>)]), <span class="t-ty">Some</span>(<span class="t-num">0</span>)); <span class="t-com">// krug</span>
+assert_eq!(start(<span class="t-num">3</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-num">2</span>)]), <span class="t-ty">None</span>);</pre>
+<p>Zbir svih razlika je uvek nula. Zato, kad nijedna nije veća od jedan, čvorova sa viškom izlaza ima koliko i onih sa viškom ulaza, i dovoljno je prebrojati prve.</p></div></section>
+<section><h3>Zašto pohlepno kretanje nije dovoljno</h3><div><p>Kad se ide bilo kojom slobodnom vezom, put se pre ili kasnije zaglavi. Može se zaglaviti <b>samo na kraju</b>: u svakom drugom čvoru je posle ulaska ostao bar jedan izlaz. Ali veze koje su preskočene ostaju iza.</p>
+<p>U primeru gore, ako se iz 0 odmah ode u 3, put je gotov, a tri veze su neiskorišćene.</p></div></section>
+<section><h3>Hirholcerov postupak</h3><div><p>Preskočene veze uvek čine krugove koji se vraćaju u neki čvor na već nađenom putu. Dovoljno je da se umetnu na to mesto. Postupak (Carl Hierholzer, 1873) to radi bez umetanja, jer put zapisuje od kraja:</p>
+<ol><li>idi bilo kojom neiskorišćenom vezom dok može, i čuvaj putanju na <a href="stek.html">steku</a>;</li><li>kad iz čvora na vrhu nema više veza, skini ga i upiši u rezultat;</li><li>ako iz novog vrha ima još veza, nastavi odatle prvim korakom;</li><li>kad se stek isprazni, okreni rezultat.</li></ol>
+<div class="strip"><div class="step"><span>0 pa 3, zaglavljeno  </span><div class="cells"><span class="c "><b>0</b></span><span class="c active"><b>3</b></span></div></div><div class="step"><span>upisan 3             </span><div class="cells"><span class="c active"><b>0</b></span><span class="word">→</span><span class="c found"><b>3</b></span></div></div><div class="step"><span>novi krug iz 0       </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c active"><b>0</b></span><span class="word">→</span><span class="c "><b>3</b></span></div></div><div class="step"><span>upisani 0, 2, 1, 0   </span><div class="cells"><span class="c found"><b>0</b></span><span class="c found"><b>1</b></span><span class="c found"><b>2</b></span><span class="c found"><b>0</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Poslednji red je već okrenut. Kod dopisuje na kraj niza, pa mu je rezultat 3, 0, 2, 1, 0, i tek okrenut je put.</p>
+<pre><span class="t-kw">fn</span> euler_path(n: <span class="t-ty">usize</span>, edges: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)], start: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = vec![<span class="t-ty">Vec</span>::new(); n];
+    <span class="t-kw">for</span> &amp;(from, to) <span class="t-kw">in</span> edges.iter().rev() {
+        out[from].push(to);
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> path = vec![start];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> route = <span class="t-ty">Vec</span>::with_capacity(edges.len() + <span class="t-num">1</span>);
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(&amp;at) = path.last() {
+        <span class="t-kw">match</span> out[at].pop() {
+            <span class="t-ty">Some</span>(to) =&gt; path.push(to),
+            <span class="t-ty">None</span> =&gt; {
+                path.pop();
+                route.push(at);
+            }
+        }
+    }
+    route.reverse();
+    <span class="t-com">// koraci puta moraju da budu baš zadate veze, svaka jednom</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> steps: <span class="t-ty">Vec</span>&lt;_&gt; = route.windows(<span class="t-num">2</span>).map(|w| (w[<span class="t-num">0</span>], w[<span class="t-num">1</span>])).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> given = edges.to_vec();
+    steps.sort_unstable();
+    given.sort_unstable();
+    (steps == given).then_some(route)
+}
+
+<span class="t-kw">let</span> edges = [(<span class="t-num">0</span>, <span class="t-num">3</span>), (<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>)];
+assert_eq!(euler_path(<span class="t-num">4</span>, &amp;edges, <span class="t-num">0</span>), <span class="t-ty">Some</span>(vec![<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">3</span>]));
+<span class="t-com">// dva odvojena kruga: do drugog se ne stiže</span>
+assert_eq!(euler_path(<span class="t-num">4</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">2</span>)], <span class="t-num">0</span>), <span class="t-ty">None</span>);
+<span class="t-com">// dva izlaza iz 0, a nema povratka</span>
+assert_eq!(euler_path(<span class="t-num">3</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-num">2</span>)], <span class="t-num">0</span>), <span class="t-ty">None</span>);
+<span class="t-com">// svi koraci bi postojali, ali 2 -&gt; 1 dvaput, a 0 -&gt; 1 nijednom</span>
+assert_eq!(euler_path(<span class="t-num">3</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">0</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>)], <span class="t-num">0</span>), <span class="t-ty">None</span>);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Čvor se upiše tek kad iz njega nema više nijedne veze. Zato je sve što u konačnom putu dolazi posle njega već upisano.</p>
+<p>Dva uzastopna člana rezultata su uvek spojena vezom. Kad se čvor v upiše, na vrhu steka je čvor iz kog se u v došlo. Ako iz njega nema više veza, upisuje se on, i veza je tu. Ako ima, od njega kreće krug. Taj krug može da se zaglavi samo tamo gde je počeo, pa se pre v opet upiše isti čvor.</p>
+<p>Svaka veza se stavi na stek jednom i skine jednom, pa rezultat ima jedan član više nego što ima veza.</p>
+<p>Treći primer iz koda pokazuje šta se desi kad uslovi ne važe. Upišu se 1, pa 2, pa 0. Dužina je ispravna, ali veza 2 → 1 ne postoji. Zato <b>sama dužina nije dovoljna provera</b>: ili unapred proveri ulaze i izlaze, ili na kraju uporedi korake puta sa zadatim vezama, kao u kodu. Nije dovoljno ni da svaki korak bude neka postojeća veza, jer jedna može da se javi dvaput, a druga nijednom.</p></div></section>
+<section><h3>Najmanji put po abecedi</h3><div><p>Kad puteva ima više, često se traži prvi po <a href="leksikografski-poredak.html">leksikografskom poretku</a>. Dovoljno je da se iz svakog čvora veze uzimaju od najmanje ka najvećoj. Veza koja se ne vraća u isti čvor vodi ka kraju. Ona će u rezultatu sama doći posle svih drugih iz tog čvora, jer je upisana prva.</p>
+<p>Ceo postupak, sa kartama umesto brojeva: <a href="../problems/leetcode_0332_reconstruct_itinerary/index.html#hirholcer">Reconstruct Itinerary</a>.</p></div></section>
+<section><h3>Flerijev postupak</h3><div><p>Drugi način je da se nijedna pogrešna veza ne uzme. Pre svakog koraka se proveri da li se posle njega može stići do svih preostalih veza. Ako ne može, uzima se druga. Put nastaje od početka i nikad se ne ispravlja, ali svaki korak traži nov obilazak grafa. Vidi <a href="../problems/leetcode_0332_reconstruct_itinerary/index.html#pogled_unapred">drugo rešenje istog zadatka</a>.</p></div></section>
+<section><h3>Složenost</h3><div><div class="scroll"><table><thead><tr><th>Postupak</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>da li postoji</td><td>O(n + e)</td><td>O(n)</td></tr><tr><td>Hirholcer</td><td>O(n + e), uz uređivanje O(n + e log e)</td><td>O(n + e)</td></tr><tr><td>Fleri</td><td>O(e · (n + e))</td><td>O(n + e)</td></tr><tr><td><a href="vracanje-unazad.html">vraćanje unazad</a></td><td>eksponencijalno</td><td>O(e)</td></tr></tbody></table></div>
+<p>Ovde je n broj čvorova, a e broj veza.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Crtanje bez dizanja olovke:</b> ploter, laser i mašina za sečenje gube vreme na prazan hod. Ako put ne postoji, traži se najmanje dodatnih veza koje ga omogućavaju.</li><li><b>Obilazak ulica:</b> čišćenje snega, pošta, snimanje mapa. Tu se mora proći svaka ulica, a ne svaka raskrsnica.</li><li><b>Spajanje delova u niz:</b> deonice bez rednih brojeva, ili kratki delovi DNK koji se preklapaju.</li><li><b>De Brojnov niz:</b> najkraći kružni niz cifara u kom se svaka kombinacija od k cifara javlja tačno jednom. Kombinacije su veze, a njihovi zajednički delovi čvorovi.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Veze i čvorovi.</b> Ako svaki čvor treba obići jednom, ovo ne pomaže.</li><li><b>Zaboravljena povezanost.</b> Brojevi ulaza i izlaza mogu da se slažu i kad se graf sastoji iz dva odvojena kruga.</li><li><b>Višestruke veze.</b> Dve iste veze su dve. Skup umesto spiska bi jednu izgubio.</li><li><b>Veze bez smera.</b> Svaka stoji u spisku oba čvora, pa pri korišćenju mora da se označi, da se ne bi prešla dvaput.</li><li><b>Upis pri ulasku.</b> Ako se čvor upiše čim se u njega dođe, rezultat je samo prvi pokušaj, bez umetnutih krugova.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0332_reconstruct_itinerary/index.html">332. Reconstruct Itinerary</a>: Od izmešanih avionskih karata sastavi put sa JFK koji svaku kartu troši tačno jednom, prvi po abecedi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":51,"of":176,"prev":{"name":"Escaping","href":"escaping.html"},"next":{"name":"Expand around center","href":"sirenje-iz-centra.html"}}]);</script>
+</body>
+</html>

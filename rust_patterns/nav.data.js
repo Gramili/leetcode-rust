@@ -23,6 +23,11 @@ window.LC_NAV = {
    "page": "explicit_overflow/index.html"
   },
   {
+   "title": "Panic or Result",
+   "group": "Error handling",
+   "page": "panic_or_result/index.html"
+  },
+  {
    "title": "Question mark instead of unwrap",
    "group": "Error handling",
    "page": "question_mark/index.html"
@@ -53,6 +58,16 @@ window.LC_NAV = {
    "page": "iterators/index.html"
   },
   {
+   "title": "Retain and drain instead of removing in a loop",
+   "group": "Iterators",
+   "page": "retain_drain/index.html"
+  },
+  {
+   "title": "Const generics for sizes",
+   "group": "Types as guarantees",
+   "page": "const_generics/index.html"
+  },
+  {
    "title": "Enum state instead of flags",
    "group": "Types as guarantees",
    "page": "enum_state/index.html"
@@ -73,6 +88,11 @@ window.LC_NAV = {
    "page": "parse_dont_validate/index.html"
   },
   {
+   "title": "Redacted Debug for secrets",
+   "group": "Types as guarantees",
+   "page": "redacted_debug/index.html"
+  },
+  {
    "title": "TryFrom instead of as",
    "group": "Types as guarantees",
    "page": "try_from_conversion/index.html"
@@ -91,6 +111,11 @@ window.LC_NAV = {
    "title": "Borrow instead of clone",
    "group": "Ownership and borrowing",
    "page": "borrow_not_clone/index.html"
+  },
+  {
+   "title": "Closure scope instead of returned guard",
+   "group": "Ownership and borrowing",
+   "page": "scoped_access/index.html"
   },
   {
    "title": "Entry API instead of double lookup",
@@ -138,6 +163,11 @@ window.LC_NAV = {
    "page": "associated_types/index.html"
   },
   {
+   "title": "Blanket implementation",
+   "group": "Traits and dispatch",
+   "page": "blanket_impl/index.html"
+  },
+  {
    "title": "Composition instead of Deref inheritance",
    "group": "Traits and dispatch",
    "page": "deref_polymorphism/index.html"
@@ -153,9 +183,29 @@ window.LC_NAV = {
    "page": "extension_trait/index.html"
   },
   {
+   "title": "Hash and Eq that agree",
+   "group": "Traits and dispatch",
+   "page": "hash_eq_contract/index.html"
+  },
+  {
+   "title": "Read and Write instead of File",
+   "group": "Traits and dispatch",
+   "page": "io_traits/index.html"
+  },
+  {
    "title": "Sealed trait instead of open trait",
    "group": "Traits and dispatch",
    "page": "sealed_trait/index.html"
+  },
+  {
+   "title": "Total order for floats",
+   "group": "Traits and dispatch",
+   "page": "total_order/index.html"
+  },
+  {
+   "title": "Atomic update instead of load and store",
+   "group": "Concurrency",
+   "page": "atomic_updates/index.html"
   },
   {
    "title": "Channels instead of shared state",

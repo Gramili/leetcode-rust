@@ -1,0 +1,23 @@
+{
+  "few": [
+    {"n": 5, "every_cell": 237.3, "medians": 174.7, "crossings": 159.8, "sorting": 164.2},
+    {"n": 10, "every_cell": 671.3, "medians": 283.0, "crossings": 271.3, "sorting": 291.4},
+    {"n": 50, "every_cell": 13210.4, "medians": 2704.1, "crossings": 1879.9, "sorting": 3017.2},
+    {"n": 100, "every_cell": 49336.1, "medians": 8108.1, "crossings": 4677.5, "sorting": 8835.7},
+    {"n": 200, "every_cell": 188060.2, "medians": 27245.5, "crossings": 12516.7, "sorting": 28515.6}
+  ],
+  "tenth": [
+    {"n": 5, "every_cell": 387.6, "medians": 273.1, "crossings": 160.0, "sorting": 276.6},
+    {"n": 10, "every_cell": 1634.4, "medians": 693.7, "crossings": 272.3, "sorting": 673.5},
+    {"n": 50, "every_cell": 317216.8, "medians": 7066.9, "crossings": 1857.1, "sorting": 8725.4},
+    {"n": 100, "every_cell": 4817312.0, "medians": 21771.5, "crossings": 4720.0, "sorting": 31000.3},
+    {"n": 200, "every_cell": 75923128.0, "medians": 77067.0, "crossings": 12675.4, "sorting": 113227.9}
+  ],
+  "half": [
+    {"n": 5, "every_cell": 662.2, "medians": 581.5, "crossings": 160.4, "sorting": 566.9},
+    {"n": 10, "every_cell": 3871.0, "medians": 1524.0, "crossings": 272.3, "sorting": 1641.6},
+    {"n": 50, "every_cell": 1553766.1, "medians": 18822.2, "crossings": 1836.1, "sorting": 26450.0},
+    {"n": 100, "every_cell": 25794950.5, "medians": 68828.4, "crossings": 4695.0, "sorting": 91904.7},
+    {"n": 200, "every_cell": 384936793.0, "medians": 267898.1, "crossings": 12739.2, "sorting": 385278.1}
+  ]
+}

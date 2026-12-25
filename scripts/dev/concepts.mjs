@@ -1,6 +1,6 @@
 // Stranice pojmova: concepts/src/*.md -> concepts/*.html. Poziva ga build.mjs.
 // Podržan je samo deo Markdowna koji se ovde koristi; na ostalo se javlja greška.
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** Grupe pojmova: polje u meta, stranica sa spiskom i njen tekst. */
@@ -155,6 +155,9 @@ export function writeConcepts(root, problems, { sources, bySlug }, paint) {
       if (kind === "pojam" && bySlug.has(id)) return `${id}.html`;
       const p = kind === "problem" && rowOf.get(Number(id));
       if (p && (!scene || p.scenes.includes(scene) || scene === "poredjenje")) return `../${p.row.page}${scene ? `#${scene}` : ""}`;
+      // Stranica iz celine van zadataka: celina:data_structures/fenwick_tree
+      const unit = /^celina:([a-z_]+\/\w+)$/.exec(to)?.[1];
+      if (unit && existsSync(join(root, unit, "algorithm.js"))) return `../${unit}/index.html`;
       throw new Error(`${c.slug}.md: veza „${to}“ ne vodi nikud`);
     };
     const sections = markdown(c.body, paint, resolve);

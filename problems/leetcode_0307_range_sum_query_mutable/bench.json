@@ -1,0 +1,26 @@
+{
+  "half": [
+    {"n": 10, "plain": 5.3, "prefix": 6.0, "blocks": 14.5, "segment": 12.1, "fenwick": 9.7},
+    {"n": 100, "plain": 8.4, "prefix": 9.7, "blocks": 19.1, "segment": 23.2, "fenwick": 12.9},
+    {"n": 1000, "plain": 20.3, "prefix": 33.6, "blocks": 25.7, "segment": 34.8, "fenwick": 15.0},
+    {"n": 10000, "plain": 155.5, "prefix": 297.5, "blocks": 30.9, "segment": 50.3, "fenwick": 18.0},
+    {"n": 30000, "plain": 506.8, "prefix": 1004.7, "blocks": 35.2, "segment": 56.8, "fenwick": 19.2},
+    {"n": 100000, "plain": 1908.4, "prefix": 4101.3, "blocks": 46.4, "segment": 68.0, "fenwick": 22.0}
+  ],
+  "reads": [
+    {"n": 10, "plain": 9.6, "prefix": 1.9, "blocks": 22.9, "segment": 16.1, "fenwick": 9.8},
+    {"n": 100, "plain": 16.1, "prefix": 2.0, "blocks": 32.9, "segment": 33.5, "fenwick": 14.2},
+    {"n": 1000, "plain": 39.5, "prefix": 2.5, "blocks": 45.3, "segment": 52.3, "fenwick": 17.5},
+    {"n": 10000, "plain": 305.0, "prefix": 7.7, "blocks": 54.4, "segment": 72.2, "fenwick": 21.0},
+    {"n": 30000, "plain": 999.5, "prefix": 22.1, "blocks": 63.9, "segment": 81.3, "fenwick": 22.8},
+    {"n": 100000, "plain": 3883.9, "prefix": 81.7, "blocks": 86.3, "segment": 91.7, "fenwick": 25.4}
+  ],
+  "writes": [
+    {"n": 10, "plain": 1.4, "prefix": 9.8, "blocks": 5.4, "segment": 8.9, "fenwick": 8.2},
+    {"n": 100, "plain": 1.5, "prefix": 17.4, "blocks": 5.5, "segment": 13.5, "fenwick": 10.1},
+    {"n": 1000, "plain": 1.7, "prefix": 63.5, "blocks": 5.6, "segment": 17.6, "fenwick": 12.2},
+    {"n": 10000, "plain": 4.6, "prefix": 586.1, "blocks": 5.7, "segment": 25.8, "fenwick": 15.4},
+    {"n": 30000, "plain": 11.3, "prefix": 1931.4, "blocks": 5.8, "segment": 28.8, "fenwick": 16.2},
+    {"n": 100000, "plain": 40.7, "prefix": 7758.7, "blocks": 6.7, "segment": 37.1, "fenwick": 20.0}
+  ]
+}

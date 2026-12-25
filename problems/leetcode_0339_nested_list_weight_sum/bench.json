@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "levels": 367.3, "open_lists": 383.6, "recursion": 269.7, "release": 176.4},
+    {"n": 100, "levels": 5102.5, "open_lists": 3317.1, "recursion": 2748.9, "release": 1800.6},
+    {"n": 1000, "levels": 40427.2, "open_lists": 33092.1, "recursion": 29633.1, "release": 20675.7},
+    {"n": 10000, "levels": 424953.9, "open_lists": 366695.3, "recursion": 343830.3, "release": 205858.8}
+  ],
+  "flat": [
+    {"n": 10, "levels": 107.7, "open_lists": 142.5, "recursion": 63.5, "release": 44.9},
+    {"n": 100, "levels": 526.9, "open_lists": 484.1, "recursion": 300.4, "release": 150.8},
+    {"n": 1000, "levels": 5633.9, "open_lists": 4171.9, "recursion": 3653.4, "release": 2267.7},
+    {"n": 10000, "levels": 62228.8, "open_lists": 41704.2, "recursion": 39360.1, "release": 27167.3}
+  ],
+  "deep": [
+    {"n": 10, "levels": 556.2, "open_lists": 441.8, "recursion": 261.0, "release": 212.0},
+    {"n": 100, "levels": 4581.0, "open_lists": 3430.4, "recursion": 3155.7, "release": 2713.2},
+    {"n": 1000, "levels": 36627.4, "open_lists": 33065.7, "recursion": 32290.2, "release": 26825.6},
+    {"n": 10000, "levels": 522477.9, "open_lists": 358361.2, "recursion": 362002.2, "release": 268575.3}
+  ]
+}

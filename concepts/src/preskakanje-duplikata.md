@@ -157,3 +157,5 @@ Najbolja provera su nizovi sa samo jednom vrednošću, kao `[0, 0, 0]`. Na njima
 U zadatku [Combination Sum II](problem:0040#vracanje) isto pravilo važi na svakom nivou rekurzije.
 
 U zadatku [Permutations II](problem:0047#oznake) uslov ima i treći deo: levi jednak broj mora još da bude slobodan.
+
+Isto pravilo radi i bez sortiranja, kad su iste vrednosti već jedna do druge, a red ne sme da se menja. U zadatku [Remove Invalid Parentheses](problem:0301#dve_strane) se iz niza istih zagrada brišu uvek prve, pa nijedan tekst ne nastane dvaput.

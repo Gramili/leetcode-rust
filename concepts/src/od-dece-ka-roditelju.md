@@ -2,7 +2,7 @@
 title: Bottom-up tree recursion
 serbian: Od dece ka roditelju
 summary: Dete izračuna svoj podatak i vrati ga roditelju, pa se svaki čvor obradi jednom umesto više puta.
-related: obilazak-stabla, pretraga-u-dubinu, rekurzija, binarno-stablo, memoizacija, dinamicko-programiranje, operator-upitnik, podeli-pa-vladaj
+related: obilazak-stabla, pretraga-u-dubinu, rekurzija, binarno-stablo, memoizacija, dinamicko-programiranje, operator-upitnik, podeli-pa-vladaj, dp-na-stablu
 ---
 ## Ideja
 
@@ -88,6 +88,8 @@ Dobra provera: napiši šta vraća prazno mesto i kako se od dva odgovora pravi 
 
 Dete ne mora da vrati broj. U zadatku [Lowest Common Ancestor of a Binary Tree](problem:0236#javljanja) vraća sam čvor koji je našlo, a roditelj kome se jave obe strane zna da je odgovor on.
 
+Kad se u čvoru nešto **bira**, dete vraća po jedan broj za svaku svoju odluku. U zadatku [House Robber III](problem:0337#dva_zbira) su to najveći zbir bez svoje kuće i najveći sa njom. Ta vrsta ima svoju stranicu, [DP na stablu](pojam:dp-na-stablu).
+
 ## Loša vest bez posebnog polja
 
 Kad je odgovor „nije u redu“, visina više nikome ne treba. Dve vrednosti tada mogu da stanu u jednu: `Some(visina)` ili `None`. Znak [?](pojam:operator-upitnik) prosleđuje `None` pravo do vrha, i usput preskače sve što nije pregledano.
@@ -135,7 +137,7 @@ Ovo je vrlo čest oblik u stvarnim programima: veličine foldera, zbirovi po kat
 
 Neki podaci ne zavise od dece, nego od **predaka**: dubina čvora, putanja do njega, dozvoljene granice vrednosti. Oni putuju naniže, kao parametar poziva, i čvor se obrađuje pre dece.
 
-Pitanje koje odlučuje: *ko zna odgovor?* Ako ga zna ono što je ispod, podatak ide naviše kao povratna vrednost. Ako ga zna ono što je iznad, ide naniže kao parametar. Dubina stabla može i jednim i drugim putem, i oba su u zadatku [Maximum Depth](problem:0104#poredjenje). Ako je potrebno oboje, ista funkcija prima parametar i vraća vrednost. Šta se sve nosi naniže i kada se proverava, piše na stranici [Put od korena do lista](pojam:put-od-korena-do-lista).
+Pitanje koje odlučuje: *ko zna odgovor?* Ako ga zna ono što je ispod, podatak ide naviše kao povratna vrednost. Ako ga zna ono što je iznad, ide naniže kao parametar. Dubina stabla može i jednim i drugim putem, i oba su u zadatku [Maximum Depth](problem:0104#poredjenje). Ako je potrebno oboje, ista funkcija prima parametar i vraća vrednost. U zadatku [Nested List Weight Sum](problem:0339#rekurzija) se vide oba smera u istoj funkciji: dubina ide naniže, a zbir naviše. Šta se sve nosi naniže i kada se proverava, piše na stranici [Put od korena do lista](pojam:put-od-korena-do-lista).
 
 ## Veza sa drugim tehnikama
 
@@ -149,6 +151,7 @@ Pitanje koje odlučuje: *ko zna odgovor?* Ako ga zna ono što je ispod, podatak 
 - **Krajnji odgovor nije uvek ono što vraća koren.** Najduži put između dva čvora može da leži ceo u levom podstablu. Tada se uz visinu vraća i najbolji do sada.
 - **Dubina.** Rekurzija otvori onoliko poziva koliko je stablo visoko. Za vrlo duboka stabla koristi spisak koji se čita unazad.
 - **Skraćeno `&&`.** Kad poziv usput i broji, `f(levo) && f(desno)` posle lošeg levog odgovora desnu stranu ne obiđe, i broj ispadne premali. Prvo oba poziva u dve promenljive, pa onda `&&`. Vidi se u zadatku [Count Univalue Subtrees](problem:0250#od_dece).
+- **Upitnik odmah iza poziva.** Isto važi za `f(levo)?` kad se usput traži najbolji: loša leva strana prekine funkciju pre nego što se desna pregleda. Prvo oba poziva, pa upitnik, kao u zadatku [Largest BST Subtree](problem:0333#od_dece).
 - **Rani prekid.** Ko vraća par `(visina, u_redu)`, a ne proveri drugo polje, obiđe celo stablo i kad je odgovor već poznat. Rezultat je tačan, samo je posao suvišan.
 
 ## Složenost

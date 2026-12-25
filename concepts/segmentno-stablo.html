@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment tree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Segment tree</h1><p><b>Segmentno stablo.</b> Odgovori za polovine, četvrtine i sve manje delove niza, pa se odgovor za bilo koji deo sastavi od nekoliko gotovih, i posle izmene.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Kako se problem prepoznaje</h3><div><p>Pita se za <b>bilo koji</b> deo niza, niz se između pitanja menja, a odgovor ne može da se dobije oduzimanjem. Najmanji broj slobodnih mesta između dve stanice, najveća temperatura u zadatom periodu, najduža serija pogodaka u delu utakmice.</p>
+<p>Za sam zbir je dovoljno i brže <a href="fenvikovo-stablo.html">Fenvikovo stablo</a>. Kod prozora koji samo klizi udesno za najveći je dovoljan <a href="monotoni-red.html">monotoni red</a>. Segmentno stablo je izbor kad nijedno od toga ne odgovara.</p></div></section>
+<section><h3>Jedino pitanje: da li se delovi spajaju</h3><div><p>Pre pisanja koda treba odgovoriti samo na ovo: ako znam odgovor za levi deo i odgovor za desni, znam li odgovor za oba zajedno, <b>bez gledanja elemenata</b>?</p>
+<div class="scroll"><table><thead><tr><th>Traži se</th><th>Spajanje</th><th>Može</th></tr></thead><tbody><tr><td>zbir, najmanji, najveći</td><td>jedna računska radnja</td><td>da</td></tr><tr><td>najveći zajednički delilac</td><td>delilac dva delioca</td><td>da</td></tr><tr><td>koliko puta se javlja najmanji</td><td>manji od dva; kod jednakih se brojevi saberu</td><td>da, uz dva broja</td></tr><tr><td>najveći zbir uzastopnih</td><td>vidi primer ispod</td><td>da, uz četiri broja</td></tr><tr><td>medijana, broj različitih</td><td>iz dve polovine se ne vidi celina</td><td>ne</td></tr></tbody></table></div>
+<p>Kad ne može odmah, često može uz još neki podatak po delu. To je pravi posao u ovoj tehnici; samo stablo je uvek isto.</p>
+<p>Radnja mora da bude i <b>asocijativna</b>: svejedno je da li se prvo spoje prva dva dela ili druga dva. Ne mora da bude komutativna, ali tada levi i desni deo ne smeju da zamene mesta.</p></div></section>
+<section><h3>Stablo koje prima bilo koje spajanje</h3><div><p>Oblik odozdo naviše, sa listovima u drugoj polovini niza. Levi i desni komadi se skupljaju odvojeno, pa redosled ostaje tačan:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">SegmentTree</span>&lt;<span class="t-ty">T</span>, <span class="t-ty">F</span>&gt; {
+    tree: <span class="t-ty">Vec</span>&lt;<span class="t-ty">T</span>&gt;,
+    empty: <span class="t-ty">T</span>, <span class="t-com">// vrednost koja pri spajanju ništa ne menja</span>
+    join: <span class="t-ty">F</span>,
+}
+
+<span class="t-kw">impl</span>&lt;<span class="t-ty">T</span>: <span class="t-ty">Copy</span>, <span class="t-ty">F</span>: <span class="t-ty">Fn</span>(<span class="t-ty">T</span>, <span class="t-ty">T</span>) -&gt; <span class="t-ty">T</span>&gt; <span class="t-ty">SegmentTree</span>&lt;<span class="t-ty">T</span>, <span class="t-ty">F</span>&gt; {
+    <span class="t-kw">fn</span> new(items: &amp;[<span class="t-ty">T</span>], empty: <span class="t-ty">T</span>, join: <span class="t-ty">F</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> n = items.len();
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> tree = vec![empty; n];
+        tree.extend_from_slice(items);
+        <span class="t-kw">for</span> k <span class="t-kw">in</span> (<span class="t-num">1</span>..n).rev() {
+            tree[k] = join(tree[<span class="t-num">2</span> * k], tree[<span class="t-num">2</span> * k + <span class="t-num">1</span>]);
+        }
+        <span class="t-ty">SegmentTree</span> { tree, empty, join }
+    }
+    <span class="t-kw">fn</span> set(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>, value: <span class="t-ty">T</span>) {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> k = at + <span class="t-kw">self</span>.tree.len() / <span class="t-num">2</span>;
+        <span class="t-kw">self</span>.tree[k] = value;
+        <span class="t-kw">while</span> k &gt; <span class="t-num">1</span> {
+            k /= <span class="t-num">2</span>;
+            <span class="t-kw">self</span>.tree[k] = (<span class="t-kw">self</span>.join)(<span class="t-kw">self</span>.tree[<span class="t-num">2</span> * k], <span class="t-kw">self</span>.tree[<span class="t-num">2</span> * k + <span class="t-num">1</span>]);
+        }
+    }
+    <span class="t-com">/// Odgovor za mesta od `from` do `to`, bez `to`.</span>
+    <span class="t-kw">fn</span> ask(&amp;<span class="t-kw">self</span>, from: <span class="t-ty">usize</span>, to: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">T</span> {
+        <span class="t-kw">let</span> n = <span class="t-kw">self</span>.tree.len() / <span class="t-num">2</span>;
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> lo, <span class="t-kw">mut</span> hi) = (from + n, to + n);
+        <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> right) = (<span class="t-kw">self</span>.empty, <span class="t-kw">self</span>.empty);
+        <span class="t-kw">while</span> lo &lt; hi {
+            <span class="t-kw">if</span> lo % <span class="t-num">2</span> == <span class="t-num">1</span> {
+                left = (<span class="t-kw">self</span>.join)(left, <span class="t-kw">self</span>.tree[lo]);
+                lo += <span class="t-num">1</span>;
+            }
+            <span class="t-kw">if</span> hi % <span class="t-num">2</span> == <span class="t-num">1</span> {
+                hi -= <span class="t-num">1</span>;
+                right = (<span class="t-kw">self</span>.join)(<span class="t-kw">self</span>.tree[hi], right);
+            }
+            lo /= <span class="t-num">2</span>;
+            hi /= <span class="t-num">2</span>;
+        }
+        (<span class="t-kw">self</span>.join)(left, right)
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> free = <span class="t-ty">SegmentTree</span>::new(&amp;[<span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">7</span>], <span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-ty">i32</span>::min);
+assert_eq!(free.ask(<span class="t-num">0</span>, <span class="t-num">5</span>), <span class="t-num">3</span>);
+assert_eq!(free.ask(<span class="t-num">2</span>, <span class="t-num">5</span>), <span class="t-num">4</span>);
+free.set(<span class="t-num">4</span>, <span class="t-num">1</span>);
+assert_eq!(free.ask(<span class="t-num">2</span>, <span class="t-num">5</span>), <span class="t-num">1</span>);
+
+<span class="t-com">// Najveći zbir uzastopnih, uz izmene. O delu se zna:</span>
+<span class="t-com">// (ceo zbir, najbolji od početka, najbolji do kraja, najbolji bilo gde).</span>
+type <span class="t-ty">Part</span> = (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>, <span class="t-ty">i32</span>, <span class="t-ty">i32</span>);
+<span class="t-kw">let</span> one = |x: <span class="t-ty">i32</span>| -&gt; <span class="t-ty">Part</span> { (x, x.max(<span class="t-num">0</span>), x.max(<span class="t-num">0</span>), x.max(<span class="t-num">0</span>)) };
+<span class="t-kw">let</span> join = |a: <span class="t-ty">Part</span>, b: <span class="t-ty">Part</span>| -&gt; <span class="t-ty">Part</span> {
+    <span class="t-kw">let</span> across = a.<span class="t-num">2</span> + b.<span class="t-num">1</span>; <span class="t-com">// kraj levog i početak desnog</span>
+    <span class="t-kw">let</span> start = a.<span class="t-num">1</span>.max(a.<span class="t-num">0</span> + b.<span class="t-num">1</span>);
+    <span class="t-kw">let</span> end = b.<span class="t-num">2</span>.max(b.<span class="t-num">0</span> + a.<span class="t-num">2</span>);
+    (a.<span class="t-num">0</span> + b.<span class="t-num">0</span>, start, end, a.<span class="t-num">3</span>.max(b.<span class="t-num">3</span>).max(across))
+};
+<span class="t-kw">let</span> items = [-<span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">3</span>, <span class="t-num">4</span>, -<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, -<span class="t-num">5</span>, <span class="t-num">4</span>].map(one);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> best = <span class="t-ty">SegmentTree</span>::new(&amp;items, (<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>), join);
+assert_eq!(best.ask(<span class="t-num">0</span>, <span class="t-num">9</span>).<span class="t-num">3</span>, <span class="t-num">6</span>); <span class="t-com">// 4 − 1 + 2 + 1</span>
+best.set(<span class="t-num">4</span>, one(-<span class="t-num">9</span>));
+assert_eq!(best.ask(<span class="t-num">0</span>, <span class="t-num">9</span>).<span class="t-num">3</span>, <span class="t-num">4</span>);
+assert_eq!(best.ask(<span class="t-num">5</span>, <span class="t-num">8</span>).<span class="t-num">3</span>, <span class="t-num">3</span>); <span class="t-com">// samo mesta 5, 6 i 7</span></pre>
+<p>Drugi primer je <a href="kadaneov-algoritam.html">Kadaneov problem</a> koji ume da odgovori za svaki deo i posle svake izmene. Isto spajanje je i u zadatku <a href="../problems/leetcode_0053_maximum_subarray/index.html">Maximum Subarray</a>, samo se tamo rezultati za polovine ne čuvaju. Prazan deo ovde ima zbir nula.</p>
+<p>Korak po korak, sa stablom i nizom u kom stoji, isti kod za zbir prikazuje <a href="../problems/leetcode_0307_range_sum_query_mutable/index.html#stablo">zadatak 307</a>.</p></div></section>
+<section><h3>Kad se menja ceo deo</h3><div><p>„Dodaj 10 svima od mesta 200 do mesta 900“ bi sa kodom iznad bilo 700 izmena. Tada čvor zapamti koliko duguje deci, a dug preda tek kad neko mora da siđe ispod njega. Potreban je oblik odozgo naniže. Napravljen je i izmeren na stranici <a href="../data_structures/segment_tree/index.html">Segment tree</a>, zajedno sa razlogom zašto predaja duga ne kvari složenost.</p>
+<p>Uslov je još jedan: iz onoga što piše u čvoru i dužine dela mora da se vidi kako izmena celog dela menja odgovor.</p></div></section>
+<section><h3>Kad se uvek pita za ceo niz</h3><div><p>Tada je odgovor stalno u korenu, a ostaje samo popravka puta od promenjenog lista naviše. Taj oblik se zove <b>drvo pobednika</b>: list je učesnik, a čvor pobednik svog meča. Koristi se kad se spaja mnogo uređenih izvora, jer posle svakog uzetog broja nov dolazi samo iz jednog izvora. U zadatku <a href="../problems/leetcode_0313_super_ugly_number/index.html#drvo_pobednika">Super Ugly Number</a> je u merenju na većim ulazima brže od hipa sa istim kandidatima.</p></div></section>
+<section><h3>Kako izabrati</h3><div><div class="scroll"><table><thead><tr><th>Podaci i pitanje</th><th>Uzmi</th></tr></thead><tbody><tr><td>zbir, niz se ne menja</td><td><a href="prefiksni-zbirovi.html">prefiksne zbirove</a></td></tr><tr><td>zbir, menja se po jedan element</td><td><a href="fenvikovo-stablo.html">Fenvikovo stablo</a></td></tr><tr><td>najmanji ili nešto što se spaja, menja se po jedan element</td><td>segmentno stablo, oblik odozdo</td></tr><tr><td>bilo šta od toga, menja se ceo deo</td><td>segmentno stablo sa odlaganjem</td></tr><tr><td>ne spaja se, ili je pravilo neobično</td><td><a href="podela-na-blokove.html">podelu na blokove</a></td></tr><tr><td>niz je kratak</td><td>petlju kroz deo</td></tr></tbody></table></div></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Prazna vrednost.</b> Za zbir je nula, za najmanji najveći mogući broj, za delilac nula. Pogrešna prazna vrednost se vidi tek kad deo dodirne ivicu.</li><li><b>Koren nije uvek upotrebljiv.</b> Kad dužina nije stepen dvojke, u obliku odozdo neki gornji čvor spoji kraj niza sa početkom. Za najmanji je to svejedno, a za spajanje kome je redosled važan <code>tree[1]</code> je pogrešan. Pitaj uvek kroz <code>ask(0, n)</code>.</li><li><b>Nema umetanja.</b> Mesta su nepromenljiva. Novi element u sredini traži novo stablo.</li><li><b>Memorija.</b> Bar dva puta više vrednosti nego u nizu, a kad se o delu pamti više brojeva, i toliko puta više.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0307_range_sum_query_mutable/index.html">307. Range Sum Query - Mutable</a>: Zbir dela niza, na zahtev, dok se između pitanja pojedini brojevi menjaju.</li><li><a href="../problems/leetcode_0313_super_ugly_number/index.html">313. Super Ugly Number</a>: Koji je n-ti po veličini broj čiji su svi prosti činioci sa zadatog spiska.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="potpuno-binarno-stablo.html">Complete binary tree</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="fenvikovo-stablo.html">Fenwick tree</a><a class="tag" href="min-max.html">i32::MIN and i32::MAX</a><a class="tag" href="impl-fn.html">impl Fn</a><a class="tag" href="kadaneov-algoritam.html">Kadane's algorithm</a><a class="tag" href="monotoni-red.html">Monotonic queue</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="podela-na-blokove.html">Square root decomposition</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html","concepts/strukture.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":135,"of":176,"prev":{"name":"Round robin","href":"kruzni-raspored.html"},"next":{"name":"Self join","href":"samospajanje.html"}},{"label":"Strukture podataka","href":"strukture.html","at":21,"of":28,"prev":{"name":"Relational table","href":"relaciona-tabela.html"},"next":{"name":"Sparse matrix","href":"retka-matrica.html"}}]);</script>
+</body>
+</html>

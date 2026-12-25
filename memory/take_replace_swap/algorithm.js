@@ -177,7 +177,7 @@
           <li><a href="../reborrowing/index.html"><b>Reborrowing</b></a>: šta sve sme kroz <code>&amp;mut</code>, i dokle.</li>
           <li><a href="../../rust_patterns/take_replace/index.html"><b>Take and replace</b></a>: kao obrazac, na stanjima paketa.</li>
           <li><a href="../../rust_patterns/split_borrows/index.html"><b>Split borrows</b></a>: dve pozajmice iz iste strukture ili niza.</li>
-          <li>Pojmovi sa zadacima: <a href="../../concepts/mem-take.html"><b>mem::take</b></a>, <a href="../../concepts/mem-replace.html"><b>mem::replace</b></a> i <a href="../../concepts/mem-swap.html"><b>mem::swap</b></a>.</li></ul>`],
+          <li>Pojmovi sa zadacima: <a href="../../concepts/mem-take.html"><b>mem::take</b></a>, <a href="../../concepts/mem-replace.html"><b>mem::replace</b></a> i <a href="../../concepts/mem-swap.html"><b>mem::swap</b></a>.</li><li><a href="../vec_reuse/index.html"><b>Reusing a Vec</b></a>: <code>take</code> ostavi niz bez mesta, a <code>clear</code> ga zadrži.</li><li><a href="../mutable_slices/index.html"><b>Mutable sub-slices</b></a>: dva dela istog niza koja se menjaju istovremeno.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/mem/fn.take.html" target="_blank" rel="noopener">mem::take</a>, <a href="https://doc.rust-lang.org/std/mem/fn.replace.html" target="_blank" rel="noopener">mem::replace</a>, <a href="https://doc.rust-lang.org/std/mem/fn.swap.html" target="_blank" rel="noopener">mem::swap</a>, <a href="https://doc.rust-lang.org/error_codes/E0507.html" target="_blank" rel="noopener">E0507</a> i <a href="https://doc.rust-lang.org/error_codes/E0499.html" target="_blank" rel="noopener">E0499</a>.</p>`],
       ],
     },

@@ -246,7 +246,7 @@
       ["Ponovljen zahtev", `
         <p>„Smanji za 2“ poslato dvaput smanji za 4. Ako odgovor može da se izgubi, uz naredbu treba i ključ, kao na stranici <a href="../idempotency/index.html">Idempotency and retries</a>. Upis sa verzijom se tu ponaša bolje: ponovljen isti upis naiđe na veću verziju i bude odbijen.</p>`],
       ["Isto u memoriji", `
-        <p>Razlika između drugog i četvrtog rešenja postoji i u standardnoj biblioteci. <a href="https://doc.rust-lang.org/std/sync/atomic/struct.AtomicU32.html"><code>AtomicU32::fetch_sub</code></a> je „smanji za“, a <code>compare_exchange</code> je „upiši samo ako je još ono što je pročitano“.</p>`],
+        <p>Razlika između drugog i četvrtog rešenja postoji i u standardnoj biblioteci. <a href="https://doc.rust-lang.org/std/sync/atomic/struct.Atomic.html"><code>AtomicU32::fetch_sub</code></a> je „smanji za“, a <code>compare_exchange</code> je „upiši samo ako je još ono što je pročitano“.</p>`],
     ],
     frames(input) {
       const f = [], steps = [], seen = {}, did = {};
@@ -426,7 +426,7 @@
           <li><a href="../idempotency/index.html"><b>Idempotency and retries</b></a>: tamo ista izmena stigne dvaput, ovde dve različite stignu zajedno. Često su potrebna oba.</li>
           <li><a href="../event_sourcing/index.html"><b>Event sourcing</b></a> uz odluku šalje broj događaja koje je videla. To je verzija, samo se zove drugačije.</li>
           <li><a href="../cache_aside/index.html"><b>Cache-aside</b></a>: zapis pročitan iz keša ima staru verziju. Upis će tada biti odbijen, umesto da vrati staro stanje.</li>
-          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a>: ista trka u jednom programu, gde je kratka brava obično dovoljna.</li></ul>`],
+          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a>: ista trka u jednom programu, gde je kratka brava obično dovoljna.</li><li><a href="../quorum/index.html"><b>Quorum reads and writes</b></a>: broj verzije kaže i koja je od više kopija najnovija.</li><li><a href="../../rust_patterns/atomic_updates/index.html"><b>Atomic update instead of load and store</b></a>: ista provera „da li je vrednost još ona koju sam pročitao“, u memoriji.</li></ul>`],
       ],
     },
   });

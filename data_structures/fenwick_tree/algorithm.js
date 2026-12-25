@@ -318,7 +318,8 @@
       ["Analogija", `
         <p>Blagajna koja pravi zbirne priznanice. Na svaku drugu staje zbir dve, na svaku četvrtu zbir četiri, na svaku osmu zbir osam. Ko želi promet posle 13 dana, uzme priznanicu za prvih osam, za sledeća četiri i za trinaesti dan. Kad se naknadno ispravi jedan dan, ispravlja se samo onih nekoliko priznanica u koje je on ušao.</p>`],
       ["Veze sa drugim strukturama", `
-        <ul><li><b>${page("algorithms/prefix_sums", "Prefix sums")}</b>: ista ideja za niz koji se ne menja. Opširno je u pojmu ${concept("prefiksni-zbirovi", "Prefiksni zbirovi")}.</li>
+        <ul><li>Za šta se uzima, sa primerima brojanja i izmene celog dela, piše u pojmu ${concept("fenvikovo-stablo", "Fenwick tree")}. U zadacima je ${page("problems/leetcode_0307_range_sum_query_mutable", "Range Sum Query - Mutable")} i, u dve ose, ${page("problems/leetcode_0308_range_sum_query_2d_mutable", "Range Sum Query 2D - Mutable")}.</li>
+        <li><b>${page("algorithms/prefix_sums", "Prefix sums")}</b>: ista ideja za niz koji se ne menja. Opširno je u pojmu ${concept("prefiksni-zbirovi", "Prefiksni zbirovi")}.</li>
         <li><b>${page("data_structures/binary_heap", "Binary heap")}</b> je drugo stablo bez ijedne strelice: i tamo se mesto suseda računa iz rednog broja.</li>
         <li><b>${page("data_structures/b_tree", "B-tree")}</b> sa zbirom uz svako dete radi isto i kad se elementi ubacuju u sredinu.</li>
         <li>Strukturu je objavio Peter Fenwick 1994. godine pod imenom <i>binary indexed tree</i>, pa se sreće i skraćenica BIT.</li></ul>`],

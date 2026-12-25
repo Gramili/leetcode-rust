@@ -271,7 +271,7 @@
       ["Šta je izostavljeno", `
         <ul><li><b>Nivoi.</b> LevelDB delove drži u nivoima, od kojih je svaki deset puta veći od prethodnog, i spaja ih po manjim fajlovima. <a href="https://github.com/facebook/rocksdb/wiki/Compaction">RocksDB</a> to poredi ovako: nivoi štede prostor a više prepisuju, dok spajanje delova slične veličine, kakvo je i ovde, prepisuje manje a troši više prostora i čitanja.</li>
         <li><b>Hash tabela u memoriji.</b> Upis u nju ne održava red, ali bi pre izlivanja morala da se uredi, a opseg ključeva ne bi mogao da se čita.</li>
-        <li><b>Spajanje više delova odjednom.</b> Sa hipom umesto dva pokazivača, kao u <a href="../../problems/leetcode_0023_merge_k_lists/index.html">zadatku 23</a>. Kada se šta isplati, piše u kartici <code>spajanje-uredjenih</code>.</li></ul>`],
+        <li><b>Spajanje više delova odjednom.</b> Sa hipom umesto dva pokazivača, kao u <a href="../../problems/leetcode_0023_merge_k_lists/index.html">zadatku 23</a>. Kada se šta isplati, piše u kartici <code>spajanje-uredjenih</code>.</li><li><a href="../../architecture/write_ahead_log/index.html"><b>Write-ahead log</b></a>: kako upisi koji su još u memoriji prežive pad programa.</li></ul>`],
     ],
   };
 

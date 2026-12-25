@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "one_of_each": 325.4, "letter_by_letter": 315.9, "stack": 139.9, "early_exit": 286.7},
+    {"n": 100, "one_of_each": null, "letter_by_letter": 1405.6, "stack": 927.1, "early_exit": 1501.5},
+    {"n": 1000, "one_of_each": null, "letter_by_letter": 55680.3, "stack": 4914.3, "early_exit": 4043.2},
+    {"n": 10000, "one_of_each": null, "letter_by_letter": 888260.9, "stack": 11039.4, "early_exit": 10141.1}
+  ],
+  "late": [
+    {"n": 10, "one_of_each": 180.9, "letter_by_letter": 304.7, "stack": 94.7, "early_exit": 241.8},
+    {"n": 100, "one_of_each": null, "letter_by_letter": 2349.3, "stack": 302.9, "early_exit": 2155.4},
+    {"n": 1000, "one_of_each": null, "letter_by_letter": 82248.1, "stack": 1852.1, "early_exit": 63245.2},
+    {"n": 10000, "one_of_each": null, "letter_by_letter": 900489.5, "stack": 17181.7, "early_exit": 679592.3}
+  ],
+  "few": [
+    {"n": 10, "one_of_each": 909.3, "letter_by_letter": 174.6, "stack": 96.3, "early_exit": 145.7},
+    {"n": 100, "one_of_each": 1637418.5, "letter_by_letter": 1262.6, "stack": 176.7, "early_exit": 216.0},
+    {"n": 1000, "one_of_each": null, "letter_by_letter": 11853.3, "stack": 711.5, "early_exit": 764.2},
+    {"n": 10000, "one_of_each": null, "letter_by_letter": 114110.4, "stack": 6065.3, "early_exit": 6137.3}
+  ]
+}

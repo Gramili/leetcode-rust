@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0330_patching_array"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

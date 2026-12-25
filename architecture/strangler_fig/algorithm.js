@@ -390,7 +390,7 @@
           <ul><li><a href="../anti_corruption/index.html"><b>Anti-corruption layer</b></a>: dok traje prelaz, novi program ponekad mora da pita stari. Prevod na toj granici čuva da stare šifre ne uđu u nov kod.</li>
           <li><a href="../modular_monolith/index.html"><b>Modular monolith</b></a>: zatvoreni moduli su mesta na kojima se deo može odvojiti. Bez njih se prvo prave oni.</li>
           <li><a href="../../patterns/adapter/index.html"><b>Adapter</b></a>: ulaz koji ostane posle prelaska je baš to, star oblik poziva preko novog programa.</li>
-          <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a>: i on preusmerava na osnovu ishoda, ali zbog <i>kvara</i> i privremeno. Ovde se preusmerava zbog <i>razlike</i>, i cilj je da staro nestane.</li></ul>`],
+          <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a>: i on preusmerava na osnovu ishoda, ali zbog <i>kvara</i> i privremeno. Ovde se preusmerava zbog <i>razlike</i>, i cilj je da staro nestane.</li><li><a href="../expand_contract/index.html"><b>Expand and contract migration</b></a>: isti postepen prelaz, ali nad oblikom podataka.</li></ul>`],
       ],
     },
   });

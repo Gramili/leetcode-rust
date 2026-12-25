@@ -1,0 +1,5 @@
+[package]
+name = "pat_blanket_impl"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

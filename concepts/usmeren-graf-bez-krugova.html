@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directed acyclic graph</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Directed acyclic graph</h1><p><b>Usmeren graf bez krugova.</b> Graf čije grane imaju smer, a nijednim putem se ne može vratiti na početak. Zato postoji redosled u kom je sve što je potrebno već izračunato.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p><a href="graf.html">Graf</a> je usmeren kad svaka grana ima smer: iz a se može u b, a obrnuto samo ako postoji i druga grana. Bez krugova je kad ne postoji put koji se vraća na mesto sa kog je krenuo. Oba svojstva zajedno se skraćeno pišu <b>DAG</b> (<i>directed acyclic graph</i>), i taj naziv se sreće i u srpskom tekstu.</p>
+<p>Primeri iz prakse:</p>
+<ul><li>poslovi i njihove zavisnosti: posao ne može da čeka samog sebe;</li><li>izmene u git-u: svaka pokazuje na prethodne, nikad na buduće;</li><li>formule u tabeli koje čitaju druge ćelije;</li><li>koraci obrade podataka, gde izlaz jednog ulazi u naredni.</li></ul></div></section>
+<section><h3>Kako se prepoznaje</h3><div><p>Često ga niko ne nacrta, nego se krije u pravilu. Najsigurniji znak je <b>veličina koja se na svakom koraku menja u istom smeru</b>. Ako svaka grana vodi ka većem broju, kasnijem datumu ili kraćem tekstu, povratka nema.</p>
+<p>U zadatku <a href="../problems/leetcode_0329_longest_increasing_path/index.html#zadatak">Longest Increasing Path in a Matrix</a> se sa polja prelazi samo na veći broj. Nije potrebna nikakva provera kruga: put koji bi se vratio morao bi da dođe do broja većeg od samog sebe.</p>
+<div class="strip"><div class="step"><span>može: svaki korak raste</span><div class="cells"><span class="c active"><b>2</b></span><span class="word">→</span><span class="c active"><b>3</b></span><span class="word">→</span><span class="c active"><b>4</b></span><span class="word">→</span><span class="c active"><b>6</b></span><span class="word">→</span><span class="c active"><b>8</b></span><span class="word">→</span><span class="c active"><b>9</b></span></div></div><div class="step"><span>ne može: povratak na 2 </span><div class="cells"><span class="c active"><b>2</b></span><span class="word">→</span><span class="c active"><b>3</b></span><span class="word">→</span><span class="c active"><b>4</b></span><span class="word">→</span><span class="c compare"><b>2</b></span></div></div></div>
+<p>Dovoljno je da strogost popusti („veći ili jednak“), i svojstvo nestaje: između dva jednaka polja bi se moglo ići tamo i nazad.</p></div></section>
+<section><h3>Šta se time dobija</h3><div><p><b>Redosled postoji.</b> Čvorovi mogu da se poređaju tako da sve grane idu udesno. To je <a href="topolosko-sortiranje.html">topološko sortiranje</a>, i postoji tačno onda kad kruga nema.</p>
+<p><b>Ne treba pamtiti kuda se prošlo.</b> U običnom grafu obilazak mora da označava posećene čvorove da se ne bi vrteo. Ovde se svaki hod sam završi.</p>
+<p><b>Odgovor za čvor zavisi samo od njega.</b> Šta se može dalje, ne zavisi od toga kako se do čvora stiglo. Zato sme da se zapamti i koristi ponovo. Baš na tome stoje <a href="memoizacija.html">memoizacija</a> i <a href="dinamicko-programiranje.html">dinamičko programiranje</a>: pitanja su čvorovi, a grana ide od pitanja ka onima koja su mu potrebna. Kad bi tu bio krug, odgovor bi zavisio od samog sebe.</p></div></section>
+<section><h3>Najduži put</h3><div><p>U grafu sa krugovima je najduži put bez ponavljanja čvorova težak: nije poznat postupak koji bi za svaki graf bio bitno brži od isprobavanja. Bez krugova je dovoljan jedan prolaz:</p>
+<p>&gt; najduže do čvora = 1 + najveće od svih koji u njega ulaze</p>
+<pre><span class="t-com">/// Koliko čvorova ima najduži put; `None` ako graf ima krug.</span>
+<span class="t-kw">fn</span> longest_path(n: <span class="t-ty">usize</span>, arrows: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> next = vec![<span class="t-ty">Vec</span>::new(); n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waits = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">for</span> &amp;(from, to) <span class="t-kw">in</span> arrows {
+        next[from].push(to);
+        waits[to] += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> order: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).filter(|&amp;v| waits[v] == <span class="t-num">0</span>).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> length = vec![<span class="t-num">1</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-num">0</span>;
+    <span class="t-kw">while</span> head &lt; order.len() {
+        <span class="t-kw">let</span> here = order[head];
+        head += <span class="t-num">1</span>;
+        <span class="t-kw">for</span> &amp;to <span class="t-kw">in</span> &amp;next[here] {
+            length[to] = length[to].max(length[here] + <span class="t-num">1</span>);
+            waits[to] -= <span class="t-num">1</span>;
+            <span class="t-kw">if</span> waits[to] == <span class="t-num">0</span> {
+                order.push(to); <span class="t-com">// svi pre njega su gotovi</span>
+            }
+        }
+    }
+    <span class="t-com">// Ko nije stigao na red, čeka na krug.</span>
+    (order.len() == n).then(|| length.into_iter().max().unwrap_or(<span class="t-num">0</span>))
+}
+
+<span class="t-com">// 0 -&gt; 1 -&gt; 2 -&gt; 4, i kraće: 0 -&gt; 3 -&gt; 4</span>
+<span class="t-kw">let</span> arrows = [(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">4</span>), (<span class="t-num">0</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">4</span>)];
+assert_eq!(longest_path(<span class="t-num">5</span>, &amp;arrows), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert_eq!(longest_path(<span class="t-num">3</span>, &amp;[]), <span class="t-ty">Some</span>(<span class="t-num">1</span>));
+assert_eq!(longest_path(<span class="t-num">2</span>, &amp;[(<span class="t-num">0</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)]), <span class="t-ty">None</span>);</pre>
+<p>Kad se čvorovi skidaju <b>sloj po sloj</b>, dužine ne moraju ni da se pišu: broj slojeva je dužina najdužeg puta. Tako radi <a href="../problems/leetcode_0329_longest_increasing_path/index.html#slojevi">izabrano rešenje</a> istog zadatka. Druga dva načina su <a href="../problems/leetcode_0329_longest_increasing_path/index.html#pamcenje">rekurzija sa pamćenjem</a> i obrada <a href="../problems/leetcode_0329_longest_increasing_path/index.html#po_velicini">redom po veličini</a>.</p></div></section>
+<section><h3>Kritični put</h3><div><p>Kad čvorovi traju, umesto „plus jedan“ dodaje se trajanje. Najveći zbir je <b>kritični put</b>: za kraće od toga sve ne može da bude gotovo, ma koliko radnika bilo.</p>
+<pre><span class="t-com">/// (trajanje, koga čeka); svaki čeka samo ranije u spisku.</span>
+<span class="t-kw">fn</span> shortest_schedule(jobs: &amp;[(<span class="t-ty">u32</span>, &amp;[<span class="t-ty">usize</span>])]) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> done: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (time, after) <span class="t-kw">in</span> jobs {
+        <span class="t-kw">let</span> start = after.iter().map(|&amp;j| done[j]).max().unwrap_or(<span class="t-num">0</span>);
+        done.push(start + time);
+    }
+    done.into_iter().max().unwrap_or(<span class="t-num">0</span>)
+}
+
+<span class="t-com">// prevođenje 5, testovi 8 i provera stila 2 posle njega, pa objava 1</span>
+<span class="t-kw">let</span> jobs: [(<span class="t-ty">u32</span>, &amp;[<span class="t-ty">usize</span>]); <span class="t-num">4</span>] = [(<span class="t-num">5</span>, &amp;[]), (<span class="t-num">8</span>, &amp;[<span class="t-num">0</span>]), (<span class="t-num">2</span>, &amp;[<span class="t-num">0</span>]), (<span class="t-num">1</span>, &amp;[<span class="t-num">1</span>, <span class="t-num">2</span>])];
+assert_eq!(shortest_schedule(&amp;jobs), <span class="t-num">14</span>); <span class="t-com">// 5 + 8 + 1, a ne 16</span></pre>
+<p>Skraćivanje posla koji nije na kritičnom putu ne pomaže ništa. Ovde provera stila može da traje i 8, a kraj ostaje isti.</p></div></section>
+<section><h3>Koliko puteva ima</h3><div><p>Broj puteva ume da raste eksponencijalno i kad je graf mali. U tabeli 10 × 10 u kojoj se ide samo dole i desno ima 48.620 puteva od ugla do ugla, kroz samo 100 polja. Zato se putevi ne nabrajaju, nego se za svaki čvor čuva jedan broj: najveća dužina, najmanja cena ili broj puteva. Šta se dogodi bez toga, vidi se u <a href="../problems/leetcode_0329_longest_increasing_path/index.html#svi_putevi">prvom rešenju</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>„Nema kruga“ je pretpostavka dok se ne proveri.</b> Kad veze upisuje korisnik, krug će se pre ili kasnije pojaviti. <a href="kanov-algoritam.html">Kanov algoritam</a> ga primeti sam, jer neki čvorovi nikad ne dođu na red. Rekurzija bez provere se tada vrti dok ne prepuni stack.</li><li><b>Nije isto što i stablo.</b> U čvor sme da uđe više grana. Ko DAG obilazi kao stablo, isti deo obradi onoliko puta koliko puteva do njega vodi.</li><li><b>Duboka rekurzija.</b> Najduži put može da ima koliko i čvorova. Kad veličina nije ograničena, uzmi postupak sa redom umesto rekurzije.</li><li><b>Zanemaren smer vara.</b> Kad se smer grana zanemari, isti graf može da ima krug: 0 → 1, 0 → 2, 1 → 3, 2 → 3 je DAG.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0329_longest_increasing_path/index.html">329. Longest Increasing Path in a Matrix</a>: Dužina najdužeg puta kroz tabelu po kom brojevi strogo rastu, u četiri smera.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="kanov-algoritam.html">Kahn's algorithm</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="dfs-sa-tri-boje.html">Three-color DFS</a><a class="tag" href="topolosko-sortiranje.html">Topological sort</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":10,"of":28,"prev":{"name":"BTreeSet","href":"btreeset.html"},"next":{"name":"Fenwick tree","href":"fenvikovo-stablo.html"}}]);</script>
+</body>
+</html>

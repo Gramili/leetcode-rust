@@ -118,6 +118,8 @@ assert_eq!(1_000_u32.ilog10(), 3);
 assert_eq!(81_u32.ilog(3), 4);
 ```
 
+Dužina binarnog zapisa može da posluži i kao mesto u tabeli. Dva stepena trojke nikad nemaju istu dužinu, jer su brojevi iste dužine bliži od dva puta. Zato zadatak [Power of Three](problem:0326#kandidat) za svaki broj pročita jedinog kandidata i uporedi ga, bez deljenja.
+
 ## Zašto ne preko f64
 
 Izraz `(x as f64).log2() as u32` izgleda isto, ali računa sa zaokruživanjem. Za velike brojeve tik ispod stepena dvojke vrednost se zaokruži naviše:

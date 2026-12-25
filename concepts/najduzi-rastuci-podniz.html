@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest increasing subsequence</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Longest increasing subsequence</h1><p><b>Najduži rastući podniz.</b> Najviše članova koji mogu da ostanu u nizu tako da svaki bude veći od prethodnog. Sa nizom repova i binarnom pretragom rešava se u O(n log n).</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta se traži</h3><div><p>Iz niza se briše što manje članova, a ono što ostane mora da raste. Članovi ne moraju da budu susedni, ali redosled mora da ostane isti. To je <a href="podniz.html">podniz</a>, sa dodatnim uslovom.</p>
+<div class="strip"><div class="step"><span>niz                </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>10</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>najduži rastući    </span><div class="cells"><span class="c found"><b>4</b></span><span class="c dim"><b>10</b></span><span class="c found"><b>5</b></span><span class="c dim"><b>3</b></span><span class="c found"><b>8</b></span><span class="c found"><b>9</b></span><span class="c dim"><b>1</b></span></div></div><div class="step"><span>uzimanje redom     </span><div class="cells"><span class="c compare"><b>4</b></span><span class="c compare"><b>10</b></span><span class="c dim"><b>5</b></span><span class="c dim"><b>3</b></span><span class="c dim"><b>8</b></span><span class="c dim"><b>9</b></span><span class="c dim"><b>1</b></span></div></div></div>
+<p>Treći red pokazuje zašto se ne može ići redom i uzimati svaki veći broj. Desetka uzeta rano zatvori put brojevima 5, 8 i 9.</p></div></section>
+<section><h3>Prvi postupak: po poslednjem članu</h3><div><p>Za svako mesto se računa dužina najdužeg rastućeg podniza koji se <b>tu završava</b>. To je najveća takva dužina među ranijim manjim brojevima, uvećana za jedan.</p>
+<div class="strip"><div class="step"><span>niz               </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>10</b></span><span class="c "><b>5</b></span><span class="c "><b>3</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>dužina do tu      </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c found"><b>4</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Ovo je <a href="dinamicko-programiranje.html">dinamičko programiranje</a>, u O(n²). Odgovor je najveća dužina, a ne poslednja.</p></div></section>
+<section><h3>Drugi postupak: repovi</h3><div><p>Od dva podniza iste dužine bolji je onaj koji se završava manjim brojem, jer sve što može da nastavi drugi može i on. Zato je za svaku dužinu dovoljno pamtiti <b>najmanji mogući kraj</b>. Ti krajevi se zovu repovi.</p>
+<p>Za svaki novi broj x:</p>
+<ol><li>nađi prvi rep koji nije manji od x;</li><li>ako postoji, zameni ga sa x;</li><li>ako ne postoji, dodaj x na kraj: najduži podniz je porastao.</li></ol>
+<div class="strip"><div class="step"><span>posle 4   </span><div class="cells"><span class="c active"><b>4</b></span></div></div><div class="step"><span>posle 10  </span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>10</b></span></div></div><div class="step"><span>posle 5   </span><div class="cells"><span class="c "><b>4</b></span><span class="c active"><b>5</b></span></div></div><div class="step"><span>posle 3   </span><div class="cells"><span class="c active"><b>3</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>posle 8   </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c active"><b>8</b></span></div></div><div class="step"><span>posle 9   </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span><span class="c active"><b>9</b></span></div></div><div class="step"><span>posle 1   </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>5</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span></div></div></div>
+<pre><span class="t-kw">fn</span> length_of_lis(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tails: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        <span class="t-kw">let</span> at = tails.partition_point(|&amp;tail| tail &lt; x);
+        <span class="t-kw">if</span> at == tails.len() {
+            tails.push(x);
+        } <span class="t-kw">else</span> {
+            tails[at] = x;
+        }
+    }
+    tails.len()
+}
+
+assert_eq!(length_of_lis(&amp;[<span class="t-num">4</span>, <span class="t-num">10</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">1</span>]), <span class="t-num">4</span>);
+assert_eq!(length_of_lis(&amp;[<span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">7</span>]), <span class="t-num">1</span>);
+assert_eq!(length_of_lis(&amp;[]), <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Zašto sme binarna pretraga</h3><div><p>Repovi su uvek strogo uređeni. Ako se podniz dužine 3 završava brojem 8, bez poslednjeg člana je to podniz dužine 2 koji se završava manjim brojem. Zato je rep dužine 2 manji od 8.</p>
+<p>Upis to ne kvari: x dolazi na mesto prvog repa koji nije manji od njega, pa je levo sve manje, a desno sve veće od starog repa, dakle i od x. <a href="partition-point.html"><code>partition_point</code></a> nalazi to mesto u O(log n).</p>
+<p>Korak po korak: <a href="../problems/leetcode_0300_longest_increasing_subsequence/index.html#repovi">Longest Increasing Subsequence</a>.</p></div></section>
+<section><h3>Repovi nisu podniz</h3><div><p>Na kraju u primeru stoji 1, 5, 8, 9. Takvog podniza u nizu nema, jer jedinica stiže poslednja. Tačna je samo <b>dužina</b>.</p>
+<p>Kad treba i sam podniz, pamte se mesta: za svaki rep gde stoji, a za svaki broj ko mu je prethodnik.</p>
+<pre><span class="t-com">/// Mesta članova jednog najdužeg strogo rastućeg podniza.</span>
+<span class="t-kw">fn</span> longest_positions(nums: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tails: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">Vec</span>::new(); <span class="t-com">// mesta, ne vrednosti</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> before = vec![<span class="t-ty">None</span>; nums.len()];
+    <span class="t-kw">for</span> (i, &amp;x) <span class="t-kw">in</span> nums.iter().enumerate() {
+        <span class="t-kw">let</span> at = tails.partition_point(|&amp;t| nums[t] &lt; x);
+        <span class="t-com">// prethodnik je sadašnji rep za jedan kraće dužine</span>
+        before[i] = at.checked_sub(<span class="t-num">1</span>).map(|k| tails[k]);
+        <span class="t-kw">if</span> at == tails.len() {
+            tails.push(i);
+        } <span class="t-kw">else</span> {
+            tails[at] = i;
+        }
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> path = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> now = tails.last().copied();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(i) = now {
+        path.push(i);
+        now = before[i];
+    }
+    path.reverse();
+    path
+}
+
+<span class="t-kw">let</span> nums = [<span class="t-num">4</span>, <span class="t-num">10</span>, <span class="t-num">5</span>, <span class="t-num">3</span>, <span class="t-num">8</span>, <span class="t-num">9</span>, <span class="t-num">1</span>];
+<span class="t-kw">let</span> kept = longest_positions(&amp;nums);
+assert_eq!(kept, [<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]); <span class="t-com">// 4, 5, 8, 9</span></pre>
+<p>Prethodnik se pamti u trenutku upisa. Kasnije se rep može zameniti, ali to već zapisane veze ne menja.</p></div></section>
+<section><h3>Strogo rastući ili neopadajući</h3><div><p>Razlika je u jednom znaku. Kad jednaki brojevi smeju jedan za drugim, traži se prvi rep koji je <b>veći</b> od x:</p>
+<pre><span class="t-kw">fn</span> longest(nums: &amp;[<span class="t-ty">i32</span>], equal_allowed: <span class="t-ty">bool</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tails: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        <span class="t-kw">let</span> goes_on = |&amp;t: &amp;<span class="t-ty">i32</span>| t &lt; x || equal_allowed &amp;&amp; t == x;
+        <span class="t-kw">let</span> at = tails.partition_point(goes_on);
+        <span class="t-kw">match</span> tails.get_mut(at) {
+            <span class="t-ty">Some</span>(tail) =&gt; *tail = x,
+            <span class="t-ty">None</span> =&gt; tails.push(x),
+        }
+    }
+    tails.len()
+}
+
+assert_eq!(longest(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>], <span class="t-kw">false</span>), <span class="t-num">3</span>);
+assert_eq!(longest(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">5</span>], <span class="t-kw">true</span>), <span class="t-num">5</span>);</pre>
+<p>Najduži <b>opadajući</b> podniz se dobija istim kodom kad se brojevima okrene znak, ili kad se niz pročita unazad.</p></div></section>
+<section><h3>Dva uslova odjednom</h3><div><p>Koverta staje u drugu samo ako je i uža i niža. Koliko ih najviše može da stane jedna u drugu?</p>
+<p>Koverte se urede po širini, pa se traži najduži rastući podniz visina. Zamka su jednake širine: dve koverte iste širine ne smeju obe da uđu. Zato se među jednakim širinama visine urede <b>opadajuće</b>, pa rastući podniz može da uzme najviše jednu.</p>
+<pre><span class="t-kw">use</span> std::cmp::<span class="t-ty">Reverse</span>;
+
+<span class="t-kw">fn</span> nested(<span class="t-kw">mut</span> envelopes: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">usize</span> {
+    envelopes.sort_unstable_by_key(|&amp;(w, h)| (w, <span class="t-ty">Reverse</span>(h)));
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tails: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (_, h) <span class="t-kw">in</span> envelopes {
+        <span class="t-kw">let</span> at = tails.partition_point(|&amp;tail| tail &lt; h);
+        <span class="t-kw">match</span> tails.get_mut(at) {
+            <span class="t-ty">Some</span>(tail) =&gt; *tail = h,
+            <span class="t-ty">None</span> =&gt; tails.push(h),
+        }
+    }
+    tails.len()
+}
+
+assert_eq!(nested(vec![(<span class="t-num">5</span>, <span class="t-num">4</span>), (<span class="t-num">6</span>, <span class="t-num">4</span>), (<span class="t-num">6</span>, <span class="t-num">7</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>)]), <span class="t-num">3</span>);
+assert_eq!(nested(vec![(<span class="t-num">1</span>, <span class="t-num">1</span>), (<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>)]), <span class="t-num">1</span>);</pre>
+<p>Za tri i više uslova ovaj trik ne radi. Ostaje O(n²) tabela.</p></div></section>
+<section><h3>Gde se sreće</h3><div><p><b>Najmanje premeštanja.</b> Spisak treba dovesti u nov redosled. Stavke koje su već u dobrom međusobnom redosledu ostaju na mestu, a sve ostale se premeštaju. Najviše njih može da ostane baš onoliko koliko je dug najduži rastući podniz njihovih novih mesta:</p>
+<pre><span class="t-kw">fn</span> longest(nums: &amp;[<span class="t-ty">usize</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> tails: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        <span class="t-kw">let</span> at = tails.partition_point(|&amp;tail| tail &lt; x);
+        <span class="t-kw">match</span> tails.get_mut(at) {
+            <span class="t-ty">Some</span>(tail) =&gt; *tail = x,
+            <span class="t-ty">None</span> =&gt; tails.push(x),
+        }
+    }
+    tails.len()
+}
+
+<span class="t-kw">let</span> old = [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>, <span class="t-num">"e"</span>];
+<span class="t-kw">let</span> new = [<span class="t-num">"e"</span>, <span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>];
+<span class="t-kw">let</span> places: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = old
+    .iter()
+    .map(|x| new.iter().position(|y| x == y).unwrap())
+    .collect();
+assert_eq!(places, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">0</span>]);
+assert_eq!(old.len() - longest(&amp;places), <span class="t-num">1</span>); <span class="t-com">// premešta se samo e</span></pre>
+<p>Poređenje mesto po mesto bi ovde reklo da se svih pet stavki promenilo.</p>
+<p><b>Koliko je niz neuređen.</b> Razlika između dužine niza i dužine najdužeg neopadajućeg podniza je najmanji broj članova koje treba izbaciti da ostatak bude uređen.</p></div></section>
+<section><h3>Kada repovi ne važe</h3><div><p>Postupak se oslanja na to da je manji kraj uvek bolji. Kad uslov između članova nije uređenje, najboljeg kraja nema:</p>
+<ul><li>svaki sledeći broj mora da bude deljiv prethodnim;</li><li>razlika susednih mora da bude najviše k;</li><li>traži se najveći <b>zbir</b>, a ne najveća dužina;</li><li>traži se <b>broj</b> najdužih podnizova.</li></ul>
+<p>Tabela po poslednjem članu radi u svim ovim slučajevima. Za neke postoji i brži oblik, sa stablom nad vrednostima.</p></div></section>
+<section><h3>Složenost</h3><div><div class="scroll"><table><thead><tr><th>Postupak</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>svi podnizovi</td><td>O(2ⁿ)</td><td>O(n)</td></tr><tr><td>po poslednjem članu</td><td>O(n²)</td><td>O(n)</td></tr><tr><td>repovi</td><td>O(n log k), gde je k odgovor</td><td>O(k), a sa podnizom O(n)</td></tr></tbody></table></div>
+<p>Repovi su kratki, pa kratak niz ne traži drugi postupak. Ako im se memorija uzme odjednom, sa <code>Vec::with_capacity</code>, ni tada ne zaostaju za tabelom; brojke su u <a href="../problems/leetcode_0300_longest_increasing_subsequence/index.html#poredjenje">poređenju</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Vraćanje niza repova kao rešenja.</b> Dužina je tačna, sadržaj nije.</li><li><b><code>&lt;</code> umesto <code>&lt;=</code>, ili obrnuto.</b> Greška se vidi samo na nizu sa jednakim brojevima.</li><li><b>Poslednja dužina umesto najveće</b> kod prvog postupka.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0300_longest_increasing_subsequence/index.html">300. Longest Increasing Subsequence</a>: Dužina najdužeg strogo rastućeg podniza, uz preskakanje brojeva ali bez promene redosleda.</li><li><a href="../problems/leetcode_0334_increasing_triplet_subsequence/index.html">334. Increasing Triplet Subsequence</a>: Postoje li u nizu tri broja koja strogo rastu, ne obavezno susedna, u jednom prolazu i sa dva broja memorije.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="pareto-front.html">Pareto front</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="podniz.html">Subsequence and subarray</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":91,"of":176,"prev":{"name":"Long division","href":"deljenje-na-papiru.html"},"next":{"name":"Long multiplication","href":"mnozenje-na-papiru.html"}}]);</script>
+</body>
+</html>

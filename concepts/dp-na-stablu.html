@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP on trees</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>DP on trees</h1><p><b>DP na stablu.</b> Za svaki čvor se izračuna po jedan najbolji rezultat za svako njegovo stanje, na primer „izabran“ i „nije izabran“, i to iz istih brojeva njegove dece.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Mnoga pitanja o stablu traže <b>izbor</b>: koje čvorove uzeti, kako ih obojiti, gde postaviti stražu. Izbor u jednom čvoru ograničava susedne, a mogućih izbora je eksponencijalno mnogo.</p>
+<p>Stablo ima osobinu koja to spasava. Sve što je ispod čvora v spojeno je sa ostatkom samo preko v. Kad se zna šta je odlučeno <b>u samom v</b>, ono ispod i ono iznad mogu da se reše odvojeno.</p></div></section>
+<section><h3>Ideja</h3><div><p>Za svako podstablo se ne pamti jedan odgovor, nego po jedan <b>za svako stanje njegovog korena</b>. Primer: brojevi su u čvorovima, a roditelj i dete ne smeju oba da budu izabrani. Traži se najveći zbir. Stanja su dva:</p>
+<ul><li><code>skip</code>: najviše iz podstabla kad čvor <b>nije</b> izabran;</li><li><code>take</code>: najviše iz podstabla kad <b>jeste</b>.</li></ul>
+<p>Pravila slede iz zabrane:</p>
+<ul><li><code>take(v) = vrednost(v)</code> + zbir <code>skip</code> za svu decu, jer nijedno ne sme;</li><li><code>skip(v)</code> = zbir većeg od <code>skip</code> i <code>take</code> za svako dete, jer svako sme, a ne mora.</li></ul>
+<p>Koren 4 ima decu 1 i 5, a čvor 1 ima dete 7. Redom kojim se računa:</p>
+<div class="strip"><div class="step"><span>čvor         </span><div class="cells"><span class="c "><b>7</b></span><span class="c "><b>1</b></span><span class="c "><b>5</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>bez njega    </span><div class="cells"><span class="c "><b>0</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>0</b></span><span class="c found"><b>12</b></span></div></div><div class="step"><span>sa njim      </span><div class="cells"><span class="c compare"><b>7</b></span><span class="c "><b>1</b></span><span class="c compare"><b>5</b></span><span class="c "><b>11</b></span></div></div></div>
+<p>Za koren je <code>skip</code> = 7 + 5 = 12, a <code>take</code> = 4 + 7 + 0 = 11. Bolje je 12: čvorovi 7 i 5.</p></div></section>
+<section><h3>Kako se postavlja</h3><div><ol><li><b>Šta roditelj mora da zna o detetu?</b> To su stanja. Ako roditelja zanima samo da li je dete izabrano, dovoljna su dva.</li><li><b>Kako se od brojeva dece pravi broj čvora?</b> Posebno za svako stanje. Doprinosi dece se obično sabiraju ili množe, jer su deca nezavisna.</li><li><b>Šta vraća prazno mesto, ili list?</b> Najčešća greška. Za stanje koje je nemoguće vrednost nije 0, nego „nema“.</li><li><b>Šta je odgovor na kraju?</b> Najbolje od dozvoljenih stanja korena.</li></ol>
+<p>Redosled je uvek isti, <a href="od-dece-ka-roditelju.html">od dece ka roditelju</a>.</p></div></section>
+<section><h3>Kod</h3><div><p>Kod čvorova sa vezama je to jedna rekurzivna funkcija koja vraća par:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    kids: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;,
+}
+
+<span class="t-com">/// (najviše bez ovog čvora, najviše sa njim)</span>
+<span class="t-kw">fn</span> sums(node: &amp;<span class="t-ty">Node</span>) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> skip, <span class="t-kw">mut</span> take) = (<span class="t-num">0</span>, node.val);
+    <span class="t-kw">for</span> kid <span class="t-kw">in</span> &amp;node.kids {
+        <span class="t-kw">let</span> (kid_skip, kid_take) = sums(kid);
+        skip += kid_skip.max(kid_take); <span class="t-com">// dete sme, a ne mora</span>
+        take += kid_skip; <span class="t-com">// dete ne sme</span>
+    }
+    (skip, take)
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Node</span> { val, kids: vec![] };
+<span class="t-kw">let</span> one = <span class="t-ty">Node</span> { val: <span class="t-num">1</span>, kids: vec![leaf(<span class="t-num">7</span>)] };
+<span class="t-kw">let</span> root = <span class="t-ty">Node</span> { val: <span class="t-num">4</span>, kids: vec![one, leaf(<span class="t-num">5</span>)] };
+assert_eq!(sums(&amp;root), (<span class="t-num">12</span>, <span class="t-num">11</span>));</pre>
+<p>Broj dece nije važan, pa isto radi za binarno stablo, folder ili organizaciju. Na delu, za binarno stablo: <a href="../problems/leetcode_0337_house_robber_3/index.html#dva_zbira">House Robber III</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka su brojevi za svu decu tačni. Kad je stanje čvora v izabrano, za svako dete se zna koja su mu stanja dozvoljena. Izbor u jednom detetu ne utiče na drugo, jer ih spaja samo v. Zato je najbolji zbir jednak zbiru najboljih, svako za sebe. Listovi nemaju decu i njihovi brojevi su očigledni, pa tačnost ide redom naviše do korena.</p>
+<p>Ovde se vidi i zašto jedan broj nije dovoljan. Kad bi dete vratilo samo „najviše 7“, roditelj ne bi znao da li je u tom zbiru i samo dete, pa ne bi znao ni da li sme da uzme sebe.</p></div></section>
+<section><h3>Koji su čvorovi izabrani</h3><div><p>Brojevi daju samo zbir. Za spisak treba sačuvati oba broja svakog čvora, pa sići od korena i na svakom mestu ponoviti odluku. Stablo je ovde zapisano kao niz roditelja, u kome je roditelj uvek ispred dece:</p>
+<pre><span class="t-com">/// Najveći zbir, i mesta izabranih čvorova. parent[0] se ne koristi.</span>
+<span class="t-kw">fn</span> choose(parent: &amp;[<span class="t-ty">usize</span>], val: &amp;[<span class="t-ty">i32</span>]) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;) {
+    <span class="t-kw">let</span> n = val.len();
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> skip, <span class="t-kw">mut</span> take) = (vec![<span class="t-num">0</span>; n], val.to_vec());
+    <span class="t-com">// Otpozadi: svako dete je gotovo pre roditelja.</span>
+    <span class="t-kw">for</span> v <span class="t-kw">in</span> (<span class="t-num">1</span>..n).rev() {
+        skip[parent[v]] += skip[v].max(take[v]);
+        take[parent[v]] += skip[v];
+    }
+    <span class="t-com">// Od korena: uzima se ko sme i kome se isplati.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> chosen = vec![<span class="t-kw">false</span>; n];
+    <span class="t-kw">for</span> v <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">let</span> free = v == <span class="t-num">0</span> || !chosen[parent[v]];
+        chosen[v] = free &amp;&amp; take[v] &gt; skip[v];
+    }
+    <span class="t-kw">let</span> list = (<span class="t-num">0</span>..n).filter(|&amp;v| chosen[v]).collect();
+    (skip[<span class="t-num">0</span>].max(take[<span class="t-num">0</span>]), list)
+}
+
+<span class="t-com">// 4 ima decu 1 i 5, a 1 ima dete 7.</span>
+<span class="t-kw">let</span> (best, list) = choose(&amp;[<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>], &amp;[<span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">7</span>]);
+assert_eq!(best, <span class="t-num">12</span>);
+assert_eq!(list, [<span class="t-num">2</span>, <span class="t-num">3</span>]); <span class="t-com">// čvorovi 5 i 7</span></pre>
+<p>Prvi prolaz je bez rekurzije, pa dubina nije važna. Isti oblik, korak po korak: <a href="../problems/leetcode_0337_house_robber_3/index.html#otpozadi">niz, pa otpozadi</a>.</p></div></section>
+<section><h3>Drugačija stanja, isti postupak</h3><div><p>Najmanje straža tako da svaka <b>grana</b> ima stražu bar na jednom kraju:</p>
+<pre><span class="t-com">/// (straža bez čuvara u ovom čvoru, straža sa njim)</span>
+<span class="t-kw">fn</span> guards(kids: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], v: <span class="t-ty">usize</span>) -&gt; (<span class="t-ty">u32</span>, <span class="t-ty">u32</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> without, <span class="t-kw">mut</span> with) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">for</span> &amp;kid <span class="t-kw">in</span> &amp;kids[v] {
+        <span class="t-kw">let</span> (kid_without, kid_with) = guards(kids, kid);
+        without += kid_with; <span class="t-com">// granu mora da čuva dete</span>
+        with += kid_without.min(kid_with); <span class="t-com">// granu već čuva ovaj čvor</span>
+    }
+    (without, with)
+}
+
+<span class="t-com">// Lanac 0 - 1 - 2 - 3 i još jedno dete, 4, kod čvora 1.</span>
+<span class="t-kw">let</span> kids = [vec![<span class="t-num">1</span>], vec![<span class="t-num">2</span>, <span class="t-num">4</span>], vec![<span class="t-num">3</span>], vec![], vec![]];
+<span class="t-kw">let</span> (without, with) = guards(&amp;kids, <span class="t-num">0</span>);
+assert_eq!(without.min(with), <span class="t-num">2</span>); <span class="t-com">// čvorovi 1 i 2</span></pre>
+<p>Promenila su se samo pravila za spajanje. Još primera:</p>
+<div class="scroll"><table><thead><tr><th>Pitanje</th><th>Stanja čvora</th></tr></thead><tbody><tr><td>najveći zbir bez susednih</td><td>izabran, nije</td></tr><tr><td>najmanje čuvara za sve grane</td><td>ima čuvara, nema</td></tr><tr><td>na koliko načina se boji sa k boja</td><td>boja čvora, dakle k brojeva</td></tr><tr><td>najviše čvorova uz ograničen ukupan trošak</td><td>potrošeno do sada, dakle red <a href="problem-ranca.html">ranca</a></td></tr><tr><td>najduži put između dva čvora</td><td>najduži krak naniže; najbolji put se beleži usput</td></tr></tbody></table></div>
+<p>Poslednji red je zadatak <a href="../problems/leetcode_0124_max_path_sum/index.html#rekurzija">Binary Tree Maximum Path Sum</a>. Tamo se naviše šalje jedan broj, a odgovor se skuplja sa strane.</p></div></section>
+<section><h3>Odnos prema srodnim tehnikama</h3><div><ul><li><b><a href="od-dece-ka-roditelju.html">Od dece ka roditelju</a></b> je redosled obilaska. DP na stablu je ono što se u tom redosledu računa kad postoji izbor. Visina ili broj čvorova nemaju šta da biraju.</li><li><b><a href="dp-sa-stanjima.html">DP sa stanjima</a></b> radi isto na nizu. Lanac je stablo u kome svaki čvor ima jedno dete, pa je <a href="../problems/leetcode_0198_house_robber/index.html#zadatak">House Robber</a> poseban slučaj primera sa ove stranice.</li><li><b><a href="memoizacija.html">Memoizacija</a></b> daje istu složenost: pita se za unuke i odgovori se pamte u mapi. Kad dete odmah vrati sva stanja, mapa ne treba.</li><li><b><a href="premestanje-korena.html">Premeštanje korena</a></b> dodaje i drugi prolaz, odozgo naniže, kad odgovor treba za svaki čvor kao koren.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad graf ima krugove.</b> Čvor tada ne odvaja ono ispod od onoga iznad. Isti problem izbora je u opštem grafu težak, i za njega se ne zna brz tačan postupak.</li><li><b>Kad stanje mora da opiše mnogo.</b> Ako roditelj mora da zna ceo skup izabranih čvorova ispod, stanja je eksponencijalno mnogo.</li><li><b>Kad izbora nema.</b> Za zbir ili visinu je dovoljan jedan broj po čvoru.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b><code>skip</code> nije zbir <code>take</code> za decu.</b> Kad čvor nije izabran, dete sme da bude izabrano, ali ne mora.</li><li><b>Svaki drugi nivo.</b> Zvuči isto, a nije: najbolji izbor sme da preskoči i dva čvora zaredom.</li><li><b>Dubina.</b> Rekurzija otvara onoliko poziva koliko je stablo visoko. Za duboko stablo koristi niz roditelja i prolaz otpozadi.</li><li><b>Nemoguće stanje.</b> Ako list ne sme da bude u nekom stanju, vrati <code>None</code> ili dovoljno lošu vrednost, a ne 0.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Vreme je O(n · s²) za s stanja po čvoru, a često i O(n · s), jer se svaka grana obradi jednom. Sa dva stanja je to O(n). Memorija je O(h) za rekurziju, gde je h visina, ili O(n) kad se svi brojevi čuvaju.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0337_house_robber_3/index.html">337. House Robber III</a>: Najveći zbir čvorova binarnog stabla, a da roditelj i dete nikad nisu izabrani zajedno.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="premestanje-korena.html">Rerooting</a><a class="tag" href="dp-sa-stanjima.html">State machine DP</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":45,"of":176,"prev":{"name":"Doubling","href":"udvostrucavanje.html"},"next":{"name":"DP over prefixes","href":"dp-nad-prefiksima.html"}}]);</script>
+</body>
+</html>

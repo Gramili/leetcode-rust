@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprague-Grundy theorem</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Sprague-Grundy theorem</h1><p><b>Teorema Sprag-Grandi.</b> Svako stanje igre u kojoj oba igrača imaju iste poteze vredi koliko i jedna gomila kamenčića. Nezavisni delovi se zato spajaju običnim XOR-om.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Koji problem rešava</h3><div><p>Igra se raspala na nekoliko delova koji ne utiču jedan na drugi. Igrač na svakom potezu izabere deo i u njemu odigra. Za svaki deo se zna da li ga dobija onaj ko je na potezu. Da li se zna i za sve zajedno?</p>
+<p>Ne zna se. U zadatku <a href="../problems/leetcode_0294_flip_game_2/index.html#zadatak">Flip Game II</a> deo <code>++++</code> sam dobija prvi igrač, a <code>++++-++++</code> gubi. Istovremeno <code>++++-+++</code> dobija, iako su i tu oba dela pobede. „Pobeda“ je premalo podataka.</p>
+<p>Teorema kaže šta je dovoljno: <b>jedan ceo broj po delu</b>.</p></div></section>
+<section><h3>Nim, igra na koju se sve svodi</h3><div><p>U igri Nim postoji više gomila. Na potezu se izabere jedna gomila i iz nje uzme koliko god se hoće, bar jedan kamenčić. Ko uzme poslednji, pobeđuje.</p>
+<p>Ko je na potezu gubi tačno kad je <a href="xor.html">XOR</a> veličina svih gomila <b>nula</b>.</p>
+<div class="strip"><div class="step"><span>gomile 3 5 6   </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="word">→</span><span class="c found"><b>0</b></span></div></div><div class="step"><span>posle poteza   </span><div class="cells"><span class="c "><b>3</b></span><span class="c active"><b>1</b></span><span class="c "><b>6</b></span><span class="word">→</span><span class="c compare"><b>4</b></span></div></div><div class="step"><span>odgovor        </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="word">→</span><span class="c found"><b>0</b></span></div></div></div>
+<p>Razlog su dve činjenice:</p>
+<ul><li><b>Iz nule se ne može u nulu.</b> Potez promeni jednu gomilu, a time i XOR.</li><li><b>Iz svega drugog može.</b> Neka je XOR jednak x. Neka gomila g ima upaljen najviši bit broja x. Tada je g xor x manje od g, pa se gomila smanji baš na toliko. Ukupan XOR postane nula.</li></ul>
+<pre><span class="t-com">/// Koju gomilu i na koliko smanjiti; None ako je stanje izgubljeno.</span>
+<span class="t-kw">fn</span> nim_move(piles: &amp;[<span class="t-ty">u32</span>]) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">u32</span>)&gt; {
+    <span class="t-kw">let</span> all = piles.iter().fold(<span class="t-num">0</span>, |x, p| x ^ p);
+    (<span class="t-num">0</span>..piles.len())
+        .map(|i| (i, piles[i] ^ all))
+        .find(|&amp;(i, target)| target &lt; piles[i])
+}
+
+assert_eq!(nim_move(&amp;[<span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]), <span class="t-ty">None</span>);
+assert_eq!(nim_move(&amp;[<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">6</span>]), <span class="t-ty">Some</span>((<span class="t-num">2</span>, <span class="t-num">2</span>)));</pre></div></section>
+<section><h3>Broj igre</h3><div><p>Broj stanja, ili Grundy broj, dobija se iz brojeva svih stanja do kojih vodi jedan potez. To je <b>najmanji broj od 0 naviše koji među njima nedostaje</b>, na engleskom <i>mex</i> (minimum excluded).</p>
+<div class="strip"><div class="step"><span>potezi vode na   </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="word">→</span><span class="c active"><b>2</b></span></div></div><div class="step"><span>potezi vode na   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="word">→</span><span class="c active"><b>0</b></span></div></div><div class="step"><span>nema poteza      </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="word">→</span><span class="c active"><b>0</b></span></div></div></div>
+<p>Zašto baš najmanji koji nedostaje? Neka je to g. Tada do svakog manjeg broja, od 0 do g − 1, postoji potez. To je tačno ono što može gomila od g kamenčića. Do samog g ne postoji.</p>
+<p>Može da postoji i potez ka <b>većem</b> broju, a gomila to nema. Takav potez ne menja ishod: iz većeg broja protivnik može da se vrati tačno na g, i kao da se ništa nije desilo.</p>
+<p>Nula znači isto što i ranije: ko je na potezu gubi.</p></div></section>
+<section><h3>Teorema</h3><div><ol><li>Stanje sa brojem g se u svakom zbiru igara ponaša kao gomila od g kamenčića.</li><li>Broj zbira nezavisnih igara je XOR njihovih brojeva.</li></ol>
+<p>Dva jednaka dela daju nulu, i to je poznata strategija ponavljanja poteza. XOR je pokriva, ali rešava i nejednake delove.</p></div></section>
+<section><h3>Kod</h3><div><p>Uzmi igru iz zadatka: iz reda od n pluseva uzimaju se dva susedna. Potez ostavi <code>left</code> pluseva sa jedne strane i ostatak sa druge, dakle <b>dve</b> nove igre. Njihov zajednički broj je XOR.</p>
+<pre><span class="t-kw">fn</span> numbers(limit: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> grundy = vec![<span class="t-num">0</span>; limit + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">2</span>..=limit {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> reachable = 0_u64; <span class="t-com">// bit v: postoji potez do broja v</span>
+        <span class="t-kw">for</span> left <span class="t-kw">in</span> <span class="t-num">0</span>..=n - <span class="t-num">2</span> {
+            reachable |= <span class="t-num">1</span> &lt;&lt; (grundy[left] ^ grundy[n - <span class="t-num">2</span> - left]);
+        }
+        grundy[n] = reachable.trailing_ones(); <span class="t-com">// prvi koji nedostaje</span>
+    }
+    grundy
+}
+
+<span class="t-kw">let</span> g = numbers(<span class="t-num">60</span>);
+assert_eq!(g[..<span class="t-num">12</span>], [<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">3</span>]);
+assert_eq!(g[<span class="t-num">4</span>] ^ g[<span class="t-num">4</span>], <span class="t-num">0</span>); <span class="t-com">// ++++-++++ gubi</span>
+assert_ne!(g[<span class="t-num">4</span>] ^ g[<span class="t-num">3</span>], <span class="t-num">0</span>); <span class="t-com">// ++++-+++ pobeđuje</span></pre>
+<p>Skup dostupnih brojeva je ovde jedan broj od 64 bita. Upaljeni bitovi od najnižeg naviše su prisutni brojevi, a <a href="trailing-zeros-i-count-ones.html"><code>trailing_ones</code></a> kaže gde je prva rupa. To radi samo dok su svi brojevi manji od 64. Inače služi <code>Vec&lt;bool&gt;</code> ili skup.</p>
+<p>Korak po korak se isti račun vidi u sceni <a href="../problems/leetcode_0294_flip_game_2/index.html#sprag_grandi">Sprag-Grandi</a>.</p></div></section>
+<section><h3>Od broja do poteza</h3><div><p>Zadatak obično traži samo da ili ne. Kad treba i potez, probaju se svi, i uzme se onaj posle kog je ukupan XOR nula. Po teoremi takav postoji uvek kad početni XOR nije nula.</p></div></section>
+<section><h3>Igra sa jednom gomilom</h3><div><p>Kad se sa gomile uzima od 1 do k kamenčića, broj igre je n mod (k + 1):</p>
+<pre><span class="t-kw">fn</span> numbers(limit: <span class="t-ty">usize</span>, most: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> grundy: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">0</span>..=limit {
+        <span class="t-kw">let</span> next = &amp;grundy[n.saturating_sub(most)..];
+        <span class="t-kw">let</span> mex = (<span class="t-num">0</span>..).find(|v| !next.contains(v)).unwrap();
+        grundy.push(mex);
+    }
+    grundy
+}
+
+<span class="t-kw">let</span> g = numbers(<span class="t-num">100</span>, <span class="t-num">3</span>);
+assert!((<span class="t-num">0</span>..=<span class="t-num">100</span>).all(|n| g[n] == n % <span class="t-num">4</span>));</pre>
+<p>Zato zadatak <a href="../problems/leetcode_0292_nim_game/index.html#ostatak">Nim Game</a> ima tako kratko rešenje. Kad bi gomila bilo više, odgovor bi bio XOR ostataka, a ne ostatak zbira:</p>
+<pre><span class="t-com">// tri gomile, sa svake sme 1, 2 ili 3</span>
+<span class="t-kw">let</span> piles = [5_u32, <span class="t-num">6</span>, <span class="t-num">7</span>];
+<span class="t-kw">let</span> number = piles.iter().fold(<span class="t-num">0</span>, |x, p| x ^ (p % <span class="t-num">4</span>));
+assert_eq!(number, <span class="t-num">0</span>); <span class="t-com">// 1 xor 2 xor 3: prvi gubi</span>
+assert_ne!(piles.iter().sum::&lt;<span class="t-ty">u32</span>&gt;() % <span class="t-num">4</span>, <span class="t-num">0</span>); <span class="t-com">// zbir bi rekao suprotno</span></pre></div></section>
+<section><h3>Kada važi</h3><div><p>Sva četiri uslova su potrebna:</p>
+<ul><li><b>Oba igrača imaju iste poteze</b> iz istog stanja. Takva igra se zove nepristrasna. Šah i dama to nisu, jer svako pomera svoje figure.</li><li><b>Gubi onaj ko nema potez.</b> Kad ko odigra poslednji potez gubi, XOR pravilo ne važi u opštem slučaju.</li><li><b>Igra se sigurno završava</b>, bez vraćanja u isto stanje.</li><li><b>Delovi su zaista nezavisni</b>, i jedan potez dira samo jedan od njih.</li></ul></div></section>
+<section><h3>Kada nije potrebna</h3><div><p>Ako se igra nikad ne deli na delove, dovoljna je obična podela na pobede i poraze, opisana na stranici <a href="teorija-igara.html">Game theory</a>. Brojevi tada daju isti odgovor, uz više posla.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Mex nije najveći plus jedan.</b> Za 0, 1, 3 je 2, a ne 4.</li><li><b>Mex nije broj poteza.</b> Red od pet pluseva ima četiri poteza, a broj igre je 0.</li><li><b>Sabiranje umesto XOR-a.</b> Delovi sa brojevima 1 i 1 daju 0, a ne 2.</li><li><b>Potez koji deli igru.</b> Njegov broj je XOR nastalih delova. Upisuje se taj jedan broj, a ne svaki deo posebno.</li><li><b>Pogađanje obrasca.</b> Brojevi za igru iz zadatka se od dužine 53 ponavljaju na svaka 34 mesta, ali pre toga ima izuzetaka. Iz prvih četrdeset bi se zaključilo pogrešno.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Broj stanja <b>jednog dela</b> puta broj poteza. Za red od n pluseva je to O(n²). Bez teoreme bi stanje bio spisak svih delova odjednom, a takvih je za 60 pluseva skoro milion; razlika je izmerena u <a href="../problems/leetcode_0294_flip_game_2/index.html#poredjenje">poređenju</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0294_flip_game_2/index.html">294. Flip Game II</a>: Dvoje naizmenično pretvaraju dva susedna plusa u minuse, a ko nema potez, gubi. Da li prvi igrač sigurno pobeđuje?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="kanonski-oblik.html">Canonical form</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="teorija-igara.html">Game theory</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="simetrija.html">Symmetry</a><a class="tag" href="trailing-zeros-i-count-ones.html">trailing_zeros and count_ones</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":149,"of":176,"prev":{"name":"Spiral traversal","href":"obilazak-po-spirali.html"},"next":{"name":"Square root decomposition","href":"podela-na-blokove.html"}}]);</script>
+</body>
+</html>

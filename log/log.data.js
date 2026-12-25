@@ -140,6 +140,11 @@ window.LC_LOG = {
       "href": "../concepts/hashmap.html"
      },
      {
+      "label": "Hash table",
+      "name": "Hash table",
+      "href": "../concepts/hes-tabela.html"
+     },
+     {
       "label": "Array",
       "name": "Array",
       "href": "../concepts/niz.html"
@@ -1714,6 +1719,11 @@ window.LC_LOG = {
       "href": "../concepts/jedan-red-tabele.html"
      },
      {
+      "label": "Grid traversal",
+      "name": "Grid traversal",
+      "href": "../concepts/kretanje-po-mrezi.html"
+     },
+     {
       "label": "Myers' bit-parallel algorithm",
       "name": "Myers' bit-parallel algorithm",
       "href": "../concepts/majersov-postupak.html"
@@ -2093,8 +2103,8 @@ window.LC_LOG = {
     ],
     "topics": [
      {
-      "label": "Subarray",
-      "name": "Subarray",
+      "label": "Subsequence and subarray",
+      "name": "Subsequence and subarray",
       "href": "../concepts/podniz.html"
      }
     ],
@@ -3290,6 +3300,11 @@ window.LC_LOG = {
       "label": "BTreeSet",
       "name": "BTreeSet",
       "href": "../concepts/btreeset.html"
+     },
+     {
+      "label": "Queue",
+      "name": "Queue",
+      "href": "../concepts/red.html"
      }
     ],
     "techniques": [
@@ -4672,6 +4687,538 @@ window.LC_LOG = {
       "label": "Raw pointers",
       "name": "Raw pointers",
       "href": "../memory/raw_pointers/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-23 20:55",
+   "done": "2026-12-23 23:17",
+   "title": "Po deset u Rust patterns, Memory i Architecture",
+   "summary": "Trideset stranica: Rust patterns od Hash i Eq do closure umesto čuvara, Memory od Cell do rasporeda po poljima, Architecture od ponavljanja do dodataka.",
+   "session": "d6a84761",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Hash and Eq that agree",
+      "name": "Hash and Eq that agree",
+      "href": "../rust_patterns/hash_eq_contract/index.html"
+     },
+     {
+      "label": "Total order for floats",
+      "name": "Total order for floats",
+      "href": "../rust_patterns/total_order/index.html"
+     },
+     {
+      "label": "Blanket implementation",
+      "name": "Blanket implementation",
+      "href": "../rust_patterns/blanket_impl/index.html"
+     },
+     {
+      "label": "Const generics for sizes",
+      "name": "Const generics for sizes",
+      "href": "../rust_patterns/const_generics/index.html"
+     },
+     {
+      "label": "Retain and drain instead of removing in a loop",
+      "name": "Retain and drain instead of removing in a loop",
+      "href": "../rust_patterns/retain_drain/index.html"
+     },
+     {
+      "label": "Read and Write instead of File",
+      "name": "Read and Write instead of File",
+      "href": "../rust_patterns/io_traits/index.html"
+     },
+     {
+      "label": "Redacted Debug for secrets",
+      "name": "Redacted Debug for secrets",
+      "href": "../rust_patterns/redacted_debug/index.html"
+     },
+     {
+      "label": "Panic or Result",
+      "name": "Panic or Result",
+      "href": "../rust_patterns/panic_or_result/index.html"
+     },
+     {
+      "label": "Atomic update instead of load and store",
+      "name": "Atomic update instead of load and store",
+      "href": "../rust_patterns/atomic_updates/index.html"
+     },
+     {
+      "label": "Closure scope instead of returned guard",
+      "name": "Closure scope instead of returned guard",
+      "href": "../rust_patterns/scoped_access/index.html"
+     }
+    ],
+    "memory": [
+     {
+      "label": "Cell and OnceCell",
+      "name": "Cell and OnceCell",
+      "href": "../memory/cell_types/index.html"
+     },
+     {
+      "label": "Memory leaks",
+      "name": "Memory leaks",
+      "href": "../memory/memory_leaks/index.html"
+     },
+     {
+      "label": "Reusing a Vec",
+      "name": "Reusing a Vec",
+      "href": "../memory/vec_reuse/index.html"
+     },
+     {
+      "label": "Thread-local storage",
+      "name": "Thread-local storage",
+      "href": "../memory/thread_local_storage/index.html"
+     },
+     {
+      "label": "Pattern binding modes",
+      "name": "Pattern binding modes",
+      "href": "../memory/binding_modes/index.html"
+     },
+     {
+      "label": "Mutable sub-slices",
+      "name": "Mutable sub-slices",
+      "href": "../memory/mutable_slices/index.html"
+     },
+     {
+      "label": "Panic and unwinding",
+      "name": "Panic and unwinding",
+      "href": "../memory/panic_unwind/index.html"
+     },
+     {
+      "label": "Chars in UTF-8",
+      "name": "Chars in UTF-8",
+      "href": "../memory/utf8_chars/index.html"
+     },
+     {
+      "label": "VecDeque in memory",
+      "name": "VecDeque in memory",
+      "href": "../memory/vec_deque_ring/index.html"
+     },
+     {
+      "label": "Array of structs, struct of arrays",
+      "name": "Array of structs, struct of arrays",
+      "href": "../memory/struct_of_arrays/index.html"
+     }
+    ],
+    "architecture": [
+     {
+      "label": "Retry with backoff and jitter",
+      "name": "Retry with backoff and jitter",
+      "href": "../architecture/retry_backoff/index.html"
+     },
+     {
+      "label": "Rate limiter",
+      "name": "Rate limiter",
+      "href": "../architecture/rate_limiter/index.html"
+     },
+     {
+      "label": "Deadline propagation",
+      "name": "Deadline propagation",
+      "href": "../architecture/deadline_propagation/index.html"
+     },
+     {
+      "label": "Dead letter queue",
+      "name": "Dead letter queue",
+      "href": "../architecture/dead_letter_queue/index.html"
+     },
+     {
+      "label": "Two-phase commit",
+      "name": "Two-phase commit",
+      "href": "../architecture/two_phase_commit/index.html"
+     },
+     {
+      "label": "Write-ahead log",
+      "name": "Write-ahead log",
+      "href": "../architecture/write_ahead_log/index.html"
+     },
+     {
+      "label": "Consistent hashing",
+      "name": "Consistent hashing",
+      "href": "../architecture/consistent_hashing/index.html"
+     },
+     {
+      "label": "Quorum reads and writes",
+      "name": "Quorum reads and writes",
+      "href": "../architecture/quorum/index.html"
+     },
+     {
+      "label": "Expand and contract migration",
+      "name": "Expand and contract migration",
+      "href": "../architecture/expand_contract/index.html"
+     },
+     {
+      "label": "Microkernel and plugins",
+      "name": "Microkernel and plugins",
+      "href": "../architecture/microkernel/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-25 04:20",
+   "done": "2026-12-25 08:21",
+   "title": "Zadaci 291–390, deset grupa po deset",
+   "summary": "Urađeno do sada: 291–340. Teorija igara, medijana iz toka, najduži rastući podniz, zbir dela niza koji se menja, retke matrice, brojanje inverzija, kovanice, najduži put u tabeli, put kroz sve karte, izbor čvorova u stablu i parovi palindroma.",
+   "session": "4d96a4b4",
+   "links": {
+    "problems": [
+     {
+      "label": "291",
+      "name": "291. Word Pattern II",
+      "href": "../problems/leetcode_0291_word_pattern_2/index.html"
+     },
+     {
+      "label": "292",
+      "name": "292. Nim Game",
+      "href": "../problems/leetcode_0292_nim_game/index.html"
+     },
+     {
+      "label": "293",
+      "name": "293. Flip Game",
+      "href": "../problems/leetcode_0293_flip_game/index.html"
+     },
+     {
+      "label": "294",
+      "name": "294. Flip Game II",
+      "href": "../problems/leetcode_0294_flip_game_2/index.html"
+     },
+     {
+      "label": "295",
+      "name": "295. Find Median from Data Stream",
+      "href": "../problems/leetcode_0295_find_median_from_data_stream/index.html"
+     },
+     {
+      "label": "296",
+      "name": "296. Best Meeting Point",
+      "href": "../problems/leetcode_0296_best_meeting_point/index.html"
+     },
+     {
+      "label": "297",
+      "name": "297. Serialize and Deserialize Binary Tree",
+      "href": "../problems/leetcode_0297_serialize_deserialize_binary_tree/index.html"
+     },
+     {
+      "label": "298",
+      "name": "298. Binary Tree Longest Consecutive Sequence",
+      "href": "../problems/leetcode_0298_longest_consecutive_sequence_in_tree/index.html"
+     },
+     {
+      "label": "299",
+      "name": "299. Bulls and Cows",
+      "href": "../problems/leetcode_0299_bulls_and_cows/index.html"
+     },
+     {
+      "label": "300",
+      "name": "300. Longest Increasing Subsequence",
+      "href": "../problems/leetcode_0300_longest_increasing_subsequence/index.html"
+     },
+     {
+      "label": "301",
+      "name": "301. Remove Invalid Parentheses",
+      "href": "../problems/leetcode_0301_remove_invalid_parentheses/index.html"
+     },
+     {
+      "label": "302",
+      "name": "302. Smallest Rectangle Enclosing Black Pixels",
+      "href": "../problems/leetcode_0302_smallest_rectangle_enclosing_black_pixels/index.html"
+     },
+     {
+      "label": "303",
+      "name": "303. Range Sum Query - Immutable",
+      "href": "../problems/leetcode_0303_range_sum_query_immutable/index.html"
+     },
+     {
+      "label": "304",
+      "name": "304. Range Sum Query 2D - Immutable",
+      "href": "../problems/leetcode_0304_range_sum_query_2d_immutable/index.html"
+     },
+     {
+      "label": "305",
+      "name": "305. Number of Islands II",
+      "href": "../problems/leetcode_0305_number_of_islands_2/index.html"
+     },
+     {
+      "label": "306",
+      "name": "306. Additive Number",
+      "href": "../problems/leetcode_0306_additive_number/index.html"
+     },
+     {
+      "label": "307",
+      "name": "307. Range Sum Query - Mutable",
+      "href": "../problems/leetcode_0307_range_sum_query_mutable/index.html"
+     },
+     {
+      "label": "308",
+      "name": "308. Range Sum Query 2D - Mutable",
+      "href": "../problems/leetcode_0308_range_sum_query_2d_mutable/index.html"
+     },
+     {
+      "label": "309",
+      "name": "309. Best Time to Buy and Sell Stock with Cooldown",
+      "href": "../problems/leetcode_0309_best_time_to_buy_and_sell_stock_with_cooldown/index.html"
+     },
+     {
+      "label": "310",
+      "name": "310. Minimum Height Trees",
+      "href": "../problems/leetcode_0310_minimum_height_trees/index.html"
+     },
+     {
+      "label": "311",
+      "name": "311. Sparse Matrix Multiplication",
+      "href": "../problems/leetcode_0311_sparse_matrix_multiplication/index.html"
+     },
+     {
+      "label": "312",
+      "name": "312. Burst Balloons",
+      "href": "../problems/leetcode_0312_burst_balloons/index.html"
+     },
+     {
+      "label": "313",
+      "name": "313. Super Ugly Number",
+      "href": "../problems/leetcode_0313_super_ugly_number/index.html"
+     },
+     {
+      "label": "314",
+      "name": "314. Binary Tree Vertical Order Traversal",
+      "href": "../problems/leetcode_0314_binary_tree_vertical_order_traversal/index.html"
+     },
+     {
+      "label": "315",
+      "name": "315. Count of Smaller Numbers After Self",
+      "href": "../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html"
+     },
+     {
+      "label": "316",
+      "name": "316. Remove Duplicate Letters",
+      "href": "../problems/leetcode_0316_remove_duplicate_letters/index.html"
+     },
+     {
+      "label": "317",
+      "name": "317. Shortest Distance from All Buildings",
+      "href": "../problems/leetcode_0317_shortest_distance_from_all_buildings/index.html"
+     },
+     {
+      "label": "318",
+      "name": "318. Maximum Product of Word Lengths",
+      "href": "../problems/leetcode_0318_maximum_product_of_word_lengths/index.html"
+     },
+     {
+      "label": "319",
+      "name": "319. Bulb Switcher",
+      "href": "../problems/leetcode_0319_bulb_switcher/index.html"
+     },
+     {
+      "label": "320",
+      "name": "320. Generalized Abbreviation",
+      "href": "../problems/leetcode_0320_generalized_abbreviation/index.html"
+     },
+     {
+      "label": "321",
+      "name": "321. Create Maximum Number",
+      "href": "../problems/leetcode_0321_create_maximum_number/index.html"
+     },
+     {
+      "label": "322",
+      "name": "322. Coin Change",
+      "href": "../problems/leetcode_0322_coin_change/index.html"
+     },
+     {
+      "label": "323",
+      "name": "323. Number of Connected Components in an Undirected Graph",
+      "href": "../problems/leetcode_0323_number_of_connected_components/index.html"
+     },
+     {
+      "label": "324",
+      "name": "324. Wiggle Sort II",
+      "href": "../problems/leetcode_0324_wiggle_sort_2/index.html"
+     },
+     {
+      "label": "325",
+      "name": "325. Maximum Size Subarray Sum Equals k",
+      "href": "../problems/leetcode_0325_maximum_size_subarray_sum_equals_k/index.html"
+     },
+     {
+      "label": "326",
+      "name": "326. Power of Three",
+      "href": "../problems/leetcode_0326_power_of_three/index.html"
+     },
+     {
+      "label": "327",
+      "name": "327. Count of Range Sum",
+      "href": "../problems/leetcode_0327_count_of_range_sum/index.html"
+     },
+     {
+      "label": "328",
+      "name": "328. Odd Even Linked List",
+      "href": "../problems/leetcode_0328_odd_even_linked_list/index.html"
+     },
+     {
+      "label": "329",
+      "name": "329. Longest Increasing Path in a Matrix",
+      "href": "../problems/leetcode_0329_longest_increasing_path/index.html"
+     },
+     {
+      "label": "330",
+      "name": "330. Patching Array",
+      "href": "../problems/leetcode_0330_patching_array/index.html"
+     },
+     {
+      "label": "331",
+      "name": "331. Verify Preorder Serialization of a Binary Tree",
+      "href": "../problems/leetcode_0331_verify_preorder_serialization/index.html"
+     },
+     {
+      "label": "332",
+      "name": "332. Reconstruct Itinerary",
+      "href": "../problems/leetcode_0332_reconstruct_itinerary/index.html"
+     },
+     {
+      "label": "333",
+      "name": "333. Largest BST Subtree",
+      "href": "../problems/leetcode_0333_largest_bst_subtree/index.html"
+     },
+     {
+      "label": "334",
+      "name": "334. Increasing Triplet Subsequence",
+      "href": "../problems/leetcode_0334_increasing_triplet_subsequence/index.html"
+     },
+     {
+      "label": "335",
+      "name": "335. Self Crossing",
+      "href": "../problems/leetcode_0335_self_crossing/index.html"
+     },
+     {
+      "label": "336",
+      "name": "336. Palindrome Pairs",
+      "href": "../problems/leetcode_0336_palindrome_pairs/index.html"
+     },
+     {
+      "label": "337",
+      "name": "337. House Robber III",
+      "href": "../problems/leetcode_0337_house_robber_3/index.html"
+     },
+     {
+      "label": "338",
+      "name": "338. Counting Bits",
+      "href": "../problems/leetcode_0338_counting_bits/index.html"
+     },
+     {
+      "label": "339",
+      "name": "339. Nested List Weight Sum",
+      "href": "../problems/leetcode_0339_nested_list_weight_sum/index.html"
+     },
+     {
+      "label": "340",
+      "name": "340. Longest Substring with At Most K Distinct Characters",
+      "href": "../problems/leetcode_0340_longest_k_distinct/index.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Longest increasing subsequence",
+      "name": "Longest increasing subsequence",
+      "href": "../concepts/najduzi-rastuci-podniz.html"
+     },
+     {
+      "label": "Sprague-Grundy theorem",
+      "name": "Sprague-Grundy theorem",
+      "href": "../concepts/sprag-grandi.html"
+     },
+     {
+      "label": "Two heaps",
+      "name": "Two heaps",
+      "href": "../concepts/dva-hipa.html"
+     },
+     {
+      "label": "Serialization",
+      "name": "Serialization",
+      "href": "../concepts/serijalizacija.html"
+     },
+     {
+      "label": "2D prefix sums",
+      "name": "2D prefix sums",
+      "href": "../concepts/prefiksni-zbirovi-u-tabeli.html"
+     },
+     {
+      "label": "Fenwick tree",
+      "name": "Fenwick tree",
+      "href": "../concepts/fenvikovo-stablo.html"
+     },
+     {
+      "label": "Segment tree",
+      "name": "Segment tree",
+      "href": "../concepts/segmentno-stablo.html"
+     },
+     {
+      "label": "Square root decomposition",
+      "name": "Square root decomposition",
+      "href": "../concepts/podela-na-blokove.html"
+     },
+     {
+      "label": "Tree center",
+      "name": "Tree center",
+      "href": "../concepts/centar-stabla.html"
+     },
+     {
+      "label": "Rerooting",
+      "name": "Rerooting",
+      "href": "../concepts/premestanje-korena.html"
+     },
+     {
+      "label": "Eulerian path",
+      "name": "Eulerian path",
+      "href": "../concepts/ojlerov-put.html"
+     },
+     {
+      "label": "DP on trees",
+      "name": "DP on trees",
+      "href": "../concepts/dp-na-stablu.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "Game theory",
+      "name": "Game theory",
+      "href": "../concepts/teorija-igara.html"
+     },
+     {
+      "label": "Median",
+      "name": "Median",
+      "href": "../concepts/medijana.html"
+     },
+     {
+      "label": "Inversions",
+      "name": "Inversions",
+      "href": "../concepts/inverzije.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Fenwick tree",
+      "name": "Fenwick tree",
+      "href": "../concepts/fenvikovo-stablo.html"
+     },
+     {
+      "label": "Segment tree",
+      "name": "Segment tree",
+      "href": "../concepts/segmentno-stablo.html"
+     },
+     {
+      "label": "Sparse matrix",
+      "name": "Sparse matrix",
+      "href": "../concepts/retka-matrica.html"
+     },
+     {
+      "label": "BTreeMap",
+      "name": "BTreeMap",
+      "href": "../concepts/btreemap.html"
+     },
+     {
+      "label": "Directed acyclic graph",
+      "name": "Directed acyclic graph",
+      "href": "../concepts/usmeren-graf-bez-krugova.html"
      }
     ]
    }

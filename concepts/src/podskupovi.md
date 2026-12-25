@@ -152,4 +152,4 @@ Ovo je [problem ranca](pojam:problem-ranca). Krug po elementu ima onoliko koraka
 
 ## Gde se vidi na delu
 
-U zadatku [Subsets](problem:0078#zadatak) su sva tri načina jedan pored drugog, a [poređenje](problem:0078#poredjenje) pokazuje zašto su po brzini skoro jednaki. Zadatak [Combinations](problem:0077#sve_maske) od svih podskupova zadržava samo one sa k članova, i vidi se koliko to košta.
+U zadatku [Generalized Abbreviation](problem:0320#zadatak) podskup su slova koja se sakrivaju, pa ista tri načina prave sve skraćenice jedne reči. U zadatku [Subsets](problem:0078#zadatak) su sva tri načina jedan pored drugog, a [poređenje](problem:0078#poredjenje) pokazuje zašto su po brzini skoro jednaki. Zadatak [Combinations](problem:0077#sve_maske) od svih podskupova zadržava samo one sa k članova, i vidi se koliko to košta.

@@ -362,7 +362,7 @@
         <li><b>${page(HEAPSORT, "Heapsort")}</b> koristi istu gomilu da uredi niz u mestu; ${page(DIJKSTRA, "Dijkstra")} kao red po udaljenosti.</li>
         <li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b> je red po vremenu dolaska: tamo redosled ne zavisi od vrednosti, pa su obe operacije O(1).</li>
         <li><b>${page("data_structures/b_tree", "B-tree")}</b> čuva pun redosled; može sve što i gomila, i više od toga, za veću cenu po operaciji.</li>
-        <li>Strukturu je objavio J. W. J. Williams 1964. godine, zajedno sa uređivanjem koje je koristi, a R. W. Floyd iste godine pravljenje odjednom.</li></ul>`],
+        <li>Strukturu je objavio J. W. J. Williams 1964. godine, zajedno sa uređivanjem koje je koristi, a R. W. Floyd iste godine pravljenje odjednom.</li><li><a href="../../rust_patterns/total_order/index.html"><b>Total order for floats</b></a>: kako se <code>f64</code> stavi u gomilu, koja traži <code>Ord</code>.</li></ul>`],
     ],
     figures,
   };

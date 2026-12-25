@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0292_nim_game"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

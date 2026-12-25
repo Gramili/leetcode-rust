@@ -381,7 +381,7 @@ brojevi 5, 6 i 7:        0, 5, 6, 7, 11, 12, 13, 18</pre>
     number: 40, title: "Combination Sum II", difficulty: "Srednje", url: "https://leetcode.com/problems/combination-sum-ii/",
     meta: {
       date: "2026-12-13",
-      card: "čeka: Izbor stavki do zadatog zbira",
+      card: "izbor-do-zbira",
       summary: "Sve različite kombinacije sa traženim zbirom, kad se svaki broj iz niza troši najviše jednom, a vrednosti mogu da se ponavljaju",
       topics: ["Combinations", "Array", "Bit manipulation"],
       techniques: ["Dynamic programming", "Brute force", "Pruning", "Skipping duplicates", "Knapsack", "Recursion", "Sorting", "Backtracking"],

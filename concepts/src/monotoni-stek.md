@@ -90,6 +90,8 @@ Stek ne mora ni da bude poseban niz. Kad ulaz posle čitanja više ne treba, ste
 
 Metoda `pop_if` skida vrh samo ako ispunjava uslov. Postoji od Rusta 1.86, pa se u starijem kodu viđa duži oblik, sa `last` i `pop`.
 
+Skidanje može da ima i dodatni uslov. U zadatku [Remove Duplicate Letters](problem:0316#stek) veće slovo odlazi samo ako ga ima još kasnije u tekstu. Zato stek tamo nije uvek uređen, ali se svako mesto teksta i dalje stavi najviše jednom i skine najviše jednom. U zadatku [Create Maximum Number](problem:0321#podela) skidanje ima ograničen broj: manja cifra odlazi pred većom samo dok ima viška za odbacivanje.
+
 ## Četiri varijante
 
 Koji se odgovor dobija zavisi samo od znaka u uslovu za skidanje:

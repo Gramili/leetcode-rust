@@ -1,0 +1,20 @@
+{
+  "many": [
+    {"n": 10, "per_query": 124163.4, "all_pairs": 24566.5, "prefix": 23919.1},
+    {"n": 100, "per_query": 187557.0, "all_pairs": 29313.2, "prefix": 24078.3},
+    {"n": 1000, "per_query": 419015.5, "all_pairs": 470195.0, "prefix": 24880.6},
+    {"n": 10000, "per_query": 3095248.5, "all_pairs": null, "prefix": 33218.0}
+  ],
+  "short": [
+    {"n": 10, "per_query": 99273.2, "all_pairs": 24634.3, "prefix": 23934.1},
+    {"n": 100, "per_query": 100556.8, "all_pairs": 29184.9, "prefix": 24387.3},
+    {"n": 1000, "per_query": 97172.7, "all_pairs": 460999.8, "prefix": 24791.4},
+    {"n": 10000, "per_query": 98773.5, "all_pairs": null, "prefix": 33188.6}
+  ],
+  "one": [
+    {"n": 10, "per_query": 42.6, "all_pairs": 105.7, "prefix": 57.0},
+    {"n": 100, "per_query": 52.0, "all_pairs": 4635.9, "prefix": 130.4},
+    {"n": 1000, "per_query": 136.3, "all_pairs": 430949.9, "prefix": 955.8},
+    {"n": 10000, "per_query": 621.1, "all_pairs": null, "prefix": 8870.8}
+  ]
+}

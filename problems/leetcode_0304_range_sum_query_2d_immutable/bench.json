@@ -1,0 +1,20 @@
+{
+  "many": [
+    {"n": 10, "per_query": 291468.4, "row_prefix": 125877.5, "corner_sums": 44608.0},
+    {"n": 30, "per_query": 598370.9, "row_prefix": 192626.3, "corner_sums": 45881.6},
+    {"n": 100, "per_query": 2279350.5, "row_prefix": 415934.3, "corner_sums": 56076.7},
+    {"n": 200, "per_query": 6997544.0, "row_prefix": 1020354.3, "corner_sums": 119899.9}
+  ],
+  "flat": [
+    {"n": 10, "per_query": 135309.0, "row_prefix": 41913.2, "corner_sums": 45292.9},
+    {"n": 30, "per_query": 177453.4, "row_prefix": 44159.6, "corner_sums": 45377.1},
+    {"n": 100, "per_query": 202140.3, "row_prefix": 56806.9, "corner_sums": 56692.1},
+    {"n": 200, "per_query": 237093.2, "row_prefix": 98146.3, "corner_sums": 122212.9}
+  ],
+  "one": [
+    {"n": 10, "per_query": 169.8, "row_prefix": 498.3, "corner_sums": 317.5},
+    {"n": 30, "per_query": 455.3, "row_prefix": 2504.1, "corner_sums": 1461.0},
+    {"n": 100, "per_query": 2242.5, "row_prefix": 13509.6, "corner_sums": 9910.3},
+    {"n": 200, "per_query": 5011.7, "row_prefix": 47028.0, "corner_sums": 36089.7}
+  ]
+}

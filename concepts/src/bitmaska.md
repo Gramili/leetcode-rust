@@ -138,4 +138,6 @@ U zadatku [Valid Sudoku](problem:0036#bitmaske) maske redova, kolona i kvadrata 
 
 U zadatku [N-Queens](problem:0051#bitmaske) tri maske opisuju zauzeta polja jednog reda, a dijagonale se za sledeći red samo pomere za jedan bit.
 
+U zadatku [Maximum Product of Word Lengths](problem:0318#svi_parovi) svaka reč postaje skup od 26 bitova, pa je pitanje „imaju li dve reči zajedničko slovo“ jedan presek.
+
 Skup može da bude i veći od jednog broja. U zadatku [Design Add and Search Words](problem:0211#skupovi) reči su podeljene u blokove od po 128, a za svako mesto i slovo maska kaže koje ga reči imaju. Presek nekoliko maski odjednom odbaci ceo blok.

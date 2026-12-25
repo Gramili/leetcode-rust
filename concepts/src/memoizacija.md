@@ -2,7 +2,7 @@
 title: Memoization
 serbian: Memoizacija
 summary: Funkcija zapamti odgovor na svako pitanje, pa ga drugi put samo pročita.
-related: rekurzija, dinamicko-programiranje, hashmap, matrica, fibonacijevi-brojevi, dp-po-intervalima
+related: rekurzija, dinamicko-programiranje, hashmap, matrica, fibonacijevi-brojevi, dp-po-intervalima, teorija-igara, dp-na-stablu
 ---
 ## Ideja
 
@@ -98,5 +98,7 @@ Dobar redosled rada je: obična rekurzija, zatim pamćenje, pa petlja ako je pot
 - Vrlo duboka rekurzija i dalje može da prepuni stack, iako je broj poziva mali.
 
 Ne isplati se kad se stanja retko ponavljaju: u zadatku [N-Queens II](problem:0052#pamcenje) je za n = 9 iz mape pročitano samo 545 od 8.394 poziva.
+
+Od izbora ključa zavisi koliko se pitanja ponavlja. U zadatku [Flip Game II](problem:0294#duzine_delova) je umesto celog teksta dovoljan uređen spisak dužina, i tek sa njim najveći ulaz stiže do kraja.
 
 Kad nula sme da znači „nije računato“, a kad ne sme: uporedi [Unique Paths](problem:0062#pamcenje) i [Unique Paths II](problem:0063#pamcenje). Kad ne sme, pomaže `Option`, kao u zadatku [Decode Ways](problem:0091#pamcenje).

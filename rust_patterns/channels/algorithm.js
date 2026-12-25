@@ -383,7 +383,7 @@ println!("{page}");     // error[E0382]: borrow of moved value: `+"`page`"+`</co
           <li><a href="../../patterns/command/index.html"><b>Command</b></a>: poruka koja nosi posao, a ne rezultat.</li>
           <li><a href="../../patterns/observer/index.html"><b>Observer</b></a>: javljanje promene unutar jedne niti.</li>
           <li><a href="../../architecture/events/index.html"><b>Events</b></a>: ista ideja između delova programa.</li>
-          <li><a href="../../concepts/drop.html"><b>Drop</b></a>: zatvaranje kanala je samo još jedan <code>drop</code>.</li></ul>`],
+          <li><a href="../../concepts/drop.html"><b>Drop</b></a>: zatvaranje kanala je samo još jedan <code>drop</code>.</li><li><a href="../atomic_updates/index.html"><b>Atomic update instead of load and store</b></a>: kad je deljen samo jedan broj, pa kanal nije potreban.</li></ul>`],
         ["Dokumentacija", `
           <p>Modul <a href="https://doc.rust-lang.org/std/sync/mpsc/index.html" target="_blank" rel="noopener">std::sync::mpsc</a>, <a href="https://doc.rust-lang.org/std/sync/mpsc/fn.sync_channel.html" target="_blank" rel="noopener">sync_channel</a>, <a href="https://doc.rust-lang.org/std/sync/struct.Mutex.html#poisoning" target="_blank" rel="noopener">zatrovana brava</a>, <a href="https://doc.rust-lang.org/reference/destructors.html#temporary-scopes" target="_blank" rel="noopener">dokle živi privremena vrednost</a>, i poglavlja knjige <a href="https://doc.rust-lang.org/book/ch16-02-message-passing.html" target="_blank" rel="noopener">Message Passing</a> i <a href="https://doc.rust-lang.org/book/ch16-03-shared-state.html" target="_blank" rel="noopener">Shared-State Concurrency</a>.</p>`],
       ],

@@ -312,7 +312,7 @@
         <ul><li><b>Robin Hood heširanje.</b> Pri dodavanju ključ koji je dalje od svog početka istisne onog koji je bliže. Najduža potraga se skrati, a prosečna ostaje ista. Brisanje je isto vraćanje unazad. To je varijanta izabranog rešenja, sa jednim poređenjem više.</li>
         <li><b>Kvadratno probanje i dvostruko heširanje.</b> Koraci nisu susedna mesta, pa se nizovi ne spajaju, ali svaka proba može da bude nov promašaj u kešu, a vraćanje unazad više ne može ovako, jer ključevi kroz isto mesto prolaze različitim putevima.</li>
         <li><b>Cuckoo.</b> Svaki ključ ima dva moguća mesta, pa je potraga u najgorem slučaju dva čitanja. Dodavanje je složeno i ume da ne uspe.</li>
-        <li><b>Ulančavanje preko povezane liste.</b> Ista ideja kao prva scena, a svaki čvor je posebna alokacija; zašto je to sporo vidi se na stranici ${concept("povezana-lista", "Povezana lista")}.</li></ul>`],
+        <li><b>Ulančavanje preko povezane liste.</b> Ista ideja kao prva scena, a svaki čvor je posebna alokacija; zašto je to sporo vidi se na stranici ${concept("povezana-lista", "Povezana lista")}.</li><li><a href="../../architecture/consistent_hashing/index.html"><b>Consistent hashing</b></a>: ostatak pri deljenju kad su police serveri, a njihov broj se menja.</li><li><a href="../../rust_patterns/hash_eq_contract/index.html"><b>Hash and Eq that agree</b></a>: šta se desi kad jednaki ključevi imaju različit heš.</li></ul>`],
     ],
   };
 

@@ -1,0 +1,5 @@
+[package]
+name = "mem_binding_modes"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

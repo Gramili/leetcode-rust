@@ -2,7 +2,7 @@
 title: Tree from traversals
 serbian: Stablo iz obilazaka
 summary: Od dva zapisa istog stabla, od kojih je jedan inorder, stablo se vraća jednoznačno. Jedan zapis daje korene, a inorder granice.
-related: obilazak-stabla, binarno-stablo, binarno-stablo-pretrage, rekurzija, podeli-pa-vladaj, stek, hes-tabela, kanonski-oblik
+related: obilazak-stabla, binarno-stablo, binarno-stablo-pretrage, rekurzija, podeli-pa-vladaj, stek, hes-tabela, kanonski-oblik, serijalizacija
 ---
 ## Čemu služi
 
@@ -182,4 +182,4 @@ Sopstveni stek je postupak sa granicom napisan kao petlja. Vredi kad je stablo t
 
 ## Kada ga ne koristiti
 
-Kad sam pravi zapis, dva obilaska nisu dobar izbor: svaka vrednost se piše dvaput, a ponovljene vrednosti nisu dozvoljene. Jedan preorder sa oznakom za prazno mesto je kraći, dozvoljava ponavljanje i čita se jednim prolazom. Takav zapis je [kanonski oblik](pojam:kanonski-oblik) iz zadatka [100](problem:0100#zapis).
+Kad sam pravi zapis, dva obilaska nisu dobar izbor: svaka vrednost se piše dvaput, a ponovljene vrednosti nisu dozvoljene. Jedan preorder sa oznakom za prazno mesto je kraći, dozvoljava ponavljanje i čita se jednim prolazom; kako, piše na stranici [Serialization](pojam:serijalizacija). Takav zapis je [kanonski oblik](pojam:kanonski-oblik) iz zadatka [100](problem:0100#zapis).

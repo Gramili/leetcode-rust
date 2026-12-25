@@ -1,7 +1,7 @@
 ---
 title: BinaryHeap
 summary: Prioritetni red iz standardne biblioteke: najveći element je uvek na vrhu, a ostali su samo delimično uređeni.
-related: reverse, sortiranje, vec, ordering, spajanje-sortiranih-nizova, izbor-k-tog-elementa, dajkstrin-algoritam
+related: reverse, sortiranje, vec, ordering, spajanje-sortiranih-nizova, izbor-k-tog-elementa, dajkstrin-algoritam, dva-hipa
 docs: std::collections::BinaryHeap | https://doc.rust-lang.org/std/collections/struct.BinaryHeap.html
 docs: Modul binary_heap, sa primerom | https://doc.rust-lang.org/std/collections/binary_heap/index.html
 ---
@@ -161,6 +161,10 @@ assert_eq!(largest(&[4, 9, 1, 7, 8], 3), [9, 8, 7]);
 ```
 
 Vreme je O(n log k), a memorija O(k), pa radi i kad elementi stižu jedan po jedan i ne mogu svi da se zapamte. Kad su svi već u nizu, brži je [izbor k-tog elementa](pojam:izbor-k-tog-elementa).
+
+## Sredina, a ne vrh
+
+Jedan hip ne zna šta je u sredini. Dva znaju, kad se podaci podele na manju i veću polovinu, a vrhovi okrenu jedan ka drugom: [Two heaps](pojam:dva-hipa).
 
 ## Promena vrha u mestu
 

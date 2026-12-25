@@ -357,7 +357,7 @@ match order.discount {
           <li><a href="../let_else/index.html"><b>Let-else and guard clauses</b></a>: kad „nema“ znači kraj funkcije, sa različitim odgovorom za svaku proveru.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: gde je <code>match</code> prava stvar, za <code>enum</code> sa više od dva slučaja.</li>
           <li><a href="../take_replace/index.html"><b>Take and replace instead of clone</b></a>: kad vrednost iz <code>Option</code> treba izvaditi iz strukture.</li>
-          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: isti nazivi, <code>map</code> i <code>filter</code>, nad mnogo vrednosti.</li></ul>`],
+          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: isti nazivi, <code>map</code> i <code>filter</code>, nad mnogo vrednosti.</li><li><a href="../total_order/index.html"><b>Total order for floats</b></a>: šta sa <code>partial_cmp</code>, koji za NaN vraća <code>None</code>.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/option/index.html#method-overview" target="_blank" rel="noopener">Pregled metoda nad Option</a>, <a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.and_then" target="_blank" rel="noopener">and_then</a> i <a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.as_deref" target="_blank" rel="noopener">as_deref</a>.</p>`],
       ],

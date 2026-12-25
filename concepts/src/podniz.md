@@ -1,8 +1,8 @@
 ---
-title: Subarray
-serbian: Podniz
+title: Subsequence and subarray
+serbian: Podniz i neprekidan deo
 summary: Ono što ostane kad se iz niza ili teksta obrišu neki članovi, a ostali zadrže redosled. Ne mora da bude neprekidan.
-related: tekst, podskupovi, dva-pokazivaca, dinamicko-programiranje, jedan-red-tabele, binomni-koeficijenti, preplitanje, rastojanje-izmene, wrapping-add, klizni-prozor
+related: tekst, podskupovi, dva-pokazivaca, dinamicko-programiranje, jedan-red-tabele, binomni-koeficijenti, preplitanje, rastojanje-izmene, wrapping-add, klizni-prozor, najduzi-rastuci-podniz
 ---
 ## Šta je
 
@@ -100,6 +100,10 @@ assert_eq!(longest_common("abc", "xyz"), 0);
 ```
 
 Na ovome počivaju alati koji porede dve verzije datoteke: zajednički redovi su podniz, a sve ostalo je dodato ili obrisano. Sa dozvoljenom zamenom slova isti račun postaje [rastojanje izmene](pojam:rastojanje-izmene).
+
+## Najduži rastući podniz
+
+Umesto jednog zadatog teksta može da se traži osobina: da svaki član podniza bude veći od prethodnog. To je [najduži rastući podniz](pojam:najduzi-rastuci-podniz), i ima rešenje u O(n log n).
 
 ## Koliko ima različitih podnizova
 

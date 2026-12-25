@@ -65,6 +65,16 @@ window.LC_LIST = {
    "best": "Mesto spajanja"
   },
   {
+   "title": "Consistent hashing",
+   "summary": "Artikli se dele na servere tako da dodavanje ili odlazak jednog servera preseli samo njegov deo, a ne skoro sve.",
+   "page": "consistent_hashing/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Rendezvous hashing"
+  },
+  {
    "title": "CQRS",
    "summary": "Izmena i ekran dobijaju svaki svoj oblik podataka, najčešće nad istom bazom, a posebna tabela za čitanje kasni.",
    "page": "cqrs/index.html",
@@ -73,6 +83,26 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Poseban upit, ista baza"
+  },
+  {
+   "title": "Dead letter queue",
+   "summary": "Poruka koja ni posle nekoliko pokušaja ne prođe sklanja se u poseban red, sa razlogom, i pušta ponovo kad se uzrok ukloni.",
+   "page": "dead_letter_queue/index.html",
+   "group": "Messaging",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Dead letter queue"
+  },
+  {
+   "title": "Deadline propagation",
+   "summary": "Kupac je otišao, a servisi na dnu lanca i dalje rade; kad uz poziv putuje preostalo vreme, posao koji ne može da stigne i ne počinje.",
+   "page": "deadline_propagation/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Deadline propagation"
   },
   {
    "title": "Event sourcing",
@@ -93,6 +123,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Dnevnik događaja"
+  },
+  {
+   "title": "Expand and contract migration",
+   "summary": "Kolona menja ime dok program radi: doda se nova, piše se u obe, prepišu se stari redovi, pređe se na čitanje nove, i tek onda stara nestane.",
+   "page": "expand_contract/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Expand and contract"
   },
   {
    "title": "Functional core, imperative shell",
@@ -145,6 +185,16 @@ window.LC_LIST = {
    "best": "Redni broj uz svaki upis"
   },
   {
+   "title": "Microkernel and plugins",
+   "summary": "Malo jezgro zna samo ugovor, a dodaci rade ostalo: jezgro ih ređa, odbija one za drugi ugovor i preživi onaj koji pukne.",
+   "page": "microkernel/index.html",
+   "group": "Boundaries",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Microkernel"
+  },
+  {
    "title": "Modular monolith",
    "summary": "Jedan program čiji moduli jedan drugom ne vide podatke, pa izmena u jednom ne pokvari ostale.",
    "page": "modular_monolith/index.html",
@@ -185,6 +235,36 @@ window.LC_LIST = {
    "best": "Ograničena cev"
   },
   {
+   "title": "Quorum reads and writes",
+   "summary": "Upis potvrdi većina kopija i čitanje pita većinu, pa se bar jedna kopija sa novom vrednošću uvek nađe u odgovoru.",
+   "page": "quorum/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Većina sa verzijom"
+  },
+  {
+   "title": "Rate limiter",
+   "summary": "Pet zahteva na deset sekundi na tri načina: fiksni prozor na granici propusti duplo, klizni pamti sva vremena, a kofa sa žetonima odvaja prosek od naleta.",
+   "page": "rate_limiter/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Token bucket"
+  },
+  {
+   "title": "Retry with backoff and jitter",
+   "summary": "Kad se server vrati, svi kupci ponove zahtev u istom trenutku i opet ga obore; rastuća i slučajna pauza ih raziđe.",
+   "page": "retry_backoff/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Rastuća pauza uz jitter"
+  },
+  {
    "title": "Saga",
    "summary": "Posao kroz više servisa: svaki korak ima svoje poništavanje, a zapis pamti dokle se stiglo i šta je zapelo.",
    "page": "saga/index.html",
@@ -203,6 +283,26 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Strangler fig sa poređenjem"
+  },
+  {
+   "title": "Two-phase commit",
+   "summary": "Izmena u dve baze: obe prvo obećaju i zaključaju, odluka se upiše na jednom mestu, pa se tek onda izvrši.",
+   "page": "two_phase_commit/index.html",
+   "group": "Reliability",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Two-phase commit sa zapisom odluke"
+  },
+  {
+   "title": "Write-ahead log",
+   "summary": "Izmena se prvo upiše u dnevnik sa kontrolnim zbirom, pa tek onda u podatke; posle pada se ceo zapis izvrši ponovo, a nedovršen odbaci.",
+   "page": "write_ahead_log/index.html",
+   "group": "Data",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Write-ahead log"
   }
  ],
  "order": [

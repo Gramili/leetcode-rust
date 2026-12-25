@@ -2,7 +2,7 @@
 title: Merge sort
 serbian: Sortiranje spajanjem
 summary: Podeli podatke na delove od po jednog elementa, pa spajaj uređene delove u sve duže, dok ne ostane jedan.
-related: sortiranje, spajanje-sortiranih-nizova, podeli-pa-vladaj, sortiranje-umetanjem, povezana-lista, rekurzija, binarni-zapis
+related: sortiranje, spajanje-sortiranih-nizova, podeli-pa-vladaj, sortiranje-umetanjem, povezana-lista, rekurzija, binarni-zapis, inverzije
 ---
 ## Ideja
 
@@ -111,6 +111,10 @@ Tri oblika, sva viđena u tom zadatku:
 - **Odozgo, sa brojem čvorova.** Funkcija `sort(rest, count)` skine prvih `count` čvorova kao dve polovine i spoji ih. Seći listu ne treba, jer se troši redom sa početka. Memorija O(log n) za pozive. Scena [Odozgo](problem:0148#odozgo).
 - **Odozdo, prolaz po prolaz.** Iseku se parovi delova širine 1, 2, 4... i spoje na kraj nove liste. O(1) memorije, ali svaki prolaz ide kroz celu listu, pa memorija procesora pomaže manje. Scena [Odozdo](problem:0148#odozdo).
 - **Binarni brojač.** Čvorovi ulaze jedan po jedan, a na mestu i stoji uređena lista od 2ⁱ čvorova. Dve iste dužine se spajaju kao prenos pri sabiranju jedinice u [binarnom zapisu](pojam:binarni-zapis). Mesta ima 64 za bilo koje n, pa je memorija O(1), a spaja se dok su čvorovi još u kešu. Scena [Binarni brojač](problem:0148#brojac).
+
+## Šta usput može da se izbroji
+
+Kad desni element ode u spoj pre preostalih levih, manji je od svih njih. Zato spajanje uz sortiranje može da prebroji i [inverzije](pojam:inverzije), parove koji stoje pogrešnim redom, bez pregledanja svakog para. Zadatak [Count of Smaller Numbers After Self](problem:0315#spajanje) na isti način dobija broj za svako mesto posebno. Kad se broje parovi čija je razlika u zadatom opsegu, kao u zadatku [Count of Range Sum](problem:0327#spajanje), brojanje dobija svoj prolaz, neposredno pre spajanja.
 
 ## Kada ne pomaže
 

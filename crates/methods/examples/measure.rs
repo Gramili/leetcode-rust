@@ -1363,6 +1363,234 @@ fn main() {
         },
     );
 
+    // `moved` stavki je prevučeno na slučajno mesto; ključ je novo mesto stavke.
+    let dragged = |n: usize, moved: usize| {
+        let mut random = Random(41);
+        let new: Vec<u64> = (0..n as u64).map(|i| i * 7919 + 13).collect();
+        let mut old = new.clone();
+        for _ in 0..moved {
+            let item = old.remove(random.below(n));
+            old.insert(random.below(n), item);
+        }
+        (old, new)
+    };
+    // Tabela umesto repova: za svaki član najduži rastući podniz koji se tu završava.
+    let by_table = |old: &[u64], new: &[u64]| {
+        let place: HashMap<u64, usize> = new.iter().enumerate().map(|(i, k)| (*k, i)).collect();
+        let target: Vec<usize> = old.iter().map(|k| place[k]).collect();
+        let mut best = vec![1usize; target.len()];
+        for i in 0..target.len() {
+            for j in 0..i {
+                if target[j] < target[i] {
+                    best[i] = best[i].max(best[j] + 1);
+                }
+            }
+        }
+        old.len() - best.into_iter().max().unwrap_or(0)
+    };
+    // Najprostije: sve čije se mesto promenilo. Brzo, ali prijavi previše izmena.
+    let place_by_place = |old: &[u64], new: &[u64]| {
+        (0..old.len())
+            .filter(|&i| old[i] != new[i])
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "najmanje-premestanja",
+        "stavki; prevučeno ih je 5, ili onoliko koliko ih ima",
+        &[20, 1_000, 20_000],
+        ways! {
+            "mesto po mesto (previše izmena), 5", ALL, |n| { let (o, w) = dragged(n, 5); cell(|_| (), |()| place_by_place(&o, &w)) };
+            "tabela O(n²), 5", 1_000, |n| { let (o, w) = dragged(n, 5); cell(|_| (), |()| by_table(&o, &w)) };
+            "repovi (plan), 5", ALL, |n| { let (o, w) = dragged(n, 5); cell(|_| (), |()| fewest_moves::plan(&o, &w)) };
+            "tabela O(n²), izmešano", 1_000, |n| { let (o, w) = dragged(n, n); cell(|_| (), |()| by_table(&o, &w)) };
+            "repovi (plan), izmešano", ALL, |n| { let (o, w) = dragged(n, n); cell(|_| (), |()| fewest_moves::plan(&o, &w)) };
+        },
+    );
+
+    let amounts = |n: usize| {
+        let mut random = Random(43);
+        (0..n)
+            .map(|_| random.below(2_000) as i64 - 1_000)
+            .collect::<Vec<i64>>()
+    };
+    // Po 1000 pitanja nad slučajnim opsezima; `changes` izmena pre svakog.
+    let asked = |n: usize, changes: usize| {
+        let mut random = Random(47);
+        (0..1_000)
+            .map(|_| {
+                let (a, b) = (random.below(n + 1), random.below(n + 1));
+                let edits: Vec<(usize, i64)> = (0..changes)
+                    .map(|_| (random.below(n), random.below(2_000) as i64 - 1_000))
+                    .collect();
+                (a.min(b)..a.max(b), edits)
+            })
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "zbir-dela-niza",
+        "brojeva; 1000 pitanja, a kod izmena po jedna pre svakog",
+        &[100, 1_000, 10_000, 100_000],
+        ways! {
+            "sabiranje dela, bez izmena", ALL, |n| { let (v, q) = (amounts(n), asked(n, 0)); cell(|_| (), |()| q.iter().map(|(r, _)| v[r.clone()].iter().sum::<i64>()).fold(0, |a, b| a ^ b)) };
+            "PrefixSums sa pravljenjem, bez izmena", ALL, |n| { let (v, q) = (amounts(n), asked(n, 0)); cell(|_| (), |()| { let s = range_sum::PrefixSums::new(v.iter().copied()); q.iter().map(|(r, _)| s.sum(r.clone())).fold(0, |a, b| a ^ b) }) };
+            "sabiranje dela, sa izmenama", ALL, |n| { let (v, q) = (amounts(n), asked(n, 1)); cell(|_| v.clone(), |mut v| q.iter().map(|(r, e)| { for &(at, x) in e { v[at] = x; } v[r.clone()].iter().sum::<i64>() }).fold(0, |a, b| a ^ b)) };
+            "PrefixSums iznova posle svake izmene", 10_000, |n| { let (v, q) = (amounts(n), asked(n, 1)); cell(|_| v.clone(), |mut v| q.iter().map(|(r, e)| { for &(at, x) in e { v[at] = x; } range_sum::PrefixSums::new(v.iter().copied()).sum(r.clone()) }).fold(0, |a, b| a ^ b)) };
+            "ChangingSums sa pravljenjem, sa izmenama", ALL, |n| { let (v, q) = (amounts(n), asked(n, 1)); cell(|_| v.clone(), |v| { let mut s = range_sum::ChangingSums::new(v); q.iter().map(|(r, e)| { for &(at, x) in e { s.set(at, x); } s.sum(r.clone()) }).fold(0, |a, b| a ^ b) }) };
+        },
+    );
+
+    // Svaki zapis ima do 8 od 40 osobina; traže se oni koji imaju sve tri zadate.
+    let labelled = |n: usize| {
+        let mut random = Random(53);
+        (0..n)
+            .map(|_| {
+                (0..8)
+                    .map(|_| random.below(40) as u32)
+                    .collect::<HashSet<u32>>()
+            })
+            .collect::<Vec<_>>()
+    };
+    let names = || label_set::Labels::new((0..40).collect::<Vec<u32>>()).expect("40 osobina");
+    const WANTED: [u32; 3] = [3, 17, 29];
+    table.add(
+        "skup-osobina",
+        "zapisa sa do 8 od 40 osobina; prebroj one koji imaju sve tri tražene",
+        &[100, 10_000, 100_000],
+        ways! {
+            "HashSet po zapisu", ALL, |n| { let all = labelled(n); cell(|_| (), |()| all.iter().filter(|s| WANTED.iter().all(|w| s.contains(w))).count()) };
+            "uređen Vec po zapisu", ALL, |n| { let all: Vec<Vec<u32>> = labelled(n).into_iter().map(|s| { let mut v: Vec<u32> = s.into_iter().collect(); v.sort_unstable(); v }).collect(); cell(|_| (), |()| all.iter().filter(|s| WANTED.iter().all(|w| s.binary_search(w).is_ok())).count()) };
+            "bitovi (Set), skupovi spremni", ALL, |n| { let l = names(); let all: Vec<_> = labelled(n).iter().map(|s| l.set(s).expect("poznate")).collect(); let w = l.set(&WANTED).expect("poznate"); cell(|_| (), |()| all.iter().filter(|s| s.has_all(w)).count()) };
+            "bitovi (Set), sa pravljenjem skupova", ALL, |n| { let l = names(); let all: Vec<Vec<u32>> = labelled(n).into_iter().map(|s| s.into_iter().collect()).collect(); let w = l.set(&WANTED).expect("poznate"); cell(|_| (), |()| all.iter().filter(|s| l.set(*s).expect("poznate").has_all(w)).count()) };
+        },
+    );
+
+    let every_later = |keys: &[u64]| {
+        (0..keys.len())
+            .map(|i| keys[i + 1..].iter().filter(|k| **k < keys[i]).count() as u64)
+            .sum::<u64>()
+    };
+    // Fenwick tree po rednim brojevima različitih ključeva, otpozadi.
+    let by_fenwick = |keys: &[u64]| {
+        let mut ranks = keys.to_vec();
+        ranks.sort_unstable();
+        ranks.dedup();
+        let mut tree = vec![0u32; ranks.len() + 1];
+        let mut total = 0u64;
+        for key in keys.iter().rev() {
+            let rank = ranks.partition_point(|r| r < key);
+            let mut i = rank;
+            while i > 0 {
+                total += u64::from(tree[i]);
+                i &= i - 1;
+            }
+            i = rank + 1;
+            while i < tree.len() {
+                tree[i] += 1;
+                i += i & i.wrapping_neg();
+            }
+        }
+        total
+    };
+    let keys = |n: usize| {
+        let mut random = Random(59);
+        (0..n)
+            .map(|_| random.below(1 << 40) as u64)
+            .collect::<Vec<u64>>()
+    };
+    table.add(
+        "neslaganje-redosleda",
+        "ključeva slučajnim redom",
+        &[20, 1_000, 100_000],
+        ways! {
+            "svaki sa svakim", 1_000, |n| { let k = keys(n); cell(|_| (), |()| every_later(&k)) };
+            "Fenwick po rednim brojevima", ALL, |n| { let k = keys(n); cell(|_| (), |()| by_fenwick(&k)) };
+            "spajanje (inversions)", ALL, |n| { let k = keys(n); cell(|_| (), |()| rank_disagreement::inversions(&k)) };
+        },
+    );
+
+    // Fakture od 1.000 do 50.000 para; uplata je zbir svake treće.
+    let invoices = |n: usize| {
+        let mut random = Random(61);
+        let items: Vec<usize> = (0..n).map(|_| 1_000 + random.below(49_000)).collect();
+        let paid: usize = items.iter().step_by(3).sum();
+        (items, paid)
+    };
+    let every_subset = |items: &[usize], total: usize| {
+        (0u32..1 << items.len()).find(|mask| {
+            let taken = (0..items.len()).filter(|i| mask >> i & 1 == 1);
+            taken.map(|i| items[i]).sum::<usize>() == total
+        })
+    };
+    // Najviše sto izbora, koliko bi se i prikazalo korisniku.
+    let hundred = |items: &[usize], total: usize| {
+        let mut found = 0;
+        exact_sum::each_choice(items, total, |_| {
+            found += 1;
+            found < 100
+        });
+        found
+    };
+    let plain_table = |sizes: &[usize], total: usize| {
+        let mut least = vec![usize::MAX; total + 1];
+        least[0] = 0;
+        for sum in 1..=total {
+            for &s in sizes {
+                if s <= sum && least[sum - s] != usize::MAX {
+                    least[sum] = least[sum].min(least[sum - s] + 1);
+                }
+            }
+        }
+        least[total]
+    };
+    const COINS: [usize; 8] = [1, 2, 5, 10, 20, 50, 100, 200];
+    table.add(
+        "izbor-do-zbira",
+        "faktura; kod komada je zbir 1000 puta veći od tog broja, sa 8 veličina",
+        &[10, 20, 100],
+        ways! {
+            "uplata: svi podskupovi", 20, |n| { let (v, t) = invoices(n); cell(|_| (), |()| every_subset(&v, t)) };
+            "uplata: each_choice, najviše 100 izbora", ALL, |n| { let (v, t) = invoices(n); cell(|_| (), |()| hundred(&v, t)) };
+            "komadi: prosta tabela", ALL, |n| { cell(|_| (), |()| plain_table(&COINS, n * 1_000)) };
+            "komadi: fewest_items", ALL, |n| { cell(|_| (), |()| exact_sum::fewest_items(&COINS, n * 1_000)) };
+        },
+    );
+
+    // Jedna duga linija isečena na deonice, izmešane; tačke su koordinate.
+    type Point = (u64, u64);
+    let line = |n: usize| -> Vec<(Point, Point)> {
+        let mut random = Random(71);
+        let mut parts: Vec<_> = (0..n as u64)
+            .map(|i| ((i, i * 7), (i + 1, i * 7 + 7)))
+            .collect();
+        for i in (1..n).rev() {
+            parts.swap(i, random.below(i + 1));
+        }
+        parts
+    };
+    let search_each_next = |parts: &[(Point, Point)]| {
+        let start = parts
+            .iter()
+            .position(|a| parts.iter().all(|b| b.1 != a.0))?;
+        let mut path = vec![start];
+        while let Some(next) = parts
+            .iter()
+            .position(|p| p.0 == parts[path[path.len() - 1]].1)
+        {
+            path.push(next);
+        }
+        Some(path)
+    };
+    table.add(
+        "spajanje-deonica",
+        "deonica jedne linije, izmešanih",
+        &[10, 1_000, 100_000],
+        ways! {
+            "za svaku traži sledeću", 1_000, |n| { let v = line(n); cell(|_| (), |()| search_each_next(&v)) };
+            "separate_chains", ALL, |n| { let v = line(n); cell(|_| (), |()| chain_segments::separate_chains(&v)) };
+            "one_path", ALL, |n| { let v = line(n); cell(|_| (), |()| chain_segments::one_path(&v)) };
+        },
+    );
+
     assert!(!table.cards.is_empty(), "nema takve kartice");
     if table.only.is_some() {
         println!("merena je samo jedna kartica, pa se bench.json ne menja");

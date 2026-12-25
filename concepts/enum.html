@@ -61,6 +61,27 @@ assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">Num
 assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">Operator</span>(<span class="t-num">'+'</span>)), <span class="t-num">"operacija +"</span>);
 assert_eq!(describe(&amp;<span class="t-ty">Token</span>::<span class="t-ty">End</span>), <span class="t-num">"kraj"</span>);</pre>
 <p>Do broja se dolazi samo u grani u kojoj je potvrđeno da broj postoji.</p></div></section>
+<section><h3>Kad pominje samog sebe</h3><div><p>Mogućnost sme da sadrži vrednosti istog tipa, ali ne direktno, nego preko <code>Vec</code> ili <code>Box</code>. Tako se opisuju ugnježdeni podaci bez poznate dubine:</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Item</span> {
+    <span class="t-ty">Number</span>(<span class="t-ty">i32</span>),
+    <span class="t-ty">List</span>(<span class="t-ty">Vec</span>&lt;<span class="t-ty">Item</span>&gt;),
+}
+
+<span class="t-com">/// Koliko je najdublji broj duboko; stavke spoljnog spiska su na dubini 1.</span>
+<span class="t-kw">fn</span> deepest(items: &amp;[<span class="t-ty">Item</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> below = items.iter().map(|item| <span class="t-kw">match</span> item {
+        <span class="t-ty">Item</span>::<span class="t-ty">Number</span>(_) =&gt; <span class="t-num">1</span>,
+        <span class="t-ty">Item</span>::<span class="t-ty">List</span>(inner) =&gt; <span class="t-kw">match</span> deepest(inner) {
+            <span class="t-num">0</span> =&gt; <span class="t-num">0</span>, <span class="t-com">// unutra nema nijednog broja</span>
+            depth =&gt; depth + <span class="t-num">1</span>,
+        },
+    });
+    below.max().unwrap_or(<span class="t-num">0</span>)
+}
+
+<span class="t-kw">let</span> items = [<span class="t-ty">Item</span>::<span class="t-ty">Number</span>(<span class="t-num">1</span>), <span class="t-ty">Item</span>::<span class="t-ty">List</span>(vec![<span class="t-ty">Item</span>::<span class="t-ty">Number</span>(<span class="t-num">4</span>), <span class="t-ty">Item</span>::<span class="t-ty">List</span>(vec![])])];
+assert_eq!(deepest(&amp;items), <span class="t-num">2</span>);</pre>
+<p>Bez posrednika bi vrednost sadržala celu sebe, pa ne bi imala konačnu veličinu, i prevodilac to odbija. Obilazak ima isti oblik kao tip: jedna grana za svaku mogućnost, a za onu koja sadrži sebe <a href="rekurzija.html">rekurzivan</a> poziv. Tri načina da se takav spisak obiđe su u zadatku <a href="../problems/leetcode_0339_nested_list_weight_sum/index.html#zadatak">Nested List Weight Sum</a>.</p></div></section>
 <section><h3>Već su poznati</h3><div><p><code>Option</code> i <code>Result</code> su obični <code>enum</code> tipovi iz standardne biblioteke:</p>
 <div class="scroll"><table><thead><tr><th>Tip</th><th>Mogućnosti</th></tr></thead><tbody><tr><td><code>Option&lt;T&gt;</code></td><td><code>Some(T)</code>, <code>None</code></td></tr><tr><td><code>Result&lt;T, E&gt;</code></td><td><code>Ok(T)</code>, <code>Err(E)</code></td></tr><tr><td><code>Ordering</code></td><td><code>Less</code>, <code>Equal</code>, <code>Greater</code></td></tr></tbody></table></div>
 <p>Zato sve što važi za sopstveni <code>enum</code> važi i za njih, i obrnuto: <a href="if-let.html">if let</a> radi sa oba.</p></div></section>
@@ -86,7 +107,7 @@ assert_eq!(next(<span class="t-ty">State</span>::<span class="t-ty">Start</span>
 assert_eq!(next(<span class="t-ty">State</span>::<span class="t-ty">Signed</span>, <span class="t-num">b'-'</span>), <span class="t-ty">None</span>); <span class="t-com">// drugi znak nije dozvoljen</span></pre>
 <p>Tako je rešen <a href="../problems/leetcode_0008_atoi/index.html#automat">String to Integer (atoi)</a>. Opšta ideja je opisana na stranici <a href="konacni-automat.html">konačni automat</a>.</p></div></section>
 <section><h3>Na šta paziti</h3><div><ul><li><b>Vrednost se premešta.</b> Bez <code>derive(Clone, Copy)</code> se <code>enum</code> pri dodeli premešta kao svaka druga vrednost, i stara promenljiva više ne može da se koristi. Za jednostavna stanja bez podataka je <code>Copy</code> obično dobar izbor.</li><li><b>Poređenje i ispis nisu ugrađeni.</b> Za <code>==</code> je potreban <code>PartialEq</code>, a za <code>{:?}</code> je potreban <code>Debug</code>. Oba daje <code>derive</code>.</li><li><b>Veličina</b> zavisi od najveće mogućnosti. Ako je jedna mnogo veća od ostalih, umotaj joj podatke u <code>Box</code>.</li></ul></div></section>
-<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0008_atoi/index.html">8. String to Integer (atoi)</a>: Pročitaj ceo broj sa početka teksta i zadrži ga u opsegu i32.</li><li><a href="../problems/leetcode_0036_valid_sudoku/index.html">36. Valid Sudoku</a>: Proveri da li se na sudoku tabli neka cifra ponavlja u redu, koloni ili kvadratu.</li><li><a href="../problems/leetcode_0150_evaluate_rpn/index.html">150. Evaluate Reverse Polish Notation</a>: Izračunaj izraz zapisan u obrnutoj poljskoj notaciji, gde operator stoji iza svoja dva operanda.</li><li><a href="../problems/leetcode_0225_implement_stack_using_queues/index.html">225. Implement Stack using Queues</a>: Stek sa push, pop, top i empty, napravljen od najviše dva reda.</li><li><a href="../problems/leetcode_0339_nested_list_weight_sum/index.html">339. Nested List Weight Sum</a>: Zbir svih brojeva iz ugnježdenog spiska, svaki pomnožen dubinom na kojoj je.</li></ul></div></section>
 <section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="if-let.html">if let</a><a class="tag" href="match.html">match</a><a class="tag" href="match-sa-uslovom.html">match guards</a><a class="tag" href="ordering.html">Ordering</a></div></div></section>
 </div></main>
 <script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":26,"of":120,"prev":{"name":"entry","href":"entry.html"},"next":{"name":"enumerate","href":"enumerate.html"}}]);</script>

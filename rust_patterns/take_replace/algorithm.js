@@ -455,7 +455,7 @@ outcome</code></pre>
           <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: kopija koja ne treba jer se podatak samo čita. Ovde ne treba jer original nestaje.</li>
           <li><a href="../../patterns/state/index.html"><b>State</b></a>: isti problem prelaza, kad su stanja zasebni tipovi.</li>
           <li><a href="../typestate/index.html"><b>Typestate</b></a>: prelaz troši staru vrednost, pa pogrešan događaj ne može ni da se napiše.</li>
-          <li><a href="../../concepts/obrtanje-povezane-liste.html"><b>Obrtanje povezane liste</b></a>: <code>Option::take</code> na svakom čvoru.</li></ul>`],
+          <li><a href="../../concepts/obrtanje-povezane-liste.html"><b>Obrtanje povezane liste</b></a>: <code>Option::take</code> na svakom čvoru.</li><li><a href="../retain_drain/index.html"><b>Retain and drain instead of removing in a loop</b></a>: iznošenje dela niza, a ne cele vrednosti.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/mem/fn.take.html" target="_blank" rel="noopener">mem::take</a>, <a href="https://doc.rust-lang.org/std/mem/fn.replace.html" target="_blank" rel="noopener">mem::replace</a>, <a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.take" target="_blank" rel="noopener">Option::take</a>, greške <a href="https://doc.rust-lang.org/error_codes/E0507.html" target="_blank" rel="noopener">E0507</a> i <a href="https://doc.rust-lang.org/error_codes/E0509.html" target="_blank" rel="noopener">E0509</a>. Prelaz stanja kroz <code>Option</code> je i u knjizi, <a href="https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html" target="_blank" rel="noopener">poglavlje 18.3</a>.</p>`],
       ],

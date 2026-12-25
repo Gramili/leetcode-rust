@@ -88,6 +88,10 @@ Provera se radi samo kad se heševi poklope, pa retko košta. Bez nje bi rešenj
 
 Priprema i pomeranja zajedno su O(m + n) u proseku. Ako bi se heš lažno poklapao na svakom mestu, svaki put bi se proveravalo m slova, pa je najgore O(m · n). Dodatna memorija je O(1), ako se heševi ne čuvaju.
 
+## Kad ostatak uopšte ne smeta
+
+Ako su tražene vrednosti manje od modula, ostatak je sam broj i sudara nema. U zadatku [Additive Number](problem:0306#poceci) su „slova“ zaista cifre, osnova je 10, a modul 2⁶⁴. Svaki broj iz teksta ima manje od 20 cifara, pa je razlika dva heša tačna vrednost tog broja, bez ikakve provere.
+
 ## Kada se isplati
 
 Za jednu reč postoje brža rešenja, što se vidi u [poređenju uz zadatak 28](problem:0028#poredjenje). Prednost dolazi kad se **mnogo** delova poredi:

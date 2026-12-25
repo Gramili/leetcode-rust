@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 3, "brute_force": 38.8, "every_purchase": 46.2, "states": 12.1},
+    {"n": 10, "brute_force": 1751.2, "every_purchase": 114.3, "states": 20.3},
+    {"n": 20, "brute_force": 487016.4, "every_purchase": 293.3, "states": 32.5},
+    {"n": 100, "brute_force": null, "every_purchase": 5473.1, "states": 139.0},
+    {"n": 1000, "brute_force": null, "every_purchase": 484330.2, "states": 1319.5},
+    {"n": 5000, "brute_force": null, "every_purchase": 11875101.7, "states": 6419.9}
+  ],
+  "walk": [
+    {"n": 3, "brute_force": 38.8, "every_purchase": 42.4, "states": 12.1},
+    {"n": 10, "brute_force": 1747.9, "every_purchase": 108.2, "states": 20.3},
+    {"n": 20, "brute_force": 488275.3, "every_purchase": 289.7, "states": 32.6},
+    {"n": 100, "brute_force": null, "every_purchase": 5355.3, "states": 133.6},
+    {"n": 1000, "brute_force": null, "every_purchase": 485929.5, "states": 1289.0},
+    {"n": 5000, "brute_force": null, "every_purchase": 11858410.3, "states": 6415.0}
+  ],
+  "falling": [
+    {"n": 3, "brute_force": 40.0, "every_purchase": 44.3, "states": 12.1},
+    {"n": 10, "brute_force": 1929.2, "every_purchase": 99.7, "states": 21.4},
+    {"n": 20, "brute_force": 487156.1, "every_purchase": 252.1, "states": 32.5},
+    {"n": 100, "brute_force": null, "every_purchase": 5137.2, "states": 134.1},
+    {"n": 1000, "brute_force": null, "every_purchase": 478752.5, "states": 1310.9},
+    {"n": 5000, "brute_force": null, "every_purchase": 11860738.3, "states": 6421.5}
+  ]
+}

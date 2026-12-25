@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inversions</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Inversions</h1><p><b>Inverzije.</b> Parovi koji stoje pogrešnim redom, veći ispred manjeg. Njihov broj meri koliko je niz daleko od uređenog i koliko se dva redosleda ne slažu.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je inverzija</h3><div><p>Dva mesta u nizu čine inverziju ako je na levom <b>veći</b> broj nego na desnom. Jednaki brojevi nisu inverzija. Ne moraju da budu susedni: važno je samo ko je levo, a ko desno.</p>
+<div class="strip"><div class="step"><span>manji desno od 5</span><div class="cells"><span class="c active"><b>5</b></span><span class="c compare"><b>2</b></span><span class="c "><b>6</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>manji desno od 2</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c active"><b>2</b></span><span class="c "><b>6</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>manji desno od 6</span><div class="cells"><span class="c dim"><b>5</b></span><span class="c dim"><b>2</b></span><span class="c active"><b>6</b></span><span class="c compare"><b>1</b></span></div></div></div>
+<p>U nizu 5, 2, 6, 1 to su parovi (5, 2), (5, 1), (2, 1) i (6, 1), dakle četiri.</p>
+<ul><li>Uređen niz nema nijednu.</li><li>Niz poređan naopako ima sve moguće parove, n · (n − 1) / 2. Za 100.000 brojeva je to skoro pet milijardi, pa ukupan broj ne staje u <code>i32</code>.</li></ul>
+<pre><span class="t-kw">fn</span> by_definition(a: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> (i, x) <span class="t-kw">in</span> a.iter().enumerate() {
+        count += a[i + <span class="t-num">1</span>..].iter().filter(|y| *y &lt; x).count() <span class="t-kw">as</span> <span class="t-ty">u64</span>;
+    }
+    count
+}
+
+assert_eq!(by_definition(&amp;[<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">6</span>, <span class="t-num">1</span>]), <span class="t-num">4</span>);
+assert_eq!(by_definition(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]), <span class="t-num">0</span>); <span class="t-com">// jednaki se ne broje</span>
+assert_eq!(by_definition(&amp;[<span class="t-num">4</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>]), <span class="t-num">6</span>); <span class="t-com">// svi parovi</span></pre></div></section>
+<section><h3>Šta taj broj govori</h3><div><p><b>Koliko posla ima prosto sortiranje.</b> Zamena dva susedna broja koja stoje naopako ukloni tačno jednu inverziju: međusobni red im se popravi, a prema svima ostalima se ne menja ništa. Zato je najmanji broj zamena suseda koji uređuje niz jednak broju inverzija. <a href="sortiranje-umetanjem.html">Sortiranje umetanjem</a> napravi baš toliko pomeranja, pa je na skoro uređenom nizu brzo, a na obrnutom sporo.</p>
+<p><b>Koliko se dva redosleda ne slažu.</b> Ako dva čitaoca poređaju istih deset knjiga, broj parova koje su poređali suprotno je broj inverzija jednog redosleda gledanog kroz drugi. Podeljen sa brojem svih parova daje meru od 0 (isti redosled) do 1 (sasvim obrnut). U statistici je na tome zasnovan Kendalov koeficijent.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">/// Koliko parova dva spiska istih stavki ređaju suprotno.</span>
+<span class="t-kw">fn</span> disagreements(ours: &amp;[&amp;<span class="t-ty">str</span>], theirs: &amp;[&amp;<span class="t-ty">str</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> place: <span class="t-ty">HashMap</span>&lt;_, _&gt; = theirs.iter().zip(<span class="t-num">0</span>..).collect();
+    <span class="t-com">// naš redosled, zapisan mestima iz njihovog</span>
+    <span class="t-kw">let</span> seen: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = ours.iter().map(|x| place[x]).collect();
+    (<span class="t-num">0</span>..seen.len())
+        .map(|i| seen[i + <span class="t-num">1</span>..].iter().filter(|y| **y &lt; seen[i]).count())
+        .sum()
+}
+
+<span class="t-kw">let</span> ours = [<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>];
+assert_eq!(disagreements(&amp;ours, &amp;[<span class="t-num">"a"</span>, <span class="t-num">"b"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>]), <span class="t-num">0</span>);
+assert_eq!(disagreements(&amp;ours, &amp;[<span class="t-num">"b"</span>, <span class="t-num">"a"</span>, <span class="t-num">"c"</span>, <span class="t-num">"d"</span>]), <span class="t-num">1</span>);
+assert_eq!(disagreements(&amp;ours, &amp;[<span class="t-num">"d"</span>, <span class="t-num">"c"</span>, <span class="t-num">"b"</span>, <span class="t-num">"a"</span>]), <span class="t-num">6</span>);</pre></div></section>
+<section><h3>Brojanje uz spajanje</h3><div><p>Pregledanje svih parova je O(n²). Do O(n log n) se dolazi tako što se odjednom prebroji cela grupa. <a href="sortiranje-spajanjem.html">Sortiranje spajanjem</a> spaja dva uređena dela, a ceo desni deo je i u ulazu bio desno od levog. Kad desni broj ode u spoj pre preostalih levih, manji je od <b>svih</b> njih, i čini inverziju sa svakim.</p>
+<div class="strip"><div class="step"><span>levi čekaju, desni odlazi</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c active"><b>5</b></span><span class="c active"><b>6</b></span><span class="word">→</span><span class="c compare"><b>3</b></span><span class="c "><b>9</b></span></div></div></div>
+<p>Broj 3 odlazi pre 5 i 6, pa se odjednom broje dve inverzije.</p>
+<pre><span class="t-com">/// Uredi `a` i vrati koliko je inverzija imao.</span>
+<span class="t-kw">fn</span> sort_and_count(a: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> a.len() &lt; <span class="t-num">2</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> right = a.split_off(a.len() / <span class="t-num">2</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = sort_and_count(a) + sort_and_count(&amp;<span class="t-kw">mut</span> right);
+
+    <span class="t-kw">let</span> left = std::mem::take(a);
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> i, <span class="t-kw">mut</span> j) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> i &lt; left.len() || j &lt; right.len() {
+        <span class="t-com">// Kod jednakih ide levi, da se jednaki ne bi brojali.</span>
+        <span class="t-kw">if</span> j == right.len() || i &lt; left.len() &amp;&amp; left[i] &lt;= right[j] {
+            a.push(left[i]);
+            i += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            a.push(right[j]);
+            j += <span class="t-num">1</span>;
+            <span class="t-com">// Svi levi koji još čekaju su veći od njega.</span>
+            count += (left.len() - i) <span class="t-kw">as</span> <span class="t-ty">u64</span>;
+        }
+    }
+    count
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> a = vec![<span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">6</span>, <span class="t-num">1</span>];
+assert_eq!(sort_and_count(&amp;<span class="t-kw">mut</span> a), <span class="t-num">4</span>);
+assert_eq!(a, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">6</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> falling: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">100_000</span>).rev().collect();
+assert_eq!(sort_and_count(&amp;<span class="t-kw">mut</span> falling), <span class="t-num">4_999_950_000</span>);</pre>
+<p>Svaki par se broji tačno jednom: u onom jedinom spajanju u kom su mu članovi u različitim polovinama.</p>
+<p>Isto može i sa druge strane: kad <b>levi</b> broj odlazi, pre njega je otišlo tačno onoliko desnih koliko ih je manje od njega. Zbir je isti, ali se tako dobija odgovor za svaki broj posebno. To radi zadatak <a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html#spajanje">Count of Smaller Numbers After Self</a>.</p></div></section>
+<section><h3>Brojanje uz evidenciju viđenih</h3><div><p>Drugi put je obilazak zdesna nalevo. Za svaki broj se pita koliko je do sada viđenih manje od njega, pa se i on zabeleži. Potrebna je struktura koja brzo i beleži i odgovara:</p>
+<ul><li><a href="fenvikovo-stablo.html">Fenvikovo stablo</a> nad vrednostima, kad su vrednosti mali celi brojevi. Tako radi izabrano rešenje <a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html#fenwick">istog zadatka</a>.</li><li>Isto stablo nad rednim brojevima vrednosti, kad su vrednosti velike; vidi <a href="sazimanje-koordinata.html">Coordinate compression</a>.</li><li><a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html#uredjen_spisak">Uređen spisak</a> sa binarnom pretragom. Kratko je, ali ubacivanje pomera sve iza sebe, pa je za velike nizove presporo.</li></ul>
+<p>Prednost ovog puta je što radi i kad brojevi stižu jedan po jedan: tada se ide sleva i broje raniji <b>veći</b>. Spajanje mora prvo da ima ceo niz.</p></div></section>
+<section><h3>Kad uslov nije „veći od“</h3><div><p>Neki zadaci traže parove i &lt; j sa drugačijim uslovom, na primer da je levi više nego dvostruko veći od desnog, ili da je razlika u zadatom opsegu. Spajanje i dalje radi, uz jednu izmenu: parovi se prebroje <b>pre</b> spajanja, posebnim prolazom sa dva pokazivača, jer uslov za brojanje više nije isti kao uslov za redosled. Korak po korak je to u zadatku <a href="../problems/leetcode_0327_count_of_range_sum/index.html#spajanje">Count of Range Sum</a>, gde razlika dva prefiksna zbira mora da bude u zadatom opsegu.</p>
+<pre><span class="t-com">/// Parovi i &lt; j za koje je a[i] &gt; 2 * a[j]; usput uređuje `a`.</span>
+<span class="t-kw">fn</span> more_than_double(a: &amp;<span class="t-kw">mut</span> [<span class="t-ty">i64</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">if</span> a.len() &lt; <span class="t-num">2</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> (left, right) = a.split_at_mut(a.len() / <span class="t-num">2</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = more_than_double(left) + more_than_double(right);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> j = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> x <span class="t-kw">in</span> left.iter() {
+        <span class="t-com">// Oba dela su uređena, pa se j nikad ne vraća.</span>
+        <span class="t-kw">while</span> j &lt; right.len() &amp;&amp; *x &gt; <span class="t-num">2</span> * right[j] {
+            j += <span class="t-num">1</span>;
+        }
+        count += j;
+    }
+    a.sort(); <span class="t-com">// umesto spajanja, da primer bude kratak</span>
+    count
+}
+
+assert_eq!(more_than_double(&amp;<span class="t-kw">mut</span> [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>]), <span class="t-num">2</span>);</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Jednaki brojevi.</b> U spajanju kod jednakih mora prvo levi, a u evidenciji zbir ne sme da obuhvati samu vrednost. Niz bez ponavljanja tu grešku ne otkriva, pa neka u testu uvek bude i niz jednakih.</li><li><b>Tip zbira.</b> Pojedinačan odgovor staje u 32 bita, a ukupan broj za 100.000 elemenata ne staje. Uzmi <code>u64</code>.</li><li><b>Smer.</b> „Manji desno od mene“ i „veći levo od mene“ daju isti zbir, ali različit raspored po mestima.</li><li><b>Broj inverzija nije broj premeštanja.</b> Ako stavka sme odjednom da skoči na bilo koje mesto, najmanji broj premeštanja je dužina niza minus <a href="najduzi-rastuci-podniz.html">najduži rastući podniz</a>. Inverzije broje samo zamene suseda.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0315_count_of_smaller_numbers_after_self/index.html">315. Count of Smaller Numbers After Self</a>: Za svaki broj niza prebroj koliko je brojeva desno od njega strogo manje.</li><li><a href="../problems/leetcode_0327_count_of_range_sum/index.html">327. Count of Range Sum</a>: Prebroj neprekidne delove niza čiji je zbir u zadatom opsegu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="sazimanje-koordinata.html">Coordinate compression</a><a class="tag" href="fenvikovo-stablo.html">Fenwick tree</a><a class="tag" href="sortiranje-umetanjem.html">Insertion sort</a><a class="tag" href="sortiranje-spajanjem.html">Merge sort</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="rangiranje.html">Ranking</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":30,"of":57,"prev":{"name":"Intervals","href":"intervali.html"},"next":{"name":"Lexicographic order","href":"leksikografski-poredak.html"}}]);</script>
+</body>
+</html>

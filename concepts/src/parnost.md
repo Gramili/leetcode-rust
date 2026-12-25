@@ -38,6 +38,8 @@ for _ in 0..7 {
 assert!(odd); // sedam obrtanja: neparno
 ```
 
+Kad se prekidač pritiska više puta, stanje na kraju zavisi samo od parnosti broja pritisaka. U zadatku [Bulb Switcher](problem:0319#delioci) je taj broj jednak broju delilaca, a on je neparan samo kod kvadrata. Zato cela simulacija može da se zameni [jednim korenom](problem:0319#koren).
+
 ## Dvadeset šest parnosti odjednom
 
 Kad se prati parnost više stvari, svaka dobije svoj bit u [maski](pojam:bitmaska). XOR sa `1 << k` obrne samo bit k, a ostale ne dira:

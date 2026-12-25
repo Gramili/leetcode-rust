@@ -28,10 +28,20 @@
 
 **Nove kartice posle bloka 271–290 (22. 12. 2026):** `prva-promena-odgovora`, `naizmenicno-opsluzivanje`; `najmanje-koraka` je dobila `distance_to_nearest`. Opis skilla je dopunjen, a slepa proba sa njima nije ponovljena.
 
+**Nova kartica posle bloka 291–300 (25. 12. 2026):** `najmanje-premestanja`; `najveci-k` je dobila stalnu medijanu i najmanji zbir udaljenosti. Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlog: modul za stalnu medijanu (dva hipa).
+
+**Nova kartica posle bloka 301–310 (25. 12. 2026):** `zbir-dela-niza`; dopunjene `povezane-oblasti` i `ugnjezdjenost`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 311–320 (25. 12. 2026.):** nove `skup-osobina` i `neslaganje-redosleda`; dopunjene `grupisanje` i `najmanje-koraka`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 321–330 (25. 12. 2026.):** nova `izbor-do-zbira`, pa zadaci 39 i 40 više ne čekaju; dopunjene `najduzi-deo`, `neslaganje-redosleda`, `povezane-oblasti` i `redosled-zavisnosti`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 331–340 (25. 12. 2026.):** nova `spajanje-deonica`; dopunjene `stablo` i `najduzi-deo`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.
-- [ ] Kartice koje čekaju: 8 njih, za 11 zadataka iz prvih 100. Spisak: `node scripts/dev/check_cards.mjs`. Prvo one koje zatrebaju u praksi.
+- [ ] Kartice koje čekaju: 7 njih, za 9 zadataka iz prvih 100. Spisak: `node scripts/dev/check_cards.mjs`. Prvo one koje zatrebaju u praksi.
 - [x] Svaki zadatak ima odluku (`meta.card`): kartica, čeka ili samo vežba. `build.mjs` to traži i za nove.
 - [ ] Kad kartica bude preko 40, proveriti da li ispis svih naslova i dalje košta malo.
 - [ ] Odluka: samo za lično korišćenje, ili i `methods` kao Rust biblioteka koju projekti direktno uključe.
@@ -126,7 +136,7 @@ Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), br
 
 ## Memory: primeri
 
-Celina `memory/` ima 35 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Petnaest novih (21–35) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+Celina `memory/` ima 45 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Petnaest novih (21–35) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
 
 Prvih šest (preporuka):
 - [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
@@ -158,6 +168,18 @@ Dodato 22. 12. 2026:
 - [x] 33. Zero-sized types: `()`, `PhantomData` i `Vec<()>` → `memory/zero_sized`
 - [x] 34. Rc<str>, Box<str> and String: isti tekst u četiri oblika → `memory/shared_strings`
 - [x] 35. Raw pointers: adresa bez pravila, i predaja vlasništva → `memory/raw_pointers`
+
+Dodato 23. 12. 2026, na zahtev korisnika:
+- [x] 36. Cell and OnceCell: izmena kroz pogled bez brojača pozajmica → `memory/cell_types`
+- [x] 37. Memory leaks: `mem::forget`, `Box::leak` i `ManuallyDrop` → `memory/memory_leaks`
+- [x] 38. Reusing a Vec: `clear` zadrži mesto, `take` ga odnese → `memory/vec_reuse`
+- [x] 39. Thread-local storage: svaka nit ima svoju vrednost → `memory/thread_local_storage`
+- [x] 40. Pattern binding modes: šta `match` premesti, a šta samo pogleda → `memory/binding_modes`
+- [x] 41. Mutable sub-slices: dva `&mut` u isti blok, `split_at_mut` i `chunks_mut` → `memory/mutable_slices`
+- [x] 42. Panic and unwinding: okviri se razmotaju, a vlasnici puste redom → `memory/panic_unwind`
+- [x] 43. Chars in UTF-8: slova, bajtovi i sečenje usred slova → `memory/utf8_chars`
+- [x] 44. VecDeque in memory: dva dela u jednom bloku → `memory/vec_deque_ring`
+- [x] 45. Array of structs, struct of arrays: isti zapisi u jednom nizu ili po poljima → `memory/struct_of_arrays`
 
 ## Data structures: sledeće strukture
 
@@ -193,7 +215,7 @@ Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve st
 
 ## Rust patterns: sledeće stranice
 
-Celina `rust_patterns/` ima 35 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
+Celina `rust_patterns/` ima 45 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
 - [x] 1. Enum state instead of flags: `bool` i `Option` polja dozvoljavaju stanja koja ne postoje → `rust_patterns/enum_state`
 - [x] 2. Flexible parameters: `&str`, `AsRef` i `Into` umesto `&String` i `&Vec<T>` → `rust_patterns/flexible_params`
 - [x] 3. Collect into Result: prva greška ili sve greške, bez ručne petlje → `rust_patterns/collect_result`
@@ -210,9 +232,21 @@ Celina `rust_patterns/` ima 35 stranica. Novih petnaest, 22. 12. 2026, na zahtev
 - [x] 14. Error context and source chain → `rust_patterns/error_context`
 - [x] 15. Safe wrapper around unsafe → `rust_patterns/safe_unsafe`
 
+Dodato 23. 12. 2026, na zahtev korisnika:
+- [x] 16. Hash and Eq that agree: jednaki ključevi sa različitim hešom se u mapi ne nađu → `rust_patterns/hash_eq_contract`
+- [x] 17. Total order for floats: `partial_cmp` i NaN, `total_cmp` i omotač sa `Ord` → `rust_patterns/total_order`
+- [x] 18. Blanket implementation: jedan `impl` za sve tipove sa određenom osobinom, i sudar dva takva → `rust_patterns/blanket_impl`
+- [x] 19. Const generics for sizes: veličina tabele u tipu, umesto provere dok program radi → `rust_patterns/const_generics`
+- [x] 20. Retain and drain instead of removing in a loop: `remove` u petlji preskoči susedni element → `rust_patterns/retain_drain`
+- [x] 21. Read and Write instead of File: funkcija nad `impl BufRead` i `impl Write`, i `flush` → `rust_patterns/io_traits`
+- [x] 22. Redacted Debug for secrets: lozinka koja preko `derive(Debug)` završi u dnevniku → `rust_patterns/redacted_debug`
+- [x] 23. Panic or Result: greška u programu naspram očekivanog kvara → `rust_patterns/panic_or_result`
+- [x] 24. Atomic update instead of load and store: izgubljena izmena, `fetch_update` i kad je bolji `Mutex` → `rust_patterns/atomic_updates`
+- [x] 25. Closure scope instead of returned guard: kraj posla koji ne zavisi od pozivaoca → `rust_patterns/scoped_access`
+
 ## Architecture: sledeće stranice
 
-Celina `architecture/` ima 20 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
+Celina `architecture/` ima 30 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
 
 Prvih pet (preporuka), svaka polazi od kvara koji se odigra korak po korak:
 - [x] 1. Transactional outbox: izmena i poruka se upišu zajedno, pa se poruka ne izgubi kad program padne između (nastavlja `architecture/events`) → `architecture/outbox`
@@ -234,6 +268,18 @@ Dodato 22. 12. 2026, na zahtev korisnika:
 - [x] 13. Lease with fencing token: ko sme da upiše posle pauze → `architecture/lease_fencing`
 - [x] 14. Bulkhead: spor servis ne sme da zauzme sve radnike → `architecture/bulkhead`
 - [x] 15. Strangler fig: zamena starog programa deo po deo → `architecture/strangler_fig`
+
+Dodato 23. 12. 2026, na zahtev korisnika:
+- [x] 16. Retry with backoff and jitter: ponavljanje koje ne pretrpa servis dok se oporavlja → `architecture/retry_backoff`
+- [x] 17. Rate limiter: fiksni i klizni prozor, i kofa sa žetonima → `architecture/rate_limiter`
+- [x] 18. Deadline propagation: rok putuje kroz pozive, pa niko ne radi za kupca koji je otišao → `architecture/deadline_propagation`
+- [x] 19. Dead letter queue: neispravna poruka se odloži sa razlogom, umesto da zaustavi red → `architecture/dead_letter_queue`
+- [x] 20. Two-phase commit: dva skladišta potvrde zajedno, i šta kad koordinator padne → `architecture/two_phase_commit`
+- [x] 21. Write-ahead log: prvo dnevnik pa podaci, i oporavak posle pada → `architecture/write_ahead_log`
+- [x] 22. Consistent hashing: nov server preseli samo svoj deo ključeva → `architecture/consistent_hashing`
+- [x] 23. Quorum reads and writes: zaostala kopija, i zašto W + R mora da bude veće od N → `architecture/quorum`
+- [x] 24. Expand and contract migration: kolona se preimenuje dok rade i staro i novo izdanje → `architecture/expand_contract`
+- [x] 25. Microkernel and plugins: jezgro zna samo ugovor, a dodaci rade ostalo → `architecture/microkernel`
 
 Mikroservisi namerno nisu na spisku: to je odluka o podeli sistema, a glavne teškoće pokrivaju 1–4 i 7.
 

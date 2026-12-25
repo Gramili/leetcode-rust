@@ -1,0 +1,11 @@
+{
+  "any": [
+    {"n": 10, "recursion": 251.81, "last_three": 16.48, "remainder": 4.48},
+    {"n": 20, "recursion": 36326.34, "last_three": 20.55, "remainder": 4.54},
+    {"n": 30, "recursion": 3656921.00, "last_three": 27.24, "remainder": 4.48},
+    {"n": 1000, "recursion": null, "last_three": 647.79, "remainder": 4.59},
+    {"n": 100000, "recursion": null, "last_three": 64248.67, "remainder": 4.48},
+    {"n": 10000000, "recursion": null, "last_three": 6400572.00, "remainder": 4.48},
+    {"n": 2147483647, "recursion": null, "last_three": 1377713008.00, "remainder": 4.48}
+  ]
+}

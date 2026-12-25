@@ -2,7 +2,7 @@
 title: Inclusion-exclusion
 serbian: Uključivanje i isključivanje
 summary: Izbroj sve, oduzmi loše, pa ispravi ono što je oduzeto više puta.
-related: sazimanje-koordinata, binomni-koeficijenti, kombinacije, matematika, prebrojavanje, bitmaska
+related: prefiksni-zbirovi-u-tabeli, sazimanje-koordinata, binomni-koeficijenti, kombinacije, matematika, prebrojavanje, bitmaska
 ---
 ## Ideja
 
@@ -25,7 +25,7 @@ Koliko brojeva od 1 do 30 nije deljivo ni sa 2, ni sa 3, ni sa 5?
 
 Pravilo: presek neparnog broja grupa se oduzima, a parnog dodaje. Tako se svaki loš element na kraju izbroji tačno nula puta.
 
-Najmanji primer, sa samo dve grupe, je površina koju pokrivaju dva pravougaonika: [zbir manje presek](problem:0223#presek).
+Najmanji primer, sa samo dve grupe, je površina koju pokrivaju dva pravougaonika: [zbir manje presek](problem:0223#presek). Isto pravilo sastavlja [zbir pravougaonika u tabeli](problem:0304#uglovi) od četiri unapred zapisana zbira: višak iznad i višak levo se oduzmu, a ugao, koji je u oba, vrati se jednom.
 
 ```rust
 /// Koliko brojeva od 1 do n nije deljivo nijednim od datih prostih.

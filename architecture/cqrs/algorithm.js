@@ -369,7 +369,7 @@ ORDER BY o.id;`;
           <li><a href="../events/index.html"><b>Events between modules</b></a>: punjenje tabele je čitalac dnevnika, sa svojim mestom.</li>
           <li><a href="../outbox/index.html"><b>Transactional outbox</b></a>: kad je tabela za čitanje u drugoj bazi, izmena mora sigurno da stigne do nje.</li>
           <li><a href="../layered/index.html"><b>Layered architecture</b></a>: upit za ekran sme da preskoči sloj sa pravilima, jer ništa ne menja.</li>
-          <li><a href="../../patterns/command/index.html"><b>Command</b></a>: naredba kao objekat. Ovde je dovoljna i obična funkcija.</li></ul>`],
+          <li><a href="../../patterns/command/index.html"><b>Command</b></a>: naredba kao objekat. Ovde je dovoljna i obična funkcija.</li><li><a href="../expand_contract/index.html"><b>Expand and contract migration</b></a>: kako se nov oblik tabele uvede bez gašenja programa.</li></ul>`],
       ],
     },
   });

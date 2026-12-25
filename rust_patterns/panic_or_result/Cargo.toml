@@ -1,0 +1,5 @@
+[package]
+name = "pat_panic_or_result"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

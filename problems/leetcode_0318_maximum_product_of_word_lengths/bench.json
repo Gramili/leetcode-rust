@@ -1,0 +1,17 @@
+{
+  "random": [
+    {"n": 10, "letter_pairs": 1204.1, "all_pairs": 439.6, "longest_first": 386.6},
+    {"n": 100, "letter_pairs": 109767.7, "all_pairs": 17478.5, "longest_first": 3221.8},
+    {"n": 1000, "letter_pairs": 10745114.5, "all_pairs": 1359271.8, "longest_first": 29231.9}
+  ],
+  "shared": [
+    {"n": 10, "letter_pairs": 1013.5, "all_pairs": 290.2, "longest_first": 473.4},
+    {"n": 100, "letter_pairs": 77768.0, "all_pairs": 5327.3, "longest_first": 7168.0},
+    {"n": 1000, "letter_pairs": 7910535.0, "all_pairs": 228968.6, "longest_first": 181380.6}
+  ],
+  "long": [
+    {"n": 10, "letter_pairs": 12927059.0, "all_pairs": 3878.4, "longest_first": 3769.0},
+    {"n": 100, "letter_pairs": null, "all_pairs": 36622.2, "longest_first": 28455.7},
+    {"n": 1000, "letter_pairs": null, "all_pairs": 736817.0, "longest_first": 309947.3}
+  ]
+}

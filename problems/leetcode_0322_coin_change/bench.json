@@ -1,0 +1,34 @@
+{
+  "any": [
+    {"n": 30, "search": 315, "table": 875, "layers": 1020, "bits": 446, "simple": 676, "by_sum": 711},
+    {"n": 100, "search": 502, "table": 1296, "layers": 2784, "bits": 597, "simple": 1713, "by_sum": 1927},
+    {"n": 300, "search": 900, "table": 1830, "layers": 6331, "bits": 913, "simple": 4738, "by_sum": 4835},
+    {"n": 1000, "search": 2385, "table": 2878, "layers": 15626, "bits": 1614, "simple": 15347, "by_sum": 14025},
+    {"n": 3000, "search": 6420, "table": 4925, "layers": 33208, "bits": 2831, "simple": 45434, "by_sum": 40132},
+    {"n": 10000, "search": 18580, "table": 11126, "layers": 80509, "bits": 7799, "simple": 151151, "by_sum": 131138}
+  ],
+  "money": [
+    {"n": 30, "search": 267, "table": 364, "layers": 479, "bits": 302, "simple": 304, "by_sum": 434},
+    {"n": 100, "search": 290, "table": 958, "layers": 1593, "bits": 467, "simple": 950, "by_sum": 1172},
+    {"n": 300, "search": 350, "table": 2653, "layers": 3244, "bits": 672, "simple": 3253, "by_sum": 3423},
+    {"n": 1000, "search": 475, "table": 8669, "layers": 10585, "bits": 1353, "simple": 12621, "by_sum": 11540},
+    {"n": 3000, "search": 723, "table": 25928, "layers": 25135, "bits": 3228, "simple": 44253, "by_sum": 36762},
+    {"n": 10000, "search": 1225, "table": 86429, "layers": 98519, "bits": 9858, "simple": 168486, "by_sum": 132378}
+  ],
+  "small": [
+    {"n": 30, "search": 248, "table": 558, "layers": 654, "bits": 370, "simple": 578, "by_sum": 501},
+    {"n": 100, "search": 254, "table": 1643, "layers": 2235, "bits": 952, "simple": 1874, "by_sum": 1471},
+    {"n": 300, "search": 359, "table": 4732, "layers": 7150, "bits": 3528, "simple": 5571, "by_sum": 4296},
+    {"n": 1000, "search": 740, "table": 15386, "layers": 22658, "bits": 20009, "simple": 18417, "by_sum": 13946},
+    {"n": 3000, "search": 1731, "table": 45025, "layers": 68392, "bits": 97526, "simple": 55013, "by_sum": 41650},
+    {"n": 10000, "search": 5284, "table": 148940, "layers": 226120, "bits": 932326, "simple": 183813, "by_sum": 138615}
+  ],
+  "none": [
+    {"n": 30, "search": 1231573, "table": 717, "layers": 593, "bits": 899, "simple": 626, "by_sum": 681},
+    {"n": 100, "search": 6334183, "table": 1116, "layers": 2036, "bits": 859, "simple": 1674, "by_sum": 1908},
+    {"n": 300, "search": null, "table": 1589, "layers": 5423, "bits": 1182, "simple": 4720, "by_sum": 4824},
+    {"n": 1000, "search": null, "table": 2580, "layers": 14183, "bits": 2706, "simple": 15308, "by_sum": 13997},
+    {"n": 3000, "search": null, "table": 4475, "layers": 36108, "bits": 6150, "simple": 45487, "by_sum": 40162},
+    {"n": 10000, "search": null, "table": 10170, "layers": 101287, "bits": 23893, "simple": 150985, "by_sum": 131151}
+  ]
+}

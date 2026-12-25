@@ -361,7 +361,7 @@
           <li><a href="../events/index.html"><b>Events between modules</b></a> objašnjava zašto se uopšte javlja događaj umesto da se modul pozove.</li>
           <li><a href="../idempotency/index.html"><b>Idempotency and retries</b></a> je druga polovina ovog obrasca: šta radi primalac kad ista poruka stigne opet.</li>
           <li><a href="../saga/index.html"><b>Saga</b></a> vodi posao kroz više sistema i vraća unazad ono što je urađeno. Poruke između njenih koraka idu baš ovim putem.</li>
-          <li><a href="../../patterns/command/index.html"><b>Command</b></a> takođe pretvara poziv u podatak, ali u memoriji, pa ne preživi pad.</li></ul>`],
+          <li><a href="../../patterns/command/index.html"><b>Command</b></a> takođe pretvara poziv u podatak, ali u memoriji, pa ne preživi pad.</li><li><a href="../retry_backoff/index.html"><b>Retry with backoff and jitter</b></a>: razmak između pokušaja kad slanje ne uspe.</li><li><a href="../dead_letter_queue/index.html"><b>Dead letter queue</b></a>: gde ide poruka koju primalac uvek odbija.</li><li><a href="../two_phase_commit/index.html"><b>Two-phase commit</b></a>: zajednička potvrda baze i reda, i zašto se ovde izbegava.</li></ul>`],
       ],
     },
   });

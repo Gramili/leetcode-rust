@@ -372,7 +372,7 @@
       date: "2026-12-19",
       card: "bez-duplikata",
       summary: "Delovi dužine 10 koji se u DNK nizu javljaju više od jednom.",
-      topics: ["Hash table", "Bit manipulation", "Subarray", "Strings"],
+      topics: ["Hash table", "Bit manipulation", "Subsequence and subarray", "Strings"],
       techniques: ["Direct addressing", "Brute force", "Hash table", "Sliding window", "Bit packing", "Sorting"],
       structures: ["HashMap", "String", "Vec"],
       rust: ["chunk_by", "entry", "or_default", "Bit shifts"],

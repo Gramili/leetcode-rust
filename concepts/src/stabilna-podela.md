@@ -76,6 +76,8 @@ izvađeni | (4) -> (3)
 spojeno | [1] -> [2] -> (4) -> (3)
 ```
 
+O grupi ne mora da odlučuje vrednost. U zadatku [Odd Even Linked List](problem:0328#zadatak) odlučuje mesto: prvi, treći i peti napred, drugi i četvrti iza njih. Grupe se tada pravilno smenjuju, procesor pogađa svako grananje, i brže je [rešenje sa dve liste](problem:0328#dve_liste), a ne izvlačenje.
+
 ## Kad su elementi jedne grupe isti
 
 Ako je druga grupa samo jedna te ista vrednost, njen redosled ne može ni da se vidi. Tada je stabilna podela laka i u nizu, u O(n) i bez dodatne memorije: prva grupa se sabije na početak, a ostatak se popuni tom vrednošću. To je zadatak [Move Zeroes](problem:0283#sabij), gde na kraj idu nule. Drugi oblik menja svaki broj sa prvom nulom ispred njega, pa [blok nula klizi udesno](problem:0283#zamena).

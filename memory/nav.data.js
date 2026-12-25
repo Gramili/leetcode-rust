@@ -38,9 +38,24 @@ window.LC_NAV = {
    "page": "take_replace_swap/index.html"
   },
   {
+   "title": "Cell and OnceCell",
+   "group": "Borrowing",
+   "page": "cell_types/index.html"
+  },
+  {
    "title": "Lifetimes",
    "group": "Borrowing",
    "page": "lifetimes/index.html"
+  },
+  {
+   "title": "Mutable sub-slices",
+   "group": "Borrowing",
+   "page": "mutable_slices/index.html"
+  },
+  {
+   "title": "Pattern binding modes",
+   "group": "Borrowing",
+   "page": "binding_modes/index.html"
   },
   {
    "title": "Raw pointers",
@@ -73,6 +88,11 @@ window.LC_NAV = {
    "page": "iterator_chains/index.html"
   },
   {
+   "title": "Panic and unwinding",
+   "group": "Stack",
+   "page": "panic_unwind/index.html"
+  },
+  {
    "title": "Recursion and stack overflow",
    "group": "Stack",
    "page": "recursion/index.html"
@@ -88,14 +108,29 @@ window.LC_NAV = {
    "page": "array_vec_slice/index.html"
   },
   {
+   "title": "Chars in UTF-8",
+   "group": "Heap",
+   "page": "utf8_chars/index.html"
+  },
+  {
    "title": "HashMap in memory",
    "group": "Heap",
    "page": "hash_map_layout/index.html"
   },
   {
+   "title": "Memory leaks",
+   "group": "Heap",
+   "page": "memory_leaks/index.html"
+  },
+  {
    "title": "Nested and flat Vec",
    "group": "Heap",
    "page": "nested_flat_vec/index.html"
+  },
+  {
+   "title": "Reusing a Vec",
+   "group": "Heap",
+   "page": "vec_reuse/index.html"
   },
   {
    "title": "String, &str and bytes",
@@ -111,6 +146,11 @@ window.LC_NAV = {
    "title": "Vec of Strings",
    "group": "Heap",
    "page": "vec_of_strings/index.html"
+  },
+  {
+   "title": "VecDeque in memory",
+   "group": "Heap",
+   "page": "vec_deque_ring/index.html"
   },
   {
    "title": "Box and linked nodes",
@@ -136,6 +176,16 @@ window.LC_NAV = {
    "title": "Static memory",
    "group": "Static",
    "page": "static_memory/index.html"
+  },
+  {
+   "title": "Thread-local storage",
+   "group": "Static",
+   "page": "thread_local_storage/index.html"
+  },
+  {
+   "title": "Array of structs, struct of arrays",
+   "group": "Layout",
+   "page": "struct_of_arrays/index.html"
   },
   {
    "title": "Generics and monomorphization",

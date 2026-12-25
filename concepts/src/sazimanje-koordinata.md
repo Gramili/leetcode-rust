@@ -2,7 +2,7 @@
 title: Coordinate compression
 serbian: Sažimanje koordinata
 summary: Umesto svih mogućih vrednosti na osi gledaju se samo one koje se stvarno pojavljuju, jer se između njih ništa ne menja.
-related: intervali, pokretna-linija, matrica, binarna-pretraga, dedup, partition-point, prefiksni-zbirovi
+related: intervali, pokretna-linija, matrica, binarna-pretraga, dedup, partition-point, prefiksni-zbirovi, inverzije
 ---
 ## Ideja
 

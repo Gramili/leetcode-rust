@@ -382,7 +382,7 @@
           <ul><li><a href="../proxy/index.html"><b>Proxy</b></a> ima isti oblik, ali drugu nameru: on sam odlučuje kad i da li se pravi objekat poziva, i obično ga sam i pravi. Dekoratoru original daje neko drugi.</li>
           <li><a href="../adapter/index.html"><b>Adapter</b></a> menja interfejs. Dekorator ga čuva, i baš zato može da se slaže.</li>
           <li><a href="../composite/index.html"><b>Composite</b></a> ima više dece i sabira njihove odgovore. Dekorator ima tačno jedno dete.</li>
-          <li><a href="../chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a> je takođe niz u kome svako zove sledećeg, ali tamo karika obično odgovori <i>umesto</i> ostalih. Ovde odgovor grade svi.</li></ul>`],
+          <li><a href="../chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a> je takođe niz u kome svako zove sledećeg, ali tamo karika obično odgovori <i>umesto</i> ostalih. Ovde odgovor grade svi.</li><li><a href="../../rust_patterns/io_traits/index.html"><b>Read and Write instead of File</b></a>: <code>BufWriter</code> kao omotač, i zašto mu treba <code>flush</code>.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/decorator" target="_blank" rel="noopener">Decorator</a>.</p>`],
       ],

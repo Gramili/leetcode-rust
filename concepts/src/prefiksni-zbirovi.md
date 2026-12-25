@@ -2,7 +2,7 @@
 title: Prefix sums
 serbian: Prefiksni zbirovi
 summary: Zbirovi od početka niza do svakog mesta. Zbir bilo kog dela je tada razlika dva broja.
-related: niz-razlika, kadaneov-algoritam, prefiksni-proizvodi, prefiksni-maksimumi, scan, trazenje-dopune, hashmap, klizni-prozor, niz, fold
+related: prefiksni-zbirovi-u-tabeli, niz-razlika, kadaneov-algoritam, prefiksni-proizvodi, prefiksni-maksimumi, scan, trazenje-dopune, hashmap, klizni-prozor, niz, fold, fenvikovo-stablo, segmentno-stablo
 ---
 ## Ideja
 
@@ -33,7 +33,7 @@ assert_eq!(sums[5] - sums[2], 10); // 4 + 1 + 5
 assert_eq!(sums[6] - sums[0], 23); // ceo niz
 ```
 
-Priprema je O(n), a posle nje svako pitanje za zbir dela košta O(1), ma koliko deo bio dug.
+Priprema je O(n), a posle nje svako pitanje za zbir dela košta O(1), ma koliko deo bio dug. U svom najčistijem obliku, kao struktura koja se jednom pripremi pa odgovara na pitanja, ovo je zadatak [Range Sum Query](problem:0303#prefiksi).
 
 ## Zašto nula na početku
 
@@ -83,13 +83,17 @@ assert_eq!(count_with_sum(&[1, 2, 3], 3), 2); // [1, 2] i [3]
 assert_eq!(count_with_sum(&[1, -1, 0], 0), 3);
 ```
 
+**Najduži deo sa zbirom tačno k** pita isto, ali se u mapi umesto broja pamti **prvo** mesto svakog zbira, jer raniji početak znači duži deo: [Maximum Size Subarray Sum Equals k](problem:0325#mapa).
+
+**Broj delova sa zbirom u opsegu** mapa više ne rešava, jer traženih ranijih zbirova ima mnogo. Tada se broje parovi, uz [sortiranje spajanjem](pojam:sortiranje-spajanjem): [Count of Range Sum](problem:0327#spajanje).
+
 **Deo čiji je zbir deljiv sa k** postaje pitanje da li su dva zbira dala isti ostatak.
 
 Kad su svi brojevi pozitivni, zbirovi rastu, pa se najbliži dovoljan kraj može naći i [binarnom pretragom](pojam:binarna-pretraga). Tako radi jedno od rešenja zadatka [Minimum Size Subarray Sum](problem:0209#prefiksi). Čim se pojavi negativan broj, zbirovi više nisu uređeni i pretraga ne sme da se koristi.
 
 ## Tabela umesto niza
 
-Isto radi i u dve dimenzije. `P[r][c]` je zbir pravougaonika od gornjeg levog ugla. Zbir bilo kog pravougaonika se dobija od četiri takva broja: oduzmu se gornji i levi višak, a ugao koji je oduzet dvaput se vrati.
+Isto radi i u dve dimenzije. `P[r][c]` je zbir pravougaonika od gornjeg levog ugla. Zbir bilo kog pravougaonika se dobija od četiri takva broja: oduzmu se gornji i levi višak, a ugao koji je oduzet dvaput se vrati. Dokaz, obrnuti postupak i primene su na stranici [2D prefix sums](pojam:prefiksni-zbirovi-u-tabeli), a zadatak je [Range Sum Query 2D](problem:0304#uglovi).
 
 ```rust
 let m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
@@ -132,7 +136,7 @@ Proizvod je između: poništava se deljenjem, ali samo dok nema nule. Kad ne sme
 
 ## Kada ne pomaže
 
-- **Niz se menja.** Promena jednog broja menja sve kasnije zbirove, dakle O(n). Tada se koristi Fenvikovo ili segmentno stablo.
+- **Niz se menja.** Promena jednog broja menja sve kasnije zbirove, dakle O(n). Tada se koristi [Fenvikovo](pojam:fenvikovo-stablo) ili [segmentno stablo](pojam:segmentno-stablo); poređenje je u zadatku [Range Sum Query - Mutable](problem:0307#poredjenje).
 - **Svi brojevi su pozitivni i traži se jedan deo.** [Klizni prozor](pojam:klizni-prozor) često radi bez dodatne memorije.
 - **Pitanje je samo jedno.** Običan zbir je dovoljan.
 

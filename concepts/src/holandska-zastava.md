@@ -98,6 +98,10 @@ Tvrdnja o četiri dela važi na početku, jer su tri dela prazna. Svaka grana je
 
 Obična podela na dva dela ima slabost: kad ima mnogo jednakih brojeva, jedan deo ispadne skoro ceo niz, i vreme sklizne u O(n²). Sa podelom na tri se svi jednaki odjednom smeste na konačno mesto, i dalje se uređuju samo manji i veći. Isto važi i za [izbor k-tog elementa](pojam:izbor-k-tog-elementa).
 
+## Drugim redom mesta
+
+Postupak ne mora da ide po mestima 0, 1, 2, …. Dovoljno je da se zna koje je mesto k-to po redu. U zadatku [Wiggle Sort II](problem:0324#medijana) se niz deli na veće, jednake i manje od medijane, ali redom 1, 3, 5, …, pa 0, 2, 4, …. Jednaki tako završe na mestima koja nisu susedna. U kodu se menja samo prevođenje mesta, a tri pokazivača rade isto.
+
 ## Složenost
 
 O(n) vremena, tačno n koraka, i O(1) memorije.

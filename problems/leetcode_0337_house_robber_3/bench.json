@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "every_plan": 638.3, "memo": 1075.1, "two_sums": 129.4, "surplus": 137.8, "backward": 424.4},
+    {"n": 30, "every_plan": 5223.9, "memo": 4297.5, "two_sums": 448.3, "surplus": 469.9, "backward": 988.7},
+    {"n": 100, "every_plan": 62458.5, "memo": 11524.6, "two_sums": 1454.4, "surplus": 1591.6, "backward": 2570.2},
+    {"n": 1000, "every_plan": 9440457.2, "memo": 128561.3, "two_sums": 14614.1, "surplus": 16260.9, "backward": 21853.0},
+    {"n": 10000, "every_plan": null, "memo": 1417638.6, "two_sums": 146326.3, "surplus": 164761.5, "backward": 208804.0}
+  ],
+  "full": [
+    {"n": 10, "every_plan": 300.2, "memo": 968.6, "two_sums": 78.0, "surplus": 80.0, "backward": 386.3},
+    {"n": 30, "every_plan": 1666.8, "memo": 3454.2, "two_sums": 279.7, "surplus": 306.3, "backward": 722.8},
+    {"n": 100, "every_plan": 12276.3, "memo": 10254.3, "two_sums": 917.3, "surplus": 964.0, "backward": 1839.6},
+    {"n": 1000, "every_plan": 552717.2, "memo": 121396.1, "two_sums": 9006.8, "surplus": 9260.2, "backward": 15626.6},
+    {"n": 10000, "every_plan": null, "memo": 1134390.2, "two_sums": 97296.8, "surplus": 103433.7, "backward": 155568.8}
+  ],
+  "chain": [
+    {"n": 10, "every_plan": 2284.9, "memo": 918.7, "two_sums": 126.4, "surplus": 127.1, "backward": 352.4},
+    {"n": 30, "every_plan": 31920418.8, "memo": 3442.7, "two_sums": 488.6, "surplus": 502.2, "backward": 877.4},
+    {"n": 100, "every_plan": null, "memo": 9692.6, "two_sums": 1505.4, "surplus": 1616.3, "backward": 2186.6},
+    {"n": 1000, "every_plan": null, "memo": 115226.5, "two_sums": 15214.1, "surplus": 16182.4, "backward": 18217.9},
+    {"n": 10000, "every_plan": null, "memo": 1130996.0, "two_sums": 159663.3, "surplus": 170162.2, "backward": 178661.5}
+  ]
+}

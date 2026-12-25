@@ -364,7 +364,7 @@
           <li><a href="../outbox/index.html"><b>Outbox</b></a>: kako da zapis i poruka sledećem servisu ne budu jedno bez drugog.</li>
           <li><a href="../idempotency/index.html"><b>Idempotency</b></a>: bez nje ponovljen korak rezerviše drugo mesto.</li>
           <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a>: kad hotel ne radi, prekidač štiti nas dok čekamo sledeći pokušaj.</li>
-          <li><a href="../../patterns/state/index.html"><b>State</b></a>: <code>Step</code> je mali graf stanja, i isti <code>enum</code> ga čuva.</li></ul>`],
+          <li><a href="../../patterns/state/index.html"><b>State</b></a>: <code>Step</code> je mali graf stanja, i isti <code>enum</code> ga čuva.</li><li><a href="../deadline_propagation/index.html"><b>Deadline propagation</b></a>: rok koji putuje kroz pozive više servisa.</li><li><a href="../two_phase_commit/index.html"><b>Two-phase commit</b></a>: svi potvrde zajedno, uz brave koje čekaju koordinatora, umesto poništavanja unazad.</li><li><a href="../dead_letter_queue/index.html"><b>Dead letter queue</b></a>: gde se odlaže korak koji sam ne može da se završi.</li></ul>`],
       ],
     },
   });

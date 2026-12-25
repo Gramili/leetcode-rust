@@ -48,7 +48,7 @@ Pošto se staje kod prvog koji **nije veći**, jednaki elementi ostaju redom koj
 
 ## Cena
 
-Svaki novi element se poredi sa onoliko elemenata koliko ih ima veće od njega levo. To je broj **inverzija**: parova koji stoje pogrešnim redom.
+Svaki novi element se poredi sa onoliko elemenata koliko ih ima veće od njega levo. To je broj [inverzija](pojam:inverzije): parova koji stoje pogrešnim redom.
 
 | Ulaz | Pomeranja | Ukupno |
 |---|---|---|

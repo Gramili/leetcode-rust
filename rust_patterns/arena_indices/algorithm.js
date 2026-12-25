@@ -488,7 +488,7 @@ fn get(&amp;self, id: NodeId) -&gt; Option&lt;&amp;str&gt; {
           <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: i tamo se „borba sa kompajlerom“ rešava pitanjem ko je vlasnik, a ne dodavanjem kopija.</li>
           <li><a href="../../patterns/composite/index.html"><b>Composite</b></a>: stablo gde veza nagore nije potrebna, pa je ${code("Box")} dovoljan.</li>
           <li>Zadaci ${problem("0208_implement_trie", "niz_cvorova", "208")} i ${problem("0146_lru_cache", "lista", "146")}: isti obrazac na delu, sa merenjem. U ${problem("0133_clone_graph", "zadatak", "133")} je graf sa ${code("Rc")}, pa njegovi testovi krugove raskidaju ručno.</li>
-          <li>Pojmovi: ${concept("rc-i-refcell", "Rc i RefCell")}, ${concept("weak", "Weak")}, ${concept("drop", "Drop")}, ${concept("graf", "Graf")}.</li></ul>`],
+          <li>Pojmovi: ${concept("rc-i-refcell", "Rc i RefCell")}, ${concept("weak", "Weak")}, ${concept("drop", "Drop")}, ${concept("graf", "Graf")}.</li><li><a href="../retain_drain/index.html"><b>Retain and drain instead of removing in a loop</b></a>: izbacivanje pomera ostale, pa sačuvani indeksi prestanu da važe.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/rc/index.html" target="_blank" rel="noopener">std::rc</a> opisuje krug i stablo sa slabom vezom ka roditelju, a <a href="https://doc.rust-lang.org/book/ch15-06-reference-cycles.html" target="_blank" rel="noopener">Reference Cycles Can Leak Memory</a> isti primer korak po korak.</p>`],
       ],

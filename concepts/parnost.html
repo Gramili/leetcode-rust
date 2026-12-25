@@ -25,7 +25,8 @@
 <span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">7</span> {
     odd = !odd;
 }
-assert!(odd); <span class="t-com">// sedam obrtanja: neparno</span></pre></div></section>
+assert!(odd); <span class="t-com">// sedam obrtanja: neparno</span></pre>
+<p>Kad se prekidač pritiska više puta, stanje na kraju zavisi samo od parnosti broja pritisaka. U zadatku <a href="../problems/leetcode_0319_bulb_switcher/index.html#delioci">Bulb Switcher</a> je taj broj jednak broju delilaca, a on je neparan samo kod kvadrata. Zato cela simulacija može da se zameni <a href="../problems/leetcode_0319_bulb_switcher/index.html#koren">jednim korenom</a>.</p></div></section>
 <section><h3>Dvadeset šest parnosti odjednom</h3><div><p>Kad se prati parnost više stvari, svaka dobije svoj bit u <a href="bitmaska.html">maski</a>. XOR sa <code>1 &lt;&lt; k</code> obrne samo bit k, a ostale ne dira:</p>
 <pre><span class="t-com">/// Bit slova je 1 kad se ono javlja neparan broj puta.</span>
 <span class="t-kw">fn</span> odd_letters(word: &amp;<span class="t-ty">str</span>) -&gt; <span class="t-ty">u32</span> {
@@ -78,9 +79,9 @@ assert!(-<span class="t-num">3</span> % <span class="t-num">2</span> != <span cl
 assert_eq!(-<span class="t-num">3</span> &amp; <span class="t-num">1</span>, <span class="t-num">1</span>);</pre>
 <p><b>Odgovor se ne zna pre kraja.</b> Dok ima nepročitanih elemenata, svaki može nekom da bude par. Zbog toga petlja koja prati parnost po pravilu mora da stigne do kraja ulaza.</p></div></section>
 <section><h3>Složenost</h3><div><p>O(n) vremena, jedna laka operacija po elementu. Memorija je jedan bit po vrsti elementa, pa cela engleska azbuka staje u jedan <code>u32</code>.</p></div></section>
-<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0266_palindrome_permutation/index.html">266. Palindrome Permutation</a>: Da li se od svih slova reči, u drugom redosledu, može složiti palindrom.</li><li><a href="../problems/leetcode_0267_palindrome_permutation_2/index.html">267. Palindrome Permutation II</a>: Svi različiti palindromi koji se mogu složiti od svih slova reči.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0266_palindrome_permutation/index.html">266. Palindrome Permutation</a>: Da li se od svih slova reči, u drugom redosledu, može složiti palindrom.</li><li><a href="../problems/leetcode_0267_palindrome_permutation_2/index.html">267. Palindrome Permutation II</a>: Svi različiti palindromi koji se mogu složiti od svih slova reči.</li><li><a href="../problems/leetcode_0319_bulb_switcher/index.html">319. Bulb Switcher</a>: Od n ugašenih sijalica se u krugu k prebaci svaka k-ta. Koliko ih na kraju svetli?</li></ul></div></section>
 <section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="palindrom.html">Palindrome</a><a class="tag" href="xor.html">XOR</a></div></div></section>
 </div></main>
-<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":107,"of":163,"prev":{"name":"Pareto front","href":"pareto-front.html"},"next":{"name":"Pattern buckets","href":"kante-po-obrascu.html"}}]);</script>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":113,"of":176,"prev":{"name":"Pareto front","href":"pareto-front.html"},"next":{"name":"Pattern buckets","href":"kante-po-obrascu.html"}}]);</script>
 </body>
 </html>

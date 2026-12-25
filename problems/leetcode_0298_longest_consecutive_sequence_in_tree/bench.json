@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 10, "from_every_node": 183.8, "bottom_up": 121.6, "top_down": 106.4, "own_stack": 118.8},
+    {"n": 100, "from_every_node": 1846.9, "bottom_up": 1306.4, "top_down": 1129.3, "own_stack": 1117.8},
+    {"n": 1000, "from_every_node": 18286.3, "bottom_up": 13174.3, "top_down": 11618.6, "own_stack": 10541.8},
+    {"n": 10000, "from_every_node": 186299.5, "bottom_up": 131590.3, "top_down": 114934.5, "own_stack": 102822.3},
+    {"n": 30000, "from_every_node": 551712.2, "bottom_up": 398844.1, "top_down": 343541.2, "own_stack": 311438.2}
+  ],
+  "runs": [
+    {"n": 10, "from_every_node": 340.1, "bottom_up": 118.5, "top_down": 104.3, "own_stack": 119.9},
+    {"n": 100, "from_every_node": 5267.7, "bottom_up": 1324.7, "top_down": 1158.5, "own_stack": 1140.1},
+    {"n": 1000, "from_every_node": 65209.0, "bottom_up": 13186.1, "top_down": 11328.9, "own_stack": 10435.7},
+    {"n": 10000, "from_every_node": 763195.2, "bottom_up": 133339.7, "top_down": 115390.8, "own_stack": 103594.7},
+    {"n": 30000, "from_every_node": 2493247.2, "bottom_up": 396145.4, "top_down": 346614.2, "own_stack": 307139.1}
+  ],
+  "rising": [
+    {"n": 10, "from_every_node": 419.6, "bottom_up": 113.0, "top_down": 101.5, "own_stack": 89.2},
+    {"n": 100, "from_every_node": 37082.5, "bottom_up": 1373.4, "top_down": 1171.2, "own_stack": 830.3},
+    {"n": 1000, "from_every_node": 3993382.4, "bottom_up": 13657.4, "top_down": 11573.9, "own_stack": 7629.6},
+    {"n": 10000, "from_every_node": null, "bottom_up": 149045.9, "top_down": 123201.8, "own_stack": 72544.6},
+    {"n": 30000, "from_every_node": null, "bottom_up": 462239.4, "top_down": 379524.0, "own_stack": 228636.5}
+  ],
+  "chain": [
+    {"n": 10, "from_every_node": 171.1, "bottom_up": 111.1, "top_down": 100.7, "own_stack": 88.4},
+    {"n": 100, "from_every_node": 1959.5, "bottom_up": 1364.5, "top_down": 1186.5, "own_stack": 830.9},
+    {"n": 1000, "from_every_node": 19173.3, "bottom_up": 13702.8, "top_down": 11548.2, "own_stack": 8091.5},
+    {"n": 10000, "from_every_node": 193970.0, "bottom_up": 150125.5, "top_down": 125423.6, "own_stack": 72631.4},
+    {"n": 30000, "from_every_node": 581316.6, "bottom_up": 465568.3, "top_down": 380496.6, "own_stack": 219212.3}
+  ]
+}

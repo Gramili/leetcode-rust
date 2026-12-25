@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rerooting</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Rerooting</h1><p><b>Premeštanje korena.</b> Odgovor za svaki mogući koren stabla iz samo dva prolaza. Kad koren pređe na susedni čvor, menja se samo jedna veza, pa se nov odgovor izračuna iz starog.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Dato je stablo bez korena, i za <b>svaki</b> čvor treba neki podatak o celom stablu gledanom iz njega: koliko je daleko najdalji čvor, koliki je zbir udaljenosti do svih ostalih, koliko ima čvorova na svakoj strani.</p>
+<p>Za jedan koren je to običan obilazak, O(n). Za svaki posebno je O(n²). Premeštanje korena daje sve odgovore za O(n).</p></div></section>
+<section><h3>Ideja</h3><div><p>Uzmi privremeno bilo koji koren. Iz ugla čvora v, stablo ima dva dela:</p>
+<ul><li>ono <b>ispod</b> v, preko njegove dece;</li><li>ono <b>iznad</b> v, preko roditelja.</li></ul>
+<p>Prvi deo se računa <a href="od-dece-ka-roditelju.html">od dece ka roditelju</a>. Drugi se računa obrnuto, odozgo naniže: roditelj p zna sve o svim svojim stranama, i detetu v javi šta vidi na svima <b>osim na strani v</b>.</p>
+<p>To „osim jedne strane“ je srž cele tehnike. Isto pitanje, na običnom nizu, rešavaju <a href="prefiksni-proizvodi.html">prefiksni proizvodi</a>.</p></div></section>
+<section><h3>Kako se izostavi jedna strana</h3><div><p>Zavisi od toga šta se računa.</p>
+<ul><li><b>Zbir:</b> oduzme se ono što je stiglo od v. Zbir ima obrnutu radnju, pa je to jedan korak.</li><li><b>Najveća vrednost:</b> oduzimanja nema. Zato se pamte <b>dve najveće</b>, sa dve različite strane. Ako je najveća došla baš od v, uzme se druga.</li><li><b>Ostalo:</b> vrednosti svih suseda, sa zbirom sleva i zbirom zdesna, kao kod prefiksnih proizvoda.</li></ul></div></section>
+<section><h3>Primer: visina za svaki koren</h3><div><p>Uz čvor stoje dva najduža puta, kroz dva različita suseda. Za lanac 0 – 1 – 2 – 3, sa privremenim korenom 0:</p>
+<div class="strip"><div class="step"><span>prvi broj posle prolaza naviše </span><div class="cells"><span class="c active"><b>3</b><small>0</small></span><span class="c "><b>2</b><small>1</small></span><span class="c "><b>1</b><small>2</small></span><span class="c "><b>0</b><small>3</small></span></div></div><div class="step"><span>prvi broj posle prolaza naniže </span><div class="cells"><span class="c "><b>3</b><small>0</small></span><span class="c found"><b>2</b><small>1</small></span><span class="c found"><b>2</b><small>2</small></span><span class="c "><b>3</b><small>3</small></span></div></div></div>
+<p>Ceo postupak korak po korak je u zadatku <a href="../problems/leetcode_0310_minimum_height_trees/index.html#premestanje-korena">Minimum Height Trees</a>.</p></div></section>
+<section><h3>Primer: zbir udaljenosti</h3><div><p>Kad koren pređe sa p na dete v, svi čvorovi ispod v postanu za jedan korak bliži, a svi ostali za jedan dalji. Ako je ispod v, računajući i njega, <code>size[v]</code> čvorova od ukupno n, onda je</p>
+<p><code>zbir[v] = zbir[p] - size[v] + (n - size[v])</code></p>
+<pre><span class="t-com">/// Za svaki čvor zbir udaljenosti do svih ostalih.</span>
+<span class="t-kw">fn</span> distance_sums(next: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+    <span class="t-kw">let</span> n = next.len();
+    <span class="t-com">// Redosled u kom je roditelj uvek ispred dece.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> parent = vec![<span class="t-ty">usize</span>::<span class="t-ty">MAX</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> order = vec![<span class="t-num">0</span>];
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">let</span> here = order[i];
+        <span class="t-kw">for</span> &amp;to <span class="t-kw">in</span> &amp;next[here] {
+            <span class="t-kw">if</span> to != parent[here] {
+                parent[to] = here;
+                order.push(to);
+            }
+        }
+    }
+    <span class="t-com">// Naviše: veličina dela ispod čvora i zbir za privremeni koren.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> size = vec![<span class="t-num">1</span>; n];
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = vec![<span class="t-num">0</span>; n];
+    <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> order[<span class="t-num">1</span>..].iter().rev() {
+        size[parent[v]] += size[v];
+        sum[<span class="t-num">0</span>] += size[v]; <span class="t-com">// vezu iznad v prelazi svako ispod nje</span>
+    }
+    <span class="t-com">// Naniže: jedni su korak bliži, a drugi korak dalji.</span>
+    <span class="t-kw">for</span> &amp;v <span class="t-kw">in</span> &amp;order[<span class="t-num">1</span>..] {
+        sum[v] = sum[parent[v]] + n - <span class="t-num">2</span> * size[v];
+    }
+    sum
+}
+
+<span class="t-com">// Lanac 0 - 1 - 2 - 3, i još 4 kao drugi sused čvora 1.</span>
+<span class="t-kw">let</span> next = [vec![<span class="t-num">1</span>], vec![<span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>], vec![<span class="t-num">1</span>, <span class="t-num">3</span>], vec![<span class="t-num">2</span>], vec![<span class="t-num">1</span>]];
+assert_eq!(distance_sums(&amp;next), [<span class="t-num">8</span>, <span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">9</span>, <span class="t-num">8</span>]);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Prolaz naviše ide redom u kom su deca pre roditelja, pa kad čvor dođe na red, svi delovi ispod njega su gotovi. Prolaz naniže ide obrnuto, pa je kod roditelja gotovo <b>sve</b>, i ispod i iznad. Dete od njega dobije jedinu stranu koja mu nedostaje. Posle toga i dete zna sve svoje strane, i može da javlja svojoj deci.</p></div></section>
+<section><h3>Bez rekurzije</h3><div><p>Oba prolaza se obično pišu kao dve rekurzivne funkcije. Dubina poziva je tada visina stabla, a kod lanca je to n. Sigurnije je jednom napraviti redosled obilaska i zapisati ga u niz. Čitan unazad daje prolaz naviše, a unapred prolaz naniže, kao u kodu iznad.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Treba samo jedan koren.</b> Dovoljan je prvi prolaz.</li><li><b>Treba samo najbolji koren po visini.</b> <a href="centar-stabla.html">Centar stabla</a> se nađe jednostavnije i brže, <a href="skidanje-listova.html">skidanjem listova</a>.</li><li><b>Graf ima krugove.</b> Tada nema jasnog „ispod“ i „iznad“, i ista strana bi se brojala više puta.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Put tamo i nazad.</b> Ako roditelj detetu javi svoj najduži put, a on ide baš kroz to dete, dobije se put koji istu vezu prelazi dvaput. Zato postoji drugi broj.</li><li><b>Upis pre čitanja.</b> U prolazu naniže se od deteta čita ono što je javilo naviše, i to pre nego što se njegov broj promeni.</li><li><b>Vrednost samog čvora.</b> Kad čvorovi imaju težine, ne sme da se izgubi ni da se doda dvaput; najlakše je brojati samo veze.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Vreme O(n): svaka veza se pređe jednom naviše i jednom naniže. Memorija O(n) za redosled, roditelje i po nekoliko brojeva za svaki čvor.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0310_minimum_height_trees/index.html">310. Minimum Height Trees</a>: Koji čvorovi stabla, uzeti za koren, daju najmanju visinu; uvek su najviše dva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="dp-na-stablu.html">DP on trees</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="dva-prolaza-u-suprotnim-smerovima.html">Forward and backward passes</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="skidanje-listova.html">Leaf peeling</a><a class="tag" href="prefiksni-proizvodi.html">Prefix products</a><a class="tag" href="centar-stabla.html">Tree center</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":129,"of":176,"prev":{"name":"Repeated passes","href":"ponavljanje-prolaza.html"},"next":{"name":"Reversing a linked list","href":"obrtanje-povezane-liste.html"}}]);</script>
+</body>
+</html>

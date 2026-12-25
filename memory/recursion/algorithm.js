@@ -114,7 +114,7 @@
         <p>Rekurzija je u redu kad se zna da dubina ostaje mala: uravnoteženo stablo od milion čvorova ima oko 20 nivoa. Nije u redu kad dubinu bira onaj ko šalje podatke.</p>`,
       article: [
         ["Pitanje pre svake rekurzije", `<p>Ne „koliko ima poziva ukupno“, nego „koliko ih čeka u isto vreme“. Obilazak stabla pozove funkciju za svaki čvor, ali istovremeno čekaju samo oni na putu od korena.</p>`],
-        ["Povezane stranice", `<ul><li><a href="../../concepts/rekurzija.html"><b>Recursion</b></a>: kao tehnika, sa zadacima.</li><li><a href="../../algorithms/dfs/index.html#stek"><b>Depth-first search</b></a>: obilazak sa sopstvenim stekom.</li><li><a href="../thread_functions/index.html#builder"><b>thread::Builder</b></a>: gde se zadaje veličina stack-a.</li></ul>`],
+        ["Povezane stranice", `<ul><li><a href="../../concepts/rekurzija.html"><b>Recursion</b></a>: kao tehnika, sa zadacima.</li><li><a href="../../algorithms/dfs/index.html#stek"><b>Depth-first search</b></a>: obilazak sa sopstvenim stekom.</li><li><a href="../thread_functions/index.html#builder"><b>thread::Builder</b></a>: gde se zadaje veličina stack-a.</li><li><a href="../panic_unwind/index.html"><b>Panic and unwinding</b></a>: panika razmota okvire, a prepunjen stack prekine ceo program.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/thread/index.html#stack-size" target="_blank" rel="noopener">std::thread, Stack size</a> i <a href="https://doc.rust-lang.org/std/thread/struct.Builder.html#method.stack_size" target="_blank" rel="noopener">Builder::stack_size</a>.</p>`],
       ],
     },

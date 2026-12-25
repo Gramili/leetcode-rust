@@ -318,7 +318,7 @@
           <li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: šta greška usput treba da pokupi, da bi se na vrhu znalo gde je nastala.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: kako vrh obradi svaku varijantu greške.</li>
           <li><a href="../../patterns/chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a>: i tamo nešto putuje dok ne nađe onoga ko ume da odluči.</li>
-          <li><a href="../../architecture/hexagonal/index.html"><b>Hexagonal architecture</b></a>: adapter pretvara tuđu grešku u našu.</li></ul>`],
+          <li><a href="../../architecture/hexagonal/index.html"><b>Hexagonal architecture</b></a>: adapter pretvara tuđu grešku u našu.</li><li><a href="../panic_or_result/index.html"><b>Panic or Result</b></a>: koji kvar uopšte treba vratiti pozivaocu.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html" target="_blank" rel="noopener">Recoverable Errors with Result</a>, <a href="https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html" target="_blank" rel="noopener">To panic! or Not to panic!</a> i <a href="https://doc.rust-lang.org/std/error/trait.Error.html" target="_blank" rel="noopener">std::error::Error</a>.</p>`],
       ],

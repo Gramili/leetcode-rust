@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0323_number_of_connected_components"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
