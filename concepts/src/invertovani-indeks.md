@@ -2,7 +2,7 @@
 title: Inverted index
 serbian: Invertovani indeks
 summary: Za svaku vrednost unapred zapisan spisak mesta na kojima stoji, pa upit ne čita ceo ulaz.
-related: hashmap, hes-tabela, or-default, eksponencijalna-pretraga, dva-pokazivaca, kante-po-vrednosti, spajanje-sortiranih-nizova, trie, baze-podataka
+related: hashmap, podniz, hes-tabela, or-default, eksponencijalna-pretraga, dva-pokazivaca, kante-po-vrednosti, spajanje-sortiranih-nizova, trie, baze-podataka
 ---
 ## Ideja
 

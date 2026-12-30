@@ -162,6 +162,8 @@ assert_eq!(nested(vec![(5, 4), (6, 4), (6, 7), (2, 3)]), 3);
 assert_eq!(nested(vec![(1, 1), (1, 2), (1, 3)]), 1);
 ```
 
+Dokaz da je to isto pitanje, i primer u kom rastuće visine daju pogrešan odgovor: [Russian Doll Envelopes](problem:0354#repovi).
+
 Za tri i više uslova ovaj trik ne radi. Ostaje O(n²) tabela.
 
 ## Gde se sreće

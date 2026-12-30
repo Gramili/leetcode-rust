@@ -1,0 +1,30 @@
+{
+  "rare": [
+    {"n": 10, "number_set": 647.7, "sorted_ranges": 552.9, "range_map": 746.1, "bit_table": 706.2, "union_find": 11379.6},
+    {"n": 100, "number_set": 9775.2, "sorted_ranges": 8061.0, "range_map": 14203.8, "bit_table": 5393.5, "union_find": 18406.3},
+    {"n": 1000, "number_set": 156216.8, "sorted_ranges": 159464.2, "range_map": 251042.6, "bit_table": 87397.4, "union_find": 143487.1},
+    {"n": 5000, "number_set": 1990326.2, "sorted_ranges": 1800629.2, "range_map": 2186465.8, "bit_table": 1314959.5, "union_find": 1807787.5},
+    {"n": 30000, "number_set": 14125473.0, "sorted_ranges": 8776942.0, "range_map": 11335311.0, "bit_table": 6109485.0, "union_find": 7690264.0}
+  ],
+  "each": [
+    {"n": 10, "number_set": 2428.2, "sorted_ranges": 1865.5, "range_map": 2245.1, "bit_table": 4302.3, "union_find": 99021.0},
+    {"n": 100, "number_set": 177874.7, "sorted_ranges": 201126.0, "range_map": 257691.2, "bit_table": 272329.2, "union_find": 1222197.3},
+    {"n": 300, "number_set": 1502794.2, "sorted_ranges": 1978436.7, "range_map": 2434547.3, "bit_table": 1560096.2, "union_find": 5646017.7},
+    {"n": 1000, "number_set": 15491431.0, "sorted_ranges": 20359828.0, "range_map": 25597248.0, "bit_table": 14509581.0, "union_find": 36885349.0},
+    {"n": 3000, "number_set": 185880419.0, "sorted_ranges": 146657527.0, "range_map": 172101132.0, "bit_table": 163260987.0, "union_find": 226351383.0}
+  ],
+  "apart": [
+    {"n": 10, "number_set": 551.1, "sorted_ranges": 567.4, "range_map": 583.7, "bit_table": 557.3, "union_find": 11101.9},
+    {"n": 100, "number_set": 8131.9, "sorted_ranges": 8352.8, "range_map": 9557.7, "bit_table": 3611.1, "union_find": 16243.6},
+    {"n": 1000, "number_set": 131705.5, "sorted_ranges": 238360.1, "range_map": 250218.5, "bit_table": 86465.1, "union_find": 129482.9},
+    {"n": 5000, "number_set": 2570679.0, "sorted_ranges": 5473192.2, "range_map": 2659460.2, "bit_table": 2235282.5, "union_find": 2346132.8},
+    {"n": 30000, "number_set": 33252943.0, "sorted_ranges": 24241206.0, "range_map": 24795929.0, "bit_table": 30593028.0, "union_find": 30950459.0}
+  ],
+  "runs": [
+    {"n": 10, "number_set": 2578.6, "sorted_ranges": 1781.8, "range_map": 2304.4, "bit_table": 4140.4, "union_find": 99051.0},
+    {"n": 100, "number_set": 78178.2, "sorted_ranges": 24060.5, "range_map": 33179.3, "bit_table": 64137.7, "union_find": 1000883.9},
+    {"n": 1000, "number_set": 2604490.8, "sorted_ranges": 250375.7, "range_map": 336192.4, "bit_table": 560619.8, "union_find": 9723537.7},
+    {"n": 3000, "number_set": 20759824.3, "sorted_ranges": 743034.0, "range_map": 1019213.7, "bit_table": 1689086.5, "union_find": 26786563.2},
+    {"n": 9000, "number_set": 177082561.0, "sorted_ranges": 3175666.5, "range_map": 4036278.5, "bit_table": 7005504.5, "union_find": 53550545.0}
+  ]
+}

@@ -98,7 +98,7 @@ for n in 0..2_000 {
 }
 ```
 
-Ispitivanje nule nije ukras: bez njega bi se od nule oduzimalo, a ona nije stepen dvojke. Tako radi izabrano rešenje u zadatku [Power of Two](problem:0231#bit).
+Ispitivanje nule nije ukras: bez njega bi se od nule oduzimalo, a ona nije stepen dvojke. Tako radi izabrano rešenje u zadatku [Power of Two](problem:0231#bit). U zadatku [Power of Four](problem:0342#parno_mesto) se u istom preseku proveri i da li ta jedina jedinica stoji na parnom mestu.
 
 ## Zajednički početak raspona
 

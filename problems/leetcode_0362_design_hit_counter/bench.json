@@ -1,0 +1,23 @@
+{
+  "reads": [
+    {"n": 10, "all_hits": 8.5, "second_counts": 8.7, "ring_buffer": 52.7, "ring_total": 58.5},
+    {"n": 100, "all_hits": 8.4, "second_counts": 8.3, "ring_buffer": 52.9, "ring_total": 9.2},
+    {"n": 1000, "all_hits": 7.2, "second_counts": 5.6, "ring_buffer": 52.4, "ring_total": 3.6},
+    {"n": 10000, "all_hits": 4.2, "second_counts": 3.6, "ring_buffer": 51.0, "ring_total": 2.5},
+    {"n": 100000, "all_hits": 3.9, "second_counts": 3.4, "ring_buffer": 51.2, "ring_total": 2.4}
+  ],
+  "writes": [
+    {"n": 10, "all_hits": 5.2, "second_counts": 7.3, "ring_buffer": 4.9, "ring_total": 112.7},
+    {"n": 100, "all_hits": 5.7, "second_counts": 8.0, "ring_buffer": 5.6, "ring_total": 16.1},
+    {"n": 1000, "all_hits": 5.2, "second_counts": 8.2, "ring_buffer": 7.1, "ring_total": 5.5},
+    {"n": 10000, "all_hits": 4.8, "second_counts": 4.3, "ring_buffer": 4.3, "ring_total": 3.4},
+    {"n": 100000, "all_hits": 3.8, "second_counts": 4.2, "ring_buffer": 4.0, "ring_total": 3.4}
+  ],
+  "short": [
+    {"n": 10, "all_hits": 8.7, "second_counts": 9.0, "ring_buffer": 52.9, "ring_total": 58.7},
+    {"n": 100, "all_hits": 6.1, "second_counts": 6.7, "ring_buffer": 52.6, "ring_total": 9.5},
+    {"n": 1000, "all_hits": 4.7, "second_counts": 5.8, "ring_buffer": 53.0, "ring_total": 3.8},
+    {"n": 10000, "all_hits": 4.7, "second_counts": 3.9, "ring_buffer": 52.6, "ring_total": 2.7},
+    {"n": 100000, "all_hits": 4.7, "second_counts": 3.7, "ring_buffer": 49.1, "ring_total": 2.6}
+  ]
+}

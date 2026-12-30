@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitmask DP</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Bitmask DP</h1><p><b>Dinamičko programiranje nad podskupovima.</b> Umesto svih redosleda pamti se samo koji su elementi već upotrebljeni, i po potrebi koji je bio poslednji. Skup je broj, pa je tabela običan niz.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Neki zadaci traže da se stvari poređaju ili rasporede: kojim redom obići mesta, koji posao kome dati, na koliko načina nešto može da se poveže. Redosleda ima n!, i već za 15 stvari to je preko bilion.</p>
+<p>Često, međutim, nije važno <b>kojim</b> su redom prve stvari potrošene, nego samo <b>koje</b> su to bile. Tada svi redosledi iste grupe mogu da se spoje u jedno stanje. Skupova ima 2ⁿ, a za 15 stvari je to 32.768.</p>
+<p>Skup se zapisuje kao <a href="bitmaska.html">bitmaska</a>, pa je tabela običan niz: maska je indeks.</p></div></section>
+<section><h3>Pitanje kojim se stanje nalazi</h3><div><p>Zamislimo da je deo posla urađen, i da neko drugi treba da ga nastavi. Šta mora da zna?</p>
+<ul><li>Ako je dovoljno „ovo je već potrošeno“, stanje je samo skup.</li><li>Ako nastavak zavisi i od mesta na kom se stalo, stanje je par: skup i poslednji element.</li></ul>
+<p>Sve ostalo sme da se zaboravi. Ako nešto što je zaboravljeno ipak utiče na nastavak, stanje je premalo i odgovor nije tačan.</p></div></section>
+<section><h3>Oblik 1: samo skup</h3><div><p>Tri radnika i tri posla. Zna se koliko svaki posao košta kod svakog radnika, a traži se najjeftinija podela, po jedan posao svakom. Radnici se uzimaju redom, pa se iz veličine skupa vidi ko je sledeći:</p>
+<pre><span class="t-com">/// cost[radnik][posao]; svaki radnik dobija tačno jedan posao.</span>
+<span class="t-kw">fn</span> cheapest(cost: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;]) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> n = cost.len();
+    <span class="t-com">// best[done]: najmanja cena da prvi radnici urade baš poslove iz done</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-ty">u32</span>::<span class="t-ty">MAX</span>; <span class="t-num">1</span> &lt;&lt; n];
+    best[<span class="t-num">0</span>] = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> done <span class="t-kw">in</span> <span class="t-num">0</span>..(1_usize &lt;&lt; n) - <span class="t-num">1</span> {
+        <span class="t-kw">let</span> worker = done.count_ones() <span class="t-kw">as</span> <span class="t-ty">usize</span>;
+        <span class="t-kw">for</span> job <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+            <span class="t-kw">if</span> done &gt;&gt; job &amp; <span class="t-num">1</span> == <span class="t-num">0</span> {
+                <span class="t-kw">let</span> next = done | <span class="t-num">1</span> &lt;&lt; job;
+                best[next] = best[next].min(best[done] + cost[worker][job]);
+            }
+        }
+    }
+    best[(<span class="t-num">1</span> &lt;&lt; n) - <span class="t-num">1</span>]
+}
+
+<span class="t-kw">let</span> cost = vec![vec![<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">7</span>], vec![<span class="t-num">6</span>, <span class="t-num">4</span>, <span class="t-num">3</span>], vec![<span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">1</span>]];
+<span class="t-com">// 2 za prvog, 6 za drugog, 1 za trećeg</span>
+assert_eq!(cheapest(&amp;cost), <span class="t-num">9</span>);</pre>
+<p>Za ovaj zadatak postoji i brži postupak (mađarski algoritam, O(n³)). Oblik sa skupom je kraći, i lako prima dodatna pravila.</p></div></section>
+<section><h3>Oblik 2: skup i poslednji element</h3><div><p>Kad cena sledećeg koraka zavisi od mesta na kom se stoji, u stanje ulazi i ono. Najkraći put koji jednom obiđe sva mesta:</p>
+<pre><span class="t-com">/// Najkraći put kroz sva mesta, sa bilo kojim početkom i krajem.</span>
+<span class="t-kw">fn</span> shortest_tour(dist: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;]) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> n = dist.len();
+    <span class="t-kw">let</span> far = <span class="t-ty">u32</span>::<span class="t-ty">MAX</span>;
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![vec![far; n]; <span class="t-num">1</span> &lt;&lt; n];
+    <span class="t-kw">for</span> start <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        best[<span class="t-num">1</span> &lt;&lt; start][start] = <span class="t-num">0</span>;
+    }
+    <span class="t-kw">for</span> seen <span class="t-kw">in</span> <span class="t-num">1</span>..1_usize &lt;&lt; n {
+        <span class="t-kw">for</span> last <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+            <span class="t-kw">if</span> best[seen][last] == far {
+                <span class="t-kw">continue</span>; <span class="t-com">// last nije u skupu</span>
+            }
+            <span class="t-kw">for</span> next <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+                <span class="t-kw">if</span> seen &gt;&gt; next &amp; <span class="t-num">1</span> == <span class="t-num">0</span> {
+                    <span class="t-kw">let</span> total = best[seen][last] + dist[last][next];
+                    <span class="t-kw">let</span> slot = &amp;<span class="t-kw">mut</span> best[seen | <span class="t-num">1</span> &lt;&lt; next][next];
+                    *slot = total.min(*slot);
+                }
+            }
+        }
+    }
+    *best[(<span class="t-num">1</span> &lt;&lt; n) - <span class="t-num">1</span>].iter().min().unwrap()
+}
+
+<span class="t-kw">let</span> points = [0_u32, <span class="t-num">10</span>, <span class="t-num">3</span>, <span class="t-num">7</span>]; <span class="t-com">// mesta na jednoj ulici</span>
+<span class="t-kw">let</span> dist: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;&gt; = points
+    .iter()
+    .map(|a| points.iter().map(|b| a.abs_diff(*b)).collect())
+    .collect();
+assert_eq!(shortest_tour(&amp;dist), <span class="t-num">10</span>);</pre>
+<p>Isti oblik broji puteve kad se umesto najmanjeg uzme zbir. Tako radi <a href="../problems/leetcode_0351_android_unlock_patterns/index.html#stanja">Android Unlock Patterns</a>. Uzorci 1 → 2 → 5 i 2 → 1 → 5 imaju iste tačke i isti kraj, pa se od tog mesta broje zajedno. Od 389.497 uzoraka ostaju najviše 2.304 stanja.</p></div></section>
+<section><h3>Kojim redom se popunjava</h3><div><p>Korak uvek <b>dodaje</b> element, a dodavanje bita povećava broj. Zato je dovoljna obična petlja od najmanje maske ka najvećoj: kad se neka pročita, sve iz kojih se u nju stiže su već obrađene.</p>
+<div class="strip"><div class="step"><span>maska</span><div class="cells"><span class="c compare"><b>001</b></span><span class="c compare"><b>010</b></span><span class="c "><b>011</b></span><span class="c compare"><b>100</b></span><span class="c "><b>101</b></span><span class="c "><b>110</b></span><span class="c found"><b>111</b></span></div></div><div class="step"><span>veličina</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span></div></div></div>
+<p>Drugi ispravan redosled je po veličini skupa. Potreban je kad se staje na određenoj veličini, ili kad se rezultat sabira po veličinama. Sve maske iste veličine daje <a href="gosperov-postupak.html">Gosperov postupak</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Za svaki redosled se posmatra stanje posle svakog koraka. Ako dva redosleda dođu u isto stanje, imaju iste moguće nastavke, po istoj ceni. Zato:</p>
+<ul><li>kod <b>najmanje cene</b> je dovoljno zadržati jeftiniji, jer ga skuplji ni jednim nastavkom ne može da prestigne;</li><li>kod <b>brojanja</b> se njihovi brojevi saberu, jer svaki nastavak važi za svaki od njih.</li></ul></div></section>
+<section><h3>Složenost</h3><div><div class="scroll"><table><thead><tr><th>stanje</th><th>stanja</th><th>vreme</th></tr></thead><tbody><tr><td>skup</td><td>2ⁿ</td><td>O(n · 2ⁿ)</td></tr><tr><td>skup i poslednji</td><td>n · 2ⁿ</td><td>O(n² · 2ⁿ)</td></tr></tbody></table></div>
+<p>Memorija je ono što prva stane. Za n = 20 i drugi oblik je to 21 milion polja, oko 84 MB sa po četiri bajta. Za n = 25 bi bilo preko 3 GB.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Elemenata je preko dvadesetak.</b> Tabela ne staje u memoriju. Tada se traži približno rešenje, ili posebno svojstvo zadatka.</li><li><b>Stanja se skoro ne ponavljaju.</b> U zadatku <a href="../problems/leetcode_0052_n_queens_2/index.html#pamcenje">N-Queens II</a> u stanje ulaze i dijagonale, pa se retko dva rasporeda poklope. Pamćenje tu samo troši vreme.</li><li><b>Redosleda je malo.</b> Za tri ili četiri elementa je <a href="vracanje-unazad.html">vraćanje unazad</a> brže, jer nema tabelu koju prvo mora da napravi.</li><li><b>Red uopšte nije važan, a ni pravila između elemenata.</b> Za najveću vrednost uz ograničenu težinu služi <a href="problem-ranca.html">ranac</a>, čija tabela ide po težini, a ne po skupovima.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prazan skup.</b> Kod prvog oblika je on početak i ima vrednost 0. Kod drugog nema poslednji element, pa se kreće od skupova sa jednim.</li><li><b>Nedostižno stanje.</b> Kod najmanje cene mora da se razlikuje od nule. Sabiranje sa najvećom vrednošću tipa se preliva, pa ga treba preskočiti pre sabiranja.</li><li><b>Tip maske.</b> <code>1 &lt;&lt; n</code> je <code>i32</code> ako ništa drugo ne određuje tip, a indeks mora da bude <code>usize</code>. Zato u petljama piše <code>1_usize &lt;&lt; n</code>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0351_android_unlock_patterns/index.html">351. Android Unlock Patterns</a>: Koliko uzoraka na mreži 3 × 3 spaja od m do n tačaka, a ne preskače nijednu slobodnu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="gosperov-postupak.html">Gosper's hack</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="podskupovi.html">Subsets</a><a class="tag" href="simetrija.html">Symmetry</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":16,"of":188,"prev":{"name":"Bitmask","href":"bitmaska.html"},"next":{"name":"Bit packing","href":"pakovanje-u-bite.html"}}]);</script>
+</body>
+</html>

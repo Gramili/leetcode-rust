@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0356_line_reflection"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

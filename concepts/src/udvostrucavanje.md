@@ -190,4 +190,6 @@ U zadatku [Patching Array](problem:0330#domet) se traži da svaki broj od 1 do n
 
 Skokovi koji se udvostručuju nalaze i kraj grupe u zadatku [Find First and Last Position](problem:0034#skokovi), i kraj opsega uzastopnih brojeva u zadatku [Summary Ranges](problem:0228#skokovi). Cena tada zavisi od dužine grupe, a ne od dužine celog niza.
 
+U zadatku [Decode String](problem:0394#izlaz) se udvostručuje tekst koji treba ponoviti: dodaje se sve što već postoji, pa je za 300 primeraka dovoljno devet dodavanja. Poslednje dodavanje uzme samo ostatak.
+
 U zadatku [Maximal Square](problem:0221#bitovi) se udvostručuje strana kvadrata: četiri puna kvadrata strane s pokrivaju jedan strane 2s. Posle prvog neuspeha korak se polovi.

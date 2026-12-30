@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0365_water_and_jug_problem"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

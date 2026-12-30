@@ -27,7 +27,7 @@ LeetCode funkcije dobijaju `String`, jer im se tekst predaje u vlasništvo. Sops
 
 ## Iznutra je niz bajtova
 
-`String` je `Vec<u8>` sa obećanjem da je sadržaj ispravan UTF-8. Iz toga slede gotovo sve njegove osobine:
+`String` je `Vec<u8>` sa obećanjem da je sadržaj ispravan [UTF-8](pojam:utf-8). Iz toga slede gotovo sve njegove osobine:
 
 - `len()` vraća broj **bajtova**, a ne znakova;
 - `push` na kraj je brz, a `insert(0, ...)` pomera ceo sadržaj;

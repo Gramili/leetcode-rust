@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0400_nth_digit"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

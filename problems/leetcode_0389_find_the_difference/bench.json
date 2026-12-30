@@ -1,0 +1,18 @@
+{
+  "old": [
+    {"n": 1, "sorting": 13.7, "letter_counts": 17.6, "sums": 13.5, "xor": 12.2, "byte_sums": 12.8, "xor_loop": 12.0},
+    {"n": 10, "sorting": 182.8, "letter_counts": 34.1, "sums": 17.1, "xor": 15.7, "byte_sums": 15.8, "xor_loop": 14.7},
+    {"n": 30, "sorting": 405.1, "letter_counts": 64.0, "sums": 23.5, "xor": 20.9, "byte_sums": 21.0, "xor_loop": 17.3},
+    {"n": 100, "sorting": 1947.9, "letter_counts": 186.6, "sums": 44.1, "xor": 24.5, "byte_sums": 22.5, "xor_loop": 21.1},
+    {"n": 300, "sorting": 6713.5, "letter_counts": 533.4, "sums": 113.3, "xor": 39.9, "byte_sums": 38.7, "xor_loop": 37.6},
+    {"n": 1000, "sorting": 18315.7, "letter_counts": 1755.9, "sums": 284.3, "xor": 85.4, "byte_sums": 82.8, "xor_loop": 78.6}
+  ],
+  "new": [
+    {"n": 1, "sorting": 18.5, "letter_counts": 16.3, "sums": 13.7, "xor": 12.3, "byte_sums": 12.9, "xor_loop": 12.1},
+    {"n": 10, "sorting": 180.7, "letter_counts": 21.6, "sums": 17.2, "xor": 15.7, "byte_sums": 15.8, "xor_loop": 14.8},
+    {"n": 30, "sorting": 403.7, "letter_counts": 37.5, "sums": 23.5, "xor": 20.7, "byte_sums": 21.0, "xor_loop": 17.3},
+    {"n": 100, "sorting": 1950.4, "letter_counts": 103.1, "sums": 43.7, "xor": 24.7, "byte_sums": 22.8, "xor_loop": 21.3},
+    {"n": 300, "sorting": 6712.4, "letter_counts": 279.2, "sums": 113.6, "xor": 40.5, "byte_sums": 38.9, "xor_loop": 38.0},
+    {"n": 1000, "sorting": 18321.3, "letter_counts": 884.2, "sums": 284.5, "xor": 85.8, "byte_sums": 83.4, "xor_loop": 79.2}
+  ]
+}

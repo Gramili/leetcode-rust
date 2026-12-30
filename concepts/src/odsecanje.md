@@ -2,7 +2,7 @@
 title: Pruning
 serbian: Odsecanje
 summary: Pre ulaska u granu pretrage proveri da li ona uopšte može da uspe. Što je pitanje bolje, to je manje uzaludnog rada, ali i pitanje košta.
-related: vracanje-unazad, rekurzija, kombinacije, problem-ranca, sortiranje, gruba-sila, n-dama, simetrija, pretraga-u-dubinu, eliminacija-kandidata
+related: vracanje-unazad, rekurzija, kombinacije, problem-ranca, sortiranje, gruba-sila, n-dama, simetrija, pretraga-u-dubinu, eliminacija-kandidata, minimaks
 ---
 ## Šta je
 

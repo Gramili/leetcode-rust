@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 5, "take_or_skip": 195.2, "best_ending_here": 163.9, "by_length": 260.6, "plain_table": 160.7, "half_table": 172.4},
+    {"n": 10, "take_or_skip": 427.7, "best_ending_here": 389.6, "by_length": 507.2, "plain_table": 385.0, "half_table": 355.1},
+    {"n": 30, "take_or_skip": 2413.1, "best_ending_here": 2309.8, "by_length": 1671.4, "plain_table": 2308.7, "half_table": 1592.1},
+    {"n": 100, "take_or_skip": 23190.1, "best_ending_here": 23231.8, "by_length": 12739.0, "plain_table": 23237.7, "half_table": 13551.4},
+    {"n": 1000, "take_or_skip": 2204903.0, "best_ending_here": 2215588.2, "by_length": 1121072.0, "plain_table": 2205531.5, "half_table": 1121264.0}
+  ],
+  "dense": [
+    {"n": 5, "take_or_skip": 270.1, "best_ending_here": 168.8, "by_length": 224.4, "plain_table": 170.5, "half_table": 164.8},
+    {"n": 10, "take_or_skip": 901.1, "best_ending_here": 356.3, "by_length": 375.3, "plain_table": 389.2, "half_table": 329.6},
+    {"n": 30, "take_or_skip": 12283.6, "best_ending_here": 1707.4, "by_length": 1635.7, "plain_table": 2297.5, "half_table": 1344.4},
+    {"n": 100, "take_or_skip": 324706.8, "best_ending_here": 15797.8, "by_length": 8665.2, "plain_table": 23979.3, "half_table": 10488.0},
+    {"n": 1000, "take_or_skip": 158268939.0, "best_ending_here": 1553036.5, "by_length": 652783.2, "plain_table": 2261943.0, "half_table": 875731.6}
+  ],
+  "smooth": [
+    {"n": 5, "take_or_skip": 203.8, "best_ending_here": 169.5, "by_length": 257.3, "plain_table": 165.9, "half_table": 175.1},
+    {"n": 10, "take_or_skip": 495.1, "best_ending_here": 408.6, "by_length": 588.9, "plain_table": 404.5, "half_table": 406.6},
+    {"n": 30, "take_or_skip": 3263.6, "best_ending_here": 2404.1, "by_length": 2166.5, "plain_table": 2466.3, "half_table": 1969.5},
+    {"n": 100, "take_or_skip": null, "best_ending_here": 21375.2, "by_length": 11807.9, "plain_table": 24902.3, "half_table": 16315.6},
+    {"n": 1000, "take_or_skip": null, "best_ending_here": 1552442.8, "by_length": 619592.6, "plain_table": 2339463.0, "half_table": 1291563.8}
+  ]
+}

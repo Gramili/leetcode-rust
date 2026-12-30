@@ -59,6 +59,8 @@ assert_eq!(prices.last_key_value(), Some((&20, &90)));
 
 Pitanje „šta je važilo u tom trenutku“ je najčešći razlog da se `BTreeMap` uzme u stvarnom programu.
 
+Isti poziv nalazi i levog suseda. Kad su ključevi počeci opsega, a vrednosti njihovi krajevi, `range(..=v).next_back()` je jedini opseg u kom v može da bude. Tako radi [uređena mapa u zadatku Data Stream as Disjoint Intervals](problem:0352#mapa).
+
 ## Kada ne pomaže
 
 - **Redosled nije bitan.** Tada je `HashMap` obično brži, a kaže i jasnije šta se hoće.

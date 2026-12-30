@@ -13,7 +13,7 @@ problems: 0332
 
 **Uzmi**
 - iz svake tačke polazi najviše jedna deonica i u svaku najviše jedna stiže: `separate_chains`. Vraća sve lance i zatvorene krugove, a `None` kad se negde grana.
-- kroz istu tačku se prolazi više puta, a sve deonice moraju u jedan put: `one_path`. Vraća `None` kad takav put ne postoji.
+- kroz istu tačku se prolazi više puta, a sve deonice moraju u jedan put: `one_path`. Vraća `None` kad takav put ne postoji. Kad se put završava tamo gde je i počeo, kreće od prve deonice sa ulaza: ako je polazna tačka poznata, zarotiraj rezultat (`rotate_left`) do deonice koja iz nje polazi. Kad put nije kružan, početak je jedini mogući, pa ga samo uporedi sa poznatim.
 
 **Drugačije ako**
 - traži se baš određen redosled među mogućim putevima (najmanji po abecedi): polaske iz svake tačke prvo uredi, zadatak 332.

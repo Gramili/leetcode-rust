@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0387_first_unique_character"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

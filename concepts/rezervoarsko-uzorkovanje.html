@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservoir sampling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Reservoir sampling</h1><p><b>Rezervoarsko uzorkovanje.</b> Pošten slučajan uzorak iz toka čija se dužina ne zna, u jednom prolazu i sa memorijom samo za uzorak.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Elementi stižu jedan po jedan: redovi dnevnika, poruke, čvorovi <a href="povezana-lista.html">povezane liste</a>. Treba izabrati jedan slučajan, ili k njih, tako da svi imaju istu šansu. Pri tome:</p>
+<ul><li>ne zna se koliko će ih biti,</li><li>svi ne staju u memoriju, ili se ne isplati da se čuvaju,</li><li>prošli element ne može da se vrati.</li></ul>
+<p>Da se dužina zna, izabrao bi se redni broj. Ovde izbor mora da bude pošten <b>u svakom trenutku</b>, jer tok može da stane bilo kad.</p></div></section>
+<section><h3>Jedno mesto</h3><div><p>Čuva se jedan element. Kad stigne i-ti, on zameni sačuvanog sa šansom <b>1/i</b>.</p>
+<pre><span class="t-com">/// `below(n)` daje slučajan broj od 0 do n - 1.</span>
+<span class="t-kw">fn</span> pick&lt;<span class="t-ty">T</span>&gt;(
+    stream: <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">T</span>&gt;,
+    <span class="t-kw">mut</span> below: <span class="t-kw">impl</span> <span class="t-ty">FnMut</span>(<span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span>,
+) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">T</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> kept = <span class="t-ty">None</span>;
+    <span class="t-kw">for</span> (i, item) <span class="t-kw">in</span> stream.enumerate() {
+        <span class="t-com">// Prvi ulazi uvek: below(1) je nula.</span>
+        <span class="t-kw">if</span> below(i + <span class="t-num">1</span>) == <span class="t-num">0</span> {
+            kept = <span class="t-ty">Some</span>(item);
+        }
+    }
+    kept
+}
+
+<span class="t-com">// Zadata bacanja: nula znači zamenu.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> throws = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">3</span>].into_iter();
+assert_eq!(pick(<span class="t-num">"abcd"</span>.chars(), |_| throws.next().unwrap()), <span class="t-ty">Some</span>(<span class="t-num">'c'</span>));
+assert_eq!(pick(<span class="t-num">""</span>.chars(), |_| <span class="t-num">0</span>), <span class="t-ty">None</span>);</pre>
+<div class="strip"><div class="step"><span>stigao a, šansa 1</span><div class="cells"><span class="c compare"><b>a</b></span><span class="c "><b>?</b></span><span class="c "><b>?</b></span><span class="c "><b>?</b></span></div></div><div class="step"><span>stigao b, bačeno 1</span><div class="cells"><span class="c found"><b>a</b></span><span class="c active"><b>b</b></span><span class="c "><b>?</b></span><span class="c "><b>?</b></span></div></div><div class="step"><span>stigao c, bačeno 0</span><div class="cells"><span class="c dim"><b>a</b></span><span class="c dim"><b>b</b></span><span class="c compare"><b>c</b></span><span class="c "><b>?</b></span></div></div><div class="step"><span>stigao d, bačeno 3</span><div class="cells"><span class="c dim"><b>a</b></span><span class="c dim"><b>b</b></span><span class="c found"><b>c</b></span><span class="c active"><b>d</b></span></div></div></div></div></section>
+<section><h3>Zašto je pošteno</h3><div><p>Neka su posle i − 1 elemenata svi na šansi 1/(i − 1). Novi ulazi sa 1/i. Stari ostaje ako novi ne uđe, a to je (i − 1)/i. Njegova nova šansa je 1/(i − 1) · (i − 1)/i = 1/i. Imenilac se skratio, i opet su svi jednaki. Na početku je jedan element sa šansom 1, pa tvrdnja važi za svaku dužinu.</p>
+<p>Provera bez slučajnosti: prođu se sva moguća bacanja. Za n elemenata ima ih n!, i svaki element ostane u tačno (n − 1)! njih.</p>
+<pre><span class="t-kw">let</span> n = <span class="t-num">5</span>;
+<span class="t-kw">let</span> all: <span class="t-ty">usize</span> = (<span class="t-num">1</span>..=n).product();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> times = vec![<span class="t-num">0</span>; n];
+<span class="t-kw">for</span> code <span class="t-kw">in</span> <span class="t-num">0</span>..all {
+    <span class="t-com">// Iz jednog broja se čita po jedno bacanje za svaki element.</span>
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> rest, <span class="t-kw">mut</span> kept) = (code, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> seen <span class="t-kw">in</span> <span class="t-num">1</span>..=n {
+        <span class="t-kw">if</span> rest % seen == <span class="t-num">0</span> {
+            kept = seen - <span class="t-num">1</span>;
+        }
+        rest /= seen;
+    }
+    times[kept] += <span class="t-num">1</span>;
+}
+assert_eq!(times, [<span class="t-num">24</span>; <span class="t-num">5</span>]); <span class="t-com">// 120 / 5</span></pre>
+<p>Isti dokaz sa stupcima, korak po korak, je u zadatku <a href="../problems/leetcode_0382_linked_list_random_node/index.html#ista_sansa">382. Linked List Random Node</a>.</p></div></section>
+<section><h3>Više mesta</h3><div><p>Za uzorak od k elemenata prvih k ulazi odmah. Svaki sledeći, i-ti, ulazi sa šansom k/i i zameni slučajnog od sačuvanih. Dovoljno je jedno bacanje od 0 do i − 1: ako je manje od k, to je ujedno i mesto koje se menja. Ovo je Algoritam R.</p>
+<p>Za veoma dug tok postoji Algoritam L, koji jednim bacanjem računa koliko elemenata redom može da se preskoči. Broj bacanja tada raste sa logaritmom dužine. Oba, sa merenjem i sa pogrešnim varijantama, su na stranici <a href="../algorithms/reservoir_sampling/index.html">Reservoir sampling</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Stalna šansa.</b> Novčić za svaki element daje poslednjem polovinu svih izbora, a prvom skoro ništa.</li><li><b>Broj viđenih za jedan manji.</b> Tada drugi element uvek zameni prvog, i prvi nikad ne može da bude izabran.</li><li><b>Redosled u uzorku.</b> Kod k mesta redosled nije slučajan: prvi element toka može da bude samo na prvom mestu. Ako je redosled važan, uzorak se na kraju <a href="fiser-jejtsovo-mesanje.html">izmeša</a>.</li></ul></div></section>
+<section><h3>Kada nije pravi izbor</h3><div><p>Kad su podaci već u nizu, slučajan indeks je jedno čitanje, a rezervoar ceo prolaz sa bacanjem za svaki element. Kad se iz iste liste izvlači mnogo puta, isplati se da se jednom <a href="../problems/leetcode_0382_linked_list_random_node/index.html#niz">prepiše u niz</a>. Rezervoar je za slučaj kad to ne može.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0382_linked_list_random_node/index.html">382. Linked List Random Node</a>: Vrednost slučajnog čvora povezane liste, svaki sa istom šansom, i kad se dužina ne zna.</li><li><a href="../problems/leetcode_0398_random_pick_index/index.html">398. Random Pick Index</a>: Slučajno mesto zadatog broja u nizu sa ponavljanjima, svako pojavljivanje sa istom šansom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pomocni-niz.html">Auxiliary array</a><a class="tag" href="bojer-murovo-glasanje.html">Boyer-Moore voting</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="fiser-jejtsovo-mesanje.html">Fisher-Yates shuffle</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="slucajni-brojevi.html">Random numbers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":138,"of":188,"prev":{"name":"Rerooting","href":"premestanje-korena.html"},"next":{"name":"Reversing a linked list","href":"obrtanje-povezane-liste.html"}}]);</script>
+</body>
+</html>

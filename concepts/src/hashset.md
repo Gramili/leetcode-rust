@@ -1,7 +1,7 @@
 ---
 title: HashSet
 summary: Skup bez ponavljanja, koji u proseku u O(1) odgovara na pitanje „da li je ovo već viđeno?“.
-related: hashmap, hes-tabela, klizni-prozor, direktno-adresiranje, preskakanje-duplikata, bitmaska
+related: hashmap, presek-skupova, hes-tabela, klizni-prozor, direktno-adresiranje, preskakanje-duplikata, bitmaska
 ---
 ## Šta je
 
@@ -69,6 +69,8 @@ assert_eq!(a.union(&b).count(), 4);
 assert_eq!(a.difference(&b).count(), 1); // samo broj 1
 assert!(HashSet::from([2]).is_subset(&a));
 ```
+
+Kada je presek bolje računati drugačije, i šta kad su ponavljanja važna: [Set intersection](pojam:presek-skupova).
 
 ## Uklanjanje
 

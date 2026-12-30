@@ -2,7 +2,7 @@
 title: Queue
 serbian: Red
 summary: Zbirka u kojoj prvi ušao prvi izlazi. Dodaje se na kraj, skida sa čela, pa je to suprotnost steku.
-related: stek, vecdeque, stek-preko-reda, obilazak-po-nivoima, pretraga-u-sirinu, izmena-u-mestu, kruzni-raspored
+related: stek, vecdeque, stek-preko-reda, obilazak-po-nivoima, pretraga-u-sirinu, izmena-u-mestu, kruzni-raspored, kruzni-bafer
 ---
 ## Šta je red
 

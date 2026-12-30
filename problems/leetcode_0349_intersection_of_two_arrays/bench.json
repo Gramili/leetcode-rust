@@ -1,0 +1,22 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 108.9, "two_pointers": 342.5, "hash_set": 427.8, "bitset": 70.9, "marks": 54.9},
+    {"n": 100, "brute_force": 1606.5, "two_pointers": 3637.5, "hash_set": 4163.8, "bitset": 524.0, "marks": 241.3},
+    {"n": 1000, "brute_force": 91342.6, "two_pointers": 42470.1, "hash_set": 46069.4, "bitset": 3958.7, "marks": 2012.4}
+  ],
+  "disjoint": [
+    {"n": 10, "brute_force": 102.8, "two_pointers": 337.9, "hash_set": 423.5, "bitset": 65.6, "marks": 56.5},
+    {"n": 100, "brute_force": 1395.1, "two_pointers": 3512.0, "hash_set": 3966.3, "bitset": 335.6, "marks": 237.4},
+    {"n": 1000, "brute_force": 105380.1, "two_pointers": 37715.9, "hash_set": 38368.9, "bitset": 2851.7, "marks": 1925.6}
+  ],
+  "short": [
+    {"n": 10, "brute_force": 110.1, "two_pointers": 348.5, "hash_set": 431.6, "bitset": 72.0, "marks": 56.2},
+    {"n": 100, "brute_force": 205.2, "two_pointers": 1571.8, "hash_set": 1930.7, "bitset": 234.3, "marks": 161.6},
+    {"n": 1000, "brute_force": 961.6, "two_pointers": 18616.0, "hash_set": 16498.1, "bitset": 1631.4, "marks": 1187.4}
+  ],
+  "sorted": [
+    {"n": 10, "brute_force": 109.6, "two_pointers": 180.2, "hash_set": 427.9, "bitset": 72.8, "marks": 56.3},
+    {"n": 100, "brute_force": 1615.2, "two_pointers": 1762.7, "hash_set": 4222.8, "bitset": 557.0, "marks": 304.7},
+    {"n": 1000, "brute_force": 97795.7, "two_pointers": 16771.6, "hash_set": 46587.9, "bitset": 4983.2, "marks": 2967.6}
+  ]
+}

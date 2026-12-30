@@ -1,0 +1,20 @@
+{
+  "any": [
+    {"n": 10, "try_both": 16.5, "memoized": 222.1, "greedy": 9.2, "signed_digits": 9.2, "one_by_one": 8.6, "two_values": 8.3},
+    {"n": 100, "try_both": 59.5, "memoized": 510.0, "greedy": 18.2, "signed_digits": 5.8, "one_by_one": 17.3, "two_values": 17.0},
+    {"n": 1000, "try_both": 215.2, "memoized": 946.9, "greedy": 23.7, "signed_digits": 5.3, "one_by_one": 30.6, "two_values": 27.0},
+    {"n": 10000, "try_both": 1046.3, "memoized": 1236.0, "greedy": 33.7, "signed_digits": 9.0, "one_by_one": 46.3, "two_values": 39.6},
+    {"n": 100000, "try_both": 3372.1, "memoized": 1875.2, "greedy": 40.1, "signed_digits": 5.8, "one_by_one": 59.8, "two_values": 52.1},
+    {"n": 10000000, "try_both": 51121.8, "memoized": 2400.5, "greedy": 54.1, "signed_digits": 6.9, "one_by_one": 81.3, "two_values": 73.5},
+    {"n": 2147483647, "try_both": 1075398.0, "memoized": 3798.5, "greedy": 65.0, "signed_digits": 5.3, "one_by_one": 103.7, "two_values": 97.4}
+  ],
+  "zeros": [
+    {"n": 10, "try_both": 12.6, "memoized": 147.6, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 9.7, "two_values": 9.6},
+    {"n": 100, "try_both": 15.3, "memoized": 252.4, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 11.3, "two_values": 12.5},
+    {"n": 1000, "try_both": 17.7, "memoized": 409.2, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 13.0, "two_values": 15.6},
+    {"n": 10000, "try_both": 20.8, "memoized": 523.0, "greedy": 9.7, "signed_digits": 8.8, "one_by_one": 15.1, "two_values": 19.6},
+    {"n": 100000, "try_both": 23.1, "memoized": 814.5, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 16.6, "two_values": 22.6},
+    {"n": 10000000, "try_both": 28.7, "memoized": 932.5, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 20.3, "two_values": 30.2},
+    {"n": 2147483647, "try_both": 34.3, "memoized": 1634.4, "greedy": 9.7, "signed_digits": 8.9, "one_by_one": 24.0, "two_values": 39.2}
+  ]
+}

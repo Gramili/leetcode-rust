@@ -107,7 +107,7 @@ To se dešava kad god je x za jedan manji od potpunog kvadrata.
 
 ## Stalan broj koraka
 
-Kad je početak dobar, unapred se zna koliko je koraka dovoljno. Tada uslov nije potreban, a na kraju se jednom proveri da li je rezultat za jedan prevelik. Tako radi izabrano rešenje zadatka [Sqrt(x)](problem:0069#njutn). Procesor nema šta da pogađa, pa je to i brže; isti razlog stoji iza [pretrage bez grananja](pojam:pretraga-bez-grananja).
+Kad je početak dobar, unapred se zna koliko je koraka dovoljno. Tada uslov nije potreban, a na kraju se jednom proveri da li je rezultat za jedan prevelik. Tako radi izabrano rešenje zadatka [Sqrt(x)](problem:0069#njutn). Procesor nema šta da pogađa, pa je to i brže; isti razlog stoji iza [pretrage bez grananja](pojam:pretraga-bez-grananja). U zadatku [Valid Perfect Square](problem:0367#njutn) ni ta provera nije potrebna: pita se samo da li je kvadrat rezultata tačno zadati broj.
 
 ## Druge funkcije
 

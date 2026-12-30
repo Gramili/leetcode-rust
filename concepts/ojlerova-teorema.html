@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euler's theorem</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Euler's theorem</h1><p><b>Ojlerova teorema.</b> Stepeni se pri računanju sa ostatkom ponavljaju, a teorema unapred kaže na koliko koraka. Zato se ogroman izložilac svede na mali.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Tvrdnja</h3><div><p>Ako a i m nemaju zajedničkog činioca većeg od 1, onda</p>
+<p><b>a na φ(m) daje ostatak 1 pri deljenju sa m.</b></p>
+<p>Ovde je φ(m) (čita se „fi od m“) <b>količina brojeva od 1 do m koji sa m nemaju zajedničkog činioca</b>. Za m = 10 su to 1, 3, 7 i 9, pa je φ(10) = 4. Zato je poslednja cifra četvrtog stepena broja 3, 7 ili 9 uvek 1: 81, 2401, 6561.</p>
+<pre><span class="t-kw">fn</span> gcd(a: <span class="t-ty">u64</span>, b: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">if</span> b == <span class="t-num">0</span> { a } <span class="t-kw">else</span> { gcd(b, a % b) }
+}
+
+<span class="t-com">/// Po definiciji: prebroj one bez zajedničkog činioca.</span>
+<span class="t-kw">fn</span> phi(m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">1</span>..=m).filter(|&amp;x| gcd(x, m) == <span class="t-num">1</span>).count() <span class="t-kw">as</span> <span class="t-ty">u64</span>
+}
+
+<span class="t-kw">fn</span> power(a: <span class="t-ty">u64</span>, e: <span class="t-ty">u64</span>, m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..e).fold(<span class="t-num">1</span> % m, |r, _| r * a % m)
+}
+
+assert_eq!(phi(<span class="t-num">10</span>), <span class="t-num">4</span>);
+<span class="t-kw">for</span> m <span class="t-kw">in</span> <span class="t-num">1</span>..<span class="t-num">60</span> {
+    <span class="t-kw">for</span> a <span class="t-kw">in</span> (<span class="t-num">1</span>..=m).filter(|&amp;a| gcd(a, m) == <span class="t-num">1</span>) {
+        assert_eq!(power(a, phi(m), m), <span class="t-num">1</span> % m);
+    }
+}</pre>
+<p>Za prost broj p svi brojevi od 1 do p − 1 su bez zajedničkog činioca sa njim, pa je φ(p) = p − 1. Taj slučaj se zove <b>mala Fermaova teorema</b>.</p>
+<p>Teorema nema veze sa <a href="ojlerov-put.html">Ojlerovim putem</a> kroz graf, osim što nosi ime istog čoveka.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Uzmi sve ostatke koji sa m nemaju zajedničkog činioca. Za m = 10 su to 1, 3, 7, 9. Pomnoži svaki sa a = 3 i uzmi ostatak:</p>
+<div class="strip"><div class="step"><span>ostaci       </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>7</b></span><span class="c "><b>9</b></span></div></div><div class="step"><span>puta 3       </span><div class="cells"><span class="c "><b>3</b></span><span class="c "><b>9</b></span><span class="c "><b>21</b></span><span class="c "><b>27</b></span></div></div><div class="step"><span>ostatak sa 10</span><div class="cells"><span class="c found"><b>3</b></span><span class="c found"><b>9</b></span><span class="c found"><b>1</b></span><span class="c found"><b>7</b></span></div></div></div>
+<p>Dobijeni su isti brojevi, samo ispremeštani. Tako je uvek, iz dva razloga:</p>
+<ul><li>Proizvod dva broja bez zajedničkog činioca sa m ga takođe nema, pa se ostaje u istom skupu.</li><li>Dva različita ostatka x i y ne mogu da daju isti. Tada bi a · (x − y) bilo deljivo sa m, a pošto a sa m nema ništa zajedničko, x − y bi moralo da bude deljivo sa m.</li></ul>
+<p>Proizvod svih brojeva u gornjem i u donjem redu je zato isti ostatak, nazovimo ga P. U donjem redu je svaki od φ(m) činilaca pomnožen sa a, pa je P · a na φ(m) isto što i P. Kako ni P nema zajedničkog činioca sa m, sme da se skrati. Ostaje da a na φ(m) daje 1.</p></div></section>
+<section><h3>Kako se računa φ</h3><div><p>Brojanje po definiciji je sporo. Kad se m rastavi na proste činioce, svaki prost p ukloni svaki p-ti broj:</p>
+<p>φ(m) = m · (1 − 1/p) · (1 − 1/q) · …</p>
+<p>Za proizvod dva različita prosta broja to je (p − 1)(q − 1). Na primer, 1337 = 7 · 191, pa je φ(1337) = 6 · 190 = 1140. Prosti činioci se nalaze <a href="probno-deljenje.html">probnim deljenjem</a>:</p>
+<pre><span class="t-kw">fn</span> phi(<span class="t-kw">mut</span> m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> result, <span class="t-kw">mut</span> p) = (m, <span class="t-num">2</span>);
+    <span class="t-kw">while</span> p * p &lt;= m {
+        <span class="t-kw">if</span> m % p == <span class="t-num">0</span> {
+            result -= result / p; <span class="t-com">// otpada svaki p-ti</span>
+            <span class="t-kw">while</span> m % p == <span class="t-num">0</span> {
+                m /= p;
+            }
+        }
+        p += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">if</span> m &gt; <span class="t-num">1</span> {
+        result -= result / m; <span class="t-com">// ostao je jedan veliki prost činilac</span>
+    }
+    result
+}
+
+assert_eq!(phi(<span class="t-num">10</span>), <span class="t-num">4</span>);
+assert_eq!(phi(<span class="t-num">1337</span>), <span class="t-num">1140</span>);
+assert_eq!(phi(<span class="t-num">1_000_000_007</span>), <span class="t-num">1_000_000_006</span>); <span class="t-com">// prost broj</span>
+assert_eq!(phi(<span class="t-num">8</span>), <span class="t-num">4</span>); <span class="t-com">// 1, 3, 5, 7</span></pre></div></section>
+<section><h3>Čemu služi: mali izložilac umesto ogromnog</h3><div><p>Ako a na φ(m) daje 1, onda množenje sa njim ne menja ostatak. Od izložioca zato mogu da se odbace svi puni umnošci broja φ(m), i ostaje samo njegov ostatak.</p>
+<p>Koja je poslednja cifra broja 7 na 222? φ(10) = 4, a 222 pri deljenju sa 4 daje 2. Dovoljno je 7 na 2, što je 49, dakle cifra je 9.</p>
+<pre><span class="t-kw">let</span> last = (<span class="t-num">0</span>..<span class="t-num">222</span>).fold(<span class="t-num">1</span>, |r, _| r * <span class="t-num">7</span> % <span class="t-num">10</span>);
+assert_eq!(last, <span class="t-num">9</span>);
+assert_eq!(<span class="t-num">7</span> * <span class="t-num">7</span> % <span class="t-num">10</span>, <span class="t-num">9</span>);</pre>
+<p>U zadatku <a href="../problems/leetcode_0372_super_pow/index.html#svodjenje_izlozioca">Super Pow</a> izložilac ima do 2000 cifara. Čita se cifru po cifru i odmah svodi na ostatak sa 1140, a posle toga je dovoljno jedno obično <a href="brzo-stepenovanje.html">brzo stepenovanje</a>.</p>
+<p>Uoči da postoje <b>dva različita modula</b>: osnova se svodi sa m, a izložilac sa φ(m). Zamena ta dva je najčešća greška.</p>
+<pre><span class="t-com">// 3 na 12, sa modulom 10</span>
+assert_eq!(3_u64.pow(<span class="t-num">12</span>) % <span class="t-num">10</span>, <span class="t-num">1</span>);
+assert_eq!(3_u64.pow(<span class="t-num">12</span> % <span class="t-num">4</span>) % <span class="t-num">10</span>, <span class="t-num">1</span>); <span class="t-com">// izložilac sa φ(10) = 4: tačno</span>
+assert_eq!(3_u64.pow(<span class="t-num">12</span> % <span class="t-num">10</span>) % <span class="t-num">10</span>, <span class="t-num">9</span>); <span class="t-com">// izložilac sa 10: pogrešno</span></pre></div></section>
+<section><h3>Kad osnova ima zajednički činilac sa modulom</h3><div><p>Teorema tada ne važi. Broj 7 ni na koji pozitivan stepen ne daje ostatak 1 sa modulom 1337, jer je svaki njegov stepen deljiv sa 7, a 1337 takođe.</p>
+<p>Ipak, za neke module i takve osnove mogu da se svode. <b>Ako je m proizvod različitih prostih brojeva, onda za svaku osnovu a i svaki izložilac e od 1 naviše važi:</b></p>
+<p><b>a na e + φ(m) ima isti ostatak kao a na e.</b></p>
+<p>Dokaz ide za svaki prost činilac p posebno:</p>
+<ol><li>Ako p ne deli a, mala Fermaova teorema kaže da a na p − 1 daje 1 sa modulom p. Broj φ(m) je umnožak od p − 1, pa i a na φ(m) daje 1. Dva stepena imaju isti ostatak sa p.</li><li>Ako p deli a, oba stepena su deljiva sa p, jer je e bar 1. Oba ostatka su 0.</li><li>Razlika dva stepena je dakle deljiva svakim prostim činiocem broja m. Pošto su oni različiti, deljiva je i njihovim proizvodom, a to je m.</li></ol>
+<p>Pretpostavka e ≥ 1 je u drugom koraku neophodna. Nulti stepen je uvek 1, i on se u krug ne uklapa:</p>
+<pre><span class="t-kw">fn</span> power(a: <span class="t-ty">u64</span>, e: <span class="t-ty">u64</span>, m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..e).fold(<span class="t-num">1</span> % m, |r, _| r * a % m)
+}
+
+assert_eq!(power(<span class="t-num">7</span>, <span class="t-num">0</span>, <span class="t-num">1337</span>), <span class="t-num">1</span>);
+assert_eq!(power(<span class="t-num">7</span>, <span class="t-num">1140</span>, <span class="t-num">1337</span>), <span class="t-num">574</span>); <span class="t-com">// nije 1</span>
+assert_eq!(power(<span class="t-num">7</span>, <span class="t-num">2280</span>, <span class="t-num">1337</span>), <span class="t-num">574</span>); <span class="t-com">// ali se dalje ponavlja</span>
+
+<span class="t-kw">for</span> a <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">1337</span> {
+    assert_eq!(power(a, <span class="t-num">1</span>, <span class="t-num">1337</span>), power(a, <span class="t-num">1141</span>, <span class="t-num">1337</span>));
+}</pre>
+<p>Zato izložilac čiji je ostatak 0 ne sme da postane 0, nego φ(m).</p></div></section>
+<section><h3>Kad se prost činilac ponavlja</h3><div><p>Za m = 8 i osnovu 2 ostaci su 2, 4, 0, 0, 0… Pre nego što počne ponavljanje postoji uvod, pa ni prethodna tvrdnja ne važi: prvi stepen je 2, a peti je 0, iako je φ(8) = 4.</p>
+<p>Za takve module postoji slabije pravilo, koje radi uvek: ako je izložilac E bar φ(m), sme da se zameni sa <b>E mod φ(m) + φ(m)</b>. Dodato φ(m) garantuje da je uvod preskočen.</p>
+<pre><span class="t-kw">fn</span> power(a: <span class="t-ty">u64</span>, e: <span class="t-ty">u64</span>, m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..e).fold(<span class="t-num">1</span> % m, |r, _| r * a % m)
+}
+
+assert_ne!(power(<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">8</span>), power(<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">8</span>));
+<span class="t-kw">for</span> a <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">8</span> {
+    <span class="t-kw">for</span> e <span class="t-kw">in</span> <span class="t-num">4</span>..<span class="t-num">40</span> {
+        assert_eq!(power(a, e, <span class="t-num">8</span>), power(a, e % <span class="t-num">4</span> + <span class="t-num">4</span>, <span class="t-num">8</span>));
+    }
+}</pre></div></section>
+<section><h3>Obrnuti broj</h3><div><p>Iz teoreme sledi i deljenje po modulu. Ako a na φ(m) daje 1, onda a na φ(m) − 1 pomnožen sa a daje 1, pa je to obrnuti broj za a. Za prost modul je to a na p − 2:</p>
+<pre><span class="t-kw">fn</span> power(<span class="t-kw">mut</span> a: <span class="t-ty">u64</span>, <span class="t-kw">mut</span> e: <span class="t-ty">u64</span>, m: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> result = <span class="t-num">1</span> % m;
+    <span class="t-kw">while</span> e &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> e &amp; <span class="t-num">1</span> == <span class="t-num">1</span> {
+            result = result * a % m;
+        }
+        a = a * a % m;
+        e &gt;&gt;= <span class="t-num">1</span>;
+    }
+    result
+}
+
+<span class="t-kw">let</span> p = <span class="t-num">1_000_000_007</span>;
+<span class="t-kw">let</span> inverse = power(<span class="t-num">3</span>, p - <span class="t-num">2</span>, p);
+assert_eq!(inverse * <span class="t-num">3</span> % p, <span class="t-num">1</span>);
+assert_eq!(<span class="t-num">300</span> * inverse % p, <span class="t-num">100</span>); <span class="t-com">// „podeljeno sa 3“</span></pre>
+<p>O tome šta je pri računanju sa ostatkom dozvoljeno govori <a href="modularna-aritmetika.html">modularna aritmetika</a>.</p></div></section>
+<section><h3>Najmanji broj koraka</h3><div><p>φ(m) je broj koraka posle kog se stepeni <b>sigurno</b> ponavljaju, ali ne mora da bude najmanji. Za 1337 je dovoljno i 570, najmanji zajednički sadržalac brojeva 6 i 190, a za pojedine osnove krug je još kraći: stepeni broja 7 se ponavljaju na svakih 10. Dužina kruga za osnovu bez zajedničkog činioca sa m uvek deli φ(m).</p>
+<p>Kad φ nije poznato, krug može da se nađe i računanjem, dok se prvi ostatak ne vrati. To je treće rešenje istog zadatka: <a href="../problems/leetcode_0372_super_pow/index.html#krug">krug ostataka</a>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Izložilac se svodi sa φ(m), a ne sa m.</b></li><li><b>Ostatak 0 se menja u φ(m)</b> čim osnova može da ima zajednički činilac sa modulom.</li><li><b>Ponovljen prost činilac</b> traži pravilo sa dodatim φ(m).</li><li><b>φ traži rastavljanje na proste činioce.</b> Za broj od nekoliko stotina cifara to niko ne ume brzo da uradi. Na tome počiva šifrovanje RSA: ko zna φ(m), može da dešifruje.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Računanje φ probnim deljenjem je O(√m). Svođenje izložioca od n cifara je O(n), a stepenovanje posle toga O(log φ(m)) množenja, bez obzira na to koliko je izložilac bio dug.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0372_super_pow/index.html">372. Super Pow</a>: Nađi ostatak pri deljenju sa 1337 za a na b, kad je izložilac b zadat kao niz do 2000 cifara.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="probno-deljenje.html">Trial division</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":55,"of":188,"prev":{"name":"Eulerian path","href":"ojlerov-put.html"},"next":{"name":"Expand around center","href":"sirenje-iz-centra.html"}}]);</script>
+</body>
+</html>

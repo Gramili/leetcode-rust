@@ -1,0 +1,38 @@
+{
+  "random": [
+    {"n": 1, "one_by_one": 54.3, "decimal_power": 40.8, "cycle": 1607.5, "euler": 24.3},
+    {"n": 2, "one_by_one": 113.5, "decimal_power": 50.0, "cycle": 1598.9, "euler": 42.4},
+    {"n": 3, "one_by_one": 173.2, "decimal_power": 66.1, "cycle": 1616.5, "euler": 61.7},
+    {"n": 5, "one_by_one": 293.5, "decimal_power": 103.2, "cycle": 1624.0, "euler": 72.0},
+    {"n": 10, "one_by_one": 589.2, "decimal_power": 196.2, "cycle": 1676.6, "euler": 97.3},
+    {"n": 30, "one_by_one": 1771.9, "decimal_power": 569.9, "cycle": 1828.7, "euler": 198.2},
+    {"n": 100, "one_by_one": 5912.2, "decimal_power": 1882.0, "cycle": 2404.6, "euler": 554.8},
+    {"n": 300, "one_by_one": 17741.3, "decimal_power": 5632.2, "cycle": 3987.3, "euler": 1571.7},
+    {"n": 1000, "one_by_one": 59144.5, "decimal_power": 18757.7, "cycle": 9576.9, "euler": 5139.8},
+    {"n": 2000, "one_by_one": 118293.7, "decimal_power": 37508.4, "cycle": 17419.1, "euler": 10243.8}
+  ],
+  "nines": [
+    {"n": 1, "one_by_one": 72.9, "decimal_power": 40.5, "cycle": 1602.1, "euler": 27.2},
+    {"n": 2, "one_by_one": 152.6, "decimal_power": 52.3, "cycle": 1607.8, "euler": 46.0},
+    {"n": 3, "one_by_one": 232.5, "decimal_power": 69.5, "cycle": 1614.9, "euler": 64.4},
+    {"n": 5, "one_by_one": 391.9, "decimal_power": 106.7, "cycle": 1628.4, "euler": 74.0},
+    {"n": 10, "one_by_one": 791.4, "decimal_power": 199.8, "cycle": 1668.0, "euler": 99.6},
+    {"n": 30, "one_by_one": 2388.2, "decimal_power": 573.4, "cycle": 1829.3, "euler": 200.7},
+    {"n": 100, "one_by_one": 7978.9, "decimal_power": 1887.1, "cycle": 2392.3, "euler": 557.4},
+    {"n": 300, "one_by_one": 23952.6, "decimal_power": 5635.1, "cycle": 3998.0, "euler": 1576.1},
+    {"n": 1000, "one_by_one": 79859.6, "decimal_power": 18763.1, "cycle": 9564.0, "euler": 5142.2},
+    {"n": 2000, "one_by_one": 159730.8, "decimal_power": 37511.4, "cycle": 17455.2, "euler": 10222.4}
+  ],
+  "short_cycle": [
+    {"n": 1, "one_by_one": 54.3, "decimal_power": 40.9, "cycle": 146.2, "euler": 24.4},
+    {"n": 2, "one_by_one": 113.9, "decimal_power": 50.0, "cycle": 153.5, "euler": 42.4},
+    {"n": 3, "one_by_one": 173.2, "decimal_power": 66.3, "cycle": 160.1, "euler": 61.6},
+    {"n": 5, "one_by_one": 293.3, "decimal_power": 103.1, "cycle": 174.2, "euler": 72.2},
+    {"n": 10, "one_by_one": 589.9, "decimal_power": 196.3, "cycle": 214.0, "euler": 97.3},
+    {"n": 30, "one_by_one": 1771.5, "decimal_power": 569.9, "cycle": 371.7, "euler": 198.2},
+    {"n": 100, "one_by_one": 5910.3, "decimal_power": 1881.9, "cycle": 922.3, "euler": 554.6},
+    {"n": 300, "one_by_one": 17738.8, "decimal_power": 5633.4, "cycle": 2517.5, "euler": 1571.1},
+    {"n": 1000, "one_by_one": 59150.3, "decimal_power": 18757.7, "cycle": 8055.3, "euler": 5139.5},
+    {"n": 2000, "one_by_one": 118282.0, "decimal_power": 37510.7, "cycle": 15954.9, "euler": 10236.4}
+  ]
+}

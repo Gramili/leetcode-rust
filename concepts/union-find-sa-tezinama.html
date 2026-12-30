@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Union-Find</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Weighted Union-Find</h1><p><b>Union-Find sa težinama.</b> Uz vezu ka roditelju stoji i broj, pa se osim „jesu li u istoj grupi“ zna i koliko se dva elementa razlikuju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Običan <a href="disjunktni-skupovi.html">Union-Find</a> odgovara samo sa da ili ne: dva elementa su u istoj grupi ili nisu. Često vest koja spaja dve grupe nosi i broj:</p>
+<ul><li>jedan dolar je 0,9 evra;</li><li>B je 40 metara severno od A;</li><li>drugi snimak je počeo 3 sekunde posle prvog.</li></ul>
+<p>Iz takvih vesti treba izračunati odnos bilo koja dva elementa koja su <b>posredno</b> povezana, i prepoznati vest koja se sa ranijima ne slaže.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Svaki element pamti roditelja i svoj odnos <b>prema roditelju</b>. Odnos prema korenu se dobija spajanjem brojeva na putu do njega: razlike se sabiraju, a količnici množe.</p>
+<div class="strip"><div class="step"><span>roditelj: koren je 0</span><div class="cells"><span class="c found"><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>razlika prema roditelju</span><div class="cells"><span class="c found"><b>0</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>-1</b></span></div></div><div class="step"><span>razlika prema korenu</span><div class="cells"><span class="c found"><b>0</b></span><span class="c "><b>5</b></span><span class="c "><b>7</b></span><span class="c "><b>4</b></span></div></div></div>
+<p>Dva elementa iste grupe se onda porede preko korena. Ako je prvi za 7 iznad korena, a drugi za 4, prvi je za 3 iznad drugog. Gde je sam koren, ne mora da se zna, jer se u razlici izgubi.</p></div></section>
+<section><h3>Tri mesta gde se broj menja</h3><div><p>Dobar deo koda je isti kao bez brojeva. Pažnju traže tri mesta.</p>
+<p><b>Traženje korena</b> usput sabira odnose. Kad se element preveže sa oca na dedu, njegov broj postaje zbir dva koraka koja je preskočio.</p>
+<p><b>Spajanje</b> dobija odnos dva elementa, a upisuje odnos dva <b>korena</b>. Neka vest kaže a − b = d. Traženje je dalo a − A i b − B, gde su A i B koreni. Pošto je A = a − (a − A), a isto važi i za B, dobija se <code>A - B = d + (b - B) - (a - A)</code>.</p>
+<p><b>Vest unutar iste grupe</b> ne spaja ništa, ali može da se proveri: odnos se već zna, pa se nova vest ili slaže ili protivreči ranijima.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Offsets</span> {
+    <span class="t-com">/// Roditelj, i element - roditelj. Koren: (on sam, 0).</span>
+    link: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">i64</span>)&gt;,
+    size: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Offsets</span> {
+    <span class="t-kw">fn</span> new(n: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">Offsets</span> { link: (<span class="t-num">0</span>..n).map(|x| (x, <span class="t-num">0</span>)).collect(), size: vec![<span class="t-num">1</span>; n] }
+    }
+    <span class="t-com">/// Koren i x - koren.</span>
+    <span class="t-kw">fn</span> find(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, <span class="t-kw">mut</span> x: <span class="t-ty">usize</span>) -&gt; (<span class="t-ty">usize</span>, <span class="t-ty">i64</span>) {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>;
+        <span class="t-kw">while</span> <span class="t-kw">self</span>.link[x].<span class="t-num">0</span> != x {
+            <span class="t-kw">let</span> (up, to_up) = <span class="t-kw">self</span>.link[x];
+            <span class="t-kw">let</span> (above, up_to_above) = <span class="t-kw">self</span>.link[up];
+            <span class="t-kw">self</span>.link[x] = (above, to_up + up_to_above); <span class="t-com">// na dedu</span>
+            sum += <span class="t-kw">self</span>.link[x].<span class="t-num">1</span>;
+            x = above;
+        }
+        (x, sum)
+    }
+    <span class="t-com">/// Vest: a - b = d. Vraća false ako protivreči ranijima.</span>
+    <span class="t-kw">fn</span> relate(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, a: <span class="t-ty">usize</span>, b: <span class="t-ty">usize</span>, d: <span class="t-ty">i64</span>) -&gt; <span class="t-ty">bool</span> {
+        <span class="t-kw">let</span> ((ra, wa), (rb, wb)) = (<span class="t-kw">self</span>.find(a), <span class="t-kw">self</span>.find(b));
+        <span class="t-kw">if</span> ra == rb {
+            <span class="t-kw">return</span> wa - wb == d;
+        }
+        <span class="t-kw">let</span> between = d + wb - wa; <span class="t-com">// ra - rb</span>
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.size[ra] &lt;= <span class="t-kw">self</span>.size[rb] {
+            <span class="t-kw">self</span>.link[ra] = (rb, between);
+            <span class="t-kw">self</span>.size[rb] += <span class="t-kw">self</span>.size[ra];
+        } <span class="t-kw">else</span> {
+            <span class="t-kw">self</span>.link[rb] = (ra, -between);
+            <span class="t-kw">self</span>.size[ra] += <span class="t-kw">self</span>.size[rb];
+        }
+        <span class="t-kw">true</span>
+    }
+    <span class="t-com">/// a - b, ako se zna.</span>
+    <span class="t-kw">fn</span> difference(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, a: <span class="t-ty">usize</span>, b: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i64</span>&gt; {
+        <span class="t-kw">let</span> ((ra, wa), (rb, wb)) = (<span class="t-kw">self</span>.find(a), <span class="t-kw">self</span>.find(b));
+        (ra == rb).then_some(wa - wb)
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> g = <span class="t-ty">Offsets</span>::new(<span class="t-num">5</span>);
+assert!(g.relate(<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">5</span>)); <span class="t-com">// 1 je za 5 iznad 0</span>
+assert!(g.relate(<span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>));
+assert!(g.relate(<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">1</span>)); <span class="t-com">// 3 je za 1 ispod 1</span>
+assert_eq!(g.difference(<span class="t-num">2</span>, <span class="t-num">3</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>));
+assert_eq!(g.difference(<span class="t-num">3</span>, <span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>));
+assert_eq!(g.difference(<span class="t-num">4</span>, <span class="t-num">0</span>), <span class="t-ty">None</span>); <span class="t-com">// o 4 se ne zna ništa</span>
+assert!(g.relate(<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">7</span>)); <span class="t-com">// slaže se</span>
+assert!(!g.relate(<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">8</span>)); <span class="t-com">// protivreči</span></pre></div></section>
+<section><h3>Koji odnosi mogu</h3><div><p>Sabiranje nije obavezno. Dovoljno je da odnosi mogu da se nadovežu (od a do b, pa od b do c), da red nadovezivanja zagrada ne menja rezultat, i da svaki može da se okrene.</p>
+<div class="scroll"><table><thead><tr><th>Odnos</th><th>Nadovezivanje</th><th>Okrenut</th><th>Koren</th></tr></thead><tbody><tr><td>razlika</td><td>sabiranje</td><td>suprotan znak</td><td>0</td></tr><tr><td>količnik</td><td>množenje</td><td>1 / x</td><td>1</td></tr><tr><td>ista ili suprotna strana</td><td>XOR</td><td>isti</td><td>0</td></tr><tr><td>ostatak pri deljenju sa m</td><td>sabiranje po modulu m</td><td>m − x</td><td>0</td></tr></tbody></table></div>
+<p>Treći red je čest u zadacima o dva tabora: „ova dvojica su protivnici“ je odnos 1, a „na istoj su strani“ 0. Protivrečnost znači da podela na dva tabora ne postoji.</p>
+<p><b>Najmanje, najveće i najkraće ne mogu</b>: od najkraćeg puta ne može da se oduzme deo, pa ne postoji okrenut odnos. Za to služe drugi postupci, na primer <a href="dajkstrin-algoritam.html">Dijkstra</a>.</p></div></section>
+<section><h3>Na delu</h3><div><p>U zadatku <a href="../problems/leetcode_0399_evaluate_division/index.html#tezine">Evaluate Division</a> su odnosi količnici: <code>a/b = 2</code>, <code>b/c = 3</code>, a pita se za <code>a/c</code>. Tu se vidi i formula za spajanje sa množenjem i zašto poslednje cifre zavise od redosleda. Pored nje je i <a href="../problems/leetcode_0399_evaluate_division/index.html#jedinica">jedan obilazak unapred</a>, koji radi isto kad su sve vesti poznate pre prvog pitanja.</p></div></section>
+<section><h3>Naziv</h3><div><p>Reč <i>weighted</i> se u starijim knjigama koristi i za nešto sasvim drugo: <i>weighted quick-union</i> je običan Union-Find u kom se manja grupa kači pod veću. Tamo je „težina“ broj elemenata grupe. Ovde je težina broj na vezi. Ko traži ovu strukturu, naći će je i pod nazivom <i>union-find with potentials</i> ili <i>with offsets</i>.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Okrenut odnos.</b> Najčešća greška je formula za A − B sa zamenjenim znakom. Zato u kodu uz svaki broj treba da piše čega je odnos: „element minus roditelj“, a ne samo „razlika“. Test u kom se spajaju dve grupe od po tri elementa preko njihovih sredina je otkrije, a test sa pojedinačnim elementima ne.</li><li><b>Broj i roditelj se menjaju zajedno.</b> Kad se put skrati a broj ostane stari, rezultat je pogrešan tek kod dužih puteva.</li><li><b>Zaokruživanje.</b> Sa <a href="f64.html">f64</a> se nova vest ne poredi tačno, nego uz dozvoljenu malu razliku. Sa celim brojevima se poredi tačno, ali tada pazi na prekoračenje.</li><li><b>Nepoznat element</b> nije isto što i element bez veza. Ako o njemu nije bilo nijedne vesti, pitanje o njemu ne treba tiho da ga doda.</li><li><b>Vesti se ne brišu.</b> Kao i običan Union-Find, ova struktura ne ume da zaboravi vezu.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Ista kao bez brojeva: memorija O(n), a svaka vest i svako pitanje O(α(n)), uz pretpostavku da se dva odnosa nadovezuju za stalno vreme.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0399_evaluate_division/index.html">399. Evaluate Division</a>: Iz nekoliko poznatih količnika, kao a/b = 2, izračunaj druge, ili vrati −1 kad se ne mogu odrediti.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pretraga-u-dubinu.html">Depth-first search</a><a class="tag" href="f64.html">f64</a><a class="tag" href="graf.html">Graph</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="disjunktni-skupovi.html">Union-Find</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":185,"of":188,"prev":{"name":"Value buckets","href":"kante-po-vrednosti.html"},"next":{"name":"Wildcard matching","href":"dzokeri-u-obrascu.html"}}]);</script>
+</body>
+</html>

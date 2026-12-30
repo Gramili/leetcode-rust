@@ -1,7 +1,7 @@
 ---
 title: String::from_utf8
 summary: Pravi tekst od niza bajtova, bez kopiranja, uz proveru da su bajtovi ispravan UTF-8.
-related: string, as-bytes, char-from, tekst, vec, parse
+related: utf-8, string, as-bytes, char-from, tekst, vec, parse
 docs: String::from_utf8 | https://doc.rust-lang.org/std/string/struct.String.html#method.from_utf8
 docs: String::into_bytes | https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes
 docs: str::from_utf8 | https://doc.rust-lang.org/std/str/fn.from_utf8.html
@@ -15,7 +15,7 @@ let bytes = vec![b'1', b'0', b'1'];
 assert_eq!(String::from_utf8(bytes), Ok("101".to_string()));
 ```
 
-`String` je iznutra baš niz bajtova, uz obećanje da su oni ispravan zapis UTF-8. Zato se bajtovi **ne kopiraju**. Funkcija ih samo pregleda i promeni tip.
+`String` je iznutra baš niz bajtova, uz obećanje da su oni ispravan zapis [UTF-8](pojam:utf-8). Zato se bajtovi **ne kopiraju**. Funkcija ih samo pregleda i promeni tip.
 
 ## Put tamo i nazad
 
@@ -109,6 +109,20 @@ assert_ne!(text, "101");
 let mut bytes = String::from("č").into_bytes();
 bytes.reverse();
 assert!(String::from_utf8(bytes).is_err());
+```
+
+## Šta sve provera odbija
+
+Ne samo pogrešan oblik bajtova, nego i predugačke zapise, surogate i brojeve iznad U+10FFFF. Zadatak [UTF-8 Validation](problem:0393#zadatak) traži samo oblik, pa prima i bajtove koje ova funkcija odbija. Razlika je objašnjena na stranici [UTF-8](pojam:utf-8).
+
+Greška razlikuje neispravne bajtove od teksta koji je samo prekinut:
+
+```rust
+let cut = std::str::from_utf8(&"č".as_bytes()[..1]).unwrap_err();
+assert_eq!(cut.error_len(), None); // možda stiže još
+
+let wrong = String::from_utf8(vec![0xFF, b'a']).unwrap_err().utf8_error();
+assert_eq!(wrong.error_len(), Some(1)); // jedan bajt ne valja
 ```
 
 ## Cena

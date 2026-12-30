@@ -2,7 +2,7 @@
 title: Length prefix
 serbian: Dužina ispred podatka
 summary: Ispred podatka piše koliko je dug, pa se njegov kraj zna pre čitanja, a sadržaj sme da bude bilo šta.
-related: escaping, citanje-u-delovima, tekst, string, split-at, from-be-bytes-i-to-be-bytes, rastavljanje-po-gramatici
+related: utf-8, escaping, citanje-u-delovima, tekst, string, split-at, from-be-bytes-i-to-be-bytes, rastavljanje-po-gramatici
 ---
 ## Čemu služi
 

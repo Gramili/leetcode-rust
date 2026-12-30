@@ -1,9 +1,9 @@
 ---
 title: Najveća ili najmanja vrednost u poslednjih N minuta, dana ili merenja
 when: Vrednosti stižu kroz vreme (opterećenje, cena, temperatura), a treba najveća ili najmanja u poslednjih pet minuta, 30 dana ili k merenja, i to stalno, dok se prozor pomera.
-signals: najveće u poslednjih pet minuta, najniža cena u poslednjih 30 dana, najviša cena u poslednjih 30 dana, najveće opterećenje, vršna vrednost, pik, poslednjih N merenja, poslednjih sat vremena, poslednjih nedelju dana, klizni prozor, klizni maksimum, klizni minimum, pomični maksimum, najveća vrednost u prozoru, merenja u nejednakim razmacima, senzor, tok merenja, uživo, prethodna najniža cena, sniženje, Omnibus, gornja i donja granica grafikona, rolling max, rolling min, moving maximum, sliding window maximum, window max, max over last N minutes, lowest price in the last 30 days, peak load, high watermark, time window, streaming maximum, monotonic queue, monotonic deque, Donchian channel
+signals: najveće u poslednjih pet minuta, najniža cena u poslednjih 30 dana, najviša cena u poslednjih 30 dana, najveće opterećenje, vršna vrednost, pik, poslednjih N merenja, poslednjih sat vremena, poslednjih nedelju dana, klizni prozor, klizni maksimum, klizni minimum, pomični maksimum, najveća vrednost u prozoru, merenja u nejednakim razmacima, senzor, tok merenja, uživo, prethodna najniža cena, sniženje, Omnibus, gornja i donja granica grafikona, rolling max, rolling min, moving maximum, sliding window maximum, window max, max over last N minutes, lowest price in the last 30 days, peak load, high watermark, time window, streaming maximum, koliko zahteva u poslednjih pet minuta, broj događaja u poslednjih N minuta, broj grešaka u minutu, brojač poseta, hit counter, requests per minute, events in the last N minutes, pokretni prosek, klizni prosek, prosek poslednjih N, moving average, rolling average, rolling mean, monotonic queue, monotonic deque, Donchian channel
 code: window_max
-problems: 0239
+problems: 0239, 0346, 0362
 ---
 **Prvo proveri**
 - Jesu li podaci u bazi? `MAX(v) OVER (ORDER BY t ROWS BETWEEN 29 PRECEDING AND CURRENT ROW)` broji **redove**. Za vreme u PostgreSQL-u ide `RANGE BETWEEN INTERVAL '30 days' PRECEDING AND CURRENT ROW`. Ako treba samo trenutna vrednost, dovoljan je običan `MAX` sa uslovom na vreme i indeksom po vremenu.
@@ -18,7 +18,8 @@ problems: 0239
 **Drugačije ako**
 - treba i rezultat za početak, dok prozor još nije pun („najniža cena otkad se prati, ali najviše 30 dana“): `Recent`, sa rednim brojem umesto vremena.
 - prozor je od nekoliko merenja: najveći nad `windows(k)` je dovoljan, uporedi u tabeli. Za dugačak prozor je neupotrebljiv.
-- ne treba najveća nego zbir ili prosek: samo dodaj ko uđe i oduzmi ko izađe. Kod `f64` se greška tako nagomilava, pa povremeno saberi ispočetka. `rolling` sa sabiranjem nema tu nevolju, jer ništa ne oduzima.
+- ne treba najveća nego zbir ili prosek: samo dodaj ko uđe i oduzmi ko izađe, a poslednjih k drži u nizu od k mesta, gde nov ide preko najstarijeg (zadatak 346; za prozor zadat vremenom `VecDeque`). Dok prozor nije pun, deli brojem prispelih. Kod `f64` se greška tako nagomilava, pa povremeno saberi ispočetka. `rolling` sa sabiranjem nema tu nevolju, jer ništa ne oduzima.
+- treba samo **koliko je događaja** bilo u poslednjih pet minuta (zahtevi, greške, prijave): red parova (sekunda, broj) i tekući zbir. Događaj u istoj sekundi samo poveća broj na kraju reda, a pri čitanju se sa početka skine isteklo i oduzme od zbira. Memoriju tada određuje dužina prozora, a ne promet; za prozor od jednog dana broji po minutima. Ako se beleži stalno, a čita retko, dovoljan je niz od w mesta, gde t piše na `t % w` zajedno sa svojom sekundom, a čitanje sabere sva mesta koja još važe. Vidi zadatak 362.
 - treba medijana ili percentil u prozoru: ovo ne pomaže, jer i odbačene vrednosti utiču na rezultat. Za ceo skup vidi karticu `najveci-k`.
 - zapisi ne ističu redom kojim su stigli (svaki ima svoj rok, početak i kraj): kartica `najvece-istovremeno`, funkcija `highest_over_time`.
 - prozor nije zadat, nego se traži najduži deo koji ispunjava uslov: kartica `najduzi-deo`.

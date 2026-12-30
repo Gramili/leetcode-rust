@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0349_intersection_of_two_arrays"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

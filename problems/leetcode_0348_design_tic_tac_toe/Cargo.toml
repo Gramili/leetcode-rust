@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0348_design_tic_tac_toe"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

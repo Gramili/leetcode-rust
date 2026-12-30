@@ -44,6 +44,8 @@ To je [dinamičko programiranje](pojam:dinamicko-programiranje) u najmanjem obli
 
 Ista vrednost može da se dobije i drugačije: to je [zbir od početka](pojam:prefiksni-zbirovi) umanjen za najmanji raniji takav zbir. U zadatku [Maximum Subarray](problem:0053#kadane) su upoređena oba zapisa, i još dva načina.
 
+Kad postoji i gornja granica za zbir, postupak sam ne daje odgovor, ali daje dobru procenu: ako najveći zbir staje u granicu, on je rešenje, a ako nije bolji od već nađenog, taj niz ne treba ni gledati. Tako radi [Max Sum of Rectangle No Larger Than K](problem:0363#kadane_pa_spajanje).
+
 ## Kad je potreban i sam deo
 
 Pamti se gde je poslednji put krenulo ispočetka. Kad se nađe bolji zbir, zapišu se oba kraja:

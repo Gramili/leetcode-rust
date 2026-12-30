@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy evaluation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Lazy evaluation</h1><p><b>Lenjo izračunavanje.</b> Vrednost se računa tek kad je neko zatraži, pa se posao za ono što niko ne uzme nikad ne uradi.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Posao može da se uradi čim se dobiju podaci, ili tek kad zatreba rezultat. Prvo je revnosno (engleski <i>eager</i>), drugo lenjo (<i>lazy</i>) izračunavanje. Rezultat je isti. Razlika je u tome <b>kada</b> se radi, i <b>koliko</b> se uradi ako program odustane na pola.</p>
+<p>Lenjo rešenje na početku samo zapamti odakle se kreće. Svaki zahtev odradi tačno onoliko koliko je potrebno za jedan odgovor, pa stane.</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">Cell</span>;
+
+<span class="t-kw">let</span> work = <span class="t-ty">Cell</span>::new(<span class="t-num">0</span>);
+<span class="t-kw">let</span> costly = |x: <span class="t-ty">i32</span>| {
+    work.set(work.get() + <span class="t-num">1</span>);
+    x * x
+};
+
+<span class="t-com">// Revnosno: svih hiljadu, pa tek onda prva tri.</span>
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">1_000</span>).map(costly).collect();
+assert_eq!(all[..<span class="t-num">3</span>], [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]);
+assert_eq!(work.get(), <span class="t-num">1_000</span>);
+
+<span class="t-com">// Lenjo: isti lanac, ali collect traži samo tri.</span>
+work.set(<span class="t-num">0</span>);
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">1_000</span>).map(costly).take(<span class="t-num">3</span>).collect();
+assert_eq!(first, [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">9</span>]);
+assert_eq!(work.get(), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Kako radi u Rustu</h3><div><p>Rust izraze računa odmah: argument funkcije je gotov pre poziva. Lenji su samo oblici koji to izričito jesu.</p>
+<ul><li><b>Iteratori.</b> <code>map</code>, <code>filter</code> i ostali adapteri vrate strukturu koja opisuje posao. Radi se tek kad neko pozove <code>next</code>, a to čine <code>for</code>, <code>collect</code>, <code>sum</code> i slični. O pisanju sopstvenog je stranica <a href="impl-iterator.html">impl Iterator</a>.</li><li><b>Zatvorene funkcije umesto vrednosti.</b> <code>unwrap_or(f())</code> pozove <code>f</code> uvek, a <code>unwrap_or_else(f)</code> samo kad vrednosti nema. Isti par čine <code>or</code> i <code>or_else</code>.</li><li><b>Polje koje se popuni prvi put.</b> <a href="get-or-insert-with.html">get_or_insert_with</a>, a za <code>static</code> i zajedničke vrednosti <code>OnceLock</code> i <code>LazyLock</code>.</li><li><b><code>&amp;&amp;</code> i <code>||</code>.</b> Desna strana se ne računa kad je leva već odlučila.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> calls = <span class="t-num">0</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> fallback = || {
+    calls += <span class="t-num">1</span>;
+    <span class="t-num">7</span>
+};
+assert_eq!(<span class="t-ty">Some</span>(<span class="t-num">3</span>).unwrap_or_else(&amp;<span class="t-kw">mut</span> fallback), <span class="t-num">3</span>);
+assert_eq!(<span class="t-ty">None</span>.unwrap_or_else(&amp;<span class="t-kw">mut</span> fallback), <span class="t-num">7</span>);
+assert_eq!(calls, <span class="t-num">1</span>); <span class="t-com">// pozvana samo kad je zatrebala</span></pre></div></section>
+<section><h3>Obilazak koji ume da stane</h3><div><p>Kod iteratora nad nizom dovoljno je zapamtiti jedno mesto. Kad se obilazi nešto ugnježdeno, treba zapamtiti mesto <b>na svakom otvorenom nivou</b>. To je <a href="stek.html">stek</a> iteratora: na vrhu je najdublji spisak, a ispod njega oni koji čekaju nastavak.</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Item</span> {
+    <span class="t-ty">Number</span>(<span class="t-ty">i32</span>),
+    <span class="t-ty">List</span>(<span class="t-ty">Vec</span>&lt;<span class="t-ty">Item</span>&gt;),
+}
+<span class="t-kw">use</span> <span class="t-ty">Item</span>::{<span class="t-ty">List</span>, <span class="t-ty">Number</span>};
+
+<span class="t-kw">fn</span> numbers(items: &amp;[<span class="t-ty">Item</span>]) -&gt; <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> open = vec![items.iter()];
+    std::iter::from_fn(<span class="t-kw">move</span> || {
+        <span class="t-kw">loop</span> {
+            <span class="t-kw">match</span> open.last_mut()?.next() {
+                <span class="t-ty">Some</span>(<span class="t-ty">Number</span>(x)) =&gt; <span class="t-kw">return</span> <span class="t-ty">Some</span>(*x),
+                <span class="t-ty">Some</span>(<span class="t-ty">List</span>(inner)) =&gt; open.push(inner.iter()),
+                <span class="t-ty">None</span> =&gt; drop(open.pop()),
+            }
+        }
+    })
+}
+
+<span class="t-kw">let</span> items = [<span class="t-ty">List</span>(vec![<span class="t-ty">Number</span>(<span class="t-num">1</span>), <span class="t-ty">Number</span>(<span class="t-num">4</span>)]), <span class="t-ty">List</span>(vec![]), <span class="t-ty">Number</span>(<span class="t-num">6</span>)];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> iterator = numbers(&amp;items);
+assert_eq!(iterator.next(), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// prazan spisak još nije ni pogledan</span>
+assert_eq!(iterator.collect::&lt;<span class="t-ty">Vec</span>&lt;_&gt;&gt;(), [<span class="t-num">4</span>, <span class="t-num">6</span>]);</pre>
+<p>Tako radi <a href="../problems/leetcode_0341_flatten_nested_list_iterator/index.html#otvoreni_spiskovi">Flatten Nested List Iterator</a>. Prvo rešenje istog zadatka je <a href="../problems/leetcode_0341_flatten_nested_list_iterator/index.html#jedan_niz">revnosno</a>, pa se na istom ulazu vidi koliko je posla uradilo pre prvog pitanja. Isti izbor postoji i kod <a href="../problems/leetcode_0173_bst_iterator/index.html#zadatak">iteratora nad stablom pretrage</a>.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Kasniji račun daje isti rezultat samo ako se u međuvremenu <b>ulaz nije promenio</b>, i ako račun nema sporednih posledica, kao što je ispis. U Rustu prvi uslov čuva prevodilac: iterator drži referencu na podatke, i dok on postoji, oni ne mogu da se menjaju.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> values = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>];
+<span class="t-kw">let</span> doubled = values.iter().map(|x| x * <span class="t-num">2</span>);
+values.push(<span class="t-num">4</span>); <span class="t-com">// iterator još gleda u values</span>
+assert_eq!(doubled.count(), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Kada pomaže</h3><div><ul><li><b>Možda se stane ranije:</b> traži se prvi pogodak, prikazuje se prva strana.</li><li><b>Podaci ne staju u memoriju,</b> ili im se kraj ne zna. Beskonačan niz može da postoji samo lenjo.</li><li><b>Podatak često ne zatreba.</b> Skupo podešavanje se učita tek pri prvoj upotrebi.</li><li><b>Više koraka zaredom.</b> <code>filter</code> pa <code>map</code> nad iteratorom ne prave međurezultat, nego svaki element jednom prođe kroz oba.</li></ul></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Kad se sigurno uzme sve.</b> Tada nema šta da se uštedi, a svaki poziv mora da proveri dokle se stiglo. Prepisivanje u niz u jednoj petlji ume da bude brže; u <a href="../problems/leetcode_0341_flatten_nested_list_iterator/index.html#poredjenje">poređenju za zadatak 341</a> to su plitki spiskovi.</li><li><b>Kad se isti rezultat traži više puta.</b> Lenj lanac se svaki put računa ispočetka. Rezultat treba sačuvati, kao kod <a href="memoizacija.html">memoizacije</a>.</li><li><b>Kad je važno da odgovor stigne brzo.</b> Posao nije nestao, nego je premešten u trenutak prvog zahteva. Program koji krene odmah, a zastane na prvi klik, nekad je gori od onog koji se malo duže pokreće.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Lanac koji niko ne pokrene.</b> <code>values.iter().map(|x| println!(&quot;{x}&quot;));</code> ne ispiše ništa. Prevodilac na to upozori, a za sporedne posledice služi petlja <code>for</code>.</li><li><b>Greška se pojavi kasnije.</b> Neispravan podatak se otkrije tek kad na njega dođe red, možda daleko od mesta gde je lanac napravljen.</li><li><b>Pitanje koje troši.</b> Lenj izvor na pitanje „ima li još“ odgovara tek kad sledeći element izvadi. On zato mora da se sačuva; to rešavaju <a href="peekable.html">peekable</a> i zadatak <a href="../problems/leetcode_0284_peeking_iterator/index.html#na_pitanje">284</a>.</li><li><b>Pogled menja stanje.</b> Pošto pitanje možda pokreće račun, traži <code>&amp;mut self</code>, ili <code>Cell</code> i <code>OnceCell</code> u strukturi.</li></ul></div></section>
+<section><h3>Nije isto što i lenjo brisanje</h3><div><p><a href="lenjo-brisanje.html">Lazy deletion</a> odlaže <b>čišćenje</b>: zastareo zapis ostane u strukturi i baci se kad dođe na red. Ovde se odlaže <b>računanje</b>. Zajedničko im je da posao čeka trenutak kad postane neizbežan, i nada da taj trenutak možda neće doći.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0341_flatten_nested_list_iterator/index.html">341. Flatten Nested List Iterator</a>: Iterator koji iz ugnježdenog spiska vraća samo brojeve, redom kojim su zapisani.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="flat-map.html">flat_map</a><a class="tag" href="get-or-insert-with.html">get_or_insert_with</a><a class="tag" href="impl-iterator.html">impl Iterator</a><a class="tag" href="lenjo-brisanje.html">Lazy deletion</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="peekable.html">peekable</a><a class="tag" href="scan.html">scan</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":90,"of":188,"prev":{"name":"Lazy deletion","href":"lenjo-brisanje.html"},"next":{"name":"Leaf peeling","href":"skidanje-listova.html"}}]);</script>
+</body>
+</html>

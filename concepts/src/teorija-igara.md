@@ -2,7 +2,7 @@
 title: Game theory
 serbian: Teorija igara
 summary: Igre u dvoje bez slučajnosti i bez skrivenih podataka. Svako stanje je unapred dobijeno ili izgubljeno za onoga ko je na potezu, i to može da se izračuna.
-related: sprag-grandi, memoizacija, rekurzija, dinamicko-programiranje, vracanje-unazad, simetrija, modularna-aritmetika, odsecanje
+related: sprag-grandi, memoizacija, rekurzija, dinamicko-programiranje, vracanje-unazad, simetrija, modularna-aritmetika, odsecanje, minimaks
 ---
 ## O kakvim igrama je reč
 
@@ -116,7 +116,7 @@ Ako su delovi nezavisni, igrač na svakom potezu bira u kom će delu igrati. Tad
 
 ## Kad se broje poeni
 
-Neke igre se ne završavaju porazom, nego razlikom u poenima. Tada se umesto da ili ne računa **najbolja razlika** za onoga ko je na potezu. Svoj dobitak se sabira, a protivnikov najbolji rezultat oduzima. Postupak se zove minimaks. Primer: sa jednog od dva kraja reda se uzima broj.
+Neke igre se ne završavaju porazom, nego razlikom u poenima. Tada se umesto da ili ne računa **najbolja razlika** za onoga ko je na potezu. Svoj dobitak se sabira, a protivnikov najbolji rezultat oduzima. Postupak je oblik [minimaksa](pojam:minimaks). Primer: sa jednog od dva kraja reda se uzima broj.
 
 ```rust
 /// Za koliko igrač na potezu može da bude ispred protivnika.
@@ -139,6 +139,8 @@ assert_eq!(lead(&[1, 5, 233, 7]), 222);
 Stanje je deo reda, od i do j, pa je ovo [DP po intervalima](pojam:dp-po-intervalima).
 
 Kod velikih igara, kao što je šah, stanja je previše za bilo kakvu tabelu. Tada se gleda samo nekoliko poteza unapred, a grane koje ne mogu da promene odluku se [odsecaju](pojam:odsecanje).
+
+Neke igre imaju samo cenu koju plaća jedan igrač, a drugi, ili okolnost, bira ono što je za njega najgore. Tako je u zadatku [Guess Number Higher or Lower II](problem:0375#zadatak): traži se novac sa kojim se broj sigurno pogađa.
 
 ## Kada ne pomaže
 

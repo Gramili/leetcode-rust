@@ -129,6 +129,20 @@ html { scroll-padding-top: 46px; }
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
 .solo .stage svg { max-height: 430px; }
 .say { border-top: 1.5px solid var(--line-strong); padding: 14px 18px; min-height: 78px; font-size: 17px; }
+.printed { margin: 0; padding: 26px 18px 10px; border-top: 1px solid var(--line); position: relative; min-height: calc(var(--rows, 1) * 20px + 37px); overflow-x: auto; font: 13px/20px var(--mono); font-variant-ligatures: none; }
+.printed::before { content: "ispis programa"; position: absolute; top: 5px; left: 18px; font: 13px/18px var(--sans); color: var(--ink-2); }
+.printed + .controls { padding-top: 12px; border-top: 1px solid var(--line); }
+.examples { margin-bottom: 18px; }
+/* UML: crtež najviše u prirodnoj veličini, da slova ostanu ista na svim dijagramima. */
+.uml-figure { margin-top: 28px; } .uml-figure h3 { font-size: 20px; margin-bottom: 10px; } .uml-figure > p { margin-top: 12px; max-width: 90ch; }
+.uml-figure .panel { overflow-x: auto; } .uml-figure .panel > svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.uml text { font: 13px var(--mono); font-variant-ligatures: none; fill: var(--ink); } .uml .name { font-weight: 700; } .uml .soft { fill: var(--ink-2); }
+.uml .class rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; } .uml .class .head { fill: var(--sunk); } .uml .class.trait .head { fill: var(--hl); }
+.uml .class line { stroke: var(--line-strong); stroke-width: 1.5; }
+.uml .wire { fill: none; stroke: var(--ink); stroke-width: 1.4; } .uml .dash { stroke-dasharray: 6 4; } .uml .life { stroke: var(--line-strong); stroke-width: 1.4; stroke-dasharray: 4 5; }
+.uml .hollow { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; } .uml .full { fill: var(--ink); stroke: var(--ink); }
+.uml-legend { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; color: var(--ink-2); }
+.uml-legend li { display: flex; align-items: center; gap: 8px; } .uml-legend svg { width: 60px; height: 20px; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 18px 14px; }
 .controls input[type=range] { flex: 1 1 120px; accent-color: var(--active); min-width: 80px; height: 40px; }
 .controls .count { font: 14px var(--mono); color: var(--ink-2); min-width: 6ch; text-align: right; }

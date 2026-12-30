@@ -1,0 +1,13 @@
+{
+  "all": [
+    {"n": 1, "backtracking": 36.8, "symmetry": 28.2, "subset_dp": 431.7},
+    {"n": 2, "backtracking": 373.6, "symmetry": 99.8, "subset_dp": 637.2},
+    {"n": 3, "backtracking": 2315.1, "symmetry": 514.2, "subset_dp": 1286.6},
+    {"n": 4, "backtracking": 15112.9, "symmetry": 2772.9, "subset_dp": 2979.0},
+    {"n": 5, "backtracking": 115447.0, "symmetry": 13012.3, "subset_dp": 6058.1},
+    {"n": 6, "backtracking": 532727.5, "symmetry": 65533.2, "subset_dp": 9603.6},
+    {"n": 7, "backtracking": 1748821.5, "symmetry": 237153.2, "subset_dp": 13631.7},
+    {"n": 8, "backtracking": 3949912.3, "symmetry": 564065.0, "subset_dp": 14731.5},
+    {"n": 9, "backtracking": 6009442.0, "symmetry": 982053.5, "subset_dp": 15203.8}
+  ]
+}

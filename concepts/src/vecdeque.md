@@ -1,7 +1,7 @@
 ---
 title: VecDeque
 summary: Niz kome se brzo dodaje i oduzima sa oba kraja. Uobičajen izbor za red: prvi ušao, prvi izlazi.
-related: vec, pretraga-u-sirinu, stek, push-i-pop, klizni-prozor, while-let
+related: vec, pretraga-u-sirinu, stek, push-i-pop, klizni-prozor, while-let, kruzni-bafer
 docs: std::collections::VecDeque | https://doc.rust-lang.org/std/collections/struct.VecDeque.html
 docs: VecDeque::pop_front | https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.pop_front
 ---
@@ -63,7 +63,7 @@ skinuti A i B            | _ _ [C]:prvi _ _
 dodati D, E i F          | F _ [C]:prvi D E
 ```
 
-Takav raspored se zove kružni niz. Kad ponestane mesta, zauzme se veći komad i sve se prepiše, kao i kod `Vec`. Zato je dodavanje O(1) u proseku.
+Takav raspored se zove [kružni bafer](pojam:kruzni-bafer). Kad ponestane mesta, zauzme se veći komad i sve se prepiše, kao i kod `Vec`. Zato je dodavanje O(1) u proseku.
 
 ## Pristup po mestu
 

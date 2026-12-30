@@ -96,5 +96,5 @@ assert_eq!(200_u8.overflowing_add(50), (250, false));
 ## Na šta paziti
 
 - Ne koristi `wrapping_add` samo da bi prekid nestao. Ako se broj koji ne staje posle poredi ili vraća, greška je i dalje tu, samo se ne vidi.
-- Širi tip nije uvek zamena. U zadatku 63 ni `i128` ne bi bio dovoljan za najveću tabelu.
+- Širi tip nije uvek zamena. U zadatku 63 ni `i128` ne bi bio dovoljan za najveću tabelu. Isto je u zadatku [Combination Sum IV](problem:0377#tabela): polja koja odgovoru ne trebaju imaju i po 150 cifara, a odgovor staje u 32 bita.
 - Sličan postupak sa sopstvenim modulom je [kotrljajući heš](pojam:kotrljajuci-hes).

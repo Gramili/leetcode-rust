@@ -1,0 +1,20 @@
+{
+  "full": [
+    {"n": 1, "sum_again": 4.82, "prefix_sums": 6.45, "queue": 7.91, "ring_buffer": 4.25},
+    {"n": 3, "sum_again": 7.10, "prefix_sums": 8.11, "queue": 7.96, "ring_buffer": 8.04},
+    {"n": 10, "sum_again": 9.34, "prefix_sums": 8.11, "queue": 8.25, "ring_buffer": 7.90},
+    {"n": 30, "sum_again": 15.91, "prefix_sums": 8.31, "queue": 8.11, "ring_buffer": 7.85},
+    {"n": 100, "sum_again": 36.63, "prefix_sums": 8.17, "queue": 7.97, "ring_buffer": 7.87},
+    {"n": 300, "sum_again": 99.13, "prefix_sums": 8.33, "queue": 8.48, "ring_buffer": 7.89},
+    {"n": 1000, "sum_again": 284.13, "prefix_sums": 8.20, "queue": 8.22, "ring_buffer": 7.90}
+  ],
+  "start": [
+    {"n": 1, "sum_again": 35.80, "prefix_sums": 82.22, "queue": 29.64, "ring_buffer": 39.61},
+    {"n": 3, "sum_again": 15.51, "prefix_sums": 32.19, "queue": 13.34, "ring_buffer": 16.29},
+    {"n": 10, "sum_again": 20.87, "prefix_sums": 29.56, "queue": 8.85, "ring_buffer": 9.66},
+    {"n": 30, "sum_again": 20.20, "prefix_sums": 16.32, "queue": 9.43, "ring_buffer": 8.56},
+    {"n": 100, "sum_again": 25.22, "prefix_sums": 11.58, "queue": 8.07, "ring_buffer": 8.14},
+    {"n": 300, "sum_again": 56.87, "prefix_sums": 9.17, "queue": 8.38, "ring_buffer": 8.08},
+    {"n": 1000, "sum_again": 154.08, "prefix_sums": 8.78, "queue": 8.02, "ring_buffer": 7.98}
+  ]
+}

@@ -2,7 +2,7 @@
 title: Union-Find
 serbian: Disjunktni skupovi
 summary: Elementi su podeljeni u grupe koje se samo spajaju. Dve operacije, „spoji dve grupe“ i „u kojoj je grupi“, rade za skoro stalno vreme.
-related: popunjavanje-oblasti, hashmap, pretraga-u-dubinu, pretraga-u-sirinu, matrica, vec, skidanje-listova
+related: popunjavanje-oblasti, hashmap, pretraga-u-dubinu, pretraga-u-sirinu, matrica, vec, skidanje-listova, union-find-sa-tezinama
 ---
 ## Čemu služi
 
@@ -92,6 +92,10 @@ Kad elementi stižu redom, a novi mogu da se vežu samo za poslednjih nekoliko, 
 ## Zamišljen čvor
 
 Kad je pitanje „da li je element povezan sa *bilo čim* iz neke cele kategorije“ (ivica table, izlaz, izvor), dodaje se jedan čvor više koji predstavlja celu kategoriju. Svi elementi te kategorije se spoje sa njim. Posle je odgovor jedno poređenje predstavnika. U zadatku [Surrounded Regions](problem:0130#skupovi) je to čvor „ivica“: polje je opkoljeno ako nije u njegovoj grupi.
+
+## Kad veza nosi i broj
+
+Vest nekad kaže i **koliko**: „a je dvaput veće od b“, „b je 3 sekunde posle a“. Tada uz roditelja stoji i odnos prema njemu, pa struktura zna i odnos bilo koja dva člana grupe. To je [Weighted Union-Find](pojam:union-find-sa-tezinama), a na delu je u zadatku [Evaluate Division](problem:0399#tezine).
 
 ## Kada je bolja pretraga
 

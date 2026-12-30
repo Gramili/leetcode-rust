@@ -114,7 +114,7 @@ assert_eq!(combinations(&[1, 2], 4), 3); // 1111, 112, 22
 assert_eq!(sequences(&[1, 2], 4), 5); // i 121 i 211
 ```
 
-Kad su predmeti spolja, svi primerci prvog se dodaju pre drugog, pa svaki izbor ima samo jedan redosled. Kad je spolja zbir, na svako mesto može da dođe bilo koji predmet. O toj razlici govori stranica [Kombinacije](pojam:kombinacije).
+Kad su predmeti spolja, svi primerci prvog se dodaju pre drugog, pa svaki izbor ima samo jedan redosled. Kad je spolja zbir, na svako mesto može da dođe bilo koji predmet. O toj razlici govori stranica [Kombinacije](pojam:kombinacije), a zadatak [Combination Sum IV](problem:0377#zadatak) pokazuje obe tabele jednu ispod druge.
 
 ## Cela tabela u jednom broju
 

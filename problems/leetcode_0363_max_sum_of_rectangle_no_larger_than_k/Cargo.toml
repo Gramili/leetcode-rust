@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0363_max_sum_of_rectangle_no_larger_than_k"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

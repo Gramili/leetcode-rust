@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task scheduling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Task scheduling</h1><p><b>Raspored sa razmakom.</b> Isti posao sme ponovo tek posle zadatog razmaka. Da li može, i koliko najmanje traje, određuje samo onaj posao kog ima najviše.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Dat je skup poslova, neki se ponavljaju, i pravilo: <b>između dva ista mora da prođe bar k koraka.</b> Traži se redosled koji to poštuje. Ista stvar se sreće kao:</p>
+<ul><li>program koji preuzima strane sa mnogo sajtova, a isti sajt ne sme da pita češće nego na svakih nekoliko sekundi;</li><li>spisak pesama u kom dve pesme istog izvođača ne idu blizu jedna drugoj;</li><li>mašina koja posle iste operacije mora da se ohladi;</li><li>reklame, od kojih se ista ne ponavlja u istom bloku.</li></ul>
+<p>Pitanje ima dva oblika. U prvom su pauze <b>zabranjene</b>, i redosled ili postoji ili ne postoji. To je zadatak <a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html">Rearrange String k Distance Apart</a>. U drugom su pauze dozvoljene, i traži se najkraće trajanje.</p></div></section>
+<section><h3>Ključno zapažanje</h3><div><p>Sve odlučuje posao kog ima najviše. Neka se javlja m puta. Između njegovih pojavljivanja ima m − 1 razmaka, svaki bar k:</p>
+<div class="strip"><div class="step"><span>k = 3, posao A tri puta</span><div class="cells"><span class="c active"><b>A</b><small>0</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>A</b><small>3</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>A</b><small>6</small></span></div></div><div class="step"><span>i B tri puta</span><div class="cells"><span class="c active"><b>A</b><small>0</small></span><span class="c compare"><b>B</b><small>1</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>A</b><small>3</small></span><span class="c compare"><b>B</b><small>4</small></span><span class="c ghost"><b>&nbsp;</b></span><span class="c active"><b>A</b><small>6</small></span><span class="c compare"><b>B</b><small>7</small></span></div></div><div class="step"><span>ostali u praznine</span><div class="cells"><span class="c active"><b>A</b><small>0</small></span><span class="c compare"><b>B</b><small>1</small></span><span class="c found"><b>C</b><small>2</small></span><span class="c active"><b>A</b><small>3</small></span><span class="c compare"><b>B</b><small>4</small></span><span class="c found"><b>D</b><small>5</small></span><span class="c active"><b>A</b><small>6</small></span><span class="c compare"><b>B</b><small>7</small></span></div></div></div>
+<p>Neka se toliko puta, m, javlja c različitih poslova. Tada je potrebno bar <b>(m − 1) · k + c</b> mesta. Poslova ima n, pa sledi:</p>
+<ul><li><b>bez pauza</b> raspored postoji tačno kada je (m − 1) · k + c ≤ n;</li><li><b>sa pauzama</b> je najkraće trajanje veći od brojeva n i (m − 1) · k + c.</li></ul>
+<p>Izraz važi za k ≥ 1. Kad je k 0 ili 1, svaki redosled je dobar.</p>
+<pre><span class="t-com">/// Najmanji broj koraka kad su pauze dozvoljene; `gap` je bar 1.</span>
+<span class="t-kw">fn</span> shortest(tasks: &amp;<span class="t-ty">str</span>, gap: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> count = [0_usize; <span class="t-num">26</span>];
+    tasks.bytes().for_each(|b| count[(b - <span class="t-num">b'a'</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span>] += <span class="t-num">1</span>);
+    <span class="t-kw">let</span> most = *count.iter().max().unwrap();
+    <span class="t-kw">if</span> most == <span class="t-num">0</span> {
+        <span class="t-kw">return</span> <span class="t-num">0</span>;
+    }
+    <span class="t-kw">let</span> tops = count.iter().filter(|&amp;&amp;c| c == most).count();
+    ((most - <span class="t-num">1</span>) * gap + tops).max(tasks.len())
+}
+
+<span class="t-com">// a _ _ a _ _ a: četiri pauze, od kojih b i c popune dve</span>
+assert_eq!(shortest(<span class="t-num">"aaabc"</span>, <span class="t-num">3</span>), <span class="t-num">7</span>);
+<span class="t-com">// staje bez pauza</span>
+assert_eq!(shortest(<span class="t-num">"aabbcc"</span>, <span class="t-num">3</span>), <span class="t-num">6</span>);
+assert_eq!(shortest(<span class="t-num">"aaabc"</span>, <span class="t-num">1</span>), <span class="t-num">5</span>);</pre>
+<p>U zadacima se razmak zadaje na dva načina. „Bar k mesta jedno od drugog“ znači k − 1 drugih između. „Bar k koraka hlađenja <b>između</b>“ znači da je razmak k + 1. Pre računanja proveri koji je.</p></div></section>
+<section><h3>Raspored korak po korak</h3><div><p>Kad redosled treba i napraviti, pravilo je <a href="pohlepni-izbor.html">pohlepno</a>: od poslova koji trenutno smeju uzmi onaj kog je ostalo najviše. <a href="binaryheap.html">Gomila</a> drži one koji smeju, a <a href="vecdeque.html">red</a> one koji čekaju. Svi čekaju isto dugo, pa iz reda izlaze istim redom kojim su ušli.</p>
+<pre><span class="t-kw">use</span> std::collections::{<span class="t-ty">BinaryHeap</span>, <span class="t-ty">VecDeque</span>};
+
+<span class="t-com">/// `None` je pauza. Razmak mora da bude bar 1.</span>
+<span class="t-kw">fn</span> schedule(jobs: &amp;[(&amp;'static <span class="t-ty">str</span>, <span class="t-ty">u32</span>)], gap: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Option</span>&lt;&amp;'static <span class="t-ty">str</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> ready: <span class="t-ty">BinaryHeap</span>&lt;(<span class="t-ty">u32</span>, &amp;<span class="t-ty">str</span>)&gt; =
+        jobs.iter().filter(|j| j.<span class="t-num">1</span> &gt; <span class="t-num">0</span>).map(|&amp;(name, n)| (n, name)).collect();
+    <span class="t-com">// trenutak od kog posao opet sme, i koliko ga je ostalo</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting: <span class="t-ty">VecDeque</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">u32</span>, &amp;<span class="t-ty">str</span>)&gt; = <span class="t-ty">VecDeque</span>::new();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> plan = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> !ready.is_empty() || !waiting.is_empty() {
+        <span class="t-kw">let</span> now = plan.len();
+        <span class="t-kw">if</span> waiting.front().is_some_and(|w| w.<span class="t-num">0</span> &lt;= now) {
+            <span class="t-kw">let</span> (_, left, name) = waiting.pop_front().unwrap();
+            ready.push((left, name));
+        }
+        <span class="t-kw">let</span> next = ready.pop();
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>((left, name)) = next
+            &amp;&amp; left &gt; <span class="t-num">1</span>
+        {
+            waiting.push_back((now + gap, left - <span class="t-num">1</span>, name));
+        }
+        plan.push(next.map(|(_, name)| name));
+    }
+    plan
+}
+
+<span class="t-kw">let</span> plan = schedule(&amp;[(<span class="t-num">"a"</span>, <span class="t-num">3</span>), (<span class="t-num">"b"</span>, <span class="t-num">1</span>), (<span class="t-num">"c"</span>, <span class="t-num">1</span>)], <span class="t-num">3</span>);
+<span class="t-kw">let</span> text: <span class="t-ty">Vec</span>&lt;_&gt; = plan.iter().map(|p| p.unwrap_or(<span class="t-num">"-"</span>)).collect();
+assert_eq!(text.concat(), <span class="t-num">"acba--a"</span>);</pre>
+<p>Kad su pauze zabranjene, prvo <code>None</code> znači da raspored ne postoji. Zašto je izbor najčešćeg bezbedan, dokazano je zamenom slova u zadatku <a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html#najbolje_slovo">358</a>, a oblik sa redom je prikazan <a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html#gomila">korak po korak</a>.</p></div></section>
+<section><h3>Raspored bez biranja</h3><div><p>Ako su svi poslovi poznati unapred, mesta mogu da se izračunaju. Najčešći poslovi otvaraju m − 1 blokova, a ostali se dele po blokovima <a href="kruzni-raspored.html">ukrug</a>. Svaki posao u jedan blok uđe najviše jednom, pa je razmak bar dužina bloka. Bitno je samo da poslovi sa m − 1 pojavljivanja krenu od prvog bloka; ostali mogu bilo kojim redom. To je <a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html#blokovi">izabrano rešenje</a> istog zadatka: O(n), bez gomile.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Razmak je drugačiji za svaki posao.</b> Formula tada ne važi, a red više nije dovoljan, jer ko kasnije uđe može ranije da izađe. Umesto reda dolazi druga gomila, uređena po trenutku kad posao opet sme. Pohlepni izbor tada više nije ni sigurno najbolji.</li><li><b>Poslovi zavise jedan od drugog.</b> To je <a href="topolosko-sortiranje.html">topološko uređivanje</a>. Sa zavisnostima i razmakom zajedno problem je u opštem slučaju težak, i koriste se približna pravila.</li><li><b>Cilj je pravednost, a ne razmak.</b> Kad niko ne sme dugo da čeka, dovoljan je <a href="kruzni-raspored.html">kružni raspored</a>. On razmak ne garantuje: kad ostane samo jedan učesnik, njegovi poslovi idu jedan za drugim.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Uzimanje „prvog koji sme“</b> umesto najčešćeg. Radi na lakim primerima, a zapne kad je mesta taman koliko treba. U zadatku <a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html#zadatak">358</a> to pokazuje već početni primer.</li><li><b>Zaboravljeno c.</b> Izraz (m − 1) · k + 1 je tačan samo kad je najčešći posao jedan.</li><li><b>Zaboravljeno n.</b> Kad ima mnogo različitih poslova, (m − 1) · k + c je manje od broja poslova, a trajanje ne može da bude kraće od n.</li><li><b>k = 0.</b> Red dužine nula se nikad ne „napuni“, a deljenje sa k prekine program. Najlakše je taj slučaj odvojiti na početku.</li><li><b>Prelivanje.</b> Proizvod (m − 1) · k raste kao kvadrat dužine ulaza, i lako pređe 32 bita.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Formula je O(n) za <a href="prebrojavanje.html">prebrojavanje</a>. Raspored sa gomilom je O(n log σ) za σ različitih poslova, a i svaka pauza je po jedan korak. Raspored po blokovima je O(n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0358_rearrange_string_k_distance_apart/index.html">358. Rearrange String k Distance Apart</a>: Premesti slova tako da su dva ista bar k mesta jedno od drugog, ili utvrdi da to ne može.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binaryheap.html">BinaryHeap</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="golubiji-princip.html">Pigeonhole principle</a><a class="tag" href="red.html">Queue</a><a class="tag" href="kruzni-raspored.html">Round robin</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":171,"of":188,"prev":{"name":"Table join","href":"spajanje-tabela.html"},"next":{"name":"Three-color DFS","href":"dfs-sa-tri-boje.html"}}]);</script>
+</body>
+</html>

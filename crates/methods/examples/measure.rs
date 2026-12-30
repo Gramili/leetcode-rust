@@ -1363,6 +1363,24 @@ fn main() {
         },
     );
 
+    // Ključeva je oko √n, manji su češći. Isti sme ponovo 8 koraka kasnije.
+    let spaced = |n: usize| {
+        let (mut random, keys) = (Random(43), n.isqrt() + 2);
+        (0..n)
+            .map(|i| (random.below(keys).min(random.below(keys)) as u64, i))
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "razmak-istih-poslova",
+        "poslova; ključeva oko √n, razmak 8 koraka",
+        &[100, 10_000, 100_000],
+        ways! {
+            "pregled svih ključeva u svakom koraku", ALL, |n| { let all = spaced(n); cell(|_| all.clone(), |v| spaced_jobs::spaced_order_naive(v, 8)) };
+            "spaced_order, gomila i red", ALL, |n| { let all = spaced(n); cell(|_| all.clone(), |v| spaced_jobs::spaced_order(v, 8)) };
+            "CooldownQueue, dodaj pa uzmi sve", ALL, |n| { let all = spaced(n); cell(|_| all.clone(), |v| { let mut q = spaced_jobs::CooldownQueue::new(8); for (k, j) in v { q.push(k, j); } let (mut now, mut seen) = (0, 0); loop { match q.pop(now) { spaced_jobs::Next::Ready(_, j) => { seen ^= j; now += 1; } spaced_jobs::Next::WaitUntil(at) => now = at, spaced_jobs::Next::Empty => break seen } } }) };
+        },
+    );
+
     // `moved` stavki je prevučeno na slučajno mesto; ključ je novo mesto stavke.
     let dragged = |n: usize, moved: usize| {
         let mut random = Random(41);
@@ -1588,6 +1606,130 @@ fn main() {
             "za svaku traži sledeću", 1_000, |n| { let v = line(n); cell(|_| (), |()| search_each_next(&v)) };
             "separate_chains", ALL, |n| { let v = line(n); cell(|_| (), |()| chain_segments::separate_chains(&v)) };
             "one_path", ALL, |n| { let v = line(n); cell(|_| (), |()| chain_segments::one_path(&v)) };
+        },
+    );
+
+    // Sve se izda, pa se n puta vrati slučajan broj i odmah izda sledeći.
+    let returned = |n: usize| {
+        let mut random = Random(47);
+        (0..n).map(|_| random.below(n)).collect::<Vec<_>>()
+    };
+    table.add(
+        "slobodan-broj",
+        "brojeva; svi se izdaju, pa n puta vraćanje i nova dodela",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "niz oznaka, prolaz od početka", 10_000, |n| { let back = returned(n); cell(|_| (), |()| { let mut free = vec![false; n]; back.iter().fold(0, |seen, &b| { free[b] = true; let at = free.iter().position(|f| *f).unwrap(); free[at] = false; seen ^ at }) }) };
+            "BTreeSet slobodnih", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut free: std::collections::BTreeSet<usize> = (0..n).collect(); while free.pop_first().is_some() {} back.iter().fold(0, |seen, &b| { free.insert(b); seen ^ free.pop_first().unwrap() }) }) };
+            "LowestFree, uvek najmanji", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut pool = number_pool::LowestFree::new(n); while pool.take().is_some() {} back.iter().fold(0, |seen, &b| { pool.give_back(b); seen ^ pool.take().unwrap() }) }) };
+            "NumberPool, bilo koji", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut pool = number_pool::NumberPool::new(n); while pool.take().is_some() {} back.iter().fold(0, |seen, &b| { pool.give_back(b); seen ^ pool.take().unwrap() }) }) };
+        },
+    );
+
+    // Jedan naslov, a pod njim poglavlja, svako sa dve podstavke.
+    let outline = |n: usize| {
+        (0..n)
+            .map(|i| {
+                if i == 0 {
+                    0
+                } else {
+                    1 + usize::from(i % 3 != 1)
+                }
+            })
+            .collect::<Vec<usize>>()
+    };
+    table.add(
+        "stablo-iz-uvlacenja",
+        "redova u tri nivoa; roditelj svakog reda iz dubine",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "unazad do prvog plićeg", 10_000, |n| { let d = outline(n); cell(|_| (), |()| (0..d.len()).map(|i| (0..i).rev().find(|&j| d[j] < d[i])).collect::<Vec<_>>()) };
+            "parents", ALL, |n| { let d = outline(n); cell(|_| (), |()| indented::parents(d.iter().copied())) };
+            "parents_by_width", ALL, |n| { let d = outline(n); cell(|_| (), |()| indented::parents_by_width(d.iter().copied())) };
+        },
+    );
+
+    // Celina 2^20 × 2^20 isečena na n delova; odgovor je „da“, pa niko ne
+    // sme da stane ranije.
+    let cut = |n: usize| {
+        let mut random = Random(59);
+        let mut parts = vec![[0, 0, 1 << 20, 1 << 20]];
+        while parts.len() < n {
+            let i = random.below(parts.len());
+            let side = random.below(2);
+            let [from, to] = [parts[i][side], parts[i][side + 2]];
+            if to - from > 1 {
+                let middle = from + 1 + random.below((to - from - 1) as usize) as i32;
+                let mut right = parts[i];
+                (parts[i][side + 2], right[side]) = (middle, middle);
+                parts.push(right);
+            }
+        }
+        parts
+    };
+    let as_lists = move |n: usize| cut(n).iter().map(|p| p.to_vec()).collect::<Vec<_>>();
+    table.add(
+        "tacno-pokrivanje",
+        "delova u dve ose; sve je u redu",
+        &[20, 1_000, 20_000],
+        ways! {
+            "svaki par (zadatak 391)", 1_000, |n| { let p = as_lists(n); cell(|_| p.clone(), leetcode_0391_perfect_rectangle::every_pair::is_rectangle_cover) };
+            "površina i temena (zadatak 391)", ALL, |n| { let p = as_lists(n); cell(|_| p.clone(), leetcode_0391_perfect_rectangle::corners::is_rectangle_cover) };
+            "check_area, i mesto greške", ALL, |n| {
+                let p: Vec<_> = cut(n).iter().map(|p| ((p[0], p[2]), (p[1], p[3]))).collect();
+                cell(|_| (), |()| exact_cover::check_area(&p, ((0, 1 << 20), (0, 1 << 20))))
+            };
+        },
+    );
+
+    // Svaka jedinica je vezana za slučajnu raniju, a pitanja su slučajna.
+    let units = |n: usize| {
+        let mut random = Random(83);
+        let pair = |a: usize, b: usize| vec![format!("j{a}"), format!("j{b}")];
+        let known: Vec<_> = (1..n).map(|i| pair(i, random.below(i))).collect();
+        let ratios: Vec<f64> = (1..n)
+            .map(|_| 0.5 + random.below(100) as f64 / 64.0)
+            .collect();
+        let asked: Vec<_> = (0..n)
+            .map(|_| pair(random.below(n), random.below(n)))
+            .collect();
+        (known, ratios, asked)
+    };
+    table.add(
+        "preracunavanje-jedinica",
+        "jedinica; upis svih odnosa i isto toliko pitanja",
+        &[10, 1_000, 100_000],
+        ways! {
+            "obilazak za svako pitanje (zadatak 399)", 1_000, |n| { let u = units(n); cell(|_| u.clone(), |(k, r, q)| leetcode_0399_evaluate_division::walk::calc_equation(k, r, q)) };
+            "jedinica grupe, odnosi miruju (zadatak 399)", ALL, |n| { let u = units(n); cell(|_| u.clone(), |(k, r, q)| leetcode_0399_evaluate_division::one_unit::calc_equation(k, r, q)) };
+            "Ratios", ALL, |n| {
+                let u = units(n);
+                cell(|_| u.clone(), |(k, r, q)| {
+                    let mut known = known_ratios::Ratios::new(1e-9);
+                    for (pair, ratio) in k.iter().zip(r) {
+                        known.relate(pair[0].as_str(), pair[1].as_str(), ratio).unwrap();
+                    }
+                    q.iter().map(|p| known.ratio(p[0].as_str(), p[1].as_str()).unwrap_or(-1.0)).collect::<Vec<_>>()
+                })
+            };
+        },
+    );
+
+    // Napuni skup, pa n puta izbaci jednog, dodaj novog i izvuci slučajnog.
+    let picked = |n: usize| {
+        let mut random = Random(53);
+        (0..n)
+            .map(|i| (i as u64 * 7919, (n + i) as u64 * 7919, random.below(n)))
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "slucajan-clan",
+        "članova; n puta izbaci, dodaj i izvuci slučajnog",
+        &[10, 1_000, 100_000],
+        ways! {
+            "HashSet, prolaz do k-tog", 1_000, |n| { let v = picked(n); cell(|_| (), |()| { let mut set: HashSet<u64> = v.iter().map(|s| s.0).collect(); v.iter().fold(0, |seen, s| { set.remove(&s.0); set.insert(s.1); seen ^ set.iter().nth(s.2).unwrap() }) }) };
+            "samo Vec", 1_000, |n| { let v = picked(n); cell(|_| (), |()| { let mut all: Vec<u64> = v.iter().map(|s| s.0).collect(); v.iter().fold(0, |seen, s| { let at = all.iter().position(|m| *m == s.0).unwrap(); all.swap_remove(at); if !all.contains(&s.1) { all.push(s.1); } seen ^ all[s.2] }) }) };
+            "RandomSet, niz i mapa mesta", ALL, |n| { let v = picked(n); cell(|_| (), |()| { let mut set = random_member::RandomSet::default(); for s in &v { set.insert(s.0); } v.iter().fold(0, |seen, s| { set.remove(&s.0); set.insert(s.1); seen ^ set.pick(|_| s.2).unwrap() }) }) };
         },
     );
 

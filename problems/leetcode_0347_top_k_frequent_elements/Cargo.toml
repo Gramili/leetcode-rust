@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0347_top_k_frequent_elements"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

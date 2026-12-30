@@ -2,7 +2,7 @@
 title: Carry propagation
 serbian: Prenos cifre
 summary: Računanje sa proizvoljno velikim brojevima, cifra po cifru, kao na papiru.
-related: matematika, povezana-lista, izmena-u-mestu, mnozenje-na-papiru, sabiranje-po-blokovima, binarni-zapis
+related: matematika, povezana-lista, izmena-u-mestu, mnozenje-na-papiru, sabiranje-po-blokovima, binarni-zapis, udvostrucavanje, xor
 ---
 ## Ideja
 
@@ -93,6 +93,27 @@ fn add_big(a: &[u32], b: &[u32]) -> Vec<u32> {
 
 assert_eq!(add_big(&[u32::MAX], &[1]), [0, 1]);
 ```
+
+## Prenos unapred
+
+Prenos koji putuje mesto po mesto je najsporiji deo sabiranja. Može i drugačije: za svako mesto se zapiše da li prenos **pravi** (dve jedinice) i da li ga **propušta** (tačno jedna). Dve susedne grupe se onda spoje u jednu dvaput dužu, pa je za 32 bita dovoljno pet koraka:
+
+```rust
+fn add(a: u32, b: u32) -> u32 {
+    let (mut make, mut pass) = (a & b, a ^ b);
+    for reach in [1, 2, 4, 8, 16] {
+        // izlazi prenos iz desne grupe, a leva ga propusti
+        make |= pass & (make << reach);
+        pass &= pass << reach;
+    }
+    a ^ b ^ (make << 1)
+}
+
+assert_eq!(add(942, 9465), 10_407);
+assert_eq!(add(u32::MAX, 1), 0); // prenos kroz sva 32 mesta
+```
+
+Tako su građeni sabirači u procesoru. Sva tri načina, jedan pored drugog: [Sum of Two Integers](problem:0371#prenos_unapred).
 
 ## Na šta paziti
 

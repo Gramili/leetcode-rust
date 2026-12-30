@@ -1,0 +1,141 @@
+// Visitor: UML osnovnog primera i tri cela programa. Oblik je opisan u scripts/dev/OBRASCI.md („Primeri i UML“).
+LC.examples({
+  uml: {
+    file: "visitor",
+    rows: [["Words", "Markdown"], ["Visitor", "Block"], ["Heading", "Paragraph", "Quote", "Image", "Group"]],
+    classes: {
+      Words: { kind: "struct", role: "ConcreteVisitor", fields: ["count: usize"] },
+      Markdown: { kind: "struct", role: "ConcreteVisitor", fields: ["lines: Vec<String>"] },
+      Visitor: { kind: "trait", role: "Visitor", methods: ["heading(text)", "paragraph(text)", "quote(text)", "image(text)"] },
+      Block: { kind: "trait", role: "Element", methods: ["accept(visitor)"] },
+      Heading: { kind: "struct", fields: ["0: String"] }, Paragraph: { kind: "struct", fields: ["0: String"] }, Quote: { kind: "struct", fields: ["0: String"] }, Image: { kind: "struct", fields: ["0: String"] },
+      Group: { kind: "struct", role: "Composite", fields: ["0: Vec<Box<dyn Block>>"] },
+    },
+    relations: [
+      ["Words", "implements", "Visitor"], ["Markdown", "implements", "Visitor"], ["Block", "uses", "Visitor"],
+      ["Heading", "implements", "Block"], ["Paragraph", "implements", "Block"], ["Quote", "implements", "Block"], ["Image", "implements", "Block"], ["Group", "implements", "Block"],
+    ],
+    note: "Dve porodice, operacije gore i delovi dokumenta dole, a između njih samo jedna veza. Nova operacija je nova kutija u gornjem redu, i ništa drugo se ne menja. Nova <b>vrsta</b> dela traži novu metodu u <code>Visitor</code>, i time izmenu svake kutije gore.",
+    sequence: {
+      actors: ["words", "Group", "Quote", "Words"],
+      messages: [
+        ["words", "Group", "accept(visitor)"], ["Group", "Quote", "accept(visitor)"], ["Quote", "Words", "quote(\"polako peci\")"], ["Words", "Words", "add(text)"],
+        ["Words", "Quote", "", "back"], ["Quote", "Group", "", "back"], ["Group", "words", "count je sada 2", "back"],
+      ],
+    },
+    sequenceNote: "Grupa sa jednim citatom. Izbor koda se dešava dvaput: <code>accept</code> bira prema vrsti dela, a <code>quote</code> prema vrsti posetioca. Zato se ovaj postupak zove <i>double dispatch</i>.",
+  },
+  list: [
+    {
+      file: "expression", title: "Formula u tabeli", height: 330,
+      lead: "Formula iz ćelije se računa, ali se i ispisuje korisniku. Oba posla prolaze kroz isto stablo, a daju rezultate različitog tipa.",
+      nodes: {
+        mul: { at: [300, 20, 160, 56], title: "Mul", lines: ["–"] },
+        add: { at: [130, 120, 180, 56], title: "Add", lines: ["–"] },
+        b1: { at: [470, 120, 140, 56], title: "Cell B1", lines: ["–"] },
+        a1: { at: [40, 220, 140, 56], title: "Cell A1", lines: ["–"] },
+        two: { at: [250, 220, 140, 56], title: "Num 2", lines: ["–"] },
+        note: { at: [560, 312], text: "posetilac: još nijedan" },
+      },
+      wires: { e1: { from: "mul", to: "add" }, e2: { from: "mul", to: "b1" }, e3: { from: "add", to: "a1" }, e4: { from: "add", to: "two" } },
+      steps: [
+        { say: "Formula <code>(A1 + 2) * B1</code> je stablo. Zagrada u njemu nema: redosled računanja je oblik stabla.", hl: ["let sum", "let formula"], on: ["mul", "add", "b1", "a1", "two"] },
+        { say: "Posetilac <code>Print</code> kreće od listova. <code>accept</code> prvo obiđe decu, pa posetiocu preda njihove <b>rezultate</b>, a ne čvorove.", hl: ["type Out = (String, bool)", "v.add(a, b)"], on: ["a1", "two", "add", "e3", "e4"], set: { a1: { lines: ["\"A1\""] }, two: { lines: ["\"2\""] }, add: { lines: ["\"A1 + 2\", zbir"] }, note: { text: "posetilac: Print" } } },
+        { say: "Proizvod dobija tekst levo i podatak da je to zbir, pa dodaje zagrade. Bez tog drugog podatka bi ispisao <code>A1 + 2 * B1</code>, a to je druga formula.", hl: ["if sum { format!(\"({t})\") }", "accept(&mut Print)"], out: ["(A1 + 2) * B1"], ok: ["mul"], on: ["e1", "e2"], old: ["add", "b1", "a1", "two"], set: { b1: { lines: ["\"B1\""] }, mul: { lines: ["(A1 + 2) * B1"] }, note: { text: "zagrada samo gde je potrebna" } } },
+        { say: "Drugi posetilac, <code>Eval</code>, za isti obilazak bira drugi tip rezultata: <code>Option&lt;i64&gt;</code>. Stablo nije menjano.", hl: ["type Out = Option<i64>", "Eval(&full)"], out: ["Some(21)"], ok: ["mul"], old: ["add", "b1", "a1", "two"], set: { a1: { lines: ["Some(5)"] }, two: { lines: ["Some(2)"] }, add: { lines: ["Some(7)"] }, b1: { lines: ["Some(3)"] }, mul: { lines: ["Some(21)"] }, note: { text: "posetilac: Eval, A1 = 5, B1 = 3" } } },
+        { say: "Tabela sada nema ćeliju B1. List vraća <code>None</code>, a <code>?</code> u proizvodu ga prenosi do vrha. Isti oblik pokriva i prekoračenje, preko <code>checked_mul</code>.", hl: ["a?.checked_mul(b?)", "Eval(&full[..1])"], out: ["None"], bad: ["b1", "mul", "e2"], old: ["add", "a1", "two"], set: { b1: { lines: ["None"] }, mul: { lines: ["None"] }, note: { text: "posetilac: Eval, B1 ne postoji" } } },
+      ],
+      uml: {
+        rows: [["Expr", "Visitor"], [null, "Eval", "Print"]],
+        classes: {
+          Expr: { kind: "enum", role: "Element", fields: ["Num(i64)", "Cell(&str)", "Add(Box<Expr>, Box<Expr>)", "Mul(Box<Expr>, Box<Expr>)"], methods: ["accept(v: &mut V): V::Out"] },
+          Visitor: { kind: "trait", role: "Visitor", fields: ["type Out"], methods: ["num(value): Out", "cell(name): Out", "add(a: Out, b: Out): Out", "mul(a: Out, b: Out): Out"] },
+          Eval: { kind: "struct", role: "ConcreteVisitor", fields: ["Out = Option<i64>"] },
+          Print: { kind: "struct", role: "ConcreteVisitor", fields: ["Out = (String, bool)"] },
+        },
+        relations: [["Expr", "uses", "Visitor"], ["Eval", "implements", "Visitor"], ["Print", "implements", "Visitor"]],
+        note: "U knjizi posetilac ne vraća ništa, nego rezultat skuplja u svojim poljima. Ovde je rezultat pridruženi tip <code>Out</code>, pa <code>Print</code> nema nijedno polje. Čvorovi su <code>enum</code>, i zato od porodice elemenata ostaje jedna kutija.",
+      },
+      article: [
+        ["Problem", "<p>Računanje, ispis, spisak ćelija od kojih formula zavisi, uprošćavanje: poslova je sve više, a vrsta čvorova malo. Kad je svaki posao metoda na čvoru, taj tip zna i za brojeve i za boje na ekranu.</p>"],
+        ["Obilazak na jednom mestu", "<p>Redosled obilaska, prvo deca pa čvor, napisan je samo u <code>accept</code>. Posetilac zato ne može da zaboravi da obiđe desno dete. Cena je što ne može ni da ga <b>preskoči</b>: uslovni izraz, gde se računa samo jedna grana, ovako ne ide.</p>"],
+        ["Zamka: kad je match dovoljan", "<p>Pošto je <code>Expr</code> običan <code>enum</code>, svaki posao može da bude i funkcija sa svojim <code>match</code>-om. Posetilac se isplati tek kad ima mnogo poslova sa <b>istim</b> obilaskom. Za dva posla, kao ovde, i jedno i drugo je u redu.</p>"],
+        ["U stvarnom kodu", "<p>Obilazak je rekurzivan, pa veoma duboka formula može da prepuni stack. Programi koji primaju tuđe formule zato ograničavaju dubinu već pri čitanju. Kako se od teksta dobija ovakvo stablo pokazuje <a href=\"../interpreter/index.html\">Interpreter</a>.</p>"],
+      ],
+    },
+    {
+      file: "invoice_tax", title: "Porez u dve države", height: 380,
+      lead: "Ista faktura se oporezuje po pravilima različitih država. Pravila se menjaju često, a vrste stavki skoro nikad.",
+      nodes: {
+        i1: { at: [30, 20, 210, 56], title: "Book", lines: ["1000"] }, i2: { at: [30, 100, 210, 56], title: "Food", lines: ["600"] },
+        i3: { at: [30, 180, 210, 56], title: "Food", lines: ["800"] }, i4: { at: [30, 260, 210, 56], title: "Service", lines: ["500 × 2 sata"] },
+        home: { at: [520, 60, 210, 76], title: "Home", lines: ["tax: 0"] }, abroad: { at: [520, 210, 210, 76], title: "Abroad", lines: ["tax: 0", "slobodno: 1000"] },
+        note: { at: [380, 360], text: "stavke ne znaju nijednu stopu" },
+      },
+      wires: { h1: { from: "i1", to: "home", hidden: true }, a1: { from: "i1", to: "abroad", hidden: true }, h2: { from: "i2", to: "home", hidden: true }, a2: { from: "i2", to: "abroad", hidden: true }, h3: { from: "i3", to: "home", hidden: true }, a3: { from: "i3", to: "abroad", hidden: true }, h4: { from: "i4", to: "home", hidden: true }, a4: { from: "i4", to: "abroad", hidden: true } },
+      steps: [
+        { say: "Svaka država je jedan posetilac, sa po jednom metodom za svaku vrstu stavke. Celo pravilo države se čita na jednom mestu.", hl: ["trait TaxRules", "let mut home", "let mut abroad"], on: ["home", "abroad"] },
+        { say: "Knjiga: kod kuće 10 %, a napolju ništa. Prazno telo metode je odluka, i zato mora da se napiše; prevodilac ne dozvoljava da se izostavi.", hl: ["fn book(&mut self, _price: u32) {}", "price / 10; // 10 %"], out: ["kod kuće 100, napolju 0"], show: ["h1", "a1"], on: ["i1", "h1", "a1"], old: ["home", "abroad"], set: { home: { lines: ["tax: 100"] }, note: { text: "1000 → 100 i 0" } } },
+        { say: "Hrana od 600 je napolju cela ispod granice od 1000. Pravilo pamti da je od granice ostalo 400.", hl: ["price.min(self.free_left)", "self.free_left -= free"], out: ["kod kuće 160, napolju 0"], hide: ["h1", "a1"], show: ["h2", "a2"], on: ["i2", "h2", "a2", "abroad"], old: ["home"], set: { home: { lines: ["tax: 160"] }, abroad: { lines: ["tax: 0", "slobodno: 400"] }, note: { text: "600 → 60 i 0" } } },
+        { say: "Druga hrana, 800: slobodno je još 400, a na ostalih 400 ide 25 %. Posetilac ovo može jer ima <b>svoje stanje</b> i vidi sve stavke redom. Metoda na samoj stavci ne bi znala za prethodnu.", hl: ["(price - free) / 4; // 25 %"], out: ["kod kuće 240, napolju 100"], hide: ["h2", "a2"], show: ["h3", "a3"], on: ["i3", "h3", "a3", "abroad"], old: ["home"], set: { home: { lines: ["tax: 240"] }, abroad: { lines: ["tax: 100", "slobodno: 0"] }, note: { text: "800 → 80 i 100" } } },
+        { say: "Usluga ima drugi oblik: cenu sata i broj sati. Napolju se dva sata ne oporezuju, a kod kuće ide 20 % na 1000.", hl: ["rules.service(", "if hours > 2", "price / 5; // 20 %"], out: ["kod kuće 440, napolju 100"], hide: ["h3", "a3"], show: ["h4", "a4"], ok: ["home", "abroad"], on: ["i4", "h4", "a4"], set: { home: { lines: ["tax: 440"] }, note: { text: "1000 → 200 i 0" } } },
+      ],
+      uml: {
+        rows: [["Home", "Abroad"], ["TaxRules", "Item"], ["Book", "Food", "Service"]],
+        classes: {
+          Home: { kind: "struct", role: "ConcreteVisitor", fields: ["tax: u32"] },
+          Abroad: { kind: "struct", role: "ConcreteVisitor", fields: ["tax: u32", "free_left: u32"] },
+          TaxRules: { kind: "trait", role: "Visitor", methods: ["book(price)", "food(price)", "service(price, hours)"] },
+          Item: { kind: "trait", role: "Element", methods: ["accept(rules)"] },
+          Book: { kind: "struct", role: "ConcreteElement", fields: ["price: u32"] }, Food: { kind: "struct", role: "ConcreteElement", fields: ["price: u32"] }, Service: { kind: "struct", role: "ConcreteElement", fields: ["hourly: u32", "hours: u32"] },
+        },
+        relations: [["Home", "implements", "TaxRules"], ["Abroad", "implements", "TaxRules"], ["Item", "uses", "TaxRules"], ["Book", "implements", "Item"], ["Food", "implements", "Item"], ["Service", "implements", "Item"]],
+        note: "Metoda <code>service</code> prima dva podatka, a ostale jedan. To je razlika u odnosu na zajedničku metodu <code>price()</code> na stavci: posetilac dobija baš ono što ta vrsta ima.",
+      },
+      article: [
+        ["Problem", "<p>Metoda <code>tax(country)</code> na svakoj stavci razbaca pravila jedne države po svim vrstama. Kad država promeni zakon, menja se svaki od tih fajlova, i niko ne može da pročita ceo zakon na jednom mestu.</p>"],
+        ["Smer u kom se program menja", "<p>Posetilac je dobar kad stižu nove <b>operacije</b>, a vrste stoje. Ovde stižu države, dakle operacije. Da stalno stižu nove vrste stavki, svaka bi tražila izmenu svih država, i obrazac bi radio protiv nas.</p>"],
+        ["Zamka: redosled i zaokruživanje", "<p>Čim posetilac ima stanje, redosled stavki može da utiče na rezultat. Ovde ne utiče na zbir poreza na hranu, osim preko zaokruživanja: <code>/ 4</code> odbacuje ostatak za svaku stavku posebno. Pravilo o zaokruživanju zato treba da stoji uz poresko pravilo.</p>"],
+        ["U stvarnom kodu", "<p>Stope u ovom primeru su izmišljene. U pravom programu dolaze iz podešavanja i važe od određenog datuma, a posetilac drži samo <b>oblik</b> pravila: šta je oslobođeno, šta ima granicu.</p>"],
+      ],
+    },
+    {
+      file: "page_lint", title: "Pravila za veb stranicu", height: 350,
+      lead: "Stranica se proverava prema desetinama malih pravila. Većinu zanima jedna vrsta čvora, a svako pravilo mora da stigne do svakog mesta u stablu.",
+      nodes: {
+        h1: { at: [20, 30, 180, 56], title: "Heading 1", lines: ["Pite"] }, im: { at: [230, 30, 160, 56], title: "Image", lines: ["bez opisa"] }, sec: { at: [450, 30, 180, 56], title: "Section", lines: ["dvoje dece"] },
+        h3: { at: [330, 136, 180, 56], title: "Heading 3", lines: ["Sa sirom"] }, link: { at: [560, 136, 160, 56], title: "Link", lines: ["jedno dete"] },
+        im2: { at: [560, 242, 160, 56], title: "Image", lines: ["bez opisa"] },
+        vis: { at: [20, 230, 230, 76], title: "posetilac", lines: ["–"] },
+        note: { at: [380, 336], text: "dve slike bez opisa, samo jedna je greška" },
+      },
+      wires: { a: { from: "sec", to: "h3" }, b: { from: "sec", to: "link" }, c: { from: "link", to: "im2" } },
+      steps: [
+        { say: "Metode posetioca imaju podrazumevano ponašanje: uđi u decu, a listove preskoči. Zato pravilo piše samo ono što ga zanima.", hl: ["trait Visit", "fn heading(&mut self, _level: u8, _text: &str) {}"], on: ["vis"] },
+        { say: "Prvo pravilo gleda samo naslove. Kreće od nivoa 0, pa je naslov prvog nivoa u redu.", hl: ["impl Visit for Levels", "walk(&mut levels, &page)"], ok: ["h1"], on: ["vis"], dim: ["im"], set: { vis: { title: "Levels", lines: ["last: 1"] }, note: { text: "h1 posle ničega: u redu" } } },
+        { say: "Odeljak pravilo ne pominje, a ipak ulazi u njega, zahvaljujući podrazumevanoj metodi. Unutra je h3 odmah posle h1: preskočen je nivo.", hl: ["if level > self.last + 1", "println!(\"naslovi"], out: ["naslovi: [\"Sa sirom: h1 pa h3\"]"], bad: ["h3"], on: ["vis", "sec", "a"], old: ["h1"], dim: ["im", "link", "im2"], set: { vis: { lines: ["last: 3", "problema: 1"] }, note: { text: "3 > 1 + 1" } } },
+        { say: "Drugo pravilo: slika bez opisa. Prva je ukras van veze, i to je dozvoljeno, jer <code>inside</code> još nije tačno.", hl: ["walk(&mut links, &page)", "self.inside && alt.is_empty()"], ok: ["im"], on: ["vis"], dim: ["h1", "h3"], set: { vis: { title: "LinkText", lines: ["inside: false", "problema: 0"] }, note: { text: "ukras bez opisa je u redu" } } },
+        { say: "Na vezi pravilo piše svoju metodu: zapamti gde je bilo, označi da je unutra, pa <b>samo</b> pozove obilazak dece. Bez tog poziva slika ispod nikad ne bi bila posećena.", hl: ["std::mem::replace(&mut self.inside, true)"], on: ["vis", "link", "b", "c"], dim: ["h1", "h3"], set: { vis: { lines: ["inside: true", "problema: 0"] }, note: { text: "ulazak u vezu" } } },
+        { say: "Slika u vezi nema opis, pa veza nema nikakav tekst za onoga ko stranicu sluša. Na izlasku se vraća <b>prethodna</b> vrednost, a ne <code>false</code>, da pravilo radi i kad je obilazak ugnežđen.", hl: ["self.problems += 1", "self.inside = before", "println!(\"veza"], out: ["veza bez teksta: 1"], bad: ["im2", "c"], on: ["vis"], old: ["link"], dim: ["h1", "h3"], set: { vis: { lines: ["inside: false", "problema: 1"] }, note: { text: "ista vrsta čvora, drugo mesto: greška" } } },
+      ],
+      uml: {
+        rows: [["walk", "Node"], ["Visit"], ["Levels", "LinkText"]],
+        classes: {
+          walk: { kind: "fn", title: "walk(visitor, nodes)" },
+          Node: { kind: "enum", role: "Element", fields: ["Section(Vec<Node>)", "Heading(u8, &str)", "Image { alt: &str }", "Link(Vec<Node>)"] },
+          Visit: { kind: "trait", role: "Visitor", methods: ["section(children)", "heading(level, text)", "image(alt)", "link(children)"] },
+          Levels: { kind: "struct", role: "ConcreteVisitor", fields: ["last: u8", "problems: Vec<String>"], methods: ["heading(level, text)"] },
+          LinkText: { kind: "struct", role: "ConcreteVisitor", fields: ["inside: bool", "problems: usize"], methods: ["link(children)", "image(alt)"] },
+        },
+        relations: [["walk", "uses", "Node"], ["walk", "uses", "Visit"], ["Levels", "implements", "Visit"], ["LinkText", "implements", "Visit"]],
+        note: "Metode <code>accept</code> nema: njen posao radi slobodna funkcija <code>walk</code>, a <code>Node</code> o posetiocima ne zna ništa. Pravila u donjem redu pišu samo po jednu ili dve metode od četiri.",
+      },
+      article: [
+        ["Problem", "<p>Kad svako pravilo samo obilazi stablo, svako ima svoj <code>match</code> i svoju rekurziju. Pravilo koje zaboravi da uđe u odeljak ne pada, nego ćuti, i greške ispod njega niko ne vidi.</p>"],
+        ["Kontekst na putu do čvora", "<p>Ista slika je jednom ispravna, a jednom greška, u zavisnosti od toga gde stoji. Posetilac to zna jer sam kontroliše ulazak i izlazak iz veze. Obična petlja kroz sve slike na stranici tu razliku ne vidi.</p>"],
+        ["Zamka: podrazumevane metode ćute", "<p>Kad se doda nova vrsta čvora, <code>walk</code> neće da se prevede dok je ne obradi, ali pravila hoće: dobila su podrazumevanu praznu metodu. Zgodno je, ali niko neće podsetiti da i ona možda treba da je gledaju. U osnovnom primeru je obrnuto.</p>"],
+        ["U stvarnom kodu", "<p>Isti oblik ima paket <code>syn</code> za čitanje Rust koda: trait <code>Visit</code> sa metodom za svaku vrstu čvora i slobodne funkcije <code>visit_*</code> koje obilaze decu. I tamo je najčešća greška zaboravljen poziv te funkcije u sopstvenoj metodi.</p>"],
+      ],
+    },
+  ],
+});

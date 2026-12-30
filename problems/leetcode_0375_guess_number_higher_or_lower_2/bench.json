@@ -1,0 +1,13 @@
+{
+  "n": [
+    {"n": 2, "recursion": 17.0, "interval_dp": 130.2, "monotonic_queue": 165.8, "memo": 145.0, "upper_half": 129.5},
+    {"n": 5, "recursion": 467.0, "interval_dp": 287.1, "monotonic_queue": 323.4, "memo": 487.6, "upper_half": 256.2},
+    {"n": 8, "recursion": 12761.5, "interval_dp": 614.2, "monotonic_queue": 629.7, "memo": 1393.8, "upper_half": 508.8},
+    {"n": 12, "recursion": 1035712.5, "interval_dp": 1358.8, "monotonic_queue": 1215.9, "memo": 4077.3, "upper_half": 1049.2},
+    {"n": 15, "recursion": 28268261.5, "interval_dp": 2314.0, "monotonic_queue": 1844.0, "memo": 7265.0, "upper_half": 1674.1},
+    {"n": 30, "recursion": null, "interval_dp": 14728.6, "monotonic_queue": 7244.7, "memo": 51461.2, "upper_half": 9461.1},
+    {"n": 50, "recursion": null, "interval_dp": 61649.9, "monotonic_queue": 19042.8, "memo": 222623.4, "upper_half": 35342.3},
+    {"n": 100, "recursion": null, "interval_dp": 455491.1, "monotonic_queue": 70501.3, "memo": 1692869.2, "upper_half": 244144.3},
+    {"n": 200, "recursion": null, "interval_dp": 3579119.5, "monotonic_queue": 302834.3, "memo": 13341122.0, "upper_half": 1887751.5}
+  ]
+}

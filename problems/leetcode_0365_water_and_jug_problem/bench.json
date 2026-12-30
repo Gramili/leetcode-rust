@@ -1,0 +1,23 @@
+{
+  "coprime": [
+    {"n": 10, "states": 2296.8, "one_way": 31.1, "common_divisor": 30.2, "binary_gcd": 18.0},
+    {"n": 100, "states": 23770.3, "one_way": 258.1, "common_divisor": 47.8, "binary_gcd": 30.5},
+    {"n": 1000, "states": 241270.2, "one_way": 2503.8, "common_divisor": 63.9, "binary_gcd": 41.0},
+    {"n": 10000, "states": 2739328.5, "one_way": 23914.2, "common_divisor": 78.2, "binary_gcd": 51.3},
+    {"n": 100000, "states": 24162978.6, "one_way": 240593.8, "common_divisor": 92.8, "binary_gcd": 61.4}
+  ],
+  "even": [
+    {"n": 10, "states": 2095.9, "one_way": 25.0, "common_divisor": 26.4, "binary_gcd": 16.7},
+    {"n": 100, "states": 17184.2, "one_way": 190.7, "common_divisor": 40.9, "binary_gcd": 25.9},
+    {"n": 1000, "states": 177530.4, "one_way": 1789.6, "common_divisor": 57.2, "binary_gcd": 36.2},
+    {"n": 10000, "states": 1888491.5, "one_way": 17591.5, "common_divisor": 71.2, "binary_gcd": 46.3},
+    {"n": 100000, "states": 19740924.6, "one_way": 178542.1, "common_divisor": 86.0, "binary_gcd": 56.8}
+  ],
+  "first": [
+    {"n": 10, "states": 348.2, "one_way": 4.3, "common_divisor": 27.6, "binary_gcd": 18.3},
+    {"n": 100, "states": 348.1, "one_way": 4.3, "common_divisor": 44.5, "binary_gcd": 28.9},
+    {"n": 1000, "states": 348.2, "one_way": 4.3, "common_divisor": 60.8, "binary_gcd": 39.1},
+    {"n": 10000, "states": 348.1, "one_way": 4.3, "common_divisor": 75.2, "binary_gcd": 49.3},
+    {"n": 100000, "states": 348.1, "one_way": 4.3, "common_divisor": 89.4, "binary_gcd": 59.1}
+  ]
+}

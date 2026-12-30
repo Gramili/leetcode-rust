@@ -1,0 +1,142 @@
+// Factory Method: UML osnovnog primera i tri cela programa. Oblik je opisan u scripts/dev/OBRASCI.md („Primeri i UML“).
+LC.examples({
+  uml: {
+    file: "factory_method",
+    rows: [["Channel", "Message"], ["EmailChannel", "SmsChannel", "Sms", "Email"]],
+    classes: {
+      Channel: { kind: "trait", role: "Creator", methods: ["message(length: u32): Box<dyn Message>", "send_all(length: u32, people: u32): u32"] },
+      Message: { kind: "trait", role: "Product", methods: ["parts(): u32", "price(): u32"] },
+      EmailChannel: { kind: "struct", role: "ConcreteCreator", methods: ["message(..)"] },
+      SmsChannel: { kind: "struct", role: "ConcreteCreator", methods: ["message(..)"] },
+      Email: { kind: "struct", role: "ConcreteProduct", methods: ["parts(): u32", "price(): u32"] },
+      Sms: { kind: "struct", role: "ConcreteProduct", fields: ["length: u32"], methods: ["parts(): u32", "price(): u32"] },
+    },
+    relations: [
+      ["Channel", "uses", "Message"], ["EmailChannel", "implements", "Channel"], ["SmsChannel", "implements", "Channel"],
+      ["Email", "implements", "Message"], ["Sms", "implements", "Message"], ["SmsChannel", "creates", "Sms", ""],
+    ],
+    note: "Levo su oni koji prave, desno ono što nastaje, i te dve polovine imaju isti oblik: za svaku vrstu kanala jedna vrsta poruke. <code>send_all</code> stoji u <code>Channel</code> i zna samo za <code>Message</code>. <code>EmailChannel</code> na isti način pravi <code>Email</code>, a Viber ima isti par; to nije nacrtano.",
+    sequence: {
+      actors: ["klijent", "ViberChannel", "Viber"],
+      messages: [
+        ["klijent", "ViberChannel", "send_all(200, 4)"], ["ViberChannel", "ViberChannel", "message(200)"],
+        ["ViberChannel", "Viber", "parts()"], ["Viber", "ViberChannel", "1", "back"], ["ViberChannel", "Viber", "price()"], ["Viber", "ViberChannel", "3", "back"],
+        ["ViberChannel", "klijent", "4 puta po 3 = 12", "back"],
+      ],
+    },
+    sequenceNote: "Važna je strelica koja se vraća na isti objekat: zajednički kod u <code>send_all</code> poziva <code>message</code> nad <b>sobom</b>, a odgovori izvedba za Viber. Prikazan je jedan od četiri prolaza petlje.",
+  },
+  list: [
+    {
+      file: "price_import", title: "Uvoz cenovnika", height: 310,
+      lead: "Cenovnici stižu u dva oblika, a u CSV fajlovima ni redosled kolona nije uvek isti. Parser ga zapamti iz prvog reda, pa za svaki fajl mora da nastane nov.",
+      nodes: {
+        file: { at: [16, 90, 190, 110], title: "a.csv", lines: ["naziv,cena", "hleb,110", "mleko,130"] },
+        imp: { at: [290, 100, 180, 90], title: "CsvImporter", lines: ["zbir: 0"] },
+        p1: { at: [560, 20, 184, 70], title: "CsvParser", lines: ["price_at: ?"], hidden: true },
+        p2: { at: [560, 115, 184, 70], title: "CsvParser", lines: ["price_at: ?"], hidden: true },
+        p3: { at: [560, 210, 184, 70], title: "PairParser", lines: ["ne pamti ništa"], hidden: true },
+        note: { at: [250, 270], text: "nastavak fajla bira vrstu" },
+      },
+      wires: { a: { from: "file", to: "imp" }, b: { from: "imp", to: "p1" }, c: { from: "imp", to: "p2" }, d: { from: "imp", to: "p3" } },
+      steps: [
+        { say: "Nastavak <code>csv</code> daje <code>CsvImporter</code>. To je jedino mesto na kome se vrsta fajla ispituje.", hl: ["match name.rsplit_once('.')", "\"csv\" =>"], on: ["file", "imp", "a"] },
+        { say: "Zajednički <code>import</code> traži parser od samog sebe. Izvedba za CSV pravi nov, kome je mesto cene još nepoznato.", hl: ["let mut parser = self.parser()", "Box::new(CsvParser"], show: ["p1"], on: ["imp", "b", "p1"] },
+        { say: "Prvi red nije podatak nego naslov. Parser u njemu nađe da je cena druga kolona, dakle na mestu 1, i vrati <code>None</code>.", hl: ["self.price_at = cells.position"], on: ["p1"], set: { p1: { lines: ["price_at: 1"] }, note: { text: "naslov se broji kao red bez cene" } } },
+        { say: "Ostala dva reda čita po zapamćenom mestu. Petlja i sabiranje su u trait-u i ne znaju za kolone.", hl: ["cells.nth(at)?", "Some(price) => sum += price"], out: ["a.csv: zbir 240, redova bez cene 1"], ok: ["imp", "p1"], set: { imp: { lines: ["zbir: 240"] }, note: { text: "110 + 130 = 240" } } },
+        { say: "U drugom fajlu cena je <b>prva</b> kolona. Pošto je napravljen nov parser, stari podatak ne smeta. Da je jedan parser bio polje u uvozniku, i dalje bi čitao mesto 1, dobio „so“ i zbir bi bio 0.", hl: ["(\"b.csv\"", "fn parser(&self) -> Box<dyn Parser>;"], out: ["b.csv: zbir 90, redova bez cene 1"], show: ["p2"], ok: ["p2", "c"], dim: ["p1", "b"], set: { file: { title: "b.csv", lines: ["cena,naziv", "90,so"] }, imp: { lines: ["zbir: 90"] }, p2: { lines: ["price_at: 0"] }, note: { text: "nov fajl, nov parser" } } },
+        { say: "Tekstualni cenovnik ide istim putem, samo factory method vraća drugi tip. Red koji nije cena ne prekida uvoz, nego se broji.", hl: ["Box::new(PairParser)", "line.split_once('=')"], out: ["c.txt: zbir 240, redova bez cene 1"], show: ["p3"], ok: ["p3", "d", "imp"], dim: ["p1", "p2", "b", "c"], set: { file: { title: "c.txt", lines: ["# ručno uneto", "čaj=240"] }, imp: { title: "PairImporter", lines: ["zbir: 240"] }, note: { text: "ista petlja, drugi parser" } } },
+        { say: "Za <code>pdf</code> uvoznika nema, i to se zna pre čitanja.", hl: ["_ => None,", "nepoznata vrsta"], out: ["d.pdf: nepoznata vrsta"], bad: ["file"], hide: ["imp"], dim: ["p1", "p2", "p3"], set: { file: { title: "d.pdf", lines: ["?"] }, note: { text: "nijedan parser ne nastaje" } } },
+      ],
+      uml: {
+        rows: [["Importer", "Parser"], ["CsvImporter", "PairImporter", "PairParser", "CsvParser"]],
+        classes: {
+          Importer: { kind: "trait", role: "Creator", methods: ["parser(): Box<dyn Parser>", "import(name: &str, text: &str)"] },
+          Parser: { kind: "trait", role: "Product", methods: ["price(line: &str): Option<u32>"] },
+          CsvImporter: { kind: "struct", role: "ConcreteCreator", methods: ["parser()"] }, PairImporter: { kind: "struct", role: "ConcreteCreator", methods: ["parser()"] },
+          CsvParser: { kind: "struct", role: "ConcreteProduct", fields: ["price_at: Option<usize>"], methods: ["price(..)"] }, PairParser: { kind: "struct", role: "ConcreteProduct", methods: ["price(..)"] },
+        },
+        relations: [["Importer", "uses", "Parser"], ["CsvImporter", "implements", "Importer"], ["PairImporter", "implements", "Importer"], ["CsvParser", "implements", "Parser"], ["PairParser", "implements", "Parser"], ["PairImporter", "creates", "PairParser", ""]],
+        note: "<code>Importer</code> nema polje tipa <code>Parser</code>, samo ga koristi. Da postoji puna linija sa rombom, parser bi nadživeo fajl, i to bi bila greška iz petog koraka. Veza od <code>CsvImporter</code> ka <code>CsvParser</code> je ista kao nacrtana.",
+      },
+      article: [
+        ["Problem", "<p>Petlja, zbir i brojanje preskočenih redova su isti za svaki oblik fajla. Kad se napišu za svaki posebno, razlika u brojanju grešaka se pojavi pre ili kasnije.</p>"],
+        ["Zašto baš metoda koja pravi", "<p>Parser ima stanje koje važi za jedan fajl. Zato zajednički kod ne sme da ga dobije gotovog, nego mora da ume da napravi <b>nov</b>. To je najčvršći razlog za ovaj obrazac: posao zna <i>kada</i> objekat treba da nastane, a izvedba zna <i>koji</i>.</p>"],
+        ["Zamka", "<p>Ako fajl nema kolonu <code>cena</code>, <code>price_at</code> ostaje <code>None</code>, pa se svaki sledeći red opet čita kao naslov i zbir je tiho 0. Ispis to odaje samo brojem redova bez cene. Stvaran uvoz bi za to vratio grešku.</p>"],
+        ["U stvarnom kodu", "<p>Isti oblik ima trait <code>IntoIterator</code>: <code>into_iter</code> pravi nov iterator, koji ima svoje mesto u nizu, a petlja <code>for</code> je zajednički posao koji ga poziva. CSV sa navodnicima i zarezima u tekstu čita se gotovim paketom, a ne sa <code>split(',')</code>.</p>"],
+      ],
+    },
+    {
+      file: "connection_pool", title: "Zaliha veza", height: 290,
+      lead: "Otvaranje veze ka bazi je sporo, pa se veze čuvaju i ponovo koriste. Zaliha odlučuje kada treba nova, ali ne zna kako se otvara.",
+      nodes: {
+        work: { at: [16, 90, 150, 70], title: "main", lines: ["traži vezu"] },
+        pool: { at: [270, 80, 190, 90], title: "Pool", lines: ["free: 0"] },
+        make: { at: [570, 20, 170, 70], title: "make", lines: ["next: 1"] },
+        conn: { at: [570, 160, 170, 70], title: "Connection 1", lines: ["ispravna"], hidden: true },
+        note: { at: [300, 264], text: "make je zatvorenje iz main-a" },
+      },
+      wires: { a: { from: "work", to: "pool" }, b: { from: "pool", to: "make" }, c: { from: "pool", to: "conn" } },
+      steps: [
+        { say: "Zaliha dobija zatvorenje i čuva ga u polju. Nijedna veza još nije otvorena: dato je uputstvo, a ne objekat.", hl: ["make: F,", "Pool::new(||"], on: ["pool", "make", "b"] },
+        { say: "Zaliha je prazna, pa <code>take</code> poziva <code>make</code>. Zagrade oko <code>self.make</code> kažu da se poziva polje, a ne metoda tog imena.", hl: ["None => (self.make)()", "// prazna zaliha", "println!(\"otvaram"], out: ["otvaram vezu 1", "upit na vezi 1"], show: ["conn"], on: ["a", "pool", "b", "make"], ok: ["conn"], set: { make: { lines: ["next: 2"] }, note: { text: "veza 1 je kod main-a" } } },
+        { say: "Posle upita ispravna veza se vraća i čeka.", hl: ["pool.give(first)", "self.free.push(connection)"], on: ["pool", "c"], old: ["conn"], set: { pool: { lines: ["free: 1"] }, note: { text: "veza 1 je u zalihi" } } },
+        { say: "Drugi zahtev dobija istu vezu. Reda „otvaram“ nema: posao koji zna <i>kada</i> treba praviti odlučio je da ne treba.", hl: ["Some(connection) => connection", "// ima slobodna"], out: ["upit na vezi 1"], on: ["a", "pool"], ok: ["conn"], dim: ["make", "b"], set: { pool: { lines: ["free: 0"] }, note: { text: "ponovo ista veza" } } },
+        { say: "Server je prekinuo vezu. <code>give</code> je ne vraća u zalihu; na kraju metode vrednost nestaje. Bez ove provere bi sledeći zahtev dobio mrtvu vezu.", hl: ["again.broken = true", "if connection.broken"], out: ["veza 1 odbačena"], bad: ["conn"], on: ["pool"], set: { conn: { lines: ["prekinuta"] }, note: { text: "free ostaje 0" } } },
+        { say: "Zaliha je opet prazna, i opet se poziva isto zatvorenje. Ono pamti broj, pa je nova veza broj 2. Vezu dva niko nije tražio unapred; nastala je kad je zatrebala.", hl: ["// opet prazna", "next += 1"], out: ["otvaram vezu 2", "upit na vezi 2"], on: ["a", "pool", "b", "make"], ok: ["conn"], set: { conn: { title: "Connection 2", lines: ["ispravna"] }, make: { lines: ["next: 3"] }, note: { text: "zamena za odbačenu vezu" } } },
+      ],
+      uml: {
+        rows: [["Pool", "Connection"]],
+        classes: {
+          Pool: { kind: "struct", title: "Pool<F>", role: "Creator", fields: ["make: F", "free: Vec<Connection>"], methods: ["take(): Connection", "give(connection: Connection)"] },
+          Connection: { kind: "struct", role: "Product", fields: ["id: u32", "broken: bool"] },
+        },
+        relations: [["Pool", "owns", "Connection", "0..*"], ["Pool", "creates", "Connection", ""]],
+        note: "Uloge <i>ConcreteCreator</i> nema: umesto nove strukture sa jednom metodom, razliku nosi polje <code>make</code>. Dve veze ka <code>Connection</code> su dva posla zalihe: čuva slobodne, i pravi nove kad ih nema.",
+      },
+      article: [
+        ["Problem", "<p>Zaliha koja sama zove <code>Connection::open(address)</code> mora da zna adresu, lozinku i podešavanja, i radi samo sa jednom vrstom veze. Test bi tada tražio pravu bazu, a ovde mu je dovoljno zatvorenje od tri reda.</p>"],
+        ["Zatvorenje umesto trait-a", "<p>Kad izvedba ima samo jednu metodu i ta metoda samo pravi objekat, trait sa po jednom strukturom za svaku vrstu ne donosi ništa. Zatvorenje nosi i svoje stanje, ovde <code>next</code>. Uslov <code>FnMut</code> to dozvoljava; <code>Fn</code> ne bi.</p>"],
+        ["Zamka: vraćanje", "<p>Vezu mora neko da vrati. Ako se između <code>take</code> i <code>give</code> izađe zbog greške, veza se izgubi i zaliha otvara novu. Zato prave zalihe vraćaju čuvara koji vezu vrati kad nestane: <a href=\"../../rust_patterns/raii_guard/index.html\">RAII guard</a>.</p>"],
+        ["U stvarnom kodu", "<p>Isti oblik ima i standardna biblioteka: <code>Option::get_or_insert_with</code> i <code>Vec::resize_with</code> primaju zatvorenje jer samo one znaju da li je i koliko novih vrednosti potrebno. Prava zaliha još ograničava ukupan broj veza i vreme čekanja.</p>"],
+      ],
+    },
+    {
+      file: "game_levels", title: "Nivoi u igri", height: 320,
+      lead: "Svaki nivo ide talas po talas. Većina ima obične protivnike, a samo neki nivo na kraju dovodi jačeg. Običan nivo zato ne treba da piše ništa.",
+      nodes: {
+        level: { at: [16, 110, 170, 80], title: "Forest", lines: ["talasa: 2"] },
+        w1: { at: [300, 40, 130, 70], title: "talas 1", lines: ["?"] }, w2: { at: [455, 40, 130, 70], title: "talas 2", lines: ["?"] }, w3: { at: [610, 40, 130, 70], title: "talas 3", lines: ["?"], hidden: true },
+        who: { at: [300, 190, 285, 70], title: "enemy(wave)", lines: ["početna izvedba iz trait-a"] },
+        sum: { at: [380, 300], text: "snaga: 0" },
+      },
+      wires: { a: { from: "level", to: "who" }, b: { from: "who", to: "w1" }, c: { from: "who", to: "w2" }, d: { from: "who", to: "w3" } },
+      steps: [
+        { say: "Šuma je navela samo broj talasa. Metodu <code>enemy</code> nije napisala, pa važi ona iz trait-a.", hl: ["impl Level for Forest", "fn enemy(&self, _wave: u32)"], on: ["level", "a", "who"] },
+        { say: "Tok nivoa za svaki talas zove <code>self.enemy(wave)</code>. Šuma oba puta dobije hodača snage 1.", hl: ["let enemy = self.enemy(wave)", "Forest.play()"], out: ["šuma: hodač, hodač; snaga 2"], on: ["b", "c"], ok: ["w1", "w2"], set: { w1: { lines: ["hodač, 1"] }, w2: { lines: ["hodač, 1"] }, sum: { text: "snaga: 1 + 1 = 2" } } },
+        { say: "Zamak ima tri talasa i <b>svoju</b> izvedbu. Tok <code>play</code> nije pisao ponovo.", hl: ["impl Level for Castle"], show: ["w3"], on: ["level", "a", "who"], set: { level: { title: "Castle", lines: ["talasa: 3"] }, who: { lines: ["izvedba iz Castle"] }, w1: { lines: ["?"] }, w2: { lines: ["?"] }, sum: { text: "snaga: 0" } } },
+        { say: "Prva dva talasa su obična. Izvedba i za njih mora da napravi hodača: kad je jednom napisana, početna se više ne zove.", hl: ["} else {"], on: ["b", "c"], old: ["w1", "w2"], set: { w1: { lines: ["hodač, 1"] }, w2: { lines: ["hodač, 1"] }, sum: { text: "snaga: 1 + 1 = 2" } } },
+        { say: "U poslednjem talasu nastaje čuvar. Oklop mu zavisi od talasa, dakle factory method prima podatak i od njega pravi drugačiji objekat. Tok i dalje vidi samo <code>Enemy</code>.", hl: ["if wave == self.waves()", "4 + self.armor", "Castle.play()"], out: ["zamak: hodač, hodač, čuvar; snaga 9"], on: ["d"], ok: ["w3"], old: ["w1", "w2"], set: { w3: { lines: ["čuvar, 4 + 3"] }, sum: { text: "snaga: 1 + 1 + 7 = 9" } } },
+      ],
+      uml: {
+        rows: [["Level", "Enemy"], ["Forest", "Castle", "Guard", "Walker"]],
+        classes: {
+          Level: { kind: "trait", role: "Creator", methods: ["waves(): u32", "enemy(wave: u32): Box<dyn Enemy>", "play(): String"] },
+          Enemy: { kind: "trait", role: "Product", methods: ["name(): &str", "power(): u32"] },
+          Forest: { kind: "struct", role: "ConcreteCreator", methods: ["waves(): u32"] },
+          Castle: { kind: "struct", role: "ConcreteCreator", methods: ["waves(): u32", "enemy(wave: u32)"] },
+          Walker: { kind: "struct", role: "ConcreteProduct", methods: ["name(): &str", "power(): u32"] },
+          Guard: { kind: "struct", role: "ConcreteProduct", fields: ["armor: u32"], methods: ["name(): &str", "power(): u32"] },
+        },
+        relations: [["Level", "uses", "Enemy"], ["Forest", "implements", "Level"], ["Castle", "implements", "Level"], ["Walker", "implements", "Enemy"], ["Guard", "implements", "Enemy"], ["Castle", "creates", "Guard", ""]],
+        note: "Razlika između dva nivoa je jedan red: u kutiji <code>Castle</code> stoji <code>enemy</code>, a u <code>Forest</code> ne. Ono što u kutiji nema, preuzeto je iz trait-a. U knjizi se to zove podrazumevana izvedba u osnovnoj klasi.",
+      },
+      article: [
+        ["Problem", "<p>Tok nivoa napisan u svakom nivou znači da se nova osobina, na primer pauza između talasa, dodaje na svim mestima. A tok napisan jednom mora nekako da sazna ko dolazi, bez grane za svaki nivo.</p>"],
+        ["Zamka: početna izvedba se ne zove", "<p>U jezicima sa klasama izvedba može da pozove <code>super.enemy()</code>. U Rustu početna metoda, kad se zameni, više nije dostupna za taj tip. Kad je potrebna i jedna i druga, zajednički deo se izdvoji u običnu funkciju koju obe zovu.</p>"],
+        ["Zamka: tiho važi početna", "<p>Ko zaboravi da napiše <code>enemy</code>, neće dobiti grešku, nego hodače. Početnu izvedbu zato daj samo kad je stvarno dobar odgovor za većinu; inače je bolje da prevodilac traži metodu.</p>"],
+        ["Kad je dovoljan podatak", "<p>Nivoi koji se razlikuju samo po spisku protivnika bolje su u fajlu nego u kodu: spisak naziva po talasima i jedna funkcija koja naziv pretvara u <code>Enemy</code>. Metoda vredi kad se protivnik <b>računa</b>, kao ovde oklop.</p>"],
+      ],
+    },
+  ],
+});

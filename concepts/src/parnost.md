@@ -94,6 +94,12 @@ assert_eq!(board[0] % 2, 1); // neparan, dakle nije nula
 
 Ista vrsta dokaza kod slova glasi: zbir svih pojavljivanja je dužina reči. Kad je dužina parna, neparnih slova ima paran broj. Tačno jedno neparno slovo se tada ne može ni desiti.
 
+## Parnost temena
+
+Slika od pravougaonika ima lepo svojstvo: broj temena u nekoj tački iste je parnosti kao zbir pokrivenosti četiri polja oko nje. Pravougaonik taj zbir uveća za 1 ako mu je tu teme, za 2 ako mu je tu ivica, a za 4 ako je tačka unutra. Zato temena koja se javljaju neparan broj puta određuju koja su polja pokrivena neparan broj puta.
+
+U zadatku [Perfect Rectangle](problem:0391#temena) odatle sledi da rupe nema čim su neparna samo četiri spoljna ugla. Parnost ipak ne razlikuje jedan od tri, pa višak mora da isključi površina. Dokaz slikom je u sceni [Zadatak](problem:0391#zadatak).
+
 ## Bit parnosti kod prenosa podataka
 
 Uz svaki bajt može da se pošalje još jedan bit, takav da ukupan broj jedinica bude paran. Ako se u prenosu obrne jedan bit, broj postane neparan i greška se primeti:

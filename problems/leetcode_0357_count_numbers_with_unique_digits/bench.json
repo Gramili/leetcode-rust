@@ -1,0 +1,12 @@
+{
+  "all": [
+    {"n": 1, "brute_force": 32.5, "backtracking": 21.4, "by_length": 2.9},
+    {"n": 2, "brute_force": 537.7, "backtracking": 212.2, "by_length": 3.9},
+    {"n": 3, "brute_force": 7274.0, "backtracking": 1908.2, "by_length": 5.0},
+    {"n": 4, "brute_force": 105664.7, "backtracking": 13906.7, "by_length": 6.5},
+    {"n": 5, "brute_force": 1300118.8, "backtracking": 121218.6, "by_length": 8.1},
+    {"n": 6, "brute_force": 14524177.0, "backtracking": 770371.1, "by_length": 9.6},
+    {"n": 7, "brute_force": 147735195.0, "backtracking": 3594309.5, "by_length": 11.4},
+    {"n": 8, "brute_force": 1495773220.0, "backtracking": 12263876.0, "by_length": 13.1}
+  ]
+}

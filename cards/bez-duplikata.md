@@ -3,7 +3,7 @@ title: Uklanjanje duplikata
 when: Isti zapis se javlja više puta, a treba da ostane jednom.
 signals: duplikati, dupli, ponovljeni, jedinstveni, samo jednom, prvo pojavljivanje, ponovljen zahtev, unique, distinct, dedupe, deduplicate, duplicates, first occurrence, retries, idempotent, event id
 code: unique
-problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220
+problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220, 0359
 ---
 **Prvo proveri**
 - Mora li redosled da ostane?
@@ -19,6 +19,7 @@ problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220
 - podaci su u bazi, a pita se šta je duplo (na primer pre jedinstvenog indeksa): koje vrednosti, `GROUP BY ključ HAVING COUNT(*) > 1`; koji su redovi višak, `ROW_NUMBER() OVER (PARTITION BY ključ ORDER BY id)` veći od 1. Ne spajaj tabelu samu sa sobom: k istih daje k(k − 1)/2 parova (zadatak 182).
 - treba ih obrisati iz same tabele, a da jedan ostane (zadatak 196): prvo izračunaj spisak `id`-eva koji ostaju, `SELECT MIN(id) ... GROUP BY ključ` u izvedenoj tabeli, pa obriši one koji nisu na njemu. Pravilo „postoji drugi isti“ nije dovoljno: pogađa i onaj koji treba da ostane. Ako ostaje najnoviji ili najpotpuniji zapis, numeriši sa `ROW_NUMBER` i obriši sve posle prvog. Pre toga prebaci veze iz drugih tabela, a posle toga odmah dodaj jedinstven indeks.
 - stižu kao beskonačan tok: skup raste zauvek, pa čuvaj samo ključeve iz poslednjih sati.
+- isti zapis sme ponovo tek posle T sekundi (ista greška u dnevniku, isto obaveštenje korisniku; zadatak 359): mapa ključ → vreme poslednjeg propuštenog, a odbijeni ne pomera vreme. Kad je ključeva malo i vraćaju se, dovoljna je jedna mapa. Kad su ključevi stalno novi, ona raste zauvek: drži dve, za tekuće i prethodno razdoblje dužine T, i kad razdoblje istekne, prethodnu odbaci celu.
 - skup ne staje u memoriju: uredi na disku, ili podeli po hešu ključa.
 - pita se samo da li duplikat postoji (zadatak 217): stani na prvom `insert` koji vrati `false`; ne pravi skup od svih pa poredi dužine. Ako niz brojeva sme da se menja, a duplikat se ne očekuje, `sort_unstable` pa poređenje suseda je brže od skupa sa podrazumevanim hešom.
 - važi samo ponavljanje na razdaljini najviše k mesta (zadatak 219): mapa ključ → poslednje mesto (poslednje, ne prvo), jedan `insert` po zapisu. Za tok bez kraja skup poslednjih k ključeva: uz svaki upis i briše, ali ne raste. Za k do desetak prosto uporedi sa k prethodnih.

@@ -122,7 +122,7 @@ Deljenje stepenom dvojke `low` je isto što i pomeranje za `shift`. Pošto proce
 
 ## Kada pomaže
 
-- **Dinamičko programiranje po podskupovima**, kad se prvo rešavaju svi manji pa svi veći. Veličina po veličina, bez sortiranja maski.
+- **[Dinamičko programiranje po podskupovima](pojam:dp-nad-podskupovima)**, kad se prvo rešavaju svi manji pa svi veći. Veličina po veličina, bez sortiranja maski. Na delu je u zadatku [Android Unlock Patterns](problem:0351#stanja).
 - **Skup je već maska**, i dalje se tako koristi: za proveru preseka, kao indeks u tabeli.
 - **Potrebne su kombinacije mesta**, a obrađuju se jedna po jedna.
 

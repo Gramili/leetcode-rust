@@ -38,6 +38,20 @@
 
 **Kartice posle bloka 331–340 (25. 12. 2026.):** nova `spajanje-deonica`; dopunjene `stablo` i `najduzi-deo`. Opis skilla je dopunjen, a slepa proba nije ponovljena.
 
+**Kartice posle bloka 341–350 (29. 12. 2026.):** novih nema; dopunjene `stablo`, `maksimum-u-prozoru` (pokretni prosek), `najveci-k` (k najčešćih), `uparivanje-po-kljucu` i `grupisanje`. Slepa proba nije ponovljena.
+
+**Kartice posle bloka 351–360 (29. 12. 2026.):** nova `razmak-istih-poslova`; dopunjene `spajanje-opsega` (pojedinačni brojevi), `spajanje-uredjenih` (samo prvih nekoliko) i `bez-duplikata` (isti zapis ponovo tek posle zadatog vremena). Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 361–370 (29. 12. 2026.):** novih nema; dopunjene `najvece-istovremeno` (isti iznos celom opsegu), `zbir-dela-niza` (najveći zbir do granice), `maksimum-u-prozoru` (broj događaja u poslednjih N minuta) i `stablo` (krugovi od dna). Slepa proba nije ponovljena.
+
+**Kartice posle bloka 371–380 (30. 12. 2026.):** nove `slobodan-broj` (pokriva i zadatak 41, koji je čekao) i `slucajan-clan`; dopunjene `najveci-k` (k kombinacija iz dva spiska), `prva-promena-odgovora` (provera sa tri odgovora) i `izbor-do-zbira` (na koliko načina). Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 381–390 (30. 12. 2026.):** nova `stablo-iz-uvlacenja` (388); dopunjene `slucajan-clan` (381, 382, 384), `grupisanje` (383, 387) i `uparivanje-po-kljucu` (389). Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Kartice posle bloka 391–400 (30. 12. 2026.):** nove `tacno-pokrivanje` (391) i `preracunavanje-jedinica` (399); dopunjene `najduzi-deo` (395), `slican-tekst` (392), `citanje-u-delovima` (393), `zbir-dela-niza` (396) i `slucajan-clan` (398). Opis skilla je dopunjen, a slepa proba nije ponovljena.
+
+**Slepa proba ponovljena 30. 12. 2026**, sa svim karticama do `preracunavanje-jedinica` i skraćenim opisom skilla: 15 od 15 tačno (11 pokrivenih, među njima svih pet novih posle bloka 371, i 4 nepokrivena). Ograda: oba agenta su videla spisak ključnih reči iz opisa skilla. Po zamerkama je dopunjeno osam kartica i rečenica u skillu o izboru po težini; sa tim izmenama proba nije ponavljana. Nije urađeno: izvlačenje više dobitnika po težini bez ponavljanja, i sve greške odjednom u `exact_cover`.
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.

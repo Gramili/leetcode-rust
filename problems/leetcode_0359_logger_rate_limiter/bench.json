@@ -1,0 +1,16 @@
+{
+  "repeat": [
+    {"n": 1, "scan_log": 38.0, "next_allowed": 62.2, "queue_window": 144.9, "two_maps": 105.5},
+    {"n": 10, "scan_log": 63.8, "next_allowed": 62.5, "queue_window": 168.2, "two_maps": 112.3},
+    {"n": 100, "scan_log": 203.9, "next_allowed": 67.2, "queue_window": 132.7, "two_maps": 111.2},
+    {"n": 1000, "scan_log": 235.5, "next_allowed": 63.1, "queue_window": 74.9, "two_maps": 84.9},
+    {"n": 10000, "scan_log": 248.9, "next_allowed": 61.6, "queue_window": 60.7, "two_maps": 67.2}
+  ],
+  "unique": [
+    {"n": 1, "scan_log": 37.9, "next_allowed": 188.5, "queue_window": 142.1, "two_maps": 111.8},
+    {"n": 10, "scan_log": 67.6, "next_allowed": 190.4, "queue_window": 175.8, "two_maps": 115.7},
+    {"n": 100, "scan_log": 370.4, "next_allowed": 188.5, "queue_window": 196.1, "two_maps": 116.9},
+    {"n": 1000, "scan_log": 3193.0, "next_allowed": 188.5, "queue_window": 203.4, "two_maps": 128.2},
+    {"n": 10000, "scan_log": 17557.4, "next_allowed": 188.1, "queue_window": 273.9, "two_maps": 208.7}
+  ]
+}

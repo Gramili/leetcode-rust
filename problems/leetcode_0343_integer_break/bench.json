@@ -1,0 +1,18 @@
+{
+  "near": [
+    {"n": 4, "table": 44.28, "equal_parts": 14.93, "threes": 4.63, "one_by_one": 4.29, "short_table": 20.79, "ready": 3.23},
+    {"n": 10, "table": 105.32, "equal_parts": 53.14, "threes": 7.28, "one_by_one": 7.33, "short_table": 61.26, "ready": 3.23},
+    {"n": 20, "table": 435.18, "equal_parts": 132.70, "threes": 9.48, "one_by_one": 10.01, "short_table": 149.89, "ready": 3.23},
+    {"n": 30, "table": 1021.15, "equal_parts": 218.18, "threes": 10.14, "one_by_one": 10.23, "short_table": 216.91, "ready": 3.25},
+    {"n": 40, "table": 1916.53, "equal_parts": 313.25, "threes": 9.41, "one_by_one": 12.09, "short_table": 282.56, "ready": 3.23},
+    {"n": 58, "table": 4065.62, "equal_parts": 515.04, "threes": 10.15, "one_by_one": 11.40, "short_table": 354.87, "ready": 3.24}
+  ],
+  "mixed": [
+    {"n": 4, "table": 44.33, "equal_parts": 15.01, "threes": 4.70, "one_by_one": 4.32, "short_table": 20.79, "ready": 3.24},
+    {"n": 10, "table": 88.16, "equal_parts": 41.69, "threes": 7.77, "one_by_one": 8.43, "short_table": 49.63, "ready": 3.23},
+    {"n": 20, "table": 233.26, "equal_parts": 88.62, "threes": 10.84, "one_by_one": 10.87, "short_table": 92.28, "ready": 3.23},
+    {"n": 30, "table": 465.34, "equal_parts": 137.38, "threes": 12.85, "one_by_one": 12.76, "short_table": 126.95, "ready": 3.23},
+    {"n": 40, "table": 785.08, "equal_parts": 192.51, "threes": 13.96, "one_by_one": 14.78, "short_table": 168.15, "ready": 3.23},
+    {"n": 58, "table": 1581.62, "equal_parts": 649.30, "threes": 15.74, "one_by_one": 15.99, "short_table": 215.97, "ready": 3.24}
+  ]
+}

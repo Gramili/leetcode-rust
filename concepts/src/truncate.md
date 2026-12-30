@@ -1,7 +1,7 @@
 ---
 title: truncate
 summary: Skrati Vec ili String na zadatu dužinu, a zauzetu memoriju zadrži.
-related: push-i-pop, string, vec, vracanje-unazad, put-od-korena-do-lista, drain, splice, with-capacity, citanje-i-pisanje
+related: push-i-pop, string, vec, vracanje-unazad, put-od-korena-do-lista, drain, splice, with-capacity, citanje-i-pisanje, resize
 docs: String::truncate | https://doc.rust-lang.org/std/string/struct.String.html#method.truncate
 docs: Vec::truncate | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.truncate
 ---

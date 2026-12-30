@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josephus problem</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Josephus problem</h1><p><b>Josifov problem.</b> n ljudi stoji u krugu i svaki k-ti ispada, dok ne ostane jedan. Njegovo mesto se računa bez izvođenja igre.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zadatak</h3><div><p>U krugu stoji n ljudi, sa brojevima od 1 do n. Broji se ukrug, i svaki k-ti ispada. Brojanje se nastavlja od prvog iza njega. Pita se ko ostaje poslednji.</p>
+<p>Ime je dobio po Josifu Flaviju, istoričaru iz prvog veka, uz čije se ime vezuje priča o ovakvom izboru u opkoljenoj pećini. Zadatak je i danas poznat, jer ima tri lepa rešenja, od kojih svako pokazuje drugu tehniku.</p>
+<p>Za n = 7 i k = 2 redom ispadaju 2, 4, 6, 1, 5 i 3, a ostaje 7:</p>
+<div class="strip"><div class="step"><span>prvi krug   </span><div class="cells"><span class="c "><b>1</b></span><span class="c compare"><b>2</b></span><span class="c "><b>3</b></span><span class="c compare"><b>4</b></span><span class="c "><b>5</b></span><span class="c compare"><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>drugi krug  </span><div class="cells"><span class="c compare"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>3</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>5</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>treći krug  </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c compare"><b>3</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c found"><b>7</b></span></div></div></div></div></section>
+<section><h3>Igra sa redom</h3><div><p><a href="red.html">Red</a> zamenjuje krug: ko je preživeo svoje brojanje, odlazi na kraj.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">fn</span> play(n: <span class="t-ty">usize</span>, k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> circle: <span class="t-ty">VecDeque</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">1</span>..=n).collect();
+    <span class="t-kw">while</span> circle.len() &gt; <span class="t-num">1</span> {
+        <span class="t-com">// k − 1 ljudi se preskoči, dakle ode na kraj</span>
+        circle.rotate_left((k - <span class="t-num">1</span>) % circle.len());
+        circle.pop_front();
+    }
+    circle[<span class="t-num">0</span>]
+}
+
+assert_eq!(play(<span class="t-num">7</span>, <span class="t-num">2</span>), <span class="t-num">7</span>);
+assert_eq!(play(<span class="t-num">41</span>, <span class="t-num">3</span>), <span class="t-num">31</span>);</pre>
+<p>Ovo je čista <a href="simulacija.html">simulacija</a>. Pamti sve ljude, pa troši O(n) memorije, a svako ispadanje košta onoliko koliko se pomera krug, najviše k.</p></div></section>
+<section><h3>Jednačina: isti krug, druga imena</h3><div><p>Kad ispadne prvi čovek, ostaje krug od n − 1 ljudi, i to je ista igra. Jedina razlika je odakle se broji. Ako se mesta broje <b>od nule</b>, prvi ispada sa mesta (k − 1) mod n, a mesto odmah iza njega postaje nova nula. Onaj ko je u manjem krugu na mestu p, u većem je na mestu p + k, ukrug:</p>
+<p>J(1) = 0, a J(n) = (J(n − 1) + k) mod n.</p>
+<p>Mesta su od nule da bi <a href="modularna-aritmetika.html">ostatak pri deljenju</a> radio bez dodatka. Jedinica se doda tek na kraju:</p>
+<pre><span class="t-kw">fn</span> josephus(n: <span class="t-ty">usize</span>, k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-com">// odgovor za krug od jednog čoveka je mesto 0</span>
+    (<span class="t-num">2</span>..=n).fold(<span class="t-num">0</span>, |place, size| (place + k) % size) + <span class="t-num">1</span>
+}
+
+assert_eq!(josephus(<span class="t-num">7</span>, <span class="t-num">2</span>), <span class="t-num">7</span>);
+assert_eq!(josephus(<span class="t-num">41</span>, <span class="t-num">3</span>), <span class="t-num">31</span>);
+assert_eq!(josephus(<span class="t-num">1</span>, <span class="t-num">5</span>), <span class="t-num">1</span>);</pre>
+<p>Vreme je O(n), a memorija O(1). Ljudi se više nigde ne pamte: umesto da se prati ko ispada, prati se <b>gde bi stajao pobednik</b>.</p></div></section>
+<section><h3>Kad ispada svaki drugi</h3><div><p>Za k = 2 krug se svaki put prepolovi, pa odgovor zavisi samo od bitova broja n:</p>
+<ul><li>Ako je n stepen dvojke, prvi krug izbaci sve parne. Ostaje n / 2 ljudi, a brojanje opet kreće od broja 1. Tako do kraja, i ostaje <b>1</b>.</li><li>Ako je n = 2ᵐ + r, gde je r manje od 2ᵐ, sačeka se da ispadne r ljudi. Tada je preostalih 2ᵐ, a na redu je broj 2r + 1. Od njega kreće igra sa stepenom dvojke, pa on i ostaje.</li></ul>
+<p>Dakle, odgovor je 2r + 1. U <a href="binarni-zapis.html">binarnom zapisu</a> to znači: skini najvišu jedinicu, pomeri ostatak za jedno mesto ulevo i na kraj dopiši jedinicu. Najviša jedinica je samo prešla na kraj.</p>
+<pre><span class="t-kw">fn</span> every_second(n: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> top = <span class="t-num">1</span> &lt;&lt; n.ilog2();
+    <span class="t-num">2</span> * (n - top) + <span class="t-num">1</span>
+}
+
+assert_eq!(every_second(<span class="t-num">7</span>), <span class="t-num">7</span>); <span class="t-com">// 111 ostaje 111</span>
+assert_eq!(every_second(<span class="t-num">10</span>), <span class="t-num">5</span>); <span class="t-com">// 1010 postaje 0101</span>
+assert_eq!(every_second(<span class="t-num">16</span>), <span class="t-num">1</span>); <span class="t-com">// 10000 postaje 00001</span></pre>
+<p>Tri načina se slažu:</p>
+<pre><span class="t-kw">fn</span> josephus(n: <span class="t-ty">u32</span>, k: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    (<span class="t-num">2</span>..=n).fold(<span class="t-num">0</span>, |place, size| (place + k) % size) + <span class="t-num">1</span>
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=1000_u32 {
+    <span class="t-kw">let</span> top = <span class="t-num">1</span> &lt;&lt; n.ilog2();
+    assert_eq!(josephus(n, <span class="t-num">2</span>), <span class="t-num">2</span> * (n - top) + <span class="t-num">1</span>);
+}</pre></div></section>
+<section><h3>Srodna igra: red umesto kruga</h3><div><p>U zadatku <a href="../problems/leetcode_0390_elimination_game/index.html#zadatak">Elimination Game</a> brojevi stoje u redu, a ne u krugu. Ispada svaki drugi, prvo sleva, pa zdesna, i tako naizmenično. To <b>nije</b> Josifov problem, i formula 2r + 1 za njega ne važi: za n = 9 bi dala 3, a ostaje 6. Zajedničko im je sledeće:</p>
+<ul><li>posle jednog prolaza ostaje upola manja igra iste vrste, pa postoji jednačina koja veću svodi na manju. Tamo je pomak zamenjen <a href="../problems/leetcode_0390_elimination_game/index.html#ogledalo">ogledalom</a>;</li><li>dovoljno je pratiti jedno mesto umesto svih, kao kod <a href="../problems/leetcode_0390_elimination_game/index.html#prvi">prvog broja i koraka</a>;</li><li>broj preostalih se svaki put prepolovi, pa se odgovor čita <a href="../problems/leetcode_0390_elimination_game/index.html#bitovi">iz bitova</a>.</li></ul></div></section>
+<section><h3>Kada koji oblik</h3><div><div class="scroll"><table><thead><tr><th>k</th><th>n</th><th>šta uzeti</th></tr></thead><tbody><tr><td>2</td><td>bilo koje</td><td>bitovi, O(1)</td></tr><tr><td>bilo koje</td><td>do nekoliko miliona</td><td>jednačina, O(n)</td></tr><tr><td>malo</td><td>ogromno</td><td>jednačina koja preskače po ceo krug, O(k log n)</td></tr><tr><td>bilo koje</td><td>malo, a treba i redosled ispadanja</td><td>igra sa redom</td></tr></tbody></table></div>
+<p>Treći red počiva na tome da se, dok je n mnogo veće od k, u jednom krugu izbaci oko n / k ljudi, pa se svi ti koraci mogu sabrati u jedan.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Mesto od nule ili broj od jedan.</b> Jednačina važi samo za mesta od nule. Kad se u nju unese brojanje od jedan, ostatak 0 postane čovek koji ne postoji.</li><li><b>Ko je prvi na redu.</b> Negde ispada prvi, a negde k-ti čovek. Ako prvo ispada broj 1, pa broj 3, to je druga igra, i odgovor je pomeren.</li><li><b>k veće od broja preostalih.</b> Brojanje tada obiđe krug više puta. U simulaciji zato treba ostatak, <code>(k - 1) % circle.len()</code>; bez njega <code>rotate_left</code> prekida program.</li><li><b>Traži se redosled, a ne poslednji.</b> Jednačina kaže samo ko ostaje. Za ceo redosled ispadanja treba simulacija, ili struktura koja brzo nalazi k-tog preostalog, na primer <a href="fenvikovo-stablo.html">Fenvikovo stablo</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0390_elimination_game/index.html">390. Elimination Game</a>: Iz spiska od 1 do n briše se svaki drugi broj, naizmenično sleva i zdesna. Koji ostaje?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="red.html">Queue</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="rotate-left-i-rotate-right.html">rotate_left and rotate_right</a><a class="tag" href="kruzni-raspored.html">Round robin</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="simetrija.html">Symmetry</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":31,"of":60,"prev":{"name":"Inversions","href":"inverzije.html"},"next":{"name":"Lexicographic order","href":"leksikografski-poredak.html"}}]);</script>
+</body>
+</html>

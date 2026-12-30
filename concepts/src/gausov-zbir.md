@@ -56,6 +56,8 @@ assert_eq!(series(1, 1, 100), 5_050);
 assert_eq!(series(10, -2, 5), 10 + 8 + 6 + 4 + 2);
 ```
 
+Poseban slučaj su neparni brojevi: 1 + 3 + 5 + … sa k članova daje k · (1 + 2k − 1) / 2, dakle tačno **k²**. Na tome počiva prvo rešenje zadatka [Valid Perfect Square](problem:0367#neparni): broj je kvadrat ako se oduzimanjem neparnih redom stigne tačno do nule.
+
 Zbir od a do b je i razlika dva puna zbira, `triangle(b) - triangle(a - 1)`. To je isto oduzimanje kao kod [prefiksnih zbirova](pojam:prefiksni-zbirovi), samo se zbirovi ne pamte, nego računaju.
 
 ## Čemu služi u zadacima

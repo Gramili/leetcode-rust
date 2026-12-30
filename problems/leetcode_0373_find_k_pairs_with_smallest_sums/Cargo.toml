@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0373_find_k_pairs_with_smallest_sums"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

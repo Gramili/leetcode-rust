@@ -2,7 +2,7 @@
 title: Fast exponentiation
 serbian: Brzo stepenovanje
 summary: Stepen sa ogromnim izložiocem u nekoliko desetina množenja, preko kvadriranja i bitova izložioca.
-related: udvostrucavanje, operacije-nad-bitovima, pomeranje-bitova, podeli-pa-vladaj, f64, matematika, unsigned-abs, pretraga-bez-grananja, stepenovanje-matrice, leading-zeros-i-ilog2
+related: pow, udvostrucavanje, operacije-nad-bitovima, pomeranje-bitova, podeli-pa-vladaj, f64, matematika, unsigned-abs, pretraga-bez-grananja, stepenovanje-matrice, leading-zeros-i-ilog2, ojlerova-teorema
 ---
 ## Problem
 
@@ -80,6 +80,8 @@ assert_eq!(power_mod(123_456, 1_000_000_006, 1_000_000_007), 1);
 Proizvod dva ostatka mora da stane u tip. Za `u64` to znači da modul sme da bude najviše oko četiri milijarde. Za veće se međurezultat računa u `u128`.
 
 Izraz `1 % modulus` na početku nije greška. Za modul 1 svaki ostatak je 0, pa i rezultat mora da bude 0.
+
+Kad ni sam izložilac ne staje u tip, nego je dat kao niz cifara, ide se po ciframa umesto po bitovima: dosadašnji rezultat na deseti, puta osnova na novu cifru. Tako radi [Super Pow](problem:0372#kvadriranje_po_cifri). Ako se prosti činioci modula znaju, izložilac može i da se skrati pre stepenovanja, o čemu govori [Ojlerova teorema](pojam:ojlerova-teorema).
 
 ## Nisu potrebni brojevi
 

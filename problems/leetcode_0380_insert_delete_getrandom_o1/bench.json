@@ -1,0 +1,22 @@
+{
+  "mixed": [
+    {"n": 10, "hash_set_only": 21.3, "list_only": 9.2, "list_and_places": 23.5, "quick_hash": 12.6},
+    {"n": 100, "hash_set_only": 48.5, "list_only": 20.3, "list_and_places": 27.6, "quick_hash": 15.5},
+    {"n": 1000, "hash_set_only": 250.9, "list_only": 150.1, "list_and_places": 31.1, "quick_hash": 18.2},
+    {"n": 10000, "hash_set_only": 1710.0, "list_only": 1410.6, "list_and_places": 33.3, "quick_hash": 21.0},
+    {"n": 100000, "hash_set_only": 19106.8, "list_only": 15724.7, "list_and_places": 41.4, "quick_hash": 26.1}
+  ],
+  "draw": [
+    {"n": 10, "hash_set_only": 20.7, "list_only": 5.2, "list_and_places": 5.3, "quick_hash": 4.0},
+    {"n": 100, "hash_set_only": 45.3, "list_only": 5.2, "list_and_places": 5.3, "quick_hash": 3.9},
+    {"n": 1000, "hash_set_only": 308.2, "list_only": 5.2, "list_and_places": 5.3, "quick_hash": 4.0},
+    {"n": 10000, "hash_set_only": 4523.2, "list_only": 8.5, "list_and_places": 8.6, "quick_hash": 7.2},
+    {"n": 100000, "hash_set_only": 55662.9, "list_only": 10.1, "list_and_places": 10.2, "quick_hash": 8.6}
+  ],
+  "shrunk": [
+    {"n": 10, "hash_set_only": 428.4, "list_only": 6.2, "list_and_places": 5.3, "quick_hash": 4.0},
+    {"n": 100, "hash_set_only": 451.2, "list_only": 5.2, "list_and_places": 5.3, "quick_hash": 4.0},
+    {"n": 1000, "hash_set_only": 598.7, "list_only": 5.2, "list_and_places": 5.3, "quick_hash": 4.0},
+    {"n": 10000, "hash_set_only": 4493.1, "list_only": 8.5, "list_and_places": 8.6, "quick_hash": 7.2}
+  ]
+}

@@ -1,0 +1,140 @@
+// Command: UML osnovnog primera i tri cela programa. Oblik je opisan u scripts/dev/OBRASCI.md („Primeri i UML“).
+LC.examples({
+  uml: {
+    file: "command",
+    rows: [["parse", "Panel"], ["Command", "Robot"], ["Move", "Paint"]],
+    classes: {
+      parse: { kind: "fn", role: "Client" },
+      Panel: { kind: "struct", role: "Invoker", fields: ["done: Vec<Box<dyn Command>>", "undone: Vec<Box<dyn Command>>"], methods: ["run(command)", "undo()", "redo()"] },
+      Command: { kind: "trait", role: "Command", methods: ["execute(robot: &mut Robot)", "undo(robot: &mut Robot)"] },
+      Robot: { kind: "struct", role: "Receiver", fields: ["at: (i32, i32)", "painted: Vec<(i32, i32)>"] },
+      Move: { kind: "struct", role: "ConcreteCommand", fields: ["by: (i32, i32)", "from: (i32, i32)"], methods: ["execute(..)", "undo(..)"] },
+      Paint: { kind: "struct", role: "ConcreteCommand", fields: ["fresh: bool"], methods: ["execute(..)", "undo(..)"] },
+    },
+    relations: [
+      ["parse", "creates", "Command"], ["Panel", "owns", "Command", "0..*"], ["Panel", "owns", "Robot"],
+      ["Command", "uses", "Robot"], ["Move", "implements", "Command"], ["Paint", "implements", "Command"],
+    ],
+    note: "<code>Panel</code> nema vezu ka <code>Move</code> ni ka <code>Paint</code>, samo ka trait-u. U knjizi komanda drži svog primaoca kao polje. Ovde ga dobija kao parametar, jer bi dve komande u istoriji inače morale obe da drže izmenljivog robota.",
+    sequence: {
+      actors: ["run", "Panel", "Move", "Robot"],
+      messages: [
+        ["run", "Panel", "run(command)"], ["Panel", "Move", "execute(robot)"], ["Move", "Robot", "at = (5, 0)", "back"],
+        ["run", "Panel", "undo()"], ["Panel", "Move", "undo(robot)"], ["Move", "Robot", "at = from", "back"],
+      ],
+    },
+    sequenceNote: "Komanda „desno 5“, pa vraćanje. Isprekidane strelice ka <code>Robot</code> su direktan upis u polje <code>at</code>, a ne poziv metode. Poziva se <b>isti</b> objekat <code>Move</code> oba puta: on je zapamtio odakle je krenuo.",
+  },
+  list: [
+    {
+      file: "job_queue", title: "Red poslova", height: 320,
+      lead: "Slanje pošte nekad ne uspe iz prve, a obrada slike sa pogrešnim fajlom nikad. Red poslova treba da ponavlja, ali ne beskonačno, i da ne zna šta koji posao radi.",
+      nodes: {
+        q1: { at: [30, 60, 150, 70], title: "ana", lines: ["pokušaj 1"] }, q2: { at: [200, 60, 150, 70], title: "logo.png", lines: ["pokušaj 1"] }, q3: { at: [370, 60, 150, 70], title: "cv.pdf", lines: ["pokušaj 1"] },
+        t: { at: [275, 36], text: "waiting: uzima se levo, vraća se desno" },
+        job: { at: [30, 210, 200, 80], title: "u toku", lines: ["ništa"] },
+        world: { at: [290, 210, 180, 80], title: "World", lines: ["mail_tries: 0"] },
+        failed: { at: [530, 210, 200, 80], title: "failed", lines: ["prazno"] },
+      },
+      wires: { a: { from: "q1", to: "job" }, x: { from: "job", to: "world" } },
+      steps: [
+        { say: "Tri posla čekaju. Za red su sva tri isto: <code>Box&lt;dyn Job&gt;</code> i broj pokušaja.", hl: ["waiting: VecDeque", "queue.push(SendMail"], on: ["q1", "q2", "q3"] },
+        { say: "Pošta ne odgovara. Posao nije završen, pa se <b>isti objekat</b> vraća na kraj reda sa većim brojem. Pošto adresu nosi u sebi, niko ne mora da je pamti.", hl: ["Err(_) if attempt < 3", "job, attempt + 1"], bad: ["job"], on: ["a", "x", "world"], set: { job: { lines: ["ana, pokušaj 1"] }, world: { lines: ["mail_tries: 1"] }, q1: { title: "logo.png" }, q2: { title: "cv.pdf" }, q3: { title: "ana", lines: ["pokušaj 2"] } } },
+        { say: "Dok pošta čeka svoj sledeći put, logo se obradi. Spor ili pokvaren posao ne drži ostale.", hl: ["uspeo iz {attempt}"], out: ["logo.png uspeo iz 1."], ok: ["job"], on: ["a"], set: { job: { lines: ["logo.png, pokušaj 1"] }, q1: { title: "cv.pdf" }, q2: { title: "ana", lines: ["pokušaj 2"] } }, hide: ["q3"] },
+        { say: "<code>cv.pdf</code> nije slika. I ovaj posao se vraća, jer red ne zna da je kvar trajan: greška ne nosi tu informaciju.", hl: ["return Err(\"nije slika\""], bad: ["job"], on: ["a"], set: { job: { lines: ["cv.pdf, pokušaj 1"] }, q1: { title: "ana", lines: ["pokušaj 2"] }, q2: { title: "cv.pdf", lines: ["pokušaj 2"] } } },
+        { say: "Oba posla padnu i drugi put i opet se vrate. Redosled ostaje pravedan: uvek na kraj.", hl: ["self.waiting.pop_front()"], bad: ["job"], on: ["x", "world"], set: { job: { lines: ["ana, pa cv.pdf", "pokušaj 2"] }, world: { lines: ["mail_tries: 2"] }, q1: { title: "ana", lines: ["pokušaj 3"] }, q2: { title: "cv.pdf", lines: ["pokušaj 3"] } } },
+        { say: "Treći put pošta proradi. Ponavljanje se isplatilo tačno za kvar koji prolazi sam od sebe.", hl: ["world.mail_tries < 3"], out: ["ana uspeo iz 3."], ok: ["job", "world"], on: ["x"], set: { job: { lines: ["ana, pokušaj 3"] }, world: { lines: ["mail_tries: 3"] }, q1: { title: "cv.pdf" } }, hide: ["q2"] },
+        { say: "Treći neuspeh za <code>cv.pdf</code>. Više se ne vraća, nego ide na spisak neuspelih, sa razlogom. Bez te granice bi se petlja vrtela zauvek.", hl: ["self.failed.push", "println!(\"neuspeli"], out: ["neuspeli: [\"cv.pdf: nije slika\"]"], bad: ["job", "failed"], set: { job: { lines: ["cv.pdf, pokušaj 3"] }, failed: { lines: ["cv.pdf: nije slika"] } }, hide: ["q1"] },
+      ],
+      uml: {
+        rows: [["Queue", "Job", "World"], ["SendMail", "Resize"]],
+        classes: {
+          Queue: { kind: "struct", role: "Invoker", fields: ["waiting: VecDeque<..>", "failed: Vec<String>"], methods: ["push(job)", "run(world)"] },
+          Job: { kind: "trait", role: "Command", methods: ["name(): &str", "execute(world): Result"] },
+          World: { kind: "struct", role: "Receiver", fields: ["mail_tries: u32"] },
+          SendMail: { kind: "struct", role: "ConcreteCommand", fields: ["to: &str"], methods: ["execute(..): Result"] },
+          Resize: { kind: "struct", role: "ConcreteCommand", fields: ["file: &str"], methods: ["execute(..): Result"] },
+        },
+        relations: [["Queue", "owns", "Job", "*"], ["Job", "uses", "World"], ["SendMail", "implements", "Job"], ["Resize", "implements", "Job"]],
+        note: "Nema metode <code>undo</code>: Command ne mora da ume da se poništi. Ovde je njegova vrednost u tome što posao postoji kao objekat, pa može da sačeka i da se izvrši ponovo.",
+      },
+      article: [
+        ["Problem", "<p>Običan poziv funkcije se izvrši odmah i nestane. Ponavljanje traži da se zna <b>šta</b> je trebalo uraditi, sa svim podacima, a to je baš ono što komanda jeste.</p>"],
+        ["Zamka: posao urađen dvaput", "<p>Posao može da uspe, a da potvrda ne stigne. Red ga tada ponovi, i pošta stigne dvaput. Zato ponovljiv posao mora da podnese drugo izvršavanje; vidi <a href=\"../../architecture/idempotency/index.html\">Idempotency and retries</a>.</p>"],
+        ["Zamka: trajan kvar", "<p><code>cv.pdf</code> je potrošio tri pokušaja bez ikakve šanse. Bolja greška bi razlikovala „pokušaj kasnije“ od „nikad neće uspeti“, pa bi drugi slučaj išao pravo na spisak neuspelih.</p>"],
+        ["U stvarnom kodu", "<p>Pravi red preživi gašenje programa, pa se posao čuva kao podatak, a ne kao <code>Box&lt;dyn Job&gt;</code>. Neuspeli idu u poseban red; vidi <a href=\"../../architecture/dead_letter_queue/index.html\">Dead letter queue</a>.</p>"],
+      ],
+    },
+    {
+      file: "macro_command", title: "Makro sa poništavanjem", height: 330,
+      lead: "Više izmena na disku čini jednu radnju: ili se dese sve, ili nijedna. Kad treća ne uspe, prve dve treba vratiti.",
+      nodes: {
+        t: { at: [170, 34], text: "Macro: prvi, uspešan" },
+        c1: { at: [40, 50, 260, 56], title: "Create(novo)" }, c2: { at: [40, 126, 260, 56], title: "Rename(novo, arhiva)" }, c3: { at: [40, 202, 260, 56], title: "Create(slike)", hidden: true },
+        disk: { at: [480, 100, 220, 90], title: "Disk", lines: ["slike"] },
+        note: { at: [380, 304], text: "komande idu odozgo naniže" },
+      },
+      wires: { a: { from: "c1", to: "disk" }, b: { from: "c2", to: "disk" }, c: { from: "c3", to: "disk" } },
+      steps: [
+        { say: "Makro drži spisak komandi i <b>i sam je komanda</b>. Ko ga pokreće ne zna da ih je unutra više.", hl: ["struct Macro(Vec", "impl Command for Macro"], on: ["c1", "c2"] },
+        { say: "Obe komande uspeju, redom: nov folder, pa novo ime.", hl: ["good.execute(&mut disk)", "disk.push(self.0.to_string())"], out: ["Ok(()) [\"slike\", \"arhiva\"]"], ok: ["c1", "c2", "a", "b", "disk"], set: { disk: { lines: ["slike", "arhiva"] } } },
+        { say: "Poništavanje ide <b>unazad</b>. Da se prvo poništi <code>Create</code>, tražio bi folder <code>novo</code>, koji se sada zove <code>arhiva</code>, i ne bi obrisao ništa.", hl: ["for command in self.0.iter_mut().rev()", "good.undo(&mut disk)"], out: ["vraćeno [\"slike\"]"], on: ["a", "b"], old: ["c1", "c2"], ok: ["disk"], set: { disk: { lines: ["slike"] }, note: { text: "prvo Rename, pa Create" } } },
+        { say: "Drugi makro ima i treću komandu. Prve dve opet uspeju, pa je disk na pola posla.", hl: ["let mut bad"], show: ["c3"], ok: ["c1", "c2"], on: ["disk"], set: { t: { text: "Macro: drugi, sa greškom" }, disk: { lines: ["slike", "arhiva"] }, note: { text: "izvršeno: 2 od 3" } } },
+        { say: "Folder <code>slike</code> već postoji. Komanda javlja grešku, a disk nije dirala.", hl: ["return Err(format!(\"{} već postoji\""], bad: ["c3", "c"], old: ["c1", "c2"], set: { note: { text: "treća ne uspeva, disk je na pola" } } },
+        { say: "Makro poništi samo <b>urađeni</b> deo, <code>[..i]</code>, unazad. Neuspela komanda se ne poništava: njen <code>undo</code> bi obrisao stari folder <code>slike</code>, koji nije ni napravila.", hl: ["self.0[..i].iter_mut().rev()", "done.undo(disk)", "bad.execute(&mut disk)"], out: ["Err(\"slike već postoji\") [\"slike\"]"], on: ["a", "b"], ok: ["disk"], bad: ["c3"], dim: ["c"], set: { disk: { lines: ["slike"] }, note: { text: "disk je kao pre makroa" } } },
+      ],
+      uml: {
+        rows: [["Command", "Disk"], ["Create", "Rename", "Macro"]],
+        classes: {
+          Command: { kind: "trait", role: "Command", methods: ["execute(disk: &mut Disk): Result", "undo(disk: &mut Disk)"] },
+          Disk: { kind: "type", title: "Disk = Vec<String>", role: "Receiver" },
+          Create: { kind: "struct", role: "ConcreteCommand", fields: ["0: &str"], methods: ["execute(..): Result", "undo(..)"] },
+          Rename: { kind: "struct", role: "ConcreteCommand", fields: ["0: &str", "1: &str"], methods: ["execute(..): Result", "undo(..)"] },
+          Macro: { kind: "struct", role: "MacroCommand", fields: ["0: Vec<Box<dyn Command>>"], methods: ["execute(..): Result", "undo(..)"] },
+        },
+        relations: [["Command", "uses", "Disk"], ["Create", "implements", "Command"], ["Rename", "implements", "Command"], ["Macro", "implements", "Command"], ["Macro", "owns", "Command", "0..*"]],
+        note: "<code>Macro</code> jeste <code>Command</code> i ima ih više. To je <a href=\"../composite/index.html\">Composite</a> napravljen od komandi, pa makro može da sadrži makro.",
+      },
+      article: [
+        ["Problem", "<p>Tri izmene napisane jedna ispod druge, sa <code>?</code>, izađu na prvoj grešci i ostave ono što je do tada urađeno. Ručno vraćanje bi posle svake izmene tražilo svoju granu, sve dužu.</p>"],
+        ["Zašto baš komanda", "<p>Svaka izmena uz sebe nosi i svoje poništavanje, pa makro vraća bilo koji niz radnji, a ne zna šta koja radi.</p>"],
+        ["Zamka: undo komande koja nije uspela", "<p>Petlja poništava <code>[..i]</code>, a ne <code>[..=i]</code>. Jedan znak razlike ovde briše korisnikov folder. To važi samo ako komanda koja vrati grešku zaista ništa ne promeni, i to je pravilo koje svaka mora da poštuje.</p>"],
+        ["U stvarnom kodu", "<p>Na pravom disku i samo poništavanje može da ne uspe, a neko drugi može u međuvremenu da promeni folder. Zato se tamo radi u privremenom folderu, pa se na kraju samo jednom preimenuje. Kad su izmene kod različitih servisa, isti postupak se zove <a href=\"../../architecture/saga/index.html\">Saga</a>.</p>"],
+      ],
+    },
+    {
+      file: "journal_replay", title: "Dnevnik i oporavak", height: 330,
+      lead: "Program sme da se ugasi usred rada. Umesto stanja računa čuva se spisak komandi, pa se stanje dobije ponovnim puštanjem.",
+      nodes: {
+        l1: { at: [30, 50, 250, 46], title: "uplata 1000", hidden: true }, l2: { at: [30, 108, 250, 46], title: "menjačnica 10 117", hidden: true }, l3: { at: [30, 166, 250, 46], title: "isplata 300", hidden: true }, l4: { at: [30, 224, 250, 46], title: "menjačnica 5", hidden: true },
+        t: { at: [155, 34], text: "journal, red po komandi" },
+        acc: { at: [500, 60, 200, 80], title: "account", lines: ["balance: 0"] }, res: { at: [500, 190, 200, 80], title: "restored", lines: ["balance: 0"], hidden: true },
+        note: { at: [380, 308], text: "prvo zapis, pa izmena" },
+      },
+      wires: { a: { from: "l1", to: "acc" }, b: { from: "l2", to: "acc" }, c: { from: "l3", to: "acc" }, d: { from: "l3", to: "res", label: "redom", hidden: true } },
+      steps: [
+        { say: "Uplata se <b>prvo zapiše</b>, pa tek onda izvrši. Obrnuto bi pad između ta dva reda ostavio izmenu za koju dnevnik ne zna.", hl: ["journal += &(command.to_line()", "account.apply(&command)"], show: ["l1"], on: ["l1", "a", "acc"], set: { acc: { lines: ["balance: 1000"] } } },
+        { say: "Menjačnica zapisuje i kurs, 117. On nije deo onoga što je korisnik kucao, ali bez njega se komanda kasnije ne može tačno ponoviti.", hl: ["Kurs je u komandi", "let dinars = euros * rate"], show: ["l2"], on: ["l2", "b", "acc"], old: ["l1"], set: { acc: { lines: ["balance: 2170"] }, note: { text: "10 × 117 = 1170" } } },
+        { say: "Posle isplate stanje je 1870. U dnevniku su tri reda, a broj 1870 ne piše nigde.", hl: ["println!(\"pre pada", "self.balance.saturating_sub"], out: ["pre pada: 1870"], show: ["l3"], on: ["l3", "c"], ok: ["acc"], old: ["l1", "l2"], set: { acc: { lines: ["balance: 1870"] }, note: { text: "stanje postoji samo u memoriji" } } },
+        { say: "Struja nestane dok se upisuje četvrta komanda: red je ostao bez kursa, a račun u memoriji više ne postoji.", hl: ["struja nestane usred upisa"], show: ["l4"], hide: ["a", "b", "c"], bad: ["l4"], dim: ["acc"], set: { acc: { lines: ["izgubljen"] }, note: { text: "ostaje samo dnevnik" } } },
+        { say: "Nov račun kreće od nule i dobija iste komande, istim redom. Izvršava ih isti <code>apply</code>, pa ne postoji poseban kod za oporavak koji bi mogao da računa drugačije.", hl: ["let mut restored", "Some(command) => restored.apply"], show: ["res", "d"], on: ["l1", "l2", "l3", "d", "res"], dim: ["acc"], set: { res: { lines: ["balance: 1870"] }, note: { text: "1000 + 1170 − 300" } } },
+        { say: "Nedovršen red se ne prepoznaje kao komanda i preskače se. To je bezbedno baš zato što se zapisuje pre izmene: komanda sa pola reda sigurno nije ni izvršena.", hl: ["None => println!(\"preskočen red", "println!(\"posle pada"], out: ["preskočen red: menjačnica 5", "posle pada: 1870"], bad: ["l4"], ok: ["res"], dim: ["acc"], set: { note: { text: "isto stanje kao pre pada" } } },
+      ],
+      uml: {
+        rows: [["Command", "Account"]],
+        classes: {
+          Command: { kind: "enum", role: "Command", fields: ["Deposit(u32)", "Withdraw(u32)", "Exchange { euros, rate }"], methods: ["to_line(): String", "from_line(line: &str): Option<Command>"] },
+          Account: { kind: "struct", role: "Receiver", fields: ["balance: u32"], methods: ["apply(command: &Command)"] },
+        },
+        relations: [["Account", "uses", "Command"]],
+        note: "Nema trait-a ni po jedne klase za svaku radnju: <code>Box&lt;dyn Command&gt;</code> ne može tek tako da se upiše u fajl i pročita nazad, a <code>enum</code> može. Veza zato ide obrnuto nego u knjizi, primalac čita komandu.",
+      },
+      article: [
+        ["Problem", "<p>Čuvanje celog stanja posle svake izmene je skupo kad je stanje veliko, i ne kaže kako se do njega došlo. Red dnevnika je mali i dopisuje se na kraj.</p>"],
+        ["Zamka: komanda koja čita spoljni svet", "<p>Kad bi <code>apply</code> sam pitao za kurs, ponovno puštanje bi uzelo današnji i stanje bi bilo drugačije. Isto važi za vreme i slučajne brojeve: sve što dolazi spolja mora da uđe u komandu <b>pre</b> zapisa.</p>"],
+        ["Zamka: red koji liči na ispravan", "<p>Red „isplata 300“ prekinut posle „isplata 3“ i dalje je ispravna komanda. Zato pravi dnevnik uz red čuva dužinu ili kontrolni zbir, i proverava ih pri čitanju.</p>"],
+        ["U stvarnom kodu", "<p>Baze podataka se ovako oporavljaju posle pada; vidi <a href=\"../../architecture/write_ahead_log/index.html\">Write-ahead log</a>. Da dnevnik ne bi rastao zauvek, povremeno se sačuva i celo stanje, pa se pušta samo ono posle njega.</p>"],
+      ],
+    },
+  ],
+});

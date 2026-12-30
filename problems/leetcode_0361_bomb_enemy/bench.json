@@ -1,0 +1,30 @@
+{
+  "mixed": [
+    {"n": 5, "brute_force": 636.0, "four_passes": 1036.6, "one_pass": 477.7, "column_close": 311.3},
+    {"n": 10, "brute_force": 3013.7, "four_passes": 3284.3, "one_pass": 1621.7, "column_close": 813.5},
+    {"n": 30, "brute_force": 29554.4, "four_passes": 25043.8, "one_pass": 12590.6, "column_close": 5459.3},
+    {"n": 100, "brute_force": 336426.3, "four_passes": 266785.6, "one_pass": 131945.9, "column_close": 53229.7},
+    {"n": 500, "brute_force": 8883374.0, "four_passes": 6822354.5, "one_pass": 3236472.0, "column_close": 1248451.4}
+  ],
+  "open": [
+    {"n": 5, "brute_force": 414.9, "four_passes": 849.6, "one_pass": 355.5, "column_close": 249.2},
+    {"n": 10, "brute_force": 2534.1, "four_passes": 2795.6, "one_pass": 1155.7, "column_close": 497.2},
+    {"n": 30, "brute_force": 56961.4, "four_passes": 21368.8, "one_pass": 9002.1, "column_close": 2362.0},
+    {"n": 100, "brute_force": 1789553.0, "four_passes": 224445.5, "one_pass": 95473.3, "column_close": 18212.2},
+    {"n": 500, "brute_force": 250296054.0, "four_passes": 5789662.5, "one_pass": 2441356.2, "column_close": 358159.0}
+  ],
+  "walls": [
+    {"n": 5, "brute_force": 462.1, "four_passes": 1025.3, "one_pass": 501.6, "column_close": 379.8},
+    {"n": 10, "brute_force": 1809.9, "four_passes": 3466.8, "one_pass": 1755.0, "column_close": 1133.4},
+    {"n": 30, "brute_force": 14955.6, "four_passes": 26662.2, "one_pass": 13403.0, "column_close": 8160.8},
+    {"n": 100, "brute_force": 149988.3, "four_passes": 284968.4, "one_pass": 141327.4, "column_close": 84920.2},
+    {"n": 500, "brute_force": 4011591.0, "four_passes": 7305842.5, "one_pass": 3470801.3, "column_close": 2061630.8}
+  ],
+  "full": [
+    {"n": 5, "brute_force": 225.1, "four_passes": 667.6, "one_pass": 303.9, "column_close": 249.4},
+    {"n": 10, "brute_force": 672.3, "four_passes": 1700.5, "one_pass": 890.4, "column_close": 497.7},
+    {"n": 30, "brute_force": 4560.9, "four_passes": 10078.4, "one_pass": 6203.2, "column_close": 2372.3},
+    {"n": 100, "brute_force": 41761.5, "four_passes": 86197.2, "one_pass": 62363.8, "column_close": 18211.1},
+    {"n": 500, "brute_force": 1143285.3, "four_passes": 2248813.5, "one_pass": 1590336.0, "column_close": 357906.9}
+  ]
+}

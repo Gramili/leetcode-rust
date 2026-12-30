@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0395_longest_substring_at_least_k_repeating"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

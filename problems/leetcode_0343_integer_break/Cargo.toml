@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0343_integer_break"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

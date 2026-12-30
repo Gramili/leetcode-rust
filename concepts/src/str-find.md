@@ -86,6 +86,23 @@ assert_eq!(next, Some(6));
 
 Za tekst kao argument `find` koristi algoritam Two-Way. Vreme je O(m + n) i u najgorem slučaju, a dodatna memorija O(1). Na običnom tekstu često preskoči i celu dužinu reči odjednom. Koraci su prikazani u [zadatku 28](problem:0028#ugradjeno), a brojke u [poređenju](problem:0028#poredjenje).
 
+## Jedan znak, sa oba kraja
+
+`rfind` traži zdesna i vraća mesto poslednjeg pojavljivanja, opet brojano od početka. Znak se javlja tačno jednom kad su ta dva mesta ista:
+
+```rust
+fn once(text: &str, c: char) -> bool {
+    let first = text.find(c);
+    first.is_some() && first == text.rfind(c)
+}
+
+assert!(once("ananas", 's'));
+assert!(!once("ananas", 'n'));   // mesta 1 i 3
+assert!(!once("ananas", 'x'));   // nema ga
+```
+
+Na tome počiva [izabrano rešenje zadatka 387](problem:0387#krajevi).
+
 ## Na šta paziti
 
 - **Prazan tekst se nalazi svuda.** `"abc".find("")` je `Some(0)`.

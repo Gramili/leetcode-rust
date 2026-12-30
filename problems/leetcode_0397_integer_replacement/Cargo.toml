@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0397_integer_replacement"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

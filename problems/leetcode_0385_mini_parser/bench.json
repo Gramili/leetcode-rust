@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "slices": 109.5, "recursion": 109.3, "open_stack": 158.9, "digits": 156.5},
+    {"n": 100, "slices": 1672.0, "recursion": 1140.7, "open_stack": 1305.7, "digits": 1118.0},
+    {"n": 1000, "slices": 24205.3, "recursion": 10855.5, "open_stack": 11397.6, "digits": 9574.1},
+    {"n": 10000, "slices": 614607.9, "recursion": 108008.6, "open_stack": 109035.8, "digits": 90480.8},
+    {"n": 50000, "slices": 7655798.5, "recursion": 542472.5, "open_stack": 532066.5, "digits": 439821.3}
+  ],
+  "flat": [
+    {"n": 10, "slices": 94.8, "recursion": 99.3, "open_stack": 137.7, "digits": 138.8},
+    {"n": 100, "slices": 913.9, "recursion": 896.9, "open_stack": 906.1, "digits": 762.0},
+    {"n": 1000, "slices": 6339.8, "recursion": 6044.3, "open_stack": 5941.6, "digits": 4544.4},
+    {"n": 10000, "slices": 60962.6, "recursion": 58229.2, "open_stack": 54992.2, "digits": 41566.3},
+    {"n": 50000, "slices": 293039.4, "recursion": 281318.4, "open_stack": 241077.0, "digits": 175174.2}
+  ],
+  "deep": [
+    {"n": 10, "slices": 263.2, "recursion": 245.2, "open_stack": 418.4, "digits": 421.3},
+    {"n": 100, "slices": 6534.6, "recursion": 3617.9, "open_stack": 2288.4, "digits": 2291.3},
+    {"n": 1000, "slices": 306422.4, "recursion": 42897.3, "open_stack": 21295.9, "digits": 21320.8},
+    {"n": 10000, "slices": 26768355.3, "recursion": 388884.2, "open_stack": 221610.0, "digits": 210404.0},
+    {"n": 50000, "slices": 663301091.0, "recursion": 1718168.0, "open_stack": 1047614.2, "digits": 1048370.8}
+  ]
+}

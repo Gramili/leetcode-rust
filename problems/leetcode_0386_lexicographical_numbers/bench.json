@@ -1,0 +1,9 @@
+{
+  "numbers": [
+    {"n": 10, "sort_texts": 412.4, "digit_tree": 68.5, "next_number": 37.5, "one_by_one": 49.9, "number_key": 139.3, "tree_runs": 39.8},
+    {"n": 100, "sort_texts": 7591.8, "digit_tree": 443.6, "next_number": 118.8, "one_by_one": 275.6, "number_key": 5599.6, "tree_runs": 113.8},
+    {"n": 1000, "sort_texts": 93148.4, "digit_tree": 4186.8, "next_number": 936.4, "one_by_one": 2590.4, "number_key": 85625.5, "tree_runs": 932.5},
+    {"n": 10000, "sort_texts": 1179962.6, "digit_tree": 42102.4, "next_number": 9008.8, "one_by_one": 25435.7, "number_key": 1024163.2, "tree_runs": 8668.9},
+    {"n": 50000, "sort_texts": 6877002.0, "digit_tree": 210702.9, "next_number": 44593.6, "one_by_one": 127212.9, "number_key": 5356003.0, "tree_runs": 42924.1}
+  ]
+}

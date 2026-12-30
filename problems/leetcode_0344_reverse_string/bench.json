@@ -1,0 +1,9 @@
+{
+  "any": [
+    {"n": 10, "second_array": 29.1, "recursion": 9.3, "two_pointers": 9.3, "indexes": 9.8, "by_fours": 6.8, "library": 9.7},
+    {"n": 100, "second_array": 52.7, "recursion": 50.6, "two_pointers": 49.5, "indexes": 73.0, "by_fours": 28.0, "library": 27.7},
+    {"n": 1000, "second_array": 397.2, "recursion": 433.9, "two_pointers": 432.6, "indexes": 654.0, "by_fours": 218.3, "library": 224.5},
+    {"n": 10000, "second_array": 4312.3, "recursion": 4122.7, "two_pointers": 4175.4, "indexes": 6541.6, "by_fours": 2102.3, "library": 2088.7},
+    {"n": 100000, "second_array": 58096.4, "recursion": 41199.2, "two_pointers": 41188.3, "indexes": 63986.3, "by_fours": 21123.0, "library": 21081.1}
+  ]
+}

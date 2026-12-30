@@ -1,0 +1,29 @@
+{
+  "small": [
+    {"n": 1, "scan_queue": 31.05, "hash_set": 52.85, "bit_table": 35.13},
+    {"n": 3, "scan_queue": 32.69, "hash_set": 52.03, "bit_table": 32.38},
+    {"n": 10, "scan_queue": 41.19, "hash_set": 50.47, "bit_table": 32.61},
+    {"n": 30, "scan_queue": 87.52, "hash_set": 50.98, "bit_table": 33.14},
+    {"n": 51, "scan_queue": 120.04, "hash_set": 49.62, "bit_table": 33.67},
+    {"n": 300, "scan_queue": 283.50, "hash_set": 60.01, "bit_table": 33.65},
+    {"n": 1000, "scan_queue": 696.49, "hash_set": 54.14, "bit_table": 35.05}
+  ],
+  "large": [
+    {"n": 1, "scan_queue": 31.04, "hash_set": 52.91, "bit_table": 147.45},
+    {"n": 3, "scan_queue": 33.05, "hash_set": 51.91, "bit_table": 147.17},
+    {"n": 10, "scan_queue": 42.55, "hash_set": 50.83, "bit_table": 205.56},
+    {"n": 30, "scan_queue": 70.61, "hash_set": 49.15, "bit_table": 150.36},
+    {"n": 51, "scan_queue": 84.45, "hash_set": 49.16, "bit_table": 151.82},
+    {"n": 300, "scan_queue": 319.54, "hash_set": 58.37, "bit_table": 146.35},
+    {"n": 1000, "scan_queue": 1007.03, "hash_set": 53.45, "bit_table": 150.91}
+  ],
+  "down": [
+    {"n": 1, "scan_queue": 30.64, "hash_set": 56.98, "bit_table": 159.01},
+    {"n": 3, "scan_queue": 32.18, "hash_set": 51.85, "bit_table": 157.75},
+    {"n": 10, "scan_queue": 40.38, "hash_set": 55.17, "bit_table": 184.90},
+    {"n": 30, "scan_queue": 59.88, "hash_set": 49.37, "bit_table": 156.61},
+    {"n": 51, "scan_queue": 71.70, "hash_set": 49.89, "bit_table": 156.57},
+    {"n": 300, "scan_queue": 231.08, "hash_set": 52.93, "bit_table": 159.13},
+    {"n": 1000, "scan_queue": 656.92, "hash_set": 55.64, "bit_table": 166.26}
+  ]
+}

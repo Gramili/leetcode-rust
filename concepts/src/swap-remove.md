@@ -1,7 +1,7 @@
 ---
 title: swap_remove
 summary: Uklanja element na datom mestu u O(1), tako što na njegovo mesto stavi poslednji.
-related: vec, retain, citanje-i-pisanje, izmena-u-mestu, push-i-pop, vec-insert, vec-remove
+related: vec, retain, citanje-i-pisanje, izmena-u-mestu, push-i-pop, vec-insert, vec-remove, fiser-jejtsovo-mesanje
 docs: Vec::swap_remove | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap_remove
 docs: Vec::remove | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.remove
 ---
@@ -96,7 +96,7 @@ assert_eq!(items, ["a", "d", "c"]);
 assert_eq!(place["d"], 1);
 ```
 
-Uslov `if let` pokriva slučaj kad je uklonjen poslednji element, pa na mestu `i` nema nikoga.
+Uslov `if let` pokriva slučaj kad je uklonjen poslednji element, pa na mestu `i` nema nikoga. Ceo skup napravljen ovako, sa dokazom da je izbor ravnomeran, je u zadatku [Insert Delete GetRandom O(1)](problem:0380#niz_i_mapa).
 
 ## Kada ne koristiti
 

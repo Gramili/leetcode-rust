@@ -105,7 +105,7 @@ Poslednji red je važan. Funkcija je pročitala ispravan početak i vratila ono 
 | Prolaza kroz tekst | jedan ili nekoliko | tačno jedan |
 | Novo pravilo | nova funkcija | nova stanja i prelazi |
 
-Za ugnežđene delove automat nije dovoljan, jer bi mu za svaku dubinu trebalo novo stanje. Rekurzija dubinu pamti na stack-u poziva. Isto može i sa sopstvenim [stekom](pojam:stek).
+Za ugnežđene delove automat nije dovoljan, jer bi mu za svaku dubinu trebalo novo stanje. Rekurzija dubinu pamti na stack-u poziva. Isto može i sa sopstvenim [stekom](pojam:stek). U zadatku [Mini Parser](problem:0385#stek) se oba oblika vide nad istim ugnježdenim spiskom, zajedno sa izmerenom potrošnjom stack-a za 25.000 nivoa.
 
 ## Kako se pravi
 

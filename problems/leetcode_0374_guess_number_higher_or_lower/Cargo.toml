@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0374_guess_number_higher_or_lower"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

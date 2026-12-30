@@ -115,6 +115,8 @@ To je [niz razlika](pojam:niz-razlika), O(n + h), gde je h dužina ose. Za male 
 
 Nekad treba znati i **koji** su intervali otvoreni, na primer koji od njih je najviši. Tada linija uz sebe nosi strukturu umesto brojača: [hip](pojam:binaryheap) kad treba samo najveći, ili uređeno stablo kad se iz sredine i briše. Takav je zadatak o obrisu zgrada, [The Skyline Problem](problem:0218#gomila). Tu linija sa heap-om i ne staje na svakom kraju, nego samo na kraju trenutno najviše zgrade, jer krajevi nižih ništa ne menjaju. Kad treba tačan spisak otvorenih, bolji je [uređen skup](problem:0218#skup).
 
+Isti skup odgovara i na pitanje da li su odsečci **tačno** popunili visinu: nov ne sme da zahvati suseda, a zbir dužina mora da bude cela visina. Tako linija u zadatku [Perfect Rectangle](problem:0391#linija) nađe i preklapanje i rupu, i kaže na kom su mestu.
+
 Ista zamisao radi i u ravni. Linija prelazi preko tačaka ili duži, a ono što je presečeno se održava uređeno po visini. Tako se nalaze preseci duži i najbliži par tačaka.
 
 ## Složenost

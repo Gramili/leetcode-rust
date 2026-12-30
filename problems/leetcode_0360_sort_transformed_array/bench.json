@@ -1,0 +1,20 @@
+{
+  "up": [
+    {"n": 10, "compute_and_sort": 95.7, "from_vertex": 152.2, "two_pointers": 85.5, "stable_sort": 95.7, "branching": 125.5},
+    {"n": 50, "compute_and_sort": 473.8, "from_vertex": 504.6, "two_pointers": 286.1, "stable_sort": 693.6, "branching": 467.5},
+    {"n": 100, "compute_and_sort": 1084.2, "from_vertex": 950.4, "two_pointers": 482.5, "stable_sort": 1202.5, "branching": 810.7},
+    {"n": 200, "compute_and_sort": 2336.9, "from_vertex": 1725.8, "two_pointers": 856.4, "stable_sort": 2487.9, "branching": 1522.6}
+  ],
+  "down": [
+    {"n": 10, "compute_and_sort": 105.3, "from_vertex": 155.1, "two_pointers": 86.1, "stable_sort": 104.5, "branching": 117.3},
+    {"n": 50, "compute_and_sort": 490.0, "from_vertex": 511.5, "two_pointers": 284.2, "stable_sort": 603.1, "branching": 428.6},
+    {"n": 100, "compute_and_sort": 1099.2, "from_vertex": 932.4, "two_pointers": 465.5, "stable_sort": 1277.1, "branching": 737.5},
+    {"n": 200, "compute_and_sort": 2427.9, "from_vertex": 1747.9, "two_pointers": 853.2, "stable_sort": 2334.0, "branching": 1384.1}
+  ],
+  "side": [
+    {"n": 10, "compute_and_sort": 79.4, "from_vertex": 98.3, "two_pointers": 84.9, "stable_sort": 79.6, "branching": 86.5},
+    {"n": 50, "compute_and_sort": 291.1, "from_vertex": 249.1, "two_pointers": 279.9, "stable_sort": 447.5, "branching": 232.9},
+    {"n": 100, "compute_and_sort": 613.7, "from_vertex": 406.0, "two_pointers": 479.8, "stable_sort": 833.4, "branching": 342.2},
+    {"n": 200, "compute_and_sort": 1340.5, "from_vertex": 712.8, "two_pointers": 859.9, "stable_sort": 1741.6, "branching": 580.5}
+  ]
+}

@@ -25,7 +25,7 @@ Tekst dužine n ima n · (n + 1) / 2 podniski, a čak 2ⁿ [podnizova](pojam:pod
 
 ## Tekst u Rustu
 
-Rust tekst čuva u zapisu UTF-8. U njemu englesko slovo zauzima jedan bajt, a druga slova više njih:
+Rust tekst čuva u zapisu [UTF-8](pojam:utf-8). U njemu englesko slovo zauzima jedan bajt, a druga slova više njih:
 
 ```rust
 assert_eq!("cas".len(), 3);

@@ -1,0 +1,20 @@
+{
+  "draw": [
+    {"n": 10, "copy_to_vec": 4.9, "count_then_walk": 16.4, "reservoir": 52.2},
+    {"n": 100, "copy_to_vec": 5.0, "count_then_walk": 54.6, "reservoir": 379.3},
+    {"n": 1000, "copy_to_vec": 5.0, "count_then_walk": 621.7, "reservoir": 3367.0},
+    {"n": 10000, "copy_to_vec": 5.1, "count_then_walk": 9344.9, "reservoir": 33377.9}
+  ],
+  "scattered": [
+    {"n": 10, "copy_to_vec": 5.1, "count_then_walk": 17.2, "reservoir": 52.4},
+    {"n": 100, "copy_to_vec": 5.1, "count_then_walk": 56.4, "reservoir": 379.4},
+    {"n": 1000, "copy_to_vec": 5.0, "count_then_walk": 658.7, "reservoir": 3379.9},
+    {"n": 10000, "copy_to_vec": 5.1, "count_then_walk": 32426.2, "reservoir": 87699.4}
+  ],
+  "once": [
+    {"n": 10, "copy_to_vec": 257.6, "count_then_walk": 22.5, "reservoir": 49.6},
+    {"n": 100, "copy_to_vec": 1262.6, "count_then_walk": 256.8, "reservoir": 325.5},
+    {"n": 1000, "copy_to_vec": 17947.9, "count_then_walk": 2592.7, "reservoir": 2870.4},
+    {"n": 10000, "copy_to_vec": 173393.4, "count_then_walk": 28418.6, "reservoir": 28297.5}
+  ]
+}

@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0381_insert_delete_getrandom_o1_duplicates_allowed"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

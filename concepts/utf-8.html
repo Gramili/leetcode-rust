@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTF-8</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>UTF-8</h1><p><b>Zapis UTF-8.</b> Kako se znakovi zapisuju bajtovima: jedan do četiri po znaku, a početak svakog bajta kaže koja mu je uloga.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Računar čuva bajtove, a ne slova. Zato mora da postoji dogovor koji bajtovi znače koji znak. Dogovor ima dva dela, i često se mešaju:</p>
+<ul><li><b>Unicode</b> svakom znaku daje broj. Slovo <code>A</code> je 65, <code>š</code> je 353, znak evra 8364. Piše se heksadecimalno, na primer U+0161;</li><li><b>UTF-8</b> kaže kako se taj broj zapisuje bajtovima.</li></ul>
+<p>Brojeva ima preko milion, pa jedan bajt nije dovoljan. Četiri bajta po znaku bi bila dovoljna, ali bi običan engleski tekst bio četiri puta duži. UTF-8 zato troši onoliko koliko broj traži:</p>
+<pre>assert_eq!(<span class="t-num">"A"</span>.len(), <span class="t-num">1</span>);
+assert_eq!(<span class="t-num">"š"</span>.len(), <span class="t-num">2</span>);
+assert_eq!(<span class="t-num">"€"</span>.len(), <span class="t-num">3</span>);
+assert_eq!(<span class="t-num">"😀"</span>.len(), <span class="t-num">4</span>);
+assert_eq!(<span class="t-ty">u32</span>::from(<span class="t-num">'š'</span>), 0x161);</pre></div></section>
+<section><h3>Četiri oblika</h3><div><p>Svaki bajt na početku nosi oznaku, a ostatak su bitovi broja, na mestima <code>x</code>:</p>
+<div class="scroll"><table><thead><tr><th>Brojevi</th><th>Bajtovi</th><th>Bitova za broj</th></tr></thead><tbody><tr><td>do U+007F</td><td><code>0xxxxxxx</code></td><td>7</td></tr><tr><td>do U+07FF</td><td><code>110xxxxx 10xxxxxx</code></td><td>11</td></tr><tr><td>do U+FFFF</td><td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td><td>16</td></tr><tr><td>do U+10FFFF</td><td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td><td>21</td></tr></tbody></table></div>
+<p>Vodeće jedinice prvog bajta kažu koliko bajtova znak ima. Izuzetak su kratki: znak od jednog bajta počinje nulom, a jedna jedinica pa nula znači <b>nastavak</b>, dakle bajt usred znaka.</p>
+<p>Za <code>š</code> je broj 353, binarno <code>101 100001</code>. Poslednjih šest bitova ide u nastavak, a ostali u prvi bajt:</p>
+<div class="strip"><div class="step"><span>broj 353, 11 bitova</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span><span class="c active"><b>1</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span></div></div><div class="step"><span>prvi bajt          </span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>nastavak           </span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>0</b></span><span class="c active"><b>1</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>0</b></span><span class="c active"><b>1</b></span></div></div></div>
+<p>Bleda polja su oznake. Isto to u kodu, u oba smera:</p>
+<pre><span class="t-kw">let</span> point = <span class="t-ty">u32</span>::from(<span class="t-num">'š'</span>);
+<span class="t-kw">let</span> bytes = [0b1100_0000 | (point &gt;&gt; <span class="t-num">6</span>) <span class="t-kw">as</span> <span class="t-ty">u8</span>, 0b1000_0000 | (point &amp; 0b11_1111) <span class="t-kw">as</span> <span class="t-ty">u8</span>];
+assert_eq!(bytes, [<span class="t-num">197</span>, <span class="t-num">161</span>]);
+assert_eq!(<span class="t-num">"š"</span>.as_bytes(), bytes);
+
+<span class="t-kw">let</span> back = <span class="t-ty">u32</span>::from(bytes[<span class="t-num">0</span>] &amp; 0b1_1111) &lt;&lt; <span class="t-num">6</span> | <span class="t-ty">u32</span>::from(bytes[<span class="t-num">1</span>] &amp; 0b11_1111);
+assert_eq!(<span class="t-ty">char</span>::from_u32(back), <span class="t-ty">Some</span>(<span class="t-num">'š'</span>));</pre>
+<p>U programu se to ne piše ručno. Za jedan znak postoji <code>encode_utf8</code>, a tekst je u Rustu ionako uvek u tom zapisu.</p></div></section>
+<section><h3>Zašto baš ovakav oblik</h3><div><p><b>Stari tekst ostaje ispravan.</b> Prvih 128 brojeva je isto što i ASCII, i zauzimaju po jedan bajt. Svaka ASCII datoteka je već UTF-8.</p>
+<p><b>ASCII znak se nikad ne pojavljuje usred drugog znaka.</b> Svi bajtovi dužih znakova su od 128 naviše. Zato zarez, razmak ili novi red mogu da se traže bajt po bajt, bez razumevanja ostatka:</p>
+<pre><span class="t-kw">let</span> line = <span class="t-num">"šećer,čaj"</span>;
+<span class="t-kw">let</span> comma = line.bytes().position(|b| b == <span class="t-num">b','</span>).unwrap();
+assert_eq!(&amp;line[..comma], <span class="t-num">"šećer"</span>);</pre>
+<p><b>Granica znaka se nađe sa svakog mesta.</b> Ko se zatekne usred teksta, vraća se dok god vidi nastavak, najviše tri bajta:</p>
+<pre><span class="t-kw">fn</span> start_of_char(bytes: &amp;[<span class="t-ty">u8</span>], <span class="t-kw">mut</span> at: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">while</span> bytes[at] &amp; 0b1100_0000 == 0b1000_0000 {
+        at -= <span class="t-num">1</span>;
+    }
+    at
+}
+
+<span class="t-kw">let</span> bytes = <span class="t-num">"a€b"</span>.as_bytes(); <span class="t-com">// znak evra je na mestima 1, 2 i 3</span>
+assert_eq!(start_of_char(bytes, <span class="t-num">3</span>), <span class="t-num">1</span>);
+assert_eq!(start_of_char(bytes, <span class="t-num">1</span>), <span class="t-num">1</span>);
+assert_eq!(start_of_char(bytes, <span class="t-num">4</span>), <span class="t-num">4</span>);</pre>
+<p>Za <code>&amp;str</code> to isto pita metoda <code>is_char_boundary</code>.</p>
+<p><b>Poređenje bajtova daje isti redosled kao poređenje brojeva znakova.</b> To nije abecedni redosled jezika: <code>č</code> dolazi posle <code>z</code>.</p>
+<pre>assert!(<span class="t-num">"z"</span> &lt; <span class="t-num">"č"</span>);
+assert!(<span class="t-num">"č"</span> &lt; <span class="t-num">"€"</span>);</pre></div></section>
+<section><h3>Provera oblika</h3><div><p>Da bi bajtovi bili UTF-8, moraju da se podele na cele znakove. Tri greške se vide već iz početaka bajtova:</p>
+<ul><li><b>usamljen nastavak:</b> <code>10xxxxxx</code> tamo gde treba da počne nov znak;</li><li><b>prekinut znak:</b> početak najavi više nastavaka nego što ih ima;</li><li><b>pet i više vodećih jedinica:</b> takav početak ne postoji.</li></ul>
+<p>Zadatak <a href="../problems/leetcode_0393_utf8_validation/index.html">UTF-8 Validation</a> traži baš to. Može da se <a href="../problems/leetcode_0393_utf8_validation/index.html#brojac">broji koliko nastavaka nedostaje</a>, da se prelazi upišu u <a href="../problems/leetcode_0393_utf8_validation/index.html#stanja">tabelu</a>, ili da se za svako mesto pogledaju <a href="../problems/leetcode_0393_utf8_validation/index.html#pravilo">tri bajta unazad</a>.</p></div></section>
+<section><h3>Ispravan oblik nije dovoljan</h3><div><p>Pravila imaju i drugi deo, koji se iz oblika ne vidi. Odbija se i:</p>
+<ul><li><b>predugačak zapis.</b> Broj 47, kosa crta, staje u jedan bajt, a oblik dozvoljava i dva: 192, 175. Važi samo najkraći. Inače bi isti tekst imao više zapisa, i provera koja traži bajt 47 bi neke propustila;</li><li><b>surogat,</b> broj od U+D800 do U+DFFF. Ti brojevi su odvojeni za zapis UTF-16 i nisu znakovi;</li><li><b>broj iznad U+10FFFF.</b> Četiri bajta mogu da zapišu i veće, ali takvih znakova nema.</li></ul>
+<pre><span class="t-kw">let</span> ok = |bytes: &amp;[<span class="t-ty">u8</span>]| std::<span class="t-ty">str</span>::from_utf8(bytes).is_ok();
+
+assert!(ok(&amp;[<span class="t-num">47</span>]));
+assert!(!ok(&amp;[0xC0, 0xAF])); <span class="t-com">// kosa crta u dva bajta</span>
+assert!(!ok(&amp;[0xED, 0xA0, 0x80])); <span class="t-com">// surogat U+D800</span>
+assert!(!ok(&amp;[0xF4, 0x90, 0x80, 0x80])); <span class="t-com">// U+110000</span>
+assert!(ok(&amp;[0xF4, 0x8F, 0xBF, 0xBF])); <span class="t-com">// U+10FFFF, poslednji dozvoljen</span></pre>
+<p>Zato proveru u programu uvek radi <code>std::str::from_utf8</code>, a ne sopstveni kod. Opisana je na stranici <a href="from-utf8.html">String::from_utf8</a>.</p></div></section>
+<section><h3>Tekst koji stiže u komadima</h3><div><p>Mreža i datoteke daju bajtove, i komad može da se završi usred slova. To nije greška, nego nedovršen znak. Greška iz <code>from_utf8</code> ume da razlikuje ta dva slučaja: <code>error_len</code> je <code>None</code> kad je tekst samo prekinut na kraju.</p>
+<pre><span class="t-com">/// Dopiše ispravan deo u `text`, a nedovršen znak ostavi u `rest`.</span>
+<span class="t-kw">fn</span> feed(
+    text: &amp;<span class="t-kw">mut</span> <span class="t-ty">String</span>,
+    rest: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;,
+    piece: &amp;[<span class="t-ty">u8</span>],
+) -&gt; <span class="t-ty">Result</span>&lt;(), &amp;'static <span class="t-ty">str</span>&gt; {
+    rest.extend_from_slice(piece);
+    <span class="t-kw">let</span> good = <span class="t-kw">match</span> std::<span class="t-ty">str</span>::from_utf8(rest) {
+        <span class="t-ty">Ok</span>(all) =&gt; all.len(),
+        <span class="t-ty">Err</span>(e) <span class="t-kw">if</span> e.error_len().is_none() =&gt; e.valid_up_to(),
+        <span class="t-ty">Err</span>(_) =&gt; <span class="t-kw">return</span> <span class="t-ty">Err</span>(<span class="t-num">"bajtovi nisu UTF-8"</span>),
+    };
+    text.push_str(std::<span class="t-ty">str</span>::from_utf8(&amp;rest[..good]).unwrap());
+    rest.drain(..good);
+    <span class="t-ty">Ok</span>(())
+}
+
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> text, <span class="t-kw">mut</span> rest) = (<span class="t-ty">String</span>::new(), <span class="t-ty">Vec</span>::new());
+<span class="t-kw">let</span> bytes = <span class="t-num">"kuća €5"</span>.as_bytes();
+<span class="t-kw">for</span> piece <span class="t-kw">in</span> bytes.chunks(<span class="t-num">3</span>) {
+    feed(&amp;<span class="t-kw">mut</span> text, &amp;<span class="t-kw">mut</span> rest, piece).unwrap();
+    assert!(rest.len() &lt;= <span class="t-num">3</span>); <span class="t-com">// najviše tri bajta čekaju</span>
+}
+assert!(rest.is_empty()); <span class="t-com">// na kraju mora da bude prazan</span>
+assert_eq!(text, <span class="t-num">"kuća €5"</span>);</pre>
+<p>Uobičajena greška je pretvaranje svakog komada posebno, sa <code>from_utf8_lossy</code>. Tada od presečenog slova ostanu znakovi zamene:</p>
+<pre><span class="t-kw">let</span> bytes = <span class="t-num">"kuća"</span>.as_bytes(); <span class="t-com">// 5 bajtova, ć je na mestima 2 i 3</span>
+<span class="t-kw">let</span> (left, right) = bytes.split_at(<span class="t-num">3</span>);
+<span class="t-kw">let</span> wrong = <span class="t-ty">String</span>::from_utf8_lossy(left) + <span class="t-ty">String</span>::from_utf8_lossy(right);
+assert_eq!(wrong, <span class="t-num">"ku\u{FFFD}\u{FFFD}a"</span>);</pre>
+<p>Vidi i <a href="citanje-u-delovima.html">Chunked reading</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Tri različite dužine.</b> Broj bajtova je <code>len()</code>, broj Unicode znakova je <code>chars().count()</code>, a ono što čovek vidi kao jedno slovo može da bude i više znakova. Slovo <code>š</code> može da se zapiše i kao <code>s</code> i poseban znak za kvačicu:</li></ul>
+<pre>assert_eq!(<span class="t-num">"š"</span>, <span class="t-num">"\u{161}"</span>);
+assert_eq!(<span class="t-num">"s\u{30C}"</span>.chars().count(), <span class="t-num">2</span>); <span class="t-com">// izgleda isto, a nije jednako</span>
+assert_ne!(<span class="t-num">"š"</span>, <span class="t-num">"s\u{30C}"</span>);</pre>
+<ul><li><b>Sečenje na n bajtova</b> može da padne usred znaka, i <code>&amp;s[..n]</code> tada prekida program. Prvo se vrati do granice, kao u primeru iznad.</li><li><b>Bajt nije znak.</b> <code>byte as char</code> je tačno samo za ASCII. Za ostalo vidi <a href="char-from.html">char::from</a>.</li><li><b>Oznaka na početku datoteke.</b> Neki programi ispred teksta upišu bajtove 239, 187, 191. To je znak U+FEFF. Ispravan je UTF-8, nevidljiv je, i kvari poređenje prve reči.</li></ul></div></section>
+<section><h3>Cena</h3><div><p>Provera i čitanje su jedan prolaz, O(n), bez dodatne memorije. Do n-tog znaka se ne može skočiti, jer znakovi nemaju istu dužinu: mora da se prođe kroz sve pre njega. Zato <a href="string.html">String</a> nema pristup po rednom broju znaka.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0393_utf8_validation/index.html">393. UTF-8 Validation</a>: Da li niz bajtova ima oblik zapisa UTF-8, sa znakovima od jednog do četiri bajta.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="as-bytes.html">as_bytes</a><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="operacije-nad-bitovima.html">Bit manipulation</a><a class="tag" href="char-from.html">char::from</a><a class="tag" href="citanje-u-delovima.html">Chunked reading</a><a class="tag" href="konacni-automat.html">Finite automaton</a><a class="tag" href="prefiks-duzine.html">Length prefix</a><a class="tag" href="string.html">String</a><a class="tag" href="from-utf8.html">String::from_utf8</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":59,"of":60,"prev":{"name":"Trie","href":"trie.html"},"next":{"name":"Wildcard matching","href":"dzokeri-u-obrascu.html"}}]);</script>
+</body>
+</html>

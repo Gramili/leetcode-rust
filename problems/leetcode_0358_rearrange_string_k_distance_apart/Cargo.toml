@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0358_rearrange_string_k_distance_apart"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -87,6 +87,8 @@ assert!("Zora" < "ana");
 assert!("čaj" > "zub");
 ```
 
+Za sve brojeve od 1 do n redosled teksta može da se dobije i bez ijednog teksta i bez poređenja: iz svakog broja se izračuna [sledeći](problem:0386#sledeci).
+
 ## Koliko košta
 
 Poređenje staje na prvoj razlici. Kod nasumičnih podataka je to obično prvo ili drugo mesto. U najgorem slučaju, kad su nizovi jednaki ili imaju dug zajednički početak, čitaju se celi, pa je to O(dužina). Sortiranje n tekstova dužine m zato u najgorem slučaju nije O(n log n), nego O(m · n log n).

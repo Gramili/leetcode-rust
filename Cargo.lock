@@ -2017,6 +2017,306 @@ name = "leetcode_0340_longest_k_distinct"
 version = "0.1.0"
 
 [[package]]
+name = "leetcode_0341_flatten_nested_list_iterator"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0342_power_of_four"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0343_integer_break"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0344_reverse_string"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0345_reverse_vowels_of_a_string"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0346_moving_average_from_data_stream"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0347_top_k_frequent_elements"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0348_design_tic_tac_toe"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0349_intersection_of_two_arrays"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0350_intersection_of_two_arrays_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0351_android_unlock_patterns"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0352_data_stream_as_disjoint_intervals"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0353_design_snake_game"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0354_russian_doll_envelopes"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0355_design_twitter"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0356_line_reflection"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0357_count_numbers_with_unique_digits"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0358_rearrange_string_k_distance_apart"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0359_logger_rate_limiter"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0360_sort_transformed_array"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0361_bomb_enemy"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0362_design_hit_counter"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0363_max_sum_of_rectangle_no_larger_than_k"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0364_nested_list_weight_sum_2"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0365_water_and_jug_problem"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0366_find_leaves_of_binary_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0367_valid_perfect_square"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0368_largest_divisible_subset"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0369_plus_one_linked_list"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0370_range_addition"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0371_sum_of_two_integers"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0372_super_pow"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0373_find_k_pairs_with_smallest_sums"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0374_guess_number_higher_or_lower"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0375_guess_number_higher_or_lower_2"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0376_wiggle_subsequence"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0377_combination_sum_4"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0378_kth_smallest_element_in_a_sorted_matrix"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0379_design_phone_directory"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0380_insert_delete_getrandom_o1"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0381_insert_delete_getrandom_o1_duplicates_allowed"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0382_linked_list_random_node"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0383_ransom_note"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0384_shuffle_an_array"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0385_mini_parser"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0386_lexicographical_numbers"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0387_first_unique_character"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0388_longest_absolute_file_path"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0389_find_the_difference"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0390_elimination_game"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0391_perfect_rectangle"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0392_is_subsequence"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0393_utf8_validation"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0394_decode_string"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0395_longest_substring_at_least_k_repeating"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0396_rotate_function"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0397_integer_replacement"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0398_random_pick_index"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "leetcode_0399_evaluate_division"
+version = "0.1.0"
+
+[[package]]
+name = "leetcode_0400_nth_digit"
+version = "0.1.0"
+
+[[package]]
 name = "leetcode_types"
 version = "0.1.0"
 
@@ -2208,6 +2508,9 @@ dependencies = [
  "leetcode_0064_minimum_path_sum",
  "leetcode_0072_edit_distance",
  "leetcode_0077_combinations",
+ "leetcode_0388_longest_absolute_file_path",
+ "leetcode_0391_perfect_rectangle",
+ "leetcode_0399_evaluate_division",
 ]
 
 [[package]]

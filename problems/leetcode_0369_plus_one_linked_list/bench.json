@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 10, "reverse_twice": 37.4, "recursive": 35.5, "last_not_nine": 36.1},
+    {"n": 30, "reverse_twice": 115.2, "recursive": 119.7, "last_not_nine": 115.4},
+    {"n": 100, "reverse_twice": 412.9, "recursive": 408.6, "last_not_nine": 349.0},
+    {"n": 1000, "reverse_twice": 4065.9, "recursive": 3924.1, "last_not_nine": 3357.1}
+  ],
+  "scattered": [
+    {"n": 10, "reverse_twice": 49.0, "recursive": 38.0, "last_not_nine": 53.6},
+    {"n": 30, "reverse_twice": 148.5, "recursive": 153.9, "last_not_nine": 147.6},
+    {"n": 100, "reverse_twice": 573.5, "recursive": 596.9, "last_not_nine": 497.0},
+    {"n": 1000, "reverse_twice": 6049.0, "recursive": 6308.4, "last_not_nine": 5192.7}
+  ],
+  "nines": [
+    {"n": 10, "reverse_twice": 77.0, "recursive": 67.9, "last_not_nine": 51.9},
+    {"n": 30, "reverse_twice": 207.6, "recursive": 171.4, "last_not_nine": 156.7},
+    {"n": 100, "reverse_twice": 656.8, "recursive": 464.1, "last_not_nine": 536.1},
+    {"n": 1000, "reverse_twice": 6226.7, "recursive": 4375.8, "last_not_nine": 4985.9}
+  ],
+  "stopped": [
+    {"n": 10, "reverse_twice": 38.7, "recursive": 32.0, "last_not_nine": 26.9},
+    {"n": 30, "reverse_twice": 115.6, "recursive": 116.0, "last_not_nine": 85.3},
+    {"n": 100, "reverse_twice": 406.1, "recursive": 409.8, "last_not_nine": 354.9},
+    {"n": 1000, "reverse_twice": 4146.2, "recursive": 3924.7, "last_not_nine": 3682.9}
+  ]
+}

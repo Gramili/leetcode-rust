@@ -1,7 +1,7 @@
 ---
 title: fill
 summary: Upisuje istu vrednost u ceo isečak, jednim pozivom umesto petlje.
-related: isecak, vec, izmena-u-mestu, rotate-left-i-rotate-right, clone
+related: isecak, vec, izmena-u-mestu, rotate-left-i-rotate-right, clone, resize
 docs: slice::fill | https://doc.rust-lang.org/std/primitive.slice.html#method.fill
 docs: slice::fill_with | https://doc.rust-lang.org/std/primitive.slice.html#method.fill_with
 docs: slice::copy_from_slice | https://doc.rust-lang.org/std/primitive.slice.html#method.copy_from_slice
@@ -119,7 +119,7 @@ assert_eq!(seen, [true, false, false, false, true]);
 
 ## Na šta paziti
 
-- **`fill` ne produžava niz.** Nad praznim `Vec` ne radi ništa, i kad ima dovoljno zauzetog mesta. Za produžavanje služi `resize`:
+- **`fill` ne produžava niz.** Nad praznim `Vec` ne radi ništa, i kad ima dovoljno zauzetog mesta. Za produžavanje služi [resize](pojam:resize):
 
 ```rust
 let mut v: Vec<i32> = Vec::with_capacity(10);

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free list</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Free list</h1><p><b>Spisak slobodnih mesta.</b> Slobodna mesta u nizu su povezana u lanac, a broj sledećeg stoji baš na slobodnom mestu, pa lanac ne troši dodatnu memoriju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Program deli ograničen broj mesta: redove u tabeli, veze, portove, blokove memorije. Mesto se zauzme, posle nekog vremena vrati, i treba da se koristi ponovo. Pitanje je kako se nalazi neko slobodno.</p>
+<p>Pregled svih mesta je O(n), i najsporiji je baš kad je skoro sve zauzeto. Poseban spisak slobodnih brojeva je brz, ali traži još jedan niz iste veličine.</p>
+<p>Zapažanje koje štedi taj niz: <b>slobodno mesto je prazno</b>. U njemu nema podatka, pa može da nosi broj sledećeg slobodnog mesta.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Jedna promenljiva, obično <code>head</code>, pamti prvo slobodno mesto. Na svakom slobodnom piše koje je sledeće, a na poslednjem piše oznaka za kraj.</p>
+<div class="strip"><div class="step"><span>na početku, head = 0      </span><div class="cells"><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>kraj</b></span></div></div><div class="step"><span>izdati su 0 i 1, head = 2 </span><div class="cells"><span class="c "><b>x</b></span><span class="c "><b>x</b></span><span class="c active"><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>kraj</b></span></div></div><div class="step"><span>vraćen je 0, head = 0     </span><div class="cells"><span class="c active"><b>2</b></span><span class="c "><b>x</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>kraj</b></span></div></div></div>
+<ul><li><b>Uzimanje</b> skida prvo mesto sa lanca: <code>head</code> postaje broj koji je na njemu pisao.</li><li><b>Vraćanje</b> stavlja mesto na početak lanca: na njega se upiše dosadašnji <code>head</code>, a <code>head</code> postane to mesto.</li></ul>
+<p>Oba su O(1) u najgorem slučaju. To je <a href="stek.html">stek</a> napravljen kao <a href="povezana-lista.html">povezana lista</a>, samo što su umesto pokazivača brojevi mesta u nizu.</p>
+<pre><span class="t-kw">const</span> <span class="t-ty">END</span>: <span class="t-ty">usize</span> = <span class="t-ty">usize</span>::<span class="t-ty">MAX</span>;
+
+<span class="t-kw">enum</span> <span class="t-ty">Slot</span> {
+    <span class="t-ty">Taken</span>(&amp;'static <span class="t-ty">str</span>),
+    <span class="t-ty">Free</span>(<span class="t-ty">usize</span>), <span class="t-com">// sledeće slobodno mesto</span>
+}
+
+<span class="t-kw">struct</span> <span class="t-ty">Table</span> {
+    slots: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Slot</span>&gt;,
+    head: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Table</span> {
+    <span class="t-kw">fn</span> put(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, value: &amp;'static <span class="t-ty">str</span>) -&gt; <span class="t-ty">usize</span> {
+        <span class="t-kw">let</span> at = <span class="t-kw">self</span>.head;
+        <span class="t-kw">if</span> at == <span class="t-ty">END</span> {
+            <span class="t-com">// slobodnih nema: niz raste za jedno mesto</span>
+            <span class="t-kw">self</span>.slots.push(<span class="t-ty">Slot</span>::<span class="t-ty">Taken</span>(value));
+            <span class="t-kw">return</span> <span class="t-kw">self</span>.slots.len() - <span class="t-num">1</span>;
+        }
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Slot</span>::<span class="t-ty">Free</span>(next) = <span class="t-kw">self</span>.slots[at] {
+            <span class="t-kw">self</span>.head = next;
+        }
+        <span class="t-kw">self</span>.slots[at] = <span class="t-ty">Slot</span>::<span class="t-ty">Taken</span>(value);
+        at
+    }
+
+    <span class="t-kw">fn</span> remove(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>) {
+        <span class="t-com">// samo zauzeto mesto sme u lanac</span>
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Slot</span>::<span class="t-ty">Taken</span>(_) = <span class="t-kw">self</span>.slots[at] {
+            <span class="t-kw">self</span>.slots[at] = <span class="t-ty">Slot</span>::<span class="t-ty">Free</span>(<span class="t-kw">self</span>.head);
+            <span class="t-kw">self</span>.head = at;
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> table = <span class="t-ty">Table</span> { slots: <span class="t-ty">Vec</span>::new(), head: <span class="t-ty">END</span> };
+assert_eq!([table.put(<span class="t-num">"a"</span>), table.put(<span class="t-num">"b"</span>), table.put(<span class="t-num">"c"</span>)], [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>]);
+table.remove(<span class="t-num">0</span>);
+table.remove(<span class="t-num">2</span>);
+table.remove(<span class="t-num">2</span>); <span class="t-com">// drugi put ne radi ništa</span>
+
+<span class="t-com">// Poslednje vraćeno mesto se izdaje prvo, a tek kad nestane slobodnih niz raste.</span>
+assert_eq!([table.put(<span class="t-num">"d"</span>), table.put(<span class="t-num">"e"</span>), table.put(<span class="t-num">"f"</span>)], [<span class="t-num">2</span>, <span class="t-num">0</span>, <span class="t-num">3</span>]);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Posle svake operacije važi jedno pravilo: lanac od <code>head</code> prolazi kroz svako slobodno mesto <b>tačno jednom</b>, a kroz zauzeta nijednom. Uzimanje skida prvu kariku, i ona postaje zauzeta. Vraćanje dodaje mesto kog u lancu nije bilo. Ni jedno ni drugo ne dira ostale karike.</p></div></section>
+<section><h3>Zamka: dvaput vraćeno mesto</h3><div><p>Pravilo se kvari ako se vrati mesto koje je već slobodno. Na njega se upiše dosadašnji početak, od kog se lancem opet stiže do njega. Lanac se zatvori u krug, ostala slobodna mesta se izgube, a ista se izdaju iznova i iznova:</p>
+<pre><span class="t-kw">let</span> end = <span class="t-ty">usize</span>::<span class="t-ty">MAX</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> next = vec![<span class="t-num">1</span>, <span class="t-num">2</span>, end]; <span class="t-com">// sva tri mesta su slobodna: 0, 1, 2</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> head = <span class="t-num">0</span>;
+
+<span class="t-com">// Pogrešno: mesto 1 se vraća bez provere, a već je u lancu.</span>
+next[<span class="t-num">1</span>] = head;
+head = <span class="t-num">1</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> given = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> _ <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">5</span> {
+    given.push(head);
+    head = next[head]; <span class="t-com">// bez oznake „zauzeto“, da se vidi krug</span>
+}
+assert_eq!(given, [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);</pre>
+<p>Zato na zauzetom mestu mora da stoji nešto po čemu se ono prepoznaje: posebna vrednost, varijanta u <a href="enum.html">enum</a>-u ili poseban bit. Oznaka za kraj lanca i oznaka za zauzeto moraju da budu <b>različite</b>, inače poslednje slobodno mesto izgleda kao zauzeto.</p>
+<p>Provera ne hvata jedan slučaj: mesto je vraćeno, izdato drugom, pa ga prvi vrati još jednom. Tada mesto jeste zauzeto, samo ne od njega. Lek je brojač na svakom mestu, i to je <a href="../data_structures/slab_generations/index.html">slab sa generacijama</a>.</p></div></section>
+<section><h3>Kojim redom se mesta izdaju</h3><div><p>Poslednje vraćeno se izdaje prvo. Njegova memorija je najverovatnije još u procesorskom kešu, pa je to brzo. Dve stvari zato nisu ispunjene:</p>
+<ul><li><b>Ne dobija se najmanje slobodno mesto.</b> Kad je to važno, služe bitovi u spratovima, gde svaki viši bit kaže ima li ispod slobodnih.</li><li><b>Vraćeno mesto ne miruje.</b> Kad stari korisnik još može da ga pomene, bolji je red, u kom vraćeno mesto čeka najduže.</li></ul>
+<p>Sve tri mogućnosti su uporedo u zadatku <a href="../problems/leetcode_0379_design_phone_directory/index.html#spisak">379. Design Phone Directory</a>.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Dodela memorije.</b> Oslobođeni blokovi iste veličine stoje u lancu, a pokazivač na sledeći je upisan u sam blok. Greška sa krugom se tamo zove „double free“.</li><li><b>Baze podataka.</b> Oslobođene stranice fajla se povežu u lanac, pa se koriste pre nego što fajl poraste.</li><li><b>Igre i simulacije.</b> Predmeti stalno nastaju i nestaju, a mesta u nizu ostaju ista.</li></ul></div></section>
+<section><h3>Kada ne treba</h3><div><ul><li>Kad se mesta nikad ne vraćaju pojedinačno, dovoljan je brojač.</li><li>Kad niko ne pamti broj mesta, <a href="swap-remove.html">swap_remove</a> drži niz bez rupa, pa slobodnih mesta u sredini i nema. Obilazak je tada brži, jer se ne preskaču prazna.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0379_design_phone_directory/index.html">379. Design Phone Directory</a>: Izdaj bilo koji slobodan broj, proveri da li je broj slobodan i primi vraćen.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":65,"of":188,"prev":{"name":"Forward and backward passes","href":"dva-prolaza-u-suprotnim-smerovima.html"},"next":{"name":"Gosper's hack","href":"gosperov-postupak.html"}}]);</script>
+</body>
+</html>

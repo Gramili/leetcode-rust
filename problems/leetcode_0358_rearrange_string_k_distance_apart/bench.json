@@ -1,0 +1,30 @@
+{
+  "even": [
+    {"n": 10, "best_letter": 728.6, "heap_queue": 644.3, "blocks": 473.6},
+    {"n": 100, "best_letter": 8154.3, "heap_queue": 4345.4, "blocks": 736.4},
+    {"n": 1000, "best_letter": 47081.2, "heap_queue": 27185.0, "blocks": 3543.4},
+    {"n": 10000, "best_letter": 304821.2, "heap_queue": 195716.2, "blocks": 33095.5},
+    {"n": 100000, "best_letter": 2687116.0, "heap_queue": 1618527.0, "blocks": 351912.9}
+  ],
+  "few": [
+    {"n": 10, "best_letter": 420.7, "heap_queue": 386.8, "blocks": 337.3},
+    {"n": 100, "best_letter": 2490.9, "heap_queue": 2018.9, "blocks": 587.3},
+    {"n": 1000, "best_letter": 22783.1, "heap_queue": 17904.9, "blocks": 3565.4},
+    {"n": 10000, "best_letter": 224982.6, "heap_queue": 176212.6, "blocks": 33318.8},
+    {"n": 100000, "best_letter": 2247801.0, "heap_queue": 1783449.0, "blocks": 355390.9}
+  ],
+  "heavy": [
+    {"n": 10, "best_letter": 595.8, "heap_queue": 514.8, "blocks": 410.8},
+    {"n": 100, "best_letter": 5267.4, "heap_queue": 3932.2, "blocks": 778.2},
+    {"n": 1000, "best_letter": 42826.3, "heap_queue": 38024.1, "blocks": 3590.2},
+    {"n": 10000, "best_letter": 410899.8, "heap_queue": 381987.0, "blocks": 33154.7},
+    {"n": 100000, "best_letter": 4110516.0, "heap_queue": 3673715.5, "blocks": 355251.1}
+  ],
+  "fail": [
+    {"n": 10, "best_letter": 695.6, "heap_queue": 643.1, "blocks": 96.8},
+    {"n": 100, "best_letter": 8111.0, "heap_queue": 4039.3, "blocks": 189.0},
+    {"n": 1000, "best_letter": 47182.5, "heap_queue": 25642.7, "blocks": 1180.3},
+    {"n": 10000, "best_letter": 300009.5, "heap_queue": 177636.4, "blocks": 11235.0},
+    {"n": 100000, "best_letter": 2520622.5, "heap_queue": 1251005.2, "blocks": 113733.3}
+  ]
+}

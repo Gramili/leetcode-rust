@@ -2,7 +2,7 @@
 title: Staircase search
 serbian: Stepeničasta pretraga
 summary: U tabeli čiji redovi i kolone rastu, kreni iz gornjeg desnog ugla. Svako poređenje odbaci ceo red ili celu kolonu.
-related: matrica, binarna-pretraga, dva-pokazivaca, partition-point, kretanje-po-mrezi, eliminacija-kandidata
+related: matrica, binarna-pretraga, dva-pokazivaca, partition-point, kretanje-po-mrezi, eliminacija-kandidata, pretraga-po-odgovoru
 ---
 ## Ideja
 
@@ -105,7 +105,7 @@ assert_eq!(pair_with_sum(&[1, 3, 4, 8, 11], 12), Some((1, 11)));
 assert_eq!(pair_with_sum(&[1, 3, 4, 8, 11], 10), None);
 ```
 
-Istim hodom se broji i koliko je polja manjih od zadatog broja: kad red otpada, svih `width` preostalih polja u njemu je manje.
+Istim hodom se broji i koliko je polja manjih od zadatog broja: kad red otpada, svih `width` preostalih polja u njemu je manje. Na tom brojanju počiva [pretraga po odgovoru](pojam:pretraga-po-odgovoru) u zadatku [Kth Smallest Element in a Sorted Matrix](problem:0378#po_vrednosti).
 
 ## Zamke
 

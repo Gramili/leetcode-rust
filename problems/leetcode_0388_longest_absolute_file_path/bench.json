@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 30, "full_path": 155.4, "length_stack": 118.2, "by_depth": 113.2, "lines": 142.4},
+    {"n": 100, "full_path": 566.1, "length_stack": 404.5, "by_depth": 293.2, "lines": 430.8},
+    {"n": 1000, "full_path": 5505.0, "length_stack": 3964.7, "by_depth": 2536.3, "lines": 3625.2},
+    {"n": 10000, "full_path": 54523.4, "length_stack": 39480.8, "by_depth": 24803.0, "lines": 35033.3}
+  ],
+  "long": [
+    {"n": 30, "full_path": 147.4, "length_stack": 87.6, "by_depth": 100.0, "lines": 113.7},
+    {"n": 100, "full_path": 447.5, "length_stack": 175.0, "by_depth": 208.6, "lines": 192.5},
+    {"n": 1000, "full_path": 5501.9, "length_stack": 1586.0, "by_depth": 1647.6, "lines": 1535.1},
+    {"n": 10000, "full_path": 176656.5, "length_stack": 15480.7, "by_depth": 15818.9, "lines": 14289.5}
+  ],
+  "deep": [
+    {"n": 30, "full_path": 228.4, "length_stack": 159.5, "by_depth": 135.7, "lines": 182.0},
+    {"n": 100, "full_path": 438.6, "length_stack": 371.3, "by_depth": 284.8, "lines": 401.3},
+    {"n": 1000, "full_path": 2214.5, "length_stack": 1991.3, "by_depth": 1577.7, "lines": 2118.4},
+    {"n": 10000, "full_path": 16924.0, "length_stack": 16457.7, "by_depth": 12663.4, "lines": 16566.3}
+  ]
+}

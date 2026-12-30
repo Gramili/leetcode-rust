@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set intersection</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Set intersection</h1><p><b>Presek skupova.</b> Šta postoji na obe strane. Isti posao se radi oznakama, hešom, bitovima, dvama pokazivačima ili skokovima, a izbor zavisi od toga da li je ulaz uređen i koliko su strane nejednake.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Presek dva skupa su članovi koji postoje <b>u oba</b>. Pitanje se retko tako zove: „koji kupci su kupili oba proizvoda“, „koje šifre postoje i u staroj i u novoj bazi“, „koji dokumenti sadrže sve tražene reči“. Svaki put je to presek.</p>
+<div class="strip"><div class="step"><span>prvi</span><div class="cells"><span class="c "><b>9</b></span><span class="c found"><b>4</b></span><span class="c "><b>17</b></span><span class="c found"><b>2</b></span></div></div><div class="step"><span>drugi</span><div class="cells"><span class="c found"><b>2</b></span><span class="c "><b>8</b></span><span class="c found"><b>4</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>presek</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>4</b></span></div></div></div>
+<p>Zajedničko za sve načine je sledeće: jedna strana se pripremi tako da se o njoj brzo odgovara, a druga postavlja pitanja. Razlikuju se samo po pripremi.</p></div></section>
+<section><h3>Skup: jedna strana čeka, druga pita</h3><div><p>Najopštiji oblik. Od jedne strane se napravi <a href="hashset.html">HashSet</a>, a kroz drugu se prođe jednom.</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">fn</span> common(a: &amp;[<span class="t-ty">i32</span>], b: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> waiting: <span class="t-ty">HashSet</span>&lt;<span class="t-ty">i32</span>&gt; = a.iter().copied().collect();
+    <span class="t-com">// remove je i provera i zaštita od ponavljanja</span>
+    b.iter().copied().filter(|x| waiting.remove(x)).collect()
+}
+
+assert_eq!(common(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">1</span>], &amp;[<span class="t-num">2</span>, <span class="t-num">2</span>]), [<span class="t-num">2</span>]);
+assert_eq!(common(&amp;[<span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">5</span>], &amp;[<span class="t-num">9</span>, <span class="t-num">4</span>, <span class="t-num">9</span>, <span class="t-num">8</span>, <span class="t-num">4</span>]), [<span class="t-num">9</span>, <span class="t-num">4</span>]);
+assert_eq!(common(&amp;[<span class="t-num">1</span>], &amp;[]), []);</pre>
+<p>Zašto <code>remove</code>, a ne <code>contains</code>: sa <code>contains</code> bi drugi primerak istog broja prošao ponovo. Kad se pogođen član odmah ukloni, sledeći isti ga više ne nalazi. Korak po korak: <a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html#hes_skup">Intersection of Two Arrays</a>.</p>
+<p>Skup pravi od <b>kraće</b> strane. Rezultat je isti, a tabela je manja.</p>
+<p>Kad dva skupa već postoje, biblioteka ima gotovu operaciju. Ona sama prolazi kroz manji, a traži u većem:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+
+<span class="t-kw">let</span> a = <span class="t-ty">HashSet</span>::from([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>]);
+<span class="t-kw">let</span> b = <span class="t-ty">HashSet</span>::from([<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> both: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (&amp;a &amp; &amp;b).into_iter().collect();
+both.sort_unstable();
+assert_eq!(both, [<span class="t-num">3</span>, <span class="t-num">4</span>]);
+assert!(!a.is_disjoint(&amp;b)); <span class="t-com">// samo pitanje „ima li ičega zajedničkog“</span></pre>
+<p><code>is_disjoint</code> stane na prvom zajedničkom članu, pa za to pitanje ne treba praviti ceo presek.</p></div></section>
+<section><h3>Mali celi brojevi: oznake ili bitovi</h3><div><p>Kad su vrednosti mali celi brojevi iz poznatog opsega, heš nije potreban. Broj je sam svoje mesto u nizu (<a href="direktno-adresiranje.html">direktno adresiranje</a>), a skup je niz oznaka: <a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html#oznake">tabela oznaka</a>.</p>
+<p>Oznake mogu da se spakuju i u <a href="bitmaska.html">bitove</a>. Tada je presek jedna operacija AND, i to za 64 vrednosti odjednom:</p>
+<pre><span class="t-kw">fn</span> to_bits(nums: &amp;[<span class="t-ty">usize</span>]) -&gt; [<span class="t-ty">u64</span>; <span class="t-num">2</span>] {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> set = [<span class="t-num">0</span>; <span class="t-num">2</span>];
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> nums {
+        set[x / <span class="t-num">64</span>] |= <span class="t-num">1</span> &lt;&lt; (x % <span class="t-num">64</span>);
+    }
+    set
+}
+
+<span class="t-kw">let</span> (a, b) = (to_bits(&amp;[<span class="t-num">3</span>, <span class="t-num">64</span>, <span class="t-num">100</span>]), to_bits(&amp;[<span class="t-num">64</span>, <span class="t-num">100</span>, <span class="t-num">127</span>]));
+<span class="t-kw">let</span> both = [a[<span class="t-num">0</span>] &amp; b[<span class="t-num">0</span>], a[<span class="t-num">1</span>] &amp; b[<span class="t-num">1</span>]];
+assert_eq!(both, to_bits(&amp;[<span class="t-num">64</span>, <span class="t-num">100</span>]));
+assert_eq!(both[<span class="t-num">0</span>].count_ones() + both[<span class="t-num">1</span>].count_ones(), <span class="t-num">2</span>);</pre>
+<p>Bitovi se isplate kad se <b>isti</b> skupovi seku mnogo puta. Za jedan jedini presek skuplje je napraviti ih nego sam presek obaviti: <a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html#bitovi">skup bitova</a>.</p></div></section>
+<section><h3>Obe strane uređene: dva pokazivača</h3><div><p>Kad su obe strane uređene, ne treba nikakva priprema. Porede se dva trenutna člana. Manji sigurno nema para, jer je na drugoj strani odavde sve veće, pa se preskače.</p>
+<div class="strip"><div class="step"><span>2 &lt; 4, preskoči 2</span><div class="cells"><span class="c active"><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>9</b></span><span class="c "><b>17</b></span></div></div><div class="step"><span>drugi</span><div class="cells"><span class="c compare"><b>4</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>17</b></span></div></div><div class="step"><span>4 = 4, par</span><div class="cells"><span class="c dim"><b>2</b></span><span class="c found"><b>4</b></span><span class="c "><b>9</b></span><span class="c "><b>17</b></span></div></div><div class="step"><span>drugi</span><div class="cells"><span class="c found"><b>4</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>17</b></span></div></div></div>
+<p>To je hod iz <a href="spajanje-sortiranih-nizova.html">spajanja uređenih nizova</a>, samo što se upisuje jedino kad su dva početka jednaka: <a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html#dva_pokazivaca">scena</a>. Memorija je O(1), a rezultat izlazi uređen, pa odmah može da se seče sa trećim spiskom.</p></div></section>
+<section><h3>Jedna strana mnogo kraća: skokovi</h3><div><p>Dva pokazivača pročitaju obe strane do kraja. Ako jedna ima 10 članova, a druga milion, skoro sve to čitanje je uzaludno. <a href="eksponencijalna-pretraga.html">Eksponencijalna pretraga</a> za svaki član kraće strane skače kroz dužu, od mesta na kom je stala: O(m log(1 + n/m)) umesto O(m + n). Prikaz: <a href="../problems/leetcode_0350_intersection_of_two_arrays_2/index.html#skokovi">Intersection of Two Arrays II</a>.</p>
+<p>Uslov je da duža strana <b>već jeste</b> uređena. Urediti je samo zbog jednog preseka košta više nego pročitati je.</p></div></section>
+<section><h3>Ponavljanja su važna: presek sa brojanjem</h3><div><p>Skup zna samo „ima“ i „nema“. Ako su poručena tri komada, a isporučen jedan, presek skupova kaže da se sve slaže. Tada treba <b>multiskup</b>: član ulazi onoliko puta koliko ga ima na strani gde ga je manje.</p>
+<div class="strip"><div class="step"><span>levo</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>2</b></span><span class="c "><b>2</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>desno</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>2</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>presek</span><div class="cells"><span class="c found"><b>2</b></span><span class="c found"><b>2</b></span></div></div></div>
+<p>Oznaka postane <a href="prebrojavanje.html">brojač</a>, a ostatak koda se ne menja:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-kw">fn</span> paired(a: &amp;[<span class="t-ty">i32</span>], b: &amp;[<span class="t-ty">i32</span>]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">i32</span>, <span class="t-ty">u32</span>&gt; = <span class="t-ty">HashMap</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> a {
+        *left.entry(x).or_default() += <span class="t-num">1</span>;
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;x <span class="t-kw">in</span> b {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(times @ <span class="t-num">1</span>..) = left.get_mut(&amp;x) {
+            *times -= <span class="t-num">1</span>;
+            out.push(x);
+        }
+    }
+    out
+}
+
+assert_eq!(paired(&amp;[<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">5</span>], &amp;[<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">8</span>]), [<span class="t-num">2</span>, <span class="t-num">2</span>]);
+assert_eq!(paired(&amp;[<span class="t-num">7</span>], &amp;[<span class="t-num">7</span>, <span class="t-num">7</span>, <span class="t-num">7</span>]), [<span class="t-num">7</span>]);</pre>
+<p>Kod dva pokazivača nema šta ni da se doda: pomeri se po jedan sa svake strane, i višak sam ostane bez para. Oba oblika su u zadatku <a href="../problems/leetcode_0350_intersection_of_two_arrays_2/index.html#mapa">Intersection of Two Arrays II</a>.</p></div></section>
+<section><h3>Jedna strana ne staje u memoriju</h3><div><p>U prvom i u poslednjem obliku se druga strana čita <b>jednom i redom</b>, i ništa iz nje se ne pamti. Zato ne mora ni da bude u memoriji. Može da stiže u <a href="citanje-u-delovima.html">delovima</a>, iz datoteke ili sa mreže:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashSet</span>;
+<span class="t-kw">use</span> std::io::{<span class="t-ty">BufRead</span>, <span class="t-ty">BufReader</span>};
+
+<span class="t-com">// Umesto datoteke: svaki izvor koji ume da čita radi isto.</span>
+<span class="t-kw">let</span> file = <span class="t-num">"8\n4\n9\n4\n17\n"</span>.as_bytes();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> waiting = <span class="t-ty">HashSet</span>::from([<span class="t-num">4</span>, <span class="t-num">17</span>, <span class="t-num">30</span>]);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> both = <span class="t-ty">Vec</span>::new();
+<span class="t-kw">for</span> line <span class="t-kw">in</span> <span class="t-ty">BufReader</span>::new(file).lines() {
+    <span class="t-kw">let</span> x: <span class="t-ty">i32</span> = line.unwrap().parse().unwrap();
+    <span class="t-kw">if</span> waiting.remove(&amp;x) {
+        both.push(x);
+    }
+}
+assert_eq!(both, [<span class="t-num">4</span>, <span class="t-num">17</span>]);</pre>
+<p>Kad ne staje <b>nijedna</b> strana, dva su puta. Prvi: obe se urede na disku, pa se čitaju istovremeno sa dva pokazivača. Drugi: obe se podele u fajlove po hešu vrednosti. Isti član tada uvek završi u fajlu sa istim rednim brojem, pa se fajlovi seku par po par. Baze podataka pri <a href="spajanje-tabela.html">spajanju tabela</a> koriste oba.</p></div></section>
+<section><h3>Više od dva skupa</h3><div><p>Presek je asocijativan, pa se seče redom: prvo dva, pa rezultat sa trećim. Kreni od <b>najmanjeg</b>. Rezultat nikad ne može da bude veći od najmanjeg skupa, i posle svakog koraka je samo kraći, pa su i ostali koraci jeftiniji. Ako negde ostane prazan, dalje se ne ide.</p>
+<pre><span class="t-kw">fn</span> all_common(<span class="t-kw">mut</span> lists: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; {
+    lists.sort_unstable_by_key(<span class="t-ty">Vec</span>::len);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> lists = lists.into_iter();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = lists.next().unwrap_or_default();
+    <span class="t-kw">for</span> list <span class="t-kw">in</span> lists {
+        <span class="t-com">// svaki spisak je uređen, pa se u njemu polovi</span>
+        out.retain(|x| list.binary_search(x).is_ok());
+    }
+    out
+}
+
+<span class="t-kw">let</span> lists = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">13</span>], vec![<span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">13</span>], vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>]];
+assert_eq!(all_common(lists), [<span class="t-num">2</span>, <span class="t-num">5</span>]);</pre>
+<p>Tako pretraživač odgovara na upit od više reči: za svaku reč ima uređen spisak dokumenata (<a href="invertovani-indeks.html">invertovani indeks</a>), a rezultat je njihov presek.</p></div></section>
+<section><h3>Šta izabrati</h3><div><div class="scroll"><table><thead><tr><th>Podaci</th><th>Način</th><th>Vreme</th><th>Memorija</th></tr></thead><tbody><tr><td>Proizvoljni ključevi, bez reda</td><td>heš skup od kraće strane</td><td>O(m + n)</td><td>O(m)</td></tr><tr><td>Mali celi brojevi</td><td>oznake ili brojači</td><td>O(m + n)</td><td>opseg</td></tr><tr><td>Isti skupovi, mnogo preseka</td><td>bitovi</td><td>opseg / 64 po preseku</td><td>opseg / 64</td></tr><tr><td>Obe strane uređene</td><td>dva pokazivača</td><td>O(m + n)</td><td>O(1)</td></tr><tr><td>Uređene, jedna mnogo kraća</td><td>skokovi</td><td>O(m log(1 + n/m))</td><td>O(1)</td></tr><tr><td>Samo nekoliko članova</td><td>petlja u petlji</td><td>O(m · n)</td><td>O(1)</td></tr></tbody></table></div>
+<p>U tabeli je m dužina kraće strane. Poslednji red nije šala: za desetak članova je obično poređenje svakog sa svakim brže od pravljenja heš tabele, i to je <a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html#poredjenje">izmereno</a>.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Ponavljanja.</b> Pre pisanja odluči da li treba „da li postoji“ ili „koliko puta“. To su dva različita zadatka, a na primeru bez ponavljanja daju isti rezultat, pa greška lako prođe.</li><li><b>Isti ključ na dva načina.</b> <code>&quot;A-1&quot;</code> i <code>&quot;a-1 &quot;</code> nisu jednaki. Obe strane prvo svedi na isti oblik.</li><li><b>Redosled rezultata.</b> Kod heš skupa zavisi od toga kroz koju stranu se prolazi, a <code>HashSet::intersection</code> ga uopšte ne garantuje. Ako je važan, uredi rezultat.</li><li><b>Neuređen ulaz kod dva pokazivača.</b> Ništa ne prijavi grešku, samo parovi nedostaju.</li><li><b>Preskakanje svih jednakih</b> posle pogotka je ispravno za skup, a pogrešno za multiskup.</li><li><b><code>null</code> u bazi.</b> Dva nepoznata podatka se ne smatraju jednakim, pa se u SQL-u takvi redovi ne uparuju.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0349_intersection_of_two_arrays/index.html">349. Intersection of Two Arrays</a>: Brojevi koji postoje u oba niza, svaki samo jednom.</li><li><a href="../problems/leetcode_0350_intersection_of_two_arrays_2/index.html">350. Intersection of Two Arrays II</a>: Zajednički brojevi dva niza, svaki onoliko puta koliko može da se upari.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="bitmaska.html">Bitmask</a><a class="tag" href="citanje-u-delovima.html">Chunked reading</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="eksponencijalna-pretraga.html">Exponential search</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="invertovani-indeks.html">Inverted index</a><a class="tag" href="spajanje-sortiranih-nizova.html">Merging sorted arrays</a><a class="tag" href="spajanje-tabela.html">Table join</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":147,"of":188,"prev":{"name":"Serialization","href":"serijalizacija.html"},"next":{"name":"Shift-And","href":"shift-and.html"}}]);</script>
+</body>
+</html>

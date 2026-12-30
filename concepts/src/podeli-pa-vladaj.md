@@ -108,6 +108,12 @@ Neka treba spojiti k uređenih lista sa ukupno n čvorova. Broj spajanja je uvek
 
 Pravilo koje odatle sledi: **spajaj ono što je slične veličine**.
 
+## Podela na preprekama
+
+Mesto podele ne mora da bude sredina. Ako se zna da neki element ne može ni u jedno ispravno rešenje, deli se baš na njemu, i spajanja nema: odgovor je najbolji od odgovora komada. U zadatku [Longest Substring with At Least K Repeating Characters](problem:0395#deljenje) prepreka je slovo kojeg u delu ima premalo.
+
+Komadi tada nisu jednaki, pa dubina nije log n. Mora posebno da se pokaže da je ograničena. Tamo svaki komad ima bar jednu vrstu slova manje od celine, pa je nivoa najviše 26.
+
 ## Kad ne pomaže
 
 **Delovi se preklapaju.** Ako se isti mali zadatak javlja u mnogo delova, podela ga rešava iznova. Tada treba [dinamičko programiranje](pojam:dinamicko-programiranje), koje pamti odgovore.

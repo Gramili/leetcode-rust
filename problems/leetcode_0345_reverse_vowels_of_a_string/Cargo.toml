@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0345_reverse_vowels_of_a_string"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

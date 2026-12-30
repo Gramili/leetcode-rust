@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisher-Yates shuffle</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Fisher-Yates shuffle</h1><p><b>Fišer-Jejtsovo mešanje.</b> Slučajan raspored niza u jednom prolazu, tako da je svih n! rasporeda jednako verovatno: na svako mesto redom dolazi slučajan od preostalih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Niz treba <b>izmešati</b>: redosled pitanja u testu, pesama u spisku, karata u špilu, redova pre podele na dva dela. Zahtev je da svaki od n! mogućih rasporeda ima istu šansu.</p>
+<p>Postupak su 1938. opisali Ronald Fišer i Frenk Jejts, za rad olovkom i tablicom slučajnih brojeva. Oblik za računar, sa zamenom u istom nizu, dao je Ričard Durstenfeld 1964. Zove se i Knutovo mešanje.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Zamisli cedulje u šeširu. Izvuče se jedna i stavi na prvo mesto, pa od preostalih jedna na drugo, i tako do kraja. Izvučeni i preostali zajedno uvek zauzimaju tačno n mesta, pa oba dela staju u <b>isti niz</b>: levo izvučeni, desno preostali.</p>
+<p>Za mesto i se izabere slučajan k od i do n − 1, pa se ta dva zamene.</p>
+<div class="strip"><div class="step"><span>i = 0, k = 2</span><div class="cells"><span class="c active"><b>10</b><small>i</small></span><span class="c "><b>20</b></span><span class="c compare"><b>30</b><small>k</small></span><span class="c "><b>40</b></span></div></div><div class="step"><span>i = 1, k = 3</span><div class="cells"><span class="c found"><b>30</b></span><span class="c active"><b>20</b><small>i</small></span><span class="c "><b>10</b></span><span class="c compare"><b>40</b><small>k</small></span></div></div><div class="step"><span>i = 2, k = 2</span><div class="cells"><span class="c found"><b>30</b></span><span class="c found"><b>40</b></span><span class="c compare"><b>10</b><small>i=k</small></span><span class="c "><b>20</b></span></div></div><div class="step"><span>kraj</span><div class="cells"><span class="c found"><b>30</b></span><span class="c found"><b>40</b></span><span class="c found"><b>10</b></span><span class="c found"><b>20</b></span></div></div></div>
+<pre><span class="t-com">/// `below(n)` daje slučajan broj od 0 do n - 1.</span>
+<span class="t-kw">fn</span> shuffle&lt;<span class="t-ty">T</span>&gt;(items: &amp;<span class="t-kw">mut</span> [<span class="t-ty">T</span>], <span class="t-kw">mut</span> below: <span class="t-kw">impl</span> <span class="t-ty">FnMut</span>(<span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> n = items.len();
+    <span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n.saturating_sub(<span class="t-num">1</span>) {
+        <span class="t-kw">let</span> k = i + below(n - i);
+        items.swap(i, k);
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> nums = [<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>, <span class="t-num">40</span>];
+<span class="t-com">// Zadata bacanja, da bi se video isti primer kao na slici.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> throws = [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">0</span>].into_iter();
+shuffle(&amp;<span class="t-kw">mut</span> nums, |_| throws.next().unwrap());
+assert_eq!(nums, [<span class="t-num">30</span>, <span class="t-num">40</span>, <span class="t-num">10</span>, <span class="t-num">20</span>]);</pre>
+<p>Odakle dolazi <code>below</code>, i zašto to nije prosto ostatak pri deljenju, piše na stranici <a href="slucajni-brojevi.html">Random numbers</a>.</p></div></section>
+<section><h3>Zašto je svaki raspored jednako verovatan</h3><div><p>Prvo bacanje ima n mogućnosti, drugo n − 1, i tako do dve. Nizova bacanja je zato n · (n − 1) · … · 2, a to je <a href="faktorijel.html">n!</a>. Svaki niz bacanja daje drugačiji <a href="permutacije.html">raspored</a>, a rasporeda je takođe n!. Dakle svaki raspored izlazi iz <b>tačno jednog</b> niza bacanja.</p>
+<p>To može i da se proveri, prolaskom kroz sva bacanja:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">HashMap</span>;
+
+<span class="t-com">/// Broji rasporede preko svih nizova bacanja. `first(i)` je najmanje</span>
+<span class="t-com">/// mesto koje sme da se izabere u koraku i.</span>
+<span class="t-kw">fn</span> count(
+    nums: &amp;<span class="t-kw">mut</span> <span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;,
+    i: <span class="t-ty">usize</span>,
+    first: <span class="t-kw">fn</span>(<span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span>,
+    seen: &amp;<span class="t-kw">mut</span> <span class="t-ty">HashMap</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;, <span class="t-ty">u32</span>&gt;,
+) {
+    <span class="t-kw">if</span> i == nums.len() {
+        *seen.entry(nums.clone()).or_default() += <span class="t-num">1</span>;
+        <span class="t-kw">return</span>;
+    }
+    <span class="t-kw">for</span> k <span class="t-kw">in</span> first(i)..nums.len() {
+        nums.swap(i, k);
+        count(nums, i + <span class="t-num">1</span>, first, seen);
+        nums.swap(i, k);
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> right = <span class="t-ty">HashMap</span>::new();
+count(&amp;<span class="t-kw">mut</span> vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], <span class="t-num">0</span>, |i| i, &amp;<span class="t-kw">mut</span> right);
+assert_eq!(right.len(), <span class="t-num">6</span>);
+assert!(right.values().all(|&amp;times| times == <span class="t-num">1</span>));
+
+<span class="t-com">// Pogrešno: bira se od svih mesta, a ne od preostalih.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> wrong = <span class="t-ty">HashMap</span>::new();
+count(&amp;<span class="t-kw">mut</span> vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], <span class="t-num">0</span>, |_| <span class="t-num">0</span>, &amp;<span class="t-kw">mut</span> wrong);
+assert_eq!(wrong[&amp;vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]], <span class="t-num">4</span>); <span class="t-com">// od 27</span>
+assert_eq!(wrong[&amp;vec![<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]], <span class="t-num">5</span>);</pre></div></section>
+<section><h3>Zamka: granice izbora</h3><div><p>Tri pravila koja liče, a samo je prvo mešanje:</p>
+<ul><li><b>k od i do n − 1:</b> svaki raspored jednom.</li><li><b>k od 0 do n − 1:</b> ishoda je nⁿ, a to za n veće od 2 nije deljivo sa n!. Neki rasporedi moraju da budu češći. Slika za tri broja je u zadatku <a href="../problems/leetcode_0384_shuffle_an_array/index.html#zamka">384. Shuffle an Array</a>.</li><li><b>k od i + 1 do n − 1:</b> nijedan element ne može da ostane na svom mestu. To je Satolov postupak, koji daje samo rasporede od jednog kruga. Koristan je kad niko ne sme da izvuče sebe, ali nije ravnomeran izbor među svim takvim rasporedima.</li></ul>
+<p>Nijedna od ovih grešaka se ne vidi gledanjem rezultata: brojevi su pomešani, i nijedan ne nedostaje.</p></div></section>
+<section><h3>Samo prvih k</h3><div><p>Ako treba k različitih slučajnih elemenata, stane se posle k koraka. Prvih k mesta je tada pošten uzorak, i u slučajnom redosledu. To radi u O(k) kad niz već postoji i sme da se menja.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> items: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">1000</span>).collect();
+<span class="t-kw">let</span> <span class="t-kw">mut</span> state = 7u32;
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    <span class="t-com">// Kratak generator, dovoljan za primer.</span>
+    state = state.wrapping_mul(<span class="t-num">1_664_525</span>).wrapping_add(<span class="t-num">1_013_904_223</span>);
+    <span class="t-kw">let</span> k = i + (state &gt;&gt; <span class="t-num">8</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span> % (items.len() - i);
+    items.swap(i, k);
+}
+<span class="t-kw">let</span> sample = &amp;items[..<span class="t-num">3</span>];
+assert!(sample[<span class="t-num">0</span>] != sample[<span class="t-num">1</span>] &amp;&amp; sample[<span class="t-num">1</span>] != sample[<span class="t-num">2</span>] &amp;&amp; sample[<span class="t-num">0</span>] != sample[<span class="t-num">2</span>]);</pre>
+<p>Kad elementi stižu iz toka i ne staju u memoriju, isti posao radi <a href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a>.</p></div></section>
+<section><h3>Kada nije pravi izbor</h3><div><ul><li>Treba <b>jedan</b> slučajan element: dovoljan je jedan slučajan indeks.</li><li>Podaci su u bazi ili na više računara: svakom redu se dodeli slučajan ključ, pa se <a href="sortiranje.html">uredi</a> po njemu. Sporije je, ali ne traži pristup bilo kom mestu.</li><li>Ishod ne sme da se predvidi, na primer kod igre za novac: postupak je isti, ali generator mora da bude za šifrovanje.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0384_shuffle_an_array/index.html">384. Shuffle an Array</a>: Slučajan raspored niza, tako da je svih n! rasporeda jednako verovatno.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="faktorijel.html">Factorial</a><a class="tag" href="izmena-u-mestu.html">In-place modification</a><a class="tag" href="permutacije.html">Permutations</a><a class="tag" href="slucajni-brojevi.html">Random numbers</a><a class="tag" href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="swap-i-reverse.html">swap and reverse</a><a class="tag" href="swap-remove.html">swap_remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":62,"of":188,"prev":{"name":"First row and column as markers","href":"oznake-u-prvom-redu-i-koloni.html"},"next":{"name":"Flood fill","href":"popunjavanje-oblasti.html"}}]);</script>
+</body>
+</html>

@@ -10,3 +10,6 @@ leetcode_0044_wildcard_matching = { path = "../../problems/leetcode_0044_wildcar
 leetcode_0064_minimum_path_sum = { path = "../../problems/leetcode_0064_minimum_path_sum" }
 leetcode_0072_edit_distance = { path = "../../problems/leetcode_0072_edit_distance" }
 leetcode_0077_combinations = { path = "../../problems/leetcode_0077_combinations" }
+leetcode_0388_longest_absolute_file_path = { path = "../../problems/leetcode_0388_longest_absolute_file_path" }
+leetcode_0391_perfect_rectangle = { path = "../../problems/leetcode_0391_perfect_rectangle" }
+leetcode_0399_evaluate_division = { path = "../../problems/leetcode_0399_evaluate_division" }

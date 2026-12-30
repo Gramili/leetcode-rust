@@ -1,6 +1,7 @@
 // Otvara sve stranice u Chrome-u, na širokom ekranu (verzija za telefon se ne pravi), i proverava:
 // nema grešaka u JavaScriptu, glavne veze su vidljive i posle listanja, a aktivna je istaknuta, ništa ne
 // izlazi van širine, „sledeća“ i „prethodna“ vode tamo i nazad, a kod na širokom ekranu staje bez pomeranja.
+// node scripts/dev/check_pages.mjs [deo adrese]   samo te stranice, npr. patterns/decorator
 // node scripts/dev/check_pages.mjs   (putanja do pregledača: CHROME=...)
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -17,7 +18,7 @@ const stations = window.LC_PATHS.flatMap((p) => p.steps.map((s) => `${s.href}?pu
 const pages = ["index.html", "log/index.html", "map/index.html", "paths/index.html", ...stations, ...readdirSync(join(root, "concepts")).filter((f) => f.endsWith(".html")).map((f) => `concepts/${f}`),
   ...readdirSync(join(root, "problems")).map((d) => `problems/${d}/index.html`),
   ...["algorithms", "data_structures", "patterns", "rust_patterns", "memory", "architecture"].flatMap((unit) => [`${unit}/index.html`,
-    ...readdirSync(join(root, unit), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `${unit}/${e.name}/index.html`)])];
+    ...readdirSync(join(root, unit), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `${unit}/${e.name}/index.html`)])].filter((p) => p.includes(process.argv[2] ?? ""));
 
 // Više pregledača uporedo, svaki uzima sledeću stranicu sa spiska. Zasebni procesi, a ne kartice:
 // kartica u pozadini ne crta, pa bi provera na njoj čekala zauvek. POSLOVA=1 vraća rad redom.
@@ -84,6 +85,23 @@ const probe = `(async () => {
     if (document.querySelectorAll(".pair .stage.done").length !== 2) out.push("uporedo: na kraju nisu obe strane gotove");
     if (document.documentElement.scrollWidth > innerWidth) out.push("uporedo: stranica je šira od ekrana");
   }
+  // Tab „Primeri“: svaki primer mora da se nacrta i da na kraju ima ispis.
+  if (document.querySelector('.tabs [data-id="primeri"]')) {
+    document.querySelector('.tabs [data-id="primeri"]').click();
+    for (let k = 0; k < 3; k++) {
+      document.querySelectorAll(".examples button")[k]?.click();
+      const range = document.querySelector(".stage input[type=range]");
+      range.value = range.max; range.dispatchEvent(new Event("input"));
+      await new Promise((r) => requestAnimationFrame(r));
+      if (!document.querySelector(".stage svg .mark") || !document.querySelector(".printed")?.textContent || !document.querySelector(".ln.on")) out.push("primer " + (k + 1) + " nije nacrtan");
+      if (document.documentElement.scrollWidth > innerWidth) out.push("primer " + (k + 1) + ": stranica je šira od ekrana");
+      if (!document.querySelector(".uml-figure .panel > svg")) out.push("primer " + (k + 1) + ": nema UML dijagrama");
+    }
+    document.querySelector('.tabs [data-id="uml"]').click();
+    if (document.querySelectorAll(".uml-figure .panel > svg").length !== 2) out.push("tab UML nema oba dijagrama");
+    // Širina slova u dijagramu je procenjena; ovde se proverava prava.
+    for (const t of document.querySelectorAll(".uml .class text")) { const r = t.parentNode.querySelector("rect").getBBox(), b = t.getBBox(); if (b.x < r.x || b.x + b.width > r.x + r.width) out.push("UML: „" + t.textContent + "“ ne staje u kutiju"); }
+  }
   return { out, steps, path: location.pathname };
 })()`;
 
@@ -106,8 +124,8 @@ for (const width of [1500]) {
     }
     await close();
   }));
-  if (!steps.size) { bad++; console.log("nijedna stranica nema prethodnu i sledeću"); }
-  for (const s of steps.values()) if (s.next && steps.get(`${s.list} ${s.next}`)?.prev !== s.path) { bad++; console.log(`${s.path}: sledeća (${s.list}) ne vodi nazad`); }
+  if (!process.argv[2] && !steps.size) { bad++; console.log("nijedna stranica nema prethodnu i sledeću"); }
+  for (const s of steps.values()) if (!process.argv[2] && s.next && steps.get(`${s.list} ${s.next}`)?.prev !== s.path) { bad++; console.log(`${s.path}: sledeća (${s.list}) ne vodi nazad`); }
 }
 console.log(bad ? `grešaka: ${bad}` : `${pages.length} stranica u redu`);
 process.exit(bad ? 1 : 0);

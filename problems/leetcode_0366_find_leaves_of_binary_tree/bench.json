@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 10, "peel": 743.1, "child_counts": 1604.7, "heights": 644.7, "release": 232.3},
+    {"n": 30, "peel": 2736.4, "child_counts": 3915.3, "heights": 2110.0, "release": 739.5},
+    {"n": 100, "peel": 7970.9, "child_counts": 11226.0, "heights": 6263.9, "release": 2458.4},
+    {"n": 1000, "peel": 82893.3, "child_counts": 80689.1, "heights": 55482.5, "release": 24616.6}
+  ],
+  "balanced": [
+    {"n": 10, "peel": 468.9, "child_counts": 1316.5, "heights": 456.7, "release": 190.3},
+    {"n": 30, "peel": 1274.1, "child_counts": 2572.5, "heights": 1478.6, "release": 532.4},
+    {"n": 100, "peel": 4257.3, "child_counts": 8254.6, "heights": 4531.9, "release": 1986.7},
+    {"n": 1000, "peel": 43002.5, "child_counts": 53198.8, "heights": 40696.2, "release": 17836.6}
+  ],
+  "chain": [
+    {"n": 10, "peel": 1289.0, "child_counts": 3018.7, "heights": 947.7, "release": 225.1},
+    {"n": 30, "peel": 6930.4, "child_counts": 4558.4, "heights": 2873.2, "release": 776.9},
+    {"n": 100, "peel": 55585.2, "child_counts": 13090.8, "heights": 9444.3, "release": 2805.8},
+    {"n": 1000, "peel": 5939262.7, "child_counts": 112289.0, "heights": 89116.5, "release": 28602.5}
+  ]
+}

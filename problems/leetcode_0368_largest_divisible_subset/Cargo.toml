@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0368_largest_divisible_subset"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

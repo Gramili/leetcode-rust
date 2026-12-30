@@ -85,6 +85,8 @@ Nije dovoljno da primeri prolaze. Treba pokazati da odbačene mogućnosti nisu m
 
 **Zamena.** Uzmi bilo koje najbolje rešenje koje se od pohlepnog razlikuje. Pokaži da njegov prvi drugačiji korak može da se zameni pohlepnim, a da rezultat ne postane gori. Ponavljanjem se od najboljeg stiže do pohlepnog, pa je i ono najbolje.
 
+Zamenom se rešava i zadatak [Integer Break](problem:0343#trojke), gde se broj deli na sabirke sa što većim proizvodom. Svaki sabirak od 5 naviše može da se zameni sa 3 i ostatkom, a tri dvojke sa dve trojke, i proizvod svaki put poraste. Ostaju samo trojke, uz jednu ili dve dvojke kad treba.
+
 ## Drugi poznat primer
 
 Dati su sastanci sa početkom i krajem. Koliko najviše može da se održi u jednoj sali? Pravilo: uvek uzmi onaj koji se **najranije završava**.
@@ -123,5 +125,7 @@ Napiši i [grubu silu](pojam:gruba-sila), pa oba rešenja pusti na hiljade malih
 - **Pravilo zavisi od budućih podataka.** Ako se ne može odlučiti samo iz onoga što je do sada pročitano, pravilo nije pohlepno.
 
 U zadatku [Wildcard Matching](problem:0044#poslednja_zvezdica) je dovoljno popravljati samo poslednju zvezdicu. U zadatku [Jump Game II](problem:0045#slojevi) se ne bira skok, nego se prati dokle se može stići sa celog sloja.
+
+Najkraći primer dokaza zamenom je [Is Subsequence](problem:0392#zadatak): svako slovo se uzima na najranijem mestu, a svaki drugi raspored može slovo po slovo da se premesti u taj.
 
 U zadatku [Patching Array](problem:0330#domet) se pamti samo dokle su svi zbirovi pokriveni, a dodaje se baš prvi koji nedostaje. Izbor je bezbedan jer veći domet nikad ne smeta: sve što može sa manjim, može i sa većim.

@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {"n": 5, "walk": 2065.4, "all_pairs": 1972.6, "one_unit": 1742.7, "union_find": 1532.3},
+    {"n": 20, "walk": 8926.5, "all_pairs": 16091.1, "one_unit": 7071.9, "union_find": 6178.1},
+    {"n": 100, "walk": 72835.9, "all_pairs": 305028.4, "one_unit": 40840.2, "union_find": 32211.0},
+    {"n": 200, "walk": 185751.7, "all_pairs": 1525493.4, "one_unit": 82408.7, "union_find": 64092.9},
+    {"n": 1000, "walk": 2418368.0, "all_pairs": null, "one_unit": 403280.9, "union_find": 319857.3},
+    {"n": 10000, "walk": null, "all_pairs": null, "one_unit": 5430939.0, "union_find": 4131397.5}
+  ],
+  "chain": [
+    {"n": 5, "walk": 2115.5, "all_pairs": 1981.4, "one_unit": 1730.0, "union_find": 1519.9},
+    {"n": 20, "walk": 10008.2, "all_pairs": 18886.3, "one_unit": 6880.0, "union_find": 6016.3},
+    {"n": 100, "walk": 84187.9, "all_pairs": 263977.0, "one_unit": 38144.3, "union_find": 31488.1},
+    {"n": 200, "walk": 256793.7, "all_pairs": 1015124.7, "one_unit": 78430.0, "union_find": 64358.8},
+    {"n": 1000, "walk": 6150828.3, "all_pairs": null, "one_unit": 387707.0, "union_find": 328847.0},
+    {"n": 10000, "walk": null, "all_pairs": null, "one_unit": 5309841.0, "union_find": 4256966.0}
+  ],
+  "asked": [
+    {"n": 5, "walk": 21020.1, "all_pairs": 11103.4, "one_unit": 10736.2, "union_find": 10989.2},
+    {"n": 20, "walk": 137236.8, "all_pairs": 67677.8, "one_unit": 54475.1, "union_find": 53899.5},
+    {"n": 100, "walk": 1331285.5, "all_pairs": 1057973.4, "one_unit": 273874.0, "union_find": 270651.6},
+    {"n": 200, "walk": 4164074.9, "all_pairs": 5907405.2, "one_unit": 573959.2, "union_find": 556569.5},
+    {"n": 1000, "walk": null, "all_pairs": null, "one_unit": 2895453.7, "union_find": 2845729.0},
+    {"n": 10000, "walk": null, "all_pairs": null, "one_unit": 43465326.0, "union_find": 43307702.0}
+  ],
+  "few": [
+    {"n": 5, "walk": 1329.1, "all_pairs": 1677.4, "one_unit": 1289.4, "union_find": 1091.9},
+    {"n": 20, "walk": 5034.0, "all_pairs": 20309.4, "one_unit": 5222.0, "union_find": 4046.2},
+    {"n": 100, "walk": 27104.8, "all_pairs": 779702.9, "one_unit": 27910.8, "union_find": 19288.8},
+    {"n": 200, "walk": 55498.5, "all_pairs": 5514027.6, "one_unit": 56911.5, "union_find": 39105.5},
+    {"n": 1000, "walk": 270631.6, "all_pairs": null, "one_unit": 281974.1, "union_find": 201614.2},
+    {"n": 10000, "walk": 3030648.5, "all_pairs": null, "one_unit": 3204230.0, "union_find": 2260395.0}
+  ]
+}

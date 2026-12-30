@@ -4,6 +4,8 @@ summary: Dodaje u Vec sve iz iteratora ili isečka odjednom, umesto poziva push 
 related: push-i-pop, vec, isecak, with-capacity, rev, vec-insert, flat-map, partition, chain
 docs: trait Extend | https://doc.rust-lang.org/std/iter/trait.Extend.html
 docs: Vec::extend_from_slice | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.extend_from_slice
+docs: Vec::extend_from_within | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.extend_from_within
+docs: String::extend_from_within | https://doc.rust-lang.org/std/string/struct.String.html#method.extend_from_within
 docs: Vec::append | https://doc.rust-lang.org/std/vec/struct.Vec.html#method.append
 ---
 ## Šta radi
@@ -98,6 +100,8 @@ let mut beat = vec![1, 0];
 beat.extend_from_within(..);
 assert_eq!(beat, [1, 0, 1, 0]);
 ```
+
+Isto ume i `String`, od Rusta 1.87. Rešenje [„Zajednički izlaz“ zadatka Decode String](problem:0394#izlaz) tako ponavlja kraj teksta na mestu, bez posebnog komada sa strane.
 
 - **Beskonačan iterator.** `extend(1..)` se nikad ne završi. Pre toga mora da dođe [take](pojam:take).
 - **Veličina se ne zna uvek.** Posle `filter` iterator ne zna koliko će elemenata ostati, pa se memorija širi usput. Kad ti znaš gornju granicu, rezerviši je sa [with_capacity](pojam:with-capacity).

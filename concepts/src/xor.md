@@ -54,6 +54,8 @@ Drugim rečima: XOR je sabiranje bez prenosa, sabiranje po modulu 2 na svakom me
 
 Parovi ne moraju da postoje u ulazu, mogu i da se naprave. Kad iz brojeva od 0 do n nedostaje jedan, uz svaki broj se u XOR doda i njegovo mesto. Tada je bez para samo onaj koji nedostaje: [Missing Number](problem:0268#xor).
 
+Isto važi i za dva spiska: ako su u drugom isti članovi u drugom redu, i još jedan, XOR oba spiska zajedno je taj jedan. Tako se nalazi dodato slovo u zadatku [Find the Difference](problem:0389#xor), i kad je dodato slovo koje je već postojalo.
+
 ```rust
 let nums = [3, 0, 5, 1, 6, 2];
 let n = nums.len() as i32; // broj n nema svoje mesto, pa se dodaje

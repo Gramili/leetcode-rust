@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0357_count_numbers_with_unique_digits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

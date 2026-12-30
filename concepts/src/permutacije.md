@@ -2,7 +2,7 @@
 title: Permutations
 serbian: Permutacije
 summary: Svi redosledi u kojima mogu da stoje isti brojevi: koliko ih ima i kako se prolazi kroz njih.
-related: leksikografski-poredak, vracanje-unazad, gruba-sila, swap-i-reverse, sortiranje, kombinacije, hipov-algoritam, faktorijel, preskakanje-duplikata, ciklicna-zamena, faktorijelni-brojni-sistem
+related: fiser-jejtsovo-mesanje, leksikografski-poredak, vracanje-unazad, gruba-sila, swap-i-reverse, sortiranje, kombinacije, hipov-algoritam, faktorijel, preskakanje-duplikata, ciklicna-zamena, faktorijelni-brojni-sistem
 ---
 ## Šta je permutacija
 

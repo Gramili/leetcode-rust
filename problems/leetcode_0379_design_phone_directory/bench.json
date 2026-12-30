@@ -1,0 +1,20 @@
+{
+  "full": [
+    {"n": 10, "scan_flags": 7.48, "queue_and_flags": 3.87, "linked_slots": 2.69, "bit_tree": 5.08},
+    {"n": 100, "scan_flags": 21.43, "queue_and_flags": 3.82, "linked_slots": 2.57, "bit_tree": 8.34},
+    {"n": 1000, "scan_flags": 165.09, "queue_and_flags": 4.21, "linked_slots": 2.86, "bit_tree": 8.45},
+    {"n": 10000, "scan_flags": 1581.97, "queue_and_flags": 4.92, "linked_slots": 3.24, "bit_tree": 13.12}
+  ],
+  "half": [
+    {"n": 10, "scan_flags": 6.72, "queue_and_flags": 3.83, "linked_slots": 2.73, "bit_tree": 4.90},
+    {"n": 100, "scan_flags": 13.90, "queue_and_flags": 3.81, "linked_slots": 2.62, "bit_tree": 6.34},
+    {"n": 1000, "scan_flags": 82.65, "queue_and_flags": 4.22, "linked_slots": 2.91, "bit_tree": 8.53},
+    {"n": 10000, "scan_flags": 668.48, "queue_and_flags": 4.77, "linked_slots": 3.12, "bit_tree": 11.27}
+  ],
+  "whole": [
+    {"n": 10, "scan_flags": 4.99, "queue_and_flags": 5.92, "linked_slots": 4.39, "bit_tree": 7.66},
+    {"n": 100, "scan_flags": 20.40, "queue_and_flags": 4.15, "linked_slots": 3.10, "bit_tree": 6.43},
+    {"n": 1000, "scan_flags": 162.03, "queue_and_flags": 4.08, "linked_slots": 3.06, "bit_tree": 5.71},
+    {"n": 10000, "scan_flags": 1571.04, "queue_and_flags": 4.20, "linked_slots": 3.05, "bit_tree": 6.50}
+  ]
+}

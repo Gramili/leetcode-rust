@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0351_android_unlock_patterns"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

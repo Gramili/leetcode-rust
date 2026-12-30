@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0378_kth_smallest_element_in_a_sorted_matrix"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -108,6 +108,8 @@ assert_eq!(pairs, 2);
 
 Isto rade i [kombinacije](pojam:kombinacije): redosled izabranih nije bitan, pa se bira samo unapred i tako se od k! istih izbora napravi jedan.
 
+U zadatku [Elimination Game](problem:0390#ogledalo) ogledalo menja smer: brisanje koje kreće zdesna je brisanje sleva, viđeno sa drugog kraja. Zato je umesto dve jednačine, po jedne za svaki smer, dovoljna jedna.
+
 ## Kada ne pomaže
 
 - **Pravila nisu ista na obe strane.** Ako su neka polja zabranjena ili imaju cenu, ogledalo menja ishod. Tada simetrije nema, koliko god tabla izgledala pravilno.

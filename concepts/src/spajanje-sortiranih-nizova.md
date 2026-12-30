@@ -116,11 +116,13 @@ Treći način, primenjen na nizove od po jednog elementa, jeste **sortiranje spa
 
 Nizovi ne moraju ni da postoje unapred. U zadatku [Ugly Number II](problem:0264#tri_pokazivaca) se spajaju dvostruki, trostruki i petostruki članovi niza koji upravo nastaje. Isti broj tamo stiže iz više nizova, pa se pomera **svaki** pokazivač koji ga je dao.
 
+Kad treba samo prvih k članova spoja, hip staje posle k koraka. Ako se uz to zna da i počeci nizova rastu, ne mora ni da počne sa svima: naredni niz se otvara tek kad je uzet početak prethodnog. Tako rade [Find K Pairs with Smallest Sums](problem:0373#gomila) i [Kth Smallest Element in a Sorted Matrix](problem:0378#gomila).
+
 ## Isti hod, drugo pitanje
 
 Kad se po dva uređena niza ide istovremeno, ne mora da se pravi spoj. Istim hodom se nalaze:
 
-- **presek**: zapiši samo kad su dva početka jednaka, pa pomeri oba;
+- **[presek](pojam:presek-skupova)**: zapiši samo kad su dva početka jednaka, pa pomeri oba;
 - **razlika**: zapiši početak prvog kad je manji od početka drugog;
 - **medijana**: broj korake i stani na pola, kao u zadatku [4](problem:0004#dva_pokazivaca).
 

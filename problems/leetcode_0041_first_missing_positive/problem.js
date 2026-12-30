@@ -293,7 +293,7 @@ prvi bez minusa je peti, dakle nedostaje 5</pre>`],
     number: 41, title: "First Missing Positive", difficulty: "Teško", url: "https://leetcode.com/problems/first-missing-positive/",
     meta: {
       date: "2026-12-13",
-      card: "čeka: Najmanji slobodan broj",
+      card: "slobodan-broj",
       summary: "Nađi najmanji pozitivan ceo broj kog u nizu nema, bez dodatne memorije.",
       topics: ["Array", "Hash table"],
       techniques: ["Brute force", "Sorting", "Direct addressing", "Cyclic sort", "Sign as a marker"],

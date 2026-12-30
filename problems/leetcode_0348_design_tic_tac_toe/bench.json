@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 3, "full_scan": 50.96, "last_lines": 47.16, "counters": 21.51},
+    {"n": 10, "full_scan": 85.40, "last_lines": 26.15, "counters": 9.22},
+    {"n": 30, "full_scan": 147.82, "last_lines": 19.93, "counters": 7.93},
+    {"n": 100, "full_scan": 434.31, "last_lines": 18.04, "counters": 7.67}
+  ],
+  "blocks": [
+    {"n": 3, "full_scan": 43.15, "last_lines": 34.86, "counters": 21.03},
+    {"n": 10, "full_scan": 82.88, "last_lines": 18.30, "counters": 8.12},
+    {"n": 30, "full_scan": 459.99, "last_lines": 37.47, "counters": 7.83},
+    {"n": 100, "full_scan": 4226.79, "last_lines": 80.56, "counters": 7.57}
+  ],
+  "short": [
+    {"n": 3, "full_scan": 51.11, "last_lines": 48.73, "counters": 24.41},
+    {"n": 10, "full_scan": 68.44, "last_lines": 29.72, "counters": 13.42},
+    {"n": 30, "full_scan": 135.04, "last_lines": 27.75, "counters": 10.79},
+    {"n": 100, "full_scan": 348.58, "last_lines": 41.02, "counters": 12.13}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "positive": [
+    {"n": 1, "bit_by_bit": 39.66, "xor_carry": 6.72, "carry_lookahead": 7.78},
+    {"n": 2, "bit_by_bit": 39.65, "xor_carry": 7.40, "carry_lookahead": 7.78},
+    {"n": 4, "bit_by_bit": 39.66, "xor_carry": 9.20, "carry_lookahead": 7.78},
+    {"n": 8, "bit_by_bit": 39.68, "xor_carry": 11.12, "carry_lookahead": 7.78},
+    {"n": 10, "bit_by_bit": 39.67, "xor_carry": 11.77, "carry_lookahead": 7.78},
+    {"n": 16, "bit_by_bit": 39.64, "xor_carry": 12.80, "carry_lookahead": 7.78},
+    {"n": 24, "bit_by_bit": 39.65, "xor_carry": 13.55, "carry_lookahead": 7.97},
+    {"n": 30, "bit_by_bit": 40.00, "xor_carry": 13.96, "carry_lookahead": 7.91}
+  ],
+  "signs": [
+    {"n": 1, "bit_by_bit": 39.73, "xor_carry": 14.34, "carry_lookahead": 7.78},
+    {"n": 2, "bit_by_bit": 39.69, "xor_carry": 20.14, "carry_lookahead": 7.78},
+    {"n": 4, "bit_by_bit": 39.69, "xor_carry": 23.03, "carry_lookahead": 7.79},
+    {"n": 8, "bit_by_bit": 39.65, "xor_carry": 23.37, "carry_lookahead": 7.78},
+    {"n": 10, "bit_by_bit": 39.70, "xor_carry": 22.75, "carry_lookahead": 7.78},
+    {"n": 16, "bit_by_bit": 39.64, "xor_carry": 20.01, "carry_lookahead": 7.78},
+    {"n": 24, "bit_by_bit": 39.65, "xor_carry": 15.89, "carry_lookahead": 7.81},
+    {"n": 30, "bit_by_bit": 39.71, "xor_carry": 14.02, "carry_lookahead": 7.78}
+  ],
+  "chain": [
+    {"n": 1, "bit_by_bit": 39.66, "xor_carry": 2.53, "carry_lookahead": 7.78},
+    {"n": 2, "bit_by_bit": 39.65, "xor_carry": 3.16, "carry_lookahead": 7.78},
+    {"n": 4, "bit_by_bit": 39.65, "xor_carry": 4.56, "carry_lookahead": 7.78},
+    {"n": 8, "bit_by_bit": 39.63, "xor_carry": 8.40, "carry_lookahead": 7.78},
+    {"n": 10, "bit_by_bit": 39.66, "xor_carry": 10.40, "carry_lookahead": 7.78},
+    {"n": 16, "bit_by_bit": 39.66, "xor_carry": 16.10, "carry_lookahead": 7.78},
+    {"n": 24, "bit_by_bit": 39.67, "xor_carry": 23.81, "carry_lookahead": 7.78},
+    {"n": 30, "bit_by_bit": 39.66, "xor_carry": 30.03, "carry_lookahead": 7.78}
+  ],
+  "plain": [{"n": 10, "plus": 2.22}]
+}

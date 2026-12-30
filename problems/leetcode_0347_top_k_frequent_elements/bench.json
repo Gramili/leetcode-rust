@@ -1,0 +1,30 @@
+{
+  "wide": [
+    {"n": 10, "sorting": 371.7, "min_heap": 675.2, "buckets": 877.8, "quickselect": 584.7, "count_twice": 2299.8, "full_scan": 44025.5},
+    {"n": 100, "sorting": 2447.2, "min_heap": 6306.0, "buckets": 6446.1, "quickselect": 4938.1, "count_twice": 3900.2, "full_scan": 60247.7},
+    {"n": 1000, "sorting": 40554.8, "min_heap": 61342.1, "buckets": 68637.8, "quickselect": 60644.9, "count_twice": 13727.0, "full_scan": 64042.5},
+    {"n": 10000, "sorting": 449686.0, "min_heap": 608383.8, "buckets": 762157.8, "quickselect": 575917.9, "count_twice": 110264.0, "full_scan": 79665.8},
+    {"n": 100000, "sorting": 2939579.5, "min_heap": 3029984.8, "buckets": 3473944.0, "quickselect": 3005262.2, "count_twice": 601653.0, "full_scan": 351540.4}
+  ],
+  "few": [
+    {"n": 10, "sorting": 413.5, "min_heap": 684.2, "buckets": 919.3, "quickselect": 593.7, "count_twice": 387.4, "full_scan": 666.9},
+    {"n": 100, "sorting": 3167.4, "min_heap": 5205.7, "buckets": 6158.8, "quickselect": 4755.4, "count_twice": 1636.2, "full_scan": 1085.0},
+    {"n": 1000, "sorting": 16408.8, "min_heap": 22588.1, "buckets": 25984.9, "quickselect": 22155.0, "count_twice": 4987.2, "full_scan": 3461.9},
+    {"n": 10000, "sorting": 92731.1, "min_heap": 182042.9, "buckets": 189347.9, "quickselect": 234642.1, "count_twice": 33478.1, "full_scan": 28628.4},
+    {"n": 100000, "sorting": 859861.0, "min_heap": 1825142.2, "buckets": 1856866.0, "quickselect": 1860183.5, "count_twice": 327260.2, "full_scan": 301554.1}
+  ],
+  "all": [
+    {"n": 10, "sorting": 424.8, "min_heap": 685.9, "buckets": 902.8, "quickselect": 590.5, "count_twice": 2301.9, "full_scan": 45590.8},
+    {"n": 100, "sorting": 2522.1, "min_heap": 6467.6, "buckets": 6536.2, "quickselect": 5191.0, "count_twice": 3904.6, "full_scan": 61359.2},
+    {"n": 1000, "sorting": 41152.8, "min_heap": 79428.3, "buckets": 71760.7, "quickselect": 60315.4, "count_twice": 13227.0, "full_scan": 72658.1},
+    {"n": 10000, "sorting": 446124.1, "min_heap": 660814.4, "buckets": 638012.4, "quickselect": 547467.6, "count_twice": 106507.1, "full_scan": 138648.5},
+    {"n": 100000, "sorting": 2939562.2, "min_heap": 3516126.0, "buckets": 3508304.2, "quickselect": 3016471.2, "count_twice": 599287.2, "full_scan": 385644.6}
+  ],
+  "one": [
+    {"n": 10, "sorting": 104.0, "min_heap": 445.1, "buckets": 388.9, "quickselect": 291.8, "count_twice": 177.7, "full_scan": 154.5},
+    {"n": 100, "sorting": 242.8, "min_heap": 1868.3, "buckets": 2159.4, "quickselect": 1894.1, "count_twice": 603.3, "full_scan": 563.0},
+    {"n": 1000, "sorting": 1436.8, "min_heap": 17948.7, "buckets": 19465.1, "quickselect": 17764.4, "count_twice": 4402.2, "full_scan": 4128.6},
+    {"n": 10000, "sorting": 13933.3, "min_heap": 177873.5, "buckets": 192726.3, "quickselect": 179001.4, "count_twice": 43491.5, "full_scan": 40312.1},
+    {"n": 100000, "sorting": 155040.0, "min_heap": 1787657.0, "buckets": 2010614.2, "quickselect": 1782803.2, "count_twice": 433684.4, "full_scan": 403008.1}
+  ]
+}

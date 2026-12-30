@@ -2,7 +2,7 @@
 title: Round robin
 serbian: Kružni raspored
 summary: Učesnici dolaze na red ukrug, svaki po jedan korak, pa niko ne čeka da neko drugi završi sve svoje.
-related: red, vecdeque, preplitanje, ciklus-i-korak, simulacija, spajanje-sortiranih-nizova, retain, impl-iterator
+related: red, raspored-sa-razmakom, vecdeque, preplitanje, ciklus-i-korak, simulacija, spajanje-sortiranih-nizova, retain, impl-iterator
 ---
 ## Ideja
 
@@ -89,6 +89,7 @@ assert_eq!(order, ["A", "B", "C", "A", "C", "A"]);
 - **Koraci nisu jednako dugi.** Jedan korak od sekunde i jedan od milisekunde nisu jednako vredni, pa se deli vreme ili količina, a ne broj koraka.
 - **Neki su važniji.** Tada treba težina (dva koraka za jednog, jedan za drugog) ili red sa prednošću, kao što je [BinaryHeap](pojam:binaryheap).
 - **Traži se da prvi bude gotov što pre.** Kružni raspored sve završi kasno: A bi redom bio gotov posle trećeg koraka, a kružno tek posle šestog.
+- **Isti posao mora da čeka zadat razmak.** Kružni raspored ga ne garantuje: kad ostane jedan učesnik, njegovi koraci idu jedan za drugim. Vidi [raspored sa razmakom](pojam:raspored-sa-razmakom).
 - **Redosled određuju same vrednosti.** To je [spajanje sortiranih nizova](pojam:spajanje-sortiranih-nizova), gde se uzima najmanji, a ne sledeći po redu.
 
 ## Zamke

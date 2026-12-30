@@ -1,0 +1,26 @@
+{
+  "text": [
+    {"n": 10, "vowel_list": 127.3, "two_pointers": 75.2, "masks": 59.4},
+    {"n": 100, "vowel_list": 904.5, "two_pointers": 462.0, "masks": 225.1},
+    {"n": 1000, "vowel_list": 7719.9, "two_pointers": 4216.4, "masks": 1582.3},
+    {"n": 10000, "vowel_list": 73401.9, "two_pointers": 41446.7, "masks": 14884.4},
+    {"n": 100000, "vowel_list": 734310.0, "two_pointers": 425172.8, "masks": 156318.7},
+    {"n": 300000, "vowel_list": 2188369.0, "two_pointers": 1267050.5, "masks": 446744.8}
+  ],
+  "rare": [
+    {"n": 10, "vowel_list": 51.5, "two_pointers": 41.7, "masks": 52.3},
+    {"n": 100, "vowel_list": 199.4, "two_pointers": 159.3, "masks": 145.1},
+    {"n": 1000, "vowel_list": 1536.6, "two_pointers": 1376.9, "masks": 985.9},
+    {"n": 10000, "vowel_list": 14712.6, "two_pointers": 13501.8, "masks": 8951.2},
+    {"n": 100000, "vowel_list": 145005.8, "two_pointers": 136006.9, "masks": 89416.7},
+    {"n": 300000, "vowel_list": 433909.4, "two_pointers": 411261.1, "masks": 268438.1}
+  ],
+  "all": [
+    {"n": 10, "vowel_list": 112.9, "two_pointers": 49.3, "masks": 74.5},
+    {"n": 100, "vowel_list": 540.1, "two_pointers": 140.2, "masks": 335.2},
+    {"n": 1000, "vowel_list": 3260.0, "two_pointers": 1049.2, "masks": 2679.8},
+    {"n": 10000, "vowel_list": 27041.2, "two_pointers": 9922.3, "masks": 25655.4},
+    {"n": 100000, "vowel_list": 264275.2, "two_pointers": 98895.4, "masks": 256470.8},
+    {"n": 300000, "vowel_list": 910280.6, "two_pointers": 299938.8, "masks": 769392.0}
+  ]
+}

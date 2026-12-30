@@ -1,0 +1,10 @@
+{
+  "shuffle": [
+    {"n": 10, "draw_from_list": 159.8, "random_keys": 144.6, "fisher_yates": 56.0, "in_place": 33.9},
+    {"n": 50, "draw_from_list": 750.1, "random_keys": 833.6, "fisher_yates": 232.1, "in_place": 192.3},
+    {"n": 100, "draw_from_list": 1717.4, "random_keys": 1758.5, "fisher_yates": 434.3, "in_place": 375.9},
+    {"n": 1000, "draw_from_list": 37342.3, "random_keys": 20480.8, "fisher_yates": 4234.7, "in_place": 4489.5},
+    {"n": 10000, "draw_from_list": 2656911.0, "random_keys": 245102.4, "fisher_yates": 42398.7, "in_place": 40252.1},
+    {"n": 100000, "draw_from_list": 329366010.0, "random_keys": 2908152.0, "fisher_yates": 492217.0, "in_place": 440438.3}
+  ]
+}

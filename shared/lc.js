@@ -244,6 +244,54 @@
     /** Mala poruka koja putuje scenom (isti `key` kroz kadrove); x i y su sredina. */
     token: (key, x, y, t, { size = 13, ...o } = {}) => { const w = diagram.width(t, size) + 16; return mark.cell(key, x - w / 2, y - 13, w, 26, t, { size, round: true, over: true, ...o }); },
   };
+  // ---------- primeri ----------
+  /**
+   * Tab „Primeri“ (`examples.js` pored `algorithm.js`): celi programi koji se pokreću, sa crtežom po koracima.
+   * Primer je { file, title, lead, height, nodes, wires, steps, article }. Čvor je { at: [x, y, w, h], title, lines, hidden },
+   * ili { at: [x, y], text } za tekst bez kutije; strelica je { from, to, label, shift, labelDy, dashed, hidden }. Korak je
+   * { say, hl, out, on, bad, ok, old, dim, show, hide, set, token }: `on`, `bad`, `ok`, `old` i `dim` su stanja čvorova i
+   * strelica i važe samo u tom koraku, a `show`, `hide`, `set` ({ čvor: { title, lines, text } }) i `out` (nov ispis) ostaju do kraja.
+   * Strelica se vidi kad se vide oba njena kraja. Ispis svih koraka zajedno mora da bude isti kao kod pravog programa.
+   */
+  const LOOK = { on: "active", bad: "compare", ok: "found", old: "seen", dim: "dim" };
+  const exampleScene = (ex) => {
+    const parts = { ...ex.nodes, ...ex.wires };
+    const known = (k) => { if (!parts[k]) throw new Error(`primer ${ex.file}: „${k}“ nije ni čvor ni strelica`); return k; };
+    if (Object.keys(ex.nodes).some((k) => ex.wires?.[k])) throw new Error(`primer ${ex.file}: isto ime za čvor i strelicu`);
+    for (const w of Object.values(ex.wires ?? {})) for (const k of [w.from, w.to]) if (!ex.nodes[k]) throw new Error(`primer ${ex.file}: strelica vodi do nepoznatog čvora „${k}“`);
+    const hidden = new Set(Object.keys(parts).filter((k) => parts[k].hidden)), now = {}, out = [], frames = [];
+    for (const s of ex.steps) {
+      for (const k of Object.keys(s)) if (!["say", "hl", "out", "show", "hide", "set", "token", ...Object.keys(LOOK)].includes(k)) throw new Error(`primer ${ex.file}: korak nema polje „${k}“`);
+      for (const k of s.show ?? []) hidden.delete(known(k));
+      for (const k of s.hide ?? []) hidden.add(known(k));
+      for (const [k, v] of Object.entries(s.set ?? {})) { if (!ex.nodes[k]) throw new Error(`primer ${ex.file}: set menja nepoznat čvor „${k}“`); now[k] = { ...now[k], ...v }; }
+      out.push(...(s.out ?? []));
+      const look = {};
+      for (const [k, state] of Object.entries(LOOK)) for (const id of s[k] ?? []) {
+        if (hidden.has(known(id))) throw new Error(`primer ${ex.file}: „${id}“ je istaknut, a ne vidi se`);
+        look[id] = state;
+      }
+      frames.push({ say: s.say, hl: s.hl, out: [...out], look, hidden: new Set(hidden), now: structuredCloneOf(now), token: s.token });
+    }
+    const draw = (f) => {
+      const seen = (k) => !f.hidden.has(k), rect = (k) => { const [x, y, w, h] = ex.nodes[k].at; return { x, y, w, h }; };
+      return [
+        ...Object.entries(ex.wires ?? {}).filter(([k, w]) => seen(k) && seen(w.from) && seen(w.to)).flatMap(([k, { from, to, dashed, hidden: _, ...o }]) =>
+          diagram.wire(k, rect(from), rect(to), { ...o, state: f.look[k] ?? (dashed ? "ghost" : "idle") })),
+        ...Object.keys(ex.nodes).filter(seen).flatMap((k) => {
+          const n = { ...ex.nodes[k], ...f.now[k] }, state = f.look[k] ?? "idle";
+          return n.at.length === 2 ? [mark.text(k, n.at[0], n.at[1], n.text, { anchor: "middle", size: n.size ?? 13, state })] : diagram.box(k, rect(k), n.title, { lines: n.lines, state });
+        }),
+        ...(f.token ? [diagram.token("token", ...f.token, { state: "active" })] : []),
+      ];
+    };
+    return { id: "primeri", title: ex.title, lead: ex.lead, file: ex.file, height: ex.height, article: ex.article, uml: ex.uml, frames: () => frames, draw, example: true };
+  };
+  const structuredCloneOf = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ...v }]));
+  // `uml` je { file, classes, rows, relations, note, sequence, sequenceNote }: dijagram osnovnog primera sa stranice, za tab „UML“.
+  let exampleList = null, mainUml = null;
+  const examples = ({ uml, list }) => { exampleList = list.map(exampleScene); mainUml = uml; return { uml, list: exampleList }; };
+
   // ---------- stack i heap ----------
   /**
    * Crtež memorije iz opisa stanja. `s` je { stack, heap, count: [traženo, oslobođeno], note, error }.
@@ -635,6 +683,7 @@
 
     const tabs = [...spec.scenes.map((s) => ({ id: s.id, label: s.tab, best: s.best, icon: s.icon ?? (["zadatak", "problem"].includes(s.id) ? "question" : s.file ? "code" : "play") })),
       ...(spec.scenes.filter((s) => s.file).length > 1 ? [{ id: "uporedo", label: "Uporedo", icon: "pair" }] : []),
+      ...(exampleList ? [{ id: "primeri", label: "Primeri", icon: "play" }, { id: "uml", label: "UML", icon: "boxes" }] : []),
       ...(spec.deep ? [{ id: "dublje", label: spec.deep.tab ?? "Dublje", icon: "book" }] : []), { id: "poredjenje", label: spec.compare.tab ?? "Poređenje", icon: spec.compare.tab ? "book" : "chart" }];
     const nav = el("div", { class: "tabs", role: "tablist" });
     const bar = el("form", { class: "input", onsubmit: (e) => { e.preventDefault(); apply(); } });
@@ -644,6 +693,7 @@
       code: "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
       play: "M7 5v14l12-7z",
       pair: "M3 5h7v14H3zM14 5h7v14h-7z",
+      boxes: "M8 3h8v5H8zM3 16h7v5H3zM14 16h7v5h-7zM12 8v4M6.5 16v-4h11v4",
       book: "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
       chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
     };
@@ -707,20 +757,28 @@
     let wantMain = kept("leetcode-main") === "da", wantView = ["detaljno", "adrese"].find((v) => v === kept("leetcode-prikaz")) ?? "sazeto";
     const choice = (label, options, now, set) => el("div", { class: "choice", role: "group", "aria-label": label },
       ...options.map(([value, name]) => el("button", { type: "button", "aria-pressed": String(value === now), onclick: () => { if (value !== now) set(value); } }, name)));
-    let current = null;
+    let current = null, whichExample = 0;
     const figureStops = [];
     function show(id, frame = 0, autoplay = true) {
+      // `primeri-2` je drugi primer; tab je isti za sve.
+      const nth = /^primeri-(\d+)$/.exec(id);
+      if (nth) { id = "primeri"; whichExample = Math.min(exampleList.length, Math.max(1, +nth[1])) - 1; }
       player?.stop(); player = null; current = id;
       for (const b of nav.children) b.setAttribute("aria-selected", b.dataset.id === id);
       const tab = nav.querySelector('[aria-selected="true"]');
       nav.scrollLeft = tab.offsetLeft - nav.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
-      try { history.replaceState(null, "", "#" + id); } catch { /* file:// u nekim pregledačima */ }
+      try { history.replaceState(null, "", "#" + id + (id === "primeri" && whichExample ? `-${whichExample + 1}` : "")); } catch { /* file:// u nekim pregledačima */ }
       main.replaceChildren();
       const scene = spec.scenes.find((s) => s.id === id);
       const drawn = scene || id === "uporedo";
       bar.hidden = !drawn; bar.style.display = drawn ? "" : "none";
       if (scene) player = sceneView(scene, frame, autoplay);
       else if (id === "uporedo") player = pairView(frame, autoplay);
+      else if (id === "primeri") {
+        main.append(el("div", { class: "examples" }, choice("Primer", exampleList.map((e, k) => [k, `${k + 1}. ${e.title}`]), whichExample, (k) => show(`primeri-${k + 1}`))));
+        player = sceneView(exampleList[whichExample], frame, autoplay);
+      }
+      else if (id === "uml") umlTab();
       else if (id === "dublje") deepView();
       else compareView();
     }
@@ -728,13 +786,16 @@
     function sceneView(scene, first, autoplay) {
       // Celina Memory nudi isti program i pozvan iz `main`-a; izbor važi za sve njene stranice.
       const wrapped = spec.main && scene.file ? withMain(scene, spec, input) : null, whole = wrapped && wantMain ? wrapped : null;
-      const source = scene.file && (whole ? mainSource(window.LC_DATA.main, sources[scene.file], spec, input) : sources[scene.file]);
+      const code = (scene.example ? window.LC_DATA.examples : sources)[scene.file];
+      const source = scene.file && (whole ? mainSource(window.LC_DATA.main, code, spec, input) : code);
       const frames = whole ? whole.frames : scene.frames(input), view = wrapped && wantView !== "sazeto" ? memoryView(frames, wantView) : null, paintFrame = view ? view.draw : whole ? whole.draw : scene.draw;
       let i = Math.min(first, frames.length - 1), timer = null;
 
       const svgNode = el("div", { class: "draw" });
       const svg = d3.select(svgNode).append("svg").attr("viewBox", `0 0 ${W} ${view?.height ?? whole?.height ?? (scene.height || 360)}`).attr("role", "img").attr("aria-label", scene.title).classed("mem", !!view);
       const say = el("div", { class: "say", "aria-live": "polite" });
+      // Ispis programa u primerima; mesto za sve redove je zauzeto od početka, da se ništa ne pomera.
+      const printed = scene.example ? el("pre", { class: "printed", "aria-label": "Ispis programa", style: `--rows:${frames.at(-1).out.length}` }) : null;
       // Na stranicama celine Memory su slike visoke, pa isti red dugmadi stoji i gore, pored naslova.
       const controls = () => {
         const play = el("button", { class: "btn primary", type: "button", onclick: () => toggle() });
@@ -758,7 +819,7 @@
           setTimeout(() => (copy.textContent = algo ? "Kopiraj kod" : "Kopiraj za LeetCode"), 1600);
         } }, algo ? "Kopiraj kod" : "Kopiraj za LeetCode");
         right = el("div", {},
-          el("div", { class: "code" }, el("header", {}, whole ? `main.rs + ${scene.file}.rs` : lang === "rust" ? `${scene.fails ? "fail" : "src"}/${scene.file}.rs` : `${lang}/${scene.file}.${lang}`, copy), pre));
+          el("div", { class: "code" }, el("header", {}, whole ? `main.rs + ${scene.file}.rs` : lang === "rust" ? `${scene.example ? "examples" : scene.fails ? "fail" : "src"}/${scene.file}.rs` : `${lang}/${scene.file}.${lang}`, copy), pre));
         if (scene.why) right.append(el("dl", { class: "why" }, ...scene.why.flatMap(([k, v]) => [el("dt", {}, k), el("dd", { html: v })])));
       }
       main.append(
@@ -770,7 +831,8 @@
           choice("Izgled crteža", [["sazeto", "Sažeto"], ["detaljno", "Detaljno"], ["adrese", "Adrese"]], wantView, (v) => { wantView = v; keep("leetcode-prikaz", v); show(current, i, false); }),
           choice("Koji deo programa se prikazuje", [[false, "Samo funkcija"], [true, "Sa main"]], wantMain, (v) => { wantMain = v; keep("leetcode-main", v ? "da" : "ne"); show(current); })) : null,
         el("div", { class: "work" + (right ? "" : " solo") },
-          el("div", { class: "stage" }, svgNode, say, bars[0].node), right),
+          el("div", { class: "stage" }, svgNode, say, printed, bars[0].node), right),
+        scene.uml ? classFigure(scene.uml) : null,
         article(source ? scene.article : [...scene.article, ...(window.LC_DATA.concepts?.length ? [conceptLinks()] : [])]));
 
       // Mesto za najduže objašnjenje, da dugmad ne skaču između kadrova.
@@ -785,6 +847,7 @@
         render(svg, marks, animate);
         follow(marks, animate && !reduced);
         say.innerHTML = f.say;
+        if (printed) printed.textContent = f.out.join("\n");
         const on = source ? findLines(source, f.hl) : [];
         lines.forEach((n, k) => n.classList.toggle("on", on.includes(k)));
         if (on.length) reveal(lines[Math.min(...on)], lines[Math.max(...on)], animate && !reduced);
@@ -915,6 +978,18 @@
         el("div", { class: "article" }, ...d.article.map(([t, h]) =>
           el("section", {}, el("h3", {}, t), el("div", {}, el("div", { html: h }), figs[t] ? figureView(figs[t]) : null))))));
       player = { stop() { figureStops.splice(0).forEach((f) => f()); }, toggle() {}, step() {} };
+    }
+
+    /** UML dijagram klasa sa objašnjenjem strelica i napomenom. */
+    const classFigure = (uml, title = "UML dijagram klasa") => el("section", { class: "uml-figure" }, el("h3", {}, title),
+      el("div", { class: "panel" }, LC.uml.classSvg(uml), LC.uml.legend(uml)), uml.note ? el("p", { html: uml.note }) : null);
+    /** Tab „UML“: klase i sekvenca osnovnog primera; primeri imaju svoje dijagrame u tabu „Primeri“. */
+    function umlTab() {
+      main.append(el("div", { class: "intro" }, el("h2", {}, `${spec.title} u UML-u`),
+        el("p", {}, `Dijagram je nacrtan prema fajlu src/${mainUml.file}.rs. U zagradi je uloga iz knjige. Dijagrami za ostale programe su u tabu „Primeri“.`)),
+      classFigure(mainUml, "Dijagram klasa"),
+      el("section", { class: "uml-figure" }, el("h3", {}, "Dijagram sekvence"), el("div", { class: "panel" }, LC.uml.sequenceSvg(mainUml.sequence)), el("p", { html: mainUml.sequenceNote })));
+      player = { stop() {}, toggle() {}, step() {} };
     }
 
     /** Mala animacija unutar teksta: kadrovi i crtanje kao kod scene, bez koda i bez brojača poteza. */
@@ -1081,12 +1156,12 @@
     // #id ili #id:kadar (drugi oblik otvara tačno taj kadar, bez puštanja)
     const fromHash = () => {
       const [id, f] = location.hash.slice(1).split(":");
-      const ok = tabs.some((t) => t.id === id);
+      const ok = tabs.some((t) => t.id === id) || (exampleList && /^primeri-\d+$/.test(id));
       show(ok ? id : tabs[0].id, ok && f ? +f : 0, !f);
     };
     addEventListener("hashchange", fromHash);
     fromHash();
   }
 
-  globalThis.LC = { W, mark, tree, diagram, memory, memoryView, lifeline, byteRows, tooLong, withMain, mainSource, start, findLines, forLeetCode, scrollFor, paint, paintSql, paintSh, sql, text, esc };
+  globalThis.LC = { W, mark, tree, diagram, memory, memoryView, lifeline, byteRows, tooLong, withMain, mainSource, start, findLines, forLeetCode, scrollFor, paint, paintSql, paintSh, sql, text, esc, examples };
 })();

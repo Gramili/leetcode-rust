@@ -35,6 +35,31 @@ Uzor je `patterns/decorator` (sva tri fajla u `src/`, `lib.rs` i `algorithm.js`)
 - `lib.rs`: kratak `//!` opis, `mod` za svaki fajl, test `page_example` sa početnim primerom, krajnji slučajevi, i gde ima smisla poređenje rešenja na mnogo ulaza. Test treba da dokaže i tvrdnje iz teksta (nov omotač bez izmene starih, zamka koja puca).
 - Globalno stanje u testovima: testovi idu uporedo, pa se ne oslanjaj na tačan broj.
 
+## Primeri i UML
+
+Svaki obrazac u `patterns/` ima i tabove „Primeri“ (tri cela programa) i „UML“. Oba su u `patterns/<ime>/examples.js`, a programi u `patterns/<ime>/examples/<ime_primera>.rs`. Uzor je `patterns/decorator`. Postojeći `algorithm.js` i `src/` se zbog toga ne menjaju.
+
+**Program**
+
+- Ceo, sa `main`, samo `std`, 40–100 redova do 76 znakova, na početku `//!` opis. Komentar uz svaki bitan korak. Bez neiskorišćenog koda i bez `unwrap` nad unosom.
+- Problem iz stvarnog programa, iz druge oblasti nego osnovni primer i druga dva. Tri primera pokazuju tri različite strane obrasca: drugu varijantu, zamku ili granicu, a ne isto sa drugim imenima.
+- Ispis je kratak (najviše oko 8 redova) i uvek isti: bez vremena, slučajnosti, adresa i obilaska `HashMap`-e. Vreme i kvar su ulaz. Niti samo ako im je ispis uređen.
+
+**Opis primera** (oblik je u komentaru iznad `exampleScene` u `shared/lc.js`)
+
+- `title` do oko 26 znakova, jer tri dugmeta stoje u jednom redu. `lead` kaže problem.
+- 5–9 koraka. Svaki ima `say` (i zašto, ne samo šta), `hl` (delovi redova koji se u fajlu javljaju tačno jednom, posle `cargo fmt`) i menja nešto na slici. `out` je ono što program u tom koraku ispiše; sve zajedno mora da bude isto kao pravi ispis.
+- Slika prikazuje **podatke** koji se menjaju (`set`), ne samo koja je kutija na redu. Raspored prati ideju obrasca. Širina scene je 760, a znak naslova je oko 8,4, reda ispod 7,2.
+- `article` ima 3–5 odeljaka: problem, zašto baš ovaj obrazac, zamka, u stvarnom kodu. Tvrdnje o standardnoj biblioteci i paketima samo ako su sigurne.
+
+**UML** (oblik je na početku `shared/uml.js`)
+
+- `uml` na vrhu je osnovni primer sa stranice, iz jednog fajla u `src/` (onog sa ulogama iz knjige), sa ulogama u `role` i dijagramom sekvence. Svaki primer ima svoj `uml` sa klasama iz svog programa.
+- `note` kaže po čemu se obrazac na dijagramu prepoznaje ili šta je u Rustu drugačije nego u knjizi. Ne prepričava strelice.
+- Vrste veza biraj tačno: `owns` je polje, `Box` ili `Vec`; `holds` je `&`, `Rc`, `Arc`; `knows` je ključ, indeks ili kanal; `uses` je parametar ili poziv; `creates` pravi i vraća.
+- Generator proverava da klase, polja i metode postoje u kodu, da svaka veza „implements“ ima svoj `impl`, i da linije ne idu kroz kutije i natpise. Kad ne prolazi, promeni red klasa ili ih prebaci u drugi red. Redova je najviše tri.
+- Natpis `«create»` se dodaje sam uz `creates`. Kad ne staje ili se preklapa, ukloni ga praznim četvrtim članom: `["Live", "creates", "Bank", ""]`. Izostavljena veza se navodi u `note`.
+
 ## Provera
 
 ```
@@ -43,6 +68,7 @@ awk 'length>76' patterns/<ime>/src/*.rs          # lib.rs sme duže; broji bajto
 node scripts/dev/build_algorithms.mjs patterns <ime>   # uvek sa filterom
 node scripts/dev/frames.mjs patterns/<ime> [dark]      # pa POGLEDAJ svaku sliku
 node scripts/dev/figures.mjs patterns/<ime>
+node scripts/dev/check_pages.mjs patterns/<ime>        # otvara stranicu, prolazi kroz sve primere i UML
 ```
 
 Provera ne vidi da je crtež nejasan, pa se svaka zbirna slika pogleda, i ispravi ono što ne bi razumeo neko ko obrazac vidi prvi put. Bar jedna stranica po grupi i u tamnoj temi.

@@ -2,7 +2,7 @@
 title: Monotonic queue
 serbian: Monotoni red
 summary: Red u kom vrednosti stalno opadaju, pa je najveća uvek na čelu. Pre dodavanja novog skinu se sa kraja svi koji nisu veći od njega.
-related: monotoni-stek, klizni-prozor, vecdeque, prefiksni-maksimumi, prefiksni-zbirovi, lenjo-brisanje, push-i-pop, binaryheap
+related: monotoni-stek, klizni-prozor, vecdeque, prefiksni-maksimumi, prefiksni-zbirovi, lenjo-brisanje, push-i-pop, binaryheap, minimaks
 ---
 ## Čemu služi
 
@@ -138,6 +138,8 @@ assert_eq!(shortest_at_least(&[1, 2], 4), None);
 ```
 
 Kad su svi brojevi pozitivni, red nije potreban i dovoljan je prozor iz zadatka [Minimum Size Subarray Sum](problem:0209#prozor).
+
+Prozor ne mora da bude ni deo ulaznog niza. U zadatku [Guess Number Higher or Lower II](problem:0375#monotoni_red) su u redu mogući prvi pokušaji za deo opsega. Kad se deo proširi ulevo, novi pokušaj stiže sleva, a oni preko granice ispadaju zdesna.
 
 ## Red ili stek
 

@@ -2,7 +2,7 @@
 title: Bitmask
 serbian: Bitmaska
 summary: Mali skup zapisan kao jedan broj: element je bit, a unija, presek i komplement su po jedna naredba.
-related: operacije-nad-bitovima, pomeranje-bitova, trailing-zeros-i-count-ones, direktno-adresiranje, hashset, vracanje-unazad, shift-and, n-dama, majersov-postupak, podskupovi, gosperov-postupak, dp-po-intervalima
+related: operacije-nad-bitovima, pomeranje-bitova, trailing-zeros-i-count-ones, direktno-adresiranje, hashset, vracanje-unazad, shift-and, n-dama, majersov-postupak, podskupovi, gosperov-postupak, dp-po-intervalima, dp-nad-podskupovima
 ---
 ## Čemu služi
 
@@ -107,6 +107,8 @@ assert_eq!(subsets_with_sum(&[1, 2, 3, 4], 5), 2);
 
 Ovo je upotrebljivo do dvadesetak elemenata, jer se broj podskupova sa svakim novim udvostruči.
 
+Maska može da bude i indeks tabele, pa se za svaki skup pamti jedan odgovor. To je [Bitmask DP](pojam:dp-nad-podskupovima).
+
 ## Kada ne pomaže
 
 - **Elemenata ima mnogo ili nisu mali brojevi.** Za tekstove i velike brojeve služi [HashSet](pojam:hashset). Za hiljade malih brojeva može niz `bool`, kao kod [direktnog adresiranja](pojam:direktno-adresiranje).
@@ -139,5 +141,7 @@ U zadatku [Valid Sudoku](problem:0036#bitmaske) maske redova, kolona i kvadrata 
 U zadatku [N-Queens](problem:0051#bitmaske) tri maske opisuju zauzeta polja jednog reda, a dijagonale se za sledeći red samo pomere za jedan bit.
 
 U zadatku [Maximum Product of Word Lengths](problem:0318#svi_parovi) svaka reč postaje skup od 26 bitova, pa je pitanje „imaju li dve reči zajedničko slovo“ jedan presek.
+
+Maska može da bude i skup zabranjenih mesta. U zadatku [Power of Four](problem:0342#parno_mesto) se dve zabrane spoje unijom, pa se obe proveravaju jednim presekom.
 
 Skup može da bude i veći od jednog broja. U zadatku [Design Add and Search Words](problem:0211#skupovi) reči su podeljene u blokove od po 128, a za svako mesto i slovo maska kaže koje ga reči imaju. Presek nekoliko maski odjednom odbaci ceo blok.

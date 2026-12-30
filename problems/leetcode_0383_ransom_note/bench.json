@@ -1,0 +1,30 @@
+{
+  "same": [
+    {"n": 10, "cross_out": 90.0, "sorting": 172.6, "source_counts": 30.1, "note_counts": 31.0, "two_tables": 48.1},
+    {"n": 100, "cross_out": 1387.0, "sorting": 2017.3, "source_counts": 192.9, "note_counts": 216.4, "two_tables": 182.7},
+    {"n": 1000, "cross_out": 24557.8, "sorting": 19489.7, "source_counts": 1757.3, "note_counts": 1978.1, "two_tables": 1501.4},
+    {"n": 10000, "cross_out": 387160.0, "sorting": 164216.8, "source_counts": 17388.5, "note_counts": 19553.3, "two_tables": 14648.0},
+    {"n": 100000, "cross_out": 5506365.0, "sorting": 1587449.0, "source_counts": 173488.9, "note_counts": 195146.0, "two_tables": 145811.4}
+  ],
+  "short": [
+    {"n": 10, "cross_out": 21.3, "sorting": 96.3, "source_counts": 21.8, "note_counts": 24.2, "two_tables": 42.2},
+    {"n": 100, "cross_out": 185.4, "sorting": 1159.2, "source_counts": 108.8, "note_counts": 155.1, "two_tables": 128.8},
+    {"n": 1000, "cross_out": 2502.9, "sorting": 11111.5, "source_counts": 978.2, "note_counts": 775.0, "two_tables": 971.1},
+    {"n": 10000, "cross_out": 35211.1, "sorting": 92209.2, "source_counts": 9524.9, "note_counts": 3989.1, "two_tables": 9275.4},
+    {"n": 100000, "cross_out": 479576.4, "sorting": 873088.7, "source_counts": 94893.9, "note_counts": 27161.2, "two_tables": 92103.6}
+  ],
+  "missing": [
+    {"n": 10, "cross_out": 15.2, "sorting": 165.6, "source_counts": 21.8, "note_counts": 49.2, "two_tables": 36.9},
+    {"n": 100, "cross_out": 71.0, "sorting": 1928.2, "source_counts": 101.8, "note_counts": 450.4, "two_tables": 170.1},
+    {"n": 1000, "cross_out": 560.7, "sorting": 18182.3, "source_counts": 890.6, "note_counts": 2871.8, "two_tables": 1483.1},
+    {"n": 10000, "cross_out": 5414.9, "sorting": 153175.4, "source_counts": 8606.1, "note_counts": 24405.2, "two_tables": 14561.2},
+    {"n": 100000, "cross_out": 53874.4, "sorting": 1466804.0, "source_counts": 86162.3, "note_counts": 210344.8, "two_tables": 145337.5}
+  ],
+  "far": [
+    {"n": 10, "cross_out": 29.0, "sorting": 32.9, "source_counts": 27.7, "note_counts": 25.6, "two_tables": 44.4},
+    {"n": 100, "cross_out": 1744.1, "sorting": 203.6, "source_counts": 251.7, "note_counts": 223.4, "two_tables": 199.3},
+    {"n": 1000, "cross_out": 135748.0, "sorting": 1639.6, "source_counts": 2492.0, "note_counts": 2108.8, "two_tables": 1735.3},
+    {"n": 10000, "cross_out": 13226330.1, "sorting": 16023.0, "source_counts": 25443.7, "note_counts": 21320.1, "two_tables": 17089.3},
+    {"n": 100000, "cross_out": null, "sorting": 159402.1, "source_counts": 249592.8, "note_counts": 209241.2, "two_tables": 170369.4}
+  ]
+}

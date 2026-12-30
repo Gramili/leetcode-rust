@@ -2,7 +2,7 @@
 title: Binary search
 serbian: Binarna pretraga
 summary: Svako poređenje odbaci polovinu preostalih mogućnosti, pa je koraka samo log n.
-related: sortiranje, dva-pokazivaca, ordering, niz, izbor-k-tog-elementa, partition-point, podeli-pa-vladaj, udvostrucavanje, binary-search, rotiran-niz, pretraga-bez-grananja, interpolaciona-pretraga, njutnova-metoda, stepenicasta-pretraga, eksponencijalna-pretraga
+related: sortiranje, dva-pokazivaca, ordering, niz, izbor-k-tog-elementa, partition-point, podeli-pa-vladaj, udvostrucavanje, binary-search, rotiran-niz, pretraga-bez-grananja, interpolaciona-pretraga, njutnova-metoda, stepenicasta-pretraga, eksponencijalna-pretraga, pretraga-po-odgovoru
 ---
 ## Ideja
 
@@ -87,6 +87,8 @@ assert_eq!(integer_sqrt(25), 5);
 
 Najčistiji primer je [First Bad Version](problem:0278#polovljenje): verzije su samo brojevi, a pitanje je „da li je ova neispravna“. Tu je važno i koliko je puta pitano, jer svaka provera može da traje minutima. Isto radi `git bisect`.
 
+Kad pitanje ima tri odgovora („manji“, „veći“, „tačno“), sredina koja nije pogodak ispada iz opsega. Tako je u zadatku [Guess Number Higher or Lower](problem:0374#polovljenje). Tamo je izbrojano i zašto [deljenje na tri dela](problem:0374#tri_dela) nije bolje: krugova je manje, ali pitanja je više. Čim pitanja ne koštaju isto, ni sredina nije najbolja, i to je zadatak za [minimaks](pojam:minimaks).
+
 Tako radi i [Median of Two Sorted Arrays](problem:0004#podela). Tamo se ne traži broj u nizu, nego koliko elemenata kraćeg niza pripada levoj polovini.
 
 Neuređen niz tu nije prepreka. U zadatku [Find the Duplicate Number](problem:0287#polovljenje) se polovi opseg vrednosti, a za svaku sredinu se prebroji koliko brojeva nije veće od nje.
@@ -96,6 +98,8 @@ Traženi broj ne mora da bude ni sam odgovor. Kod [kazne umesto ograničenja](po
 Uslov ponekad proizlazi iz oblika podataka. U zadatku [Smallest Rectangle Enclosing Black Pixels](problem:0302#polovljenje) su crna polja povezana, pa redovi u kojima ih ima idu jedan za drugim, bez rupe. Od poznatog crnog polja na svaku stranu zato postoji samo jedna promena, iz „ima“ u „nema“.
 
 Ni uslov ne mora da se menja samo jednom. U [Find Peak Element](problem:0162#polovljenje) niz nije uređen i ima više vrhova, a polovljenje ipak radi: pravilo „u delu `[lo, hi]` sigurno postoji vrh“ ostaje tačno kad se zadrži polovina u koju vodi uzbrdo. Odbacuje se ono za šta se zna da nije potrebno, a ne ono što je „pogrešne strane“ uređenog niza.
+
+Ceo postupak, sa pravilima za granice i dokazom da se kod prebrojavanja uvek stane na postojećem broju, ima svoju stranicu: [Binary search on the answer](pojam:pretraga-po-odgovoru).
 
 ## U standardnoj biblioteci
 

@@ -1,0 +1,143 @@
+// Observer: UML osnovnog primera i tri cela programa. Oblik je opisan u scripts/dev/OBRASCI.md („Primeri i UML“).
+LC.examples({
+  uml: {
+    file: "observer",
+    rows: [["run", "Sensor", "Observer"], ["Display", "Alarm", "Peak"]],
+    classes: {
+      run: { kind: "fn", role: "Client" },
+      Sensor: { kind: "struct", role: "Subject", fields: ["count: usize", "observers: Vec<Weak<..>>"], methods: ["subscribe(observer)", "notify(value: i32)", "measure(value: i32)", "correct(fixed: i32)"] },
+      Observer: { kind: "trait", role: "Observer", methods: ["update(value: i32)"] },
+      Display: { kind: "struct", role: "ConcreteObserver", fields: ["shown: Cell<i32>"], methods: ["update(value: i32)"] },
+      Alarm: { kind: "struct", role: "ConcreteObserver", fields: ["limit: i32", "rung: Cell<usize>"], methods: ["update(value: i32)"] },
+      Peak: { kind: "struct", role: "ConcreteObserver", fields: ["max: Cell<i32>"], methods: ["update(value: i32)"] },
+    },
+    relations: [
+      ["run", "owns", "Sensor"], ["Sensor", "holds", "Observer", "0..*"],
+      ["Display", "implements", "Observer"], ["Alarm", "implements", "Observer"], ["Peak", "implements", "Observer"],
+    ],
+    note: "Obrazac se prepoznaje po onome čega nema: od <code>Sensor</code> ne ide nijedna linija ka <code>Display</code>, <code>Alarm</code> ili <code>Peak</code>. Jedina veza je ka interfejsu, sa brojem <code>0..*</code>. Romb je prazan jer je veza <code>Weak</code>: slušaoce poseduje <code>run</code>, a termometar ih ne održava u životu.",
+    sequence: {
+      actors: ["run", "Sensor", "Display", "Alarm", "Peak"],
+      messages: [
+        ["run", "Sensor", "measure(9)"], ["Sensor", "Sensor", "notify(9)"],
+        ["Sensor", "Display", "update(9)"], ["Sensor", "Alarm", "update(9)"], ["Sensor", "Peak", "update(9)"], ["Sensor", "run", "svi obavešteni", "back"],
+      ],
+    },
+    sequenceNote: "Obaveštavanje je niz običnih poziva, jedan za drugim: <code>measure</code> se vraća tek kad i poslednji slušalac završi. Spor slušalac zato usporava i termometar i sve iza sebe.",
+  },
+  list: [
+    {
+      file: "live_settings", title: "Podešavanja uživo", height: 300,
+      lead: "Jačina zvuka se menja dok program radi. Klizač treba da se pomeri, a izmena da se upiše u fajl. Kad se prozor zatvori, klizač više ne sme da dobija obaveštenja.",
+      nodes: {
+        set: { at: [40, 110, 190, 84], title: "Settings", lines: ["volume: 50", "prijava: 0"] },
+        save: { at: [500, 40, 220, 66], title: "prijava 1", lines: ["upisa: 0"], hidden: true },
+        slide: { at: [500, 190, 220, 66], title: "prijava 2", lines: ["klizač na 50"], hidden: true },
+        note: { at: [250, 284], text: "spisak prijava je prazan" },
+      },
+      wires: { w1: { from: "set", to: "save" }, w2: { from: "set", to: "slide" } },
+      steps: [
+        { say: "Slušalac je ovde zatvorenje, a ne tip sa <code>impl</code>. Podešavanja čuvaju spisak takvih funkcija, i uz svaku njen broj.", hl: ["type Listener", "listeners: Vec<(u32, Listener)>"], on: ["set"] },
+        { say: "Prijavljuju se dva slušaoca. Dva zatvorenja ne mogu da se uporede, pa <code>subscribe</code> vraća <b>broj</b>: on je jedini način da se kasnije kaže koja prijava se gasi.", hl: ["self.next_id += 1", "let slider"], on: ["save", "slide", "w1", "w2"], show: ["save", "slide"], set: { set: { lines: ["volume: 50", "prijava: 2"] }, note: { text: "broj klizača je sačuvan u slider" } } },
+        { say: "Nova vrednost je drugačija od stare, pa idu oba poziva. Podešavanja ne znaju ni šta je klizač ni šta je upis.", hl: ["settings.set_volume(70); // prava", "listener(\"volume\", value)"], out: ["klizač: volume = 70"], on: ["set", "w1", "w2"], ok: ["save", "slide"], set: { set: { lines: ["volume: 70", "prijava: 2"] }, save: { lines: ["upisa: 1"] }, slide: { lines: ["klizač na 70"] }, note: { text: "70 je nova vrednost: svi se zovu" } } },
+        { say: "Ista vrednost još jednom. Provera na početku prekida posao, pa nema ni nepotrebnog upisa. Ona usput prekida i krug u kome klizač, obavešten o promeni, sam ponovo postavi istu vrednost.", hl: ["settings.set_volume(70); // ista", "if self.volume == value"], old: ["set"], dim: ["save", "slide", "w1", "w2"], set: { note: { text: "70 je već upisano: niko se ne zove" } } },
+        { say: "Prozor se zatvara i klizač se odjavljuje svojim brojem. Odgovor <code>true</code> kaže da je prijava stvarno postojala.", hl: [".retain(|(other, _)|", "println!(\"odjavljen"], out: ["odjavljen: true"], on: ["set"], hide: ["slide"], set: { set: { lines: ["volume: 70", "prijava: 1"] }, note: { text: "prijava 2 je obrisana" } } },
+        { say: "Sledeća promena stiže samo do upisa. Broj 1 i dalje važi: brisanje susedne prijave ga nije pomerilo, što bi se desilo da je broj mesto u nizu.", hl: ["settings.set_volume(30);", "println!(\"upisa"], out: ["upisa: 2, zvuk: 30"], ok: ["save", "w1"], on: ["set"], set: { set: { lines: ["volume: 30", "prijava: 1"] }, save: { lines: ["upisa: 2"] }, note: { text: "klizač više ne postoji za podešavanja" } } },
+        { say: "Druga odjava istim brojem vraća <code>false</code> i ne dira ništa tuđe, jer se brojevi nikad ne dodeljuju ponovo.", hl: ["println!(\"ponovo"], out: ["ponovo: false"], old: ["set", "save"], set: { note: { text: "broj 2 se više nikad ne izdaje" } } },
+      ],
+      uml: {
+        rows: [["main", "Settings", "Listener"]],
+        classes: {
+          main: { kind: "fn", role: "Client" },
+          Settings: { kind: "struct", role: "Subject", fields: ["volume: u32", "next_id: u32", "listeners: Vec<..>"], methods: ["subscribe(listener): u32", "unsubscribe(id): bool", "set_volume(value)"] },
+          Listener: { kind: "type", role: "Observer", fields: ["Box<dyn Fn(&str, u32)>"] },
+        },
+        relations: [["main", "owns", "Settings"], ["Settings", "owns", "Listener", "0..*"]],
+        note: "Nema nijedne klase <b>ConcreteObserver</b>: svaki slušalac je zatvorenje napisano na mestu prijave. Romb je pun, jer podešavanja <b>poseduju</b> zatvorenja. Zato ona žive do odjave, i bez nje se nikad ne oslobode.",
+      },
+      article: [
+        ["Problem", "<p>Bez spiska bi <code>set_volume</code> morao redom da pozove klizač, upis i sve što se kasnije doda. Podešavanja bi tada zavisila od prozora, iako prozor postoji samo dok je otvoren.</p>"],
+        ["Zatvorenje ili trait", "<p>Kad slušalac ima jednu metodu i malo stanja, zatvorenje je kraće. Mana je što spolja ne može da mu se priđe: brojač upisa zato stoji u <code>Rc&lt;Cell&gt;</code>, pa ga dele zatvorenje i <code>main</code>. Kad slušalac ima svoj život i više metoda, bolji je trait, kao u osnovnom primeru.</p>"],
+        ["Zamka: zaboravljena odjava", "<p>Prijava bez odjave je curenje memorije: zatvorenje i sve što je zarobilo ostaju u spisku. Često rešenje je da <code>subscribe</code> umesto broja vrati čuvara koji se odjavi u <code>Drop</code>, vidi <a href=\"../../rust_patterns/raii_guard/index.html\">RAII guard</a>.</p>"],
+        ["U stvarnom kodu", "<p>Isti postupak je u pregledaču: <code>addEventListener</code> prijavljuje funkciju, a <code>removeEventListener</code> traži baš tu istu funkciju. Rust ne može da poredi zatvorenja, pa njenu ulogu preuzima broj.</p>"],
+      ],
+    },
+    {
+      file: "back_in_stock", title: "Javi kad stigne roba", height: 380,
+      lead: "Kupci čekaju proizvod koga nema na stanju. Obaveštenje treba da stigne samo onima koji čekaju baš taj proizvod, i samo jednom, dok izveštaj hoće svaku isporuku.",
+      nodes: {
+        store: { at: [30, 150, 170, 74], title: "Warehouse", lines: ["prijava: 0"] },
+        ana: { at: [440, 20, 290, 60], title: "Ana, lampa", lines: ["treba joj 1"] },
+        marko: { at: [440, 106, 290, 60], title: "Marko, lampa", lines: ["treba mu 5"] },
+        iva: { at: [440, 192, 290, 60], title: "Iva, sto", lines: ["treba joj 1"] },
+        rep: { at: [440, 278, 290, 60], title: "Report, lampa", lines: ["ukupno: 0"] },
+        note: { at: [180, 362], text: "uz prijavu stoji proizvod" },
+      },
+      wires: { a: { from: "store", to: "ana" }, m: { from: "store", to: "marko" }, i: { from: "store", to: "iva" }, r: { from: "store", to: "rep" } },
+      steps: [
+        { say: "Četiri prijave, svaka sa nazivom proizvoda. Skladište zna samo za <code>dyn Watcher</code>, a filter po proizvodu drži samo.", hl: ["watchers: Vec<(String, Box<dyn Watcher>)>", "warehouse.watch(\"sto\""], on: ["store", "ana", "marko", "iva", "rep"], set: { store: { lines: ["prijava: 4"] } } },
+        { say: "Stižu 3 lampe. Ani treba jedna: dobija poruku i odgovara <code>Done</code>, dakle „hvala, dosta“.", hl: ["warehouse.deliver(\"lampa\", 3)", "{product}, stiglo {count}", "        Reply::Done"], out: ["Ana: lampa, stiglo 3"], ok: ["ana", "a"], on: ["store"], set: { note: { text: "Ana odgovara: Done" } } },
+        { say: "Marku treba pet, pa tri nisu dovoljne. Odgovara <code>Keep</code> i ostaje na spisku. Tu odluku donosi on, a skladište ne zna zašto.", hl: ["return Reply::Keep"], on: ["marko", "m"], old: ["ana"], set: { note: { text: "Marko odgovara: Keep" } } },
+        { say: "Iva čeka sto. Njena prijava ostaje, a <code>arrived</code> se za nju i ne zove, jer <code>||</code> ne računa desnu stranu.", hl: ["let foreign", "foreign ||"], dim: ["iva", "i"], on: ["store"], old: ["ana", "marko"], set: { note: { text: "drugi proizvod: Iva se ne budi" } } },
+        { say: "Izveštaj uvek odgovara <code>Keep</code>. Kad je prolaz gotov, Anina prijava je uklonjena u istom prolazu u kom je i obaveštena.", hl: ["Reply::Keep // ostaje", "println!(\"prijava"], out: ["izveštaj: ukupno 3", "prijava: 3"], ok: ["rep", "r"], hide: ["ana"], set: { store: { lines: ["prijava: 3"] }, rep: { lines: ["ukupno: 3"] }, note: { text: "Ane više nema na spisku" } } },
+        { say: "Stiže još 8 lampi. Marko je zadovoljen i odlazi, a Ana ne dobija drugu poruku. Ostaju Iva i izveštaj.", hl: ["warehouse.deliver(\"lampa\", 8)", "println!(\"ostalo"], out: ["Marko: lampa, stiglo 8", "izveštaj: ukupno 11", "ostalo: 2"], ok: ["rep", "r"], old: ["iva"], hide: ["marko"], set: { store: { lines: ["prijava: 2"] }, rep: { lines: ["ukupno: 11"] }, note: { text: "svaki kupac je obavešten jednom" } } },
+      ],
+      uml: {
+        rows: [["Reply", "Watcher", "Warehouse"], ["Buyer", "Report"]],
+        classes: {
+          Reply: { kind: "enum", fields: ["Keep", "Done"] },
+          Watcher: { kind: "trait", role: "Observer", methods: ["arrived(product, count): Reply"] },
+          Warehouse: { kind: "struct", role: "Subject", fields: ["watchers: Vec<(String, ..)>"], methods: ["watch(product, watcher)", "deliver(product, count)"] },
+          Buyer: { kind: "struct", role: "ConcreteObserver", fields: ["name: String", "wants: u32"], methods: ["arrived(product, count): Reply"] },
+          Report: { kind: "struct", role: "ConcreteObserver", fields: ["total: u32"], methods: ["arrived(product, count): Reply"] },
+        },
+        relations: [["Warehouse", "owns", "Watcher", "0..*"], ["Watcher", "uses", "Reply"], ["Buyer", "implements", "Watcher"], ["Report", "implements", "Watcher"]],
+        note: "Metoda slušaoca u knjizi ne vraća ništa. Ovde vraća <code>Reply</code>, pa između izvora i slušaoca postoji i put nazad: jedini podatak koji njime ide je „ostajem“ ili „odlazim“.",
+      },
+      article: [
+        ["Problem", "<p>Odjava preko broja bi ovde bila nezgodna: kupac bi u toku obaveštenja morao da pozove skladište, koje upravo prolazi kroz spisak. U Rustu to ne prolazi ni prevodioca, jer je spisak u tom trenutku pozajmljen za izmenu.</p>"],
+        ["Odgovor umesto poziva nazad", "<p>Slušalac ne menja spisak, nego kaže šta želi, a izvor to uradi kad mu odgovara. <code>retain_mut</code> je tačno taj oblik: prolazi jednom, i posle svake prijave odlučuje da li ostaje.</p>"],
+        ["Zamka: redosled u uslovu", "<p><code>foreign || watcher.arrived(..)</code> radi zato što <code>||</code> staje čim je levo tačno. Obrnut redosled bi budio sve, i Iva bi dobila poruku o lampi.</p>"],
+        ["U stvarnom kodu", "<p>Prijava mora da preživi gašenje programa, pa je spisak u tabeli baze, a slanje pošte ide posle upisa isporuke. Kako da se poruka pri tom ne izgubi: <a href=\"../../architecture/outbox/index.html\">Transactional outbox</a>.</p>"],
+      ],
+    },
+    {
+      file: "cart_events", title: "Korpa i pokloni", height: 320,
+      lead: "Kad korpa pređe 3000 dinara, dodaje se poklon. To pravilo je slušalac korpe, a njegova posledica je nova promena korpe, usred obaveštavanja o prethodnoj.",
+      nodes: {
+        cart: { at: [30, 110, 160, 70], title: "Cart", lines: ["items: 0"] },
+        rule: { at: [530, 40, 200, 70], title: "GiftRule", lines: ["sum: 0"] },
+        screen: { at: [530, 190, 200, 70], title: "Screen", lines: ["ništa"] },
+        queue: { at: [270, 110, 180, 70], title: "queue", lines: ["prazan"] },
+        note: { at: [380, 302], text: "događaj ide iz reda ka svima" },
+      },
+      wires: { c: { from: "cart", to: "queue" }, r: { from: "queue", to: "rule" }, s: { from: "queue", to: "screen" } },
+      steps: [
+        { say: "Korpa ima dva slušaoca: pravilo za poklon i ekran. Između korpe i njih stoji red događaja.", hl: ["listeners: vec!", "let mut queue"], on: ["cart", "queue"] },
+        { say: "Prva stavka, 1800 dinara. Događaj prolazi kroz red do oba slušaoca. Prag nije pređen.", hl: ["cart.add(1800)", "self.sum += price"], out: ["ekran: Added(1800)"], on: ["cart", "c", "r", "s"], old: ["rule", "screen"], set: { cart: { lines: ["items: 1"] }, rule: { lines: ["sum: 1800"] }, screen: { lines: ["Added(1800)"] }, note: { text: "1800 nije preko 3000" } } },
+        { say: "Druga stavka prelazi prag. Pravilo <b>ne zove</b> korpu, nego u red stavi <code>GiftAdded</code>. Ekran još nije ni čuo za stavku koja je poklon izazvala.", hl: ["cart.add(1500)", "self.given = true", "more.push_back(Event::GiftAdded)"], on: ["rule", "r", "queue"], set: { cart: { lines: ["items: 2"] }, rule: { lines: ["sum: 3300"] }, queue: { lines: ["čeka: GiftAdded"] }, note: { text: "poklon čeka, nije još obrađen" } } },
+        { say: "Obaveštavanje o stavci ide do kraja: ekran je vidi. Tek onda petlja uzima sledeći događaj.", hl: ["println!(\"ekran", "for listener in &mut self.listeners"], out: ["ekran: Added(1500)"], on: ["screen", "s"], old: ["rule"], set: { screen: { lines: ["Added(1500)"] }, note: { text: "prvo uzrok" } } },
+        { say: "Sada je red na poklonu. Ekran vidi posledicu <b>posle</b> uzroka. Da je pravilo odmah pozvalo korpu, ekran bi prvo ispisao poklon, pa tek onda stavku zbog koje je dat.", hl: ["while let Some(event) = queue.pop_front()"], out: ["ekran: GiftAdded"], ok: ["queue", "screen", "s"], set: { cart: { lines: ["items: 3"] }, queue: { lines: ["prazan"] }, screen: { lines: ["GiftAdded"] }, note: { text: "pa posledica" } } },
+        { say: "Treća stavka ne donosi još jedan poklon. Bez zastavice <code>given</code> bi ga donela, a pošto se pravilo javlja i na sam <code>GiftAdded</code>, petlja se ne bi nikad završila.", hl: ["cart.add(900)", "!self.given", "println!(\"stavki"], out: ["ekran: Added(900)", "stavki: 4"], ok: ["cart"], old: ["rule", "screen"], set: { cart: { lines: ["items: 4"] }, rule: { lines: ["sum: 4200"] }, screen: { lines: ["Added(900)"] }, note: { text: "tri kupljene stavke i jedan poklon" } } },
+      ],
+      uml: {
+        rows: [["Cart", "Listener", "Event"], ["GiftRule", "Screen"]],
+        classes: {
+          Cart: { kind: "struct", role: "Subject", fields: ["items: usize", "listeners: Vec<..>"], methods: ["add(price: u32)"] },
+          Listener: { kind: "trait", role: "Observer", methods: ["on(event, more: &mut VecDeque)"] },
+          Event: { kind: "enum", fields: ["Added(u32)", "GiftAdded"] },
+          GiftRule: { kind: "struct", role: "ConcreteObserver", fields: ["sum: u32", "given: bool"], methods: ["on(event, more)"] },
+          Screen: { kind: "struct", role: "ConcreteObserver", methods: ["on(event, _more)"] },
+        },
+        relations: [["Cart", "owns", "Listener", "0..*"], ["Listener", "uses", "Event"], ["GiftRule", "implements", "Listener"], ["Screen", "implements", "Listener"]],
+        note: "Nema linije od <code>GiftRule</code> nazad ka <code>Cart</code>, iako pravilo menja korpu. Uticaj ide kroz parametar <code>more</code>, pa je krug iz ponašanja nestao iz strukture.",
+      },
+      article: [
+        ["Problem", "<p>Slušalac koji menja izvor je čest: pravilo o popustu, ispravka unosa, preračun ćelije u tabeli. U jezicima sa slobodnim referencama to prođe kao ugnežđeno obaveštavanje, i slušaoci dobiju događaje u različitom redosledu.</p>"],
+        ["Šta Rust ovde sprečava", "<p>Slušalac ne može da dobije <code>&amp;mut Cart</code> dok korpa prolazi kroz svoje slušaoce. Sa <code>Rc&lt;RefCell&lt;Cart&gt;&gt;</code> program se prevede, a onda padne pri drugom <code>borrow_mut</code>. Ta greška je znak da redosled događaja nije određen, i red je rešenje za uzrok, a ne samo za poruku.</p>"],
+        ["Zamka: beskonačan krug", "<p>Red ne sprečava da se dva pravila bude naizmenično bez kraja. Svako pravilo mora da ima uslov posle kog više ne reaguje, ili petlja mora da ima najveći dozvoljen broj događaja.</p>"],
+        ["U stvarnom kodu", "<p>Tako rade petlje događaja u grafičkim programima: obrada klika može da napravi nove događaje, ali oni čekaju svoj red. Kad slušaoci pripadaju različitim modulima, isto se zove <a href=\"../../architecture/events/index.html\">Events between modules</a>.</p>"],
+      ],
+    },
+  ],
+});

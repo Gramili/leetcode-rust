@@ -1,0 +1,13 @@
+{
+  "numbers": [
+    {"n": 10, "write_digits": 29.3, "digit_groups": 14.6, "binary_search": 22.7, "narrow": 11.8, "table": 17.0},
+    {"n": 100, "write_digits": 128.7, "digit_groups": 17.3, "binary_search": 41.5, "narrow": 14.8, "table": 17.4},
+    {"n": 1000, "write_digits": 786.6, "digit_groups": 20.3, "binary_search": 61.6, "narrow": 18.0, "table": 19.9},
+    {"n": 10000, "write_digits": 5786.0, "digit_groups": 22.4, "binary_search": 86.4, "narrow": 19.4, "table": 21.3},
+    {"n": 100000, "write_digits": 46112.6, "digit_groups": 24.7, "binary_search": 113.9, "narrow": 22.4, "table": 22.9},
+    {"n": 1000000, "write_digits": 383335.6, "digit_groups": 26.0, "binary_search": 150.5, "narrow": 23.9, "table": 23.6},
+    {"n": 10000000, "write_digits": 3276687.0, "digit_groups": 28.0, "binary_search": 188.0, "narrow": 26.5, "table": 24.9},
+    {"n": 1000000000, "write_digits": null, "digit_groups": 31.4, "binary_search": 280.1, "narrow": 29.5, "table": 26.4},
+    {"n": 2147483647, "write_digits": 540101554.0, "digit_groups": 31.8, "binary_search": 346.9, "narrow": 35.2, "table": 31.4}
+  ]
+}

@@ -34,7 +34,7 @@ assert_eq!(set.range(6..=8).next(), Some(&7));
 assert_eq!(set.range(10..=12).next(), None);
 ```
 
-Upit `range(x − t..=x + t).next().is_some()` je tačno ono što treba za „da li postoji broj blizu x“, kao u zadatku [Contains Duplicate III](problem:0220#uredjen_skup).
+Upit `range(x − t..=x + t).next().is_some()` je tačno ono što treba za „da li postoji broj blizu x“, kao u zadatku [Contains Duplicate III](problem:0220#uredjen_skup). Isto traženje bez gornje granice, `range(s − k..).next()`, daje najmanji raniji zbir koji je dovoljno velik, u zadatku [Max Sum of Rectangle No Larger Than K](problem:0363#uredjen_skup).
 
 ## Kad je prozor u pitanju
 

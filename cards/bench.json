@@ -406,5 +406,59 @@
       [1000, [396127, 12288], [83725, 57204], [103706, 111368]],
       [100000, null, [14562518, 4801188], [25206365, 10449736]]
     ]
+  },
+  "razmak-istih-poslova": {
+    "n": "poslova; ključeva oko √n, razmak 8 koraka",
+    "ways": ["pregled svih ključeva u svakom koraku", "spaced_order, gomila i red", "CooldownQueue, dodaj pa uzmi sve"],
+    "rows": [
+      [100, [9981, 6592], [9967, 6768], [14480, 1992]],
+      [10000, [2626462, 359024], [1043516, 359760], [1070405, 125272]],
+      [100000, [69904893, 2737520], [11643855, 2738624], [10349411, 1191792]]
+    ]
+  },
+  "slobodan-broj": {
+    "n": "brojeva; svi se izdaju, pa n puta vraćanje i nova dodela",
+    "ways": ["niz oznaka, prolaz od početka", "BTreeSet slobodnih", "LowestFree, uvek najmanji", "NumberPool, bilo koji"],
+    "rows": [
+      [100, [4431, 100], [5142, 1936], [3072, 120], [916, 400]],
+      [10000, [33578451, 10000], [557184, 182136], [380281, 1384], [89861, 40000]],
+      [1000000, null, [64644557, 18182536], [46805528, 127096], [10415685, 4000000]]
+    ]
+  },
+  "slucajan-clan": {
+    "n": "članova; n puta izbaci, dodaj i izvuci slučajnog",
+    "ways": ["HashSet, prolaz do k-tog", "samo Vec", "RandomSet, niz i mapa mesta"],
+    "rows": [
+      [10, [977, 160], [125, 80], [1608, 504]],
+      [1000, [791845, 18448], [684917, 8000], [165978, 60448]],
+      [100000, null, null, [26227740, 7733280]]
+    ]
+  },
+  "stablo-iz-uvlacenja": {
+    "n": "redova u tri nivoa; roditelj svakog reda iz dubine",
+    "ways": ["unazad do prvog plićeg", "parents", "parents_by_width"],
+    "rows": [
+      [100, [1643, 1600], [788, 3104], [766, 3136]],
+      [10000, [8902928, 160000], [84058, 393248], [89448, 393280]],
+      [1000000, null, [3896462, 25165856], [4340701, 25165888]]
+    ]
+  },
+  "tacno-pokrivanje": {
+    "n": "delova u dve ose; sve je u redu",
+    "ways": ["svaki par (zadatak 391)", "površina i temena (zadatak 391)", "check_area, i mesto greške"],
+    "rows": [
+      [20, [715, 0], [1068, 640], [1891, 968]],
+      [1000, [1004338, 0], [76584, 32000], [234126, 34464]],
+      [20000, null, [1928921, 640000], [6194337, 650880]]
+    ]
+  },
+  "preracunavanje-jedinica": {
+    "n": "jedinica; upis svih odnosa i isto toliko pitanja",
+    "ways": ["obilazak za svako pitanje (zadatak 399)", "jedinica grupe, odnosi miruju (zadatak 399)", "Ratios"],
+    "rows": [
+      [10, [4737, 1538], [3500, 1752], [2952, 864]],
+      [1000, [4910369, 162720], [425173, 168216], [329926, 101408]],
+      [100000, null, [105004755, 15675480], [68769391, 6946832]]
+    ]
   }
 }

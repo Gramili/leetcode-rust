@@ -1,0 +1,142 @@
+// Proxy: UML osnovnog primera i tri cela programa. Oblik je opisan u scripts/dev/OBRASCI.md („Primeri i UML“).
+LC.examples({
+  uml: {
+    file: "proxy",
+    rows: [["dashboard", "Reports", "export"], ["Database", "CachedReports"]],
+    classes: {
+      dashboard: { kind: "fn", role: "Client" },
+      export: { kind: "fn", role: "Client" },
+      Reports: { kind: "trait", role: "Subject", methods: ["total(month: u32): u32", "add(month: u32, amount: u32)"] },
+      Database: { kind: "struct", role: "RealSubject", fields: ["sales: Vec<(u32, u32)>", "queries: u32"], methods: ["total(month: u32): u32", "add(month: u32, amount: u32)"] },
+      CachedReports: { kind: "struct", title: "CachedReports<R>", role: "Proxy", fields: ["inner: R", "known: HashMap<u32, u32>"], methods: ["total(month: u32): u32", "add(month: u32, amount: u32)"] },
+    },
+    relations: [
+      ["dashboard", "uses", "Reports"], ["export", "uses", "Reports"],
+      ["Database", "implements", "Reports"], ["CachedReports", "implements", "Reports"], ["CachedReports", "owns", "Reports", "inner"],
+    ],
+    note: "Oblik je isti kao kod obrasca Decorator, i dijagram klasa ih ne razlikuje. Razlika je u nameri: polje <code>known</code> služi tome da se <code>inner</code> <b>ne</b> pozove. U knjizi Proxy pokazuje pravo na RealSubject; ovde je tip <code>R</code> slobodan, pa u testu unutra može da stoji i lažna baza.",
+    sequence: {
+      actors: ["dashboard", "CachedReports", "Database"],
+      messages: [
+        ["dashboard", "CachedReports", "total(3)"], ["CachedReports", "Database", "total(3)"], ["Database", "CachedReports", "300", "back"], ["CachedReports", "dashboard", "300", "back"],
+        ["dashboard", "CachedReports", "total(3)"], ["CachedReports", "dashboard", "300, iz keša", "back"],
+        ["dashboard", "CachedReports", "add(3, 50)"], ["CachedReports", "Database", "add(3, 50)"], ["CachedReports", "CachedReports", "known.remove(3)"],
+      ],
+    },
+    sequenceNote: "Drugi <code>total(3)</code> ne stiže do baze. Zato i upis mora da ide kroz zamenika: da je otišao pravo u bazu, <code>known</code> bi i dalje čuvao 300, iako je zbir sada 350.",
+  },
+  list: [
+    {
+      file: "lazy_photos", title: "Slike na zahtev", height: 330,
+      lead: "Strana ima mnogo fotografija, a čitalac otvori jednu ili dve. Za raspored su dovoljne visine, pa se sama slika čita tek kad zatreba.",
+      nodes: {
+        page: { at: [16, 130, 150, 70], title: "page_height", lines: ["zbir: ?"] },
+        sea: { at: [270, 24, 190, 76], title: "LazyPhoto", lines: ["more.jpg, visina 40"] },
+        city: { at: [270, 127, 190, 76], title: "LazyPhoto", lines: ["grad.jpg, visina 60"] },
+        logo: { at: [560, 230, 180, 76], title: "Photo", lines: ["znak.png, visina 10", "1000 bajtova"] },
+        photo: { at: [560, 127, 180, 76], title: "Photo", lines: ["grad.jpg", "6000 bajtova"], hidden: true },
+      },
+      wires: { a: { from: "page", to: "sea" }, b: { from: "page", to: "city" }, c: { from: "page", to: "logo" }, d: { from: "city", to: "photo", label: "photo" } },
+      steps: [
+        { say: "Dva zamenika nastaju sa nazivom i visinom, a polje <code>photo</code> im je prazno. Disk još niko nije dirao.", hl: ["let sea", "let city", "let photo = OnceCell::new()"], on: ["sea", "city"], hide: ["logo", "page"] },
+        { say: "Znak je mali i uvek se vidi, pa se pravi odmah kao obična <code>Photo</code>. Zamenik se ne mora koristiti svuda.", hl: ["let logo", "println!(\"čitam"], out: ["čitam znak.png"], show: ["logo", "page"], on: ["logo"] },
+        { say: "Raspored pita sve tri za visinu. Zamenici odgovaraju <b>sami</b>, iz svog polja, i cela strana je raspoređena bez ijedne učitane fotografije.", hl: ["i.height()", "println!(\"visina strane"], out: ["visina strane: 110"], on: ["page", "a", "b", "c"], ok: ["sea", "city", "logo"], set: { page: { lines: ["zbir: 110"] } } },
+        { say: "Čitalac otvara grad. Na broj bajtova zamenik ne zna odgovor, pa sada pravi original: <code>get_or_init</code> pozove <code>read</code> samo ako je polje prazno.", hl: ["let read =", "self.photo.get_or_init", "// prvi put"], out: ["čitam grad.jpg", "grad: 6000 bajtova"], show: ["photo"], on: ["city", "d"], ok: ["photo"], old: ["page"] },
+        { say: "Drugo otvaranje nema red „čitam“. Original je ostao u polju i samo se prosledi poziv.", hl: ["println!(\"grad opet"], out: ["grad opet: 6000 bajtova"], ok: ["city", "photo", "d"], dim: ["sea", "logo", "page"] },
+        { say: "More niko nije otvorio, i njegova slika nikad nije ni pročitana. Toliko je ušteđeno.", hl: ["println!(\"more učitano"], out: ["more učitano: false"], ok: ["sea"], old: ["city", "photo"], set: { sea: { lines: ["more.jpg, visina 40", "photo: prazno"] } } },
+      ],
+      uml: {
+        rows: [["page_height", "Image"], ["LazyPhoto", "Photo"]],
+        classes: {
+          page_height: { kind: "fn", role: "Client" },
+          Image: { kind: "trait", role: "Subject", methods: ["height(): u32", "bytes(): usize"] },
+          LazyPhoto: { kind: "struct", role: "Proxy", fields: ["name: String", "height: u32", "photo: OnceCell<Photo>"], methods: ["height(): u32", "bytes(): usize"] },
+          Photo: { kind: "struct", role: "RealSubject", fields: ["height: u32", "data: Vec<u8>"], methods: ["height(): u32", "bytes(): usize"] },
+        },
+        relations: [["page_height", "uses", "Image"], ["LazyPhoto", "implements", "Image"], ["Photo", "implements", "Image"], ["LazyPhoto", "owns", "Photo", "0..1"]],
+        note: "Romb ide pravo ka tipu <code>Photo</code>, a ne ka trait-u: ovaj zamenik original <b>sam pravi</b>, pa mora da zna njegov tip. Broj 0..1 kaže da ga u nekom trenutku još nema. Po tome se razlikuje od omotača koji original dobije spolja.",
+      },
+      article: [
+        ["Problem", "<p>Kad se sve slike pročitaju pri otvaranju strane, čekanje i memorija zavise od broja slika na strani, a ne od broja onih koje čitalac pogleda. Ručno odlaganje bi značilo da svako mesto koje koristi sliku mora da pita „da li je već učitana“.</p>"],
+        ["Zašto OnceCell", "<p>Metoda <code>bytes</code> prima <code>&amp;self</code>, jer za klijenta ona ništa ne menja. A ipak treba jednom upisati sliku. <code>OnceCell</code> dozvoljava baš to: jedan upis kroz običnu referencu, posle čega je vrednost samo za čitanje. Kad istu sliku koristi više niti, zamenjuje ga <code>OnceLock</code>.</p>"],
+        ["Zamka: greška stiže kasno", "<p>Sa odloženim čitanjem i greška se odlaže. Ako fajl ne postoji, to se ne sazna pri otvaranju strane nego usred rada, na mestu koje samo pita za veličinu. U stvarnom programu zato <code>bytes</code> vraća <code>Result</code>, ili se bar postojanje fajla proveri unapred.</p>"],
+        ["U stvarnom kodu", "<p>Pregledači veba isto razdvajaju visinu od slike: <code>&lt;img&gt;</code> sa upisanom širinom i visinom zauzme mesto odmah, a <code>loading=\"lazy\"</code> odloži preuzimanje dok se strana ne približi slici.</p>"],
+      ],
+    },
+    {
+      file: "remote_stock", title: "Udaljeni magacin", height: 280,
+      lead: "Prodavnica pita koliko čega ima, a magacin radi na drugom računaru. Zamenik izgleda kao magacin, a unutra šalje tekst i čita odgovor.",
+      nodes: {
+        offer: { at: [16, 60, 110, 70], title: "offer", lines: ["klijent"] },
+        remote: { at: [176, 60, 150, 70], title: "RemoteStock", lines: ["prevodi u tekst"] },
+        server: { at: [420, 60, 140, 70], title: "Server", lines: ["online"] },
+        stock: { at: [610, 60, 134, 70], title: "Warehouse", lines: ["vijak 12"] },
+        line: { at: [373, 182], text: "poruka: još nijedna" },
+        note: { at: [373, 232], text: "levo je prodavnica, desno magacin" },
+      },
+      wires: { a: { from: "offer", to: "remote" }, b: { from: "remote", to: "server" }, c: { from: "server", to: "stock" } },
+      steps: [
+        { say: "Prodavnica dobija <code>RemoteStock</code>. On implementira isti trait kao magacin, ali ne sadrži nijedan artikal, samo vezu.", hl: ["let remote", "server: &'a Server,"], on: ["offer", "remote"] },
+        { say: "Poziv metode postaje red teksta. Argumenti moraju da se zapišu, jer referenca na drugom računaru ne znači ništa.", hl: ["format!(\"count {item}\")", "println!(\"-> {line}\")", "offer(&remote, \"vijak\")"], out: ["-> count vijak"], on: ["a", "remote", "b"], set: { line: { text: "poruka: count vijak" } } },
+        { say: "Na drugoj strani se red ponovo pretvori u poziv, ovog puta pravog magacina, a broj u tekst odgovora.", hl: ["line.strip_prefix(\"count \")", "Ok(n) => format!(\"ok {n}\")"], out: ["<- ok 12"], on: ["server", "c"], ok: ["stock"], set: { line: { text: "odgovor: ok 12" } } },
+        { say: "Zamenik iz teksta vadi broj. Ne veruje mu na reč: <code>parse</code> može da ne uspe, i to mora da bude greška, a ne pad programa.", hl: ["Some((\"ok\", n))", "na stanju"], out: ["vijak: na stanju 12"], ok: ["remote", "offer", "a"], set: { line: { text: "broj 12, kao iz običnog poziva" } } },
+        { say: "Artikla nema. To je greška <b>magacina</b>: putuje kao tekst <code>err</code> i na ovoj strani opet postaje <code>Err</code>, sa istom porukom kao da je magacin tu.", hl: ["Err(e) => format!(\"err {e}\")", "Some((\"err\", text))", "offer(&remote, \"lepak\")"], out: ["-> count lepak", "<- err nema artikla lepak", "lepak: nema artikla lepak"], on: ["remote", "server"], bad: ["stock"], set: { line: { text: "odgovor: err nema artikla lepak" } } },
+        { say: "Veza je pala. Ovakvu grešku pravi magacin ne može da vrati, i tu se vidi granica obrasca: udaljen poziv samo <b>izgleda</b> kao običan. Zato trait od početka vraća <code>Result</code>.", hl: ["server.online.set(false)", "return None;", "\"magacin se ne javlja\""], out: ["-> count ekser", "ekser: magacin se ne javlja"], bad: ["server", "b"], dim: ["stock", "c"], on: ["remote"], set: { server: { lines: ["ne javlja se"] }, line: { text: "odgovora nema" } } },
+      ],
+      uml: {
+        rows: [["offer", "Stock"], ["RemoteStock", "Server", "Warehouse"]],
+        classes: {
+          offer: { kind: "fn", role: "Client" },
+          Stock: { kind: "trait", role: "Subject", methods: ["count(item: &str): Result<u32, String>"] },
+          RemoteStock: { kind: "struct", role: "Proxy", fields: ["server: &Server"], methods: ["count(item: &str): Result"] },
+          Server: { kind: "struct", fields: ["stock: Warehouse", "online: Cell<bool>"], methods: ["send(line: &str): Option"] },
+          Warehouse: { kind: "struct", role: "RealSubject", fields: ["items: Vec<(&str, u32)>"], methods: ["count(item: &str): Result"] },
+        },
+        relations: [["offer", "uses", "Stock"], ["RemoteStock", "implements", "Stock"], ["Warehouse", "implements", "Stock"], ["RemoteStock", "holds", "Server"], ["Server", "owns", "Warehouse"]],
+        note: "Između zamenika i originala nema direktne veze: put ide preko <code>Server</code>-a. Kad bi strane bile u dva programa, ta veza bi bila mrežna, a <code>Stock</code> bi bio jedino što dele.",
+      },
+      article: [
+        ["Problem", "<p>Bez zamenika bi svako mesto koje pita za stanje sastavljalo poruku, slalo je i tumačilo odgovor. Promena oblika poruke tada znači izmenu na svim tim mestima, a testovi prodavnice ne mogu da rade bez mreže.</p>"],
+        ["Zamka: poziv koji košta", "<p>Petlja koja za sto artikala sto puta zove <code>count</code> nad magacinom u memoriji je neprimetna, a preko mreže je sto čekanja. U ovom programu se to vidi po broju redova <code>-&gt;</code>. Interfejs koji ide preko mreže zato treba da ima i metodu za spisak: <code>counts(&amp;[&amp;str])</code>.</p>"],
+        ["Zamka: nepoznat ishod", "<p>Kad odgovor ne stigne, ne zna se da li je zahtev stigao. Kod čitanja je svejedno, a kod izmene nije: ponovljeno skidanje sa stanja može da skine dvaput. O tome je <a href=\"../../architecture/idempotency/index.html\">Idempotency and retries</a>.</p>"],
+        ["U stvarnom kodu", "<p>Klijentski kod za gRPC je ovakav zamenik, samo ga niko ne piše ručno: iz opisa servisa se naprave i klijentska strana i trait za server. Poruke su tamo binarne, a ne tekst.</p>"],
+      ],
+    },
+    {
+      file: "translation_quota", title: "Ograničena potrošnja", height: 270,
+      lead: "Prevodilac se plaća po znaku, a mesec ima 10 znakova. Zamenik ispred njega broji i zaustavlja, a da ni klijent ni servis za to ne znaju.",
+      nodes: {
+        client: { at: [16, 90, 130, 70], title: "print_all", lines: ["kuća"] },
+        quota: { at: [260, 80, 190, 90], title: "Quota", lines: ["ostalo: 10"] },
+        engine: { at: [590, 90, 150, 70], title: "Engine", lines: ["plaća se"] },
+        note: { at: [380, 226], text: "pre svakog poziva: ima li dovoljno znakova" },
+      },
+      wires: { a: { from: "client", to: "quota" }, b: { from: "quota", to: "engine" } },
+      steps: [
+        { say: "Zamenik drži prevodioca i preostali broj znakova. Klijent dobija <code>&amp;dyn Translate</code>, pa brojač ne može ni da vidi.", hl: ["let service", "left: Cell<usize>,"], on: ["quota", "engine"] },
+        { say: "„kuća“ ima 4 znaka, dozvoljeno je. Broje se znakovi: <code>len()</code> bi dao 5, jer je <code>ć</code> dva bajta, i račun se ne bi slagao sa onim koji šalje servis.", hl: ["let cost", "Ok(text) => println!"], out: ["kuća = house"], on: ["client", "a", "b"], ok: ["engine"], set: { quota: { lines: ["ostalo: 6"] }, note: { text: "10 − 4 = 6" } } },
+        { say: "„xyz“ prođe proveru, ali servis tu reč nema. Znak <code>?</code> izlazi <b>pre</b> umanjenja, pa neuspeli prevod ne troši ništa.", hl: ["self.inner.translate(word)?", ".ok_or(\"nema reči\""], out: ["xyz: nema reči"], on: ["quota", "b"], bad: ["engine"], set: { client: { lines: ["xyz"] }, note: { text: "greška, ostaje 6" } } },
+        { say: "„mačka“ ima 5 znakova. Prevod uspe, i ostaje 1.", hl: ["self.left.set(left - cost)"], out: ["mačka = cat"], on: ["quota", "b"], ok: ["engine"], set: { client: { lines: ["mačka"] }, quota: { lines: ["ostalo: 1"] }, note: { text: "6 − 5 = 1" } } },
+        { say: "„reka“ traži 4, a ostalo je 1. Zamenik odgovara sam i poziv <b>ne stiže</b> do servisa. To je razlika između zaštite i običnog brojanja: brojanje bi samo zapisalo prekoračenje.", hl: ["if cost > left", "return Err(format!(\"treba"], out: ["reka: treba 4, ostalo 1"], bad: ["quota"], dim: ["engine", "b"], on: ["a"], set: { client: { lines: ["reka"] }, note: { text: "4 je više od 1, poziv staje ovde" } } },
+        { say: "Do brojača se dolazi preko zamenika, na mestu gde je i sastavljen. Servis za ograničenje ne zna.", hl: ["println!(\"ostalo znakova"], out: ["ostalo znakova: 1"], ok: ["quota"], set: { note: { text: "potrošeno 9 od 10" } } },
+      ],
+      uml: {
+        rows: [["print_all", "Translate"], ["Engine", "Quota"]],
+        classes: {
+          print_all: { kind: "fn", role: "Client" },
+          Translate: { kind: "trait", role: "Subject", methods: ["translate(word: &str): Result"] },
+          Engine: { kind: "struct", role: "RealSubject", methods: ["translate(word: &str): Result"] },
+          Quota: { kind: "struct", title: "Quota<T>", role: "Proxy", fields: ["inner: T", "left: Cell<usize>"], methods: ["translate(word: &str): Result"] },
+        },
+        relations: [["print_all", "uses", "Translate"], ["Engine", "implements", "Translate"], ["Quota", "implements", "Translate"], ["Quota", "owns", "Translate", "inner"]],
+        note: "Knjiga ovu vrstu zove <i>protection proxy</i>. Pošto <code>Quota</code> <b>poseduje</b> prevodioca, niko drugi ne može da ga pozove mimo ograničenja. Sa <code>&amp;Engine</code> umesto <code>T</code> taj zaobilazni put bi ostao otvoren.",
+      },
+      article: [
+        ["Problem", "<p>Ako se potrošnja proverava kod svakog klijenta, dovoljno je da jedan zaboravi pa da ograničenje ne važi. U samom servisu ne može da stoji, jer je tuđ.</p>"],
+        ["Provera pa poziv", "<p>Između čitanja preostalog i umanjenja ovde ne može ništa da se umetne, jer <code>Cell</code> ne sme da se deli među nitima. Sa više niti dve bi mogle da pročitaju isto stanje i obe prođu. Tada se znakovi prvo <b>rezervišu</b> jednim atomičnim korakom, a vrate ako poziv ne uspe; vidi <a href=\"../../rust_patterns/atomic_updates/index.html\">Atomic update instead of load and store</a>.</p>"],
+        ["Ko plaća grešku", "<p>Ovde se neuspeh ne naplaćuje. Neki servisi naplate svaki zahtev, i tada umanjenje mora da stoji pre poziva. To pravilo je sadržaj zamenika, i treba ga pročitati u cenovniku, a ne pretpostaviti.</p>"],
+        ["U stvarnom kodu", "<p>Ograničenje po vremenu, na primer sto poziva u minutu, ima isti oblik, samo se <code>left</code> dopunjava kako vreme prolazi: <a href=\"../../architecture/rate_limiter/index.html\">Rate limiter</a>.</p>"],
+      ],
+    },
+  ],
+});

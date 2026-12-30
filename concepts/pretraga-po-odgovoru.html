@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search on the answer</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Binary search on the answer</h1><p><b>Binarna pretraga po odgovoru.</b> Ne polovi se niz, nego raspon mogućih odgovora: za svaku vrednost se proveri da li je dovoljna, a provera se menja samo jednom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Obična <a href="binarna-pretraga.html">binarna pretraga</a> traži broj u uređenom nizu. Ovde niza nema. Uređeni su <b>mogući odgovori</b>, jer su to brojevi, a za svaki može da se odgovori na pitanje „da li je ovoliko dovoljno?“.</p>
+<p>Uslov je samo jedan: kad je neka vrednost dovoljna, dovoljna je i svaka veća. Odgovori tada idu ovako:</p>
+<div class="strip"><div class="step"><span>kapacitet</span><div class="cells"><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span><span class="c "><b>9</b></span><span class="c "><b>10</b></span><span class="c "><b>11</b></span></div></div><div class="step"><span>dovoljno?</span><div class="cells"><span class="c "><b>ne</b></span><span class="c "><b>ne</b></span><span class="c "><b>ne</b></span><span class="c found"><b>da</b></span><span class="c compare"><b>da</b></span><span class="c compare"><b>da</b></span><span class="c compare"><b>da</b></span></div></div></div>
+<p>Traži se prvo „da“. Svaka provera odbaci polovinu raspona, pa je za milijardu mogućih odgovora dovoljno tridesetak provera.</p>
+<p>Računanje najmanje vrednosti ume da bude teško, a <b>provera jedne date vrednosti</b> laka. Tu je cela dobit: teško pitanje se zameni sa nekoliko lakih.</p></div></section>
+<section><h3>Osnovni oblik</h3><div><p>Paketi moraju da se pošalju redom, svaki dan jedna tura. Koliki je najmanji kapacitet sa kojim se stigne za zadat broj dana?</p>
+<pre><span class="t-com">/// Koliko dana treba kad u jednu turu staje `capacity`.</span>
+<span class="t-kw">fn</span> days(weights: &amp;[<span class="t-ty">u32</span>], capacity: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> days, <span class="t-kw">mut</span> load) = (<span class="t-num">1</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> &amp;w <span class="t-kw">in</span> weights {
+        <span class="t-kw">if</span> load + w &gt; capacity {
+            days += <span class="t-num">1</span>;
+            load = <span class="t-num">0</span>;
+        }
+        load += w;
+    }
+    days
+}
+
+<span class="t-kw">fn</span> smallest_capacity(weights: &amp;[<span class="t-ty">u32</span>], limit: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-com">// Manje od najtežeg paketa ne može, a sa zbirom sve ide odjednom.</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> low = weights.iter().copied().max().unwrap_or(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> high = weights.iter().sum();
+    <span class="t-kw">while</span> low &lt; high {
+        <span class="t-kw">let</span> middle = low + (high - low) / <span class="t-num">2</span>;
+        <span class="t-kw">if</span> days(weights, middle) &lt;= limit {
+            high = middle; <span class="t-com">// dovoljno je, možda može i manje</span>
+        } <span class="t-kw">else</span> {
+            low = middle + <span class="t-num">1</span>; <span class="t-com">// premalo, i sve ispod je premalo</span>
+        }
+    }
+    low
+}
+
+assert_eq!(smallest_capacity(&amp;[<span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">1</span>, <span class="t-num">4</span>], <span class="t-num">3</span>), <span class="t-num">6</span>);
+assert_eq!(smallest_capacity(&amp;[<span class="t-num">5</span>], <span class="t-num">1</span>), <span class="t-num">5</span>);</pre>
+<p>Pravilo koje važi u svakom krugu: <b>odgovor je između <code>low</code> i <code>high</code>, uključujući oba</b>. Zato <code>high</code> ostaje na sredini, koja je možda baš odgovor, a <code>low</code> je preskače.</p></div></section>
+<section><h3>Tri stvari koje treba proveriti</h3><div><ol><li><b>Granice.</b> Odgovor mora da bude između početnog <code>low</code> i <code>high</code>. Preširok raspon košta svega nekoliko krugova više, a preuzak daje pogrešan odgovor.</li><li><b>Jedna promena.</b> Ako provera ume da kaže „da“, pa „ne“, pa opet „da“, polovljenje promaši bez ikakvog upozorenja.</li><li><b>Cena provere.</b> Ukupno vreme je broj krugova puta jedna provera. Za raspon širine W krugova ima oko log₂ W, ma koliki bio ulaz.</li></ol></div></section>
+<section><h3>Prebrojavanje kao provera</h3><div><p>Česta provera je „koliko ih ima do x?“. Tako se nalazi k-ti po veličini, a da se ništa ne uređuje. Ako do x ima bar k brojeva, k-ti nije veći od x.</p>
+<pre><span class="t-com">/// k-ti najmanji (k od jedan) iz više uređenih izvora, bez spajanja.</span>
+<span class="t-kw">fn</span> kth(sources: &amp;[&amp;[<span class="t-ty">i32</span>]], k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">i32</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> low = sources.iter().filter_map(|s| s.first()).copied().min().unwrap();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> high = sources.iter().filter_map(|s| s.last()).copied().max().unwrap();
+    <span class="t-kw">while</span> low &lt; high {
+        <span class="t-kw">let</span> middle = low + (high.abs_diff(low) / <span class="t-num">2</span>) <span class="t-kw">as</span> <span class="t-ty">i32</span>;
+        <span class="t-kw">let</span> up_to = |s: &amp;&amp;[<span class="t-ty">i32</span>]| s.partition_point(|&amp;v| v &lt;= middle);
+        <span class="t-kw">if</span> sources.iter().map(up_to).sum::&lt;<span class="t-ty">usize</span>&gt;() &gt;= k {
+            high = middle;
+        } <span class="t-kw">else</span> {
+            low = middle + <span class="t-num">1</span>;
+        }
+    }
+    low
+}
+
+<span class="t-kw">let</span> (a, b, c) = ([-<span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">9</span>], [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">30</span>], [<span class="t-num">5</span>]);
+<span class="t-kw">let</span> sources = [&amp;a[..], &amp;b[..], &amp;c[..]];
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">1</span>..=<span class="t-num">7</span>).map(|k| kth(&amp;sources, k)).collect();
+assert_eq!(all, [-<span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">5</span>, <span class="t-num">9</span>, <span class="t-num">30</span>]);</pre>
+<p>Izvori mogu da budu i na različitim računarima. Svaki vraća samo jedan broj po krugu, a nijedan podatak se ne prenosi.</p>
+<p>U zadatku <a href="../problems/leetcode_0378_kth_smallest_element_in_a_sorted_matrix/index.html#po_vrednosti">Kth Smallest Element in a Sorted Matrix</a> su redovi izvori. Pošto rastu i kolone, svi se zajedno prebroje jednim <a href="stepenicasta-pretraga.html">stepenastim hodom</a>. Kod <a href="../problems/leetcode_0373_find_k_pairs_with_smallest_sums/index.html#po_zbiru">Find K Pairs with Smallest Sums</a> tabela čak i ne postoji: polje je zbir dva broja i računa se usput. Isti postupak bez uređenosti radi u <a href="../problems/leetcode_0287_find_the_duplicate_number/index.html#polovljenje">Find the Duplicate Number</a>, gde se svaki put prebroji ceo niz.</p></div></section>
+<section><h3>Da li nađena vrednost stvarno postoji</h3><div><p>Sredina raspona obično nije nijedan od datih brojeva. Zato deluje čudno što se pretraga uvek zaustavi baš na postojećem.</p>
+<p>Neka je c(x) broj podataka koji nisu veći od x. Pretraga stane na najmanjem v za koje je c(v) ≥ k. Za v − 1 to još ne važi, dakle c(v − 1) &lt; k. Broj se povećao tačno između v − 1 i v, a razlika je broj podataka <b>jednakih</b> v. Bar jedan takav postoji.</p>
+<p>Dokaz važi samo za cele brojeve i samo kad je c broj podataka. Kod kapaciteta iz prvog primera se ništa slično ne tvrdi, a nije ni potrebno.</p>
+<p>Može i neposrednije: pri prebrojavanju se usput zapamti najveći podatak do sredine i najmanji iznad nje, pa se granice pomeraju na njih. Tada su stalno na postojećim brojevima, i preskaču prazan deo raspona.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zbir u sredini.</b> <code>(low + high) / 2</code> može da pređe opseg tipa. Uz to, deljenje u Rustu zaokružuje ka nuli, pa je kod negativnih brojeva sredina ponekad jednaka gornjoj granici:</li></ul>
+<pre><span class="t-kw">let</span> (low, high) = (-3_i32, -2_i32);
+assert_eq!((low + high) / <span class="t-num">2</span>, -<span class="t-num">2</span>); <span class="t-com">// high = middle ne menja ništa</span>
+assert_eq!(low + (high - low) / <span class="t-num">2</span>, -<span class="t-num">3</span>);</pre>
+<ul><li><b>Razlika u tipu sa znakom.</b> Između najmanjeg i najvećeg <code>i32</code> je preko četiri milijarde. <a href="abs-diff.html">abs_diff</a> vraća <code>u32</code>, gde to staje.</li><li><b>Traži se najveća dovoljna vrednost.</b> Tada je <code>low = middle</code> i <code>high = middle - 1</code>, a sredina mora da se zaokruži <b>naviše</b>. Inače se za dva susedna broja petlja vrti u mestu.</li><li><b>Decimalni brojevi.</b> Uslov <code>low &lt; high</code> ume da se nikad ne završi. Zada se broj krugova, na primer 60, ili tražena tačnost.</li><li><b>Provera koja se vara.</b> Jedan pogrešan odgovor odbaci polovinu u kojoj je rešenje. Tako je kod nestabilnog testa u <a href="../problems/leetcode_0278_first_bad_version/index.html#polovljenje">First Bad Version</a>.</li></ul></div></section>
+<section><h3>Kada ne</h3><div><p>Ako su mogući odgovori malobrojni, ili se provera ne menja samo jednom, bolje je proveriti redom. Ako su podaci već u jednom nizu, k-ti se nalazi brže <a href="izbor-k-tog-elementa.html">izborom k-tog elementa</a>, koji ceo niz pređe nekoliko puta, a ne tridesetak. A kad gornja granica nije poznata, prvo se traži <a href="eksponencijalna-pretraga.html">udvostručavanjem koraka</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0373_find_k_pairs_with_smallest_sums/index.html">373. Find K Pairs with Smallest Sums</a>: Od svih parova iz dva uređena niza vrati k sa najmanjim zbirom, a da se parovi ne nabroje svi.</li><li><a href="../problems/leetcode_0378_kth_smallest_element_in_a_sorted_matrix/index.html">378. Kth Smallest Element in a Sorted Matrix</a>: Koji je k-ti broj po veličini u tabeli čiji redovi i kolone rastu, uz manje memorije od same tabele?</li><li><a href="../problems/leetcode_0400_nth_digit/index.html">400. Nth Digit</a>: Cifra na n-tom mestu u nizu 123456789101112…, gde su svi brojevi napisani spojeno.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="abs-diff.html">abs_diff</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="eksponencijalna-pretraga.html">Exponential search</a><a class="tag" href="kazna-umesto-ogranicenja.html">Lagrangian relaxation</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="izbor-k-tog-elementa.html">Quickselect</a><a class="tag" href="stepenicasta-pretraga.html">Staircase search</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":14,"of":188,"prev":{"name":"Binary search","href":"binarna-pretraga.html"},"next":{"name":"Bitmask","href":"bitmaska.html"}}]);</script>
+</body>
+</html>

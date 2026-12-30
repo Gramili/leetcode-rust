@@ -1,0 +1,23 @@
+{
+  "distinct": [
+    {"n": 10, "list_only": 8.8, "counts": 36.6, "sets_of_places": 82.1, "back_links": 35.7, "quick_hash": 20.8},
+    {"n": 100, "list_only": 18.1, "counts": 64.3, "sets_of_places": 90.1, "back_links": 44.6, "quick_hash": 22.3},
+    {"n": 1000, "list_only": 129.2, "counts": 336.8, "sets_of_places": 88.7, "back_links": 40.5, "quick_hash": 28.1},
+    {"n": 10000, "list_only": 1212.4, "counts": 3211.3, "sets_of_places": 107.4, "back_links": 47.7, "quick_hash": 30.4},
+    {"n": 100000, "list_only": 13296.1, "counts": 30760.0, "sets_of_places": 162.2, "back_links": 85.0, "quick_hash": 73.1}
+  ],
+  "repeated": [
+    {"n": 10, "list_only": 9.6, "counts": 23.6, "sets_of_places": 67.7, "back_links": 32.3, "quick_hash": 17.3},
+    {"n": 100, "list_only": 9.5, "counts": 22.2, "sets_of_places": 63.9, "back_links": 25.5, "quick_hash": 10.9},
+    {"n": 1000, "list_only": 12.0, "counts": 22.6, "sets_of_places": 70.8, "back_links": 26.2, "quick_hash": 10.3},
+    {"n": 10000, "list_only": 15.3, "counts": 22.6, "sets_of_places": 86.5, "back_links": 27.2, "quick_hash": 11.9},
+    {"n": 100000, "list_only": 18.2, "counts": 21.7, "sets_of_places": 135.3, "back_links": 28.8, "quick_hash": 12.4}
+  ],
+  "drain": [
+    {"n": 10, "list_only": 15.2, "counts": 24.7, "sets_of_places": 106.4, "back_links": 53.7, "quick_hash": 47.6},
+    {"n": 100, "list_only": 13.3, "counts": 26.7, "sets_of_places": 110.3, "back_links": 48.0, "quick_hash": 21.7},
+    {"n": 1000, "list_only": 66.6, "counts": 22.5, "sets_of_places": 134.7, "back_links": 34.5, "quick_hash": 21.4},
+    {"n": 10000, "list_only": 584.5, "counts": 27.1, "sets_of_places": 151.4, "back_links": 40.3, "quick_hash": 15.9},
+    {"n": 100000, "list_only": 6115.6, "counts": 24.3, "sets_of_places": 495.8, "back_links": 39.3, "quick_hash": 19.8}
+  ]
+}

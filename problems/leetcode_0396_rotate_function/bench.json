@@ -1,0 +1,11 @@
+{
+  "random": [
+    {"n": 1, "brute_force": 17.2, "difference": 16.1},
+    {"n": 3, "brute_force": 27.5, "difference": 19.8},
+    {"n": 10, "brute_force": 136.8, "difference": 29.6},
+    {"n": 100, "brute_force": 11602.8, "difference": 185.7},
+    {"n": 1000, "brute_force": 1098443.1, "difference": 1578.4},
+    {"n": 10000, "brute_force": 108177279.0, "difference": 14730.0},
+    {"n": 100000, "brute_force": null, "difference": 138885.2}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "hard": [
+    {"n": 10, "all_rectangles": 9025.0, "ordered_set": 23360.4, "kadane_first": 14972.2, "sorted_list": 14106.0},
+    {"n": 30, "all_rectangles": 582409.2, "ordered_set": 786684.9, "kadane_first": 529817.8, "sorted_list": 415570.1},
+    {"n": 60, "all_rectangles": 9009338.3, "ordered_set": 7220372.0, "kadane_first": 4835037.3, "sorted_list": 3734090.0},
+    {"n": 100, "all_rectangles": 67241951.3, "ordered_set": 37190609.3, "kadane_first": 25338195.3, "sorted_list": 20357360.0}
+  ],
+  "loose": [
+    {"n": 10, "all_rectangles": 9048.4, "ordered_set": 21137.1, "kadane_first": 2219.7, "sorted_list": 2135.1},
+    {"n": 30, "all_rectangles": 577496.2, "ordered_set": 673261.3, "kadane_first": 31235.8, "sorted_list": 29811.1},
+    {"n": 60, "all_rectangles": 9014739.3, "ordered_set": 5884095.0, "kadane_first": 194501.0, "sorted_list": 189514.0},
+    {"n": 100, "all_rectangles": 67104417.7, "ordered_set": 29241991.3, "kadane_first": 782758.2, "sorted_list": 769155.3}
+  ],
+  "mixed": [
+    {"n": 10, "all_rectangles": 6560.8, "ordered_set": 15635.6, "kadane_first": 3303.7, "sorted_list": 3036.8},
+    {"n": 30, "all_rectangles": 27594.3, "ordered_set": 30557.1, "kadane_first": 9780.4, "sorted_list": 8483.6},
+    {"n": 60, "all_rectangles": 34917.3, "ordered_set": 18450.9, "kadane_first": 9307.9, "sorted_list": 7863.4},
+    {"n": 100, "all_rectangles": 60202.6, "ordered_set": 22213.1, "kadane_first": 13385.1, "sorted_list": 12083.5}
+  ],
+  "tall": [
+    {"n": 10, "all_rectangles": 3147.6, "ordered_set": 6988.8, "kadane_first": 4796.9, "sorted_list": 4469.3, "long_side": 10832.2},
+    {"n": 30, "all_rectangles": 22764.6, "ordered_set": 27353.4, "kadane_first": 19715.0, "sorted_list": 15211.7, "long_side": 84401.4},
+    {"n": 60, "all_rectangles": 87534.8, "ordered_set": 62667.9, "kadane_first": 45767.7, "sorted_list": 34439.6, "long_side": 326585.1},
+    {"n": 100, "all_rectangles": 235731.9, "ordered_set": 113452.4, "kadane_first": 83828.7, "sorted_list": 62824.8, "long_side": 879922.0}
+  ]
+}

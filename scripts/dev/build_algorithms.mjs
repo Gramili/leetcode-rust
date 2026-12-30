@@ -29,6 +29,7 @@ const kind = args[0] ?? "algorithms";
 if (!KINDS[kind]) { console.error(`Nepoznata celina "${kind}": ${Object.keys(KINDS).join(", ")}`); process.exit(1); }
 const dirRoot = join(root, kind);
 const engine = readFileSync(join(root, "shared/lc.js"), "utf8");
+const umlEngine = readFileSync(join(root, "shared/uml.js"), "utf8");
 const filter = args[1] ?? "";
 const RANDOM_INPUTS = 300;
 
@@ -37,8 +38,15 @@ function loadSpec(dir) {
   const ctx = vm.createContext({ console });
   vm.runInContext(engine, ctx);
   ctx.LC.start = (s) => (spec = s);
+  let examples = null;
+  if (existsSync(join(dir, "examples.js"))) {
+    vm.runInContext(umlEngine, ctx);
+    const start = ctx.LC.examples;
+    ctx.LC.examples = (all) => (examples = start(all));
+    vm.runInContext(readFileSync(join(dir, "examples.js"), "utf8"), ctx, { filename: join(dir, "examples.js") });
+  }
   vm.runInContext(readFileSync(join(dir, "algorithm.js"), "utf8"), ctx, { filename: join(dir, "algorithm.js") });
-  return { spec, LC: ctx.LC };
+  return { spec, LC: ctx.LC, examples };
 }
 
 // `fail/` su programi koji namerno ne smeju da se prevedu (scena ima `fails: "E0382"`); u crate ne ulaze.
@@ -121,6 +129,52 @@ function checkMain(name, text, sources, spec, LC, inputs) {
   console.log(`${name}: ${frames} kadrova sa main u redu`);
 }
 
+/**
+ * Tab „Primeri“: examples.js i examples/*.rs idu zajedno, tačno tri po stranici. Svaki program se prevede i pokrene,
+ * a ispis mora da bude isti kao na slici.
+ */
+function checkExamples(name, dir, examples, LC, main) {
+  const scenes = examples?.list;
+  const folder = join(dir, "examples"), files = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith(".rs") && f !== "bench.rs").map((f) => f.slice(0, -3)).sort() : [];
+  if (!scenes) { if (kind === "patterns") throw new Error(`${name}: fali examples.js (tabovi „Primeri“ i „UML“)`); return undefined; }
+  if (scenes.length !== 3 || String(scenes.map((s) => s.file).sort()) !== String(files)) throw new Error(`${name}: examples.js (${scenes.map((s) => s.file)}) i examples/ (${files}) moraju da imaju ista tri primera`);
+  const sources = Object.fromEntries(files.map((f) => [f, readFileSync(join(folder, `${f}.rs`), "utf8").split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n"]));
+  if (textOnly) return sources;
+  const { uml } = examples;
+  if (!uml || !main[uml.file] || !uml.note || !uml.sequence || !uml.sequenceNote) throw new Error(`${name}: uml mora da ima file (iz src/), note, sequence i sequenceNote`);
+  const at = (where, run) => { try { run(); } catch (e) { throw new Error(`${where}: ${e.message}`); } };
+  at(`${name}/uml`, () => { LC.uml.check(uml, main[uml.file]); LC.uml.checkSequence(uml.sequence, main[uml.file]); });
+  const tmp = mkdtempSync(join(tmpdir(), "examples-"));
+  try {
+    for (const scene of scenes) {
+      const where = `${name}/primer ${scene.file}`, frames = scene.frames(), source = sources[scene.file];
+      const long = source.split("\n").find((l) => l.length > 76);
+      if (long) throw new Error(`${where}: red duži od 76 znakova: ${long.trim()}`);
+      if (!scene.title || !scene.lead || (scene.article ?? []).length < 3) throw new Error(`${where}: fali title, lead ili bar tri odeljka u article`);
+      if (!scene.uml?.note) throw new Error(`${where}: fali uml ili uml.note`);
+      at(where, () => LC.uml.check(scene.uml, source));
+      frames.forEach((f, i) => {
+        if (!f.say || /undefined|NaN/.test(f.say)) throw new Error(`${where} kadar ${i}: loš tekst "${f.say}"`);
+        if (!f.hl?.length) throw new Error(`${where} kadar ${i}: fali hl`);
+        try { LC.findLines(source, f.hl); } catch (e) { throw new Error(`${where} kadar ${i}: ${e.message}`); }
+        for (const m of scene.draw(f)) {
+          const xs = [m.x, m.x + (m.w ?? 0), m.x1 ?? 0, m.x2 ?? 0], ys = [m.y, m.y + (m.h ?? 0), m.y1 ?? 0, m.y2 ?? 0];
+          if (![...xs.map((v) => v >= 0 && v <= LC.W), ...ys.map((v) => v >= 0 && v <= scene.height)].every(Boolean)) throw new Error(`${where} kadar ${i}: ${m.key} van scene`);
+        }
+      });
+      strictCheck(where, frames, scene.draw, 5);
+      const bin = join(tmp, scene.file);
+      execFileSync("rustc", ["--edition", "2021", "-o", bin, join(folder, `${scene.file}.rs`)], { stdio: "inherit" });
+      const ran = spawnSync(bin, { encoding: "utf8", cwd: tmp, timeout: 10000 });
+      if (ran.status !== 0) throw new Error(`${where}: program je pao\n${ran.stderr}`);
+      const drawn = frames.at(-1).out.join("\n");
+      if (ran.stdout.trimEnd() !== drawn) throw new Error(`${where}: program ispisuje\n${ran.stdout.trimEnd()}\na slika\n${drawn}`);
+    }
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  console.log(`${name}: ${scenes.length} primera pokrenuta, ispis isti kao na slici`);
+  return sources;
+}
+
 function indexPage(dir, spec) {
   const digits = spec.title;
   return `<!DOCTYPE html>
@@ -138,7 +192,7 @@ function indexPage(dir, spec) {
 <script src="../../shared/lc.js"></script>
 <script src="../nav.data.js"></script>
 <script src="data.js"></script>
-<script src="algorithm.js"></script>
+${existsSync(join(dir, "examples.js")) ? '<script src="../../shared/uml.js"></script>\n<script src="examples.js"></script>\n' : ""}<script src="algorithm.js"></script>
 </body>
 </html>
 `;
@@ -146,7 +200,7 @@ function indexPage(dir, spec) {
 
 function build(name) {
   const dir = join(dirRoot, name);
-  const { spec, LC } = loadSpec(dir);
+  const { spec, LC, examples } = loadSpec(dir);
   const sources = rustSources(dir);
   const shown = spec.scenes.filter((s) => s.file).map((s) => s.file).sort();
   if (String(shown) !== String(Object.keys(sources).sort())) throw new Error(`${name}: scene (${shown}) i src/ (${Object.keys(sources)}) se ne slažu`);
@@ -205,10 +259,12 @@ function build(name) {
   if (!!spec.main !== !!mainText) throw new Error(`${name}: spec.main i main/main.rs idu zajedno`);
   if (mainText) checkMain(name, mainText, sources, spec, LC, inputs);
 
+  const exampleSources = checkExamples(name, dir, examples, LC, sources);
+
   // Merenje je opciono: obrasci obično služe strukturi koda, a ne brzini.
   const benchPath = join(dir, "bench.json");
   const bench = existsSync(benchPath) ? JSON.parse(readFileSync(benchPath, "utf8")) : {};
-  writeFileSync(join(dir, "data.js"), `// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.\nwindow.LC_DATA = ${JSON.stringify({ sources, main: mainText, bench, concepts: [] }, null, 1)};\n`);
+  writeFileSync(join(dir, "data.js"), `// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.\nwindow.LC_DATA = ${JSON.stringify({ sources, main: mainText, examples: exampleSources, bench, concepts: [] }, null, 1)};\n`);
   writeFileSync(join(dir, "index.html"), indexPage(dir, spec));
   console.log(`${name}: ${shown.length} rešenja, ${inputs.length} ulaza, ${count} kadrova u redu`);
   return { name, spec, bench };

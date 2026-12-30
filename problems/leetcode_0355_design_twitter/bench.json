@@ -1,0 +1,34 @@
+{
+  "read": [
+    {"n": 1, "collect_sort": 478.1, "global_log": 38836.0, "heap_merge": 244.8, "ready_feeds": 39.2},
+    {"n": 3, "collect_sort": 1049.2, "global_log": 19910.3, "heap_merge": 362.9, "ready_feeds": 41.4},
+    {"n": 10, "collect_sort": 2615.0, "global_log": 7813.1, "heap_merge": 735.2, "ready_feeds": 49.2},
+    {"n": 30, "collect_sort": 7039.0, "global_log": 3178.5, "heap_merge": 1227.3, "ready_feeds": 71.9},
+    {"n": 100, "collect_sort": 24730.6, "global_log": 1221.0, "heap_merge": 3095.8, "ready_feeds": 155.5},
+    {"n": 300, "collect_sort": 79756.7, "global_log": 606.5, "heap_merge": 7690.6, "ready_feeds": 407.9}
+  ],
+  "write": [
+    {"n": 1, "collect_sort": 77.5, "global_log": 4500.5, "heap_merge": 47.6, "ready_feeds": 57.4},
+    {"n": 3, "collect_sort": 145.8, "global_log": 2539.2, "heap_merge": 55.3, "ready_feeds": 77.2},
+    {"n": 10, "collect_sort": 379.8, "global_log": 893.4, "heap_merge": 97.3, "ready_feeds": 156.0},
+    {"n": 30, "collect_sort": 935.8, "global_log": 325.1, "heap_merge": 159.1, "ready_feeds": 371.2},
+    {"n": 100, "collect_sort": 3169.7, "global_log": 146.8, "heap_merge": 349.6, "ready_feeds": 1069.0},
+    {"n": 300, "collect_sort": 10149.4, "global_log": 73.3, "heap_merge": 945.0, "ready_feeds": 3407.6}
+  ],
+  "mixed": [
+    {"n": 1, "collect_sort": 137.5, "global_log": 8951.9, "heap_merge": 80.3, "ready_feeds": 85.4},
+    {"n": 3, "collect_sort": 321.6, "global_log": 6474.4, "heap_merge": 135.7, "ready_feeds": 184.0},
+    {"n": 10, "collect_sort": 791.7, "global_log": 2298.0, "heap_merge": 222.4, "ready_feeds": 496.9},
+    {"n": 30, "collect_sort": 2205.0, "global_log": 858.4, "heap_merge": 385.7, "ready_feeds": 1453.6},
+    {"n": 100, "collect_sort": 7092.9, "global_log": 379.0, "heap_merge": 913.9, "ready_feeds": 4725.9},
+    {"n": 300, "collect_sort": 23076.7, "global_log": 192.2, "heap_merge": 2228.6, "ready_feeds": 13896.3}
+  ],
+  "quiet": [
+    {"n": 1, "collect_sort": 155.6, "global_log": 85532.2, "heap_merge": 125.5, "ready_feeds": 35.4},
+    {"n": 3, "collect_sort": 256.0, "global_log": 89804.8, "heap_merge": 257.6, "ready_feeds": 35.6},
+    {"n": 10, "collect_sort": 727.0, "global_log": 81215.2, "heap_merge": 694.7, "ready_feeds": 32.3},
+    {"n": 30, "collect_sort": 1867.8, "global_log": 74281.3, "heap_merge": 1479.5, "ready_feeds": 32.8},
+    {"n": 100, "collect_sort": 5894.8, "global_log": 82659.8, "heap_merge": 2887.2, "ready_feeds": 32.4},
+    {"n": 300, "collect_sort": 17195.8, "global_log": 72743.8, "heap_merge": 7288.6, "ready_feeds": 33.4}
+  ]
+}

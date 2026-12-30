@@ -4,7 +4,7 @@ Svaki zadatak ima Rust rešenja i HTML animaciju koja redom prikazuje: zadatak, 
 
 ## Stanje
 
-- Urađeni su zadaci 1–340, redom kao na LeetCode-u. Sledeći je 341. Ovaj red promeni čim se doda novi zadatak.
+- Urađeni su zadaci 1–400, redom kao na LeetCode-u. Sledeći je 401. Ovaj red promeni čim se doda novi zadatak.
 - Zadaci 171–200 su urađeni po blokovima od 10. Zadaci preko 200 nisu na redu dok korisnik ne kaže. SQL zadaci (175–178, 180, 181–185, 196, 197, 262) i shell (192–195) su bez Rust-a: folder ima `sql/` ili `sh/` umesto `src/`, rešenja se proveravaju sqlite3 (`scripts/dev/sql_check.mjs`), bez merenja vremena. Kad MySQL oblik ne radi u SQLite-u (računanje datuma), `spec.sql.sqlite(upit)` ga prevodi samo za proveru; uzor je 0197.
 - Tekstovi i ograničenja zadataka su napisani po sećanju, a nijedno rešenje nije slato na LeetCode. To u izveštajima tako i piše, dok se ne proveri.
 - Kad se traži više zadataka odjednom, postupak i uputstvo za radnike su u `scripts/dev/BLOKOVI.md`.
@@ -36,6 +36,7 @@ skills/izbor-metode/   Claude skill; ~/.claude/skills/izbor-metode je veza ka ov
 scripts/nadji.mjs      pretraga kartica; scripts/cards.mjs ih čita i proverava
 crates/leetcode_types/ ListNode, TreeNode, Node (sa `next`), GraphNode, RandomNode, CycleNode i slični tipovi koje LeetCode dodaje sam, plus pomoćne funkcije za testove
 shared/                motor (lc.js, lc.css) i lokalni D3; stranice rade bez interneta i preko file://
+shared/uml.js          UML dijagrami klasa i sekvenci iz opisa (tabovi „UML“ i „Primeri“ u patterns/)
 scripts/dev/build.mjs  pravi data.js, tabele i stranice pojmova (concepts.mjs) i proverava ih
 scripts/dev/log.mjs    pravi stranicu Log i proverava da je svaka stranica upisana
 scripts/dev/paths.mjs  proverava putanje i pravi paths/paths.data.js
@@ -120,7 +121,7 @@ Svaki zadatak u `meta.card` ima jednu odluku, ovim redom:
 - Kod u `crates/methods` je nad opštim tipovima, modul ne zavisi od drugih, i testovi ga porede sa rešenjem iz zadatka ili sa prostijim oblikom.
 - Merenje: `cargo run --release -p methods --example measure`. Sa imenom kartice meri samo nju i ništa ne upisuje; izlaz tada upisuje `scripts/dev/add_measure.mjs`.
 - `build.mjs` proverava da kartica ima sve delove, kod, zadatke i merenje.
-- Posle novih kartica dopuni `description` u skillu ako uvode novu vrstu problema, i ponovi slepu probu iz `todo.md`.
+- Posle novih kartica dopuni skill ako uvode novu vrstu problema, i ponovi slepu probu iz `todo.md`. U `description` ide nekoliko reči (ceo opis do 1.450 znakova, jer se u spisku skillova ostatak ne vidi), a u „Šta zbirka pokriva“ pun opis.
 
 ## Kako radi animacija
 
@@ -168,6 +169,8 @@ Pored zadataka postoji šest celina. Svaka ima folder sa `algorithm.js` (spec), 
 **Tab „Dublje“.** Ako spec ima `deep`, pojavljuje se tab „Dublje“ pre „Poređenja“. Sadrži dublje objašnjenje u odeljcima: Problem, Rešenje, Analogija, Struktura, Kad se primenjuje, Kako se implementira, Prednosti i mane, Veze sa drugim obrascima. Uz odeljke mogu da stoje male animacije, `deep.figures`, čiji su ključevi tačni naslovi odeljaka. Figura je `{ label, height, frames(input), draw(frame, input) }` i crta se kroz `LC.mark`, kao scena. Generator figure ne proverava. Za pregled svih kadrova: `node scripts/dev/figures.mjs patterns/<ime>` (slike u `scratch/figs/`, jedna zbirna po figuri).
 
 Za sve scene i poređenje bilo koje jedinice: `node scripts/dev/frames.mjs algorithms/<ime> [dark]` (slike u `scratch/frames/`, sa tekstom ispod svakog kadra). Pregledaj ih pre kraja posla, jer generator ne vidi preklapanja.
+
+**Tabovi „Primeri“ i „UML“.** Svaka stranica u `patterns/` ima tri cela programa u `examples/*.rs` i opis u `examples.js` (`LC.examples({ uml, list })`): crtež po koracima, istaknuti redovi i ispis programa, a ispod toga UML dijagram klasa. Tab „UML“ ima dijagram klasa i dijagram sekvence osnovnog primera. Generator svaki program pokrene i ispis poredi sa slikom, a klase, metode i veze „implements“ sa kodom. Dijagrame iz opisa crta `shared/uml.js`, bez ručnih položaja. Kako se pravi: `scripts/dev/OBRASCI.md`, „Primeri i UML“. `#primeri-2:3` otvara drugi primer na četvrtom kadru. Nov GoF obrazac dobija oba taba **u istom poslu**; ostale celine ih nemaju.
 
 ## Uporedo i mapa znanja
 

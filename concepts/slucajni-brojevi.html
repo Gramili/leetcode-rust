@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random numbers</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Random numbers</h1><p><b>Slučajni brojevi.</b> Kako se bez spoljnog paketa dobija slučajan broj od 0 do n − 1, zašto ostatak pri deljenju nije pošten i kako se to proverava.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služe</h3><div><p>Neki zadaci traže da rezultat bude slučajan: izvuci člana skupa, <a href="fiser-jejtsovo-mesanje.html">promešaj niz</a>, <a href="rezervoarsko-uzorkovanje.html">uzmi uzorak iz toka</a>. Drugi slučajnost koriste kao pomoć, na primer da nijedan ulaz ne bi stalno bio najgori za <a href="izbor-k-tog-elementa.html">izbor k-tog elementa</a>.</p>
+<p>U oba slučaja se traži isto: broj od 0 do n − 1, tako da <b>svaki ima istu šansu</b>.</p></div></section>
+<section><h3>Generator</h3><div><p>Računar slučajnost uglavnom računa. Generator ima stanje, jedan ili nekoliko brojeva. Svaki poziv promeni stanje i iz njega izračuna sledeći broj. Niz je potpuno određen početnim stanjem, a zove se <b>seme</b>. Isto seme daje isti niz.</p>
+<p>SplitMix64 je jedan od najkraćih dobrih: stanje raste za stalan korak, a zatim se dobijeni broj tri puta promeša <a href="pomeranje-bitova.html">pomeranjem</a>, <a href="xor.html">XOR-om</a> i množenjem.</p>
+<pre><span class="t-kw">fn</span> next(state: &amp;<span class="t-kw">mut</span> <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> z = *state;
+    z = (z ^ (z &gt;&gt; <span class="t-num">30</span>)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z &gt;&gt; <span class="t-num">27</span>)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z &gt;&gt; <span class="t-num">31</span>)
+}
+
+<span class="t-kw">let</span> (<span class="t-kw">mut</span> a, <span class="t-kw">mut</span> b) = (<span class="t-num">7</span>, <span class="t-num">7</span>);
+<span class="t-kw">let</span> first: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">5</span>).map(|_| next(&amp;<span class="t-kw">mut</span> a)).collect();
+<span class="t-kw">let</span> second: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">5</span>).map(|_| next(&amp;<span class="t-kw">mut</span> b)).collect();
+assert_eq!(first, second); <span class="t-com">// isto seme, isti niz</span>
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> other = <span class="t-num">8</span>;
+assert_ne!(first[<span class="t-num">0</span>], next(&amp;<span class="t-kw">mut</span> other));</pre>
+<p>Prelivanje je ovde deo postupka, pa se piše <a href="wrapping-add.html">wrapping_add</a> i <code>wrapping_mul</code>. Obično sabiranje bi u debug izdanju prekinulo program.</p></div></section>
+<section><h3>Od 64 bita do broja manjeg od n</h3><div><p>Prva pomisao je <code>next() % n</code>. To nije pošteno kad n ne deli broj svih mogućih vrednosti. Najlakše se vidi na malom generatoru, koji daje samo 0 do 7, i na n = 3:</p>
+<div class="strip"><div class="step"><span>broj </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>% 3  </span><div class="cells"><span class="c compare"><b>0</b></span><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>0</b></span><span class="c active"><b>1</b></span><span class="c "><b>2</b></span><span class="c compare"><b>0</b></span><span class="c active"><b>1</b></span></div></div></div>
+<p>Nula i jedinica se dobiju iz po tri broja, a dvojka iz dva. Pošteno se dobija kad se višak <b>odbaci</b>: ako padne 6 ili 7, baca se ponovo, i svakom ostatku ostanu po dva broja.</p>
+<pre><span class="t-kw">let</span> count = |values: &amp;[<span class="t-ty">u32</span>]| {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> times = [<span class="t-num">0</span>; <span class="t-num">3</span>];
+    <span class="t-kw">for</span> v <span class="t-kw">in</span> values {
+        times[(v % <span class="t-num">3</span>) <span class="t-kw">as</span> <span class="t-ty">usize</span>] += <span class="t-num">1</span>;
+    }
+    times
+};
+<span class="t-kw">let</span> all: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">8</span>).collect();
+assert_eq!(count(&amp;all), [<span class="t-num">3</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]);
+assert_eq!(count(&amp;all[..<span class="t-num">6</span>]), [<span class="t-num">2</span>, <span class="t-num">2</span>, <span class="t-num">2</span>]); <span class="t-com">// bez 6 i 7</span></pre>
+<p>Lemirov postupak radi isto, ali skoro uvek bez deljenja. Slučajan broj se pomnoži sa n, i gornja polovina proizvoda je odgovor. Donja polovina kaže da li je broj iz viška. Ovako izgleda sa generatorom od 8 bita, gde se mogu proći <b>svi</b> ishodi:</p>
+<pre><span class="t-kw">fn</span> scaled(random: <span class="t-ty">u8</span>, n: <span class="t-ty">u8</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">u8</span>&gt; {
+    <span class="t-kw">let</span> wide = random <span class="t-kw">as</span> <span class="t-ty">u16</span> * n <span class="t-kw">as</span> <span class="t-ty">u16</span>;
+    <span class="t-kw">let</span> low = wide <span class="t-kw">as</span> <span class="t-ty">u8</span>;
+    <span class="t-com">// 256 mod n: toliko vrednosti je višak</span>
+    <span class="t-kw">let</span> extra = (<span class="t-num">256</span> % n <span class="t-kw">as</span> <span class="t-ty">u16</span>) <span class="t-kw">as</span> <span class="t-ty">u8</span>;
+    (low &gt;= extra).then_some((wide &gt;&gt; <span class="t-num">8</span>) <span class="t-kw">as</span> <span class="t-ty">u8</span>)
+}
+
+<span class="t-kw">for</span> n <span class="t-kw">in</span> <span class="t-num">1</span>..=255u8 {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> times = vec![<span class="t-num">0</span>; n <span class="t-kw">as</span> <span class="t-ty">usize</span>];
+    <span class="t-kw">for</span> random <span class="t-kw">in</span> <span class="t-num">0</span>..=<span class="t-num">255</span> {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(value) = scaled(random, n) {
+            times[value <span class="t-kw">as</span> <span class="t-ty">usize</span>] += <span class="t-num">1</span>;
+        }
+    }
+    <span class="t-com">// svaki rezultat dolazi iz jednako mnogo ulaza</span>
+    assert!(times.iter().all(|&amp;t| t == <span class="t-num">256</span> / n <span class="t-kw">as</span> <span class="t-ty">i32</span>));
+}</pre>
+<p>U punom obliku, sa 64 bita, ta funkcija se zove <code>below</code> u zadatku <a href="../problems/leetcode_0380_insert_delete_getrandom_o1/index.html#niz_i_mapa">380. Insert Delete GetRandom O(1)</a> i na stranici <a href="../algorithms/reservoir_sampling/index.html">Reservoir sampling</a>.</p></div></section>
+<section><h3>Seme bez spoljnog paketa</h3><div><p>Standardna biblioteka nema generator, ali <a href="hashmap.html">HashMap</a> mora da ima slučajne ključeve, da niko ne bi mogao da namesti sudare. Njih može da uzme i program:</p>
+<pre><span class="t-kw">use</span> std::collections::hash_map::<span class="t-ty">RandomState</span>;
+<span class="t-kw">use</span> std::hash::<span class="t-ty">BuildHasher</span>;
+
+<span class="t-kw">let</span> seed: <span class="t-ty">u64</span> = <span class="t-ty">RandomState</span>::new().hash_one(<span class="t-num">0</span>);
+<span class="t-kw">let</span> again: <span class="t-ty">u64</span> = <span class="t-ty">RandomState</span>::new().hash_one(<span class="t-num">0</span>);
+assert_ne!(seed, again); <span class="t-com">// svaki RandomState ima druge ključeve</span></pre>
+<p>Za testove i animacije seme treba da bude <b>zadato</b>. Inače greška koja se jednom pojavi ne može da se ponovi. Zato struktura obično ima dva načina pravljenja: <code>new()</code> sa semenom iz sistema i <code>with_seed(seed)</code>.</p></div></section>
+<section><h3>Kako se proverava da je izbor pošten</h3><div><p>Test koji gleda samo da li je rezultat dozvoljen ne vidi pristrasnost. Dve provere pomažu:</p>
+<ul><li><b>Nabrajanje.</b> Kad ishoda ima malo, prođu se svi i prebroji se koliko puta izađe koji rezultat, kao gore.</li><li><b>Hi-kvadrat.</b> Izvuče se mnogo puta, i za svaki ishod se sabere <code>(dobijeno − očekivano)² / očekivano</code>. Mali zbir znači da se odstupanja mogu objasniti slučajem.</li></ul>
+<p>Česta greška nije u generatoru nego u upotrebi: broj je ravnomeran, ali više brojeva vodi do istog člana. Kako rupa u nizu udvostruči šansu susedu, vidi se na slici u zadatku <a href="../problems/leetcode_0380_insert_delete_getrandom_o1/index.html#ista_sansa">380</a>.</p></div></section>
+<section><h3>Kada ne koristiti</h3><div><p>Ovakav generator nije za lozinke, ključeve i oznake sesija. Ko vidi nekoliko brojeva, može da izračuna stanje i sve sledeće. Za to služe generatori operativnog sistema, u Rustu preko paketa kao što je <code>getrandom</code>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0380_insert_delete_getrandom_o1/index.html">380. Insert Delete GetRandom O(1)</a>: Skup u kom su dodavanje, izbacivanje i izvlačenje slučajnog člana O(1).</li><li><a href="../problems/leetcode_0381_insert_delete_getrandom_o1_duplicates_allowed/index.html">381. Insert Delete GetRandom O(1) - Duplicates allowed</a>: Zbirka sa ponavljanjem u kojoj su dodavanje, izbacivanje i izvlačenje O(1), a šansa je srazmerna broju primeraka.</li><li><a href="../problems/leetcode_0382_linked_list_random_node/index.html">382. Linked List Random Node</a>: Vrednost slučajnog čvora povezane liste, svaki sa istom šansom, i kad se dužina ne zna.</li><li><a href="../problems/leetcode_0384_shuffle_an_array/index.html">384. Shuffle an Array</a>: Slučajan raspored niza, tako da je svih n! rasporeda jednako verovatno.</li><li><a href="../problems/leetcode_0398_random_pick_index/index.html">398. Random Pick Index</a>: Slučajno mesto zadatog broja u nizu sa ponavljanjima, svako pojavljivanje sa istom šansom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="pomeranje-bitova.html">Bit shifts</a><a class="tag" href="fiser-jejtsovo-mesanje.html">Fisher-Yates shuffle</a><a class="tag" href="hashset.html">HashSet</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a><a class="tag" href="swap-remove.html">swap_remove</a><a class="tag" href="wrapping-add.html">wrapping_add</a><a class="tag" href="xor.html">XOR</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":43,"of":60,"prev":{"name":"Queue","href":"red.html"},"next":{"name":"Recursion","href":"rekurzija.html"}}]);</script>
+</body>
+</html>

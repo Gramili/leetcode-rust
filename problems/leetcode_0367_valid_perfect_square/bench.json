@@ -1,0 +1,38 @@
+{
+  "random": [
+    {"n": 1, "odd_numbers": 2.8, "binary_search": 4.6, "newton": 18.3, "float_sqrt": 7.0, "newton_loop": 10.3, "plain_newton": 18.1},
+    {"n": 10, "odd_numbers": 5.2, "binary_search": 19.8, "newton": 6.3, "float_sqrt": 10.3, "newton_loop": 14.0, "plain_newton": 18.8},
+    {"n": 100, "odd_numbers": 11.7, "binary_search": 32.7, "newton": 7.8, "float_sqrt": 10.2, "newton_loop": 19.6, "plain_newton": 18.8},
+    {"n": 1000, "odd_numbers": 24.6, "binary_search": 47.7, "newton": 7.6, "float_sqrt": 10.3, "newton_loop": 20.3, "plain_newton": 18.8},
+    {"n": 10000, "odd_numbers": 58.2, "binary_search": 66.1, "newton": 7.8, "float_sqrt": 10.3, "newton_loop": 22.4, "plain_newton": 18.8},
+    {"n": 100000, "odd_numbers": 154.3, "binary_search": 82.3, "newton": 7.6, "float_sqrt": 10.3, "newton_loop": 24.3, "plain_newton": 18.8},
+    {"n": 1000000, "odd_numbers": 467.4, "binary_search": 86.7, "newton": 7.8, "float_sqrt": 10.3, "newton_loop": 21.9, "plain_newton": 18.8},
+    {"n": 10000000, "odd_numbers": 1472.2, "binary_search": 94.8, "newton": 7.9, "float_sqrt": 10.3, "newton_loop": 20.9, "plain_newton": 18.8},
+    {"n": 100000000, "odd_numbers": 4646.6, "binary_search": 102.4, "newton": 7.8, "float_sqrt": 10.3, "newton_loop": 32.4, "plain_newton": 18.8},
+    {"n": 2147483647, "odd_numbers": 21724.4, "binary_search": 109.1, "newton": 8.0, "float_sqrt": 10.3, "newton_loop": 32.2, "plain_newton": 18.8}
+  ],
+  "square": [
+    {"n": 1, "odd_numbers": 2.8, "binary_search": 4.6, "newton": 18.3, "float_sqrt": 7.0, "newton_loop": 10.3, "plain_newton": 18.2},
+    {"n": 10, "odd_numbers": 6.1, "binary_search": 10.1, "newton": 18.9, "float_sqrt": 8.1, "newton_loop": 10.3, "plain_newton": 18.8},
+    {"n": 100, "odd_numbers": 10.9, "binary_search": 25.1, "newton": 18.9, "float_sqrt": 9.2, "newton_loop": 18.7, "plain_newton": 18.8},
+    {"n": 1000, "odd_numbers": 24.1, "binary_search": 42.8, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 16.0, "plain_newton": 18.8},
+    {"n": 10000, "odd_numbers": 57.7, "binary_search": 61.0, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 14.8, "plain_newton": 18.8},
+    {"n": 100000, "odd_numbers": 153.7, "binary_search": 76.1, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 23.1, "plain_newton": 18.8},
+    {"n": 1000000, "odd_numbers": 467.7, "binary_search": 80.1, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 18.3, "plain_newton": 18.8},
+    {"n": 10000000, "odd_numbers": 1471.1, "binary_search": 85.4, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 19.8, "plain_newton": 18.9},
+    {"n": 100000000, "odd_numbers": 4646.9, "binary_search": 93.3, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 32.3, "plain_newton": 18.9},
+    {"n": 2147483647, "odd_numbers": 21736.5, "binary_search": 99.3, "newton": 18.9, "float_sqrt": 10.3, "newton_loop": 33.2, "plain_newton": 18.8}
+  ],
+  "mixed": [
+    {"n": 1, "odd_numbers": 2.8, "binary_search": 4.6, "newton": 18.3, "float_sqrt": 7.0, "newton_loop": 10.3, "plain_newton": 18.1},
+    {"n": 10, "odd_numbers": 5.9, "binary_search": 15.3, "newton": 12.8, "float_sqrt": 9.2, "newton_loop": 14.3, "plain_newton": 18.6},
+    {"n": 100, "odd_numbers": 10.9, "binary_search": 30.9, "newton": 16.7, "float_sqrt": 9.8, "newton_loop": 24.4, "plain_newton": 18.8},
+    {"n": 1000, "odd_numbers": 24.0, "binary_search": 47.7, "newton": 14.9, "float_sqrt": 10.3, "newton_loop": 22.5, "plain_newton": 18.8},
+    {"n": 10000, "odd_numbers": 57.6, "binary_search": 65.3, "newton": 14.9, "float_sqrt": 10.3, "newton_loop": 27.2, "plain_newton": 18.8},
+    {"n": 100000, "odd_numbers": 154.0, "binary_search": 81.3, "newton": 14.6, "float_sqrt": 10.3, "newton_loop": 32.7, "plain_newton": 18.9},
+    {"n": 1000000, "odd_numbers": 466.6, "binary_search": 84.2, "newton": 14.7, "float_sqrt": 10.3, "newton_loop": 28.3, "plain_newton": 18.8},
+    {"n": 10000000, "odd_numbers": 1473.2, "binary_search": 91.9, "newton": 14.8, "float_sqrt": 10.3, "newton_loop": 33.2, "plain_newton": 18.8},
+    {"n": 100000000, "odd_numbers": 4653.2, "binary_search": 99.0, "newton": 14.6, "float_sqrt": 10.3, "newton_loop": 36.9, "plain_newton": 18.8},
+    {"n": 2147483647, "odd_numbers": 21655.8, "binary_search": 106.8, "newton": 14.7, "float_sqrt": 10.3, "newton_loop": 37.3, "plain_newton": 18.8}
+  ]
+}

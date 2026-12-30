@@ -48,7 +48,9 @@ assert!(!is_subsequence("lok", "koleno"));
 assert!(is_subsequence("", "koleno"));
 ```
 
-Ovde je [pohlepni izbor](pojam:pohlepni-izbor) ispravan. Ako se prvo slovo uzme što ranije, za ostala ostaje najduži mogući ostatak. Ko god je uspeo sa kasnijim slovom, uspeo bi i sa ranijim.
+To je zadatak [Is Subsequence](problem:0392#dva_pokazivaca). Ovde je [pohlepni izbor](pojam:pohlepni-izbor) ispravan. Ako se prvo slovo uzme što ranije, za ostala ostaje najduži mogući ostatak. Ko god je uspeo sa kasnijim slovom, uspeo bi i sa ranijim. [Slika dokaza](problem:0392#zadatak) premešta slovo po slovo.
+
+Kad se nad istim dugim tekstom pita mnogo puta, isplati se priprema: [tabela sledećih pojava](problem:0392#tabela) ili [spisak mesta](problem:0392#spiskovi) za svako slovo.
 
 ## Na koliko načina
 

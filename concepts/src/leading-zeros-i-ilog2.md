@@ -94,6 +94,19 @@ assert_eq!((a ^ b).leading_zeros(), 3); // oba počinju sa 001
 
 Kad su brojevi jednaki, XOR je nula i `leading_zeros` vrati punu širinu, što je i tačan odgovor. Na tome počiva rešenje zadatka [Bitwise AND of Numbers Range](problem:0201#razlika).
 
+## Vodeće jedinice
+
+`leading_ones` broji jedinice ispred prve nule. Isto je što i `leading_zeros` nad obrnutim bitovima:
+
+```rust
+assert_eq!(0b1110_0010_u8.leading_ones(), 3);
+assert_eq!((!0b1110_0010_u8).leading_zeros(), 3);
+assert_eq!(0b0111_1111_u8.leading_ones(), 0);
+assert_eq!(u8::MAX.leading_ones(), 8);
+```
+
+U zapisu [UTF-8](pojam:utf-8) taj broj kaže koliko bajtova ima znak, i zadatak [UTF-8 Validation](problem:0393#grupa) ga koristi kao dužinu. Širina tipa je ovde presudna: isti broj kao pozitivan `i32` ima nulu ispred, pa je rezultat 0. Zato se prvo pretvori u `u8`.
+
 ## Stepeni dvojke
 
 ```rust

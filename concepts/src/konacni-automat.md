@@ -84,7 +84,7 @@ fn without_notes(text: &str) -> String {
 assert_eq!(without_notes("ab[xy]c[z]"), "abc");
 ```
 
-U zadatku [String to Integer (atoi)](problem:0008#automat) se na isti način usput gradi broj. U zadatku [Valid Number](problem:0065#tabela) prelazi su zapisani kao prava tabela, niz od osam redova i pet kolona.
+U zadatku [String to Integer (atoi)](problem:0008#automat) se na isti način usput gradi broj. U zadatku [Valid Number](problem:0065#tabela) prelazi su zapisani kao prava tabela, niz od osam redova i pet kolona. Najmanji koristan primer je [provera zapisa UTF-8](problem:0393#stanja): stanje je broj bajtova koji nedostaju, a peto stanje je greška iz koje nema izlaza.
 
 ## Više stanja odjednom
 

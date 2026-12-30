@@ -118,10 +118,12 @@ Pokazivači se kreću samo u jednom smeru, pa zajedno naprave najviše n koraka:
 
 ## Na šta paziti
 
-- Traženje zbira sa krajeva traži **sortiran** niz. Nad nesortiranim tiho daje pogrešan odgovor. Niz ipak ne mora uvek da bude sortiran: u zadatku [Container With Most Water](problem:0011#dva_pokazivaca) se odbacuje niža linija, jer sa bilo kojom drugom čini uži par, a voda ne može da bude viša od nje. U zadatku [Trapping Rain Water](problem:0042#dva_pokazivaca) se pomera strana sa nižim stubom, jer je njena ivica već konačna.
+- Traženje zbira sa krajeva traži **sortiran** niz. Nad nesortiranim tiho daje pogrešan odgovor. Niz ipak ne mora uvek da bude sortiran: u zadatku [Container With Most Water](problem:0011#dva_pokazivaca) se odbacuje niža linija, jer sa bilo kojom drugom čini uži par, a voda ne može da bude viša od nje. U zadatku [Trapping Rain Water](problem:0042#dva_pokazivaca) se pomera strana sa nižim stubom, jer je njena ivica već konačna. U zadatku [Sort Transformed Array](problem:0360#dva_pokazivaca) su na krajevima najveće ili najmanje vrednosti parabole, pa svaki korak popuni jedno mesto odgovora.
 - Uslov je `l < r`, a ne `l <= r`, kad se traže dva različita elementa.
 - Kod praznog niza `len() - 1` ne sme da se izračuna, jer je `usize` bez znaka. Pomažu `checked_sub` ili `saturating_sub`.
 
 Primer primene, korak po korak: [Two Sum](problem:0001#dva_pokazivaca).
+
+Pokazivači mogu da idu i kroz dva različita teksta. U zadatku [Is Subsequence](problem:0392#dva_pokazivaca) jedan čeka na slovu koje se traži, a drugi ide kroz duži tekst.
 
 Sa još jednim brojem, koji bira spoljna petlja, isti postupak rešava [3Sum](problem:0015#dva_pokazivaca), a sa još dva [4Sum](problem:0018#dva_pokazivaca). Kad se traži najbliži, a ne tačan zbir, vidi [3Sum Closest](problem:0016#dva_pokazivaca). Ponovljena rešenja se izbegavaju [preskakanjem duplikata](pojam:preskakanje-duplikata).

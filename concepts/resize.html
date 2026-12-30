@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>resize</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">resize</h1><p>Dovede Vec na zadatu dužinu; ako mora da poraste, nova mesta popuni istom vrednošću.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.resize" target="_blank" rel="noopener">Vec::resize ↗</a><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.resize_with" target="_blank" rel="noopener">Vec::resize_with ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>resize(len, value)</code> postavi dužinu na <code>len</code>. Ako je niz bio kraći, na kraj doda onoliko kopija vrednosti <code>value</code> koliko nedostaje. Ako je bio duži, višak odbaci, isto kao <a href="truncate.html">truncate</a>.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> numbers = vec![<span class="t-num">4</span>, <span class="t-num">7</span>];
+numbers.resize(<span class="t-num">5</span>, <span class="t-num">1</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>]);
+
+numbers.resize(<span class="t-num">3</span>, <span class="t-num">9</span>);
+assert_eq!(numbers, [<span class="t-num">4</span>, <span class="t-num">7</span>, <span class="t-num">1</span>]);</pre>
+<div class="strip"><div class="step"><span>pre         </span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span></div></div><div class="step"><span>resize(5, 1)</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span><span class="c found"><b>1</b></span></div></div><div class="step"><span>resize(3, 9)</span><div class="cells"><span class="c "><b>4</b></span><span class="c "><b>7</b></span><span class="c "><b>1</b></span><span class="c dim"><b>1</b></span><span class="c dim"><b>1</b></span></div></div></div>
+<p>Prvi argument je <b>nova dužina</b>, a ne broj mesta koja se dodaju. Kad je jednaka trenutnoj, ne dešava se ništa, i vrednost se nigde ne upiše.</p></div></section>
+<section><h3>Popunjavanje do određenog mesta</h3><div><p>Baš to što se zadaje dužina, a ne broj, čini <code>resize</code> zgodnim kad se niz gradi od delova sa istom vrednošću. Za svaki deo se kaže samo <b>dokle</b> važi:</p>
+<pre><span class="t-com">/// Parovi (dokle, vrednost); svaki deo počinje gde se prethodni završio.</span>
+<span class="t-kw">fn</span> steps(parts: &amp;[(<span class="t-ty">usize</span>, <span class="t-ty">i32</span>)]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> out = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;(until, value) <span class="t-kw">in</span> parts {
+        out.resize(until, value);
+    }
+    out
+}
+
+assert_eq!(steps(&amp;[(<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">5</span>, <span class="t-num">0</span>), (<span class="t-num">6</span>, <span class="t-num">8</span>)]), [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">8</span>]);
+assert_eq!(steps(&amp;[(<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">2</span>, <span class="t-num">7</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>)]), [<span class="t-num">5</span>, <span class="t-num">5</span>, <span class="t-num">1</span>]); <span class="t-com">// prazan deo</span></pre>
+<p>Drugi poziv pokazuje prazan deo: dva puta ista granica, i drugi put se ništa ne doda. Poseban uslov za to nije potreban. Tako zadatak <a href="../problems/leetcode_0370_range_addition/index.html#dogadjaji">Range Addition</a> piše vrednosti između dva događaja.</p>
+<p>Granice pritom moraju da <b>rastu</b>. Manja granica ne preskoči deo, nego skrati niz, i ono što je već upisano nestane bez ikakve poruke.</p></div></section>
+<section><h3>Srodne metode</h3><div><div class="scroll"><table><thead><tr><th>Treba</th><th>Uzmi</th></tr></thead><tbody><tr><td>nov niz od istih vrednosti</td><td><code>vec![value; len]</code></td></tr><tr><td>prepisati postojeća mesta</td><td><a href="fill.html">fill</a></td></tr><tr><td>dovesti niz na dužinu</td><td><code>resize</code></td></tr><tr><td>samo skratiti</td><td><a href="truncate.html">truncate</a></td></tr><tr><td>dodati različite vrednosti</td><td><a href="extend.html">extend</a></td></tr></tbody></table></div>
+<p><code>fill</code> i <code>resize</code> se dopunjuju: prvi menja ono što već postoji, drugi dodaje ono čega nema. Zato je i za pražnjenje bafera koji se ponovo koristi dovoljno <code>clear</code> pa <code>resize</code>: posle <code>clear</code> je dužina nula, pa sva mesta dobiju novu vrednost.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> counts = vec![<span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">4</span>];
+counts.clear();
+counts.resize(<span class="t-num">5</span>, <span class="t-num">0</span>);
+assert_eq!(counts, [<span class="t-num">0</span>; <span class="t-num">5</span>]);</pre>
+<p>Bez <code>clear</code> bi prva tri mesta zadržala stare brojeve.</p></div></section>
+<section><h3>Kad vrednost ne sme da se kopira</h3><div><p><code>resize</code> traži da tip ume <a href="clone.html">clone</a>, jer od jedne vrednosti pravi više njih. Kad to nije moguće ili nije poželjno, <code>resize_with</code> umesto vrednosti dobija funkciju koja se zove za svako novo mesto:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> next = <span class="t-num">10</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ids = vec![<span class="t-num">1</span>, <span class="t-num">2</span>];
+ids.resize_with(<span class="t-num">5</span>, || {
+    next += <span class="t-num">1</span>;
+    next
+});
+assert_eq!(ids, [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">11</span>, <span class="t-num">12</span>, <span class="t-num">13</span>]);
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rows: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; = <span class="t-ty">Vec</span>::new();
+rows.resize_with(<span class="t-num">3</span>, <span class="t-ty">Vec</span>::new); <span class="t-com">// tri nezavisna prazna reda</span>
+rows[<span class="t-num">0</span>].push(<span class="t-num">5</span>);
+assert_eq!(rows, [vec![<span class="t-num">5</span>], vec![], vec![]]);</pre></div></section>
+<section><h3>Cena</h3><div><p>Rast košta onoliko koliko se mesta doda, a skraćivanje koliko se elemenata odbaci. Ako kapacitet nije dovoljan, ceo niz se seli na veće mesto. Kad se konačna dužina zna unapred, <a href="with-capacity.html">with_capacity</a> to sprečava:</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> out: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::with_capacity(<span class="t-num">100</span>);
+<span class="t-kw">let</span> place = out.as_ptr();
+<span class="t-kw">for</span> part <span class="t-kw">in</span> <span class="t-num">1</span>..=<span class="t-num">10</span> {
+    out.resize(part * <span class="t-num">10</span>, part <span class="t-kw">as</span> <span class="t-ty">i32</span>);
+}
+assert_eq!(out.len(), <span class="t-num">100</span>);
+assert_eq!(out.as_ptr(), place); <span class="t-com">// niz se nijednom nije selio</span></pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dužina, ne broj mesta.</b> Za još pet mesta piše se <code>v.resize(v.len() + 5, 0)</code>.</li><li><b>Stare vrednosti ostaju.</b> <code>resize(n, 0)</code> ne postavlja ceo niz na nulu, nego samo ono što je dodato.</li><li><b>Kopija deli ono što i <code>clone</code> deli.</b> Za <code>Rc</code> sva nova mesta pokazuju na isti sadržaj. Za <code>Vec</code> je svaka kopija nezavisna.</li><li><b>Nije isto što i <code>reserve</code>.</b> <code>reserve</code> samo zauzme mesto, a dužina ostaje ista, pa indeks i dalje ne sme da ga dira.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0370_range_addition/index.html">370. Range Addition</a>: Niz nula posle mnogo naredbi oblika „od mesta a do mesta b dodaj v“.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="niz-razlika.html">Difference array</a><a class="tag" href="extend.html">extend</a><a class="tag" href="fill.html">fill</a><a class="tag" href="push-i-pop.html">push and pop</a><a class="tag" href="repeat.html">repeat</a><a class="tag" href="truncate.html">truncate</a><a class="tag" href="vec.html">Vec</a><a class="tag" href="with-capacity.html">with_capacity</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":78,"of":122,"prev":{"name":"repeat","href":"repeat.html"},"next":{"name":"retain","href":"retain.html"}}]);</script>
+</body>
+</html>

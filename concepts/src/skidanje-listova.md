@@ -2,7 +2,7 @@
 title: Leaf peeling
 serbian: Skidanje listova
 summary: Iz neusmerenog grafa se skida čvor po čvor koji ima samo jednu vezu. Stablo tako nestane celo, a ono što ostane sadrži krug.
-related: kanov-algoritam, graf, disjunktni-skupovi, xor, pretraga-u-dubinu, topolosko-sortiranje, centar-stabla, premestanje-korena
+related: kanov-algoritam, od-dece-ka-roditelju, graf, disjunktni-skupovi, xor, pretraga-u-dubinu, topolosko-sortiranje, centar-stabla, premestanje-korena
 ---
 ## Ideja
 
@@ -73,6 +73,12 @@ Ni red čekanja ne treba. Skidanje menja samo jednog suseda, pa novi list može 
 
 - **Sredina stabla.** Kad se listovi skidaju u krugovima, svi trenutni odjednom, poslednji preostali čvor (ili dva) je sredina najdužeg puta. Otuda se do svih ostalih stiže u najmanje koraka. Za to redosled jeste važan, pa je potreban red, ili niz listova sa granicom između krugova. Tako radi [izabrano rešenje](problem:0310#listovi) zadatka Minimum Height Trees, a zašto je to baš sredina piše na stranici [Tree center](pojam:centar-stabla).
 - **Obrada od dece ka roditeljima.** Svaki čvor se skine tek pošto su skinuti svi iza njega. Zato se pri skidanju u suseda može preneti zbir ili najveća vrednost, bez rekurzije i bez biranja korena.
+
+## Kad stablo ima koren
+
+U stablu sa korenom se zna ko je kome roditelj, pa je list čvor **bez dece**, a ne čvor sa jednom vezom. Razlika se vidi kod korena koji ima jedno dete: u neusmerenom grafu bi i on bio list, a ovde čeka da sve ispod njega otpadne. Lanac se zato skida samo sa donjeg kraja, a ne sa oba.
+
+Tada skidanje i ne mora da se radi. Čvor otpada prvi krug posle poslednjeg od svoje dece, pa je broj kruga njegova visina od dna, i računa se jednim obilaskom [od dece ka roditelju](pojam:od-dece-ka-roditelju). Sva tri načina, stvarno skidanje, brojači dece i visina, porede se u zadatku [Find Leaves of Binary Tree](problem:0366#visina).
 
 ## Kada ne pomaže
 

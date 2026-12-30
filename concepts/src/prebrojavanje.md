@@ -131,6 +131,10 @@ assert_eq!(anagram_starts("abab", "ab"), [0, 1, 2]);
 
 Umesto dve tabele, koliko treba i koliko ima, dovoljna je jedna sa razlikom. Isti postupak, samo sa celim rečima umesto slova, je [rešenje zadatka 30](problem:0030#brojevi).
 
+## Ima li dovoljno
+
+Kad se ne pita da li su dve tabele iste, nego da li jedna **pokriva** drugu, broji se zaliha, pa se troši. Prva nula koja zatreba znači „nema dovoljno“, i dalje ne mora da se čita: [Ransom Note](problem:0383#izvor). Može i obrnuto, da se prebroji ono što treba, pa se zaliha čita dok se sve ne nađe.
+
 ## Kad je dovoljna parnost
 
 Ponekad broj uopšte nije bitan, nego samo da li je paran. Tada umesto brojača služi jedan bit, a svih 26 staje u jedan broj; vidi [Parity](pojam:parnost) i zadatak [Palindrome Permutation](problem:0266#maska).

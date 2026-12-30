@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimax</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Minimax</h1><p><b>Minimaks.</b> Izbor sa najmanjim najgorim ishodom. Smenjuju se onaj ko bira najmanje i protivnik, ili okolnost, koji uvek odgovara najgorim.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Treba izabrati nešto, a ishod ne zavisi samo od tog izbora. Postoji i drugi deo, na koji ne možeš da utičeš: potez protivnika, zamišljen broj, podaci koji će stići. Pitanje glasi: koji izbor je najbolji <b>ako se posle njega desi najgore</b>?</p>
+<p>Odgovor se računa u dva koraka:</p>
+<ol><li>za svaki svoj izbor nađi najgori ishod, dakle <b>najveću</b> cenu;</li><li>od tih najgorih uzmi <b>najmanju</b>.</li></ol>
+<p>Otuda i ime, od <i>minimum</i> i <i>maximum</i>: najmanji od najvećih.</p></div></section>
+<section><h3>Slika</h3><div><p>Tri izbora, i za svaki tri moguća ishoda. Brojevi su cene. Narandžast je najgori ishod u redu, a zelen je najmanji među najgorima:</p>
+<div class="strip"><div class="step"><span>izbor A</span><div class="cells"><span class="c "><b>2</b></span><span class="c compare"><b>9</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>izbor B</span><div class="cells"><span class="c "><b>5</b></span><span class="c found"><b>6</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>izbor C</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c compare"><b>8</b></span></div></div></div>
+<p>Izbor C ima najbolje pojedinačne ishode, a i najmanji prosek. Izbor B ipak ima najmanji najgori: ma šta se desilo, cena nije preko 6. Minimaks bira B.</p>
+<pre><span class="t-kw">let</span> outcomes = [[<span class="t-num">2</span>, <span class="t-num">9</span>, <span class="t-num">4</span>], [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">5</span>], [<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">8</span>]];
+<span class="t-kw">let</span> worst = outcomes.map(|row| row.into_iter().max().unwrap());
+assert_eq!(worst, [<span class="t-num">9</span>, <span class="t-num">6</span>, <span class="t-num">8</span>]);
+assert_eq!(worst.iter().min(), <span class="t-ty">Some</span>(&amp;<span class="t-num">6</span>));</pre>
+<p>Obrnut redosled, najveći od najmanjih, daje drugi broj i odgovara na drugo pitanje: tada se bira <b>pošto</b> se ishod sazna. Ko bira kasnije, zna više, pa mu nikad nije gore.</p></div></section>
+<section><h3>Više poteza zaredom</h3><div><p>Kad posle ishoda sledi nov izbor, pravilo se primenjuje na svakom nivou. Najzgodnije je kao rekurzija: cena stanja je najmanje, po mojim izborima, od najvećeg, po odgovorima protivnika, od cene onoga što ostane.</p>
+<p>Primer iz zadatka <a href="../problems/leetcode_0375_guess_number_higher_or_lower_2/index.html#zadatak">Guess Number Higher or Lower II</a>: pogađa se broj od <code>low</code> do <code>high</code>, a svaki promašaj košta koliko i pitani broj. Pitanje se bira, a stranu na kojoj je zamišljeni broj bira protivnik.</p>
+<pre><span class="t-kw">fn</span> cost(low: <span class="t-ty">u32</span>, high: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">if</span> low &gt;= high {
+        <span class="t-kw">return</span> <span class="t-num">0</span>; <span class="t-com">// jedan broj je poznat i bez pitanja</span>
+    }
+    (low..=high)
+        .map(|x| {
+            <span class="t-com">// protivnik bira skuplju stranu</span>
+            x + cost(low, x - <span class="t-num">1</span>).max(cost(x + <span class="t-num">1</span>, high))
+        })
+        .min() <span class="t-com">// a pitanje biramo mi</span>
+        .unwrap()
+}
+
+assert_eq!(cost(<span class="t-num">1</span>, <span class="t-num">2</span>), <span class="t-num">1</span>);
+assert_eq!(cost(<span class="t-num">1</span>, <span class="t-num">8</span>), <span class="t-num">12</span>);</pre>
+<p>Za brojeve od 1 do 8 izgleda ovako. Prvi red je pitani broj, a druga dva su cene strana:</p>
+<div class="strip"><div class="step"><span>prvo pitanje   </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>6</b></span><span class="c "><b>7</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>manji od njega </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c "><b>6</b></span><span class="c compare"><b>8</b></span><span class="c compare"><b>10</b></span></div></div><div class="step"><span>veći od njega  </span><div class="cells"><span class="c compare"><b>12</b></span><span class="c compare"><b>12</b></span><span class="c compare"><b>12</b></span><span class="c compare"><b>12</b></span><span class="c compare"><b>7</b></span><span class="c compare"><b>7</b></span><span class="c "><b>0</b></span><span class="c "><b>0</b></span></div></div><div class="step"><span>u najgorem     </span><div class="cells"><span class="c "><b>13</b></span><span class="c "><b>14</b></span><span class="c "><b>15</b></span><span class="c "><b>16</b></span><span class="c found"><b>12</b></span><span class="c "><b>13</b></span><span class="c "><b>15</b></span><span class="c "><b>18</b></span></div></div></div>
+<p>Sredina, 4, nije najbolje prvo pitanje: desna strana ima veće brojeve, pa je skuplja. Najbolje je mesto na kom se cene dve strane približe.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Zaključak ide od kraja ka početku.</p>
+<ul><li><b>Dovoljno je.</b> Ako se uvek igra izabrani potez, cena ne može da pređe izračunatu: u svakom koraku je računato na najskuplji odgovor, a stvarni je takav ili jeftiniji.</li><li><b>Manje nije moguće.</b> Za svaki drugi prvi potez postoji odgovor koji košta bar toliko. Protivnik ga samo treba da izabere.</li></ul>
+<p>Obe rečenice važe samo ako je izračunata cena onoga što ostaje tačna. Za najkraća stanja se zna odmah, a duža se sastavljaju od kraćih.</p></div></section>
+<section><h3>Protivnik ne mora da postoji</h3><div><p>U zadatku sa pogađanjem broja niko ne igra protiv nas: broj je zamišljen unapred. Ipak se računa kao da ga neko bira usput, tako da nam bude najgore. Razlog je reč „sigurno“. Plan mora da uspe za <b>svaki</b> broj, a cena plana je ona za najnepovoljniji.</p>
+<p>Isto pitanje se krije iza svakog „u najgorem slučaju“. <a href="binarna-pretraga.html">Binarna pretraga</a> je minimaks u kom svako pitanje košta jednako. Tada je skuplja strana ona sa više mogućnosti, pa je najbolje podeliti ih na pola.</p></div></section>
+<section><h3>Kad se dobija i gubi u istoj igri</h3><div><p>U igrama u kojima jedan dobija tačno ono što drugi gubi nisu potrebne dve funkcije, jedna za najmanje i jedna za najveće. Vrednost se uvek gleda iz ugla onoga ko je na potezu, a protivnikova se oduzme. Taj zapis se zove <b>negamaks</b>. Primer sa uzimanjem brojeva sa kraja reda je na stranici <a href="teorija-igara.html">Teorija igara</a>.</p>
+<p>Kad ishod može da bude samo pobeda ili poraz, minimaks postaje „postoji potez posle kog protivnik gubi“, kao u zadatku <a href="../problems/leetcode_0292_nim_game/index.html#rekurzija">Nim Game</a>.</p></div></section>
+<section><h3>Kako da ne traje predugo</h3><div><p>Čista rekurzija prolazi kroz sve nizove poteza. Tri su uobičajena leka:</p>
+<ul><li><b><a href="memoizacija.html">Memoizacija</a> ili tabela.</b> Isto stanje se ne računa dvaput. U zadatku sa pogađanjem je stanje deo opsega, pa je to <a href="dp-po-intervalima.html">DP po intervalima</a>, i <a href="../problems/leetcode_0375_guess_number_higher_or_lower_2/index.html#tabela">tabela</a> zameni eksponencijalno mnogo poziva sa n² / 2 polja.</li><li><b>Osobina cena.</b> Ako jedna strana sa pomeranjem izbora samo poskupljuje, a druga samo pojeftinjuje, ne moraju da se probaju svi izbori. Tako <a href="../problems/leetcode_0375_guess_number_higher_or_lower_2/index.html#monotoni_red">monotoni red</a> skine još jedan stepen.</li><li><b><a href="odsecanje.html">Odsecanje</a>.</b> Kad se već zna izbor sa cenom 10, a kod sledećeg se naiđe na odgovor protivnika od 12, ostali njegovi odgovori ne moraju da se gledaju. Taj izbor je sigurno lošiji.</li></ul>
+<p>Poslednje, primenjeno na oba igrača, zove se <b>alfa-beta odsecanje</b>. Ovde je samo jedan nivo, i vidi se koliko je ishoda uopšte pogledano:</p>
+<pre><span class="t-com">/// Najmanji od najgorih, i koliko je ishoda pogledano.</span>
+<span class="t-kw">fn</span> best_choice(rows: &amp;[[<span class="t-ty">i32</span>; <span class="t-num">3</span>]]) -&gt; (<span class="t-ty">i32</span>, <span class="t-ty">usize</span>) {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> best, <span class="t-kw">mut</span> seen) = (<span class="t-ty">i32</span>::<span class="t-ty">MAX</span>, <span class="t-num">0</span>);
+    <span class="t-kw">for</span> row <span class="t-kw">in</span> rows {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> worst = <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>;
+        <span class="t-kw">for</span> &amp;outcome <span class="t-kw">in</span> row {
+            seen += <span class="t-num">1</span>;
+            worst = worst.max(outcome);
+            <span class="t-kw">if</span> worst &gt;= best {
+                <span class="t-kw">break</span>; <span class="t-com">// već nije bolje od najboljeg, ostalo je svejedno</span>
+            }
+        }
+        best = best.min(worst);
+    }
+    (best, seen)
+}
+
+<span class="t-com">// Od devet ishoda je pogledano šest.</span>
+assert_eq!(best_choice(&amp;[[<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">5</span>], [<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">4</span>], [<span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">1</span>]]), (<span class="t-num">6</span>, <span class="t-num">6</span>));
+<span class="t-com">// Isti izbori drugim redom: najbolji je poslednji, i ništa se ne preskoči.</span>
+assert_eq!(best_choice(&amp;[[<span class="t-num">9</span>, <span class="t-num">2</span>, <span class="t-num">4</span>], [<span class="t-num">1</span>, <span class="t-num">8</span>, <span class="t-num">1</span>], [<span class="t-num">5</span>, <span class="t-num">6</span>, <span class="t-num">5</span>]]), (<span class="t-num">6</span>, <span class="t-num">9</span>));</pre>
+<p>Koliko se uštedi zavisi od reda kojim se izbori gledaju. Što se dobar izbor nađe ranije, to se od ostalih više preskoči. Zato programi za šah prvo probaju poteze koji obećavaju.</p></div></section>
+<section><h3>Šta minimaks ne kaže</h3><div><ul><li><b>Prosek.</b> Izbor sa najmanjim najgorim ishodom ume u proseku da bude skuplji. Ako se isto radi hiljadu puta, a pojedinačna loša vrednost ne boli, prosek je bolja mera.</li><li><b>Kolika je verovatnoća najgoreg.</b> Ishod koji se dešava jednom u milion slučajeva broji se isto kao onaj svakodnevni.</li><li><b>Kako igrati protiv protivnika koji greši.</b> Izračunata vrednost je garancija. Protiv slabijeg protivnika drugi potez može da donese više, ali uz rizik.</li></ul></div></section>
+<section><h3>Gde se sreće van igara</h3><div><ul><li><b>Rok ili budžet koji ne sme da se probije.</b> Bira se plan kod kog je najduže moguće trajanje najkraće.</li><li><b>Raspodela posla.</b> Kad se poslovi dele na više mašina, čeka se najopterećenija. Traži se podela kod koje je najveće opterećenje najmanje. Tu protivnika nema, ali je oblik isti, najmanji od najvećih.</li><li><b>Provere sa različitom cenom.</b> Test sa većim opterećenjem traje duže, pa je bolje ne početi od sredine.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zamenjeni min i max.</b> Program tada računa šta bi bilo da protivnik pomaže. Rezultat je previše dobar, i na malim primerima se ne vidi. Proveri na primeru u kom su dve strane očigledno nejednake.</li><li><b>Sabiranje obe strane.</b> Desi se samo <b>jedan</b> odgovor protivnika, pa se uzima veća cena, a ne zbir.</li><li><b>Cena koraka na pogrešnom mestu.</b> U primeru sa brojevima se x dodaje i levoj i desnoj strani, pa može ispred. Kad cena zavisi od odgovora, mora unutar <code>max</code>.</li><li><b>Stanje koje se ponavlja.</b> Ako igra može da se vrati na isto stanje, rekurzija se ne završava. Tada treba ograničiti broj poteza.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>Bez pamćenja, za b izbora po potezu i d poteza, broj stanja je reda bᵈ. Sa pamćenjem je to broj različitih stanja puta broj izbora iz jednog. Alfa-beta u najboljem slučaju, uz dobar redosled, svede bᵈ na oko b na d/2, dakle za isto vreme gleda dvostruko dublje.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0375_guess_number_higher_or_lower_2/index.html">375. Guess Number Higher or Lower II</a>: Najmanje novca sa kojim se broj sigurno pogađa, kad promašaj košta koliko i pitani broj.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="teorija-igara.html">Game theory</a><a class="tag" href="dp-po-intervalima.html">Interval DP</a><a class="tag" href="memoizacija.html">Memoization</a><a class="tag" href="monotoni-red.html">Monotonic queue</a><a class="tag" href="odsecanje.html">Pruning</a><a class="tag" href="rekurzija.html">Recursion</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":107,"of":188,"prev":{"name":"Merging sorted arrays","href":"spajanje-sortiranih-nizova.html"},"next":{"name":"Minimum remaining values","href":"najmanje-mogucnosti-prvo.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "game": [
+    {"n": 1, "remove_from_list": 17.5, "track_head": 2.4, "mirror": 2.9, "bits": 2.3, "empty": 1.9},
+    {"n": 10, "remove_from_list": 75.0, "track_head": 8.2, "mirror": 9.9, "bits": 2.3, "empty": 1.9},
+    {"n": 100, "remove_from_list": 247.9, "track_head": 11.6, "mirror": 13.4, "bits": 2.3, "empty": 1.9},
+    {"n": 1000, "remove_from_list": 1527.7, "track_head": 14.5, "mirror": 16.1, "bits": 2.3, "empty": 1.9},
+    {"n": 10000, "remove_from_list": 12220.5, "track_head": 21.0, "mirror": 26.7, "bits": 2.3, "empty": 1.9},
+    {"n": 1000000, "remove_from_list": 1250341.8, "track_head": 28.0, "mirror": 40.0, "bits": 2.3, "empty": 1.9},
+    {"n": 1000000000, "remove_from_list": null, "track_head": 41.7, "mirror": 61.6, "bits": 2.3, "empty": 1.9}
+  ]
+}

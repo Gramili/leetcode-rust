@@ -2,7 +2,7 @@
 title: Modular arithmetic
 serbian: Modularna aritmetika
 summary: Računanje u krugu: posle poslednje vrednosti opet dolazi prva, pa se umesto broja pamti samo njegov ostatak.
-related: matematika, div-euclid, ciklus-i-korak, kanonski-oblik, kotrljajuci-hes, wrapping-add, najveci-zajednicki-delilac, rotiran-niz, digitalni-koren
+related: matematika, div-euclid, ciklus-i-korak, kanonski-oblik, kotrljajuci-hes, wrapping-add, najveci-zajednicki-delilac, rotiran-niz, digitalni-koren, ojlerova-teorema
 ---
 ## Ideja
 
@@ -34,6 +34,8 @@ assert_eq!(once, always);
 Razlog: broj je `k · n + ostatak`. Kad se dva takva saberu ili pomnože, svi članovi sa n su deljivi sa n i u ostatku nestaju. Zato međurezultat ne mora nikad da postane veliki. Na tome počiva [kotrljajući heš](pojam:kotrljajuci-hes).
 
 Isto pravilo objašnjava zašto zbir cifara čuva ostatak pri deljenju sa 9: 10 i 1 imaju isti ostatak, pa i svaki stepen desetke. Na tome počiva [digitalni koren](pojam:digitalni-koren).
+
+**Izložilac se ne svodi istim modulom.** Osnova stepena sme da se zameni ostatkom sa n, a izložilac ne: 2 na 4 je 16, sa modulom 3 ostatak 1, a 2 na 1 daje 2. Kojim brojem sme, kaže [Ojlerova teorema](pojam:ojlerova-teorema).
 
 **Deljenje ne sme.** 8 i 2 imaju isti ostatak sa modulom 6, a 8 / 2 = 4 i 2 / 2 = 1 nemaju. Ni poređenje ne prolazi: od dva mesta na krugu nijedno nije „veće“.
 
@@ -110,6 +112,17 @@ Ko ogroman broj koji ostane posle prelivanja ipak podeli sa 26, ne dobija ni pre
 assert_eq!(0_u8.wrapping_sub(1) % 26, 21); // treba 25
 assert_eq!(0_u8.wrapping_sub(1) % 16, 15); // 256 jeste deljivo sa 16
 ```
+
+## Ostatak kao brza provera
+
+Ostatak proizvoda zavisi samo od ostataka činilaca. Broj 4 pri deljenju sa 3 daje 1, pa ga daje i svaki stepen četvorke, a dvostruki stepen daje 2:
+
+```rust
+assert!((0..15).all(|x| 4_i32.pow(x) % 3 == 1));
+assert!((0..15).all(|x| 2 * 4_i32.pow(x) % 3 == 2));
+```
+
+Tako se u zadatku [Power of Four](problem:0342#ostatak) među stepenima dvojke prepoznaju stepeni četvorke. Obrnuto ne važi: i 7 daje ostatak 1, a nije stepen. Ostatak može sigurno da odbaci broj, ali sam ne može da ga potvrdi.
 
 ## Kretanje ukrug kroz niz
 

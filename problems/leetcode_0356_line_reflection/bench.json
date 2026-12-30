@@ -1,0 +1,20 @@
+{
+  "spread": [
+    {"n": 10, "brute_force": 318.4, "sorted_rows": 323.9, "hash_set": 651.4, "first_checked": 367.9, "fast_hash": 369.9, "pairs": 363.0, "only_free": 150.9},
+    {"n": 100, "brute_force": 7280.0, "sorted_rows": 3081.1, "hash_set": 7566.4, "first_checked": 3348.9, "fast_hash": 4820.3, "pairs": 4269.1, "only_free": 1337.9},
+    {"n": 1000, "brute_force": 567596.7, "sorted_rows": 48300.7, "hash_set": 76182.6, "first_checked": 51461.2, "fast_hash": 48865.6, "pairs": 62815.7, "only_free": 12928.4},
+    {"n": 10000, "brute_force": 99352441.0, "sorted_rows": 594832.3, "hash_set": 928599.0, "first_checked": 650586.3, "fast_hash": 668150.5, "pairs": 760307.2, "only_free": 326387.2}
+  ],
+  "rows": [
+    {"n": 10, "brute_force": 319.8, "sorted_rows": 331.5, "hash_set": 671.1, "first_checked": 379.1, "fast_hash": 418.1, "pairs": 377.2, "only_free": 151.1},
+    {"n": 100, "brute_force": 7273.1, "sorted_rows": 3123.7, "hash_set": 7695.8, "first_checked": 3391.6, "fast_hash": 4947.3, "pairs": 4070.0, "only_free": 1325.2},
+    {"n": 1000, "brute_force": 566950.7, "sorted_rows": 47893.9, "hash_set": 76221.0, "first_checked": 50999.1, "fast_hash": 48909.2, "pairs": 58747.6, "only_free": 12940.4},
+    {"n": 10000, "brute_force": 99592509.0, "sorted_rows": 590828.2, "hash_set": 928581.5, "first_checked": 644976.0, "fast_hash": 667126.0, "pairs": 717199.7, "only_free": 331834.4}
+  ],
+  "random": [
+    {"n": 10, "brute_force": 188.2, "sorted_rows": 308.8, "hash_set": 477.4, "first_checked": 188.5, "fast_hash": 326.8, "pairs": 348.0, "only_free": 151.4},
+    {"n": 100, "brute_force": 1721.5, "sorted_rows": 2885.1, "hash_set": 5720.8, "first_checked": 1720.2, "fast_hash": 4424.8, "pairs": 3752.6, "only_free": 1322.3},
+    {"n": 1000, "brute_force": 17663.9, "sorted_rows": 46468.4, "hash_set": 56263.7, "first_checked": 17669.0, "fast_hash": 43178.1, "pairs": 57163.5, "only_free": 12909.8},
+    {"n": 10000, "brute_force": 391397.6, "sorted_rows": 577954.7, "hash_set": 716012.5, "first_checked": 391572.2, "fast_hash": 564359.5, "pairs": 701672.7, "only_free": 327595.4}
+  ]
+}

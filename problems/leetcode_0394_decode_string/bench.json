@@ -1,0 +1,30 @@
+{
+  "mixed": [
+    {"n": 10, "innermost": 136.1, "recursion": 132.2, "stack": 152.8, "one_output": 117.7, "one_simple": 123.0, "one_bytes": 129.2, "stack_repeat": 179.6, "plain_innermost": 28.4, "plain_recursion": 179.9, "plain_stack": 206.0, "plain_one_output": 103.5},
+    {"n": 100, "innermost": 325.2, "recursion": 419.4, "stack": 448.7, "one_output": 238.4, "one_simple": 334.1, "one_bytes": 251.1, "stack_repeat": 308.2},
+    {"n": 1000, "innermost": 1415.9, "recursion": 890.6, "stack": 936.1, "one_output": 262.4, "one_simple": 821.1, "one_bytes": 300.0, "stack_repeat": 461.2},
+    {"n": 10000, "innermost": 11719.3, "recursion": 1693.4, "stack": 1753.0, "one_output": 667.4, "one_simple": 1283.6, "one_bytes": 944.5, "stack_repeat": 1012.7},
+    {"n": 100000, "innermost": 132368.9, "recursion": 4588.6, "stack": 4676.4, "one_output": 3438.3, "one_simple": 4111.4, "one_bytes": 6449.5, "stack_repeat": 7561.8}
+  ],
+  "words": [
+    {"n": 10, "innermost": 113.3, "recursion": 122.1, "stack": 149.3, "one_output": 111.2, "one_simple": 110.0, "one_bytes": 113.1, "stack_repeat": 138.4},
+    {"n": 100, "innermost": 158.4, "recursion": 334.2, "stack": 358.4, "one_output": 155.2, "one_simple": 170.3, "one_bytes": 153.7, "stack_repeat": 186.8},
+    {"n": 1000, "innermost": 324.9, "recursion": 775.5, "stack": 804.4, "one_output": 224.1, "one_simple": 561.0, "one_bytes": 270.5, "stack_repeat": 233.2},
+    {"n": 10000, "innermost": 3506.4, "recursion": 1314.6, "stack": 1443.4, "one_output": 510.1, "one_simple": 867.2, "one_bytes": 849.1, "stack_repeat": 771.9},
+    {"n": 100000, "innermost": 18116.9, "recursion": 4595.7, "stack": 4623.2, "one_output": 3715.7, "one_simple": 3590.6, "one_bytes": 7208.4, "stack_repeat": 7655.5}
+  ],
+  "letter": [
+    {"n": 10, "innermost": 116.9, "recursion": 133.5, "stack": 154.9, "one_output": 114.2, "one_simple": 133.4, "one_bytes": 118.2, "stack_repeat": 135.9},
+    {"n": 100, "innermost": 155.3, "recursion": 563.9, "stack": 594.8, "one_output": 143.0, "one_simple": 535.6, "one_bytes": 144.6, "stack_repeat": 147.0},
+    {"n": 1000, "innermost": 605.1, "recursion": 994.5, "stack": 1065.7, "one_output": 281.0, "one_simple": 634.2, "one_bytes": 288.6, "stack_repeat": 264.6},
+    {"n": 10000, "innermost": 1835.9, "recursion": 1533.1, "stack": 1569.2, "one_output": 515.5, "one_simple": 1126.7, "one_bytes": 836.3, "stack_repeat": 703.0},
+    {"n": 100000, "innermost": 54671.6, "recursion": 5806.4, "stack": 5862.3, "one_output": 3808.0, "one_simple": 4835.0, "one_bytes": 7161.0, "stack_repeat": 9540.3}
+  ],
+  "ones": [
+    {"n": 10, "innermost": 674.3, "recursion": 375.8, "stack": 460.0, "one_output": 177.8, "one_simple": 194.6, "one_bytes": 206.0, "stack_repeat": 612.2},
+    {"n": 100, "innermost": 1874.2, "recursion": 623.4, "stack": 714.3, "one_output": 232.5, "one_simple": 332.1, "one_bytes": 258.6, "stack_repeat": 643.2},
+    {"n": 1000, "innermost": 14137.4, "recursion": 1578.1, "stack": 1641.6, "one_output": 313.1, "one_simple": 1150.3, "one_bytes": 347.5, "stack_repeat": 909.4},
+    {"n": 10000, "innermost": 95808.0, "recursion": 2915.3, "stack": 3016.8, "one_output": 599.2, "one_simple": 963.8, "one_bytes": 945.9, "stack_repeat": 3436.4},
+    {"n": 100000, "innermost": 926568.0, "recursion": 24743.3, "stack": 24983.3, "one_output": 3745.1, "one_simple": 4152.4, "one_bytes": 7236.2, "stack_repeat": 49564.7}
+  ]
+}

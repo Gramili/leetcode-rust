@@ -2,7 +2,7 @@
 title: Quickselect
 serbian: Izbor k-tog elementa
 summary: Nađi element koji bi posle sortiranja bio na mestu k, a da se ostalo ne sortira.
-related: sortiranje, binarna-pretraga, dva-pokazivaca, isecak, binaryheap, holandska-zastava, prebrojavanje, medijana, dva-hipa
+related: sortiranje, binarna-pretraga, dva-pokazivaca, isecak, binaryheap, holandska-zastava, prebrojavanje, medijana, dva-hipa, pretraga-po-odgovoru
 ---
 ## Pitanje
 
@@ -121,6 +121,7 @@ Vreme je O(n log k), a memorija O(k), koliko god podataka stiglo.
 | Nesortiran niz, jedno pitanje | `select_nth_unstable` | O(n) |
 | Nesortiran niz, mnogo pitanja | jednom [sortiraj](pojam:sortiranje) | O(n log n) |
 | Podaci stižu redom | hip veličine k | O(n log k) |
+| Tabela n × n, uređena po redovima i kolonama | [polovljenje vrednosti](problem:0378#po_vrednosti) | O(n log W) |
 
 ## Na šta paziti
 

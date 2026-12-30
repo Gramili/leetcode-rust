@@ -2,7 +2,7 @@
 title: Greatest common divisor
 serbian: Najveći zajednički delilac
 summary: Najveći broj koji deli oba broja; njime se razlomak, smer ili razmera skraćuju na jedan zapis.
-related: kanonski-oblik, matematika, hes-tabela, trailing-zeros-i-count-ones, unsigned-abs, pomeranje-bitova
+related: kanonski-oblik, bezuova-jednakost, matematika, hes-tabela, trailing-zeros-i-count-ones, unsigned-abs, pomeranje-bitova
 ---
 ## Čemu služi
 
@@ -99,3 +99,5 @@ assert_eq!(canonical(-5, 0), (1, 0)); // vodoravna
 Na delu: [Max Points on a Line](problem:0149#nzd_mapa), gde skraćen smer postaje ključ heš mape.
 
 U zadatku [Rotate Array](problem:0189#blokovi) se pojavljuje i bez računanja: od dužeg dela se oduzima kraći, baš kao u Euklidovom algoritmu, a broj [krugova](problem:0189#krugovi) kod pomeranja za k je nzd(n, k).
+
+Da li se od dva koraka može sastaviti treći, odlučuje upravo ovaj delilac. To tvrdi [Bezuova jednakost](pojam:bezuova-jednakost), a na delu se vidi u zadatku [Water and Jug Problem](problem:0365#delilac).

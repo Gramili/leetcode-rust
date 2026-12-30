@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring buffer</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Ring buffer</h1><p><b>Kružni bafer.</b> Niz stalne dužine u kom iza poslednjeg mesta dolazi prvo, pa se nov podatak upisuje preko najstarijeg i ništa se ne pomera.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Često treba samo <b>poslednjih k</b> podataka: poslednjih 60 merenja, poslednjih 100 redova dnevnika, poslednja sekunda zvuka. Ono što je starije ne treba nikome, a tok se ne završava.</p>
+<p>Kružni bafer za to zauzme k mesta, jednom. Podaci se upisuju redom, a kad se stigne do kraja, upis se nastavlja od početka, preko najstarijih:</p>
+<div class="strip"><div class="step"><span>stigli su A, B i C</span><div class="cells"><span class="c active"><b>A</b></span><span class="c active"><b>B</b></span><span class="c active"><b>C</b></span><span class="c ghost"><b>&nbsp;</b><small>at</small></span></div></div><div class="step"><span>stiže D, bafer je pun</span><div class="cells"><span class="c "><b>A</b><small>at</small></span><span class="c "><b>B</b></span><span class="c "><b>C</b></span><span class="c active"><b>D</b></span></div></div><div class="step"><span>stiže E, preko A</span><div class="cells"><span class="c found"><b>E</b></span><span class="c "><b>B</b><small>at</small></span><span class="c "><b>C</b></span><span class="c "><b>D</b></span></div></div><div class="step"><span>stiže F, preko B</span><div class="cells"><span class="c "><b>E</b></span><span class="c found"><b>F</b></span><span class="c "><b>C</b><small>at</small></span><span class="c "><b>D</b></span></div></div></div>
+<p>Krug postoji samo u računu. U memoriji je to običan niz, a pravilo „iza poslednjeg dolazi nulto“ ga zatvara. Umesto da se podaci pomeraju ka izlazu, pomera se samo mesto upisa.</p></div></section>
+<section><h3>Zašto je najstariji baš na mestu upisa</h3><div><p>Mesto upisa obiđe svih k mesta pre nego što se vrati na isto. Ono što tu zatekne upisano je pre tačno k koraka, a sve ostalo posle toga. Zato najstariji podatak ne treba tražiti, ni pamtiti gde je: u punom baferu je uvek na mestu na koje ide sledeći.</p>
+<p>Iz istog razloga su izlazak starog i ulazak novog <b>jedan upis</b>. <a href="mem-replace.html">mem::replace</a> upiše novi i vrati stari:</p>
+<pre><span class="t-com">/// Poslednjih k vrednosti; `push` vraća onu koja je ispala.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Last</span> {
+    slots: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;,
+    at: <span class="t-ty">usize</span>,
+    count: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Last</span> {
+    <span class="t-kw">fn</span> new(k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Last</span> {
+        assert!(k &gt; <span class="t-num">0</span>);
+        <span class="t-ty">Last</span> { slots: vec![<span class="t-num">0</span>; k], at: <span class="t-num">0</span>, count: <span class="t-num">0</span> }
+    }
+
+    <span class="t-kw">fn</span> push(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, value: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">let</span> old = std::mem::replace(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>.slots[<span class="t-kw">self</span>.at], value);
+        <span class="t-kw">self</span>.at = <span class="t-kw">if</span> <span class="t-kw">self</span>.at + <span class="t-num">1</span> == <span class="t-kw">self</span>.slots.len() { <span class="t-num">0</span> } <span class="t-kw">else</span> { <span class="t-kw">self</span>.at + <span class="t-num">1</span> };
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.count &lt; <span class="t-kw">self</span>.slots.len() {
+            <span class="t-com">// Mesto je bilo prazno, pa `old` nije podatak nego popuna.</span>
+            <span class="t-kw">self</span>.count += <span class="t-num">1</span>;
+            <span class="t-kw">return</span> <span class="t-ty">None</span>;
+        }
+        <span class="t-ty">Some</span>(old)
+    }
+
+    <span class="t-com">/// Od najstarijeg ka najnovijem.</span>
+    <span class="t-kw">fn</span> in_order(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.count &lt; <span class="t-kw">self</span>.slots.len() {
+            <span class="t-kw">return</span> <span class="t-kw">self</span>.slots[..<span class="t-kw">self</span>.count].to_vec();
+        }
+        [&amp;<span class="t-kw">self</span>.slots[<span class="t-kw">self</span>.at..], &amp;<span class="t-kw">self</span>.slots[..<span class="t-kw">self</span>.at]].concat()
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> last = <span class="t-ty">Last</span>::new(<span class="t-num">3</span>);
+assert_eq!([last.push(<span class="t-num">5</span>), last.push(<span class="t-num">7</span>)], [<span class="t-ty">None</span>, <span class="t-ty">None</span>]);
+assert_eq!(last.in_order(), [<span class="t-num">5</span>, <span class="t-num">7</span>]);
+
+assert_eq!([last.push(<span class="t-num">8</span>), last.push(<span class="t-num">1</span>)], [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">5</span>)]);
+assert_eq!(last.slots, [<span class="t-num">1</span>, <span class="t-num">7</span>, <span class="t-num">8</span>]); <span class="t-com">// kako stoji u memoriji</span>
+assert_eq!(last.in_order(), [<span class="t-num">7</span>, <span class="t-num">8</span>, <span class="t-num">1</span>]); <span class="t-com">// kako je stizalo</span></pre></div></section>
+<section><h3>Kada se koristi</h3><div><ul><li><b>Prozor nad tokom.</b> Prosek poslednjih k merenja: u zbir uđe nov broj, a izađe onaj koji je <code>push</code> vratio. Na delu, korak po korak: <a href="../problems/leetcode_0346_moving_average_from_data_stream/index.html#kruzni_bafer">Moving Average from Data Stream</a>. Opšta slika je na stranici <a href="klizni-prozor.html">klizni prozor</a>.</li><li><b>Prozor po vremenu.</b> Kad je po jedno mesto za svaku sekundu, mesto određuje samo vreme: <code>t % 300</code>. Neke sekunde tada nemaju nijedan podatak i niko ne piše preko starog, pa se uz broj čuva i sekunda. Vidi <a href="../problems/leetcode_0362_design_hit_counter/index.html#kruzni_bafer">Design Hit Counter</a>.</li><li><b>Poslednji događaji pred pad.</b> Program upisuje svaki korak u bafer, a ispiše ga tek kad nešto krene naopako. Upis je jeftin, i dnevnik ne raste.</li><li><b>Predaja između dva dela programa</b>, kad jedan puni a drugi prazni: zvučna kartica, mreža, ispis na ekran.</li><li><b>Red uopšte.</b> <a href="vecdeque.html">VecDeque</a> je iznutra kružni bafer koji ume i da poraste, pa je svaki <a href="red.html">red</a> u Rustu već ovo.</li></ul></div></section>
+<section><h3>Dve vrste, i šta kad je pun</h3><div><p>Pod istim imenom se kriju dva ponašanja, i pre pisanja vredi odlučiti koje treba:</p>
+<div class="scroll"><table><thead><tr><th>Kad je bafer pun</th><th>Koristi se za</th><th>Šta se gubi</th></tr></thead><tbody><tr><td>prepiši najstariji</td><td>poslednjih k merenja, dnevnik pred pad</td><td>staro, i to je namera</td></tr><tr><td>odbij novi, ili čekaj</td><td>red poslova, predaja između niti</td><td>ništa, ali pošiljalac mora da stane</td></tr><tr><td>povećaj bafer</td><td><code>VecDeque</code></td><td>ništa, ali memorija nije ograničena</td></tr></tbody></table></div>
+<p>Prvi oblik ima samo mesto upisa. Druga dva čitaju sa jednog kraja, a pišu na drugi, pa pamte i gde je početak.</p>
+<p>Kako se piše takav red, zašto se umesto ostatka pri deljenju koristi maska i šta se dešava kad prsten raste, pokazuje posebna stranica <a href="../data_structures/ring_buffer/index.html">Ring buffer</a>, sa merenjem. Ovde je za šta se koristi.</p></div></section>
+<section><h3>Sa gotovim <code>VecDeque</code></h3><div><p>Kad brzina nije presudna, „poslednjih k“ su dva reda. Prvo se oslobodi mesto, pa se doda, da red ne bi porastao preko zauzete memorije:</p>
+<pre><span class="t-kw">use</span> std::collections::<span class="t-ty">VecDeque</span>;
+
+<span class="t-kw">let</span> k = <span class="t-num">3</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> last = <span class="t-ty">VecDeque</span>::with_capacity(k);
+<span class="t-kw">for</span> line <span class="t-kw">in</span> [<span class="t-num">"start"</span>, <span class="t-num">"učitano"</span>, <span class="t-num">"greška"</span>, <span class="t-num">"kraj"</span>] {
+    <span class="t-kw">if</span> last.len() == k {
+        last.pop_front();
+    }
+    last.push_back(line);
+}
+assert_eq!(last, [<span class="t-num">"učitano"</span>, <span class="t-num">"greška"</span>, <span class="t-num">"kraj"</span>]);</pre>
+<p>Ovaj oblik je i jedini zgodan kad prozor nije zadat brojem nego vremenom. Tada sa početka izlazi nijedan, jedan ili deset zapisa, a niz stalne dužine to ne podnosi.</p></div></section>
+<section><h3>Prazna mesta i pun bafer</h3><div><p>Kad je upis stigao opet na mesto 0, pokazivač je isti kao na samom početku. Iz njega se dakle <b>ne vidi</b> da li je bafer prazan ili pun. Zato gornji kod pamti i <code>count</code>.</p>
+<p>Ista zamka postoji i u obliku sa dva pokazivača: početak i kraj su jednaki i kad nema ničega i kad je sve puno. Izlazi su broj elemenata uz početak, ili jedno mesto koje uvek ostaje prazno.</p>
+<p>Vrednost kojom su prazna mesta popunjena takođe ne sme da se računa kao podatak. Prosek posle dva broja u baferu od tri mesta deli se sa dva.</p></div></section>
+<section><h3>Zbir uz bafer</h3><div><p>Kad se uz bafer vodi zbir, nov broj se doda, a stari oduzme. Za cele brojeve je to tačno zauvek. Za <a href="f64.html">f64</a> nije, jer se svaka operacija zaokruži, a greška ostaje u zbiru i kad broj koji ju je izazvao davno izađe:</p>
+<pre><span class="t-com">// Prozor širine 2 nad tokom 1e16, 1, 1.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> sum = <span class="t-num">0</span>.0_f64;
+sum += 1e16;
+sum += <span class="t-num">1</span>.<span class="t-num">0</span>; <span class="t-com">// 1e16 + 1 ne staje u f64, ostaje 1e16</span>
+sum += <span class="t-num">1</span>.<span class="t-num">0</span> - 1e16; <span class="t-com">// uđe 1, izađe 1e16</span>
+assert_ne!(sum, <span class="t-num">2</span>.<span class="t-num">0</span>);
+
+<span class="t-kw">let</span> window = [<span class="t-num">1</span>.<span class="t-num">0</span>, <span class="t-num">1</span>.<span class="t-num">0</span>];
+assert_eq!(window.iter().sum::&lt;<span class="t-ty">f64</span>&gt;(), <span class="t-num">2</span>.<span class="t-num">0</span>);</pre>
+<p>Lekovi: računaj u celim brojevima (stoti delovi stepena, pare), ili zbir povremeno saberi ispočetka, na primer svaki put kad se mesto upisa vrati na nulu.</p></div></section>
+<section><h3>Složenost</h3><div><p>Upis je O(1), i to uvek, a ne samo u proseku: nema seobe u veću memoriju. Čitanje j-tog najstarijeg je takođe O(1), na mestu <code>(at + j) % k</code> kad je bafer pun. Memorija je O(k), poznata unapred.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Redosled u memoriji nije redosled dolaska.</b> Za zbir i najveći je svejedno. Za ispis i za razliku susednih nije: kreni od mesta upisa, pa ukrug.</li><li><b>Sadržaj je iz dva dela.</b> Funkcija koja traži jedan isečak ne može da ga dobije bez premeštanja ili kopije.</li><li><b>Pročitaj pre nego što prepišeš.</b> Ako ti stari podatak treba, uzmi ga istim potezom kojim upisuješ nov.</li><li><b>Bafer dužine nula</b> nema mesto za upis, i ostatak pri deljenju sa nulom prekida program. Odbij ga u konstruktoru.</li><li><b>Više niti.</b> Ovaj kod pretpostavlja jednu. Za predaju između niti postoje gotovi kanali, na primer <code>std::sync::mpsc::sync_channel</code>, koji kad je pun čeka.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0346_moving_average_from_data_stream/index.html">346. Moving Average from Data Stream</a>: Brojevi stižu jedan po jedan, a posle svakog se vraća prosek poslednjih k.</li><li><a href="../problems/leetcode_0362_design_hit_counter/index.html">362. Design Hit Counter</a>: Brojač koji u svakom trenutku kaže koliko je pogodaka bilo u poslednjih 300 sekundi. Premium zadatak.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="citanje-u-delovima.html">Chunked reading</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="mem-replace.html">mem::replace</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="monotoni-red.html">Monotonic queue</a><a class="tag" href="red.html">Queue</a><a class="tag" href="kruzni-raspored.html">Round robin</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="vecdeque.html">VecDeque</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":21,"of":29,"prev":{"name":"Relational table","href":"relaciona-tabela.html"},"next":{"name":"Segment tree","href":"segmentno-stablo.html"}}]);</script>
+</body>
+</html>

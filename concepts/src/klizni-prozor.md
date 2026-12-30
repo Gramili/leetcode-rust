@@ -2,7 +2,7 @@
 title: Sliding window
 serbian: Klizni prozor
 summary: Dva indeksa drže početak i kraj neprekidnog dela niza i pomeraju se samo napred.
-related: dva-pokazivaca, hashset, direktno-adresiranje, tekst, prebrojavanje, kotrljajuci-hes, vecdeque, is-some-and-i-is-none-or, monotoni-red
+related: dva-pokazivaca, hashset, direktno-adresiranje, tekst, prebrojavanje, kotrljajuci-hes, vecdeque, is-some-and-i-is-none-or, monotoni-red, kruzni-bafer
 ---
 ## Ideja
 
@@ -41,6 +41,8 @@ assert_eq!(best_sum(&[2, 1], 3), None);
 
 Zbir se održava lako jer sabiranje ima obrnutu operaciju: ko izađe, oduzme se. Najveći broj to nema. Kad on izađe iz prozora, iz njega se ne vidi ko je sledeći. Za to služi [monotoni red](pojam:monotoni-red), a kad je ceo niz poznat i podela na [blokove](problem:0239#blokovi).
 
+Kad brojevi stižu jedan po jedan, niza nema, pa prozor mora sam da zapamti ko treba da izađe. Za to služi [kružni bafer](pojam:kruzni-bafer), na delu u zadatku [Moving Average from Data Stream](problem:0346#kruzni_bafer).
+
 ## Prozor promenljive dužine
 
 Ovde se levi kraj pomera samo kad prozor prestane da ispunjava uslov. Kostur je uvek isti:
@@ -74,6 +76,8 @@ assert_eq!(longest_within(&[9, 9], 5), 0); // prozor sme da bude prazan
 Tehnika se oslanja na jednu osobinu: ako neki deo **nije** ispravan, nije ispravan ni kad se produži udesno. Kod nenegativnih brojeva je to očigledno, jer zbir dodavanjem ne opada.
 
 Zato početak koji je jednom odbačen ostaje odbačen za svaki sledeći desni kraj. Pre upotrebe prozora vredi naglas izgovoriti to obrazloženje. Ako u nizu ima negativnih brojeva, ono ne važi: dodavanjem elementa zbir može i da padne. Tada se koriste zbirovi od početka, kao na stranici [traženje dopune](pojam:trazenje-dopune).
+
+Nekad ne važi ni produžavanje ni skraćivanje. Uslov „svako prisutno slovo bar k puta“ se dodavanjem slova i kvari i popravlja: za k = 2 je `aa` ispravno, `aab` nije, a `aabb` opet jeste. Prozor tada ipak može da radi ako mu se **doda** monoton uslov, broj različitih slova, i proba svaka njegova vrednost. To je [prozor po broju vrsta](problem:0395#prozor) u zadatku Longest Substring with At Least K Repeating Characters.
 
 ## Složenost
 
@@ -118,5 +122,9 @@ Drugi primer pokazuje i cenu: na kraju prozor nije ispravan, tačna je samo njeg
 Prozor može da bude i skup bez redosleda: u zadatku [Contains Duplicate II](problem:0219#prozor) se pre svakog novog broja izbaci onaj koji je postao predaleko, pa „nalazi se u skupu“ samo po sebi znači „dovoljno je blizu“.
 
 Kad je prozor stalne širine, a slova ima malo različitih, ceo njegov sadržaj može da bude jedan broj koji se pomera zajedno sa prozorom: [Pakovanje u bite](pojam:pakovanje-u-bite), na delu u zadatku [Repeated DNA Sequences](problem:0187#sortiranje).
+
+Prozor stalne širine ne mora ni da se pomera korak po korak. U zadatku [UTF-8 Validation](problem:0393#pravilo) svako mesto gleda samo tri bajta pre sebe, ništa se ne prenosi iz prethodnog prozora, pa procesor obrađuje više mesta odjednom.
+
+Prozor sme da ide i ukrug, a članovi da imaju težine po mestu. U zadatku [Rotate Function](problem:0396#razlika) se pri pomeranju za jedno mesto sve težine promene za jedan, pa se ponderisani zbir popravi za običan zbir prozora, bez novog sabiranja.
 
 Element prozora ne mora da bude jedno slovo. U zadatku [Substring with Concatenation](problem:0030#prozor) prozor se pomera za celu reč, posebno za svaki ostatak.

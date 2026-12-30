@@ -52,6 +52,8 @@ Svaka naredba je O(1), ma koliko deo bio dug, a završno sabiranje O(n).
 
 Zbir promena do mesta i sadrži +v ako je početak dela na mestu i ili pre njega, a −v ako je i kraj do tada prošao. Unutar dela je dakle uračunato samo +v, pre njega ništa, a posle njega se dva broja ponište. Pošto se naredbe samo sabiraju, svaka se može posmatrati odvojeno, a redosled nije važan.
 
+Zadatak [Range Addition](problem:0370#niz_razlika) je baš ovaj problem, samo što tamo kraj **pripada** delu. Na istoj stranici su i drugi načini, izmereni uz ovaj.
+
 ## Dva lica istog postupka
 
 Niz razlika i [prefiksni zbirovi](pojam:prefiksni-zbirovi) su obrnute radnje, kao oduzimanje i sabiranje:
@@ -145,7 +147,7 @@ assert_eq!(d[3], [0; 5]);
 
 ## Kada ne pomaže
 
-- **Vrednost je potrebna usred naredbi.** Jedno čitanje traži sabiranje od početka, dakle O(n). Kad se izmene i čitanja smenjuju, odgovara [Fenvikovo stablo](pojam:fenvikovo-stablo) nad razlikama: i jedno i drugo je O(log n).
+- **Vrednost je potrebna usred naredbi.** Jedno čitanje traži sabiranje od početka, dakle O(n). Kad se izmene i čitanja smenjuju, odgovara [Fenvikovo stablo](pojam:fenvikovo-stablo) nad razlikama: i jedno i drugo je O(log n). Prolaz kroz njega korak po korak je u [zadatku 370](problem:0370#fenvik).
 - **Dodatak nije sabiranje.** „Postavi na v“ ili „uzmi veći“ ne može da se poništi na kraju dela. Za najveću vrednost koja važi treba [gomila](problem:0218#gomila).
 - **Naredbi je malo i kratke su.** Tada je obično popunjavanje jednostavnije i ne sporije.
 

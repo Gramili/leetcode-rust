@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0342_power_of_four"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

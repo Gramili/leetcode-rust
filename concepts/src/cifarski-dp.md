@@ -143,6 +143,8 @@ Na kraju ostaje jedan broj, čija je leva polovina ista kao u granici. Njegova d
 
 Ako se broje **cifre**, a ne brojevi, mesta su često nezavisna i svako se računa za sebe. Tako radi [Number of Digit One](problem:0233#mesto): koliko puta je jedinica na jedinicama, koliko na deseticama. Isti zadatak ima i [rešenje po vodećoj cifri](problem:0233#vodeca), koje je već na pola puta do ovog postupka.
 
+Kad je granica okrugla, 10ⁿ, ni nje nema šta da se prati. U zadatku [Count Numbers with Unique Digits](problem:0357#po_duzini) ostaje samo proizvod broja izbora po mestima.
+
 ## Na šta paziti
 
 - **Vodeće nule.** Kod nekih svojstava ne smetaju (zbir cifara), a kod nekih menjaju odgovor („nema dve iste zaredom“, „ne sadrži nulu“). Tada se kraći brojevi broje posebno, ili se u stanje doda „broj još nije počeo“.
