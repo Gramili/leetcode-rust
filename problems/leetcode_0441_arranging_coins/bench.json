@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 1, "rows": 2.2, "binary_search": 2.8, "newton": 12.6, "formula": 15.3, "isqrt": 4.0, "bisect_all": 73.3},
+    {"n": 10, "rows": 6.5, "binary_search": 20.5, "newton": 22.2, "formula": 15.3, "isqrt": 4.0, "bisect_all": 78.6},
+    {"n": 100, "rows": 16.1, "binary_search": 36.3, "newton": 25.7, "formula": 15.3, "isqrt": 13.9, "bisect_all": 78.6},
+    {"n": 1000, "rows": 40.9, "binary_search": 56.3, "newton": 28.1, "formula": 15.3, "isqrt": 13.9, "bisect_all": 78.5},
+    {"n": 10000, "rows": 115.8, "binary_search": 78.1, "newton": 31.9, "formula": 15.3, "isqrt": 18.6, "bisect_all": 78.5},
+    {"n": 100000, "rows": 356.9, "binary_search": 94.9, "newton": 30.8, "formula": 15.3, "isqrt": 22.5, "bisect_all": 78.5},
+    {"n": 1000000, "rows": 1127.6, "binary_search": 106.1, "newton": 26.8, "formula": 15.3, "isqrt": 22.5, "bisect_all": 78.6},
+    {"n": 10000000, "rows": 3589.9, "binary_search": 111.6, "newton": 38.3, "formula": 15.3, "isqrt": 22.5, "bisect_all": 78.5},
+    {"n": 100000000, "rows": 11221.4, "binary_search": 119.9, "newton": 25.7, "formula": 15.3, "isqrt": 22.6, "bisect_all": 78.5},
+    {"n": 2147483647, "rows": 53081.5, "binary_search": 126.3, "newton": 47.3, "formula": 15.3, "isqrt": 39.1, "bisect_all": 78.5}
+  ],
+  "edge": [
+    {"n": 1, "rows": 2.5, "binary_search": 2.8, "newton": 12.6, "formula": 15.3, "isqrt": 4.0, "bisect_all": 73.4},
+    {"n": 10, "rows": 7.8, "binary_search": 16.9, "newton": 18.0, "formula": 15.3, "isqrt": 4.1, "bisect_all": 79.0},
+    {"n": 100, "rows": 15.8, "binary_search": 35.9, "newton": 23.9, "formula": 15.3, "isqrt": 13.9, "bisect_all": 78.5},
+    {"n": 1000, "rows": 40.5, "binary_search": 55.8, "newton": 32.5, "formula": 15.3, "isqrt": 13.9, "bisect_all": 78.5},
+    {"n": 10000, "rows": 115.2, "binary_search": 77.6, "newton": 35.9, "formula": 15.3, "isqrt": 18.3, "bisect_all": 78.5},
+    {"n": 100000, "rows": 357.1, "binary_search": 94.8, "newton": 31.4, "formula": 15.3, "isqrt": 22.6, "bisect_all": 78.5},
+    {"n": 1000000, "rows": 1125.4, "binary_search": 104.7, "newton": 39.5, "formula": 15.3, "isqrt": 22.5, "bisect_all": 78.5},
+    {"n": 10000000, "rows": 3591.3, "binary_search": 112.3, "newton": 36.0, "formula": 15.3, "isqrt": 22.6, "bisect_all": 78.5},
+    {"n": 100000000, "rows": 11271.8, "binary_search": 120.0, "newton": 38.5, "formula": 15.3, "isqrt": 22.5, "bisect_all": 78.6},
+    {"n": 2147483647, "rows": 53332.9, "binary_search": 126.3, "newton": 54.2, "formula": 15.3, "isqrt": 31.5, "bisect_all": 78.5}
+  ]
+}

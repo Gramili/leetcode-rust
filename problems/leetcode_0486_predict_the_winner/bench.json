@@ -1,0 +1,12 @@
+{
+  "random": [
+    {"n": 3, "recursion": 33.4, "interval_table": 115.7, "single_row": 44.1, "row_always": 43.3},
+    {"n": 5, "recursion": 80.5, "interval_table": 168.9, "single_row": 54.6, "row_always": 52.7},
+    {"n": 10, "recursion": 2107.3, "interval_table": 393.1, "single_row": 20.8, "row_always": 105.4},
+    {"n": 15, "recursion": 66638.4, "interval_table": 637.1, "single_row": 221.9, "row_always": 209.9},
+    {"n": 19, "recursion": 1066149.9, "interval_table": 968.2, "single_row": 346.5, "row_always": 328.9},
+    {"n": 20, "recursion": 2132640.3, "interval_table": 1022.6, "single_row": 22.5, "row_always": 363.5},
+    {"n": 101, "recursion": null, "interval_table": 18373.9, "single_row": 12168.2, "row_always": 11895.3},
+    {"n": 1001, "recursion": null, "interval_table": 2286840.0, "single_row": 1306770.8, "row_always": 1305181.8}
+  ]
+}

@@ -2,7 +2,7 @@
 title: Intervals
 serbian: Intervali
 summary: Delovi ose zadati početkom i krajem. Skoro svaki zadatak sa njima počinje pitanjem da li se dva dodiruju i kojim ih redom gledati.
-related: pokretna-linija, sortiranje, pohlepni-izbor, binarna-pretraga, last-mut, sort-unstable-by-key, partition-point, splice
+related: pokretna-linija, sortiranje, pohlepni-izbor, binarna-pretraga, last-mut, sort-unstable-by-key, partition-point, splice, rasporedjivanje-intervala
 ---
 ## Šta je interval
 
@@ -70,6 +70,8 @@ fn merge(mut intervals: Vec<(i32, i32)>) -> Vec<(i32, i32)> {
 
 assert_eq!(merge(vec![(8, 10), (1, 9), (2, 4), (12, 13)]), [(1, 10), (12, 13)]);
 ```
+
+Uređuje se po početku kad se intervali spajaju, a po **kraju** kad se bira što više onih koji mogu zajedno: [Interval scheduling](pojam:rasporedjivanje-intervala).
 
 ## Po početku ili po kraju
 

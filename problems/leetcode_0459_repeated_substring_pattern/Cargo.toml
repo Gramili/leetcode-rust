@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0459_repeated_substring_pattern"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,20 @@
+{
+  "mixed": [
+    {"n": 1, "backtracking": 167.7, "unique_letters": 149.7, "solved_system": 82.1},
+    {"n": 10, "backtracking": 9644.7, "unique_letters": 289.2, "solved_system": 223.4},
+    {"n": 20, "backtracking": 619061.4, "unique_letters": 443.8, "solved_system": 396.0},
+    {"n": 100, "backtracking": null, "unique_letters": 955.3, "solved_system": 890.5},
+    {"n": 1000, "backtracking": null, "unique_letters": 4821.4, "solved_system": 4748.1},
+    {"n": 10000, "backtracking": null, "unique_letters": 44287.6, "solved_system": 45474.0},
+    {"n": 25000, "backtracking": null, "unique_letters": 110161.6, "solved_system": 109370.7}
+  ],
+  "zeros": [
+    {"n": 1, "backtracking": 141.0, "unique_letters": 138.6, "solved_system": 71.3},
+    {"n": 10, "backtracking": 583.8, "unique_letters": 188.4, "solved_system": 123.8},
+    {"n": 20, "backtracking": 1146.0, "unique_letters": 237.8, "solved_system": 168.7},
+    {"n": 100, "backtracking": 5245.2, "unique_letters": 592.8, "solved_system": 524.0},
+    {"n": 1000, "backtracking": 56317.9, "unique_letters": 4564.9, "solved_system": 4525.0},
+    {"n": 10000, "backtracking": 582035.4, "unique_letters": 44239.9, "solved_system": 44213.5},
+    {"n": 25000, "backtracking": null, "unique_letters": 110677.8, "solved_system": 110067.5}
+  ]
+}

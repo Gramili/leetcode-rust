@@ -1,0 +1,23 @@
+{
+  "short": [
+    {"n": 10, "disjoint_chain": 462.3, "repeated_scan": 339.5, "common_part": 306.2, "earliest_end": 319.2},
+    {"n": 100, "disjoint_chain": 10732.3, "repeated_scan": 6472.1, "common_part": 3197.9, "earliest_end": 3341.3},
+    {"n": 1000, "disjoint_chain": 683262.0, "repeated_scan": 279100.0, "common_part": 44613.8, "earliest_end": 46486.9},
+    {"n": 10000, "disjoint_chain": 63211800.5, "repeated_scan": 21714784.0, "common_part": 463981.7, "earliest_end": 481308.5},
+    {"n": 100000, "disjoint_chain": null, "repeated_scan": null, "common_part": 4904083.0, "earliest_end": 5050184.0}
+  ],
+  "long": [
+    {"n": 10, "disjoint_chain": 433.1, "repeated_scan": 262.1, "common_part": 321.9, "earliest_end": 304.4},
+    {"n": 100, "disjoint_chain": 9685.9, "repeated_scan": 2326.3, "common_part": 3135.0, "earliest_end": 3013.7},
+    {"n": 1000, "disjoint_chain": 567474.3, "repeated_scan": 31884.5, "common_part": 44024.4, "earliest_end": 41216.9},
+    {"n": 10000, "disjoint_chain": 51676579.5, "repeated_scan": 299564.4, "common_part": 457647.2, "earliest_end": 424285.8},
+    {"n": 100000, "disjoint_chain": null, "repeated_scan": 2895407.0, "common_part": 4529682.0, "earliest_end": 4135517.0}
+  ],
+  "sorted": [
+    {"n": 10, "disjoint_chain": 423.8, "repeated_scan": 266.0, "common_part": 211.4, "earliest_end": 278.6},
+    {"n": 100, "disjoint_chain": 10525.1, "repeated_scan": 5251.4, "common_part": 1791.0, "earliest_end": 3225.8},
+    {"n": 1000, "disjoint_chain": 712810.4, "repeated_scan": 260407.9, "common_part": 27441.9, "earliest_end": 45421.8},
+    {"n": 10000, "disjoint_chain": 63373964.0, "repeated_scan": 22560031.5, "common_part": 254667.9, "earliest_end": 475937.9},
+    {"n": 100000, "disjoint_chain": null, "repeated_scan": null, "common_part": 2431614.0, "earliest_end": 4963445.0}
+  ]
+}

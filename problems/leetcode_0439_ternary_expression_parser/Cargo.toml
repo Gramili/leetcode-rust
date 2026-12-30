@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0439_ternary_expression_parser"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -132,6 +132,96 @@ macro_rules! ways {
 
 const ALL: usize = usize::MAX;
 
+/// Promene brojača (ključ, da li raste), uz pitanje za najveći i najmanji
+/// posle svake `every`-te. Tri načina, isti odgovor.
+fn counts_in_map(changes: &[(u64, bool)], every: usize) -> u64 {
+    let (mut counts, mut seen) = (HashMap::<u64, u64>::new(), 0);
+    for (i, &(key, up)) in changes.iter().enumerate() {
+        if up {
+            *counts.entry(key).or_insert(0) += 1;
+        } else if let Some(count) = counts.get_mut(&key) {
+            *count -= 1;
+            if *count == 0 {
+                counts.remove(&key);
+            }
+        }
+        if i % every == 0 {
+            seen += counts.values().max().unwrap_or(&0);
+            seen += counts.values().min().unwrap_or(&0);
+        }
+    }
+    seen
+}
+
+fn counts_in_tree(changes: &[(u64, bool)], every: usize) -> u64 {
+    let mut counts = HashMap::<u64, u64>::new();
+    let (mut ranked, mut seen) = (std::collections::BTreeSet::new(), 0);
+    for (i, &(key, up)) in changes.iter().enumerate() {
+        let old = counts.get(&key).copied().unwrap_or(0);
+        if old > 0 {
+            ranked.remove(&(old, key));
+        }
+        let new = if up { old + 1 } else { old.saturating_sub(1) };
+        if new > 0 {
+            counts.insert(key, new);
+            ranked.insert((new, key));
+        } else {
+            counts.remove(&key);
+        }
+        if i % every == 0 {
+            seen += ranked.last().map_or(0, |last| last.0);
+            seen += ranked.first().map_or(0, |first| first.0);
+        }
+    }
+    seen
+}
+
+fn counts_live(changes: &[(u64, bool)], every: usize) -> u64 {
+    let (mut live, mut seen) = (live_counts::LiveCounts::new(), 0);
+    for (i, &(key, up)) in changes.iter().enumerate() {
+        if up {
+            live.add(key);
+        } else {
+            live.remove(&key);
+        }
+        if i % every == 0 {
+            seen += live.most().map_or(0, |most| most.1);
+            seen += live.least().map_or(0, |least| least.1);
+        }
+    }
+    seen
+}
+
+/// p95 poslednjih `size` merenja: donji skup drži najmanjih 95 odsto, pa je
+/// odgovor njegov najveći član. Uz vrednost ide i mesto, zbog jednakih.
+fn p95_in_two_sets(all: &[u64], size: usize) -> u64 {
+    use std::collections::BTreeSet;
+    let (mut low, mut high) = (BTreeSet::new(), BTreeSet::new());
+    let mut seen = 0;
+    for (i, &x) in all.iter().enumerate() {
+        if i >= size {
+            let old = (all[i - size], i - size);
+            if !low.remove(&old) {
+                high.remove(&old);
+            }
+        }
+        if low.last().is_some_and(|last| (x, i) < *last) {
+            low.insert((x, i));
+        } else {
+            high.insert((x, i));
+        }
+        let want = ((low.len() + high.len()) * 95).div_ceil(100);
+        while low.len() > want {
+            high.extend(low.pop_last());
+        }
+        while low.len() < want {
+            low.extend(high.pop_first());
+        }
+        seen ^= low.last().map_or(0, |last| last.0);
+    }
+    seen
+}
+
 fn ranges(n: usize) -> Vec<(u64, u64)> {
     let mut random = Random(0x2545_F491_4F6C_DD1D);
     (0..n)
@@ -1623,6 +1713,125 @@ fn main() {
             "BTreeSet slobodnih", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut free: std::collections::BTreeSet<usize> = (0..n).collect(); while free.pop_first().is_some() {} back.iter().fold(0, |seen, &b| { free.insert(b); seen ^ free.pop_first().unwrap() }) }) };
             "LowestFree, uvek najmanji", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut pool = number_pool::LowestFree::new(n); while pool.take().is_some() {} back.iter().fold(0, |seen, &b| { pool.give_back(b); seen ^ pool.take().unwrap() }) }) };
             "NumberPool, bilo koji", ALL, |n| { let back = returned(n); cell(|_| (), |()| { let mut pool = number_pool::NumberPool::new(n); while pool.take().is_some() {} back.iter().fold(0, |seen, &b| { pool.give_back(b); seen ^ pool.take().unwrap() }) }) };
+        },
+    );
+
+    // Svaki ključ se prvo javi jednom, pa slede tri promene po ključu,
+    // rast i pad podjednako česti.
+    let changes = |n: usize| {
+        let mut random = Random(61);
+        let first = (0..n as u64).map(|key| (key, true));
+        let rest: Vec<_> = (0..3 * n)
+            .map(|_| (random.below(n) as u64, random.below(2) == 0))
+            .collect();
+        first.chain(rest).collect::<Vec<(u64, bool)>>()
+    };
+    table.add(
+        "najcesci-uz-promene",
+        "ključeva, četiri puta toliko promena; posle svake najveći i najmanji",
+        &[10, 1_000, 100_000],
+        ways! {
+            "HashMap, prolaz pri pitanju", 1_000, |n| { let c = changes(n); cell(|_| (), |()| counts_in_map(&c, 1)) };
+            "HashMap i BTreeSet parova", ALL, |n| { let c = changes(n); cell(|_| (), |()| counts_in_tree(&c, 1)) };
+            "LiveCounts", ALL, |n| { let c = changes(n); cell(|_| (), |()| counts_live(&c, 1)) };
+        },
+    );
+    table.add(
+        "najcesci-uz-promene-retko",
+        "ključeva, četiri puta toliko promena; pita se posle svake hiljadite",
+        &[10, 1_000, 100_000],
+        ways! {
+            "HashMap, prolaz pri pitanju", ALL, |n| { let c = changes(n); cell(|_| (), |()| counts_in_map(&c, 1_000)) };
+            "HashMap i BTreeSet parova", ALL, |n| { let c = changes(n); cell(|_| (), |()| counts_in_tree(&c, 1_000)) };
+            "LiveCounts", ALL, |n| { let c = changes(n); cell(|_| (), |()| counts_live(&c, 1_000)) };
+        },
+    );
+
+    let same = changes(1_000);
+    assert_eq!(counts_live(&same, 7), counts_in_map(&same, 7));
+    assert_eq!(counts_live(&same, 7), counts_in_tree(&same, 7));
+
+    // Zahteva i resursa je podjednako, a veličine su slučajne.
+    let requests = |n: usize| {
+        let mut random = Random(83);
+        let mut sizes = || (0..n).map(|_| random.below(1_000_000)).collect::<Vec<_>>();
+        (sizes(), sizes())
+    };
+    table.add(
+        "najmanji-dovoljan",
+        "zahteva i isto toliko resursa, veličine slučajne",
+        &[10, 1_000, 100_000],
+        ways! {
+            "najmanji dovoljan, prolaz za svaki zahtev", 10_000, |n| { let (needs, sizes) = requests(n); cell(|_| (), |()| { let mut free = sizes.clone(); needs.iter().filter(|&&need| { let at = (0..free.len()).filter(|&i| free[i] >= need).min_by_key(|&i| free[i]); at.map(|i| free.swap_remove(i)).is_some() }).count() }) };
+            "assign, sve poznato unapred", ALL, |n| { let (needs, sizes) = requests(n); cell(|_| (), |()| smallest_enough::assign(&needs, &sizes).iter().flatten().count()) };
+            "Available, jedan po jedan", ALL, |n| { let (needs, sizes) = requests(n); cell(|_| (), |()| { let mut free = smallest_enough::Available::new(); for (i, &size) in sizes.iter().enumerate() { free.put(size, i); } needs.iter().filter(|need| free.take(need).is_some()).count() }) };
+        },
+    );
+
+    // Tri zapisa po učesniku, iznosi do 10.000.
+    let debts = |n: usize| {
+        let mut random = Random(97);
+        let entries = (0..3 * n).map(|_| {
+            (
+                random.below(n),
+                random.below(n),
+                1 + random.below(10_000) as i64,
+            )
+        });
+        entries.collect::<Vec<_>>()
+    };
+    table.add(
+        "poravnanje-dugova",
+        "učesnika, tri zapisa po učesniku",
+        &[10, 1_000, 100_000],
+        ways! {
+            "traženje najvećeg prolazom", 1_000, |n| { let entries = debts(n); cell(|_| (), |()| { let mut left = settle_up::balances(entries.iter().copied()); let mut count = 0; loop { let from = (0..left.len()).min_by_key(|&i| left[i].1); let to = (0..left.len()).max_by_key(|&i| left[i].1); let (Some(from), Some(to)) = (from, to) else { break count }; let amount = left[to].1.min(-left[from].1); if amount == 0 { break count } left[from].1 += amount; left[to].1 -= amount; count += 1; } }) };
+            "balances i settle", ALL, |n| { let entries = debts(n); cell(|_| (), |()| settle_up::settle(&settle_up::balances(entries.iter().copied())).unwrap().len()) };
+        },
+    );
+    table.add(
+        "poravnanje-tacno",
+        "učesnika, tri zapisa po učesniku",
+        &[10, 15, 20],
+        ways! {
+            "settle, malo plaćanja", ALL, |n| { let entries = debts(n); cell(|_| (), |()| settle_up::settle(&settle_up::balances(entries.iter().copied())).unwrap().len()) };
+            "fewest, tačno najmanje", ALL, |n| { let entries = debts(n); cell(|_| (), |()| settle_up::fewest(&settle_up::balances(entries.iter().copied())).unwrap().len()) };
+        },
+    );
+
+    // Uvek 100.000 merenja, a menja se dužina prozora.
+    let stream = || {
+        let mut random = Random(101);
+        (0..100_000)
+            .map(|_| random.below(1_000_000) as u64)
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "klizni-percentil",
+        "merenja u prozoru; 100.000 merenja, p95 posle svakog",
+        &[10, 100, 1_000, 10_000],
+        ways! {
+            "uređivanje svakog prozora", 100, |n| { let all = stream(); cell(|_| (), |()| { let mut window = Vec::with_capacity(n); all.windows(n).fold(0, |seen, w| { window.clear(); window.extend_from_slice(w); window.sort_unstable(); seen ^ window[(n * 95).div_ceil(100) - 1] }) }) };
+            "RollingRanks", ALL, |n| { let all = stream(); cell(|_| (), |()| { let mut live = rolling_ranks::RollingRanks::new(n); all.iter().fold(0, |seen, &x| { live.push(x); seen ^ live.percentile(95.0).unwrap() }) }) };
+            "dva uređena skupa", ALL, |n| { let all = stream(); cell(|_| (), |()| p95_in_two_sets(&all, n)) };
+        },
+    );
+
+    // 10.000 izbora nad istim težinama, zajedno sa pripremom.
+    let weights = |n: usize| {
+        let mut random = Random(103);
+        (0..n)
+            .map(|_| 1 + random.below(1_000) as u64)
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "izbor-po-tezini",
+        "članova; 10.000 izbora, zajedno sa pripremom",
+        &[10, 100, 1_000, 10_000],
+        ways! {
+            "pick_in_order", ALL, |n| { let w = weights(n); cell(|_| (), |()| { let mut random = Random(7); (0..10_000).fold(0, |seen, _| seen ^ weighted_pick::pick_in_order(&w, |n| random.below(n as usize) as u64).unwrap()) }) };
+            "Weighted", ALL, |n| { let w = weights(n); cell(|_| (), |()| { let mut random = Random(7); let live = weighted_pick::Weighted::new(&w).unwrap(); (0..10_000).fold(0, |seen, _| seen ^ live.pick(|n| random.below(n as usize) as u64)) }) };
+            "Alias", ALL, |n| { let w = weights(n); cell(|_| (), |()| { let mut random = Random(7); let live = weighted_pick::Alias::new(&w).unwrap(); (0..10_000).fold(0, |seen, _| seen ^ live.pick(|n| random.below(n as usize) as u64)) }) };
         },
     );
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cycle</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">cycle</h1><p><b>Ponavljanje iteratora ukrug.</b> Kad iterator dođe do kraja, kreće od početka, i tako bez prestanka. Služi za obrasce, boje i dežurstva koja se ponavljaju.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.cycle" target="_blank" rel="noopener">Iterator::cycle ↗</a></p></div></section>
+<section><h3>Šta radi</h3><div><p><code>cycle</code> pravi iterator koji posle poslednjeg elementa opet daje prvi. Sam nikad ne staje, pa granicu mora da postavi neko drugi, ovde <a href="take.html">take</a>:</p>
+<pre><span class="t-kw">let</span> colors = [<span class="t-num">"crvena"</span>, <span class="t-num">"bela"</span>];
+<span class="t-kw">let</span> stripes: <span class="t-ty">Vec</span>&lt;&amp;<span class="t-ty">str</span>&gt; = colors.iter().copied().cycle().take(<span class="t-num">5</span>).collect();
+
+assert_eq!(stripes, [<span class="t-num">"crvena"</span>, <span class="t-num">"bela"</span>, <span class="t-num">"crvena"</span>, <span class="t-num">"bela"</span>, <span class="t-num">"crvena"</span>]);</pre>
+<div class="strip"><div class="step"><span>izvor</span><div class="cells"><span class="c active"><b>A</b></span><span class="c active"><b>B</b></span><span class="c active"><b>C</b></span></div></div><div class="step"><span>cycle</span><div class="cells"><span class="c active"><b>A</b></span><span class="c active"><b>B</b></span><span class="c active"><b>C</b></span><span class="c compare"><b>A</b></span><span class="c compare"><b>B</b></span><span class="c compare"><b>C</b></span><span class="c found"><b>A</b></span><span class="c found"><b>B</b></span><span class="c found"><b>C</b></span></div></div></div></div></section>
+<section><h3>Najčešći oblik: zip sa nečim konačnim</h3><div><p>Obrazac se ponavlja uz podatke, a broj podataka određuje kraj. <a href="zip.html">zip</a> staje čim se jedna strana potroši, a to ne može da bude ona sa <code>cycle</code>:</p>
+<pre><span class="t-kw">let</span> people = [<span class="t-num">"Ana"</span>, <span class="t-num">"Bojan"</span>, <span class="t-num">"Vesna"</span>, <span class="t-num">"Goran"</span>];
+<span class="t-kw">let</span> shifts = [<span class="t-num">"jutro"</span>, <span class="t-num">"veče"</span>, <span class="t-num">"noć"</span>];
+
+<span class="t-kw">let</span> plan: <span class="t-ty">Vec</span>&lt;(&amp;<span class="t-ty">str</span>, &amp;<span class="t-ty">str</span>)&gt; = people
+    .iter()
+    .copied()
+    .zip(shifts.iter().copied().cycle())
+    .collect();
+
+assert_eq!(plan[<span class="t-num">2</span>], (<span class="t-num">"Vesna"</span>, <span class="t-num">"noć"</span>));
+assert_eq!(plan[<span class="t-num">3</span>], (<span class="t-num">"Goran"</span>, <span class="t-num">"jutro"</span>)); <span class="t-com">// opet prva smena</span></pre>
+<p>Isto tako u zadatku <a href="../problems/leetcode_0412_fizz_buzz/index.html#obrazac">Fizz Buzz</a> brojevi od 1 do n idu uz tabelu od 15 mesta: raspored reči se ponavlja na svakih 15 brojeva.</p></div></section>
+<section><h3>Isto to sa ostatkom</h3><div><p><code>cycle</code> zamenjuje čitanje sa mesta <code>i % n</code>. Rezultat je isti, a indeksa nema:</p>
+<pre><span class="t-kw">let</span> pattern = [<span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">0</span>];
+<span class="t-kw">let</span> by_index: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = (<span class="t-num">0</span>..<span class="t-num">7</span>).map(|i| pattern[i % <span class="t-num">3</span>]).collect();
+<span class="t-kw">let</span> by_cycle: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = pattern.iter().copied().cycle().take(<span class="t-num">7</span>).collect();
+
+assert_eq!(by_index, by_cycle);</pre>
+<p>Kad treba element na određenom mestu, na primer milioniti, ostatak ga daje odmah. <code>cycle</code> mora da prođe sve pre njega. Zato je <code>cycle</code> za obilazak redom, a ostatak za skok.</p></div></section>
+<section><h3>Kako zna odakle da krene</h3><div><p>Pre početka napravi kopiju iteratora i čuva je. Kad se radni primerak potroši, uzme novu kopiju. Zato iterator mora da bude <code>Clone</code>. Iterator nad isečkom i raspon brojeva to jesu, i kopija je samo par brojeva, a ne kopija podataka.</p>
+<p>Posledica: ako iterator nešto računa, na primer kroz <code>map</code>, račun se u svakom krugu ponavlja. Skup račun prvo skupi u <code>Vec</code>, pa ponavljaj njega.</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">Cell</span>;
+
+<span class="t-kw">let</span> calls = <span class="t-ty">Cell</span>::new(<span class="t-num">0</span>);
+<span class="t-kw">let</span> double = |x: <span class="t-ty">i32</span>| {
+    calls.set(calls.get() + <span class="t-num">1</span>);
+    x * <span class="t-num">2</span>
+};
+
+<span class="t-kw">let</span> values: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>].into_iter().map(double).cycle().take(<span class="t-num">6</span>).collect();
+assert_eq!(values, [<span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">4</span>, <span class="t-num">2</span>, <span class="t-num">4</span>]);
+assert_eq!(calls.get(), <span class="t-num">6</span>); <span class="t-com">// a različitih vrednosti ima samo dve</span></pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Bez granice nema kraja.</b> <code>collect</code>, <code>count</code>, <code>sum</code> ili <code>last</code> nad golim <code>cycle</code> nikad ne završe, a <code>collect</code> usput troši memoriju. Uvek mora da postoji <code>take</code>, <code>zip</code>, <code>take_while</code> ili <code>break</code>.</li><li><b>Prazan izvor ostaje prazan.</b> Ponavljanje ničega ne daje ništa, i <code>next</code> odmah vraća <code>None</code>. Sa <code>zip</code> tada tiho ispadne prazan rezultat, bez ijedne greške:</li></ul>
+<pre><span class="t-kw">let</span> nothing: [<span class="t-ty">i32</span>; <span class="t-num">0</span>] = [];
+assert_eq!(nothing.iter().cycle().next(), <span class="t-ty">None</span>);
+assert_eq!([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>].iter().zip(nothing.iter().cycle()).count(), <span class="t-num">0</span>);</pre>
+<ul><li><b>Unazad ne može.</b> Iterator bez kraja nema poslednji element, pa <code>rev</code> posle <code>cycle</code> ne postoji. Može pre njega: <code>items.iter().rev().cycle()</code>.</li><li><b>Pomeren početak</b> se dobija sa <code>skip</code>: <code>cycle().skip(2)</code> kreće od trećeg elementa.</li></ul></div></section>
+<section><h3>Kada ga ne koristiti</h3><div><ul><li>Za isti element k puta postoji <a href="repeat.html">repeat</a> za tekst i nizove, i <code>std::iter::repeat_n</code> za bilo koju vrednost.</li><li>Kad se lista usput menja (neko odustane od dežurstva), treba red iz kog se uzima spreda i vraća pozadi. Vidi <a href="kruzni-raspored.html">Round robin</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0412_fizz_buzz/index.html">412. Fizz Buzz</a>: Za brojeve od 1 do n: „Fizz“ za deljive sa 3, „Buzz“ za deljive sa 5, oba za deljive sa 15, inače broj.</li><li><a href="../problems/leetcode_0481_magical_string/index.html">481. Magical String</a>: Koliko jedinica ima među prvih n cifara teksta čije dužine grupa daju njega samog.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enumerate.html">enumerate</a><a class="tag" href="repeat.html">repeat</a><a class="tag" href="kruzni-raspored.html">Round robin</a><a class="tag" href="step-by.html">step_by</a><a class="tag" href="take.html">take</a><a class="tag" href="take-while.html">take_while</a><a class="tag" href="zip.html">zip</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":21,"of":124,"prev":{"name":"copy_within","href":"copy-within.html"},"next":{"name":"dedup","href":"dedup.html"}}]);</script>
+</body>
+</html>

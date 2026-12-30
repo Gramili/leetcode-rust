@@ -1,0 +1,28 @@
+{
+  "v4": [
+    {"n": 7, "split_parts": 121.4, "one_pass": 53.7, "std_types": 62.0},
+    {"n": 9, "split_parts": 138.1, "one_pass": 66.2, "std_types": 79.7},
+    {"n": 11, "split_parts": 150.0, "one_pass": 71.2, "std_types": 81.9},
+    {"n": 13, "split_parts": 147.1, "one_pass": 71.2, "std_types": 81.2},
+    {"n": 15, "split_parts": 142.5, "one_pass": 65.9, "std_types": 74.9}
+  ],
+  "v6": [
+    {"n": 15, "split_parts": 235.1, "one_pass": 90.3, "std_types": 200.4},
+    {"n": 23, "split_parts": 377.0, "one_pass": 146.6, "std_types": 248.9},
+    {"n": 31, "split_parts": 437.0, "one_pass": 180.0, "std_types": 277.3},
+    {"n": 39, "split_parts": 380.8, "one_pass": 177.1, "std_types": 251.3}
+  ],
+  "late": [
+    {"n": 15, "split_parts": 228.6, "one_pass": 86.8, "std_types": 194.6},
+    {"n": 23, "split_parts": 370.4, "one_pass": 144.1, "std_types": 248.2},
+    {"n": 31, "split_parts": 428.5, "one_pass": 177.7, "std_types": 274.4},
+    {"n": 39, "split_parts": 375.2, "one_pass": 179.5, "std_types": 243.7}
+  ],
+  "digits": [
+    {"n": 15, "split_parts": 71.7, "one_pass": 41.7, "std_types": 89.9},
+    {"n": 39, "split_parts": 73.9, "one_pass": 41.4, "std_types": 76.2},
+    {"n": 100, "split_parts": 81.7, "one_pass": 42.4, "std_types": 91.1},
+    {"n": 1000, "split_parts": 267.5, "one_pass": 53.3, "std_types": 228.5},
+    {"n": 10000, "split_parts": 1836.8, "one_pass": 72.9, "std_types": 1574.5}
+  ]
+}

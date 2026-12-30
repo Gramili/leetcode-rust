@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0406_queue_reconstruction_by_height"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

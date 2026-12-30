@@ -1,0 +1,30 @@
+{
+  "even": [
+    {"n": 10, "brute_force": 137.8, "sorted_heaters": 251.4, "two_pointers": 311.3, "radius_search": 1337.3},
+    {"n": 100, "brute_force": 4410.8, "sorted_heaters": 2509.9, "two_pointers": 3272.3, "radius_search": 12685.2},
+    {"n": 1000, "brute_force": 313844.3, "sorted_heaters": 30225.3, "two_pointers": 39608.5, "radius_search": 172199.2},
+    {"n": 10000, "brute_force": 36960582.7, "sorted_heaters": 480973.3, "two_pointers": 482501.9, "radius_search": 2368154.3},
+    {"n": 30000, "brute_force": null, "sorted_heaters": 1680624.0, "two_pointers": 1537364.0, "radius_search": 7765339.0}
+  ],
+  "few": [
+    {"n": 10, "brute_force": 141.3, "sorted_heaters": 250.0, "two_pointers": 341.2, "radius_search": 1322.4},
+    {"n": 100, "brute_force": 1043.8, "sorted_heaters": 1365.9, "two_pointers": 1724.9, "radius_search": 5758.7},
+    {"n": 1000, "brute_force": 10050.7, "sorted_heaters": 12427.5, "two_pointers": 18134.6, "radius_search": 45777.9},
+    {"n": 10000, "brute_force": 100042.7, "sorted_heaters": 123018.3, "two_pointers": 211013.3, "radius_search": 455552.2},
+    {"n": 30000, "brute_force": 300402.5, "sorted_heaters": 380317.9, "two_pointers": 680534.8, "radius_search": 1429604.0}
+  ],
+  "many": [
+    {"n": 10, "brute_force": 111115.6, "sorted_heaters": 548314.5, "two_pointers": 602351.4, "radius_search": 963692.2},
+    {"n": 100, "brute_force": 1131669.8, "sorted_heaters": 552181.5, "two_pointers": 609065.3, "radius_search": 1089627.2},
+    {"n": 1000, "brute_force": 11793935.0, "sorted_heaters": 588822.6, "two_pointers": 634826.1, "radius_search": 1361139.3},
+    {"n": 10000, "brute_force": null, "sorted_heaters": 931078.6, "two_pointers": 920812.0, "radius_search": 3298441.0},
+    {"n": 30000, "brute_force": null, "sorted_heaters": 1673524.0, "two_pointers": 1537619.7, "radius_search": 7739150.0}
+  ],
+  "sorted": [
+    {"n": 10, "brute_force": 136.7, "sorted_heaters": 159.1, "two_pointers": 185.9, "radius_search": 1145.7},
+    {"n": 100, "brute_force": 4633.2, "sorted_heaters": 1706.0, "two_pointers": 1669.4, "radius_search": 10907.9},
+    {"n": 1000, "brute_force": 370659.7, "sorted_heaters": 23025.9, "two_pointers": 15973.5, "radius_search": 150321.3},
+    {"n": 10000, "brute_force": 36895493.7, "sorted_heaters": 313497.4, "two_pointers": 158521.5, "radius_search": 2053931.0},
+    {"n": 30000, "brute_force": null, "sorted_heaters": 1031470.2, "two_pointers": 480212.7, "radius_search": 6585359.0}
+  ]
+}

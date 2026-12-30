@@ -445,7 +445,7 @@
       summary: "Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).",
       topics: ["Hash table", "LRU cache"],
       techniques: ["Dummy head node", "Lazy deletion"],
-      structures: ["HashMap", "LRU cache", "Linked list", "Balanced tree", "VecDeque"],
+      structures: ["HashMap", "LRU cache", "Linked list", "Doubly linked list", "Balanced tree", "VecDeque"],
       rust: ["impl and methods", "let else", "retain", "rposition", "Vec::remove"],
     },
     input: {

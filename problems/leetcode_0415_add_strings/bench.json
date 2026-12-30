@@ -1,0 +1,29 @@
+{
+  "equal": [
+    {"n": 1, "digit_by_digit": 63.9, "in_place": 49.3, "blocks": 52.2, "wide_blocks": 106.0},
+    {"n": 5, "digit_by_digit": 79.5, "in_place": 65.0, "blocks": 66.1, "wide_blocks": 112.4},
+    {"n": 10, "digit_by_digit": 98.8, "in_place": 99.4, "blocks": 78.6, "wide_blocks": 123.9},
+    {"n": 20, "digit_by_digit": 128.8, "in_place": 155.1, "blocks": 113.4, "wide_blocks": 218.6},
+    {"n": 100, "digit_by_digit": 350.8, "in_place": 436.6, "blocks": 159.7, "wide_blocks": 514.7},
+    {"n": 1000, "digit_by_digit": 2974.1, "in_place": 3473.9, "blocks": 575.5, "wide_blocks": 4151.7},
+    {"n": 10000, "digit_by_digit": 28017.1, "in_place": 33636.8, "blocks": 4561.4, "wide_blocks": 39786.0}
+  ],
+  "short": [
+    {"n": 1, "digit_by_digit": 63.9, "in_place": 49.6, "blocks": 51.4, "wide_blocks": 105.8},
+    {"n": 5, "digit_by_digit": 73.6, "in_place": 52.6, "blocks": 57.2, "wide_blocks": 105.9},
+    {"n": 10, "digit_by_digit": 94.2, "in_place": 55.5, "blocks": 58.8, "wide_blocks": 113.6},
+    {"n": 20, "digit_by_digit": 126.3, "in_place": 57.4, "blocks": 60.6, "wide_blocks": 200.5},
+    {"n": 100, "digit_by_digit": 348.4, "in_place": 82.7, "blocks": 64.2, "wide_blocks": 431.7},
+    {"n": 1000, "digit_by_digit": 3029.8, "in_place": 442.9, "blocks": 153.8, "wide_blocks": 3449.1},
+    {"n": 10000, "digit_by_digit": 28151.2, "in_place": 3857.1, "blocks": 960.1, "wide_blocks": 32524.6}
+  ],
+  "carry": [
+    {"n": 1, "digit_by_digit": 62.0, "in_place": 43.8, "blocks": 45.1, "wide_blocks": 102.3},
+    {"n": 5, "digit_by_digit": 77.9, "in_place": 61.5, "blocks": 61.7, "wide_blocks": 107.2},
+    {"n": 10, "digit_by_digit": 97.6, "in_place": 104.6, "blocks": 88.7, "wide_blocks": 114.1},
+    {"n": 20, "digit_by_digit": 130.2, "in_place": 170.5, "blocks": 134.5, "wide_blocks": 261.7},
+    {"n": 100, "digit_by_digit": 348.3, "in_place": 428.9, "blocks": 161.8, "wide_blocks": 739.4},
+    {"n": 1000, "digit_by_digit": 3107.5, "in_place": 3549.5, "blocks": 731.9, "wide_blocks": 6681.5},
+    {"n": 10000, "digit_by_digit": 28166.1, "in_place": 33523.9, "blocks": 5271.7, "wide_blocks": 65275.4}
+  ]
+}

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0418_sentence_screen_fitting"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -159,6 +159,10 @@ window.LC_DATA = {
      "uravnotezeno-stablo.html"
     ],
     [
+     "Doubly linked list",
+     "dvostruko-povezana-lista.html"
+    ],
+    [
      "HashMap",
      "hashmap.html"
     ],

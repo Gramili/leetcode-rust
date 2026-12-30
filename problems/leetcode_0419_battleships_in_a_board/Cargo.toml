@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0419_battleships_in_a_board"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

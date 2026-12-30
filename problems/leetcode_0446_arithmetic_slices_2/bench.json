@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "enumerate_all": 265.0, "step_maps": 2129.7, "value_table": 621.1, "place_pairs": 1567.6},
+    {"n": 30, "enumerate_all": 4482.8, "step_maps": 19666.8, "value_table": 4189.1, "place_pairs": 10951.8},
+    {"n": 100, "enumerate_all": 137089.9, "step_maps": 221208.5, "value_table": 42407.5, "place_pairs": 116518.1},
+    {"n": 300, "enumerate_all": 3207618.0, "step_maps": 2086126.7, "value_table": 356559.4, "place_pairs": 864767.3},
+    {"n": 1000, "enumerate_all": null, "step_maps": 35007485.0, "value_table": 3885848.5, "place_pairs": 9244926.0}
+  ],
+  "steps": [
+    {"n": 10, "enumerate_all": 569.7, "step_maps": 2146.9, "value_table": 560.5, "place_pairs": 1674.5},
+    {"n": 30, "enumerate_all": 14373.1, "step_maps": 20683.1, "value_table": 4874.3, "place_pairs": 12829.2},
+    {"n": 100, "enumerate_all": 615076.1, "step_maps": 228084.1, "value_table": 36188.0, "place_pairs": 126750.5},
+    {"n": 300, "enumerate_all": 16866542.0, "step_maps": 2273408.3, "value_table": 305906.4, "place_pairs": 1071131.0},
+    {"n": 1000, "enumerate_all": null, "step_maps": 41404074.0, "value_table": 4947768.0, "place_pairs": 13424932.0}
+  ],
+  "repeats": [
+    {"n": 10, "enumerate_all": 722.8, "step_maps": 2252.4, "value_table": 386.5, "place_pairs": 1807.0},
+    {"n": 30, "enumerate_all": 13433.7, "step_maps": 20677.8, "value_table": 1592.6, "place_pairs": 14306.0},
+    {"n": 100, "enumerate_all": 331672.9, "step_maps": 229750.6, "value_table": 12217.2, "place_pairs": 146581.9},
+    {"n": 300, "enumerate_all": 7029041.0, "step_maps": 2237372.3, "value_table": 87647.8, "place_pairs": 1370952.0},
+    {"n": 1000, "enumerate_all": null, "step_maps": 38662240.0, "value_table": 864046.0, "place_pairs": 16764229.0}
+  ]
+}

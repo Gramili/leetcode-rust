@@ -1,0 +1,23 @@
+{
+  "short": [
+    {"n": 10, "search": 440, "layers": 373606, "in_place": 15366, "cells": 174320, "wide": 42847},
+    {"n": 20, "search": 869, "layers": 743245, "in_place": 29173, "cells": 336618, "wide": 83598},
+    {"n": 40, "search": null, "layers": 1988144, "in_place": 57726, "cells": 672874, "wide": 167720},
+    {"n": 200, "search": null, "layers": 10319100, "in_place": 287339, "cells": 3335124, "wide": 833977},
+    {"n": 600, "search": null, "layers": 35585417, "in_place": 870948, "cells": 10059338, "wide": 2508209}
+  ],
+  "long": [
+    {"n": 10, "search": 1426, "layers": 339571, "in_place": 12596, "cells": 108873, "wide": 31054},
+    {"n": 20, "search": 31490, "layers": 676200, "in_place": 24477, "cells": 211839, "wide": 60570},
+    {"n": 40, "search": null, "layers": 1347207, "in_place": 48188, "cells": 419782, "wide": 121162},
+    {"n": 200, "search": null, "layers": 9361343, "in_place": 241830, "cells": 2096322, "wide": 595254},
+    {"n": 600, "search": null, "layers": 33333356, "in_place": 724179, "cells": 6277724, "wide": 1807185}
+  ],
+  "tight": [
+    {"n": 10, "search": 1029, "layers": 7428, "in_place": 1296, "cells": 2027, "wide": 1435},
+    {"n": 20, "search": 20447, "layers": 14558, "in_place": 2487, "cells": 3587, "wide": 2723},
+    {"n": 40, "search": null, "layers": 29512, "in_place": 4620, "cells": 6539, "wide": 4908},
+    {"n": 200, "search": null, "layers": 183139, "in_place": 23751, "cells": 47159, "wide": 24980},
+    {"n": 600, "search": null, "layers": 550536, "in_place": 67412, "cells": 95054, "wide": 71390}
+  ]
+}

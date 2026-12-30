@@ -1,0 +1,23 @@
+{
+  "runs": [
+    {"n": 3, "brute_force": 20.6, "run_lengths": 19.0, "ending_here": 17.3, "branchless": 16.9},
+    {"n": 10, "brute_force": 78.4, "run_lengths": 34.0, "ending_here": 26.4, "branchless": 25.8},
+    {"n": 100, "brute_force": 1168.8, "run_lengths": 271.5, "ending_here": 147.7, "branchless": 146.2},
+    {"n": 1000, "brute_force": 11826.7, "run_lengths": 2462.0, "ending_here": 1203.6, "branchless": 1184.4},
+    {"n": 5000, "brute_force": 58961.5, "run_lengths": 12241.3, "ending_here": 5799.2, "branchless": 5903.8}
+  ],
+  "one": [
+    {"n": 3, "brute_force": 20.5, "run_lengths": 18.2, "ending_here": 17.3, "branchless": 16.9},
+    {"n": 10, "brute_force": 55.5, "run_lengths": 25.9, "ending_here": 26.4, "branchless": 25.8},
+    {"n": 100, "brute_force": 3770.1, "run_lengths": 159.2, "ending_here": 147.9, "branchless": 145.8},
+    {"n": 1000, "brute_force": 320453.8, "run_lengths": 1307.1, "ending_here": 1181.4, "branchless": 1165.2},
+    {"n": 5000, "brute_force": 7868728.0, "run_lengths": 6351.2, "ending_here": 5726.3, "branchless": 5635.3}
+  ],
+  "random": [
+    {"n": 3, "brute_force": 19.8, "run_lengths": 19.1, "ending_here": 17.3, "branchless": 16.9},
+    {"n": 10, "brute_force": 31.1, "run_lengths": 33.1, "ending_here": 26.5, "branchless": 25.7},
+    {"n": 100, "brute_force": 207.0, "run_lengths": 259.2, "ending_here": 147.3, "branchless": 144.7},
+    {"n": 1000, "brute_force": 1809.7, "run_lengths": 2333.4, "ending_here": 1177.9, "branchless": 1162.3},
+    {"n": 5000, "brute_force": 8888.1, "run_lengths": 11558.5, "ending_here": 5730.5, "branchless": 5646.0}
+  ]
+}

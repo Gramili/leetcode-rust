@@ -1,0 +1,23 @@
+{
+  "short": [
+    {"n": 10, "dp_all_pairs": 378.5, "dp_binary_search": 372.4, "smaller_end": 291.5, "earliest_end": 289.0, "end_table": 77502.7},
+    {"n": 100, "dp_all_pairs": 9963.4, "dp_binary_search": 4216.7, "smaller_end": 3102.0, "earliest_end": 3112.2, "end_table": 97257.2},
+    {"n": 1000, "dp_all_pairs": 681690.7, "dp_binary_search": 61717.4, "smaller_end": 47748.1, "earliest_end": 46358.3, "end_table": 141992.5},
+    {"n": 10000, "dp_all_pairs": 63200978.0, "dp_binary_search": 720063.0, "smaller_end": 481622.7, "earliest_end": 465546.1, "end_table": 467620.4},
+    {"n": 100000, "dp_all_pairs": null, "dp_binary_search": 8402610.0, "smaller_end": 4920425.0, "earliest_end": 4798000.0, "end_table": 2631245.0}
+  ],
+  "long": [
+    {"n": 10, "dp_all_pairs": 437.9, "dp_binary_search": 368.6, "smaller_end": 298.4, "earliest_end": 304.7, "end_table": 68453.1},
+    {"n": 100, "dp_all_pairs": 10099.8, "dp_binary_search": 4128.3, "smaller_end": 3149.5, "earliest_end": 3027.3, "end_table": 89790.5},
+    {"n": 1000, "dp_all_pairs": 618759.8, "dp_binary_search": 57725.3, "smaller_end": 44455.3, "earliest_end": 39818.6, "end_table": 130247.6},
+    {"n": 10000, "dp_all_pairs": 56653610.5, "dp_binary_search": 704722.2, "smaller_end": 459065.1, "earliest_end": 403076.1, "end_table": 447262.6},
+    {"n": 100000, "dp_all_pairs": null, "dp_binary_search": 11054982.0, "smaller_end": 4521162.0, "earliest_end": 3899082.0, "end_table": 2585257.0}
+  ],
+  "sorted": [
+    {"n": 10, "dp_all_pairs": 294.8, "dp_binary_search": 281.8, "smaller_end": 207.1, "earliest_end": 204.6, "end_table": 77343.9},
+    {"n": 100, "dp_all_pairs": 9523.3, "dp_binary_search": 3801.7, "smaller_end": 1738.6, "earliest_end": 2679.0, "end_table": 97605.4},
+    {"n": 1000, "dp_all_pairs": 677940.4, "dp_binary_search": 59949.7, "smaller_end": 27334.5, "earliest_end": 44831.0, "end_table": 136447.4},
+    {"n": 10000, "dp_all_pairs": 63298087.5, "dp_binary_search": 711636.0, "smaller_end": 256405.3, "earliest_end": 460594.5, "end_table": 460713.3},
+    {"n": 100000, "dp_all_pairs": null, "dp_binary_search": 8392693.0, "smaller_end": 2420789.5, "earliest_end": 4827540.0, "end_table": 2710616.5}
+  ]
+}

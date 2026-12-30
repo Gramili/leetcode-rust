@@ -3,7 +3,7 @@ title: Uklanjanje duplikata
 when: Isti zapis se javlja više puta, a treba da ostane jednom.
 signals: duplikati, dupli, ponovljeni, jedinstveni, samo jednom, prvo pojavljivanje, ponovljen zahtev, unique, distinct, dedupe, deduplicate, duplicates, first occurrence, retries, idempotent, event id
 code: unique
-problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220, 0359
+problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220, 0359, 0442
 ---
 **Prvo proveri**
 - Mora li redosled da ostane?
@@ -25,5 +25,6 @@ problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220, 0359
 - važi samo ponavljanje na razdaljini najviše k mesta (zadatak 219): mapa ključ → poslednje mesto (poslednje, ne prvo), jedan `insert` po zapisu. Za tok bez kraja skup poslednjih k ključeva: uz svaki upis i briše, ali ne raste. Za k do desetak prosto uporedi sa k prethodnih.
 - vrednosti ne moraju da budu iste, nego da se razlikuju najviše za t, među poslednjih k (zadatak 220): kante širine t + 1 u mapi, pa pogledaj istu i dve susedne; broj kante računaj sa `div_euclid`, jer `/` greši oko nule. Ako vrednosti nisu celi brojevi ili se t menja: `BTreeSet` i `range(x - t..=x + t)`. I ovde je za k do desetak najbrže obično poređenje.
 - traže se baš zapisi koji se ponavljaju, svaki jednom (zadatak 187): broj pojavljivanja po ključu, a upis kad broj stigne *tačno* do 2. Ključ koji staje u dvadesetak bitova može da bude indeks u nizu od po dva bita. To vredi za mnogo zapisa, a za nekoliko stotina je brže sortiranje pa grupe jednakih.
+- ključevi su redni brojevi iz poznatog opsega od 1 do n (zadatak 442): umesto skupa niz oznaka dužine n + 1, a ključ je mesto u njemu. Ko zatekne oznaku, ponavlja se. Oznaka u samim podacima (minus, promena rasporeda) štedi memoriju, ali ih ostavlja pokvarene ako obrada stane na pola.
 
 **Zamka:** `dedup` bez uređivanja izbacuje samo *susedne* jednake. Traženje u dotadašnjem rezultatu (`contains` u petlji) je O(n²).

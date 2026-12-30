@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0444_sequence_reconstruction"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

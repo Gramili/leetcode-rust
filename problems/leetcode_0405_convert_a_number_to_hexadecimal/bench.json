@@ -1,0 +1,22 @@
+{
+  "exact": [
+    {"n": 1, "divide": 40.3, "four_bits": 32.8, "byte_table": 39.0, "library": 72.2, "parallel": 39.4},
+    {"n": 2, "divide": 43.2, "four_bits": 34.6, "byte_table": 39.4, "library": 74.5, "parallel": 39.7},
+    {"n": 3, "divide": 45.3, "four_bits": 36.5, "byte_table": 40.0, "library": 73.5, "parallel": 40.3},
+    {"n": 4, "divide": 48.1, "four_bits": 39.0, "byte_table": 40.9, "library": 73.5, "parallel": 41.4},
+    {"n": 5, "divide": 50.5, "four_bits": 41.2, "byte_table": 41.6, "library": 74.3, "parallel": 42.0},
+    {"n": 6, "divide": 53.0, "four_bits": 43.0, "byte_table": 42.3, "library": 75.6, "parallel": 42.6},
+    {"n": 7, "divide": 55.2, "four_bits": 45.2, "byte_table": 42.9, "library": 76.3, "parallel": 43.3},
+    {"n": 8, "divide": 57.3, "four_bits": 47.3, "byte_table": 43.9, "library": 77.6, "parallel": 44.1}
+  ],
+  "mixed": [
+    {"n": 1, "divide": 40.1, "four_bits": 32.9, "byte_table": 39.2, "library": 71.8, "parallel": 39.5},
+    {"n": 2, "divide": 44.9, "four_bits": 36.8, "byte_table": 42.6, "library": 76.7, "parallel": 42.8},
+    {"n": 3, "divide": 47.3, "four_bits": 38.8, "byte_table": 44.0, "library": 78.9, "parallel": 44.2},
+    {"n": 4, "divide": 49.2, "four_bits": 40.7, "byte_table": 44.8, "library": 79.9, "parallel": 45.6},
+    {"n": 5, "divide": 51.2, "four_bits": 42.3, "byte_table": 46.6, "library": 80.5, "parallel": 46.8},
+    {"n": 6, "divide": 52.6, "four_bits": 43.7, "byte_table": 47.8, "library": 81.5, "parallel": 48.3},
+    {"n": 7, "divide": 54.1, "four_bits": 45.1, "byte_table": 48.5, "library": 82.1, "parallel": 48.6},
+    {"n": 8, "divide": 55.6, "four_bits": 46.4, "byte_table": 48.6, "library": 82.5, "parallel": 48.8}
+  ]
+}

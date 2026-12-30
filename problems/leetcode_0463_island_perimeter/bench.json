@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 1, "flood": 98.2, "four_neighbors": 34.5, "shared_edges": 32.4},
+    {"n": 3, "flood": 258.2, "four_neighbors": 87.4, "shared_edges": 78.2},
+    {"n": 10, "flood": 1588.7, "four_neighbors": 546.0, "shared_edges": 294.9},
+    {"n": 30, "flood": 9740.8, "four_neighbors": 3323.6, "shared_edges": 1189.7},
+    {"n": 100, "flood": 88634.0, "four_neighbors": 32235.0, "shared_edges": 8200.1}
+  ],
+  "full": [
+    {"n": 1, "flood": 98.5, "four_neighbors": 34.4, "shared_edges": 32.6},
+    {"n": 3, "flood": 286.9, "four_neighbors": 87.0, "shared_edges": 73.7},
+    {"n": 10, "flood": 1740.4, "four_neighbors": 510.8, "shared_edges": 251.5},
+    {"n": 30, "flood": 12336.6, "four_neighbors": 3741.8, "shared_edges": 1076.4},
+    {"n": 100, "flood": 130863.9, "four_neighbors": 41193.4, "shared_edges": 8454.6}
+  ],
+  "comb": [
+    {"n": 1, "flood": 98.4, "four_neighbors": 34.4, "shared_edges": 32.6},
+    {"n": 3, "flood": 205.4, "four_neighbors": 81.3, "shared_edges": 73.1},
+    {"n": 10, "flood": 1027.1, "four_neighbors": 377.9, "shared_edges": 259.9},
+    {"n": 30, "flood": 6188.4, "four_neighbors": 2388.2, "shared_edges": 1077.9},
+    {"n": 100, "flood": 61044.6, "four_neighbors": 25498.2, "shared_edges": 8537.7}
+  ],
+  "speck": [
+    {"n": 1, "flood": 98.5, "four_neighbors": 34.5, "shared_edges": 32.5},
+    {"n": 3, "flood": 164.8, "four_neighbors": 67.2, "shared_edges": 63.9},
+    {"n": 10, "flood": 435.8, "four_neighbors": 228.4, "shared_edges": 172.7},
+    {"n": 30, "flood": 1357.7, "four_neighbors": 1145.7, "shared_edges": 603.5},
+    {"n": 100, "flood": 12022.3, "four_neighbors": 10884.2, "shared_edges": 5016.6}
+  ]
+}

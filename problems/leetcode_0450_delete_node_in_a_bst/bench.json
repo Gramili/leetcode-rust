@@ -1,0 +1,32 @@
+{
+  "few": [
+    {"n": 10, "copy_value": 74.0, "hang_left": 75.8, "relink": 63.3},
+    {"n": 100, "copy_value": 95.8, "hang_left": 94.7, "relink": 95.8},
+    {"n": 1000, "copy_value": 130.7, "hang_left": 124.8, "relink": 119.4},
+    {"n": 10000, "copy_value": 200.0, "hang_left": 182.2, "relink": 171.9}
+  ],
+  "half": [
+    {"n": 10, "copy_value": 51.4, "hang_left": 53.4, "relink": 51.0},
+    {"n": 100, "copy_value": 80.5, "hang_left": 82.1, "relink": 76.4},
+    {"n": 1000, "copy_value": 111.9, "hang_left": 123.2, "relink": 102.6},
+    {"n": 10000, "copy_value": 185.6, "hang_left": 248.1, "relink": 163.3}
+  ],
+  "root": [
+    {"n": 10, "copy_value": 40.3, "hang_left": 36.6, "relink": 38.3},
+    {"n": 100, "copy_value": 57.8, "hang_left": 37.3, "relink": 45.9},
+    {"n": 1000, "copy_value": 72.4, "hang_left": 37.1, "relink": 54.7},
+    {"n": 10000, "copy_value": 93.2, "hang_left": 42.4, "relink": 64.7}
+  ],
+  "used": [
+    {"n": 10, "copy_value": 62.6, "hang_left": 73.5, "relink": 72.8},
+    {"n": 100, "copy_value": 114.3, "hang_left": 133.1, "relink": 113.5},
+    {"n": 1000, "copy_value": 155.0, "hang_left": 283.3, "relink": 142.9},
+    {"n": 10000, "copy_value": 251.9, "hang_left": 1823.4, "relink": 234.9}
+  ],
+  "chain": [
+    {"n": 10, "copy_value": 73.3, "hang_left": 72.0, "relink": 70.1},
+    {"n": 100, "copy_value": 341.3, "hang_left": 241.7, "relink": 236.2},
+    {"n": 1000, "copy_value": 3828.8, "hang_left": 2091.2, "relink": 2099.2},
+    {"n": 10000, "copy_value": 59834.2, "hang_left": 28398.3, "relink": 28013.0}
+  ]
+}

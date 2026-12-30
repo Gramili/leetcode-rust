@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alias method</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Alias method</h1><p><b>Izbor po težini u stalnom vremenu.</b> Težine se jednom prerasporede u stupce iste visine, sa najviše dva vlasnika po stupcu. Posle toga je svaki izbor po težini jedan slučajan indeks i jedno poređenje.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Server A treba da dobije 1 zahtev od deset, B njih 3, a C ostalih 6. Bira se nasumice, veoma mnogo puta, a težine se ne menjaju.</p>
+<p>Uobičajen put su <a href="inverzna-raspodela.html">zbirovi od početka i binarna pretraga</a>: O(log n) po izboru. Za nekoliko desetina težina je to sasvim dovoljno. Alias method izbor svodi na O(1), ma koliko težina bilo.</p></div></section>
+<section><h3>Ideja</h3><div><p>Kad bi sve težine bile iste, izbor bi bio običan slučajan indeks. Zato ih treba <b>napraviti istim</b>. Zamisli stupce čija je visina težina. Neki su iznad proseka, a neki ispod. Višak sa visokih se preseče i stavi na niske, dok svi ne budu tačno prosečni.</p>
+<p>Ključno je da se to uvek može uraditi tako da u svakom stupcu budu <b>najviše dva</b> vlasnika: svoj, dole, i jedan tuđi, gore.</p>
+<p>Da ne bi bilo razlomaka, svaka težina se pomnoži brojem stubaca. Za 1, 3 i 6 to je 3, 9 i 18, a visina stupca je zbir težina, 10:</p>
+<div class="strip"><div class="step"><span>težine puta 3</span><div class="cells"><span class="c compare"><b>3</b></span><span class="c compare"><b>9</b></span><span class="c active"><b>18</b></span></div></div><div class="step"><span>A dobije 7 od C</span><div class="cells"><span class="c found"><b>3+7</b></span><span class="c compare"><b>9</b></span><span class="c active"><b>11</b></span></div></div><div class="step"><span>B dobije 1 od C</span><div class="cells"><span class="c found"><b>3+7</b></span><span class="c found"><b>9+1</b></span><span class="c found"><b>10</b></span></div></div></div></div></section>
+<section><h3>Zašto uvek uspe</h3><div><p>Zbir svih delova je tačno n · visina. Dok nekom stupcu fali, neki drugi mora da ima bar prosek. Taj ima bar celu visinu, a fali manje od cele visine, pa <b>sam</b> popunjava ceo nedostatak. Popunjen stubac se više ne dira. Svaki korak zauvek završi jedan stubac, pa ih je manje od n, i priprema je O(n).</p>
+<p>Ko je dao, posle toga možda i sam padne ispod proseka. Tada pređe među one kojima fali, i njega popuni neko drugi.</p></div></section>
+<section><h3>Kod</h3><div><pre><span class="t-com">/// U stupcu i donji deo, visine own, je njegov, a ostatak pripada other.</span>
+<span class="t-kw">struct</span> <span class="t-ty">Column</span> {
+    own: <span class="t-ty">u64</span>,
+    other: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">fn</span> columns(weights: &amp;[<span class="t-ty">u64</span>]) -&gt; (<span class="t-ty">Vec</span>&lt;<span class="t-ty">Column</span>&gt;, <span class="t-ty">u64</span>) {
+    <span class="t-kw">let</span> n = weights.len();
+    <span class="t-kw">let</span> height: <span class="t-ty">u64</span> = weights.iter().sum();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> left: <span class="t-ty">Vec</span>&lt;<span class="t-ty">u64</span>&gt; = weights.iter().map(|w| w * n <span class="t-kw">as</span> <span class="t-ty">u64</span>).collect();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> columns: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Column</span>&gt; =
+        (<span class="t-num">0</span>..n).map(|i| <span class="t-ty">Column</span> { own: height, other: i }).collect();
+
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> small, <span class="t-kw">mut</span> large): (<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;, <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;) =
+        (<span class="t-num">0</span>..n).partition(|&amp;i| left[i] &lt; height);
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(i) = small.pop() {
+        <span class="t-kw">let</span> rich = *large.last().expect(<span class="t-num">"neko ima bar prosek"</span>);
+        columns[i] = <span class="t-ty">Column</span> { own: left[i], other: rich };
+        left[rich] -= height - left[i];
+        <span class="t-kw">if</span> left[rich] &lt; height {
+            large.pop();
+            small.push(rich);
+        }
+    }
+    (columns, height)
+}
+
+<span class="t-com">/// Stubac i visina u njemu su slučajni, i to je sve što izbor traži.</span>
+<span class="t-kw">fn</span> pick(columns: &amp;[<span class="t-ty">Column</span>], column: <span class="t-ty">usize</span>, level: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> c = &amp;columns[column];
+    <span class="t-kw">if</span> level &lt; c.own { column } <span class="t-kw">else</span> { c.other }
+}
+
+<span class="t-kw">let</span> (table, height) = columns(&amp;[<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">6</span>]);
+assert_eq!(height, <span class="t-num">10</span>);
+
+<span class="t-com">// Svih 3 · 10 ishoda, svaki sa istom šansom.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> times = [<span class="t-num">0</span>; <span class="t-num">3</span>];
+<span class="t-kw">for</span> column <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">3</span> {
+    <span class="t-kw">for</span> level <span class="t-kw">in</span> <span class="t-num">0</span>..height {
+        times[pick(&amp;table, column, level)] += <span class="t-num">1</span>;
+    }
+}
+assert_eq!(times, [<span class="t-num">3</span>, <span class="t-num">9</span>, <span class="t-num">18</span>]); <span class="t-com">// tačno 1 : 3 : 6</span></pre>
+<p>Provera ne uzima uzorak, nego prolazi sve ishode, pa nema ni tolerancije.</p></div></section>
+<section><h3>Jedan slučajan broj je dovoljan</h3><div><p>Stubac i visina mogu da se izvuku odvojeno, ali i iz istog broja. Slučajan razlomak od 0 do 1 se pomnoži brojem stubaca: ceo deo je stupac, a ono iza zareza je ponovo slučajan razlomak, za visinu. Kako to izgleda sa 64 bita, bez decimalnih brojeva, vidi se u zadatku <a href="../problems/leetcode_0497_random_point_in_non_overlapping_rectangles/index.html#alias">Random Point in Non-overlapping Rectangles</a>.</p></div></section>
+<section><h3>Prema drugim načinima</h3><div><div class="scroll"><table><thead><tr><th></th><th>priprema</th><th>izbor</th><th>promena jedne težine</th></tr></thead><tbody><tr><td>redom oduzimanje</td><td>ništa</td><td>O(n)</td><td>O(1)</td></tr><tr><td><a href="inverzna-raspodela.html">zbirovi i pretraga</a></td><td>O(n)</td><td>O(log n)</td><td>O(n)</td></tr><tr><td><a href="fenvikovo-stablo.html">Fenwick tree</a></td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr><tr><td>Alias method</td><td>O(n)</td><td>O(1)</td><td>O(n), sve iznova</td></tr><tr><td><a href="rezervoarsko-uzorkovanje.html">rezervoar</a></td><td>ništa</td><td>O(n), sa n slučajnih brojeva</td><td>O(1)</td></tr></tbody></table></div></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Težina je malo.</b> Pretraga kroz deset zbirova je nekoliko poređenja. Razlika se jedva meri, a kod je osetno duži.</li><li><b>Izbora je malo.</b> Priprema je nekoliko puta skuplja od pravljenja zbirova, pa treba dosta izbora da se vrati.</li><li><b>Težine se menjaju.</b> Jedna promena pomeri prosek, a sa njim i sve stupce.</li><li><b>Redosled je važan.</b> Zbirovi od početka čuvaju red vrednosti, pa umeju da odgovore i na „koliko je ispred“. Ovde se red izgubi.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Decimalni brojevi.</b> Mnogi zapisi rade sa verovatnoćama i prosekom 1. Zbog zaokruživanja jedna od dve gomile ostane neprazna kad se druga potroši, i te ostatke treba proglasiti punima. Sa celim brojevima ostatka nema, ali proizvod zbira i broja težina mora da stane u tip.</li><li><b>Izgubljen vlasnik.</b> U stupcu mora da piše <b>ko</b> je dao deo, a ne samo da je popunjen.</li><li><b>Znak na granici.</b> Visine idu od 0, pa je svoj deo <code>level &lt; own</code>. Sa <code>&lt;=</code> svako dobije po jedan ishod previše.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0497_random_point_in_non_overlapping_rectangles/index.html">497. Random Point in Non-overlapping Rectangles</a>: Klasa koja iz zadatih pravougaonika vraća slučajnu tačku sa celim koordinatama, svaku sa istom šansom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="fenvikovo-stablo.html">Fenwick tree</a><a class="tag" href="inverzna-raspodela.html">Inverse transform sampling</a><a class="tag" href="partition.html">partition</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="slucajni-brojevi.html">Random numbers</a><a class="tag" href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a><a class="tag" href="while-let.html">while let</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":4,"of":202,"prev":{"name":"Algorithm X","href":"algoritam-x.html"},"next":{"name":"Appending to a list tail","href":"dodavanje-na-kraj-liste.html"}}]);</script>
+</body>
+</html>

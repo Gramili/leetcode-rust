@@ -132,7 +132,7 @@ ababab | a b [a] [b] [a] [b]
 pomeren za 2 | _ _ [a] [b] [a] [b]
 ```
 
-Ako period deli dužinu, tekst je sastavljen od ponovljenih jednakih delova: `ababab` ima n = 6 i b = 4, pa je period 2 i tekst je `ab` tri puta.
+Ako period deli dužinu, tekst je sastavljen od ponovljenih jednakih delova: `ababab` ima n = 6 i b = 4, pa je period 2 i tekst je `ab` tri puta. Važi i obrnuto: kod ponovljenog teksta najmanji period uvek deli dužinu. Dokaz je uz zadatak [Repeated Substring Pattern](problem:0459#kmp), a tamo se vidi i kad je za isto pitanje brže nekoliko običnih poređenja.
 
 ## Veza sa automatom
 

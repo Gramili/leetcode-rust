@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "each_cookie": 284.9, "smallest_enough": 785.9, "two_pointers": 226.0},
+    {"n": 100, "each_cookie": 14056.3, "smallest_enough": 14911.1, "two_pointers": 2375.2},
+    {"n": 1000, "each_cookie": 1062638.6, "smallest_enough": 217956.9, "two_pointers": 30493.2},
+    {"n": 10000, "each_cookie": 121319642.5, "smallest_enough": 2711524.0, "two_pointers": 372480.2},
+    {"n": 30000, "each_cookie": null, "smallest_enough": 9110416.0, "two_pointers": 1212577.0}
+  ],
+  "sorted": [
+    {"n": 10, "each_cookie": 200.7, "smallest_enough": 595.0, "two_pointers": 66.4},
+    {"n": 100, "each_cookie": 7158.6, "smallest_enough": 10021.2, "two_pointers": 540.2},
+    {"n": 1000, "each_cookie": 363188.2, "smallest_enough": 138713.7, "two_pointers": 4729.3},
+    {"n": 10000, "each_cookie": 31014391.0, "smallest_enough": 1558693.5, "two_pointers": 48730.1},
+    {"n": 30000, "each_cookie": null, "smallest_enough": 5180501.0, "two_pointers": 144771.0}
+  ],
+  "few": [
+    {"n": 10, "each_cookie": 171.0, "smallest_enough": 382.7, "two_pointers": 152.1},
+    {"n": 100, "each_cookie": 1144.9, "smallest_enough": 855.0, "two_pointers": 424.1},
+    {"n": 1000, "each_cookie": 10418.1, "smallest_enough": 5759.1, "two_pointers": 2505.2},
+    {"n": 10000, "each_cookie": 125596.7, "smallest_enough": 54416.3, "two_pointers": 21803.4},
+    {"n": 30000, "each_cookie": 301046.1, "smallest_enough": 161655.0, "two_pointers": 61527.0}
+  ]
+}

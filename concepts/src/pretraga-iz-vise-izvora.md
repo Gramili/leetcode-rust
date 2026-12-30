@@ -116,7 +116,7 @@ Tako se cela mreža podeli na područja, svako oko svog izvora. Kad su dva izvor
 
 ## Obrnuto pitanje
 
-Nekad je zadato mnogo početaka i jedan cilj, na primer „koja je od pet ekipa najbliža kvaru“. Tada je jednostavnije krenuti od cilja, i stati na prvoj ekipi. Kad veze imaju smer, pri tome se ide **uz** njih, a ne niz njih.
+Nekad je zadato mnogo početaka i jedan cilj, na primer „koja je od pet ekipa najbliža kvaru“. Tada je jednostavnije krenuti od cilja, i stati na prvoj ekipi. Kad veze imaju smer, pri tome se ide **uz** njih, a ne niz njih. U zadatku [Pacific Atlantic Water Flow](problem:0417#od_obala) voda teče naniže, a pretraga kreće od obale i penje se.
 
 ## Na šta paziti
 

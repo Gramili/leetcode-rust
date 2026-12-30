@@ -69,6 +69,19 @@ assert!(start < next);
 assert!(next < [4, 3, 1, 2, 5, 3]);
 ```
 
+## Najmanji zapis među jednako dobrim putevima
+
+Često se traži najkraći put, a među jednakima onaj čiji je zapis koraka prvi po abecedi. Tada je dovoljno za svako mesto pamtiti samo najbolji par (dužina, zapis). Razlog je što isti nastavak čuva poredak: ako je P pre Q, i P + s je pre Q + s.
+
+To ne važi za bilo koje dve reči. Kad je jedna početak druge, nastavak može da okrene poredak:
+
+```rust
+assert!("l" < "ld");
+assert!("lu" > "ldu"); // isti nastavak, obrnut poredak
+```
+
+Kod puteva jednake dužine to ne može da se desi, pod uslovom da **svaki korak ima dužinu veću od nule**. Put čiji zapis počinje drugim zapisom tada je strogo duži. Na tome počiva zadatak [The Maze III](problem:0499#zadatak), gde se vide i dva načina da se zapis uopšte ne nosi uz mesto.
+
 ## Zamke
 
 - **Brojevi kao tekst.** Tekst `"10"` je manji od `"9"`, jer se prvo porede znakovi `1` i `9`. Dužina ne igra ulogu dok postoji razlika. Pomaže dopuna nulama: `"09"` je manje od `"10"`.
@@ -88,6 +101,8 @@ assert!("čaj" > "zub");
 ```
 
 Za sve brojeve od 1 do n redosled teksta može da se dobije i bez ijednog teksta i bez poređenja: iz svakog broja se izračuna [sledeći](problem:0386#sledeci).
+
+Kad se traži samo k-ti među njima, ni hod nije potreban: brojevi koji počinju istim ciframa stoje zajedno, a koliko ih je [može da se izračuna](problem:0440#zadatak), pa se preskaču odjednom.
 
 ## Koliko košta
 

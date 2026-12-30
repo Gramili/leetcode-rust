@@ -460,5 +460,70 @@
       [1000, [4910369, 162720], [425173, 168216], [329926, 101408]],
       [100000, null, [105004755, 15675480], [68769391, 6946832]]
     ]
+  },
+  "najcesci-uz-promene": {
+    "n": "ključeva, četiri puta toliko promena; posle svake najveći i najmanji",
+    "ways": ["HashMap, prolaz pri pitanju", "HashMap i BTreeSet parova", "LiveCounts"],
+    "rows": [
+      [10, [3090, 440], [4071, 632], [3754, 768]],
+      [1000, [17484323, 52256], [833951, 82880], [437971, 68736]],
+      [100000, null, [132614172, 5666384], [57283932, 5374064]]
+    ]
+  },
+  "najcesci-uz-promene-retko": {
+    "n": "ključeva, četiri puta toliko promena; pita se posle svake hiljadite",
+    "ways": ["HashMap, prolaz pri pitanju", "HashMap i BTreeSet parova", "LiveCounts"],
+    "rows": [
+      [10, [1681, 440], [3902, 632], [3697, 768]],
+      [1000, [225244, 52256], [805824, 82880], [432698, 68736]],
+      [100000, [203001569, 3342368], [134308438, 5666384], [55441331, 5374064]]
+    ]
+  },
+  "najmanji-dovoljan": {
+    "n": "zahteva i isto toliko resursa, veličine slučajne",
+    "ways": ["najmanji dovoljan, prolaz za svaki zahtev", "assign, sve poznato unapred", "Available, jedan po jedan"],
+    "rows": [
+      [10, [124, 80], [333, 320], [1078, 688]],
+      [1000, [1339490, 8000], [50658, 32000], [268959, 81376]],
+      [100000, null, [13731656, 3200000], [59578872, 7864368]]
+    ]
+  },
+  "poravnanje-dugova": {
+    "n": "učesnika, tri zapisa po učesniku",
+    "ways": ["traženje najvećeg prolazom", "balances i settle"],
+    "rows": [
+      [10, [2111, 672], [2700, 1184]],
+      [1000, [2153659, 68640], [327735, 85616]],
+      [100000, null, [46330215, 9460576]]
+    ]
+  },
+  "poravnanje-tacno": {
+    "n": "učesnika, tri zapisa po učesniku",
+    "ways": ["settle, malo plaćanja", "fewest, tačno najmanje"],
+    "rows": [
+      [10, [2710, 1184], [13199, 10656]],
+      [15, [4248, 1456], [467227, 296304]],
+      [20, [5368, 2496], [19357234, 9439680]]
+    ]
+  },
+  "klizni-percentil": {
+    "n": "merenja u prozoru; 100.000 merenja, p95 posle svakog",
+    "ways": ["uređivanje svakog prozora", "RollingRanks", "dva uređena skupa"],
+    "rows": [
+      [10, [7328015, 80], [6049982, 160], [6621325, 384]],
+      [100, [86264957, 800], [8694881, 1600], [12783118, 3936]],
+      [1000, null, [16927994, 16000], [16672947, 30816]],
+      [10000, null, [90114070, 160000], [20345229, 290688]]
+    ]
+  },
+  "izbor-po-tezini": {
+    "n": "članova; 10.000 izbora, zajedno sa pripremom",
+    "ways": ["pick_in_order", "Weighted", "Alias"],
+    "rows": [
+      [10, [299412, 0], [167363, 192], [222516, 368]],
+      [100, [1225654, 0], [229583, 1536], [218387, 3680]],
+      [1000, [9761167, 0], [312594, 12288], [235856, 34240]],
+      [10000, [95449064, 0], [478518, 196608], [519430, 403840]]
+    ]
   }
 }

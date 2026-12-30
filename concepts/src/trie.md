@@ -97,6 +97,14 @@ U čvor može da se upiše i nešto drugo. Ako se broji koliko reči kroz njega 
 
 Stablo ne mora da odgovara samo na gotova pitanja. Kad se tekst gradi slovo po slovo, pamti se čvor do kog se stiglo, i on odmah kaže koja slova smeju da slede. U zadatku [Word Search II](problem:0212#stablo) put po tabli i put kroz stablo idu zajedno, pa se tabla obiđe jednom za sve reči. Kad je reč nađena, njena grana može i da se [skine](problem:0212#skracivanje).
 
+Isto slovo može da pripada dvema rečima odjednom, kao u ukrštenici. Tada se kroz stablo ide sa dva mesta istovremeno, i sme samo slovo koje imaju **oba** čvora. Tako radi [Word Squares](problem:0425#polje_po_polje).
+
+## Slova mogu da budu bitovi
+
+Broj je takođe reč, a njegova slova su bitovi, od najvišeg ka najnižem. Čvor tada ima najviše dvoje dece, a svi putevi su iste dužine, pa oznaka kraja nije potrebna. Vodeće nule se moraju upisati, da bi isti nivo za sve brojeve značio istu težinu.
+
+U zadatku [Maximum XOR](problem:0421#stablo) se kroz takvo stablo za svaki broj silazi u granu **suprotnog** bita kad god ona postoji. Tamo je izmereno i isto pravilo bez ijednog čvora: u [uređenom nizu](problem:0421#uredjen_niz) je grana običan isečak, i to je na dugačkom nizu brže.
+
 ## Složenost
 
 | Posao | Vreme |

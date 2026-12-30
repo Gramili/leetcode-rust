@@ -1,0 +1,23 @@
+{
+  "square": [
+    {"n": 100, "group_by_sum": 1765.8, "walk": 447.3, "diagonal_bounds": 425.9, "row_order": 541.0},
+    {"n": 1024, "group_by_sum": 14055.1, "walk": 3697.6, "diagonal_bounds": 2328.4, "row_order": 3402.5},
+    {"n": 10000, "group_by_sum": 89331.9, "walk": 27898.7, "diagonal_bounds": 15102.2, "row_order": 26739.5},
+    {"n": 102400, "group_by_sum": 685022.0, "walk": 295069.1, "diagonal_bounds": 156024.0, "row_order": 260812.9},
+    {"n": 1000000, "group_by_sum": 11741350.0, "walk": 4153012.0, "diagonal_bounds": 3065497.5, "row_order": 2580997.0}
+  ],
+  "wide": [
+    {"n": 100, "group_by_sum": 1333.0, "walk": 369.9, "diagonal_bounds": 406.4, "row_order": 466.1},
+    {"n": 1024, "group_by_sum": 17961.2, "walk": 3074.3, "diagonal_bounds": 3239.1, "row_order": 3373.8},
+    {"n": 10000, "group_by_sum": 167053.9, "walk": 27374.0, "diagonal_bounds": 28510.9, "row_order": 32106.2},
+    {"n": 102400, "group_by_sum": 1823443.0, "walk": 288527.4, "diagonal_bounds": 289873.5, "row_order": 313964.8},
+    {"n": 1000000, "group_by_sum": 27549705.0, "walk": 2846695.5, "diagonal_bounds": 2813558.0, "row_order": 3193824.0}
+  ],
+  "tall": [
+    {"n": 100, "group_by_sum": 1734.0, "walk": 644.1, "diagonal_bounds": 689.8, "row_order": 781.2},
+    {"n": 1024, "group_by_sum": 23677.7, "walk": 8086.9, "diagonal_bounds": 8206.3, "row_order": 8674.5},
+    {"n": 10000, "group_by_sum": 217096.2, "walk": 77313.1, "diagonal_bounds": 78597.3, "row_order": 82398.2},
+    {"n": 102400, "group_by_sum": 2233042.0, "walk": 796191.3, "diagonal_bounds": 808842.1, "row_order": 852766.7},
+    {"n": 1000000, "group_by_sum": 29005615.0, "walk": 8522733.0, "diagonal_bounds": 8552693.0, "row_order": 9443893.0}
+  ]
+}

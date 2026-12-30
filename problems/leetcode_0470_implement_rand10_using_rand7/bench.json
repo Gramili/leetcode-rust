@@ -1,0 +1,16 @@
+{
+  "cheap": [
+    {"n": 10, "two_factors": 128.3, "reject_49": 85.9, "reuse_rest": 96.2},
+    {"n": 100, "two_factors": 1240.7, "reject_49": 840.3, "reuse_rest": 922.8},
+    {"n": 1000, "two_factors": 12361.7, "reject_49": 8389.9, "reuse_rest": 9164.6},
+    {"n": 10000, "two_factors": 123495.8, "reject_49": 83897.1, "reuse_rest": 91968.5},
+    {"n": 100000, "two_factors": 1231572.8, "reject_49": 836950.6, "reuse_rest": 920211.2}
+  ],
+  "costly": [
+    {"n": 10, "two_factors": 7638.5, "reject_49": 7271.7, "reuse_rest": 6527.1},
+    {"n": 100, "two_factors": 76282.5, "reject_49": 72622.3, "reuse_rest": 65171.3},
+    {"n": 1000, "two_factors": 764905.9, "reject_49": 728866.2, "reuse_rest": 655620.2},
+    {"n": 10000, "two_factors": 7634358.5, "reject_49": 7278185.5, "reuse_rest": 6517581.5},
+    {"n": 100000, "two_factors": 76472647.0, "reject_49": 72801830.0, "reuse_rest": 65237275.0}
+  ]
+}

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0447_number_of_boomerangs"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

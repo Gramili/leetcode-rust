@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 10, "all_substrings": 722.6, "longest_by_end": 36.8, "runs_by_start": 142.4, "branching": 60.1},
+    {"n": 100, "all_substrings": 4476.6, "longest_by_end": 205.5, "runs_by_start": 377.5, "branching": 401.4},
+    {"n": 1000, "all_substrings": 29619.2, "longest_by_end": 1875.9, "runs_by_start": 2737.2, "branching": 3814.2},
+    {"n": 10000, "all_substrings": 270799.7, "longest_by_end": 18491.2, "runs_by_start": 25828.7, "branching": 37834.3},
+    {"n": 100000, "all_substrings": 2664907.5, "longest_by_end": 184559.2, "runs_by_start": 257269.5, "branching": 377721.2}
+  ],
+  "short": [
+    {"n": 10, "all_substrings": 1197.2, "longest_by_end": 36.8, "runs_by_start": 160.5, "branching": 73.2},
+    {"n": 100, "all_substrings": 8407.8, "longest_by_end": 206.6, "runs_by_start": 503.2, "branching": 529.6},
+    {"n": 1000, "all_substrings": 50577.4, "longest_by_end": 1876.5, "runs_by_start": 3894.8, "branching": 4932.9},
+    {"n": 10000, "all_substrings": 451257.2, "longest_by_end": 18546.4, "runs_by_start": 44978.7, "branching": 58567.0},
+    {"n": 100000, "all_substrings": 5323459.0, "longest_by_end": 219151.2, "runs_by_start": 448746.8, "branching": 581519.7}
+  ],
+  "runs": [
+    {"n": 10, "all_substrings": 3755.4, "longest_by_end": 43.8, "runs_by_start": 156.3, "branching": 49.0},
+    {"n": 100, "all_substrings": 74114.3, "longest_by_end": 205.5, "runs_by_start": 272.5, "branching": 283.5},
+    {"n": 1000, "all_substrings": 464236.6, "longest_by_end": 1881.1, "runs_by_start": 1554.8, "branching": 2552.4},
+    {"n": 10000, "all_substrings": 3825493.5, "longest_by_end": 18444.5, "runs_by_start": 14231.5, "branching": 25160.4},
+    {"n": 100000, "all_substrings": 37933123.0, "longest_by_end": 184197.4, "runs_by_start": 140937.6, "branching": 251573.4}
+  ],
+  "one": [
+    {"n": 10, "all_substrings": 3280.6, "longest_by_end": 37.1, "runs_by_start": 128.3, "branching": 45.5},
+    {"n": 100, "all_substrings": 373538.2, "longest_by_end": 205.3, "runs_by_start": 217.0, "branching": 145.0},
+    {"n": 1000, "all_substrings": 82462708.8, "longest_by_end": 1869.0, "runs_by_start": 945.1, "branching": 873.0},
+    {"n": 10000, "all_substrings": null, "longest_by_end": 18461.3, "runs_by_start": 8166.5, "branching": 8091.1},
+    {"n": 100000, "all_substrings": null, "longest_by_end": 184308.4, "runs_by_start": 80550.9, "branching": 80902.9}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "text": [
+    {"n": 3, "split_words": 20.3, "two_states": 10.2, "word_starts": 9.8, "ascii_split": 12.4, "byte_sum": 9.1},
+    {"n": 10, "split_words": 49.7, "two_states": 14.8, "word_starts": 13.5, "ascii_split": 29.0, "byte_sum": 12.8},
+    {"n": 30, "split_words": 120.7, "two_states": 25.2, "word_starts": 18.2, "ascii_split": 71.1, "byte_sum": 19.2},
+    {"n": 100, "split_words": 373.7, "two_states": 52.9, "word_starts": 25.2, "ascii_split": 208.2, "byte_sum": 19.5},
+    {"n": 300, "split_words": 1097.0, "two_states": 147.3, "word_starts": 55.5, "ascii_split": 599.0, "byte_sum": 40.0}
+  ],
+  "spaces": [
+    {"n": 3, "split_words": 28.9, "two_states": 10.2, "word_starts": 9.9, "ascii_split": 23.6, "byte_sum": 9.2},
+    {"n": 10, "split_words": 70.7, "two_states": 14.9, "word_starts": 13.7, "ascii_split": 60.8, "byte_sum": 12.9},
+    {"n": 30, "split_words": 179.8, "two_states": 25.5, "word_starts": 18.4, "ascii_split": 151.7, "byte_sum": 19.4},
+    {"n": 100, "split_words": 561.0, "two_states": 53.1, "word_starts": 25.3, "ascii_split": 474.1, "byte_sum": 19.6},
+    {"n": 300, "split_words": 1651.5, "two_states": 149.2, "word_starts": 55.9, "ascii_split": 1390.9, "byte_sum": 40.3}
+  ],
+  "one": [
+    {"n": 3, "split_words": 18.3, "two_states": 10.2, "word_starts": 9.8, "ascii_split": 9.7, "byte_sum": 9.1},
+    {"n": 10, "split_words": 35.8, "two_states": 14.9, "word_starts": 13.6, "ascii_split": 14.0, "byte_sum": 12.7},
+    {"n": 30, "split_words": 74.3, "two_states": 25.3, "word_starts": 18.3, "ascii_split": 26.6, "byte_sum": 19.3},
+    {"n": 100, "split_words": 186.8, "two_states": 52.8, "word_starts": 25.3, "ascii_split": 81.2, "byte_sum": 19.6},
+    {"n": 300, "split_words": 507.4, "two_states": 147.4, "word_starts": 56.2, "ascii_split": 214.6, "byte_sum": 40.6}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "both": [
+    {"n": 10, "recursive": 1181.7, "levels": 1613.1, "from_the_end": 1692.3, "balanced": 1323.3},
+    {"n": 100, "recursive": 13057.0, "levels": 16939.7, "from_the_end": 14155.0, "balanced": 13598.6},
+    {"n": 1000, "recursive": 147954.7, "levels": 136258.7, "from_the_end": 136769.5, "balanced": 140450.2},
+    {"n": 10000, "recursive": 1347823.7, "levels": 1699032.5, "from_the_end": 1391065.0, "balanced": 1527580.8}
+  ],
+  "encode": [
+    {"n": 10, "recursive": 555.2, "levels": 694.8, "from_the_end": 675.3, "balanced": 771.1},
+    {"n": 100, "recursive": 6838.0, "levels": 6123.5, "from_the_end": 7574.9, "balanced": 9476.6},
+    {"n": 1000, "recursive": 69725.2, "levels": 62037.9, "from_the_end": 75109.8, "balanced": 101420.4},
+    {"n": 10000, "recursive": 715097.4, "levels": 793741.9, "from_the_end": 726928.2, "balanced": 1082451.5}
+  ],
+  "decode": [
+    {"n": 10, "recursive": 831.7, "levels": 1091.3, "from_the_end": 933.8, "balanced": 748.4},
+    {"n": 100, "recursive": 7414.3, "levels": 10163.9, "from_the_end": 7949.8, "balanced": 7778.5},
+    {"n": 1000, "recursive": 83421.8, "levels": 81167.9, "from_the_end": 76171.7, "balanced": 75641.5},
+    {"n": 10000, "recursive": 714141.0, "levels": 927167.2, "from_the_end": 756797.9, "balanced": 798194.1}
+  ],
+  "deep": [
+    {"n": 10, "recursive": 1744.3, "levels": 1822.7, "from_the_end": 1634.4, "balanced": 1227.3},
+    {"n": 100, "recursive": 20395.0, "levels": 18721.0, "from_the_end": 13249.3, "balanced": 13550.6},
+    {"n": 1000, "recursive": 215176.7, "levels": 182458.8, "from_the_end": 139545.5, "balanced": 145177.0},
+    {"n": 10000, "recursive": 1593001.2, "levels": 1504516.8, "from_the_end": 1299263.0, "balanced": 1478059.7}
+  ],
+  "wide": [
+    {"n": 10, "recursive": 1409.3, "levels": 2103.0, "from_the_end": 1756.2, "balanced": 1883.6},
+    {"n": 100, "recursive": 13362.0, "levels": 16466.2, "from_the_end": 10752.7, "balanced": 19785.2},
+    {"n": 1000, "recursive": 103839.3, "levels": 139255.1, "from_the_end": 114600.1, "balanced": 151719.5},
+    {"n": 10000, "recursive": 1003523.3, "levels": 1224234.3, "from_the_end": 1151358.3, "balanced": 1414158.3}
+  ]
+}

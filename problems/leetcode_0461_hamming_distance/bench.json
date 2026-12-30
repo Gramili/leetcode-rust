@@ -1,0 +1,32 @@
+{
+  "exact": [
+    {"n": 1, "bit_by_bit": 18.66, "xor_clear_lowest": 1.88, "xor_count_ones": 5.25, "popcnt": 2.15},
+    {"n": 2, "bit_by_bit": 22.56, "xor_clear_lowest": 2.42, "xor_count_ones": 5.21, "popcnt": 2.15},
+    {"n": 4, "bit_by_bit": 25.56, "xor_clear_lowest": 3.47, "xor_count_ones": 5.20, "popcnt": 2.15},
+    {"n": 8, "bit_by_bit": 26.73, "xor_clear_lowest": 5.57, "xor_count_ones": 5.19, "popcnt": 2.17},
+    {"n": 12, "bit_by_bit": 26.57, "xor_clear_lowest": 7.99, "xor_count_ones": 5.19, "popcnt": 2.15},
+    {"n": 16, "bit_by_bit": 26.04, "xor_clear_lowest": 10.76, "xor_count_ones": 5.23, "popcnt": 2.15},
+    {"n": 24, "bit_by_bit": 24.29, "xor_clear_lowest": 16.73, "xor_count_ones": 5.20, "popcnt": 2.15},
+    {"n": 31, "bit_by_bit": 22.88, "xor_clear_lowest": 22.27, "xor_count_ones": 5.20, "popcnt": 2.15}
+  ],
+  "mixed": [
+    {"n": 1, "bit_by_bit": 12.72, "xor_clear_lowest": 4.69, "xor_count_ones": 5.20, "popcnt": 2.18},
+    {"n": 2, "bit_by_bit": 19.20, "xor_clear_lowest": 7.12, "xor_count_ones": 5.31, "popcnt": 2.15},
+    {"n": 4, "bit_by_bit": 19.71, "xor_clear_lowest": 7.66, "xor_count_ones": 6.18, "popcnt": 2.19},
+    {"n": 8, "bit_by_bit": 23.01, "xor_clear_lowest": 9.82, "xor_count_ones": 5.19, "popcnt": 2.15},
+    {"n": 12, "bit_by_bit": 24.85, "xor_clear_lowest": 11.89, "xor_count_ones": 5.22, "popcnt": 2.15},
+    {"n": 16, "bit_by_bit": 25.06, "xor_clear_lowest": 13.50, "xor_count_ones": 5.20, "popcnt": 2.16},
+    {"n": 24, "bit_by_bit": 25.58, "xor_clear_lowest": 16.71, "xor_count_ones": 5.19, "popcnt": 2.15},
+    {"n": 31, "bit_by_bit": 25.85, "xor_clear_lowest": 19.56, "xor_count_ones": 5.20, "popcnt": 2.15}
+  ],
+  "low": [
+    {"n": 1, "bit_by_bit": 1.88, "xor_clear_lowest": 1.87, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 2, "bit_by_bit": 2.41, "xor_clear_lowest": 2.40, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 4, "bit_by_bit": 3.65, "xor_clear_lowest": 3.46, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 8, "bit_by_bit": 6.65, "xor_clear_lowest": 5.60, "xor_count_ones": 5.19, "popcnt": 2.17},
+    {"n": 12, "bit_by_bit": 9.43, "xor_clear_lowest": 7.99, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 16, "bit_by_bit": 12.28, "xor_clear_lowest": 10.72, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 24, "bit_by_bit": 17.93, "xor_clear_lowest": 16.68, "xor_count_ones": 5.19, "popcnt": 2.14},
+    {"n": 31, "bit_by_bit": 24.88, "xor_clear_lowest": 22.87, "xor_count_ones": 5.26, "popcnt": 2.28}
+  ]
+}

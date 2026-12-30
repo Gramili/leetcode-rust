@@ -72,6 +72,8 @@ Ista tabela može da se puni i „guranjem“: iz svakog dostižnog mesta j se u
 
 Simetrično, može se računati **ostatak** umesto početka: `finish[i]` kaže da li se tekst od mesta i do kraja rastavlja. To je isto što i [memoizacija](pojam:memoizacija) rekurzije koja seče prvu reč. U [Word Break II](problem:0140#odsecanje) se baš ta tabela koristi za [odsecanje](pojam:odsecanje): pretraga ne ulazi u mesto iz kog se ne stiže do kraja.
 
+Kad isti rečnik služi za mnogo tekstova, trie se pravi samo jednom. U zadatku [Concatenated Words](problem:0472#trie) su tekstovi same reči iz rečnika, pa cela reč ne sme da se uzme kao svoj deo. Zato se reči obrađuju po dužini, i u stablo se upisuju tek posle provere.
+
 ## Složenost
 
 Za n znakova i komade do L znakova: n · L kandidata. Koliko košta jedan kandidat zavisi od provere:

@@ -2,7 +2,7 @@
 title: Greedy
 serbian: Pohlepni izbor
 summary: U svakom koraku se uzme ono što trenutno izgleda najbolje, bez vraćanja. Brzo je, ali mora da se dokaže.
-related: dinamicko-programiranje, gruba-sila, sortiranje, dva-pokazivaca, dzokeri-u-obrascu, pretraga-u-sirinu, intervali, prelamanje-teksta
+related: dinamicko-programiranje, gruba-sila, sortiranje, dva-pokazivaca, dzokeri-u-obrascu, pretraga-u-sirinu, intervali, prelamanje-teksta, rasporedjivanje-intervala
 ---
 ## Ideja
 
@@ -112,7 +112,31 @@ assert_eq!(most_meetings(vec![(0, 9), (1, 3), (4, 6)]), 2);
 
 Dokaz zamenom: koji god sastanak da je prvi u najboljem rasporedu, onaj koji se najranije završava oslobađa salu ne kasnije od njega. Zamena zato ne smeta nijednom sledećem.
 
-Primer pokazuje i da pohlepnih pravila može da bude više, a da je samo jedno ispravno.
+Primer pokazuje i da pohlepnih pravila može da bude više, a da je samo jedno ispravno. Ceo problem, sa varijantama, je na stranici [Interval scheduling](pojam:rasporedjivanje-intervala), a korak po korak u zadatku [Non-overlapping Intervals](problem:0435#najraniji_kraj).
+
+## Najmanji koji je dovoljan
+
+Čest oblik pohlepnog izbora je dodela: zahtevi traže bar neku veličinu, a svaka stvar sme da se da samo jednom. Pravilo glasi: daj **najmanju koja je dovoljna**. Veća bi takođe odgovarala, ali će možda trebati nekome ko traži više.
+
+```rust
+/// Koliko zahteva može da se ispuni; svaka stvar ide najviše jednom.
+fn served(mut needs: Vec<u32>, mut sizes: Vec<u32>) -> usize {
+    needs.sort_unstable();
+    sizes.sort_unstable();
+    let mut done = 0;
+    for size in sizes {
+        // Premala za najskromniji zahtev koji čeka nije ni za koga.
+        if needs.get(done).is_some_and(|&need| need <= size) {
+            done += 1;
+        }
+    }
+    done
+}
+
+assert_eq!(served(vec![5, 2, 7, 3, 9, 4], vec![8, 5, 1, 4, 3]), 4);
+```
+
+Dokaz je opet zamena: ako u nekoj najboljoj raspodeli zahtev ima veću stvar, a najmanju dovoljnu ima neko drugi, njih dvoje mogu da se zamene, i oba ostaju ispunjena. Sve ukupno, sa slučajem kad zahtevi stižu jedan po jedan, je u zadatku [Assign Cookies](problem:0455#zadatak).
 
 ## Kako proveriti pre dokaza
 
@@ -126,6 +150,10 @@ Napiši i [grubu silu](pojam:gruba-sila), pa oba rešenja pusti na hiljade malih
 
 U zadatku [Wildcard Matching](problem:0044#poslednja_zvezdica) je dovoljno popravljati samo poslednju zvezdicu. U zadatku [Jump Game II](problem:0045#slojevi) se ne bira skok, nego se prati dokle se može stići sa celog sloja.
 
+Pravilo može da bude razumno, a da ipak nije tačno. U zadatku [Optimal Account Balancing](problem:0465#zadatak) najveći dužnik plaća najvećem poveriocu. Nikad ne pređe n − 1 plaćanja, ali ume da potroši jedno više od najmanjeg. Najmanji kontraprimer ima petoro ljudi, i nađen je baš ovako, prolazom kroz sve male ulaze.
+
 Najkraći primer dokaza zamenom je [Is Subsequence](problem:0392#zadatak): svako slovo se uzima na najranijem mestu, a svaki drugi raspored može slovo po slovo da se premesti u taj.
 
 U zadatku [Patching Array](problem:0330#domet) se pamti samo dokle su svi zbirovi pokriveni, a dodaje se baš prvi koji nedostaje. Izbor je bezbedan jer veći domet nikad ne smeta: sve što može sa manjim, može i sa većim.
+
+U zadatku [Strong Password Checker](problem:0420#gomila) uštede imaju cenu, a kupuje se od najjeftinije. To je tačno zato što u svakom nizu istih znakova skuplja ušteda dolazi tek posle jeftinije, pa najjeftinije uvek mogu da se uzmu prve.

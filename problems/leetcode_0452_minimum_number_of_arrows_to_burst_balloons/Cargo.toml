@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0452_minimum_number_of_arrows_to_burst_balloons"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

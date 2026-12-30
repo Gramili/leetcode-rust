@@ -1,0 +1,20 @@
+{
+  "exact": [
+    {"n": 1, "bit_by_bit": 2.84, "smeared_mask": 6.27, "highest_bit": 3.64},
+    {"n": 2, "bit_by_bit": 4.27, "smeared_mask": 6.27, "highest_bit": 3.17},
+    {"n": 4, "bit_by_bit": 6.24, "smeared_mask": 5.43, "highest_bit": 3.15},
+    {"n": 8, "bit_by_bit": 11.37, "smeared_mask": 5.56, "highest_bit": 3.21},
+    {"n": 16, "bit_by_bit": 22.11, "smeared_mask": 5.65, "highest_bit": 3.23},
+    {"n": 24, "bit_by_bit": 31.88, "smeared_mask": 5.43, "highest_bit": 3.14},
+    {"n": 31, "bit_by_bit": 39.52, "smeared_mask": 5.43, "highest_bit": 3.17}
+  ],
+  "mixed": [
+    {"n": 1, "bit_by_bit": 2.52, "smeared_mask": 5.47, "highest_bit": 3.14},
+    {"n": 2, "bit_by_bit": 5.93, "smeared_mask": 5.46, "highest_bit": 3.15},
+    {"n": 4, "bit_by_bit": 8.76, "smeared_mask": 5.43, "highest_bit": 3.14},
+    {"n": 8, "bit_by_bit": 12.09, "smeared_mask": 5.43, "highest_bit": 3.15},
+    {"n": 16, "bit_by_bit": 17.44, "smeared_mask": 5.49, "highest_bit": 3.19},
+    {"n": 24, "bit_by_bit": 22.28, "smeared_mask": 5.55, "highest_bit": 3.17},
+    {"n": 31, "bit_by_bit": 26.95, "smeared_mask": 5.43, "highest_bit": 3.19}
+  ]
+}

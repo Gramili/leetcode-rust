@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0423_reconstruct_original_digits"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

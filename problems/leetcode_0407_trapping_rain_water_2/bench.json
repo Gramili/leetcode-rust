@@ -1,0 +1,37 @@
+{
+  "random": [
+    {"n": 5, "repeat_passes": 455.5, "heap": 2076.1, "heap_and_stack": 1996.4, "buckets": 4609.2, "flat_heap": 1957.3},
+    {"n": 10, "repeat_passes": 2489.9, "heap": 7965.2, "heap_and_stack": 6794.7, "buckets": 7607.2, "flat_heap": 7566.3},
+    {"n": 30, "repeat_passes": 50460.2, "heap": 80743.7, "heap_and_stack": 54943.1, "buckets": 33486.3, "flat_heap": 75144.6},
+    {"n": 100, "repeat_passes": 1544114.4, "heap": 1155969.8, "heap_and_stack": 623065.1, "buckets": 317783.1, "flat_heap": 1000664.4},
+    {"n": 200, "repeat_passes": 10545599.5, "heap": 5535189.2, "heap_and_stack": 2666373.5, "buckets": 1193519.9, "flat_heap": 4577869.8}
+  ],
+  "low": [
+    {"n": 5, "repeat_passes": 450.3, "heap": 2285.4, "heap_and_stack": 1950.0, "buckets": 1268.4, "flat_heap": 1965.6},
+    {"n": 10, "repeat_passes": 2252.8, "heap": 9930.9, "heap_and_stack": 6490.6, "buckets": 3623.0, "flat_heap": 7427.7},
+    {"n": 30, "repeat_passes": 39743.4, "heap": 106468.9, "heap_and_stack": 51912.8, "buckets": 26228.9, "flat_heap": 75312.2},
+    {"n": 100, "repeat_passes": 1036337.4, "heap": 1452934.2, "heap_and_stack": 570554.2, "buckets": 272898.2, "flat_heap": 979629.1},
+    {"n": 200, "repeat_passes": 6505533.5, "heap": 6471574.8, "heap_and_stack": 2363224.8, "buckets": 1088387.6, "flat_heap": 4340752.8}
+  ],
+  "terrain": [
+    {"n": 5, "repeat_passes": 419.5, "heap": 1747.0, "heap_and_stack": 1798.4, "buckets": 3551.4, "flat_heap": 1716.4},
+    {"n": 10, "repeat_passes": 1582.4, "heap": 7249.7, "heap_and_stack": 7076.2, "buckets": 6473.7, "flat_heap": 7052.9},
+    {"n": 30, "repeat_passes": 16764.6, "heap": 68850.8, "heap_and_stack": 63232.7, "buckets": 33213.2, "flat_heap": 65590.2},
+    {"n": 100, "repeat_passes": 395216.9, "heap": 912997.0, "heap_and_stack": 675178.1, "buckets": 319839.8, "flat_heap": 796619.2},
+    {"n": 200, "repeat_passes": 2422115.5, "heap": 4366889.8, "heap_and_stack": 2705151.0, "buckets": 1212934.6, "flat_heap": 3488836.2}
+  ],
+  "bowl": [
+    {"n": 5, "repeat_passes": 397.2, "heap": 1364.3, "heap_and_stack": 1188.6, "buckets": 4301.4, "flat_heap": 1323.4},
+    {"n": 10, "repeat_passes": 1336.7, "heap": 5651.3, "heap_and_stack": 3357.1, "buckets": 6046.9, "flat_heap": 4726.8},
+    {"n": 30, "repeat_passes": 11218.8, "heap": 65489.3, "heap_and_stack": 20896.0, "buckets": 23908.8, "flat_heap": 49748.5},
+    {"n": 100, "repeat_passes": 105856.0, "heap": 870444.7, "heap_and_stack": 185747.7, "buckets": 220422.2, "flat_heap": 648095.1},
+    {"n": 200, "repeat_passes": 413108.2, "heap": 3679022.0, "heap_and_stack": 702900.2, "buckets": 869847.6, "flat_heap": 2754142.0}
+  ],
+  "spiral": [
+    {"n": 5, "repeat_passes": 442.1, "heap": 1482.8, "heap_and_stack": 1295.5, "buckets": 3101.5, "flat_heap": 1401.7},
+    {"n": 10, "repeat_passes": 2183.5, "heap": 5976.5, "heap_and_stack": 3836.2, "buckets": 4663.4, "flat_heap": 5182.0},
+    {"n": 30, "repeat_passes": 53411.3, "heap": 75551.5, "heap_and_stack": 36118.7, "buckets": 22975.7, "flat_heap": 68527.2},
+    {"n": 100, "repeat_passes": 1919604.6, "heap": 1162604.4, "heap_and_stack": 481927.5, "buckets": 220168.0, "flat_heap": 853697.7},
+    {"n": 200, "repeat_passes": 15286890.0, "heap": 5028009.5, "heap_and_stack": 2157552.5, "buckets": 866940.6, "flat_heap": 3901298.5}
+  ]
+}

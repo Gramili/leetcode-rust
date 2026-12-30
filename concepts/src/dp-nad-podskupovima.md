@@ -51,6 +51,8 @@ assert_eq!(cheapest(&cost), 9);
 
 Za ovaj zadatak postoji i brži postupak (mađarski algoritam, O(n³)). Oblik sa skupom je kraći, i lako prima dodatna pravila.
 
+Isto važi i kad se elementi dele u **jednake grupe** koje se pune jedna po jedna. Zbir skupa podeljen veličinom grupe daje količnik, broj punih grupa, i ostatak, koliko je u započetoj. Zato raspored po grupama ne ulazi u stanje. Dokaz i slika su u zadatku [Matchsticks to Square](problem:0473#podskupovi).
+
 ## Oblik 2: skup i poslednji element
 
 Kad cena sledećeg koraka zavisi od mesta na kom se stoji, u stanje ulazi i ono. Najkraći put koji jednom obiđe sva mesta:
@@ -90,6 +92,12 @@ assert_eq!(shortest_tour(&dist), 10);
 ```
 
 Isti oblik broji puteve kad se umesto najmanjeg uzme zbir. Tako radi [Android Unlock Patterns](problem:0351#stanja). Uzorci 1 → 2 → 5 i 2 → 1 → 5 imaju iste tačke i isti kraj, pa se od tog mesta broje zajedno. Od 389.497 uzoraka ostaju najviše 2.304 stanja.
+
+## Kad redosled nije zadat, ali pomaže
+
+Ponekad se traži **podela na grupe**, a ne redosled. U zadatku [Optimal Account Balancing](problem:0465#redosled) ljude treba podeliti u što više grupa sa zbirom nula. Umesto da se bira cela grupa, ljudi se zamisle u redu i broji se koliko puta je zbir do tada nula. Tada je dovoljno znati ko je ušao poslednji, i O(3ⁿ) postaje O(n · 2ⁿ).
+
+U igri je stanje skup već potrošenih poteza. U zadatku [Can I Win](problem:0464#tabela_u_bitovima) tabela sadrži samo „pobeda“ ili „poraz“, pa 64 susedna skupa staju u jednu reč i računaju se zajedno.
 
 ## Kojim redom se popunjava
 

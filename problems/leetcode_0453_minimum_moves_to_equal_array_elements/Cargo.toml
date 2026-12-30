@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0453_minimum_moves_to_equal_array_elements"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

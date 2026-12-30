@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "brute_force": 73.2, "sorted_list": 215.9, "fenwick": 491.1, "merge_sort": 246.0, "blocks": 158.2, "half_limit": 62.8},
+    {"n": 100, "brute_force": 3842.2, "sorted_list": 3707.4, "fenwick": 6662.3, "merge_sort": 5411.2, "blocks": 4618.5, "half_limit": 1188.6},
+    {"n": 1000, "brute_force": 359181.7, "sorted_list": 77471.1, "fenwick": 92477.9, "merge_sort": 72328.3, "blocks": 66696.6, "half_limit": 72463.8},
+    {"n": 10000, "brute_force": 34689886.4, "sorted_list": 3588352.8, "fenwick": 1321388.0, "merge_sort": 964083.6, "blocks": 920323.2, "half_limit": 6509865.6},
+    {"n": 50000, "brute_force": 868767249.0, "sorted_list": 99709667.0, "fenwick": 8988341.0, "merge_sort": 5546382.0, "blocks": 5465860.0, "half_limit": 190569692.0}
+  ],
+  "rising": [
+    {"n": 10, "brute_force": 74.5, "sorted_list": 140.9, "fenwick": 300.4, "merge_sort": 137.8, "blocks": 80.0, "half_limit": 63.1},
+    {"n": 100, "brute_force": 3834.5, "sorted_list": 2159.9, "fenwick": 4507.5, "merge_sort": 1868.9, "blocks": 1696.9, "half_limit": 1185.3},
+    {"n": 1000, "brute_force": 362195.9, "sorted_list": 34776.4, "fenwick": 68618.5, "merge_sort": 20567.7, "blocks": 21190.2, "half_limit": 72810.2},
+    {"n": 10000, "brute_force": 34968036.4, "sorted_list": 502162.2, "fenwick": 937643.2, "merge_sort": 251923.7, "blocks": 275664.0, "half_limit": 6519517.2},
+    {"n": 50000, "brute_force": 871297124.0, "sorted_list": 3203392.0, "fenwick": 5617617.0, "merge_sort": 1387562.0, "blocks": 1530147.0, "half_limit": 196192268.0}
+  ],
+  "falling": [
+    {"n": 10, "brute_force": 73.7, "sorted_list": 167.3, "fenwick": 343.5, "merge_sort": 162.0, "blocks": 117.0, "half_limit": 63.6},
+    {"n": 100, "brute_force": 3828.9, "sorted_list": 3387.3, "fenwick": 4531.3, "merge_sort": 3367.2, "blocks": 3354.0, "half_limit": 1212.5},
+    {"n": 1000, "brute_force": 363094.0, "sorted_list": 104395.0, "fenwick": 68594.7, "merge_sort": 38512.8, "blocks": 41026.9, "half_limit": 72773.8},
+    {"n": 10000, "brute_force": 34910294.6, "sorted_list": 6913067.4, "fenwick": 934123.2, "merge_sort": 498600.3, "blocks": 544036.9, "half_limit": 6562355.6},
+    {"n": 50000, "brute_force": 872779361.0, "sorted_list": 194925548.0, "fenwick": 5544218.0, "merge_sort": 2847080.0, "blocks": 3092560.0, "half_limit": 183108285.0}
+  ]
+}

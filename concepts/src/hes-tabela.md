@@ -72,6 +72,10 @@ U najgorem slučaju bi svi ključevi završili na istom mestu i tabela bi postal
 
 Zauzeto mesto može da se reši i bez spiskova: ključ ode na prvo sledeće slobodno. To je **otvoreno adresiranje**. Cela tabela je tada jedan niz, a traženje ide od početnog mesta dok ne nađe ključ ili rupu. Takva tabela, napisana u petnaestak redova, izabrana je u zadatku [Maximum Size Subarray Sum Equals k](problem:0325#tabela), i tamo se vidi put kroz zauzeta mesta. Radi tako jednostavno samo zato što se broj ključeva zna unapred i ništa se ne briše.
 
+## Kad se ista tabela puni iznova
+
+Ponekad ista tabela služi za mnogo malih poslova zaredom, a pre svakog mora da bude prazna. Umesto brisanja, uz svaki upis može da stoji i broj posla kom pripada, **pečat**. Upis sa tuđim pečatom se računa kao prazno mesto, pa se svi stari ponište time što sledeći posao ima drugi broj. Vidi se u zadatku [Number of Boomerangs](problem:0447#pecat). Brojevi poslova ne smeju da se ponove dok u tabeli ima starih upisa.
+
 ## Kada je koristiti
 
 - Kad u petlji stalno tražiš određenu vrednost: [traženje dopune](pojam:trazenje-dopune).

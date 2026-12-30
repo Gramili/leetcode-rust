@@ -139,7 +139,7 @@ Isti raspored se javlja i kad dve strane nisu polovine istog spiska. Na primer, 
 
 - **Jedno pitanje, na kraju.** Tada je dovoljno skupiti sve i pozvati [select_nth_unstable](pojam:izbor-k-tog-elementa), što je linearno.
 - **Treba bilo koji percentil, unapred nepoznat.** Hip ne zna šta je ispod vrha. Bolji je uređen niz, ili brojanje po vrednosti.
-- **Brojevi se i brišu.** Hip ne ume da nađe broj u sredini. Može [lenjo brisanje](pojam:lenjo-brisanje), ali se tada veličine polovina moraju brojati posebno, samo za važeće. Često je jednostavniji par uređenih skupova ([BTreeSet](pojam:btreeset)).
+- **Brojevi se i brišu.** Hip ne ume da nađe broj u sredini. Može [lenjo brisanje](pojam:lenjo-brisanje), ali se tada veličine polovina moraju brojati posebno, samo za važeće. Često je jednostavniji par uređenih skupova ([BTreeSet](pojam:btreeset)). Oba načina, i njihovo merenje, su u zadatku [Sliding Window Median](problem:0480#dva_hipa).
 - **Tok bez kraja.** Oba hipa rastu sa brojem podataka. Za stalno praćenje servera se koristi brojanje po opsezima, koje ima stalnu veličinu.
 
 ## Zamke

@@ -2,7 +2,7 @@
 title: Pigeonhole principle
 serbian: Golubiji princip
 summary: Ako n + 1 goluba uđe u n kućica, neka kućica ima bar dva. Isto tako, ako n brojeva ima zbir S, bar jedan je najmanje S / n. Iz toga se dobija granica koja kaže šta se ne mora ni gledati.
-related: kante-po-vrednosti, matematika, direktno-adresiranje, ciklicna-zamena, spori-i-brzi-pokazivac
+related: kante-po-vrednosti, matematika, direktno-adresiranje, ciklicna-zamena, spori-i-brzi-pokazivac, donja-granica-po-ishodima
 ---
 ## Šta kaže
 
@@ -42,7 +42,7 @@ Za predmete i kutije je isto: da svaka kutija ima najviše jedan predmet, predme
 
 - **Ponovljen broj.** U nizu od n + 1 brojeva sa vrednostima od 1 do n neki se ponavlja. Na tome stoje rešenja koja ponavljanje traže [sporim i brzim pokazivačem](pojam:spori-i-brzi-pokazivac), kao i ona koja princip primene ponovo, [na svaku polovinu opsega](problem:0287#polovljenje).
 - **Prvi pozitivan koji nedostaje.** n brojeva ne može da pokrije više od n vrednosti, pa je odgovor između 1 i n + 1. Zato je dovoljan niz oznaka dužine n ([direktno adresiranje](pojam:direktno-adresiranje)), a ne veličine najvećeg broja.
-- **Lanac mora u krug.** Kad svaka vrednost vodi na tačno jednu sledeću, a mogućih vrednosti je konačno mnogo, neka se ponovi. Zato se i stalno sabiranje kvadrata cifara uvek zatvori u krug ([Happy Number](problem:0202#zadatak)).
+- **Lanac mora u krug.** Kad svaka vrednost vodi na tačno jednu sledeću, a mogućih vrednosti je konačno mnogo, neka se ponovi. Zato se i stalno sabiranje kvadrata cifara uvek zatvori u krug ([Happy Number](problem:0202#zadatak)). Isto važi i za mesto u reči od 100 slova: posle najviše 100 kopija drugog teksta neko mesto se vrati ([Count The Repetitions](problem:0466#kopije)).
 - **Najviše dve vrednosti preko trećine.** Tri takve bi zauzele više mesta nego što ih niz ima. Iz istog razloga u uređenom nizu svaka od njih mora da pokrije jedno od dva unapred poznata mesta ([Majority Element II](problem:0229#dva_mesta)).
 - **Isti ostatak.** Od n + 1 celih brojeva dva imaju isti ostatak pri deljenju sa n, pa im je razlika deljiva sa n.
 

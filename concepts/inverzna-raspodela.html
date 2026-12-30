@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse transform sampling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Inverse transform sampling</h1><p><b>Uzorkovanje preko inverzne raspodele.</b> Ravnomeran broj od 0 do 1 se čita kao „koliki deo celine je ispred“, pa se nađe vrednost na tom mestu. Tako se iz jednog generatora dobija slučajan izbor bilo kog oblika.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Problem</h3><div><p>Generator daje broj od 0 do 1, svaki deo tog raspona sa istom šansom. A često treba nešto što <b>nije</b> ravnomerno: server koji dobija tri puta više zahteva od drugog, vreme do sledećeg poziva, udaljenost slučajne tačke od centra kruga.</p></div></section>
+<section><h3>Ideja</h3><div><p>Poređaj sve moguće vrednosti od najmanje ka najvećoj. Za svaku vrednost x postoji udeo F(x): kolika je šansa da ishod bude x ili manji. Taj udeo raste od 0 do 1.</p>
+<p>Slučajan broj u od 0 do 1 pročitaj kao <b>mesto na toj lestvici</b>, i vrati vrednost koja je na njemu. Drugim rečima, F se obrne: x = F⁻¹(u).</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Ishod je najviše x tačno onda kad je u najviše F(x). Pošto je u ravnomeran, šansa za to je baš F(x). To je upravo ono što se tražilo, i važi za svako x.</p></div></section>
+<section><h3>Primer: izbor po težini</h3><div><p>Serveri imaju težine 1, 3 i 6. F su <a href="prefiksni-zbirovi.html">zbirovi od početka</a>, 1, 4 i 10, podeljeni sa 10. Obrtanje je <a href="partition-point.html">binarna pretraga</a>: prvi zbir koji je veći od slučajnog broja.</p>
+<div class="strip"><div class="step"><span>težine</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>6</b></span></div></div><div class="step"><span>zbirovi od početka</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>4</b></span><span class="c found"><b>10</b></span></div></div><div class="step"><span>slučajan broj 7 pripada</span><div class="cells"><span class="c dim"><b>1</b></span><span class="c dim"><b>4</b></span><span class="c active"><b>10</b><small>treći</small></span></div></div></div>
+<pre><span class="t-kw">let</span> ends = [<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">10</span>];
+<span class="t-kw">let</span> pick = |ticket: <span class="t-ty">u32</span>| ends.partition_point(|&amp;end| end &lt;= ticket);
+
+<span class="t-com">// Svih deset mogućih brojeva, svaki sa istom šansom.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> times = [<span class="t-num">0</span>; <span class="t-num">3</span>];
+<span class="t-kw">for</span> ticket <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">10</span> {
+    times[pick(ticket)] += <span class="t-num">1</span>;
+}
+assert_eq!(times, [<span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">6</span>]);</pre>
+<p>Umesto uzorka se prođu svi ishodi, pa je provera tačna, bez tolerancije.</p>
+<p>Isti izbor, sa brojem celih tačaka kao težinom, je zadatak <a href="../problems/leetcode_0497_random_point_in_non_overlapping_rectangles/index.html#prefiksni_zbirovi">Random Point in Non-overlapping Rectangles</a>. Kad je težina mnogo i ne menjaju se, <a href="alias-metod.html">Alias method</a> bira bez pretrage.</p></div></section>
+<section><h3>Primer: tačka u krugu</h3><div><p>Udaljenost od centra nije ravnomerna: dalje od centra ima više mesta. Udeo kruga koji je bliži od d je F(d) = d², za poluprečnik 1. Obrnuto od kvadrata je <b>koren</b>, pa je udaljenost √u.</p>
+<pre><span class="t-kw">let</span> n = <span class="t-num">1000</span>;
+<span class="t-kw">let</span> near = |distance: <span class="t-kw">fn</span>(<span class="t-ty">f64</span>) -&gt; <span class="t-ty">f64</span>| {
+    <span class="t-kw">let</span> units = (<span class="t-num">0</span>..n).map(|i| (<span class="t-ty">f64</span>::from(i) + <span class="t-num">0</span>.<span class="t-num">5</span>) / <span class="t-ty">f64</span>::from(n));
+    units.filter(|&amp;u| distance(u) &lt; <span class="t-num">0</span>.<span class="t-num">5</span>).count()
+};
+<span class="t-com">// Krug od pola poluprečnika je četvrtina površine.</span>
+assert_eq!(near(<span class="t-ty">f64</span>::sqrt), <span class="t-num">250</span>);
+<span class="t-com">// Bez korena u njega padne polovina tačaka.</span>
+assert_eq!(near(|u| u), <span class="t-num">500</span>);</pre>
+<p>To je zadatak <a href="../problems/leetcode_0478_generate_random_point_in_a_circle/index.html#ugao_i_koren">Generate Random Point in a Circle</a>, a šta se desi bez korena vidi se <a href="../problems/leetcode_0478_generate_random_point_in_a_circle/index.html#zamka">tamo na slici</a>.</p></div></section>
+<section><h3>Primer: vreme do sledećeg događaja</h3><div><p>Kad događaji stižu nezavisno, u proseku na svakih m sekundi, udeo čekanja kraćih od t je F(t) = 1 − e^(−t/m). Obrtanjem se dobije t = −m · ln(1 − u). Tako se u simulaciji prave dolasci kupaca ili zahteva.</p>
+<pre><span class="t-kw">let</span> mean = <span class="t-num">10</span>.<span class="t-num">0</span>;
+<span class="t-kw">let</span> wait = |u: <span class="t-ty">f64</span>| -mean * (<span class="t-num">1</span>.<span class="t-num">0</span> - u).ln();
+assert_eq!(wait(<span class="t-num">0</span>.<span class="t-num">0</span>), <span class="t-num">0</span>.<span class="t-num">0</span>);
+<span class="t-com">// Polovina čekanja je kraća od 6,93 sekunde, iako je prosek 10.</span>
+assert!((wait(<span class="t-num">0</span>.<span class="t-num">5</span>) - <span class="t-num">6</span>.<span class="t-num">931</span>).abs() &lt; <span class="t-num">0</span>.<span class="t-num">001</span>);
+
+<span class="t-kw">let</span> n = <span class="t-num">100_000</span>;
+<span class="t-kw">let</span> sum: <span class="t-ty">f64</span> = (<span class="t-num">0</span>..n).map(|i| wait((<span class="t-ty">f64</span>::from(i) + <span class="t-num">0</span>.<span class="t-num">5</span>) / <span class="t-ty">f64</span>::from(n))).sum();
+assert!((sum / <span class="t-ty">f64</span>::from(n) - mean).abs() &lt; <span class="t-num">0</span>.<span class="t-num">01</span>);</pre>
+<p>Piše se 1 − u, a ne u: generator ume da vrati nulu, a logaritam nule nije konačan broj. Jedinicu ne vraća nikad.</p></div></section>
+<section><h3>Prema odbacivanju</h3><div><div class="scroll"><table><thead><tr><th></th><th>inverzna raspodela</th><th><a href="uzorkovanje-odbacivanjem.html">odbacivanje</a></th></tr></thead><tbody><tr><td>slučajnih brojeva</td><td>uvek jedan po vrednosti</td><td>nepoznato unapred</td></tr><tr><td>najgori slučaj</td><td>ograničen</td><td>bez granice</td></tr><tr><td>šta mora da se zna</td><td>F i njeno obrtanje</td><td>samo kako proveriti ishod</td></tr><tr><td>cena</td><td>račun obrnute funkcije</td><td>ponovljeni pokušaji</td></tr></tbody></table></div>
+<p>Ni jedno nije uvek brže. Za krug je u merenjima odbacivanje brže, jer ne računa sinus i kosinus. Za izbor po težini obično vredi ovo.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>F nema oblik koji ume da se obrne.</b> Zvonasta kriva je poznat primer: tada se koristi poseban postupak, tabela, ili odbacivanje.</li><li><b>Više povezanih vrednosti.</b> Obrtanje radi za jedan broj. Tačka u krugu je uspela jer se rastavlja na udaljenost i ugao koji ne zavise jedno od drugog. Za nepravilan oblik takvog rastavljanja nema.</li><li><b>Težine se stalno menjaju.</b> Zbirovi od početka se tada stalno prave iznova; <a href="fenvikovo-stablo.html">Fenwick tree</a> menja jednu težinu i nalazi mesto u O(log n).</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Ravnomerno po pogrešnoj veličini.</b> Udaljenost, geografska širina i prečnik izgledaju kao prirodan izbor, a ravnomerna treba da bude površina. Uvek prvo napiši F.</li><li><b>Granica kod izbora po težini.</b> Uslov je <code>end &lt;= ticket</code>, a ne <code>&lt;</code>. Sa pogrešnim znakom prvi dobije jedan ishod više, a poslednji jedan manje.</li><li><b>Nula i jedinica.</b> Proveri šta funkcija radi baš za u = 0, i da li generator ume da vrati 1.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0478_generate_random_point_in_a_circle/index.html">478. Generate Random Point in a Circle</a>: Klasa koja za zadat krug vraća slučajne tačke iz njega, tako da delovi iste površine imaju istu šansu.</li><li><a href="../problems/leetcode_0497_random_point_in_non_overlapping_rectangles/index.html">497. Random Point in Non-overlapping Rectangles</a>: Klasa koja iz zadatih pravougaonika vraća slučajnu tačku sa celim koordinatama, svaku sa istom šansom.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="alias-metod.html">Alias method</a><a class="tag" href="f64.html">f64</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="prefiksni-zbirovi.html">Prefix sums</a><a class="tag" href="slucajni-brojevi.html">Random numbers</a><a class="tag" href="uzorkovanje-odbacivanjem.html">Rejection sampling</a><a class="tag" href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":90,"of":202,"prev":{"name":"Interval scheduling","href":"rasporedjivanje-intervala.html"},"next":{"name":"Inverted index","href":"invertovani-indeks.html"}}]);</script>
+</body>
+</html>

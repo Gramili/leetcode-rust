@@ -1,0 +1,38 @@
+{
+  "dense": [
+    {"n": 10, "plain_recursion": 262.7, "memo": 3308.0, "table": 400.9, "forward_bits": 260.1, "sets": 2677.8},
+    {"n": 20, "plain_recursion": 33386.8, "memo": 12472.9, "table": 948.1, "forward_bits": 633.9, "sets": 10063.1},
+    {"n": 30, "plain_recursion": 8141414.0, "memo": 25496.3, "table": 1773.4, "forward_bits": 923.6, "sets": 19422.6},
+    {"n": 40, "plain_recursion": 938352465.0, "memo": 36669.8, "table": 2790.6, "forward_bits": 1225.3, "sets": 32106.9},
+    {"n": 100, "plain_recursion": null, "memo": 163848.3, "table": 15594.8, "forward_bits": 4206.7, "sets": 134629.9},
+    {"n": 500, "plain_recursion": null, "memo": 2335970.5, "table": 299717.8, "forward_bits": 50982.7, "sets": 1586192.0},
+    {"n": 2000, "plain_recursion": null, "memo": 21236077.0, "table": 5059891.0, "forward_bits": 387765.9, "sets": 13088866.0}
+  ],
+  "ramp": [
+    {"n": 10, "plain_recursion": 198.0, "memo": 3163.9, "table": 436.9, "forward_bits": 253.9, "sets": 2634.9},
+    {"n": 20, "plain_recursion": 7620.8, "memo": 11028.2, "table": 958.1, "forward_bits": 602.1, "sets": 9252.7},
+    {"n": 30, "plain_recursion": 1101394.8, "memo": 24955.0, "table": 1677.0, "forward_bits": 894.2, "sets": 18855.7},
+    {"n": 40, "plain_recursion": 75828030.0, "memo": 36507.7, "table": 2740.3, "forward_bits": 1269.2, "sets": 32046.3},
+    {"n": 100, "plain_recursion": null, "memo": 165295.2, "table": 17356.1, "forward_bits": 4456.5, "sets": 134926.7},
+    {"n": 500, "plain_recursion": null, "memo": 2293614.0, "table": 302637.9, "forward_bits": 57770.1, "sets": 1705929.0},
+    {"n": 2000, "plain_recursion": null, "memo": 21730181.0, "table": 5094949.0, "forward_bits": 438695.1, "sets": 14617268.0}
+  ],
+  "yes": [
+    {"n": 10, "plain_recursion": 83.1, "memo": 889.0, "table": 441.2, "forward_bits": 258.6, "sets": 3440.5},
+    {"n": 20, "plain_recursion": 159.1, "memo": 1646.0, "table": 1014.0, "forward_bits": 568.5, "sets": 9578.6},
+    {"n": 30, "plain_recursion": 214.1, "memo": 2915.2, "table": 2038.2, "forward_bits": 784.7, "sets": 14674.1},
+    {"n": 40, "plain_recursion": 300.1, "memo": 3579.3, "table": 3305.0, "forward_bits": 1282.6, "sets": 22861.2},
+    {"n": 100, "plain_recursion": null, "memo": 9392.8, "table": 16659.6, "forward_bits": 3503.3, "sets": 65146.7},
+    {"n": 500, "plain_recursion": null, "memo": 54872.9, "table": 169197.4, "forward_bits": 16428.3, "sets": 277068.5},
+    {"n": 2000, "plain_recursion": null, "memo": 230486.7, "table": 2518841.0, "forward_bits": 65126.0, "sets": 501950.8}
+  ],
+  "line": [
+    {"n": 10, "plain_recursion": 78.5, "memo": 858.9, "table": 411.2, "forward_bits": 252.7, "sets": 3381.0},
+    {"n": 20, "plain_recursion": 140.2, "memo": 1321.7, "table": 956.0, "forward_bits": 634.2, "sets": 10916.4},
+    {"n": 30, "plain_recursion": 187.5, "memo": 2787.7, "table": 1692.7, "forward_bits": 891.8, "sets": 20833.0},
+    {"n": 40, "plain_recursion": 239.0, "memo": 2790.3, "table": 2722.0, "forward_bits": 1127.0, "sets": 33849.5},
+    {"n": 100, "plain_recursion": 532.6, "memo": 5265.3, "table": 17182.0, "forward_bits": 4279.2, "sets": 139474.9},
+    {"n": 500, "plain_recursion": 2404.7, "memo": 29234.8, "table": 299455.9, "forward_bits": 43880.0, "sets": 1614860.0},
+    {"n": 2000, "plain_recursion": 10596.4, "memo": 65184.9, "table": 5054164.0, "forward_bits": 377918.6, "sets": 13330296.0}
+  ]
+}

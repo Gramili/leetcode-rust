@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejection sampling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Rejection sampling</h1><p><b>Uzorkovanje odbacivanjem.</b> Slučajan izbor iz neugodnog skupa: biraj iz većeg i lakšeg, a sve što je van traženog odbaci i pokušaj ponovo.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Treba slučajan član nekog skupa, svaki sa istom šansom, a za taj skup nema gotovog načina. Ali postoji <b>veći</b> skup iz kog se lako bira. Tada:</p>
+<ol><li>izaberi slučajnog člana većeg skupa;</li><li>ako pripada traženom, to je odgovor;</li><li>ako ne pripada, zaboravi ga i ponovi.</li></ol>
+<p>Najkraći primer: poštena kockica ima šest strana, a treba broj od 1 do 5. Baci je, a ako padne 6, baci ponovo.</p>
+<pre><span class="t-com">/// `roll` daje broj od 1 do 6.</span>
+<span class="t-kw">fn</span> one_to_five(<span class="t-kw">mut</span> roll: <span class="t-kw">impl</span> <span class="t-ty">FnMut</span>() -&gt; <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">let</span> value = roll();
+        <span class="t-kw">if</span> value &lt;= <span class="t-num">5</span> {
+            <span class="t-kw">return</span> value;
+        }
+    }
+}
+
+<span class="t-com">// Zadata bacanja: dve šestice se preskoče.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rolls = [<span class="t-num">6</span>, <span class="t-num">6</span>, <span class="t-num">3</span>].into_iter();
+assert_eq!(one_to_five(|| rolls.next().unwrap()), <span class="t-num">3</span>);</pre></div></section>
+<section><h3>Zašto je ravnomerno</h3><div><p>Neka veći skup ima N članova, a traženi k. U jednom pokušaju svaki traženi član izlazi sa šansom 1/N. To je <b>isti</b> broj za sve. Odbacivanje ne menja odnose među njima, samo ih sve zajedno uveća sa 1/N na 1/k.</p>
+<p>Drugim rečima: ako se zna da je izbor pao u traženi skup, svaki njegov član je jednako verovatan.</p>
+<p>To važi i za ono što je <b>odbačeno</b>: ako se zna da je izbor pao u višak, svaki član viška je takođe jednako verovatan. Na tome počiva ušteda opisana niže.</p></div></section>
+<section><h3>Koliko pokušaja treba</h3><div><p>Pokušaj uspe sa šansom p = k / N. Očekivan broj pokušaja E se dobije iz jedne rečenice: jedan pokušaj se uvek potroši, a sa šansom 1 − p se sve ponavlja.</p>
+<p><code>E = 1 + (1 − p) · E</code>, dakle <b>E = 1/p</b>.</p>
+<div class="scroll"><table><thead><tr><th>traženo</th><th>od</th><th>uspeh</th><th>očekivano pokušaja</th></tr></thead><tbody><tr><td>5</td><td>6</td><td>5/6</td><td>1,2</td></tr><tr><td>40</td><td>49</td><td>40/49</td><td>1,225</td></tr><tr><td>10</td><td>49</td><td>10/49</td><td>4,9</td></tr><tr><td>1</td><td>1.000</td><td>1/1.000</td><td>1.000</td></tr></tbody></table></div>
+<p>Gornja granica ne postoji, ali dugačak niz promašaja je vrlo redak: šansa da ih bude m zaredom je (1 − p) na stepen m. Poslednji red pokazuje kada ovo <b>nije</b> dobar izbor: kad je traženi skup mali deo većeg.</p></div></section>
+<section><h3>Od manjeg izvora do većeg raspona</h3><div><p>Izvor daje 7 vrednosti, a treba ih 10. Dva bacanja se <b>poređaju</b>, kao dve cifre u osnovi 7, i nastane 49 jednako verovatnih ishoda. Uzme se najveći umnožak broja 10 koji staje, 40, a ostalih 9 se odbaci. Rezultat je poslednja cifra.</p>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> times = [<span class="t-num">0</span>; <span class="t-num">10</span>];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> rejected = <span class="t-num">0</span>;
+<span class="t-kw">for</span> a <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">7</span> {
+    <span class="t-kw">for</span> b <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">7</span> {
+        <span class="t-kw">let</span> cell = a * <span class="t-num">7</span> + b;
+        <span class="t-kw">if</span> cell &lt; <span class="t-num">40</span> {
+            times[cell % <span class="t-num">10</span>] += <span class="t-num">1</span>;
+        } <span class="t-kw">else</span> {
+            rejected += <span class="t-num">1</span>;
+        }
+    }
+}
+assert_eq!(times, [<span class="t-num">4</span>; <span class="t-num">10</span>]); <span class="t-com">// svaki rezultat iz četiri ishoda</span>
+assert_eq!(rejected, <span class="t-num">9</span>);</pre>
+<p>Ovo je zadatak <a href="../problems/leetcode_0470_implement_rand10_using_rand7/index.html#odbacivanje">Implement Rand10() Using Rand7()</a>. Zašto zbir dva bacanja ili ostatak bez odbacivanja ne valjaju, vidi se tamo na <a href="../problems/leetcode_0470_implement_rand10_using_rand7/index.html#zamka">stupcima</a>.</p></div></section>
+<section><h3>Višak ne mora da se baci</h3><div><p>Palo je jedno od 9 polja viška, i svako je jednako verovatno. To je besplatan slučajan broj od 0 do 8. Uz još jedno bacanje ima 63 ishoda, od kojih je dobro 60:</p>
+<pre><span class="t-com">/// Vrednost od 0 do target - 1 iz izvora sa `sides` jednakih ishoda.</span>
+<span class="t-kw">fn</span> below(target: <span class="t-ty">u32</span>, sides: <span class="t-ty">u32</span>, <span class="t-kw">mut</span> roll: <span class="t-kw">impl</span> <span class="t-ty">FnMut</span>() -&gt; <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> value, <span class="t-kw">mut</span> range) = (<span class="t-num">0</span>, <span class="t-num">1</span>);
+    <span class="t-kw">loop</span> {
+        <span class="t-com">// value je uvek ravnomeran u 0..range</span>
+        value = value * sides + roll();
+        range *= sides;
+        <span class="t-kw">let</span> rest = range % target;
+        <span class="t-kw">if</span> value &lt; range - rest {
+            <span class="t-kw">return</span> value % target;
+        }
+        value -= range - rest;
+        range = rest;
+    }
+}
+
+<span class="t-com">// Prođe sve nizove od tri bacanja i prebroji gotove rezultate.</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> times = [<span class="t-num">0</span>; <span class="t-num">10</span>];
+<span class="t-kw">for</span> code <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">343</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> left, <span class="t-kw">mut</span> used) = (code, <span class="t-num">0</span>);
+    <span class="t-kw">let</span> got = below(<span class="t-num">10</span>, <span class="t-num">7</span>, || {
+        used += <span class="t-num">1</span>;
+        <span class="t-kw">let</span> digit = left % <span class="t-num">7</span>;
+        left /= <span class="t-num">7</span>;
+        digit
+    });
+    <span class="t-kw">if</span> used &lt;= <span class="t-num">3</span> {
+        times[got <span class="t-kw">as</span> <span class="t-ty">usize</span>] += <span class="t-num">1</span>;
+    }
+}
+assert_eq!(times, [<span class="t-num">34</span>; <span class="t-num">10</span>]); <span class="t-com">// 340 od 343, svi jednako</span></pre>
+<p>Očekivan broj bacanja tako pada sa 2,45 na 329/150, oko 2,19, a <a href="../problems/leetcode_0470_implement_rand10_using_rand7/index.html#visak">manje nije moguće</a>.</p>
+<p>Za izvor od 64 bita se ne isplati: višak je tamo toliko redak da je jednostavnije baciti ponovo.</p></div></section>
+<section><h3>Primena van brojeva</h3><div><p>Tačka u krugu: slučajna tačka u kvadratu oko njega, odbačena ako je van. Krug zauzima π/4 kvadrata, oko 78,5 %, pa u proseku treba oko 1,27 pokušaja.</p>
+<pre><span class="t-com">// Umesto slučajnih, sve tačke jedne mreže u kvadratu.</span>
+<span class="t-kw">let</span> n = <span class="t-num">1000</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> inside = <span class="t-num">0</span>;
+<span class="t-kw">for</span> i <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+    <span class="t-kw">for</span> j <span class="t-kw">in</span> <span class="t-num">0</span>..n {
+        <span class="t-kw">let</span> x = (i <span class="t-kw">as</span> <span class="t-ty">f64</span> + <span class="t-num">0</span>.<span class="t-num">5</span>) / n <span class="t-kw">as</span> <span class="t-ty">f64</span> * <span class="t-num">2</span>.<span class="t-num">0</span> - <span class="t-num">1</span>.<span class="t-num">0</span>;
+        <span class="t-kw">let</span> y = (j <span class="t-kw">as</span> <span class="t-ty">f64</span> + <span class="t-num">0</span>.<span class="t-num">5</span>) / n <span class="t-kw">as</span> <span class="t-ty">f64</span> * <span class="t-num">2</span>.<span class="t-num">0</span> - <span class="t-num">1</span>.<span class="t-num">0</span>;
+        <span class="t-kw">if</span> x * x + y * y &lt;= <span class="t-num">1</span>.<span class="t-num">0</span> {
+            inside += <span class="t-num">1</span>;
+        }
+    }
+}
+<span class="t-kw">let</span> share = inside <span class="t-kw">as</span> <span class="t-ty">f64</span> / (n * n) <span class="t-kw">as</span> <span class="t-ty">f64</span>;
+assert!((share - std::<span class="t-ty">f64</span>::consts::<span class="t-ty">FRAC_PI_4</span>).abs() &lt; <span class="t-num">0</span>.<span class="t-num">001</span>);</pre>
+<p>Uobičajena greška je da se umesto toga izaberu ugao i poluprečnik, oba ravnomerno. Tačke se tada gomilaju oko centra, jer mali krugovi dobiju isto tačaka kao veliki. Ispravka je koren, <a href="inverzna-raspodela.html">Inverse transform sampling</a>. Oba načina, i zamka, su u zadatku <a href="../problems/leetcode_0478_generate_random_point_in_a_circle/index.html#odbacivanje">Generate Random Point in a Circle</a>.</p>
+<p>Isto se radi i kad je skup zadat uslovom: slučajan radni dan (izaberi dan, odbaci vikend), slučajan slobodan broj porta, slučajno prazno polje table.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Nejednak izvor.</b> Ako veći skup nije ravnomeran, nije ni rezultat. Zbir dve kockice nije dobar polazni skup.</li><li><b>Popravljanje umesto odbacivanja.</b> „Ako padne van, uzmi najbliži dozvoljen“ daje tom najbližem veću šansu. Odbačen pokušaj sme samo da se ponovi, ili da se od viška nastavi kao gore.</li><li><b>Skoro prazan skup.</b> Traženje jednog slobodnog mesta među hiljadu zauzetih traje u proseku hiljadu pokušaja. Tada napravi spisak slobodnih i izaberi iz njega.</li><li><b>Prazan skup.</b> Petlja se nikad ne završi. Pre nje proveri da traženi član postoji.</li><li><b>Merenje vremena.</b> Broj pokušaja je slučajan, pa je i vreme. Gde je bitno da se izvana ništa ne sazna, to se posebno razmatra.</li><li><b>Provera.</b> Kad je ishoda malo, prebroj ih sve, kao u primerima iznad. Uzorak ne vidi malu nejednakost. Više o tome je na stranici <a href="slucajni-brojevi.html">Random numbers</a>.</li></ul></div></section>
+<section><h3>Razlika od rezervoara</h3><div><p><a href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a> bira pošteno iz toka čija se dužina ne zna, i svaki element vidi jednom. Ovde se skup zna, ali se iz njega ne ume direktno birati. Prvi postupak menja odluku usput, a drugi pokušaje ponavlja.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0470_implement_rand10_using_rand7/index.html">470. Implement Rand10() Using Rand7()</a>: Od funkcije koja daje slučajan broj od 1 do 7 napravi onu koja daje od 1 do 10, svaki sa istom šansom.</li><li><a href="../problems/leetcode_0478_generate_random_point_in_a_circle/index.html">478. Generate Random Point in a Circle</a>: Klasa koja za zadat krug vraća slučajne tačke iz njega, tako da delovi iste površine imaju istu šansu.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="fiser-jejtsovo-mesanje.html">Fisher-Yates shuffle</a><a class="tag" href="inverzna-raspodela.html">Inverse transform sampling</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="modularna-aritmetika.html">Modular arithmetic</a><a class="tag" href="slucajni-brojevi.html">Random numbers</a><a class="tag" href="rezervoarsko-uzorkovanje.html">Reservoir sampling</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":148,"of":202,"prev":{"name":"Regular expressions","href":"regularni-izrazi.html"},"next":{"name":"Repeated passes","href":"ponavljanje-prolaza.html"}}]);</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0465_optimal_account_balancing"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

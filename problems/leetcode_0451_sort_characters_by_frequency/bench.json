@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    {"n": 10, "sort_text": 199.2, "buckets": 449.2, "sort_letters": 279.9},
+    {"n": 100, "sort_text": 2488.2, "buckets": 1087.0, "sort_letters": 1162.7},
+    {"n": 1000, "sort_text": 29695.4, "buckets": 3527.4, "sort_letters": 2292.7},
+    {"n": 10000, "sort_text": 215321.1, "buckets": 14886.8, "sort_letters": 9605.3},
+    {"n": 100000, "sort_text": 2054245.0, "buckets": 122227.9, "sort_letters": 89794.0},
+    {"n": 500000, "sort_text": 10104069.0, "buckets": 579200.1, "sort_letters": 440758.2}
+  ],
+  "few": [
+    {"n": 10, "sort_text": 166.3, "buckets": 429.4, "sort_letters": 213.7},
+    {"n": 100, "sort_text": 1613.4, "buckets": 885.0, "sort_letters": 299.5},
+    {"n": 1000, "sort_text": 11122.2, "buckets": 3190.1, "sort_letters": 1234.2},
+    {"n": 10000, "sort_text": 103202.2, "buckets": 27361.3, "sort_letters": 10355.9},
+    {"n": 100000, "sort_text": 972864.3, "buckets": 286816.2, "sort_letters": 101618.3},
+    {"n": 500000, "sort_text": 4813643.0, "buckets": 1546122.2, "sort_letters": 514537.3}
+  ],
+  "one": [
+    {"n": 10, "sort_text": 80.3, "buckets": 351.6, "sort_letters": 174.7},
+    {"n": 100, "sort_text": 413.7, "buckets": 1044.5, "sort_letters": 359.2},
+    {"n": 1000, "sort_text": 3729.2, "buckets": 6077.3, "sort_letters": 2219.9},
+    {"n": 10000, "sort_text": 36497.7, "buckets": 59851.0, "sort_letters": 20560.3},
+    {"n": 100000, "sort_text": 363111.8, "buckets": 632006.2, "sort_letters": 204036.6},
+    {"n": 500000, "sort_text": 1818682.0, "buckets": 4080031.5, "sort_letters": 1027349.5}
+  ]
+}

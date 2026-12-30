@@ -75,6 +75,7 @@ Pre spoja su pokazivači u različitim krakovima, ili u istom kraku na različit
 
 - Presek dve liste, zadatak [160](problem:0160#prelazak), i isto sa brojanjem u [trećem rešenju](problem:0160#duzine).
 - Najbliži zajednički predak u stablu kad čvor zna samo roditelja: dva lanca do korena su dve liste sa zajedničkim repom. Ako je dubina upisana u čvor, prvi način ne mora ni da broji.
+- Sabiranje brojeva čije su cifre u listama od najviše, zadatak [445](problem:0445#pogled_unapred): razlika dužina kaže koliko prvih cifara dužeg broja nema para. Ovde se poravnava zbog kraja, a ne zbog spoja, jer su jedinice jedna ispod druge tek kad su liste poravnate zdesna.
 - Isti trik sa razmakom: kod [n-tog od kraja](pojam:spori-i-brzi-pokazivac) prednji pokazivač odmakne n koraka, pa kad on stigne do kraja, zadnji je tamo gde treba.
 
 ## Kada ne pomaže

@@ -94,3 +94,5 @@ assert_eq!('7'.to_digit(10), Some(7));
 Kad se od cifara traži samo zbir sveden na jednu cifru, ne moraju ni da se rastavljaju: dovoljan je ostatak pri deljenju sa 9. Vidi [digitalni koren](pojam:digitalni-koren) i zadatak [Add Digits](problem:0258#formula).
 
 Isti postupak u binarnom zapisu daje količnik bez deljenja: [Divide Two Integers](problem:0029#bit_po_bit).
+
+Cifre odgovora mogu da nastaju i sleva, jedna po jedna, kad se za svaku zna koliko mogućnosti nosi. U zadatku [K-th Smallest in Lexicographical Order](problem:0440#cifre) je svaka cifra količnik, a ostatak ide na sledeću.

@@ -101,7 +101,9 @@ Sredina raspona obično nije nijedan od datih brojeva. Zato deluje čudno što s
 
 Neka je c(x) broj podataka koji nisu veći od x. Pretraga stane na najmanjem v za koje je c(v) ≥ k. Za v − 1 to još ne važi, dakle c(v − 1) < k. Broj se povećao tačno između v − 1 i v, a razlika je broj podataka **jednakih** v. Bar jedan takav postoji.
 
-Dokaz važi samo za cele brojeve i samo kad je c broj podataka. Kod kapaciteta iz prvog primera se ništa slično ne tvrdi, a nije ni potrebno.
+Dokaz važi samo za cele brojeve i samo kad je c broj podataka. Kod kapaciteta iz prvog primera važi drugi, još kraći. Uz najmanji dovoljan kapacitet v pogleda se najteža tura, M. Ista podela staje i u kapacitet M, a v je najmanji, pa je M = v. Odgovor je dakle zbir jedne stvarne ture.
+
+Zato provera može da vrati i M, i gornja granica silazi pravo na njega. Tako radi [Split Array Largest Sum](problem:0410#po_odgovoru), gde se isti zadatak rešava i bez pretrage, tabelom.
 
 Može i neposrednije: pri prebrojavanju se usput zapamti najveći podatak do sredine i najmanji iznad nje, pa se granice pomeraju na njih. Tada su stalno na postojećim brojevima, i preskaču prazan deo raspona.
 

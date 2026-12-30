@@ -1,0 +1,9 @@
+{
+  "all": [
+    {"n": 5, "remainders": 166.5, "parts": 182.7, "counters": 168.2, "pattern": 171.3, "decide": 43.5, "borrowed": 129.6, "one_text": 116.4},
+    {"n": 15, "remainders": 477.3, "parts": 531.2, "counters": 487.5, "pattern": 502.8, "decide": 75.3, "borrowed": 351.8, "one_text": 287.8},
+    {"n": 100, "remainders": 5074.2, "parts": 5451.7, "counters": 5077.2, "pattern": 5299.4, "decide": 340.2, "borrowed": 3174.3, "one_text": 1712.2},
+    {"n": 1000, "remainders": 49701.7, "parts": 53069.8, "counters": 49949.4, "pattern": 52325.3, "decide": 2932.7, "borrowed": 30458.7, "one_text": 17124.9},
+    {"n": 10000, "remainders": 656685.3, "parts": 700229.2, "counters": 666672.1, "pattern": 693063.8, "decide": 28886.5, "borrowed": 319239.3, "one_text": 169994.7}
+  ]
+}

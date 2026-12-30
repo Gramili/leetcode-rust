@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information-theoretic lower bound</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Information-theoretic lower bound</h1><p><b>Donja granica po broju ishoda.</b> Ako mogućih odgovora ima n, a ispitivanje može da se završi na najviše m načina, mora da važi m ≥ n. Iz toga se dobija najmanji broj provera, poređenja ili merenja, pre nego što postoji ijedan postupak.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta kaže</h3><div><p>Traži se jedan od n mogućih odgovora, a do njega se dolazi samo preko provera. Kad se sve provere završe, ostane zapis onoga što su pokazale: <b>ishod</b>. Postupak iz ishoda mora da kaže odgovor.</p>
+<p>Ako dva različita odgovora daju isti ishod, postupak ne može da ih razlikuje, i bar za jedan od njih pogreši. Zato <b>svaki odgovor mora da ima svoj ishod</b>, pa ishoda mora da bude bar koliko i odgovora. To je <a href="golubiji-princip.html">golubiji princip</a>, primenjen na znanje umesto na predmete.</p>
+<p>Kad svaka od k provera ima b mogućih rezultata, ishoda ima najviše bᵏ:</p>
+<p><b>bᵏ ≥ n</b>, dakle <b>k ≥ log n za osnovu b</b>, zaokruženo naviše.</p>
+<pre><span class="t-com">/// Najmanji k za koji je b na k bar n. Samo celi brojevi.</span>
+<span class="t-kw">fn</span> least_checks(answers: <span class="t-ty">u64</span>, results: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u32</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> told_apart, <span class="t-kw">mut</span> checks) = (<span class="t-num">1</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> told_apart &lt; answers {
+        told_apart *= results;
+        checks += <span class="t-num">1</span>;
+    }
+    checks
+}
+
+assert_eq!(least_checks(<span class="t-num">1000</span>, <span class="t-num">2</span>), <span class="t-num">10</span>); <span class="t-com">// da ili ne</span>
+assert_eq!(least_checks(<span class="t-num">1000</span>, <span class="t-num">3</span>), <span class="t-num">7</span>);  <span class="t-com">// manje, jednako, više</span>
+assert_eq!(least_checks(<span class="t-num">1</span>, <span class="t-num">2</span>), <span class="t-num">0</span>);     <span class="t-com">// odgovor je već poznat</span></pre>
+<p>Zašto se ovde ne koristi logaritam iz biblioteke, pokazuje zadatak <a href="../problems/leetcode_0458_poor_pigs/index.html#logaritam">Poor Pigs</a>: na tačnim stepenima zaokruživanje ume da doda celu proveru viška.</p></div></section>
+<section><h3>Važi i kad se plan menja usput</h3><div><p>Čest prigovor je da pametan postupak ne bira provere unapred, nego prema prethodnim rezultatima. Granica važi i tada. Sledeća provera zavisi samo od dosadašnjih rezultata, a oni su deo ishoda. Zato isti niz rezultata uvek znači isti tok ispitivanja, i isti odgovor na kraju.</p>
+<p>Slika je stablo: u svakom čvoru je provera, iz njega izlazi po jedna grana za svaki rezultat, a u listovima su odgovori. Stablo dubine k sa b grana ima najviše bᵏ listova.</p></div></section>
+<section><h3>Poznate granice iz istog računa</h3><div><div class="scroll"><table><thead><tr><th>Pitanje</th><th>Odgovora</th><th>Rezultata po proveri</th><th>Najmanje provera</th></tr></thead><tbody><tr><td>Mesto vrednosti među n uređenih</td><td>n</td><td>2</td><td>log₂ n</td></tr><tr><td>Redosled n različitih brojeva</td><td>n!</td><td>2</td><td>log₂ n!, a to je reda n log n</td></tr><tr><td>Jedan teži novčić od n, na terazijama</td><td>n</td><td>3</td><td>log₃ n</td></tr><tr><td>Otrovna kofa, p životinja i R krugova</td><td>n</td><td>R + 1 po životinji</td><td>log n za osnovu R + 1</td></tr></tbody></table></div>
+<p>Prvi red kaže da se <a href="binarna-pretraga.html">binarna pretraga</a> ne može nadmašiti, dok se gleda samo „manje ili ne“. Drugi je razlog što <a href="sortiranje.html">sortiranje</a> poređenjem ne može ispod n log n.</p>
+<pre><span class="t-kw">fn</span> factorial(n: u128) -&gt; u128 {
+    (<span class="t-num">1</span>..=n).product()
+}
+
+<span class="t-kw">fn</span> bits_needed(answers: u128) -&gt; <span class="t-ty">u32</span> {
+    (answers - <span class="t-num">1</span>).ilog2() + <span class="t-num">1</span>
+}
+
+assert_eq!(bits_needed(factorial(<span class="t-num">5</span>)), <span class="t-num">7</span>);   <span class="t-com">// 120 redosleda</span>
+assert_eq!(bits_needed(factorial(<span class="t-num">12</span>)), <span class="t-num">29</span>); <span class="t-com">// skoro pola milijarde</span></pre></div></section>
+<section><h3>Granica nije isto što i postupak</h3><div><p>Račun kaže da manje <b>ne može</b>. Ne kaže da toliko <b>može</b>. To mora posebno da se pokaže, najčešće tako što se postupak napravi.</p>
+<p>Kod kofa se dostiže uvek. Broj kofe se zapiše <a href="cifra-po-cifra.html">cifru po cifru</a> u osnovi R + 1, a svaka životinja ispita jednu cifru. Ishod je tada sam zapis kofe. Plan i njegovo izvođenje su u sceni <a href="../problems/leetcode_0458_poor_pigs/index.html#zadatak">Zadatak</a>.</p>
+<p>Kod novčića ume da se ne dostigne. Među 13 novčića jedan je lažan, ali se ne zna da li je lakši ili teži. Mogućnosti je 26, a tri merenja daju 3³ = 27 ishoda, pa granica ne zabranjuje. Ipak nije moguće naći i novčić i njegovu manu:</p>
+<ul><li>na početku se na svaki tas stavi po k novčića. Kad terazije prevagnu, ostaje 2k mogućnosti, a dva merenja razlikuju 9, pa k sme da bude najviše 4;</li><li>kad su u ravnoteži, ostaje 13 − 2k novčića, svaki sa dve mogućnosti. Za k = 4 je to 10, opet više od 9.</li></ul>
+<pre><span class="t-kw">let</span> possible = (<span class="t-num">0</span>..=<span class="t-num">6</span>).any(|k| <span class="t-num">2</span> * k &lt;= <span class="t-num">9</span> &amp;&amp; <span class="t-num">2</span> * (<span class="t-num">13</span> - <span class="t-num">2</span> * k) &lt;= <span class="t-num">9</span>);
+assert!(!possible);
+<span class="t-com">// Sa 12 novčića prvo merenje ne smeta: po 4 na tasu, 4 sa strane.</span>
+assert!(<span class="t-num">2</span> * <span class="t-num">4</span> &lt;= <span class="t-num">9</span> &amp;&amp; <span class="t-num">2</span> * (<span class="t-num">12</span> - <span class="t-num">2</span> * <span class="t-num">4</span>) &lt;= <span class="t-num">9</span>);</pre>
+<p>Razlog je što nijedno merenje ne deli mogućnosti na tri jednaka dela. Granica se dostiže samo ako svaka provera može da ih podeli ravnomerno.</p></div></section>
+<section><h3>Kako se koristi</h3><div><ul><li><b>Kad stati sa traženjem boljeg.</b> Ako rešenje ima baš onoliko provera koliko granica traži, bolje ne postoji.</li><li><b>Koja je provera dobra.</b> Ona čiji su rezultati približno jednako mogući. Provera čiji se rezultat skoro sigurno zna unapred ne donosi skoro ništa.</li><li><b>Više provera odjednom.</b> Deset proba koje idu uporedo daju 2¹⁰ ishoda. Jedna neispravna stavka od hiljadu može da se nađe u jednom krugu, ako svaka proba sme da sadrži bilo koji skup stavki.</li></ul>
+<pre><span class="t-com">/// Proba `i` sadrži stavke čiji broj ima jedinicu na bitu `i`.</span>
+<span class="t-kw">fn</span> find_broken(broken: <span class="t-ty">usize</span>, probes: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> fails = |i: <span class="t-ty">u32</span>| broken &gt;&gt; i &amp; <span class="t-num">1</span> == <span class="t-num">1</span>; <span class="t-com">// šta bi proba pokazala</span>
+    (<span class="t-num">0</span>..probes).filter(|&amp;i| fails(i)).map(|i| <span class="t-num">1</span> &lt;&lt; i).sum()
+}
+
+assert!((<span class="t-num">0</span>..<span class="t-num">1000</span>).all(|broken| find_broken(broken, <span class="t-num">10</span>) == broken));</pre></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Granica važi samo za tu vrstu provere.</b> Sortiranje brojanjem i heš tabela idu ispod n log n i log n, jer ne porede, nego vrednost koriste kao adresu. Jedan takav korak ima mnogo više od dva rezultata.</li><li><b>To je najgori slučaj.</b> Pojedini odgovori mogu da se nađu i ranije.</li><li><b>Broje se odgovori, a ne podaci.</b> „Da li je x u nizu“ ima samo dva odgovora, pa ovaj račun daje jednu proveru. Prava granica je veća, ali se dokazuje drugačije.</li><li><b>Pretpostavke su deo računa.</b> Raspored po bitovima traži da je neispravna tačno jedna stavka. Čim ih može biti više, mogućnosti je više, pa treba i više provera.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0458_poor_pigs/index.html">458. Poor Pigs</a>: Najmanji broj životinja sa kojim se za zadato vreme nađe jedna otrovna kofa.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="binarna-pretraga.html">Binary search</a><a class="tag" href="cifra-po-cifra.html">Digit by digit</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="minimaks.html">Minimax</a><a class="tag" href="golubiji-princip.html">Pigeonhole principle</a><a class="tag" href="sortiranje.html">Sorting</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":83,"of":202,"prev":{"name":"Inclusion-exclusion","href":"ukljucivanje-i-iskljucivanje.html"},"next":{"name":"In-place modification","href":"izmena-u-mestu.html"}}]);</script>
+</body>
+</html>

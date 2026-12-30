@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 10, "two_stacks": 641.8, "recursive": 219.1, "reverse": 222.7, "look_ahead": 204.3},
+    {"n": 30, "two_stacks": 1649.2, "recursive": 817.1, "reverse": 676.8, "look_ahead": 606.6},
+    {"n": 100, "two_stacks": 4535.6, "recursive": 3132.9, "reverse": 2292.4, "look_ahead": 2133.6},
+    {"n": 1000, "two_stacks": 41852.8, "recursive": 32781.8, "reverse": 22604.8, "look_ahead": 20682.5}
+  ],
+  "scattered": [
+    {"n": 10, "two_stacks": 644.3, "recursive": 224.4, "reverse": 232.9, "look_ahead": 209.7},
+    {"n": 30, "two_stacks": 1582.1, "recursive": 877.8, "reverse": 750.9, "look_ahead": 673.3},
+    {"n": 100, "two_stacks": 4594.8, "recursive": 3440.8, "reverse": 2625.9, "look_ahead": 2440.9},
+    {"n": 1000, "two_stacks": 73902.6, "recursive": 39705.0, "reverse": 26311.6, "look_ahead": 24465.5}
+  ],
+  "short": [
+    {"n": 10, "two_stacks": 433.2, "recursive": 80.1, "reverse": 72.4, "look_ahead": 72.9},
+    {"n": 30, "two_stacks": 1031.2, "recursive": 237.0, "reverse": 195.0, "look_ahead": 199.5},
+    {"n": 100, "two_stacks": 3066.4, "recursive": 802.0, "reverse": 671.4, "look_ahead": 709.6},
+    {"n": 1000, "two_stacks": 29219.2, "recursive": 8025.5, "reverse": 6488.7, "look_ahead": 6759.3}
+  ],
+  "nines": [
+    {"n": 10, "two_stacks": 644.0, "recursive": 216.6, "reverse": 227.8, "look_ahead": 185.7},
+    {"n": 30, "two_stacks": 1580.9, "recursive": 826.1, "reverse": 674.1, "look_ahead": 604.9},
+    {"n": 100, "two_stacks": 4463.9, "recursive": 3120.1, "reverse": 2280.8, "look_ahead": 2128.8},
+    {"n": 1000, "two_stacks": 41251.5, "recursive": 32898.2, "reverse": 22538.6, "look_ahead": 20721.9}
+  ]
+}

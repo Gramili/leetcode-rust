@@ -1,0 +1,29 @@
+{
+  "random": [
+    {"n": 2, "all_splits": 150, "divisors": 224, "doubled": 224, "first_piece": 284, "all_cuts": 341},
+    {"n": 5, "all_splits": 3258, "divisors": 831, "doubled": 959, "first_piece": 507, "all_cuts": 692},
+    {"n": 10, "all_splits": 776119, "divisors": 3545, "doubled": 5775, "first_piece": 1003, "all_cuts": 1809},
+    {"n": 20, "all_splits": null, "divisors": 17179, "doubled": 34470, "first_piece": 2542, "all_cuts": 7029},
+    {"n": 50, "all_splits": null, "divisors": 193462, "doubled": 366753, "first_piece": 10956, "all_cuts": 70648},
+    {"n": 100, "all_splits": null, "divisors": 1118813, "doubled": 2126056, "first_piece": 32759, "all_cuts": 487588},
+    {"n": 150, "all_splits": null, "divisors": 3468494, "doubled": 6479293, "first_piece": 62306, "all_cuts": 1574064}
+  ],
+  "nested": [
+    {"n": 2, "all_splits": 248, "divisors": 224, "doubled": 227, "first_piece": 301, "all_cuts": 350},
+    {"n": 5, "all_splits": 5250, "divisors": 864, "doubled": 972, "first_piece": 645, "all_cuts": 769},
+    {"n": 10, "all_splits": 1121792, "divisors": 4195, "doubled": 6013, "first_piece": 1451, "all_cuts": 2158},
+    {"n": 20, "all_splits": null, "divisors": 26243, "doubled": 47109, "first_piece": 4361, "all_cuts": 8333},
+    {"n": 50, "all_splits": null, "divisors": 280949, "doubled": 503782, "first_piece": 23358, "all_cuts": 78169},
+    {"n": 100, "all_splits": null, "divisors": 1576504, "doubled": 2997547, "first_piece": 69971, "all_cuts": 510818},
+    {"n": 150, "all_splits": null, "divisors": 4665366, "doubled": 9117991, "first_piece": 134811, "all_cuts": 1607636}
+  ],
+  "same": [
+    {"n": 2, "all_splits": 249, "divisors": 223, "doubled": 226, "first_piece": 300, "all_cuts": 351},
+    {"n": 5, "all_splits": 6577, "divisors": 956, "doubled": 1032, "first_piece": 806, "all_cuts": 849},
+    {"n": 10, "all_splits": 1672106, "divisors": 8189, "doubled": 9275, "first_piece": 2577, "all_cuts": 2675},
+    {"n": 20, "all_splits": null, "divisors": 51017, "doubled": 62920, "first_piece": 11772, "all_cuts": 12015},
+    {"n": 50, "all_splits": null, "divisors": 516067, "doubled": 673817, "first_piece": 137730, "all_cuts": 135452},
+    {"n": 100, "all_splits": null, "divisors": 2715084, "doubled": 3842711, "first_piece": 806675, "all_cuts": 970170},
+    {"n": 150, "all_splits": null, "divisors": 7557982, "doubled": 11409857, "first_piece": 2286574, "all_cuts": 3205402}
+  ]
+}

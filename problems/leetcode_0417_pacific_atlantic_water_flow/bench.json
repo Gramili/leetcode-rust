@@ -1,0 +1,42 @@
+{
+  "random": [
+    {"n": 3, "from_each_cell": 832.4, "repeat_passes": 946.8, "by_height": 796.7, "from_coasts": 805.5, "queue": 784.8, "recursive": 775.3},
+    {"n": 5, "from_each_cell": 3462.6, "repeat_passes": 2977.9, "by_height": 1621.8, "from_coasts": 1404.0, "queue": 1405.6, "recursive": 1446.2},
+    {"n": 10, "from_each_cell": 16873.3, "repeat_passes": 10556.6, "by_height": 4499.0, "from_coasts": 2522.7, "queue": 2334.4, "recursive": 2408.0},
+    {"n": 30, "from_each_cell": 164021.2, "repeat_passes": 101466.6, "by_height": 35859.4, "from_coasts": 7029.8, "queue": 6853.2, "recursive": 7280.0},
+    {"n": 100, "from_each_cell": 1827684.4, "repeat_passes": 1320075.0, "by_height": 414515.7, "from_coasts": 30868.3, "queue": 29978.9, "recursive": 30944.9},
+    {"n": 200, "from_each_cell": 7696480.0, "repeat_passes": 4487186.5, "by_height": 1778857.2, "from_coasts": 86695.2, "queue": 92359.3, "recursive": 90539.8}
+  ],
+  "steps": [
+    {"n": 3, "from_each_cell": 922.0, "repeat_passes": 1066.8, "by_height": 871.5, "from_coasts": 884.9, "queue": 831.6, "recursive": 842.1},
+    {"n": 5, "from_each_cell": 4297.2, "repeat_passes": 3224.0, "by_height": 1844.1, "from_coasts": 1692.8, "queue": 1648.5, "recursive": 1854.5},
+    {"n": 10, "from_each_cell": 24019.3, "repeat_passes": 11742.9, "by_height": 4979.2, "from_coasts": 3054.7, "queue": 2893.2, "recursive": 3105.9},
+    {"n": 30, "from_each_cell": 250328.3, "repeat_passes": 122810.6, "by_height": 40579.9, "from_coasts": 8712.3, "queue": 8391.1, "recursive": 9026.7},
+    {"n": 100, "from_each_cell": 2975288.0, "repeat_passes": 1534155.8, "by_height": 437305.9, "from_coasts": 35621.1, "queue": 34972.9, "recursive": 36308.2},
+    {"n": 200, "from_each_cell": 11606561.5, "repeat_passes": 7091335.0, "by_height": 1813374.8, "from_coasts": 102590.4, "queue": 97069.2, "recursive": 100940.9}
+  ],
+  "flat": [
+    {"n": 3, "from_each_cell": 1207.1, "repeat_passes": 1074.0, "by_height": 1119.3, "from_coasts": 1111.7, "queue": 976.1, "recursive": 1012.5},
+    {"n": 5, "from_each_cell": 4986.2, "repeat_passes": 2301.7, "by_height": 2695.7, "from_coasts": 2096.7, "queue": 2092.0, "recursive": 2174.5},
+    {"n": 10, "from_each_cell": 35722.3, "repeat_passes": 7905.7, "by_height": 6640.2, "from_coasts": 6721.7, "queue": 6757.0, "recursive": 7791.7},
+    {"n": 30, "from_each_cell": 998915.6, "repeat_passes": 82720.6, "by_height": 68036.0, "from_coasts": 69453.7, "queue": 72175.1, "recursive": 82030.0},
+    {"n": 100, "from_each_cell": 35939519.8, "repeat_passes": 985251.4, "by_height": 953691.6, "from_coasts": 837691.1, "queue": 869844.4, "recursive": 1064245.0},
+    {"n": 200, "from_each_cell": 290488638.0, "repeat_passes": 4732282.0, "by_height": 4164151.0, "from_coasts": 4140476.5, "queue": 4365284.5, "recursive": 5502803.0}
+  ],
+  "winding": [
+    {"n": 3, "from_each_cell": 822.8, "repeat_passes": 733.3, "by_height": 739.5, "from_coasts": 638.9, "queue": 676.1, "recursive": 698.9},
+    {"n": 5, "from_each_cell": 5018.4, "repeat_passes": 2225.8, "by_height": 1982.6, "from_coasts": 1554.1, "queue": 1670.9, "recursive": 1693.5},
+    {"n": 10, "from_each_cell": 77448.5, "repeat_passes": 8000.2, "by_height": 5815.0, "from_coasts": 4682.6, "queue": 5013.5, "recursive": 5155.5},
+    {"n": 30, "from_each_cell": 6940885.6, "repeat_passes": 162702.0, "by_height": 54025.5, "from_coasts": 42205.3, "queue": 44397.7, "recursive": 44905.7},
+    {"n": 100, "from_each_cell": 886186263.0, "repeat_passes": 5005781.4, "by_height": 664828.4, "from_coasts": 439703.7, "queue": 474590.0, "recursive": 527799.4},
+    {"n": 200, "from_each_cell": null, "repeat_passes": 39265351.5, "by_height": 2961229.5, "from_coasts": 2144685.2, "queue": 2278110.2, "recursive": 2257019.5}
+  ],
+  "bowl": [
+    {"n": 3, "from_each_cell": 986.4, "repeat_passes": 920.4, "by_height": 909.9, "from_coasts": 823.7, "queue": 883.2, "recursive": 856.1},
+    {"n": 5, "from_each_cell": 5493.7, "repeat_passes": 1835.6, "by_height": 1771.3, "from_coasts": 1355.7, "queue": 1429.1, "recursive": 1593.6},
+    {"n": 10, "from_each_cell": 129916.9, "repeat_passes": 5062.8, "by_height": 4556.5, "from_coasts": 2795.0, "queue": 2894.1, "recursive": 3161.8},
+    {"n": 30, "from_each_cell": 14776299.3, "repeat_passes": 35375.6, "by_height": 31853.0, "from_coasts": 11725.8, "queue": 12405.1, "recursive": 13001.7},
+    {"n": 100, "from_each_cell": 2040154499.0, "repeat_passes": 330500.7, "by_height": 312478.9, "from_coasts": 48427.6, "queue": 48752.8, "recursive": 53681.8},
+    {"n": 200, "from_each_cell": null, "repeat_passes": 1260503.5, "by_height": 1451754.0, "from_coasts": 130439.6, "queue": 131068.1, "recursive": 147347.6}
+  ]
+}

@@ -104,6 +104,8 @@ assert_eq!(
 );
 ```
 
+Ceo postupak, sa kraćim drugim brojem i prenosom na kraju: [Add Strings](problem:0415#blokovi). Tamo je izmeren i decimalni blok, pročitan kao broj; za samo sabiranje je sporiji, jer pretvaranje teksta u broj i nazad ide cifru po cifru.
+
 ## Zašto je brže
 
 - Krugova petlje je osam puta manje.

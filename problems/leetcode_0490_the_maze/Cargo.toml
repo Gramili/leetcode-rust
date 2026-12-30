@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0490_the_maze"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

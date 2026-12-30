@@ -170,6 +170,10 @@ assert_eq!(best, 4); // 7 + 5 + 5 + 1
 
 Procena mora da bude **optimistična**: sme da obeća bolje nego što će biti, ali nikad gore. Inače odbaci i najbolje rešenje.
 
+U zadatku [Minimum Unique Word Abbreviation](problem:0411#odsecanje) donja granica je sama dužina započete skraćenice: novo zadržano slovo je može uvećati ili ostaviti istom, ali nikad skratiti. Čim nije kraća od najbolje nađene, cela grana otpada.
+
+Optimistična procena se često dobija iz **lakše verzije istog zadatka**. U zadatku [Zuma Game](problem:0488#granica) grupe kuglica nestaju čim ih je tri, i to se ne može odložiti. Kad bi moglo, najmanji broj kuglica bi se računao tačno i brzo. Lakša igra nikad ne traži više od prave, pa njen odgovor služi kao donja granica. U istom zadatku se vidi i razlika između [pravila koje je samo provereno](problem:0488#odsecanje) i granice koja je dokazana.
+
 ## Zamke
 
 - **Odsecanje koje se oslanja na pretpostavku.** „Zbir je već prevelik, dakle kraj“ važi samo ako nema negativnih brojeva. Sa njima zbir može i da se smanji.

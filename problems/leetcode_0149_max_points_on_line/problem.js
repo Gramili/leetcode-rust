@@ -297,7 +297,7 @@
       card: "grupisanje",
       summary: "Najveći broj tačaka u ravni koje leže na jednoj pravoj.",
       topics: ["Hash table", "Math"],
-      techniques: ["Brute force", "Canonical form", "Greatest common divisor", "Sorting"],
+      techniques: ["Brute force", "Canonical form", "Cross product", "Greatest common divisor", "Sorting"],
       structures: ["HashMap", "Vec"],
       rust: ["entry", "Hasher and BuildHasherDefault", "Ordering", "trailing_zeros and count_ones", "unsigned_abs"],
     },

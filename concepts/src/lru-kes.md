@@ -2,7 +2,7 @@
 title: LRU cache
 serbian: LRU keš
 summary: Ograničena ostava koja, kad se napuni, izbacuje ono što najduže nije korišćeno.
-related: hashmap, povezana-lista, cuvar-na-pocetku-liste, lenjo-brisanje, vecdeque, uravnotezeno-stablo, hes-tabela, impl-i-metode
+related: hashmap, povezana-lista, cuvar-na-pocetku-liste, lenjo-brisanje, vecdeque, uravnotezeno-stablo, hes-tabela, impl-i-metode, lfu-kes
 ---
 ## Čemu služi
 
@@ -111,7 +111,7 @@ Lista se menja samo na dva načina: korišćen čvor ide na kraj, a izbačen se 
 ## Kada ne pomaže
 
 - Kad se podaci čitaju jednom, redom (pregled celog fajla, izveštaj preko cele tabele), LRU je najgori mogući izbor: svaki nov podatak izbaci onaj koji bi sledeći zatrebao, i keš ne pogodi nikad.
-- Kad neki ključevi vrede više od drugih ili se koriste često, ali retko zaredom, bolje rade pravila koja broje korišćenja (LFU) ili kombinacije poput ARC.
+- Kad neki ključevi vrede više od drugih ili se koriste često, ali retko zaredom, bolje rade pravila koja broje korišćenja ([LFU](pojam:lfu-kes)) ili kombinacije poput ARC.
 - Kad podatak zastareva, LRU to ne zna: treba dodati i rok važenja.
 
 ## Zamke

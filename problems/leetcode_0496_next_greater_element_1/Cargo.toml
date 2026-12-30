@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0496_next_greater_element_1"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

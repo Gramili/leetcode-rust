@@ -1,0 +1,20 @@
+{
+  "mixed": [
+    {"n": 3, "expand": 92.0, "two_pointers": 70.7, "runs": 86.2},
+    {"n": 5, "expand": 105.5, "two_pointers": 79.5, "runs": 100.8},
+    {"n": 10, "expand": 160.7, "two_pointers": 97.0, "runs": 135.8},
+    {"n": 20, "expand": 225.4, "two_pointers": 122.1, "runs": 173.5}
+  ],
+  "changed": [
+    {"n": 3, "expand": 97.6, "two_pointers": 71.7, "runs": 82.1},
+    {"n": 5, "expand": 111.3, "two_pointers": 77.4, "runs": 91.2},
+    {"n": 10, "expand": 158.5, "two_pointers": 86.5, "runs": 111.6},
+    {"n": 20, "expand": 212.8, "two_pointers": 111.4, "runs": 138.9}
+  ],
+  "number": [
+    {"n": 3, "expand": 81.6, "two_pointers": 55.4, "runs": 64.9},
+    {"n": 5, "expand": 83.5, "two_pointers": 55.2, "runs": 64.8},
+    {"n": 10, "expand": 90.0, "two_pointers": 57.8, "runs": 67.7},
+    {"n": 20, "expand": 99.3, "two_pointers": 57.7, "runs": 67.6}
+  ]
+}

@@ -2,7 +2,7 @@
 title: Minimax
 serbian: Minimaks
 summary: Izbor sa najmanjim najgorim ishodom. Smenjuju se onaj ko bira najmanje i protivnik, ili okolnost, koji uvek odgovara najgorim.
-related: teorija-igara, dp-po-intervalima, memoizacija, odsecanje, dinamicko-programiranje, rekurzija, monotoni-red
+related: teorija-igara, dajkstrin-algoritam, dp-po-intervalima, memoizacija, odsecanje, dinamicko-programiranje, rekurzija, monotoni-red
 ---
 ## Ideja
 
@@ -138,6 +138,7 @@ Koliko se uštedi zavisi od reda kojim se izbori gledaju. Što se dobar izbor na
 
 - **Rok ili budžet koji ne sme da se probije.** Bira se plan kod kog je najduže moguće trajanje najkraće.
 - **Raspodela posla.** Kad se poslovi dele na više mašina, čeka se najopterećenija. Traži se podela kod koje je najveće opterećenje najmanje. Tu protivnika nema, ali je oblik isti, najmanji od najvećih.
+- **Put sa najnižom najvišom preprekom.** Bira se put, a „protivnik“ je najviša tačka na njemu. Do te visine stoji i voda u udubini: [Trapping Rain Water II](problem:0407#zadatak). Ne isprobavaju se svi putevi, nego radi [Dajkstrin algoritam](pojam:dajkstrin-algoritam) sa najvećim umesto zbira.
 - **Provere sa različitom cenom.** Test sa većim opterećenjem traje duže, pa je bolje ne početi od sredine.
 
 ## Zamke

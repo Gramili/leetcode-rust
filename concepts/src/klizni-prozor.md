@@ -43,6 +43,8 @@ Zbir se održava lako jer sabiranje ima obrnutu operaciju: ko izađe, oduzme se.
 
 Kad brojevi stižu jedan po jedan, niza nema, pa prozor mora sam da zapamti ko treba da izađe. Za to služi [kružni bafer](pojam:kruzni-bafer), na delu u zadatku [Moving Average from Data Stream](problem:0346#kruzni_bafer).
 
+Kad se o prozoru pamti više brojeva, ne moraju svi da se proveravaju posle svakog pomeranja. U zadatku [Find All Anagrams](problem:0438#stalna_sirina) se uz 26 brojača čuva i koliko njih nije na traženoj vrednosti. Pomeranje menja najviše dva, pa je odgovor uvek jedno poređenje sa nulom.
+
 ## Prozor promenljive dužine
 
 Ovde se levi kraj pomera samo kad prozor prestane da ispunjava uslov. Kostur je uvek isti:
@@ -79,6 +81,8 @@ Zato početak koji je jednom odbačen ostaje odbačen za svaki sledeći desni kr
 
 Nekad ne važi ni produžavanje ni skraćivanje. Uslov „svako prisutno slovo bar k puta“ se dodavanjem slova i kvari i popravlja: za k = 2 je `aa` ispravno, `aab` nije, a `aabb` opet jeste. Prozor tada ipak može da radi ako mu se **doda** monoton uslov, broj različitih slova, i proba svaka njegova vrednost. To je [prozor po broju vrsta](problem:0395#prozor) u zadatku Longest Substring with At Least K Repeating Characters.
 
+Isti problem ponekad može da se reši na oba načina. Anagrami obrasca su delovi stalne dužine, ali i [prozor u kom nijedno slovo nije suvišno](problem:0438#bez_viska): kad on naraste do dužine obrasca, slova moraju da se poklope.
+
 ## Složenost
 
 Petlja je unutar petlje, a ipak je vreme **O(n)**. Desni kraj napravi n koraka, a levi **ukupno** najviše n, jer nikad ne prelazi desni i ne vraća se. Dodatna memorija zavisi od toga šta se o prozoru pamti.
@@ -112,6 +116,39 @@ assert_eq!(longest_within(&[1, 1, 1, 9, 9], 3), 3); // na kraju je u prozoru 1 9
 ```
 
 Drugi primer pokazuje i cenu: na kraju prozor nije ispravan, tačna je samo njegova dužina. Zauzvrat nema unutrašnje petlje nepoznate dužine, što procesoru mnogo znači. Koliko, izmereno je u zadatku [At Most K Distinct Characters](problem:0340#stalni_prozor).
+
+Isti razlog dozvoljava da i podatak **o prozoru** zastari. U zadatku [Character Replacement](problem:0424#stalni_prozor) dozvoljena dužina zavisi od najčešćeg slova. Umesto da se ono posle svakog izlaska traži ponovo, pamti se najveći broj ikad viđen: manji bi tražio samo kraći prozor, a kraći ne treba.
+
+## Kad se podaci ne čuvaju
+
+Levi kraj ponovo čita brojeve koje je desni davno prošao. Ako brojevi stižu jedan po jedan i ne mogu svi da se upamte, prozor u tom obliku ne radi. Kad je uslov „najviše k izuzetaka“, dovoljno je pamtiti samo **mesta** poslednjih k + 1 izuzetaka: dobar deo počinje odmah iza najstarijeg od njih.
+
+```rust
+use std::collections::VecDeque;
+
+/// Najduži deo sa najviše k nula, iz toka koji se čita samo jednom.
+fn longest_with_zeros(stream: impl Iterator<Item = i32>, k: usize) -> usize {
+    let (mut zeros, mut best) = (VecDeque::new(), 0);
+    let mut before = 0; // koliko brojeva stoji ispred dobrog dela
+    for (place, x) in (1..).zip(stream) {
+        if x == 0 {
+            zeros.push_back(place);
+            if zeros.len() > k {
+                before = zeros.pop_front().unwrap();
+            }
+        }
+        best = best.max(place - before);
+    }
+    best
+}
+
+let numbers = [1, 0, 1, 1, 0, 1];
+assert_eq!(longest_with_zeros(numbers.into_iter(), 0), 2);
+assert_eq!(longest_with_zeros(numbers.into_iter(), 1), 4);
+assert_eq!(longest_with_zeros(numbers.into_iter(), 2), 6);
+```
+
+Memorija zavisi od k, a ne od dužine toka. Za k = 1 su to samo dva broja, i mogu da se vode i kao [dva brojača](problem:0487#dva_brojaca). Za k = 0 ostaje [jedan brojač](problem:0485#brojac), i prozor uopšte nije potreban.
 
 ## Na šta paziti
 

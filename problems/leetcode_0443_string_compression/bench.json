@@ -1,0 +1,23 @@
+{
+  "distinct": [
+    {"n": 10, "splice": 28.4, "new_text": 97.7, "read_write": 32.6},
+    {"n": 30, "splice": 75.9, "new_text": 215.7, "read_write": 89.0},
+    {"n": 100, "splice": 259.5, "new_text": 647.6, "read_write": 278.2},
+    {"n": 500, "splice": 1087.5, "new_text": 2132.6, "read_write": 1032.1},
+    {"n": 2000, "splice": 5011.5, "new_text": 7421.6, "read_write": 5465.5}
+  ],
+  "short": [
+    {"n": 10, "splice": 163.8, "new_text": 185.6, "read_write": 60.9},
+    {"n": 30, "splice": 491.1, "new_text": 566.9, "read_write": 167.9},
+    {"n": 100, "splice": 1702.3, "new_text": 1710.0, "read_write": 530.4},
+    {"n": 500, "splice": 10892.8, "new_text": 7161.5, "read_write": 2602.7},
+    {"n": 2000, "splice": 79149.6, "new_text": 27315.8, "read_write": 10379.1}
+  ],
+  "long": [
+    {"n": 10, "splice": 48.6, "new_text": 77.6, "read_write": 19.6},
+    {"n": 30, "splice": 97.9, "new_text": 124.0, "read_write": 49.1},
+    {"n": 100, "splice": 316.4, "new_text": 353.4, "read_write": 147.2},
+    {"n": 500, "splice": 1959.2, "new_text": 1526.1, "read_write": 679.6},
+    {"n": 2000, "splice": 14236.2, "new_text": 5430.3, "read_write": 2672.9}
+  ]
+}

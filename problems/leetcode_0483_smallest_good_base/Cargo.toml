@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0483_smallest_good_base"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -94,6 +94,8 @@ assert_eq!(sum("1+2)"), Some((3, ")"))); // ostatak nije prazan
 
 Poslednji red je važan. Funkcija je pročitala ispravan početak i vratila ono što nije umela. Da je **ceo** tekst ispravan, zna se tek kad je ostatak prazan.
 
+Pravilo ne mora da ima zagrade da bi bilo ugnežđeno. U zadatku [Ternary Expression Parser](problem:0439#rekurzija) je izraz jedan znak, ili uslov, `?`, izraz, `:`, izraz. Granice delova se tamo ne vide, a čitanje je ipak jednoznačno. Dokaz je na sceni [Zadatak](problem:0439#zadatak).
+
 ## Veza sa konačnim automatom
 
 [Konačni automat](pojam:konacni-automat) čita znak po znak i pamti samo stanje. Dovoljan je kad delovi idu jedan za drugim, kao kod broja. U istom zadatku postoje [oba rešenja](problem:0065#tabela), pa mogu da se uporede.

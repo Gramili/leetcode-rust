@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 8, "all_orders": 248989.2, "stack": 118.4, "reverse_runs": 80.1, "two_passes": 60.0, "fill_blocks": 80.4},
+    {"n": 100, "all_orders": null, "stack": 714.2, "reverse_runs": 551.3, "two_passes": 271.9, "fill_blocks": 606.6},
+    {"n": 1000, "all_orders": null, "stack": 6273.2, "reverse_runs": 4934.3, "two_passes": 2085.6, "fill_blocks": 5758.8},
+    {"n": 10000, "all_orders": null, "stack": 60100.0, "reverse_runs": 48153.5, "two_passes": 20222.8, "fill_blocks": 57485.8},
+    {"n": 100000, "all_orders": null, "stack": 599914.9, "reverse_runs": 485754.1, "two_passes": 204856.6, "fill_blocks": 570513.0}
+  ],
+  "runs": [
+    {"n": 8, "all_orders": 4876.4, "stack": 94.4, "reverse_runs": 47.2, "two_passes": 60.2, "fill_blocks": 54.3},
+    {"n": 100, "all_orders": null, "stack": 638.0, "reverse_runs": 169.6, "two_passes": 278.8, "fill_blocks": 266.9},
+    {"n": 1000, "all_orders": null, "stack": 4159.0, "reverse_runs": 1347.4, "two_passes": 2074.4, "fill_blocks": 2327.5},
+    {"n": 10000, "all_orders": null, "stack": 37616.2, "reverse_runs": 12438.7, "two_passes": 20272.0, "fill_blocks": 22178.7},
+    {"n": 100000, "all_orders": null, "stack": 371078.5, "reverse_runs": 126579.4, "two_passes": 204599.8, "fill_blocks": 220022.6}
+  ],
+  "down": [
+    {"n": 8, "all_orders": 2048793.8, "stack": 156.5, "reverse_runs": 49.1, "two_passes": 59.8, "fill_blocks": 46.4},
+    {"n": 100, "all_orders": null, "stack": 574.3, "reverse_runs": 134.1, "two_passes": 280.9, "fill_blocks": 161.6},
+    {"n": 1000, "all_orders": null, "stack": 3781.6, "reverse_runs": 857.4, "two_passes": 2071.2, "fill_blocks": 1301.3},
+    {"n": 10000, "all_orders": null, "stack": 32448.9, "reverse_runs": 7689.3, "two_passes": 20049.6, "fill_blocks": 11904.5},
+    {"n": 100000, "all_orders": null, "stack": 313240.2, "reverse_runs": 84252.4, "two_passes": 205373.6, "fill_blocks": 121246.8}
+  ],
+  "up": [
+    {"n": 8, "all_orders": 50.2, "stack": 90.6, "reverse_runs": 46.2, "two_passes": 59.8, "fill_blocks": 53.7},
+    {"n": 100, "all_orders": null, "stack": 460.5, "reverse_runs": 147.1, "two_passes": 280.7, "fill_blocks": 292.4},
+    {"n": 1000, "all_orders": null, "stack": 4173.9, "reverse_runs": 1129.6, "two_passes": 2143.6, "fill_blocks": 2491.4},
+    {"n": 10000, "all_orders": null, "stack": 40106.5, "reverse_runs": 10504.2, "two_passes": 20055.2, "fill_blocks": 24030.2},
+    {"n": 100000, "all_orders": null, "stack": 396560.6, "reverse_runs": 106428.4, "two_passes": 204594.0, "fill_blocks": 238845.5}
+  ]
+}

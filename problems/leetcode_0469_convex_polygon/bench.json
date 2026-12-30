@@ -1,0 +1,26 @@
+{
+  "convex": [
+    {"n": 3, "every_side": 50.1, "hull": 140.1, "turns": 34.5},
+    {"n": 10, "every_side": 282.1, "hull": 344.0, "turns": 85.5},
+    {"n": 30, "every_side": 2044.4, "hull": 1168.1, "turns": 236.3},
+    {"n": 100, "every_side": 21364.3, "hull": 4062.3, "turns": 743.1},
+    {"n": 1000, "every_side": 2121352.4, "hull": 37670.5, "turns": 7135.8},
+    {"n": 10000, "every_side": 235912791.0, "hull": 421774.0, "turns": 71490.9}
+  ],
+  "last": [
+    {"n": 3, "every_side": 50.2, "hull": 137.8, "turns": 34.6},
+    {"n": 10, "every_side": 235.4, "hull": 347.8, "turns": 84.6},
+    {"n": 30, "every_side": 1918.7, "hull": 1118.3, "turns": 234.9},
+    {"n": 100, "every_side": 20995.6, "hull": 3603.0, "turns": 732.1},
+    {"n": 1000, "every_side": 2134921.9, "hull": 37159.2, "turns": 7046.4},
+    {"n": 10000, "every_side": 237910432.0, "hull": 428053.8, "turns": 71512.9}
+  ],
+  "first": [
+    {"n": 3, "every_side": 51.0, "hull": 138.6, "turns": 34.3},
+    {"n": 10, "every_side": 69.9, "hull": 356.9, "turns": 60.2},
+    {"n": 30, "every_side": 188.4, "hull": 1130.6, "turns": 139.6},
+    {"n": 100, "every_side": 598.6, "hull": 3615.4, "turns": 375.2},
+    {"n": 1000, "every_side": 5740.0, "hull": 37072.4, "turns": 3423.3},
+    {"n": 10000, "every_side": 57317.8, "hull": 423182.5, "turns": 34071.9}
+  ]
+}

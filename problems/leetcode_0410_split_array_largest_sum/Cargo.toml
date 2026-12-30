@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0410_split_array_largest_sum"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

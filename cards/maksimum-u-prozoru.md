@@ -20,7 +20,7 @@ problems: 0239, 0346, 0362
 - prozor je od nekoliko merenja: najveći nad `windows(k)` je dovoljan, uporedi u tabeli. Za dugačak prozor je neupotrebljiv.
 - ne treba najveća nego zbir ili prosek: samo dodaj ko uđe i oduzmi ko izađe, a poslednjih k drži u nizu od k mesta, gde nov ide preko najstarijeg (zadatak 346; za prozor zadat vremenom `VecDeque`). Dok prozor nije pun, deli brojem prispelih. Kod `f64` se greška tako nagomilava, pa povremeno saberi ispočetka. `rolling` sa sabiranjem nema tu nevolju, jer ništa ne oduzima.
 - treba samo **koliko je događaja** bilo u poslednjih pet minuta (zahtevi, greške, prijave): red parova (sekunda, broj) i tekući zbir. Događaj u istoj sekundi samo poveća broj na kraju reda, a pri čitanju se sa početka skine isteklo i oduzme od zbira. Memoriju tada određuje dužina prozora, a ne promet; za prozor od jednog dana broji po minutima. Ako se beleži stalno, a čita retko, dovoljan je niz od w mesta, gde t piše na `t % w` zajedno sa svojom sekundom, a čitanje sabere sva mesta koja još važe. Vidi zadatak 362.
-- treba medijana ili percentil u prozoru: ovo ne pomaže, jer i odbačene vrednosti utiču na rezultat. Za ceo skup vidi karticu `najveci-k`.
+- treba **medijana ili percentil** u prozoru: ni `Recent` ni `rolling` ne pomažu, jer na rezultat utiče svaka vrednost, i ona koju bi oni odbacili. Kartica `klizni-percentil`.
 - zapisi ne ističu redom kojim su stigli (svaki ima svoj rok, početak i kraj): kartica `najvece-istovremeno`, funkcija `highest_over_time`.
 - prozor nije zadat, nego se traži najduži deo koji ispunjava uslov: kartica `najduzi-deo`.
 - traži se najveći **rast ili pad** između dva trenutka, a ne najveća vrednost: kartica `najveci-rast`.

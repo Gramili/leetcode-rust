@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0422_valid_word_square"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

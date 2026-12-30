@@ -1,0 +1,32 @@
+{
+  "both": [
+    {"n": 10, "empty_marks": 1743.6, "bounds": 1539.2, "two_bytes": 1046.5},
+    {"n": 100, "empty_marks": 15104.6, "bounds": 15474.3, "two_bytes": 9192.8},
+    {"n": 1000, "empty_marks": 159313.7, "bounds": 154352.9, "two_bytes": 69051.6},
+    {"n": 10000, "empty_marks": 1535926.5, "bounds": 1370585.5, "two_bytes": 752537.9}
+  ],
+  "write": [
+    {"n": 10, "empty_marks": 740.7, "bounds": 673.6, "two_bytes": 391.8},
+    {"n": 100, "empty_marks": 5263.9, "bounds": 4986.4, "two_bytes": 2346.2},
+    {"n": 1000, "empty_marks": 49316.0, "bounds": 48277.5, "two_bytes": 18632.6},
+    {"n": 10000, "empty_marks": 488358.8, "bounds": 447765.4, "two_bytes": 183074.1}
+  ],
+  "read": [
+    {"n": 10, "empty_marks": 921.9, "bounds": 868.5, "two_bytes": 642.6},
+    {"n": 100, "empty_marks": 9861.7, "bounds": 9251.3, "two_bytes": 7272.0},
+    {"n": 1000, "empty_marks": 97443.0, "bounds": 91146.3, "two_bytes": 51327.1},
+    {"n": 10000, "empty_marks": 966032.2, "bounds": 915976.0, "two_bytes": 627135.2}
+  ],
+  "left": [
+    {"n": 10, "empty_marks": 1548.8, "bounds": 1395.9, "two_bytes": 1068.8},
+    {"n": 100, "empty_marks": 16054.2, "bounds": 14144.2, "two_bytes": 8565.1},
+    {"n": 1000, "empty_marks": 147421.0, "bounds": 140133.1, "two_bytes": 71911.6},
+    {"n": 10000, "empty_marks": 1505721.8, "bounds": 1376556.5, "two_bytes": 620867.4}
+  ],
+  "right": [
+    {"n": 10, "empty_marks": 1616.8, "bounds": 1368.5, "two_bytes": 780.1},
+    {"n": 100, "empty_marks": 14363.4, "bounds": 13608.8, "two_bytes": 7722.0},
+    {"n": 1000, "empty_marks": 149385.5, "bounds": 139076.5, "two_bytes": 74624.0},
+    {"n": 10000, "empty_marks": 1448332.5, "bounds": 1355081.5, "two_bytes": 682333.4}
+  ]
+}

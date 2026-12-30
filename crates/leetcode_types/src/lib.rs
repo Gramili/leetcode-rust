@@ -441,6 +441,254 @@ pub fn nested_to_string(item: &NestedInteger) -> String {
     }
 }
 
+/// Veza ka čvoru stabla sa proizvoljnim brojem dece (zadaci 428, 429 i 431).
+pub type Nary = Option<std::rc::Rc<std::cell::RefCell<NaryNode>>>;
+
+/// Čvor stabla sa proizvoljnim brojem dece. LeetCode ove zadatke nema u
+/// Rustu; oblik je prevod njegovog `Node`.
+#[derive(Debug, PartialEq, Eq)]
+pub struct NaryNode {
+    pub val: i32,
+    pub children: Vec<std::rc::Rc<std::cell::RefCell<NaryNode>>>,
+}
+
+impl NaryNode {
+    #[inline]
+    pub fn new(val: i32) -> Self {
+        NaryNode {
+            val,
+            children: Vec::new(),
+        }
+    }
+}
+
+/// Stablo iz LeetCode zapisa po nivoima: koren, pa `null`, pa deca svakog
+/// čvora redom, a svaka grupa dece se završava sa `null`. Na kraju `null`
+/// sme da izostane: `[1,null,3,2,4,null,5,6]`.
+pub fn nary_from(values: &[Option<i32>]) -> Nary {
+    use std::{cell::RefCell, rc::Rc};
+    let new = |val| Rc::new(RefCell::new(NaryNode::new(val)));
+    let root = new((*values.first()?)?);
+    if let Some(separator) = values.get(1) {
+        assert!(separator.is_none(), "posle korena ide null");
+    }
+    let mut waiting = std::collections::VecDeque::from([Rc::clone(&root)]);
+    let mut parent = waiting.pop_front();
+    for value in values.iter().skip(2) {
+        match value {
+            Some(val) => {
+                let child = new(*val);
+                let above = parent.as_ref().expect("nema čvora za ovu decu");
+                above.borrow_mut().children.push(Rc::clone(&child));
+                waiting.push_back(child);
+            }
+            None => parent = waiting.pop_front(),
+        }
+    }
+    Some(root)
+}
+
+/// Obrnuto od `nary_from`, bez `null` na kraju.
+pub fn nary_to_vec(root: &Nary) -> Vec<Option<i32>> {
+    let Some(root) = root else {
+        return Vec::new();
+    };
+    let mut out = vec![Some(root.borrow().val), None];
+    let mut waiting = std::collections::VecDeque::from([root.clone()]);
+    while let Some(node) = waiting.pop_front() {
+        for child in &node.borrow().children {
+            out.push(Some(child.borrow().val));
+            waiting.push_back(child.clone());
+        }
+        out.push(None);
+    }
+    while out.last() == Some(&None) {
+        out.pop();
+    }
+    out
+}
+
+/// Raskida sve veze bez rekurzije, pa duboko stablo može da se oslobodi.
+pub fn nary_free(root: Nary) {
+    let mut waiting: Vec<_> = root.into_iter().collect();
+    while let Some(node) = waiting.pop() {
+        waiting.append(&mut node.borrow_mut().children);
+    }
+}
+
+/// Čvor stabla čiji su listovi jednobojni kvadrati, a ostali čvorovi imaju
+/// tačno četvoro dece (zadatak 427). LeetCode ga nema u Rustu.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QuadNode {
+    pub val: bool,
+    pub is_leaf: bool,
+    pub top_left: Option<Box<QuadNode>>,
+    pub top_right: Option<Box<QuadNode>>,
+    pub bottom_left: Option<Box<QuadNode>>,
+    pub bottom_right: Option<Box<QuadNode>>,
+}
+
+impl QuadNode {
+    #[inline]
+    pub fn new(val: bool, is_leaf: bool) -> Self {
+        QuadNode {
+            val,
+            is_leaf,
+            top_left: None,
+            top_right: None,
+            bottom_left: None,
+            bottom_right: None,
+        }
+    }
+}
+
+/// Zapis po nivoima kao na LeetCode-u: `(is_leaf, val)` za svaki čvor i
+/// `None` za dete koje ne postoji, bez `None` na kraju.
+pub fn quad_to_vec(root: &Option<Box<QuadNode>>) -> Vec<Option<(bool, bool)>> {
+    let mut out = Vec::new();
+    let mut waiting = std::collections::VecDeque::from([root]);
+    while let Some(spot) = waiting.pop_front() {
+        out.push(spot.as_ref().map(|node| (node.is_leaf, node.val)));
+        if let Some(node) = spot {
+            waiting.extend([
+                &node.top_left,
+                &node.top_right,
+                &node.bottom_left,
+                &node.bottom_right,
+            ]);
+        }
+    }
+    while out.last() == Some(&None) {
+        out.pop();
+    }
+    out
+}
+
+/// Veza ka čvoru višeslojne liste (zadatak 430).
+pub type Multi = Option<std::rc::Rc<std::cell::RefCell<MultiNode>>>;
+
+/// Čvor dvostruko povezane liste koji sme da ima i svoju podlistu (zadatak
+/// 430). LeetCode ga nema u Rustu. Veza unazad je `Weak`, da se susedi ne
+/// drže uzajamno; `next` i `child` su vlasnici.
+pub struct MultiNode {
+    pub val: i32,
+    pub prev: Option<std::rc::Weak<std::cell::RefCell<MultiNode>>>,
+    pub next: Multi,
+    pub child: Multi,
+}
+
+impl MultiNode {
+    #[inline]
+    pub fn new(val: i32) -> Self {
+        MultiNode {
+            val,
+            prev: None,
+            next: None,
+            child: None,
+        }
+    }
+}
+
+/// Dugačka lista se oslobađa petljom: podrazumevano oslobađanje ide
+/// rekurzijom kroz `next` i `child`, pa bi prepunilo stack.
+impl Drop for MultiNode {
+    fn drop(&mut self) {
+        let mut waiting: Vec<_> = self.next.take().into_iter().collect();
+        waiting.extend(self.child.take());
+        while let Some(node) = waiting.pop() {
+            if let Some(cell) = std::rc::Rc::into_inner(node) {
+                let mut node = cell.into_inner();
+                waiting.extend(node.next.take());
+                waiting.extend(node.child.take());
+            }
+        }
+    }
+}
+
+/// Višeslojna lista iz delova. Prvi deo je glavna lista (roditelj `None`),
+/// a svaki sledeći je podlista čvora sa datim rednim brojem, gde se čvorovi
+/// broje redom kojim su navedeni u svim delovima.
+pub fn multi_from(parts: &[(Option<usize>, &[i32])]) -> Multi {
+    use std::{cell::RefCell, rc::Rc};
+    let mut nodes: Vec<Rc<RefCell<MultiNode>>> = Vec::new();
+    for (parent, values) in parts {
+        let start = nodes.len();
+        for &val in *values {
+            let node = Rc::new(RefCell::new(MultiNode::new(val)));
+            if nodes.len() > start {
+                let before = nodes.last().expect("nije prvi");
+                node.borrow_mut().prev = Some(Rc::downgrade(before));
+                before.borrow_mut().next = Some(Rc::clone(&node));
+            }
+            nodes.push(node);
+        }
+        if let (Some(parent), Some(first)) = (parent, nodes.get(start)) {
+            assert!(*parent < start, "roditelj mora da bude naveden ranije");
+            let old = nodes[*parent].borrow_mut().child.replace(Rc::clone(first));
+            assert!(old.is_none(), "čvor već ima podlistu");
+        }
+    }
+    nodes.into_iter().next()
+}
+
+/// Vrednosti ravne liste, uz proveru da nijedan čvor nema podlistu i da se
+/// svaka veza `prev` slaže sa `next`.
+pub fn multi_flat_to_vec(head: &Multi) -> Vec<i32> {
+    use std::rc::Rc;
+    let mut out = Vec::new();
+    let mut before: Multi = None;
+    let mut at = head.clone();
+    while let Some(node) = at {
+        {
+            let inner = node.borrow();
+            assert!(inner.child.is_none(), "{} još ima podlistu", inner.val);
+            let back = inner.prev.as_ref().and_then(|p| p.upgrade());
+            let agrees = match (&back, &before) {
+                (None, None) => true,
+                (Some(a), Some(b)) => Rc::ptr_eq(a, b),
+                _ => false,
+            };
+            assert!(agrees, "prev čvora {} nije onaj pre njega", inner.val);
+            out.push(inner.val);
+            at = inner.next.clone();
+        }
+        before = Some(node);
+    }
+    out
+}
+
+/// Vrednosti kružne dvostruke liste napravljene od čvorova stabla, gde je
+/// `left` prethodni a `right` sledeći (zadatak 426). Proverava da se obe
+/// veze slažu i da se krug zatvara na početku.
+pub fn ring_to_vec(head: &Tree) -> Vec<i32> {
+    use std::rc::Rc;
+    let Some(head) = head else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    let mut at = Rc::clone(head);
+    loop {
+        out.push(at.borrow().val);
+        let next = at.borrow().right.clone().expect("krug nije zatvoren");
+        let back = next.borrow().left.clone().expect("nedostaje veza unazad");
+        assert!(Rc::ptr_eq(&back, &at), "veze napred i nazad se ne slažu");
+        if Rc::ptr_eq(&next, head) {
+            return out;
+        }
+        at = next;
+    }
+}
+
+/// Raskida krug iz zadatka 426, pa čvorovi mogu da se oslobode.
+pub fn ring_free(head: &Tree) {
+    let mut at = head.clone();
+    while let Some(node) = at {
+        let mut inner = node.borrow_mut();
+        inner.left = None;
+        at = inner.right.take();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -536,5 +784,119 @@ mod tests {
         assert!(cycle_list_from(&[], -1).is_none());
         let long = cycle_list_from(&vec![7; 200_000], 0);
         cycle_free(&long);
+    }
+
+    #[test]
+    fn nary_round_trip() {
+        let deep = [
+            Some(1),
+            None,
+            Some(2),
+            Some(3),
+            Some(4),
+            Some(5),
+            None,
+            None,
+            Some(6),
+            Some(7),
+            None,
+            Some(8),
+            None,
+            Some(9),
+            Some(10),
+            None,
+            None,
+            Some(11),
+            None,
+            Some(12),
+            None,
+            Some(13),
+            None,
+            None,
+            Some(14),
+        ];
+        let cases: [&[Option<i32>]; 4] = [
+            &[],
+            &[Some(1)],
+            &[
+                Some(1),
+                None,
+                Some(3),
+                Some(2),
+                Some(4),
+                None,
+                Some(5),
+                Some(6),
+            ],
+            &deep,
+        ];
+        for values in cases {
+            assert_eq!(nary_to_vec(&nary_from(values)), values);
+        }
+        // Lanac: svaki čvor ima jedno dete.
+        let chain: Vec<_> = (0..200_000).flat_map(|i| [Some(i), None]).collect();
+        nary_free(nary_from(&chain));
+    }
+
+    #[test]
+    fn quad_levels() {
+        let mut root = QuadNode::new(true, false);
+        let leaf = |val| Some(Box::new(QuadNode::new(val, true)));
+        root.top_left = leaf(false);
+        root.top_right = leaf(true);
+        root.bottom_left = leaf(true);
+        root.bottom_right = leaf(false);
+        let seen = quad_to_vec(&Some(Box::new(root)));
+        let expected = [
+            (false, true),
+            (true, false),
+            (true, true),
+            (true, true),
+            (true, false),
+        ];
+        assert_eq!(seen, expected.map(Some));
+        assert!(quad_to_vec(&None).is_empty());
+    }
+
+    #[test]
+    fn multi_list_from_parts() {
+        let head = multi_from(&[(None, &[1, 2, 3]), (Some(1), &[7, 8]), (Some(3), &[11])]);
+        let second = head.clone().unwrap().borrow().next.clone().unwrap();
+        let child = second.borrow().child.clone().unwrap();
+        assert_eq!(child.borrow().val, 7);
+        assert!(child.borrow().prev.is_none());
+        assert_eq!(child.borrow().child.as_ref().unwrap().borrow().val, 11);
+        assert_eq!(
+            multi_flat_to_vec(&multi_from(&[(None, &[4, 5, 6])])),
+            [4, 5, 6]
+        );
+        assert!(multi_flat_to_vec(&multi_from(&[])).is_empty());
+        let long: Vec<i32> = (0..200_000).collect();
+        drop(multi_from(&[(None, &long)]));
+    }
+
+    #[test]
+    #[should_panic(expected = "još ima podlistu")]
+    fn flat_check_sees_a_child() {
+        multi_flat_to_vec(&multi_from(&[(None, &[1, 2]), (Some(0), &[3])]));
+    }
+
+    #[test]
+    fn ring_of_tree_nodes() {
+        use std::{cell::RefCell, rc::Rc};
+        let nodes: Vec<_> = (1..=3)
+            .map(|v| Rc::new(RefCell::new(TreeNode::new(v))))
+            .collect();
+        for i in 0..3 {
+            let next = &nodes[(i + 1) % 3];
+            nodes[i].borrow_mut().right = Some(Rc::clone(next));
+            next.borrow_mut().left = Some(Rc::clone(&nodes[i]));
+        }
+        let head = Some(Rc::clone(&nodes[0]));
+        assert_eq!(ring_to_vec(&head), [1, 2, 3]);
+        ring_free(&head);
+        drop(head);
+        assert!(nodes.iter().all(|n| Rc::strong_count(n) == 1));
+        assert!(ring_to_vec(&None).is_empty());
     }
 }

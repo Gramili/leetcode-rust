@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0405_convert_a_number_to_hexadecimal"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

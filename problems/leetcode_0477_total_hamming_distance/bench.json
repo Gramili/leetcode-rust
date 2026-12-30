@@ -1,0 +1,20 @@
+{
+  "wide": [
+    {"n": 2, "all_pairs": 24.2, "bit_counts": 81.7, "packed_counts": 68.3, "one_pass": 73.2},
+    {"n": 4, "all_pairs": 40.9, "bit_counts": 116.7, "packed_counts": 75.4, "one_pass": 75.9},
+    {"n": 10, "all_pairs": 114.4, "bit_counts": 137.6, "packed_counts": 83.8, "one_pass": 122.0},
+    {"n": 30, "all_pairs": 530.3, "bit_counts": 261.8, "packed_counts": 100.8, "one_pass": 172.9},
+    {"n": 100, "all_pairs": 4222.0, "bit_counts": 504.1, "packed_counts": 164.4, "one_pass": 385.4},
+    {"n": 1000, "all_pairs": 352463.2, "bit_counts": 3921.7, "packed_counts": 1228.5, "one_pass": 3344.3},
+    {"n": 10000, "all_pairs": 34068616.2, "bit_counts": 42514.5, "packed_counts": 13652.7, "one_pass": 34302.0}
+  ],
+  "small": [
+    {"n": 2, "all_pairs": 25.9, "bit_counts": 79.2, "packed_counts": 65.7, "one_pass": 70.4},
+    {"n": 4, "all_pairs": 39.5, "bit_counts": 112.3, "packed_counts": 72.9, "one_pass": 73.1},
+    {"n": 10, "all_pairs": 110.5, "bit_counts": 132.8, "packed_counts": 82.0, "one_pass": 118.4},
+    {"n": 30, "all_pairs": 533.7, "bit_counts": 255.8, "packed_counts": 100.7, "one_pass": 172.7},
+    {"n": 100, "all_pairs": 4097.0, "bit_counts": 500.2, "packed_counts": 164.4, "one_pass": 385.6},
+    {"n": 1000, "all_pairs": 349556.5, "bit_counts": 3906.4, "packed_counts": 1233.9, "one_pass": 3345.5},
+    {"n": 10000, "all_pairs": 34075697.8, "bit_counts": 42935.3, "packed_counts": 13745.4, "one_pass": 34157.7}
+  ]
+}

@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0482_license_key_formatting"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic equation</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Quadratic equation</h1><p><b>Kvadratna jednačina.</b> Kad se znaju zbir i proizvod dva broja, sami brojevi se dobijaju jednim korenom, bez isprobavanja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Dva nepoznata broja a i b imaju zbir s i proizvod p. Koji su to brojevi? Može da se isproba svako a od 1 do s i proveri da li je a · (s − a) = p. Kvadratna jednačina daje isti odgovor u nekoliko operacija, ma koliki s bio.</p>
+<p>U zadacima se retko pojavi napisana kao jednačina. Prepoznaje se po tome što su poznata <b>dva podatka o dva broja</b>, i jedan od njih je proizvod ili kvadrat.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Posmatraj (a − b)². Kad se izmnoži, to je a² − 2ab + b², dakle (a + b)² − 4ab. Desna strana sadrži samo zbir i proizvod:</p>
+<p><b>(a − b)² = s² − 4p</b></p>
+<p>Broj s² − 4p se zove diskriminanta. Njen koren je razlika r dva tražena broja. Iz zbira i razlike se brojevi dobijaju odmah: manji je (s − r) / 2, a veći (s + r) / 2.</p>
+<div class="strip"><div class="step"><span>zbir 10, proizvod 9</span><div class="cells"><span class="c "><b>10·10</b></span><span class="word">→</span><span class="c "><b>100</b></span><span class="word">→</span><span class="c "><b>100-36</b></span><span class="word">→</span><span class="c active"><b>64</b></span></div></div><div class="step"><span>koren, dakle razlika</span><div class="cells"><span class="c found"><b>8</b></span></div></div><div class="step"><span>brojevi</span><div class="cells"><span class="c "><b>(10-8)/2</b></span><span class="word">→</span><span class="c found"><b>1</b></span><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>(10+8)/2</b></span><span class="word">→</span><span class="c found"><b>9</b></span></div></div></div>
+<p>To je isto što i rešenje jednačine x² − s · x + p = 0. Oba broja je zadovoljavaju, jer je x² − s · x + p = (x − a)(x − b).</p></div></section>
+<section><h3>Kad traženi brojevi moraju da budu celi</h3><div><p>Diskriminanta tada odlučuje o svemu, i to bez računanja samih brojeva:</p>
+<ul><li><b>negativna</b>: takvi brojevi ne postoje. Za zadat zbir je proizvod najveći kad su brojevi jednaki, i iznosi s² / 4; traženi je veći od toga.</li><li><b>pozitivna, ali nije potpun kvadrat</b>: brojevi postoje, ali nisu celi.</li><li><b>potpun kvadrat</b>: brojevi su celi.</li></ul>
+<p>U trećem slučaju deljenje sa 2 je uvek bez ostatka. Brojevi s² i s² − 4p se razlikuju za paran broj, pa su s i r oba parna ili oba neparna, i zato su s − r i s + r parni.</p>
+<pre><span class="t-com">/// Dva cela broja sa datim zbirom i proizvodom, manji pa veći.</span>
+<span class="t-kw">fn</span> split(sum: <span class="t-ty">i64</span>, product: <span class="t-ty">i64</span>) -&gt; <span class="t-ty">Option</span>&lt;(<span class="t-ty">i64</span>, <span class="t-ty">i64</span>)&gt; {
+    <span class="t-kw">let</span> square = sum * sum - <span class="t-num">4</span> * product;
+    <span class="t-kw">if</span> square &lt; <span class="t-num">0</span> {
+        <span class="t-kw">return</span> <span class="t-ty">None</span>;
+    }
+    <span class="t-kw">let</span> root = (square <span class="t-kw">as</span> <span class="t-ty">f64</span>).sqrt() <span class="t-kw">as</span> <span class="t-ty">i64</span>;
+    (root * root == square).then_some(((sum - root) / <span class="t-num">2</span>, (sum + root) / <span class="t-num">2</span>))
+}
+
+assert_eq!(split(<span class="t-num">10</span>, <span class="t-num">9</span>), <span class="t-ty">Some</span>((<span class="t-num">1</span>, <span class="t-num">9</span>)));
+assert_eq!(split(<span class="t-num">12</span>, <span class="t-num">36</span>), <span class="t-ty">Some</span>((<span class="t-num">6</span>, <span class="t-num">6</span>))); <span class="t-com">// isti brojevi, razlika 0</span>
+assert_eq!(split(<span class="t-num">9</span>, <span class="t-num">19</span>), <span class="t-ty">None</span>); <span class="t-com">// 81 - 76 = 5 nije kvadrat</span>
+assert_eq!(split(<span class="t-num">3</span>, <span class="t-num">5</span>), <span class="t-ty">None</span>); <span class="t-com">// 9 - 20 je negativno</span>
+assert_eq!(split(<span class="t-num">1</span>, -<span class="t-num">6</span>), <span class="t-ty">Some</span>((-<span class="t-num">2</span>, <span class="t-num">3</span>)));</pre>
+<p>Provera svih malih slučajeva protiv isprobavanja:</p>
+<pre><span class="t-kw">for</span> sum <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">60</span> {
+    <span class="t-kw">for</span> product <span class="t-kw">in</span> <span class="t-num">0</span>..<span class="t-num">1_000</span> {
+        <span class="t-kw">let</span> tried = (<span class="t-num">0</span>..=sum / <span class="t-num">2</span>).find(|a| a * (sum - a) == product);
+        assert_eq!(split(sum, product), tried.map(|a| (a, sum - a)));
+    }
+}</pre></div></section>
+<section><h3>Gde se vidi</h3><div><p><b>Dva činioca blizu zadate granice.</b> U zadatku <a href="../problems/leetcode_0479_largest_palindrome_product/index.html#delovi_koji_fale">Largest Palindrome Product</a> se traže dva činioca palindroma. Umesto njih se gleda koliko svakom fali do 10ⁿ. Zbir ta dva manjka se čita iz gornje polovine palindroma, a proizvod iz donje. Tako jedna diskriminanta zameni hiljade <a href="probno-deljenje.html">probnih deljenja</a>.</p>
+<p><b>Broj koji nedostaje i broj viška.</b> Ako se u nizu od 1 do n jedan broj pojavio dvaput, a jedan nedostaje, zbir i zbir kvadrata daju dve jednačine o ta dva broja. Tamo je dovoljna i linearna: razlika kvadrata podeljena razlikom daje zbir.</p>
+<p><b>Koliko punih redova staje.</b> Uslov k · (k + 1) / 2 ≤ m je kvadratna nejednačina po k. Vidi <a href="gausov-zbir.html">Arithmetic series</a> i zadatak <a href="../problems/leetcode_0441_arranging_coins/index.html#formula">Arranging Coins</a>.</p></div></section>
+<section><h3>Zamka: koren u f64</h3><div><p><code>sqrt</code> nad <a href="f64.html">f64</a> zaokružuje. Kad je broj potpun kvadrat i manji od 2⁵³, koren je tačan, jer se i broj i njegov koren zapisuju bez gubitka. Zato je provera <code>root * root == square</code> nad celim brojevima pouzdana do te granice. Iznad nje već pretvaranje u <code>f64</code> može da izgubi poslednju cifru:</p>
+<pre><span class="t-kw">let</span> big = (1_i64 &lt;&lt; <span class="t-num">53</span>) + <span class="t-num">1</span>;
+assert_eq!(big <span class="t-kw">as</span> <span class="t-ty">f64</span> <span class="t-kw">as</span> <span class="t-ty">i64</span>, big - <span class="t-num">1</span>);</pre>
+<p>Tada koren treba popraviti za jedan gore ili dole, ili ga tražiti celim brojevima, <a href="njutnova-metoda.html">Njutnovom metodom</a>.</p></div></section>
+<section><h3>Zamka: prelivanje</h3><div><p>Kvadrat zbira naraste brže od svega ostalog. Za s od 50.000 već ne staje u <code>i32</code>:</p>
+<pre>assert_eq!(50_000_i32.checked_mul(<span class="t-num">50_000</span>), <span class="t-ty">None</span>);
+assert_eq!(50_000_i64.pow(<span class="t-num">2</span>), <span class="t-num">2_500_000_000</span>);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Poznat je samo zbir ili samo proizvod.</b> Jedan podatak za dva broja nije dovoljan. Ako je poznat zbir, a brojevi su iz datog spiska, to je <a href="trazenje-dopune.html">traženje dopune</a>.</li><li><b>Brojeva je tri ili više.</b> Tada je jednačina višeg stepena, i lakše je jedan broj isprobati, a ostala dva dobiti ovako.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0479_largest_palindrome_product/index.html">479. Largest Palindrome Product</a>: Najveći palindrom koji je proizvod dva broja od po n cifara, po modulu 1337.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gausov-zbir.html">Arithmetic series</a><a class="tag" href="trazenje-dopune.html">Complement lookup</a><a class="tag" href="f64.html">f64</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="njutnova-metoda.html">Newton's method</a><a class="tag" href="probno-deljenje.html">Trial division</a><a class="tag" href="dva-pokazivaca.html">Two pointers</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":140,"of":202,"prev":{"name":"Pruning","href":"odsecanje.html"},"next":{"name":"Quickselect","href":"izbor-k-tog-elementa.html"}}]);</script>
+</body>
+</html>

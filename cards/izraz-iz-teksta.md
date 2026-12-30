@@ -1,9 +1,9 @@
 ---
 title: Vrednost izraza iz teksta (formula, kalkulator)
 when: Korisnik ili podešavanje zadaje formulu kao tekst, sa brojevima, imenima polja, + − * / ^ i zagradama, a treba njena vrednost, jednom ili za svaki red podataka, bez izvršavanja tog teksta kao programa.
-signals: izraz, izraz iz teksta, računanje izraza, formula iz teksta, formula koju upisuje korisnik, pravilo za cenu, popust po formuli, izračunata kolona, izračunato polje, kalkulator, vrednost formule, promenljive u formuli, eval, zamena za eval, bezbedan eval, parsiranje izraza, prioritet operatora, prednost operatora, unarni minus, stepenovanje, zagrade, mesto greške u formuli, obrnuta poljska notacija, expression evaluator, evaluate expression, arithmetic expression, formula from string, user-defined formula, calculated field, computed column, pricing rule, spreadsheet formula, calculator, safe eval, eval alternative, expression parser, operator precedence, shunting-yard, recursive descent, RPN, postfix
+signals: izraz, izraz iz teksta, računanje izraza, formula iz teksta, formula koju upisuje korisnik, pravilo za cenu, popust po formuli, izračunata kolona, izračunato polje, kalkulator, vrednost formule, promenljive u formuli, eval, zamena za eval, bezbedan eval, parsiranje izraza, prioritet operatora, prednost operatora, unarni minus, stepenovanje, zagrade, mesto greške u formuli, obrnuta poljska notacija, expression evaluator, evaluate expression, arithmetic expression, formula from string, user-defined formula, calculated field, computed column, pricing rule, spreadsheet formula, calculator, safe eval, eval alternative, expression parser, operator precedence, shunting-yard, recursive descent, RPN, postfix, uslov u formuli, ako inače, ternarni operator, ternary, conditional expression
 code: expression
-problems: 0224, 0227
+problems: 0224, 0227, 0439
 ---
 **Prvo proveri**
 - **Nikad `eval`, `Function`, `exec` ni lepljenje u SQL** nad tekstom koji nije iz samog programa. Formula je tada program, i može da čita fajlove, tajne i bazu. Ni provera „samo cifre i operatori“ pre toga nije dobra zamena: teško ju je napisati bez rupe, a jezik i dalje odlučuje šta znače `**`, vodeća nula i deljenje.
@@ -21,6 +21,7 @@ problems: 0224, 0227
 **Drugačije ako**
 - samo + − i zagrade, i tekst je sigurno ispravan (pravi ga program): dvadesetak redova iz zadatka 224, `signs`. Sa * i /, ali bez zagrada: `last_term` iz zadatka 227. Nijedan ne prijavljuje grešku, nego vrati pogrešan broj ili prekine program, pa nisu za tuđ unos.
 - treba još pokoja operacija (`%`, poređenje): nov član u `Op`, jačina u `rank`, i račun u `apply`. Za pozive funkcija sa više argumenata i za `i` / `ili` sa preskakanjem desne strane je bolja biblioteka, ili stablo sa čvorom po operaciji.
+- zapis sadrži samo **izbor po uslovu** (`uslov ? a : b`, jedno u drugom, bez računanja između) i sigurno je ispravan: ne treba ni stek ni stablo. Idi sleva; kad uslov ne važi, preskoči prvu granu brojanjem: `?` dodaje jedan, `:` oduzima, a kraj je prva dvotačka na kojoj zbir padne ispod nule. Prva dvotačka na koju se naiđe nije uvek prava. Za tuđ unos nije dovoljno, jer se greška u preskočenoj grani ne primeti. Kad uz uslove postoji i računanje, dodaj ih kao novo pravilo sa najslabijom prednošću, grupisano zdesna, a grana koja ne važi ne sme da se izračuna: u njoj može da bude deljenje nulom. Vidi zadatak 439.
 - formula se prikazuje, uprošćava ili prevodi (na primer u SQL): treba stablo, jer se iz niza koraka to teško dobija. Oblik je u `patterns/interpreter`.
 - formula zavisi od drugih formula, kao ćelije u tabeli: redosled računanja daje kartica `redosled-zavisnosti`, a imena iz `names()` su zavisnosti.
 - obrada miliona redova nad istim kolonama: prvo probaj da račun uradi baza ili biblioteka za tabele. Ovaj oblik računa red po red.

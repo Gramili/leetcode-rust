@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0424_longest_repeating_character_replacement"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

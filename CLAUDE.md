@@ -4,7 +4,7 @@ Svaki zadatak ima Rust rešenja i HTML animaciju koja redom prikazuje: zadatak, 
 
 ## Stanje
 
-- Urađeni su zadaci 1–400, redom kao na LeetCode-u. Sledeći je 401. Ovaj red promeni čim se doda novi zadatak.
+- Urađeni su zadaci 1–500, redom kao na LeetCode-u. Sledeći je 501. Ovaj red promeni čim se doda novi zadatak.
 - Zadaci 171–200 su urađeni po blokovima od 10. Zadaci preko 200 nisu na redu dok korisnik ne kaže. SQL zadaci (175–178, 180, 181–185, 196, 197, 262) i shell (192–195) su bez Rust-a: folder ima `sql/` ili `sh/` umesto `src/`, rešenja se proveravaju sqlite3 (`scripts/dev/sql_check.mjs`), bez merenja vremena. Kad MySQL oblik ne radi u SQLite-u (računanje datuma), `spec.sql.sqlite(upit)` ga prevodi samo za proveru; uzor je 0197.
 - Tekstovi i ograničenja zadataka su napisani po sećanju, a nijedno rešenje nije slato na LeetCode. To u izveštajima tako i piše, dok se ne proveri.
 - Kad se traži više zadataka odjednom, postupak i uputstvo za radnike su u `scripts/dev/BLOKOVI.md`.
@@ -38,6 +38,7 @@ crates/leetcode_types/ ListNode, TreeNode, Node (sa `next`), GraphNode, RandomNo
 shared/                motor (lc.js, lc.css) i lokalni D3; stranice rade bez interneta i preko file://
 shared/uml.js          UML dijagrami klasa i sekvenci iz opisa (tabovi „UML“ i „Primeri“ u patterns/)
 scripts/dev/build.mjs  pravi data.js, tabele i stranice pojmova (concepts.mjs) i proverava ih
+scripts/dev/build_block.sh  gradi zadatke jednog bloka u četiri dela uporedo
 scripts/dev/log.mjs    pravi stranicu Log i proverava da je svaka stranica upisana
 scripts/dev/paths.mjs  proverava putanje i pravi paths/paths.data.js
 scripts/dev/verify.sh  sve provere (fmt, clippy, testovi, build, stranice); nezavisni delovi idu uporedo (POSLOVA=7; sa 10 ponestane memorije)
@@ -128,6 +129,7 @@ Svaki zadatak u `meta.card` ima jednu odluku, ovim redom:
 - `frames(input)` vraća niz kadrova. Kadar je potpuno stanje, ne razlika, pa korak unazad radi sam od sebe. Svaki ima `say` (objašnjenje), `hl` (delovi teksta Rust redova koji se ističu, svaki se u fajlu javlja tačno jednom) i, u poslednjem kadru, `answer`.
 - `draw(frame, input)` vraća oznake iz `LC.mark` (`cell`, `text`, `pointer`, `arc`, `link`). Isti `key` kroz kadrove znači isti predmet, i motor ga animira. Stanja: `idle`, `active`, `compare`, `found`, `seen`, `ghost`, `dim`.
 - Binarno stablo: `LC.tree` (`parse`, `format`, `inorder`, `place`, `marks`); u Rustu `tree_from` i `tree_to_vec`.
+- Stablo sa proizvoljnim brojem dece: `LC.nary` (isti oblik kao `LC.tree`, plus `levels`); u Rustu `nary_from`, `nary_to_vec` i `nary_free`. Tu su i `QuadNode` (427), `MultiNode` (430) i `ring_to_vec` za krug od čvorova stabla (426).
 - `link` sa `arrow: true` je strelica (povezane liste, stabla).
 - Scena je široka 760, a visinu zadaje `height`. Sa `fromLeft: true` se na telefonu vidi od leve ivice, a ne od sredine (tabla sudokua). Kad je istaknuto polje van ekrana, motor scenu sam pomeri do njega; natpisi i brojači se ne prate, pa neka stoje blizu crteža.
 - `compare.race: [4, 6, 8]` zadaje veličine za trku. Bez njega trka nudi samo merene stepene desetice (1, 10, 100...).

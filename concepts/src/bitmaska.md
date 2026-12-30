@@ -142,6 +142,8 @@ U zadatku [N-Queens](problem:0051#bitmaske) tri maske opisuju zauzeta polja jedn
 
 U zadatku [Maximum Product of Word Lengths](problem:0318#svi_parovi) svaka reč postaje skup od 26 bitova, pa je pitanje „imaju li dve reči zajedničko slovo“ jedan presek.
 
+Iste maske slova odgovaraju i na drugo pitanje, da li je jedan skup sadržan u drugom. U zadatku [Keyboard Row](problem:0500#maske) se od slova reči oduzmu slova jednog reda tastature, pa je dovoljno pogledati da li je ostala nula.
+
 Maska može da bude i skup zabranjenih mesta. U zadatku [Power of Four](problem:0342#parno_mesto) se dve zabrane spoje unijom, pa se obe proveravaju jednim presekom.
 
 Skup može da bude i veći od jednog broja. U zadatku [Design Add and Search Words](problem:0211#skupovi) reči su podeljene u blokove od po 128, a za svako mesto i slovo maska kaže koje ga reči imaju. Presek nekoliko maski odjednom odbaci ceo blok.

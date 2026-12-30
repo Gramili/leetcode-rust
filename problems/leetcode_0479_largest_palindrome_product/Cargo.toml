@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0479_largest_palindrome_product"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

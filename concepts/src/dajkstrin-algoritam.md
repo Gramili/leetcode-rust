@@ -2,7 +2,7 @@
 title: Dijkstra's algorithm
 serbian: Dajkstrin algoritam
 summary: Najjeftiniji put kroz mrežu: iz gomile uvek izađe najjeftinije poznato mesto, i od tada je njegova cena konačna.
-related: pretraga-u-sirinu, binaryheap, reverse, pohlepni-izbor, kretanje-po-mrezi, dinamicko-programiranje
+related: pretraga-u-sirinu, binaryheap, minimaks, direktno-adresiranje, reverse, pohlepni-izbor, kretanje-po-mrezi, dinamicko-programiranje
 ---
 ## Čemu služi
 
@@ -86,6 +86,55 @@ Iz sredine gomile element ne može da se izbaci niti promeni. Kad se nađe bolja
 Za n mesta i m veza u gomilu uđe najviše m zapisa, pa je vreme O(m log m), a memorija O(n + m). U tabeli m × n svako polje ima najviše četiri suseda, i to postaje O(m · n log(m · n)).
 
 Ako treba samo jedno mesto, sme da se stane čim **ono izađe** iz gomile. Nije dovoljno da je u nju ušlo: upisana cena tada još može da se popravi.
+
+## Kad put vredi koliko njegova najgora deonica
+
+Cena ne mora da bude zbir. Traži se put preko planine čiji je najviši prevoj što niži, ili nivo do kog se digne voda pre nego što nađe izlaz. Tada put vredi koliko njegov **najveći** korak, a algoritam ostaje isti. Menja se samo red u kom se cena produžava: `cost.max(price)` umesto `cost + price`.
+
+```niz
+put 1, visine | 2 (9) 1
+put 2, visine | 6 {7} 6 5
+```
+
+Po zbiru je bolji prvi put, 12 prema 24. Po najvišem prevoju je bolji drugi, 7 prema 9.
+
+Dokaz i dalje stoji, jer traži samo jedno: produžavanje puta ga ne može popraviti. Najveći korak, kao ni zbir nenegativnih, sa novim korakom ne opada.
+
+U zadatku [Trapping Rain Water II](problem:0407#gomila) je početak cela ivica tabele, a cena polja je nivo vode u njemu. Cena tamo zavisi samo od polja u koje se ulazi. Zato je prva upisana cena odmah i najbolja, i zastarelih zapisa nema.
+
+## Kante umesto gomile
+
+Cene koje izlaze iz gomile nikad ne opadaju. Ako su uz to mali celi brojevi, gomila nije potrebna: po jedna kanta za svaku cenu, i kante se prazne redom. To je Dajalov algoritam (Dial, 1969). Primer je red polja sa datim visinama; ulazi se s leva, a traži se najviša prepreka do svakog polja:
+
+```rust
+let heights = [3_usize, 1, 5, 2, 4];
+let mut buckets = vec![Vec::new(); 6]; // cene od 0 do 5
+let mut best = [None; 5];
+best[0] = Some(heights[0]);
+buckets[heights[0]].push(0);
+
+for cost in 0..buckets.len() {
+    // kanta sme da se dopuni dok se prazni
+    while let Some(place) = buckets[cost].pop() {
+        let next = place + 1;
+        if next < heights.len() && best[next].is_none() {
+            let total = cost.max(heights[next]); // nikad manje od cost
+            best[next] = Some(total);
+            buckets[total].push(next);
+        }
+    }
+}
+assert_eq!(best, [Some(3), Some(3), Some(5), Some(5), Some(5)]);
+```
+
+Vreme je broj veza plus najveća cena, bez logaritma. Zato vredi samo kad je najveća cena uporediva sa brojem mesta. [Rešenje sa kantama](problem:0407#kante) pokazuje i kako se prazne kante preskaču po 64 odjednom.
+
+## Više jednako dobrih puteva
+
+Običan oblik odbacuje put iste cene kao dosadašnji, pa koji će od jednakih ostati zavisi od redosleda u gomili. Kad rezultat mora da bude uvek isti, na primer prvi po abecedi naziva koraka, postoje dva načina:
+
+- **Zapis u ključu.** U gomilu ide trojka (cena, zapis, mesto), a put iste cene se ne odbacuje. Tačno je kad je svaka veza skuplja od nule, ali se uz svako mesto [kopira ceo zapis](problem:0499#gomila).
+- **Račun od cilja.** Kad se ide unazad, dva jednako dobra nastavka sa istog mesta razlikuju se već u prvom koraku, ili su dalje isti. Zato je dovoljno pamtiti [jedno slovo po mestu](problem:0499#od_rupe), i kod iste cene zadržati manje.
 
 ## Kada ne treba
 

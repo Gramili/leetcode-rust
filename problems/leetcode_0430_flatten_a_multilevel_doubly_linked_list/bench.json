@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 4, "rest_stack": 89.0, "return_tail": 62.8, "splice": 38.0},
+    {"n": 10, "rest_stack": 229.1, "return_tail": 158.1, "splice": 127.1},
+    {"n": 30, "rest_stack": 576.4, "return_tail": 492.4, "splice": 450.0},
+    {"n": 100, "rest_stack": 1768.4, "return_tail": 1649.8, "splice": 1579.2},
+    {"n": 1000, "rest_stack": 16907.0, "return_tail": 16524.5, "splice": 16289.7}
+  ],
+  "flat": [
+    {"n": 4, "rest_stack": 72.0, "return_tail": 63.8, "splice": 30.1},
+    {"n": 10, "rest_stack": 148.5, "return_tail": 151.4, "splice": 63.7},
+    {"n": 30, "rest_stack": 392.1, "return_tail": 461.0, "splice": 225.9},
+    {"n": 100, "rest_stack": 1228.5, "return_tail": 1556.1, "splice": 729.9},
+    {"n": 1000, "rest_stack": 11945.6, "return_tail": 15242.5, "splice": 7079.5}
+  ],
+  "deep": [
+    {"n": 4, "rest_stack": 69.1, "return_tail": 58.4, "splice": 50.2},
+    {"n": 10, "rest_stack": 142.6, "return_tail": 162.9, "splice": 135.1},
+    {"n": 30, "rest_stack": 378.0, "return_tail": 534.8, "splice": 388.8},
+    {"n": 100, "rest_stack": 1213.7, "return_tail": 1771.2, "splice": 1317.4},
+    {"n": 1000, "rest_stack": 12175.9, "return_tail": 19960.3, "splice": 12807.5}
+  ],
+  "stairs": [
+    {"n": 4, "rest_stack": 113.1, "return_tail": 54.7, "splice": 44.2},
+    {"n": 10, "rest_stack": 236.9, "return_tail": 146.4, "splice": 122.6},
+    {"n": 30, "rest_stack": 569.0, "return_tail": 453.0, "splice": 398.7},
+    {"n": 100, "rest_stack": 1553.0, "return_tail": 1648.4, "splice": 1364.0},
+    {"n": 1000, "rest_stack": 13241.1, "return_tail": 16776.4, "splice": 12835.6}
+  ]
+}

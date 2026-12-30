@@ -1,0 +1,29 @@
+{
+  "any": [
+    {"n": 10, "walk": 21.2, "skip_branches": 21.2, "digit_by_digit": 21.6},
+    {"n": 100, "walk": 103.5, "skip_branches": 39.8, "digit_by_digit": 21.8},
+    {"n": 1000, "walk": 1002.7, "skip_branches": 68.2, "digit_by_digit": 26.6},
+    {"n": 10000, "walk": 10118.8, "skip_branches": 106.8, "digit_by_digit": 31.7},
+    {"n": 1000000, "walk": 1105664.0, "skip_branches": 203.4, "digit_by_digit": 46.1},
+    {"n": 100000000, "walk": null, "skip_branches": 330.4, "digit_by_digit": 61.4},
+    {"n": 1000000000, "walk": null, "skip_branches": 405.1, "digit_by_digit": 69.3}
+  ],
+  "start": [
+    {"n": 10, "walk": 21.3, "skip_branches": 21.5, "digit_by_digit": 21.8},
+    {"n": 100, "walk": 17.4, "skip_branches": 20.9, "digit_by_digit": 20.8},
+    {"n": 1000, "walk": 16.2, "skip_branches": 23.0, "digit_by_digit": 25.0},
+    {"n": 10000, "walk": 15.3, "skip_branches": 26.7, "digit_by_digit": 30.8},
+    {"n": 1000000, "walk": 14.2, "skip_branches": 34.8, "digit_by_digit": 41.9},
+    {"n": 100000000, "walk": 13.5, "skip_branches": 44.7, "digit_by_digit": 50.9},
+    {"n": 1000000000, "walk": 13.4, "skip_branches": 50.7, "digit_by_digit": 54.1}
+  ],
+  "end": [
+    {"n": 10, "walk": 21.2, "skip_branches": 21.3, "digit_by_digit": 21.5},
+    {"n": 100, "walk": 189.6, "skip_branches": 50.7, "digit_by_digit": 28.4},
+    {"n": 1000, "walk": 1986.6, "skip_branches": 82.8, "digit_by_digit": 33.6},
+    {"n": 10000, "walk": 20327.2, "skip_branches": 122.1, "digit_by_digit": 30.5},
+    {"n": 1000000, "walk": 2047732.8, "skip_branches": 250.6, "digit_by_digit": 41.9},
+    {"n": 100000000, "walk": null, "skip_branches": 436.7, "digit_by_digit": 57.3},
+    {"n": 1000000000, "walk": null, "skip_branches": 548.2, "digit_by_digit": 64.8}
+  ]
+}

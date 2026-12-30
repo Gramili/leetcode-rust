@@ -2,7 +2,7 @@
 title: Math
 serbian: Matematika
 summary: Zadaci u kojima se rešenje zasniva na osobinama brojeva, a ne na strukturi podataka.
-related: prenos-cifre, rekurzija, cifra-po-cifra, abs-diff, i64-from, operacije-nad-bitovima, udvostrucavanje, katalanovi-brojevi, brzo-stepenovanje, f64, mnozenje-na-papiru, njutnova-metoda, fibonacijevi-brojevi
+related: prenos-cifre, rekurzija, cifra-po-cifra, abs-diff, i64-from, operacije-nad-bitovima, udvostrucavanje, katalanovi-brojevi, brzo-stepenovanje, f64, mnozenje-na-papiru, njutnova-metoda, fibonacijevi-brojevi, kvadratna-jednacina
 ---
 ## Šta spada ovde
 

@@ -69,6 +69,8 @@ Vrednost desnog dela ne sme da zavisi od toga šta je izabrano levo. Kod zbira p
 
 U zadatku [Expression Add Operators](problem:0282#susret) se između cifara stavljaju znaci. Presek ispred puta ne valja, jer `*3` nema svoju vrednost dok se ne zna šta je levo. Zato se seče samo ispred plusa ili minusa, a početak uvek sadrži ceo poslednji sabirak.
 
+Najčistiji slučaj je [4Sum II](problem:0454#dve_polovine): po jedan broj iz četiri niza, zbir nula. Polovine su nezavisne same po sebi, a posao padne sa n⁴ na n². Pošto se broje izbori, tabela uz zbir pamti **koliko** parova ga daje.
+
 Presek ne mora da bude na pola. Kad jedna strana raste brže od druge, ili se skuplje obrađuje, pomeri se tako da obe koštaju približno isto.
 
 ## Kako se traži drugi deo

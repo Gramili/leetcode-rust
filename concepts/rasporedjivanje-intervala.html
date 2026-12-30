@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval scheduling</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Interval scheduling</h1><p><b>Raspoređivanje intervala.</b> Od mnogo termina koji se preklapaju izabrati što više onih koji mogu zajedno. Uvek se uzima onaj koji se prvi završava.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Pitanje</h3><div><p>Jedna sala, jedan radnik ili jedna mašina, a prijavljenih termina je više nego što staje. Svaki ima početak i kraj, i dva termina koja se preklapaju ne mogu oba. Koliko ih najviše može da se prihvati?</p>
+<p>Zadatak <a href="../problems/leetcode_0435_non_overlapping_intervals/index.html#zadatak">Non-overlapping Intervals</a> pita isto to sa druge strane: koliko ih najmanje treba izbaciti. Zbir ta dva broja je ukupan broj termina, pa je dovoljno rešiti jedno. Na engleskom se problem zove i <i>activity selection</i>.</p></div></section>
+<section><h3>Pravila koja zvuče dobro</h3><div><p>Skoro svako prvo predloži jedno od ova tri pravila. Sva tri greše:</p>
+<div class="scroll"><table><thead><tr><th>pravilo</th><th>termini</th><th>da po pravilu</th><th>najviše može</th></tr></thead><tbody><tr><td>ko prvi počinje</td><td>0–9, 1–3, 4–6</td><td>1</td><td>2</td></tr><tr><td>ko najkraće traje</td><td>1–5, 4–6, 5–9</td><td>1</td><td>2</td></tr><tr><td>ko smeta najmanjem broju drugih</td><td>vidi ispod</td><td>3</td><td>4</td></tr></tbody></table></div>
+<p>Prvo greši kad neko počne rano i traje dugo. Drugo greši kad kratak termin stoji na granici dva duža. Treće greši ređe, i zato je najopasnije:</p>
+<pre>type <span class="t-ty">Span</span> = (<span class="t-ty">i32</span>, <span class="t-ty">i32</span>);
+
+<span class="t-kw">fn</span> clash(a: <span class="t-ty">Span</span>, b: <span class="t-ty">Span</span>) -&gt; <span class="t-ty">bool</span> {
+    a.<span class="t-num">0</span> &lt; b.<span class="t-num">1</span> &amp;&amp; b.<span class="t-num">0</span> &lt; a.<span class="t-num">1</span>
+}
+
+<span class="t-com">/// Uzima termine redom kojim su dati, i preskače one koji smetaju uzetima.</span>
+<span class="t-kw">fn</span> take_in_order(spans: &amp;[<span class="t-ty">Span</span>]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> taken: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Span</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> &amp;span <span class="t-kw">in</span> spans {
+        <span class="t-kw">if</span> taken.iter().all(|&amp;t| !clash(t, span)) {
+            taken.push(span);
+        }
+    }
+    taken.len()
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> spans = vec![
+    (<span class="t-num">0</span>, <span class="t-num">4</span>), (<span class="t-num">4</span>, <span class="t-num">8</span>), (<span class="t-num">8</span>, <span class="t-num">12</span>), (<span class="t-num">12</span>, <span class="t-num">16</span>), <span class="t-com">// ova četiri mogu zajedno</span>
+    (<span class="t-num">6</span>, <span class="t-num">10</span>),                           <span class="t-com">// smeta samo dvama</span>
+    (<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">2</span>, <span class="t-num">5</span>), (<span class="t-num">2</span>, <span class="t-num">5</span>),
+    (<span class="t-num">11</span>, <span class="t-num">14</span>), (<span class="t-num">11</span>, <span class="t-num">14</span>), (<span class="t-num">11</span>, <span class="t-num">14</span>),
+];
+<span class="t-kw">let</span> all = spans.clone();
+<span class="t-kw">let</span> hits = |s: <span class="t-ty">Span</span>| all.iter().filter(|&amp;&amp;other| clash(s, other)).count();
+spans.sort_by_key(|&amp;s| hits(s));
+assert_eq!(spans[<span class="t-num">0</span>], (<span class="t-num">6</span>, <span class="t-num">10</span>)); <span class="t-com">// najmanje sukoba, pa se uzima prvi</span>
+assert_eq!(take_in_order(&amp;spans), <span class="t-num">3</span>);
+
+spans.sort_by_key(|&amp;(_, end)| end);
+assert_eq!(take_in_order(&amp;spans), <span class="t-num">4</span>);</pre></div></section>
+<section><h3>Pravilo koje važi</h3><div><p>Uzmi termin koji se <b>najranije završava</b>. Zatim od onih koji počinju na njegovom kraju ili kasnije opet uzmi onaj koji se najranije završava, i tako do kraja.</p>
+<div class="strip"><div class="step"><span>uređeno po kraju  </span><div class="cells"><span class="c "><b>1-3</b><small>a</small></span><span class="c "><b>0-5</b><small>b</small></span><span class="c "><b>4-6</b><small>c</small></span><span class="c "><b>3-7</b><small>d</small></span><span class="c "><b>6-9</b><small>e</small></span></div></div><div class="step"><span>uzima se          </span><div class="cells"><span class="c found"><b>a</b></span><span class="c dim"><b>b</b></span><span class="c found"><b>c</b></span><span class="c dim"><b>d</b></span><span class="c found"><b>e</b></span></div></div></div>
+<p>Kad su termini uređeni po kraju, dovoljan je jedan prolaz i jedan broj, od kada je slobodno:</p>
+<pre><span class="t-kw">fn</span> most(<span class="t-kw">mut</span> spans: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">usize</span> {
+    spans.sort_unstable_by_key(|&amp;(_, end)| end);
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> count, <span class="t-kw">mut</span> free_from) = (<span class="t-num">0</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+    <span class="t-kw">for</span> (start, end) <span class="t-kw">in</span> spans {
+        <span class="t-kw">if</span> start &gt;= free_from {
+            count += <span class="t-num">1</span>;
+            free_from = end;
+        }
+    }
+    count
+}
+
+assert_eq!(most(vec![(<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">0</span>, <span class="t-num">5</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>), (<span class="t-num">3</span>, <span class="t-num">7</span>), (<span class="t-num">6</span>, <span class="t-num">9</span>)]), <span class="t-num">3</span>);
+assert_eq!(most(vec![(<span class="t-num">0</span>, <span class="t-num">9</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>)]), <span class="t-num">2</span>);
+assert_eq!(most(vec![(<span class="t-num">1</span>, <span class="t-num">5</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>), (<span class="t-num">5</span>, <span class="t-num">9</span>)]), <span class="t-num">2</span>);</pre>
+<p>Vreme je O(n log n) zbog uređivanja, a sam prolaz O(n).</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Dokaz ide zamenom. Uzmi bilo koji ispravan izbor, i neka je X prvi termin u njemu. Neka je E termin sa najranijim krajem od svih.</p>
+<ul><li>E se ne završava posle X.</li><li>Svi ostali u izboru počinju na kraju X ili kasnije, dakle i na kraju E ili kasnije.</li><li>Zato X može da se zameni sa E. Izbor ostaje ispravan i jednako velik.</li></ul>
+<p>Uvek dakle postoji najveći izbor koji počinje sa E. Za ostatak, termine koji počinju posle E, važi isto razmišljanje. Buduće termine zanima samo <b>dokle je zauzeto</b>, a ne kada je prethodni počeo ni koliko je trajao.</p>
+<p>Scena <a href="../problems/leetcode_0435_non_overlapping_intervals/index.html#zadatak">Zadatak</a> istu zamenu pokazuje na slici, a scena <a href="../problems/leetcode_0435_non_overlapping_intervals/index.html#najraniji_kraj">Najraniji kraj</a> ceo prolaz.</p></div></section>
+<section><h3>Kad podaci dolaze po početku</h3><div><p>Kalendar je često već uređen po početku. Tada ne treba ponovo uređivati. Pamti se kraj poslednjeg prihvaćenog, a u sudaru ostaje onaj koji se <b>ranije završava</b>:</p>
+<pre><span class="t-com">/// Koliko termina ispada; ulaz je uređen po početku.</span>
+<span class="t-kw">fn</span> removed(sorted_by_start: &amp;[(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)]) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> out, <span class="t-kw">mut</span> last_end) = (<span class="t-num">0</span>, <span class="t-ty">i32</span>::<span class="t-ty">MIN</span>);
+    <span class="t-kw">for</span> &amp;(start, end) <span class="t-kw">in</span> sorted_by_start {
+        <span class="t-kw">if</span> start &gt;= last_end {
+            last_end = end;
+        } <span class="t-kw">else</span> {
+            out += <span class="t-num">1</span>;
+            last_end = last_end.min(end);
+        }
+    }
+    out
+}
+
+assert_eq!(removed(&amp;[(<span class="t-num">0</span>, <span class="t-num">5</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">3</span>, <span class="t-num">7</span>), (<span class="t-num">4</span>, <span class="t-num">6</span>), (<span class="t-num">6</span>, <span class="t-num">9</span>)]), <span class="t-num">2</span>);</pre>
+<p>Ovo liči na spajanje intervala iz zadatka <a href="../problems/leetcode_0056_merge_intervals/index.html#sortiranje">Merge Intervals</a>, ali je tamo <code>max</code>, a ovde <code>min</code>. Spajanje pita dokle seže celina, a raspoređivanje kad se najpre oslobađa mesto.</p></div></section>
+<section><h3>Kad termini ne vrede jednako</h3><div><p>Ako svaki termin nosi cenu ili prioritet, a traži se najveći zbir, pravilo više ne važi. Jedan skup termin ume da vredi više od dva jeftina. Tada ide <a href="dinamicko-programiranje.html">dinamičko programiranje</a>: za svaki termin uređen po kraju bira se bolje od dva, bez njega ili sa njim i najboljim izborom pre njegovog početka.</p>
+<pre><span class="t-com">/// Termini su (početak, kraj, vrednost).</span>
+<span class="t-kw">fn</span> best_value(<span class="t-kw">mut</span> jobs: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">i32</span> {
+    jobs.sort_unstable_by_key(|job| job.<span class="t-num">1</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> best = vec![<span class="t-num">0</span>; jobs.len() + <span class="t-num">1</span>];
+    <span class="t-kw">for</span> (i, &amp;(start, _, value)) <span class="t-kw">in</span> jobs.iter().enumerate() {
+        <span class="t-com">// Koliko ih se završava do početka ovog; svi su na početku niza.</span>
+        <span class="t-kw">let</span> fits = jobs[..i].partition_point(|job| job.<span class="t-num">1</span> &lt;= start);
+        best[i + <span class="t-num">1</span>] = best[i].max(best[fits] + value);
+    }
+    best[jobs.len()]
+}
+
+<span class="t-com">// Srednji preseca oba, ali vredi više nego oni zajedno.</span>
+assert_eq!(best_value(vec![(<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">2</span>), (<span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">9</span>), (<span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">3</span>)]), <span class="t-num">9</span>);
+assert_eq!(best_value(vec![(<span class="t-num">1</span>, <span class="t-num">4</span>, <span class="t-num">1</span>), (<span class="t-num">3</span>, <span class="t-num">6</span>, <span class="t-num">1</span>), (<span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">1</span>)]), <span class="t-num">2</span>);</pre>
+<p>Sa vrednošću 1 za svaki termin dobija se isti broj kao pohlepnim izborom. Taj račun je druga scena zadatka <a href="../problems/leetcode_0435_non_overlapping_intervals/index.html#binarna">Non-overlapping Intervals</a>.</p></div></section>
+<section><h3>Najmanje tačaka koje pogađaju sve</h3><div><p>Isti prolaz odgovara i na pitanje koje izgleda drugačije: koliko najmanje trenutaka treba izabrati da svaki termin sadrži bar jedan? Tako glasi zadatak <a href="../problems/leetcode_0452_minimum_number_of_arrows_to_burst_balloons/index.html#zadatak">Minimum Number of Arrows to Burst Balloons</a>, gde su termini baloni, a trenuci strele.</p>
+<p>Dva broja su jednaka, i to se vidi iz samog postupka. Tačka se stavi u kraj prvog nepogođenog termina, pa se preskoče svi koji je sadrže:</p>
+<ul><li>termini zbog kojih su tačke stavljene se međusobno ne dodiruju, pa <b>manje tačaka ne može</b>: svakom treba posebna;</li><li>tačke pogađaju sve termine, pa ni <b>više razdvojenih termina ne može</b>: dva razdvojena ne mogu da dele tačku.</li></ul>
+<pre><span class="t-com">/// Najmanje tačaka tako da svaki zatvoren interval sadrži bar jednu.</span>
+<span class="t-kw">fn</span> fewest_points(<span class="t-kw">mut</span> spans: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">i32</span>, <span class="t-ty">i32</span>)&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+    spans.sort_unstable_by_key(|&amp;(_, end)| end);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> points: <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">for</span> (start, end) <span class="t-kw">in</span> spans {
+        <span class="t-com">// Poslednja tačka je najdesnija, pa je dovoljno pitati za nju.</span>
+        <span class="t-kw">if</span> points.last().is_none_or(|&amp;last| last &lt; start) {
+            points.push(end);
+        }
+    }
+    points
+}
+
+assert_eq!(fewest_points(vec![(<span class="t-num">1</span>, <span class="t-num">6</span>), (<span class="t-num">2</span>, <span class="t-num">8</span>), (<span class="t-num">7</span>, <span class="t-num">12</span>), (<span class="t-num">10</span>, <span class="t-num">16</span>)]), [<span class="t-num">6</span>, <span class="t-num">12</span>]);
+<span class="t-com">// Dodir se ovde računa: jedna tačka pogađa oba.</span>
+assert_eq!(fewest_points(vec![(<span class="t-num">1</span>, <span class="t-num">2</span>), (<span class="t-num">2</span>, <span class="t-num">3</span>)]), [<span class="t-num">2</span>]);</pre>
+<p>Pazi na dodir. Kod termina u jednoj sali on ne smeta, pa je uslov <code>start &gt;= free_from</code>. Kod tačaka oba intervala sadrže zajednički kraj, pa je uslov strogo <code>last &lt; start</code>.</p></div></section>
+<section><h3>Srodna pitanja koja nisu ovo</h3><div><ul><li><b>Koliko sala treba da stanu svi?</b> Tu se niko ne izbacuje, nego se broji najveća gužva: <a href="../problems/leetcode_0253_meeting_rooms_2/index.html#dva_niza">Meeting Rooms II</a> i <a href="pokretna-linija.html">pokretna linija</a>.</li><li><b>Može li sve u jednu salu?</b> Dovoljni su susedi po početku: <a href="../problems/leetcode_0252_meeting_rooms/index.html#zadatak">Meeting Rooms</a>.</li><li><b>Koliko je vremena ukupno zauzeto?</b> To je spajanje, a ne biranje.</li></ul></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dodir.</b> Ako termin sme da počne tačno kad se prethodni završi, uslov je <code>start &gt;= free_from</code>. Ako između treba pauza, dodaj je na kraj.</li><li><b>Uređivanje po kraju, a ne po početku.</b> Greška u jednom indeksu daje kod koji radi na većini malih primera.</li><li><b>Više sala.</b> Za zadat broj sala pravilo se proširuje: termin ide u salu koja se oslobodila najkasnije, ali još na vreme. Sa bilo kojom slobodnom salom broj može da ispadne manji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0435_non_overlapping_intervals/index.html">435. Non-overlapping Intervals</a>: Najmanji broj intervala koje treba izbaciti da se preostali ne preklapaju.</li><li><a href="../problems/leetcode_0452_minimum_number_of_arrows_to_burst_balloons/index.html">452. Minimum Number of Arrows to Burst Balloons</a>: Najmanji broj uspravnih strela koje probijaju sve balone, zadate početkom i krajem na osi.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="intervali.html">Intervals</a><a class="tag" href="partition-point.html">partition_point</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="pokretna-linija.html">Sweep line</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":89,"of":202,"prev":{"name":"Interval DP","href":"dp-po-intervalima.html"},"next":{"name":"Inverse transform sampling","href":"inverzna-raspodela.html"}}]);</script>
+</body>
+</html>

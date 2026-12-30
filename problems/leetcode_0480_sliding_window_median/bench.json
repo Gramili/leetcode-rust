@@ -1,0 +1,51 @@
+{
+  "wide_random": [
+    {"n": 10, "sort_each": 187.7, "sorted_window": 206.2, "two_heaps": 511.1, "two_sets": 660.3, "block_lists": 751.1},
+    {"n": 100, "sort_each": 18387.1, "sorted_window": 2174.8, "two_heaps": 5886.0, "two_sets": 10491.0, "block_lists": 3130.1},
+    {"n": 1000, "sort_each": 2654169.6, "sorted_window": 34313.1, "two_heaps": 70948.3, "two_sets": 138917.9, "block_lists": 25818.6},
+    {"n": 10000, "sort_each": null, "sorted_window": 1177850.0, "two_heaps": 901432.0, "two_sets": 1663554.5, "block_lists": 339429.3},
+    {"n": 100000, "sort_each": null, "sorted_window": 110046836.0, "two_heaps": 10745878.0, "two_sets": 20949537.0, "block_lists": 4166596.0}
+  ],
+  "wide_rising": [
+    {"n": 10, "sort_each": 107.5, "sorted_window": 133.0, "two_heaps": 406.4, "two_sets": 507.5, "block_lists": 650.6},
+    {"n": 100, "sort_each": 2267.1, "sorted_window": 1504.2, "two_heaps": 4915.7, "two_sets": 5799.2, "block_lists": 1970.7},
+    {"n": 1000, "sort_each": 160929.1, "sorted_window": 40024.8, "two_heaps": 63301.0, "two_sets": 87263.5, "block_lists": 11257.7},
+    {"n": 10000, "sort_each": null, "sorted_window": 2753007.5, "two_heaps": 853790.8, "two_sets": 1064817.5, "block_lists": 103991.9},
+    {"n": 100000, "sort_each": null, "sorted_window": 330178920.0, "two_heaps": 11902952.0, "two_sets": 12162400.0, "block_lists": 1052072.0}
+  ],
+  "k1000_random": [
+    {"n": 10, "sort_each": 139.9, "sorted_window": 130.3, "two_heaps": 547.0, "two_sets": 306.3, "block_lists": 490.6},
+    {"n": 100, "sort_each": 937.1, "sorted_window": 920.3, "two_heaps": 6192.5, "two_sets": 3140.1, "block_lists": 1610.4},
+    {"n": 1000, "sort_each": 11664.7, "sorted_window": 11638.1, "two_heaps": 78072.9, "two_sets": 35085.4, "block_lists": 14287.1},
+    {"n": 10000, "sort_each": 103171231.0, "sorted_window": 717583.7, "two_heaps": 754144.0, "two_sets": 2263130.0, "block_lists": 350801.2},
+    {"n": 100000, "sort_each": null, "sorted_window": 7786500.0, "two_heaps": 9261056.0, "two_sets": 24399315.0, "block_lists": 3671095.5}
+  ],
+  "k1000_rising": [
+    {"n": 10, "sort_each": 79.2, "sorted_window": 70.6, "two_heaps": 466.7, "two_sets": 221.3, "block_lists": 440.4},
+    {"n": 100, "sort_each": 147.8, "sorted_window": 140.8, "two_heaps": 4685.6, "two_sets": 1376.9, "block_lists": 780.2},
+    {"n": 1000, "sort_each": 811.0, "sorted_window": 795.7, "two_heaps": 61473.9, "two_sets": 12935.1, "block_lists": 3262.2},
+    {"n": 10000, "sort_each": 5790290.0, "sorted_window": 1236060.0, "two_heaps": 786467.2, "two_sets": 1363967.8, "block_lists": 163356.1},
+    {"n": 100000, "sort_each": null, "sorted_window": 13607973.0, "two_heaps": 8751589.0, "two_sets": 14917223.0, "block_lists": 1739591.0}
+  ],
+  "k100_random": [
+    {"n": 10, "sort_each": 146.8, "sorted_window": 137.3, "two_heaps": 529.5, "two_sets": 314.0, "block_lists": 499.4},
+    {"n": 100, "sort_each": 935.5, "sorted_window": 919.6, "two_heaps": 6259.2, "two_sets": 3098.3, "block_lists": 1593.6},
+    {"n": 1000, "sort_each": 756207.7, "sorted_window": 37207.9, "two_heaps": 68669.2, "two_sets": 170591.1, "block_lists": 32614.8},
+    {"n": 10000, "sort_each": 8318490.0, "sorted_window": 405359.8, "two_heaps": 869562.5, "two_sets": 1831357.8, "block_lists": 339964.7},
+    {"n": 100000, "sort_each": 84285962.0, "sorted_window": 4082231.0, "two_heaps": 11054562.0, "two_sets": 18362114.0, "block_lists": 3386995.5}
+  ],
+  "k100_rising": [
+    {"n": 10, "sort_each": 72.1, "sorted_window": 63.8, "two_heaps": 452.2, "two_sets": 215.1, "block_lists": 424.1},
+    {"n": 100, "sort_each": 148.2, "sorted_window": 140.6, "two_heaps": 4725.9, "two_sets": 1597.3, "block_lists": 925.4},
+    {"n": 1000, "sort_each": 78318.5, "sorted_window": 37769.5, "two_heaps": 70584.0, "two_sets": 113792.0, "block_lists": 22396.2},
+    {"n": 10000, "sort_each": 866722.5, "sorted_window": 394357.0, "two_heaps": 665973.6, "two_sets": 1023508.2, "block_lists": 186809.9},
+    {"n": 100000, "sort_each": 7365028.0, "sorted_window": 3349283.5, "two_heaps": 7256222.0, "two_sets": 10455214.0, "block_lists": 1908644.7}
+  ],
+  "k10_random": [
+    {"n": 10, "sort_each": 147.1, "sorted_window": 137.4, "two_heaps": 544.4, "two_sets": 316.8, "block_lists": 500.6},
+    {"n": 100, "sort_each": 7292.6, "sorted_window": 2600.2, "two_heaps": 6490.1, "two_sets": 9122.9, "block_lists": 3943.4},
+    {"n": 1000, "sort_each": 78795.7, "sorted_window": 27208.4, "two_heaps": 83739.1, "two_sets": 96838.3, "block_lists": 36146.3},
+    {"n": 10000, "sort_each": 796105.0, "sorted_window": 286619.6, "two_heaps": 1067349.2, "two_sets": 981931.5, "block_lists": 351167.8},
+    {"n": 100000, "sort_each": 7933299.0, "sorted_window": 2724653.5, "two_heaps": 12970633.0, "two_sets": 9756905.0, "block_lists": 3550974.5}
+  ]
+}

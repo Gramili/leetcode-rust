@@ -2,7 +2,7 @@
 title: Spiral traversal
 serbian: Obilazak po spirali
 summary: Prođi kroz tabelu prsten po prsten, od spoljne ivice ka sredini, bez oznaka o tome gde si bio.
-related: matrica, simulacija, dva-pokazivaca, transponovanje, checked-add-signed, extend, izmena-u-mestu
+related: matrica, simulacija, dva-pokazivaca, transponovanje, checked-add-signed, extend, izmena-u-mestu, obilazak-po-dijagonalama
 ---
 ## Šta je
 

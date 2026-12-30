@@ -1,0 +1,26 @@
+{
+  "rising": [
+    {"n": 10, "all_triples": 189.4, "lowest_left": 61.1, "ordered_right": 325.9, "monotonic_stack": 39.8},
+    {"n": 100, "all_triples": 181095.8, "lowest_left": 4967.0, "ordered_right": 4506.8, "monotonic_stack": 198.1},
+    {"n": 1000, "all_triples": 160746860.7, "lowest_left": 465839.3, "ordered_right": 61790.8, "monotonic_stack": 1666.0},
+    {"n": 10000, "all_triples": null, "lowest_left": 45718190.0, "ordered_right": 670117.2, "monotonic_stack": 16340.7},
+    {"n": 100000, "all_triples": null, "lowest_left": null, "ordered_right": 7785802.0, "monotonic_stack": 157897.7},
+    {"n": 200000, "all_triples": null, "lowest_left": null, "ordered_right": 16342194.0, "monotonic_stack": 316026.7}
+  ],
+  "without": [
+    {"n": 10, "all_triples": 178.6, "lowest_left": 72.4, "ordered_right": 383.2, "monotonic_stack": 91.0},
+    {"n": 100, "all_triples": 21634.7, "lowest_left": 2825.6, "ordered_right": 7933.3, "monotonic_stack": 841.4},
+    {"n": 1000, "all_triples": 2825970.8, "lowest_left": 235891.3, "ordered_right": 111054.4, "monotonic_stack": 8334.7},
+    {"n": 10000, "all_triples": null, "lowest_left": 22929544.0, "ordered_right": 1302248.8, "monotonic_stack": 83181.0},
+    {"n": 100000, "all_triples": null, "lowest_left": null, "ordered_right": 15354757.0, "monotonic_stack": 827117.4},
+    {"n": 200000, "all_triples": null, "lowest_left": null, "ordered_right": 31678235.0, "monotonic_stack": 1652968.7}
+  ],
+  "random": [
+    {"n": 10, "all_triples": 59.9, "lowest_left": 40.4, "ordered_right": 153.6, "monotonic_stack": 50.0},
+    {"n": 100, "all_triples": 67.3, "lowest_left": 54.2, "ordered_right": 230.8, "monotonic_stack": 68.1},
+    {"n": 1000, "all_triples": 152.0, "lowest_left": 107.0, "ordered_right": 891.6, "monotonic_stack": 122.1},
+    {"n": 10000, "all_triples": 652.3, "lowest_left": 604.8, "ordered_right": 8483.9, "monotonic_stack": 613.2},
+    {"n": 100000, "all_triples": 1243.1, "lowest_left": 1218.0, "ordered_right": 227667.5, "monotonic_stack": 1240.4},
+    {"n": 200000, "all_triples": 1310.1, "lowest_left": 1240.3, "ordered_right": 627084.0, "monotonic_stack": 1271.1}
+  ]
+}

@@ -142,8 +142,40 @@ Za kombinacije je to previše. Trojka `[-1, -1, 2]` je ispravna jer −1 postoji
 
 - **Kad se traže indeksi.** Iste vrednosti sa različitih mesta tada jesu različita rešenja.
 - **Kad se broje načini.** I tada se svaki primerak računa, pa se broj pojavljivanja množi umesto da se preskače.
-- **Kad redosled niza mora da ostane.** Bez sortiranja jednaki brojevi nisu jedan do drugog, i poređenje sa prethodnim ne govori ništa.
+- **Kad redosled niza mora da ostane.** Bez sortiranja jednaki brojevi nisu jedan do drugog, i poređenje sa prethodnim ne govori ništa. Pravilo „ista vrednost na isto mesto samo jednom“ i dalje važi, ali ga proverava skup; vidi sledeći odeljak.
 - **Kad se traži samo najbolji zbir.** Ponovljen zbir ne kvari rezultat, kao u zadatku [16. 3Sum Closest](problem:0016#dva_pokazivaca).
+
+## Kad niz ne sme da se uredi
+
+Podniz mora da zadrži redosled iz niza, pa bi sortiranje dodalo i podnizove kojih nema. Tada postoje dva oblika istog pravila:
+
+- **Skup probanih za svako mesto.** Svaki poziv rekurzije ima svoj skup, i vrednost koja je u njemu se preskače. Od svih mesta na kojima isti podniz može da stoji ostaju najlevlja.
+- **Broj jednak poslednjem uzetom ne sme da se preskoči.** Skup nije potreban, a ostaju najdesnija mesta.
+
+```rust
+/// Različiti podnizovi, svaki tačno jednom, bez sortiranja i bez skupa.
+fn subsequences(rest: &[i32], chosen: &mut Vec<i32>, found: &mut Vec<Vec<i32>>) {
+    let Some((&x, rest)) = rest.split_first() else {
+        found.push(chosen.clone());
+        return;
+    };
+    let last = chosen.last().copied();
+    chosen.push(x);
+    subsequences(rest, chosen, found);
+    chosen.pop();
+    if last != Some(x) {
+        subsequences(rest, chosen, found);
+    }
+}
+
+let mut found = Vec::new();
+subsequences(&[1, 2, 1], &mut Vec::new(), &mut found);
+found.sort();
+let expected: [&[i32]; 7] = [&[], &[1], &[1, 1], &[1, 2], &[1, 2, 1], &[2], &[2, 1]];
+assert_eq!(found, expected);
+```
+
+Oba oblika, sa dokazom, crta zadatak [Non-decreasing Subsequences](problem:0491#probano_na_mestu).
 
 ## Zamke
 

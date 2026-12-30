@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0463_island_perimeter"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

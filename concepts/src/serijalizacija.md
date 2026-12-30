@@ -2,7 +2,7 @@
 title: Serialization
 serbian: Serijalizacija
 summary: Struktura iz memorije se pretvara u niz bajtova ili tekst, iz kog se kasnije vraća ista takva struktura.
-related: stablo-iz-obilazaka, kanonski-oblik, obilazak-stabla, prefiks-duzine, escaping, pakovanje-u-bite, bijekcija, rastavljanje-po-gramatici, from-be-bytes-i-to-be-bytes
+related: stablo-iz-obilazaka, stablo-sa-vise-dece, kanonski-oblik, obilazak-stabla, prefiks-duzine, escaping, pakovanje-u-bite, bijekcija, rastavljanje-po-gramatici, from-be-bytes-i-to-be-bytes
 ---
 ## Čemu služi
 
@@ -33,6 +33,10 @@ prazna mesta, 2 je desno | 1 [#] 2 [#] [#]
 **Zapiši prazna mesta.** Svaki čvor tada ima tačno dva nastavka, pa makar bili i prazni. Stablo sa n čvorova ima n + 1 prazno mesto, dakle poruka ima 2n + 1 deo.
 
 **Zapiši koliko dece ima.** Uz vrednost stoje dva bita, za levo i desno dete, a prazna mesta se ne pišu. Poruka ima n delova.
+
+**Kad je stablo uređeno, ne treba ni jedno ni drugo.** Kod [stabla pretrage](pojam:binarno-stablo-pretrage) sama vrednost kaže da li ide levo ili desno, pa je dovoljan preorder. Dokaz i merenje su u zadatku [Serialize and Deserialize BST](problem:0449#dva_bajta).
+
+Kad čvor sme da ima koliko god dece, praznih mesta nema, pa se zapisuje kraj spiska dece, broj dece, ili samo ima li dece i ima li sledećeg brata. Ta tri načina poredi zadatak [Serialize and Deserialize N-ary Tree](problem:0428#dete-i-brat).
 
 ## Čitanje bez rekurzije
 

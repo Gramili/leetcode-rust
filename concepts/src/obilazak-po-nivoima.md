@@ -2,7 +2,7 @@
 title: Level-order traversal
 serbian: Obilazak po nivoima
 summary: Prvo koren, pa sva njegova deca, pa sva njihova. Ceo nivo se obradi pre nego što se siđe na sledeći.
-related: obilazak-stabla, pretraga-u-sirinu, pretraga-u-dubinu, binarno-stablo, vecdeque, mem-swap, grupisanje-uzastopnih
+related: obilazak-stabla, pretraga-u-sirinu, pretraga-u-dubinu, binarno-stablo, vecdeque, mem-swap, grupisanje-uzastopnih, stablo-sa-vise-dece
 ---
 ## Šta je nivo
 
@@ -83,7 +83,7 @@ while !queue.is_empty() {
 assert_eq!(widths, [1, 2, 3]);
 ```
 
-Primer pokazuje i da postupak nije vezan za **binarno** stablo: čvor sme da ima koliko god dece. Scena sa redom je u zadatku [102](problem:0102#red).
+Primer pokazuje i da postupak nije vezan za **binarno** stablo: čvor sme da ima koliko god dece, kao u zadatku [429](problem:0429#red). Za binarno stablo je scena sa redom u zadatku [102](problem:0102#red).
 
 ## Rekurzija koja nosi dubinu
 

@@ -106,6 +106,8 @@ for i in 0..nums.len() {
 assert_eq!(pairs, 2);
 ```
 
+Pre izostavljanja druge polovine proveri da ona ne sadrži ništa svoje. U zadatku [Valid Word Square](problem:0422#par_jednom) se poredi samo gornja polovina tabele, a slovo koje postoji samo u donjoj ostalo bi neprimećeno. Zato se prvo prebroji da li obe imaju isti broj slova.
+
 Isto rade i [kombinacije](pojam:kombinacije): redosled izabranih nije bitan, pa se bira samo unapred i tako se od k! istih izbora napravi jedan.
 
 U zadatku [Elimination Game](problem:0390#ogledalo) ogledalo menja smer: brisanje koje kreće zdesna je brisanje sleva, viđeno sa drugog kraja. Zato je umesto dve jednačine, po jedne za svaki smer, dovoljna jedna.

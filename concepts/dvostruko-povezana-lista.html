@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doubly linked list</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Doubly linked list</h1><p><b>Dvostruko povezana lista.</b> Lista u kojoj svaki čvor zna i sledećeg i prethodnog. Čvor se iz nje izbaci u O(1), bez traženja, ali svaka izmena mora da popravi veze u oba smera.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta se dobija drugom vezom</h3><div><p>U <a href="povezana-lista.html">povezanoj listi</a> čvor zna samo sledećeg. Da bi se izbacio, treba naći onog ispred njega, a to je šetnja od početka. U dvostruko povezanoj listi čvor zna oba suseda, pa je sve potrebno već tu.</p>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c active"><b>2</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>posle</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c "><b>3</b></span></div></div></div>
+<div class="scroll"><table><thead><tr><th>Operacija</th><th>Jednostruka</th><th>Dvostruka</th></tr></thead><tbody><tr><td>Izbaci čvor koji već držiš</td><td>O(n), treba prethodnik</td><td>O(1)</td></tr><tr><td>Umetni ispred čvora koji držiš</td><td>O(n)</td><td>O(1)</td></tr><tr><td>Skini poslednji</td><td>O(n)</td><td>O(1), uz vezu ka kraju</td></tr><tr><td>Čitanje unazad</td><td>ne može neposredno</td><td>O(n)</td></tr><tr><td>Veza po čvoru</td><td>1</td><td>2</td></tr></tbody></table></div>
+<p>Prednost postoji samo ako se do čvora već nekako došlo. Ako ga prvo treba potražiti po vrednosti, i to traženje je O(n), svejedno koliko veza čvor ima.</p></div></section>
+<section><h3>Pravilo koje mora stalno da važi</h3><div><p>Za svaka dva suseda A i B: ako je iza A čvor B, onda je ispred B čvor A. Svaka izmena koja dira jednu vezu mora da popravi i njenu suprotnu. Zato se povezivanje piše kao <b>jedna radnja</b>, a ne kao dva reda razbacana po kodu:</p>
+<ul><li>izbacivanje čvora: poveži njegovog prethodnika sa njegovim sledećim;</li><li>umetanje čvora X između A i B: poveži A sa X, pa X sa B;</li><li>umetanje cele podliste: isto, samo što je na levom spoju njen početak, a na desnom njen kraj.</li></ul>
+<p>Greška u vezi unazad se dugo ne vidi. Lista čitana od početka izgleda ispravno, a pukne tek kad neko pođe unazad ili izbaci čvor. Test zato treba da pročita listu u oba smera.</p></div></section>
+<section><h3>Najjednostavniji oblik u Rustu: brojevi umesto veza</h3><div><p>Svi čvorovi su u jednom <a href="vec.html">nizu</a>, a veza je redni broj. Nema pitanja vlasništva, jer je vlasnik svih čvorova niz. Jedan prazan čvor na mestu 0 stoji i ispred prvog i iza poslednjeg, pa krajevi nisu poseban slučaj:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">List</span> {
+    <span class="t-com">// (prethodni, sledeći, vrednost); čvor 0 je čuvar.</span>
+    nodes: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>, <span class="t-ty">i32</span>)&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">List</span> {
+    <span class="t-kw">fn</span> new() -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">List</span> { nodes: vec![(<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>)] }
+    }
+    <span class="t-kw">fn</span> connect(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, a: <span class="t-ty">usize</span>, b: <span class="t-ty">usize</span>) {
+        <span class="t-kw">self</span>.nodes[a].<span class="t-num">1</span> = b;
+        <span class="t-kw">self</span>.nodes[b].<span class="t-num">0</span> = a;
+    }
+    <span class="t-kw">fn</span> push_back(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, val: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">usize</span> {
+        <span class="t-kw">let</span> (last, new) = (<span class="t-kw">self</span>.nodes[<span class="t-num">0</span>].<span class="t-num">0</span>, <span class="t-kw">self</span>.nodes.len());
+        <span class="t-kw">self</span>.nodes.push((<span class="t-num">0</span>, <span class="t-num">0</span>, val));
+        <span class="t-kw">self</span>.connect(last, new);
+        <span class="t-kw">self</span>.connect(new, <span class="t-num">0</span>);
+        new
+    }
+    <span class="t-kw">fn</span> unlink(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, at: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> (before, after, _) = <span class="t-kw">self</span>.nodes[at];
+        <span class="t-kw">self</span>.connect(before, after);
+    }
+    <span class="t-kw">fn</span> values(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">let</span> next = |&amp;at: &amp;<span class="t-ty">usize</span>| <span class="t-ty">Some</span>(<span class="t-kw">self</span>.nodes[at].<span class="t-num">1</span>);
+        std::iter::successors(next(&amp;<span class="t-num">0</span>), next)
+            .take_while(|&amp;at| at != <span class="t-num">0</span>)
+            .map(|at| <span class="t-kw">self</span>.nodes[at].<span class="t-num">2</span>)
+            .collect()
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> list = <span class="t-ty">List</span>::new();
+<span class="t-kw">let</span> nodes: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>].map(|v| list.push_back(v)).to_vec();
+list.unlink(nodes[<span class="t-num">1</span>]); <span class="t-com">// iz sredine, bez traženja</span>
+assert_eq!(list.values(), [<span class="t-num">1</span>, <span class="t-num">3</span>]);
+list.unlink(nodes[<span class="t-num">0</span>]); <span class="t-com">// prvi, istim kodom</span>
+assert_eq!(list.values(), [<span class="t-num">3</span>]);
+list.push_back(<span class="t-num">4</span>);
+assert_eq!(list.values(), [<span class="t-num">3</span>, <span class="t-num">4</span>]);</pre>
+<p>Ovako je napravljen i <a href="lru-kes.html">LRU keš</a>; mesta izbačenih čvorova se tamo koriste ponovo. Kako se to radi opisuje <a href="spisak-slobodnih.html">spisak slobodnih</a>. Izbačen broj sme da se zaboravi, ali ne sme da se upotrebi: mesto može već da pripada drugom čvoru.</p></div></section>
+<section><h3>Čvorovi sa vezama: <code>Rc</code> napred, <code>Weak</code> nazad</h3><div><p>Kad su čvorovi posebni objekti, na svakog pokazuju dva suseda, pa jedan vlasnik nije dovoljan. Uobičajen oblik je <a href="rc-i-refcell.html">Rc i RefCell</a>. Pri tom samo jedan smer sme da bude vlasnički. Drugi je <a href="weak.html">Weak</a>, koji pokazuje, ali ne drži:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+<span class="t-kw">use</span> std::rc::{<span class="t-ty">Rc</span>, <span class="t-ty">Weak</span>};
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    prev: <span class="t-ty">Option</span>&lt;<span class="t-ty">Weak</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;,
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;,
+}
+<span class="t-kw">let</span> node = |val| <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-ty">Node</span> { val, prev: <span class="t-ty">None</span>, next: <span class="t-ty">None</span> }));
+
+<span class="t-kw">fn</span> connect(a: &amp;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;, b: &amp;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;) {
+    a.borrow_mut().next = <span class="t-ty">Some</span>(b.clone());
+    b.borrow_mut().prev = <span class="t-ty">Some</span>(<span class="t-ty">Rc</span>::downgrade(a));
+}
+
+<span class="t-kw">let</span> (one, two) = (node(<span class="t-num">1</span>), node(<span class="t-num">2</span>));
+connect(&amp;one, &amp;two);
+assert_eq!(<span class="t-ty">Rc</span>::strong_count(&amp;one), <span class="t-num">1</span>); <span class="t-com">// veza unazad se ne broji</span>
+<span class="t-kw">let</span> back = two.borrow().prev.as_ref().unwrap().upgrade();
+assert_eq!(back.unwrap().borrow().val, <span class="t-num">1</span>);
+
+drop(one);
+<span class="t-com">// Prvi čvor je nestao, iako drugi i dalje ima vezu ka njemu.</span>
+assert!(two.borrow().prev.as_ref().unwrap().upgrade().is_none());</pre>
+<p>Takav je čvor u zadatku <a href="../problems/leetcode_0430_flatten_a_multilevel_doubly_linked_list/index.html#umetanje">430</a>.</p></div></section>
+<section><h3>Krug</h3><div><p>U <b>kružnoj</b> listi poslednji pokazuje na prvi, i obrnuto, pa nijedna veza nije prazna. Kraj se dobija odmah, kao prethodnik početka, i dva kruga se spajaju sa četiri upisa. To koristi zadatak <a href="../problems/leetcode_0426_convert_binary_search_tree_to_sorted_doubly_linked_list/index.html#krugovi">426</a>.</p>
+<p>Ako su u krugu sve veze <code>Rc</code>, on se nikad ne oslobodi: svaki čvor drže susedi, i kad cela lista postane nedostižna. Krug tada mora ručno da se raskine:</p>
+<pre><span class="t-kw">use</span> std::cell::<span class="t-ty">RefCell</span>;
+<span class="t-kw">use</span> std::rc::<span class="t-ty">Rc</span>;
+
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Rc</span>&lt;<span class="t-ty">RefCell</span>&lt;<span class="t-ty">Node</span>&gt;&gt;&gt;,
+}
+<span class="t-kw">let</span> a = <span class="t-ty">Rc</span>::new(<span class="t-ty">RefCell</span>::new(<span class="t-ty">Node</span> { next: <span class="t-ty">None</span> }));
+a.borrow_mut().next = <span class="t-ty">Some</span>(a.clone()); <span class="t-com">// krug od jednog čvora</span>
+<span class="t-kw">let</span> watch = <span class="t-ty">Rc</span>::downgrade(&amp;a);
+
+<span class="t-kw">let</span> next = a.borrow_mut().next.take(); <span class="t-com">// raskidanje</span>
+drop(next);
+drop(a);
+assert!(watch.upgrade().is_none()); <span class="t-com">// bez raskidanja bi ostao u memoriji</span></pre></div></section>
+<section><h3>Kada je pravi izbor</h3><div><ul><li><b>Redosled se menja po nekom čvoru spolja.</b> Mapa pamti gde je čvor, a lista kojim su redom korišćeni. To je <a href="lru-kes.html">LRU keš</a>, i strukture <a href="../data_structures/lru_cache/index.html">LRU cache</a> i <a href="../data_structures/timing_wheel/index.html">Timing wheel</a>.</li><li><b>Umeću se celi delovi</b>, a krajevi su im poznati.</li></ul>
+<p>Ako se dodaje i skida samo sa krajeva, <a href="vecdeque.html">VecDeque</a> radi isto bez ijedne veze, i čuva podatke jedan do drugog u memoriji. Standardna biblioteka ima i <code>std::collections::LinkedList</code>, koja jeste dvostruko povezana, ali u stabilnom Rustu ne daje da se iz sredine izbaci čvor koji je zapamćen, pa glavna prednost ove strukture kod nje izostaje.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Popravljen samo jedan smer.</b> Najčešća greška pri umetanju podliste je što prvi čvor ostatka i dalje pokazuje na starog prethodnika.</li><li><b>Dva imena za isti čvor.</b> U listi od jednog čvora su prvi i poslednji isti. U Rustu <a href="borrow-i-borrow-mut.html">borrow_mut</a> nad oba istovremeno obara program, pa se čvorovi otvaraju jedan po jedan.</li><li><b>Dugačka lista i oslobađanje.</b> Podrazumevano oslobađanje ide rekurzivno kroz <code>next</code>, pa lista od stotina hiljada čvorova može da prepuni stack. Rešenje je petlja u <a href="drop.html">Drop</a>.</li><li><b>Čvorovi razbacani po memoriji.</b> Prolazak kroz celu listu je znatno sporiji od prolaska kroz niz iste dužine. Lista se bira zbog izmena u sredini, a ne zbog čitanja.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0146_lru_cache/index.html">146. LRU Cache</a>: Keš ograničene veličine koji izbacuje najdavnije korišćen ključ, sa get i put u O(1).</li><li><a href="../problems/leetcode_0426_convert_binary_search_tree_to_sorted_doubly_linked_list/index.html">426. Convert Binary Search Tree to Sorted Doubly Linked List</a>: Preveži stablo pretrage na mestu u kružnu dvostruko povezanu listu, uređenu od najmanjeg ka najvećem.</li><li><a href="../problems/leetcode_0430_flatten_a_multilevel_doubly_linked_list/index.html">430. Flatten a Multilevel Doubly Linked List</a>: Dvostruko povezana lista čiji čvorovi imaju podliste postaje jedna ravna lista; podlista dolazi odmah iza svog čvora.</li><li><a href="../problems/leetcode_0432_all_oone_data_structure/index.html">432. All O`one Data Structure</a>: Brojač tekstova koji u svakom trenutku zna ključ sa najvećim i sa najmanjim brojem, sa svim pozivima u O(1).</li><li><a href="../problems/leetcode_0460_lfu_cache/index.html">460. LFU Cache</a>: Keš ograničene veličine koji izbacuje najređe korišćen ključ, a među jednakima najdavnije korišćen, u O(1).</li><li><a href="../problems/leetcode_0480_sliding_window_median/index.html">480. Sliding Window Median</a>: Medijana u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="spisak-slobodnih.html">Free list</a><a class="tag" href="povezana-lista.html">Linked list</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="preskakanje-cvora.html">Node skipping</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="vecdeque.html">VecDeque</a><a class="tag" href="weak.html">Weak</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":11,"of":33,"prev":{"name":"Directed acyclic graph","href":"usmeren-graf-bez-krugova.html"},"next":{"name":"Fenwick tree","href":"fenvikovo-stablo.html"}}]);</script>
+</body>
+</html>

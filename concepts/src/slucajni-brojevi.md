@@ -2,7 +2,7 @@
 title: Random numbers
 serbian: Slučajni brojevi
 summary: Kako se bez spoljnog paketa dobija slučajan broj od 0 do n − 1, zašto ostatak pri deljenju nije pošten i kako se to proverava.
-related: fiser-jejtsovo-mesanje, rezervoarsko-uzorkovanje, matematika, modularna-aritmetika, xor, pomeranje-bitova, wrapping-add, hashset, swap-remove
+related: uzorkovanje-odbacivanjem, fiser-jejtsovo-mesanje, rezervoarsko-uzorkovanje, matematika, modularna-aritmetika, xor, pomeranje-bitova, wrapping-add, hashset, swap-remove
 ---
 ## Čemu služe
 
@@ -45,7 +45,7 @@ broj  | 0 1 2 3 4 5 6 7
 % 3   | (0) [1] 2 (0) [1] 2 (0) [1]
 ```
 
-Nula i jedinica se dobiju iz po tri broja, a dvojka iz dva. Pošteno se dobija kad se višak **odbaci**: ako padne 6 ili 7, baca se ponovo, i svakom ostatku ostanu po dva broja.
+Nula i jedinica se dobiju iz po tri broja, a dvojka iz dva. Pošteno se dobija kad se višak [**odbaci**](pojam:uzorkovanje-odbacivanjem): ako padne 6 ili 7, baca se ponovo, i svakom ostatku ostanu po dva broja.
 
 ```rust
 let count = |values: &[u32]| {

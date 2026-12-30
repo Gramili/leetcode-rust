@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IpAddr</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1 class="rs">IpAddr</h1><p>Tipovi iz std::net za IPv4 i IPv6 adrese; čitaju tekst kroz parse, čuvaju adresu kao broj i ispisuju je u dogovorenom obliku.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zvanična dokumentacija</h3><div><p class="docs"><a href="https://doc.rust-lang.org/std/net/enum.IpAddr.html" target="_blank" rel="noopener">IpAddr ↗</a><a href="https://doc.rust-lang.org/std/net/struct.Ipv4Addr.html" target="_blank" rel="noopener">Ipv4Addr ↗</a><a href="https://doc.rust-lang.org/std/net/struct.Ipv6Addr.html" target="_blank" rel="noopener">Ipv6Addr ↗</a></p></div></section>
+<section><h3>Šta su</h3><div><p>Modul <code>std::net</code> ima tri tipa za adrese:</p>
+<div class="scroll"><table><thead><tr><th>Tip</th><th>Šta čuva</th></tr></thead><tbody><tr><td><code>Ipv4Addr</code></td><td>četiri bajta</td></tr><tr><td><code>Ipv6Addr</code></td><td>šesnaest bajtova, odnosno osam grupa po 16 bitova</td></tr><tr><td><code>IpAddr</code></td><td>jednu od te dve; to je <a href="enum.html">enum</a> sa varijantama <code>V4</code> i <code>V6</code></td></tr></tbody></table></div>
+<p>Tekst postaje adresa kroz <a href="parse.html">parse</a>, kao i broj:</p>
+<pre><span class="t-kw">use</span> std::net::{<span class="t-ty">IpAddr</span>, <span class="t-ty">Ipv4Addr</span>, <span class="t-ty">Ipv6Addr</span>};
+
+<span class="t-kw">let</span> v4: <span class="t-ty">Ipv4Addr</span> = <span class="t-num">"172.16.254.1"</span>.parse().unwrap();
+assert_eq!(v4.octets(), [<span class="t-num">172</span>, <span class="t-num">16</span>, <span class="t-num">254</span>, <span class="t-num">1</span>]);
+
+<span class="t-kw">let</span> v6: <span class="t-ty">Ipv6Addr</span> = <span class="t-num">"2001:db8::1"</span>.parse().unwrap();
+assert_eq!(v6.segments(), [0x2001, 0xdb8, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>]);
+
+<span class="t-com">// IpAddr prihvata obe vrste i pamti koja je bila.</span>
+<span class="t-kw">let</span> any: <span class="t-ty">IpAddr</span> = <span class="t-num">"::1"</span>.parse().unwrap();
+assert!(any.is_ipv6() &amp;&amp; any.is_loopback());
+assert!(<span class="t-num">"nije adresa"</span>.parse::&lt;<span class="t-ty">IpAddr</span>&gt;().is_err());</pre></div></section>
+<section><h3>Zašto ne ostaviti tekst</h3><div><p>Ista IPv6 adresa ima mnogo zapisa. Kao tekst su različiti, a kao vrednost isti:</p>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">Ipv6Addr</span>;
+
+<span class="t-kw">let</span> short: <span class="t-ty">Ipv6Addr</span> = <span class="t-num">"2001:db8::1"</span>.parse().unwrap();
+<span class="t-kw">let</span> full: <span class="t-ty">Ipv6Addr</span> = <span class="t-num">"2001:0DB8:0:0:0:0:0:0001"</span>.parse().unwrap();
+assert_eq!(short, full);
+<span class="t-com">// Ispis je uvek u istom, skraćenom obliku.</span>
+assert_eq!(full.to_string(), <span class="t-num">"2001:db8::1"</span>);</pre>
+<p>Ko adrese poredi, broji ili koristi kao ključ mape, neka ih prvo pročita. Uz to su vrednosti manje od teksta i imaju poredak:</p>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">Ipv4Addr</span>;
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> list: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Ipv4Addr</span>&gt; =
+    [<span class="t-num">"10.0.0.10"</span>, <span class="t-num">"10.0.0.9"</span>].iter().map(|s| s.parse().unwrap()).collect();
+list.sort();
+<span class="t-com">// Kao tekst bi "10.0.0.10" bilo ispred "10.0.0.9".</span>
+assert_eq!(list[<span class="t-num">0</span>], <span class="t-ty">Ipv4Addr</span>::new(<span class="t-num">10</span>, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">9</span>));
+assert!(<span class="t-num">"10.0.0.10"</span> &lt; <span class="t-num">"10.0.0.9"</span>);</pre></div></section>
+<section><h3>Šta tačno prihvata</h3><div><p>IPv4 je strog: četiri dela od 0 do 255, bez suvišnih nula.</p>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">Ipv4Addr</span>;
+<span class="t-kw">let</span> ok = |text: &amp;<span class="t-ty">str</span>| text.parse::&lt;<span class="t-ty">Ipv4Addr</span>&gt;().is_ok();
+
+assert!(ok(<span class="t-num">"0.0.0.0"</span>) &amp;&amp; ok(<span class="t-num">"255.255.255.255"</span>));
+assert!(!ok(<span class="t-num">"01.1.1.1"</span>)); <span class="t-com">// suvišna nula</span>
+assert!(!ok(<span class="t-num">"1.1.1.256"</span>));
+assert!(!ok(<span class="t-num">"1.1.1"</span>) &amp;&amp; !ok(<span class="t-num">"1.1.1.1.1"</span>));
+assert!(!ok(<span class="t-num">"127.1"</span>)); <span class="t-com">// kratak oblik, koji neki alati čitaju</span>
+assert!(!ok(<span class="t-num">" 1.1.1.1"</span>)); <span class="t-com">// ni razmak se ne preskače</span></pre>
+<p>IPv6 dozvoljava nule na početku grupe, skraćenje <code>::</code> i IPv4 na mestu poslednje dve grupe:</p>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">Ipv6Addr</span>;
+<span class="t-kw">let</span> ok = |text: &amp;<span class="t-ty">str</span>| text.parse::&lt;<span class="t-ty">Ipv6Addr</span>&gt;().is_ok();
+
+assert!(ok(<span class="t-num">"1:2:3:4:5:6:7:0008"</span>));
+assert!(!ok(<span class="t-num">"1:2:3:4:5:6:7:00008"</span>)); <span class="t-com">// pet cifara</span>
+assert!(ok(<span class="t-num">"::"</span>) &amp;&amp; ok(<span class="t-num">"1::"</span>) &amp;&amp; ok(<span class="t-num">"::1"</span>));
+assert!(!ok(<span class="t-num">"1::2::3"</span>)); <span class="t-com">// skraćenje sme samo jednom</span>
+assert!(!ok(<span class="t-num">"1:2:3:4::5:6:7:8"</span>)); <span class="t-com">// nema šta da zameni</span>
+assert!(ok(<span class="t-num">"::ffff:1.2.3.4"</span>) &amp;&amp; ok(<span class="t-num">"1:2:3:4:5:6:1.2.3.4"</span>));</pre>
+<p>Tu se biblioteka razlikuje od zadatka <a href="../problems/leetcode_0468_validate_ip_address/index.html#biblioteka">Validate IP Address</a>, koji ne prihvata ni skraćenje ni umetnutu IPv4 adresu.</p></div></section>
+<section><h3>Rad sa vrstama</h3><div><p>Kad je bitno koja je vrsta stigla, ide <a href="match.html">match</a>:</p>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">IpAddr</span>;
+
+<span class="t-kw">fn</span> kind(text: &amp;<span class="t-ty">str</span>) -&gt; &amp;'static <span class="t-ty">str</span> {
+    <span class="t-kw">match</span> text.parse() {
+        <span class="t-ty">Ok</span>(<span class="t-ty">IpAddr</span>::<span class="t-ty">V4</span>(_)) =&gt; <span class="t-num">"IPv4"</span>,
+        <span class="t-ty">Ok</span>(<span class="t-ty">IpAddr</span>::<span class="t-ty">V6</span>(_)) =&gt; <span class="t-num">"IPv6"</span>,
+        <span class="t-ty">Err</span>(_) =&gt; <span class="t-num">"nije adresa"</span>,
+    }
+}
+assert_eq!(kind(<span class="t-num">"8.8.8.8"</span>), <span class="t-num">"IPv4"</span>);
+assert_eq!(kind(<span class="t-num">"fe80::1"</span>), <span class="t-num">"IPv6"</span>);
+assert_eq!(kind(<span class="t-num">"8.8.8"</span>), <span class="t-num">"nije adresa"</span>);</pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>IPv4 u IPv6 obliku.</b> <code>::ffff:1.2.3.4</code> je IPv6 vrednost i nije jednaka sa <code>1.2.3.4</code>. Metoda <code>to_canonical</code> je svede na IPv4 kad može:</li></ul>
+<pre><span class="t-kw">use</span> std::net::<span class="t-ty">IpAddr</span>;
+<span class="t-kw">let</span> mapped: <span class="t-ty">IpAddr</span> = <span class="t-num">"::ffff:1.2.3.4"</span>.parse().unwrap();
+<span class="t-kw">let</span> plain: <span class="t-ty">IpAddr</span> = <span class="t-num">"1.2.3.4"</span>.parse().unwrap();
+assert_ne!(mapped, plain);
+assert_eq!(mapped.to_canonical(), plain);</pre>
+<ul><li><b>Adresa sa portom</b> nije <code>IpAddr</code>. Za <code>1.2.3.4:80</code> i <code>[::1]:80</code> postoji <code>SocketAddr</code>.</li><li><b>Opseg mreže</b>, kao <code>10.0.0.0/8</code>, standardna biblioteka ne čita.</li><li><b>Ispravan zapis ne znači da adresa postoji.</b> <code>parse</code> gleda samo tekst i nikoga ne zove preko mreže.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0468_validate_ip_address/index.html">468. Validate IP Address</a>: Da li je tekst IPv4 adresa, IPv6 adresa bez skraćivanja, ili nijedno?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="enum.html">enum</a><a class="tag" href="from-be-bytes-i-to-be-bytes.html">from_be_bytes and to_be_bytes</a><a class="tag" href="match.html">match</a><a class="tag" href="parse.html">parse</a><a class="tag" href="split.html">split</a><a class="tag" href="tekst.html">Strings</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/rust.html"]); LCShell.steps([{"label":"Iz Rusta","href":"rust.html","at":47,"of":124,"prev":{"name":"into_values","href":"into-values.html"},"next":{"name":"is_ascii_alphanumeric","href":"is-ascii-alphanumeric.html"}}]);</script>
+</body>
+</html>

@@ -114,3 +114,5 @@ Kod promene veličine prozora isti tekst se prelama iznova. Dužine reči se tad
 ## Složenost
 
 Pohlepno prelamanje je O(n) za n znakova teksta. Najravnomerniji raspored je O(k · n), gde je n broj reči, a k najveći broj reči u redu.
+
+Kad se ista rečenica ispisuje mnogo puta, i to može brže. Red zavisi samo od reči kojom počinje, pa se redovi posle nekog vremena ponavljaju. Vidi [Sentence Screen Fitting](problem:0418#ponavljanje).

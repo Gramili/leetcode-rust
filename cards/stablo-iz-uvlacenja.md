@@ -19,4 +19,6 @@ problems: 0388
 - treba pun put svakog reda: niz imena, `truncate(dubina)`, pa `push(ime)`. Ceo tekst spoji samo za redove koji se koriste.
 - treba samo dužina puta ili neki zbir naniže: umesto imena po dubini čuvaj broj (zadatak 388).
 
+**Šta provera ne hvata:** `parents` prijavljuje samo red koji je više od jednog nivoa dublji od prethodnog. Pogrešno uvučen red iza dubljeg reda prolazi i dobije pogrešnog roditelja, pa sumnjive redove i dalje mora da pogleda čovek. Vraća se prva greška; za spisak svih sam uporedi dubinu svakog reda sa prethodnim.
+
 **Zamka:** zastareo red iz zatvorene grane. Kad se niz po dubini ne skrati pri povratku, red koji preskače nivo dobije roditelja iz tuđe grane, bez ikakve greške. Pazi i na mešavinu tabulatora i razmaka, na `\r` na kraju reda, na prazne redove (preskoči ih pre računanja), i na `trim()`, koji skida i razmake iz samog imena.

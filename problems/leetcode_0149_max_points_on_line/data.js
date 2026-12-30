@@ -109,6 +109,10 @@ window.LC_DATA = {
      "kanonski-oblik.html"
     ],
     [
+     "Cross product",
+     "vektorski-proizvod.html"
+    ],
+    [
      "Greatest common divisor",
      "najveci-zajednicki-delilac.html"
     ],

@@ -1,0 +1,8 @@
+[package]
+name = "leetcode_0497_random_point_in_non_overlapping_rectangles"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

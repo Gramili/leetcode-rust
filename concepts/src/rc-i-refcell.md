@@ -42,6 +42,26 @@ isti komad memorije | second -> {sadržaj}:brojač
 
 Na slici je isti sadržaj nacrtan dvaput, a u memoriji postoji jednom, sa brojačem 2.
 
+## Isti tekst na dva mesta: Rc<str>
+
+Kad isti tekst treba da bude i ključ mape i polje u nekoj drugoj strukturi, dva `String`-a su dve kopije. `Rc<str>` čuva tekst jednom, zajedno sa brojačem, a obe strukture su mu vlasnici:
+
+```rust
+use std::collections::HashMap;
+use std::rc::Rc;
+
+let key: Rc<str> = Rc::from(String::from("hello")); // tekst se ovde prepiše
+let mut places: HashMap<Rc<str>, usize> = HashMap::new();
+let mut names: Vec<Rc<str>> = Vec::new();
+places.insert(Rc::clone(&key), 0); // samo brojač
+names.push(key);
+
+assert_eq!(places.get("hello"), Some(&0)); // traži se običnim &str
+assert_eq!(Rc::strong_count(&names[0]), 2);
+```
+
+Tekst u `Rc<str>` ne može da raste ni da se menja, što ključu mape i odgovara. Na delu je u zadatku [All O'one Data Structure](problem:0432#blokovi).
+
 ## RefCell: provera pri izvršavanju
 
 `Rc` svima daje samo čitanje, jer bi dva vlasnika inače mogla istovremeno da menjaju istu vrednost. `RefCell` to rešava tako što broji ko trenutno gleda, a ko menja:

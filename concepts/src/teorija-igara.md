@@ -70,9 +70,10 @@ U zadatku [Nim Game](problem:0292#zadatak) su upoređena tri rešenja: rekurzija
 
 ## Šta je stanje
 
-Stanje mora da sadrži sve od čega zavisi ishod, i ništa više. Dve česte greške:
+Stanje mora da sadrži sve od čega zavisi ishod, i ništa više. Tri česte greške:
 
-- **Nedostaje podatak.** Ako igrači imaju različite poteze (svako pomera svoje figure), ko je na redu pripada stanju. Ako imaju iste, ne pripada.
+- **Nedostaje ko je na redu.** Ako igrači imaju različite poteze (svako pomera svoje figure), ko je na redu pripada stanju. Ako imaju iste, ne pripada.
+- **Nedostaje šta je još slobodno.** U zadatku [Can I Win](problem:0464#zadatak) zbir nije dovoljan: do zbira 3 se stiže trojkom, ali i brojevima 1 i 2, a slobodni brojevi su posle toga različiti. Stanje je skup potrošenih brojeva.
 - **Ima ga previše.** U zadatku [Flip Game II](problem:0294#poredjenje) ishod ne zavisi od toga gde stoje minusi, nego samo od dužina delova između njih. Za 60 znakova se broj stanja time smanji sa oko 2,5 biliona na manje od milion.
 
 ## Kako se nađe obrazac
@@ -116,7 +117,9 @@ Ako su delovi nezavisni, igrač na svakom potezu bira u kom će delu igrati. Tad
 
 ## Kad se broje poeni
 
-Neke igre se ne završavaju porazom, nego razlikom u poenima. Tada se umesto da ili ne računa **najbolja razlika** za onoga ko je na potezu. Svoj dobitak se sabira, a protivnikov najbolji rezultat oduzima. Postupak je oblik [minimaksa](pojam:minimaks). Primer: sa jednog od dva kraja reda se uzima broj.
+Neke igre se ne završavaju porazom, nego razlikom u poenima. Tada se umesto da ili ne računa **najbolja razlika** za onoga ko je na potezu. Svoj dobitak se sabira, a protivnikov najbolji rezultat oduzima. Postupak je oblik [minimaksa](pojam:minimaks). Primer je zadatak [Predict the Winner](problem:0486#rekurzija), gde se broj uzima sa jednog od dva kraja reda.
+
+Računanje ponekad nije ni potrebno. Kad u tom zadatku red ima paran broj polja, prvi može da pokupi sva parna ili sva neparna mesta, pa nikad ne gubi. Dokaz [bojenjem](problem:0486#jedan_red) kaže ko pobeđuje, ali ne i za koliko.
 
 ```rust
 /// Za koliko igrač na potezu može da bude ispred protivnika.

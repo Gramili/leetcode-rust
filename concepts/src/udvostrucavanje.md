@@ -2,7 +2,7 @@
 title: Doubling
 serbian: Udvostručavanje
 summary: Korak se u svakom krugu udvostruči, pa se i do ogromnih vrednosti stiže za nekoliko desetina koraka.
-related: binarna-pretraga, pomeranje-bitova, operacije-nad-bitovima, rekurzija, matematika, brzo-stepenovanje, stepenovanje-matrice, podskupovi, grejov-kod, eksponencijalna-pretraga
+related: binarna-pretraga, pomeranje-bitova, operacije-nad-bitovima, rekurzija, matematika, brzo-stepenovanje, stepenovanje-matrice, binarno-podizanje, podskupovi, grejov-kod, eksponencijalna-pretraga
 ---
 ## Ideja
 
@@ -83,6 +83,10 @@ assert_eq!(power(3, 13), 3_u64.pow(13));
 ```
 
 Više o tome je na stranici [Brzo stepenovanje](pojam:brzo-stepenovanje), a na delu je u zadatku [Pow(x, n)](problem:0050#kvadriranje).
+
+## Skok koji se udvostručuje
+
+Kad svako mesto vodi na tačno jedno sledeće, udvostručiti može i sam korak: iz tabele za jedan korak nastane tabela za dva, pa za četiri. Tako milijardu koraka zameni tridesetak skokova. To ima svoje ime i svoju stranicu, [Binary lifting](pojam:binarno-podizanje).
 
 ## Spisak koji se udvostručuje
 

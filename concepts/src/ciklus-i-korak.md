@@ -1,7 +1,7 @@
 ---
 title: Cycle and stride
 summary: Kad se obrazac ponavlja, položaj se računa ostatkom pri deljenju, a ponavljanja se obilaze skokovima.
-related: simulacija, matematika, step-by
+related: simulacija, matematika, step-by, golubiji-princip, binarno-podizanje
 ---
 ## Ideja
 
@@ -79,7 +79,9 @@ fn light(steps: u64) -> &'static str {
 assert_eq!(light(1_000_000_000), "žuto"); // 999.999.999 je deljivo sa 3
 ```
 
-Ako period nije poznat, simuliraj i pamti viđena stanja. Kad se neko pojavi drugi put, razmak između ta dva pojavljivanja je period.
+Ako period nije poznat, simuliraj i pamti viđena stanja. Kad se neko pojavi drugi put, razmak između ta dva pojavljivanja je period. Tako radi izabrano rešenje za [Sentence Screen Fitting](problem:0418#ponavljanje): pamti kojom je rečju svaki red počeo, i posle prvog ponavljanja preskoči sve cele krugove jednim množenjem.
+
+Broj koraka ne mora ni da bude zadat. U zadatku [Count The Repetitions](problem:0466#sledece_slovo) se zna samo **budžet**: koliko slova dugačkog teksta sme da se potroši, a svaka reč troši drugačije. Kad se mesto ponovi, zna se cena celog kruga, pa se deli budžet sa cenom, a ne broj koraka sa periodom. U ostatak staje još nekoliko koraka sa početka kruga.
 
 ## Na šta paziti
 

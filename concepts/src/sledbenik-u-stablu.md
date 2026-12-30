@@ -85,6 +85,8 @@ sledbenik od 10, ima desno | ~2 ~4 ~7 [10] {12}:sledbenik ~15 ~20 ~25
 sledbenik od 7, nema desno | ~2 ~4 [7] {10}:predak ~12 ~15 ~20 ~25
 ```
 
+Prvi slučaj je i osnova brisanja: kad čvor sa dva deteta treba izbaciti, na njegovo mesto dolazi sledbenik, a on je tada uvek u desnom podstablu i nema levo dete (zadatak [450](problem:0450#prevezivanje)).
+
 Oba oblika su O(h). [Dva slučaja](problem:0285#dva_slucaja) su brža u proseku, jer je put kroz desno podstablo obično kratak. [Silazak od korena](problem:0285#silazak) je kraći za pisanje i radi i za vrednost koje u stablu nema.
 
 ## Zašto je tačno

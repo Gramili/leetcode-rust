@@ -1,0 +1,23 @@
+{
+  "mixed": [
+    {"n": 1, "mark_seconds": 1938.3, "merge_ranges": 45.9, "one_pass": 16.1},
+    {"n": 10, "mark_seconds": 33875.9, "merge_ranges": 168.7, "one_pass": 23.2},
+    {"n": 100, "mark_seconds": 439528.7, "merge_ranges": 1193.9, "one_pass": 73.0},
+    {"n": 1000, "mark_seconds": 4237586.3, "merge_ranges": 8114.7, "one_pass": 935.5},
+    {"n": 10000, "mark_seconds": 50471257.0, "merge_ranges": 72996.6, "one_pass": 3981.3}
+  ],
+  "apart": [
+    {"n": 1, "mark_seconds": 1939.1, "merge_ranges": 53.7, "one_pass": 23.7},
+    {"n": 10, "mark_seconds": 48206.1, "merge_ranges": 225.9, "one_pass": 30.9},
+    {"n": 100, "mark_seconds": 452371.9, "merge_ranges": 761.4, "one_pass": 70.6},
+    {"n": 1000, "mark_seconds": 4496119.1, "merge_ranges": 3745.3, "one_pass": 467.4},
+    {"n": 10000, "mark_seconds": 68443889.0, "merge_ranges": 32468.7, "one_pass": 4170.9}
+  ],
+  "dense": [
+    {"n": 1, "mark_seconds": 1954.5, "merge_ranges": 54.4, "one_pass": 24.6},
+    {"n": 10, "mark_seconds": 31075.5, "merge_ranges": 75.5, "one_pass": 31.0},
+    {"n": 100, "mark_seconds": 314236.1, "merge_ranges": 219.2, "one_pass": 72.3},
+    {"n": 1000, "mark_seconds": 3026074.1, "merge_ranges": 1600.7, "one_pass": 461.2},
+    {"n": 10000, "mark_seconds": 42932261.0, "merge_ranges": 15171.2, "one_pass": 3982.2}
+  ]
+}

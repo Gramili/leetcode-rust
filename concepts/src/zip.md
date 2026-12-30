@@ -1,7 +1,7 @@
 ---
 title: zip
 summary: Spaja dva iteratora u parove i staje čim se kraći potroši.
-related: take-while, enumerate, dva-pokazivaca, chain
+related: take-while, enumerate, dva-pokazivaca, chain, cycle
 docs: Iterator::zip | https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.zip
 docs: std::iter::zip | https://doc.rust-lang.org/std/iter/fn.zip.html
 ---

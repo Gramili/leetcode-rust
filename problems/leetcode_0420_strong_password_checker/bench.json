@@ -1,0 +1,26 @@
+{
+  "mixed": [
+    {"n": 5, "state_search": 857.2, "run_heap": 129.5, "remainders": 123.6},
+    {"n": 10, "state_search": 478.6, "run_heap": 157.0, "remainders": 152.4},
+    {"n": 20, "state_search": 350.3, "run_heap": 181.0, "remainders": 177.6},
+    {"n": 30, "state_search": 2509.0, "run_heap": 202.4, "remainders": 193.9},
+    {"n": 40, "state_search": 4860.0, "run_heap": 219.9, "remainders": 213.8},
+    {"n": 50, "state_search": 7859.7, "run_heap": 236.5, "remainders": 229.9}
+  ],
+  "runs": [
+    {"n": 5, "state_search": 5358.3, "run_heap": 126.2, "remainders": 116.3},
+    {"n": 10, "state_search": 59226.8, "run_heap": 184.9, "remainders": 149.4},
+    {"n": 20, "state_search": 687300.4, "run_heap": 242.2, "remainders": 189.5},
+    {"n": 30, "state_search": 3808397.4, "run_heap": 548.6, "remainders": 222.0},
+    {"n": 40, "state_search": 15707085.9, "run_heap": 799.0, "remainders": 248.2},
+    {"n": 50, "state_search": 69896483.3, "run_heap": 998.3, "remainders": 272.5}
+  ],
+  "same": [
+    {"n": 5, "state_search": 6668.3, "run_heap": 125.1, "remainders": 113.9},
+    {"n": 10, "state_search": 70098.3, "run_heap": 162.5, "remainders": 134.3},
+    {"n": 20, "state_search": 179808.4, "run_heap": 187.0, "remainders": 153.2},
+    {"n": 30, "state_search": 466905.2, "run_heap": 279.9, "remainders": 173.9},
+    {"n": 40, "state_search": 779193.9, "run_heap": 398.6, "remainders": 205.9},
+    {"n": 50, "state_search": 1202354.6, "run_heap": 499.0, "remainders": 241.4}
+  ]
+}

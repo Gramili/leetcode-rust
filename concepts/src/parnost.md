@@ -94,6 +94,10 @@ assert_eq!(board[0] % 2, 1); // neparan, dakle nije nula
 
 Ista vrsta dokaza kod slova glasi: zbir svih pojavljivanja je dužina reči. Kad je dužina parna, neparnih slova ima paran broj. Tačno jedno neparno slovo se tada ne može ni desiti.
 
+Ista boja može da bude i **strategija**. U zadatku [Predict the Winner](problem:0486#jedan_red) se uzima broj sa kraja reda. Na parnom broju polja krajevi su različite boje, a posle svakog poteza prvog su oba kraja iste, druge boje. Prvi zato pokupi celu boju koju izabere.
+
+Isto važi i za znakove: promena plusa u minus menja zbir za dvostruku vrednost broja. Zato u zadatku [Target Sum](problem:0494#zadatak) cilj druge parnosti od ukupnog zbira ne može da se dobije, ma kako se znakovi rasporedili.
+
 ## Parnost temena
 
 Slika od pravougaonika ima lepo svojstvo: broj temena u nekoj tački iste je parnosti kao zbir pokrivenosti četiri polja oko nje. Pravougaonik taj zbir uveća za 1 ako mu je tu teme, za 2 ako mu je tu ivica, a za 4 ako je tačka unutra. Zato temena koja se javljaju neparan broj puta određuju koja su polja pokrivena neparan broj puta.

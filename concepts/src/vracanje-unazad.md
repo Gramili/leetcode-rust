@@ -122,6 +122,8 @@ Korak po korak: [slova na tasterima telefona](problem:0017#vracanje).
 
 Put po tabli slova, gde se polje pri povratku oslobađa: [Word Search](problem:0079#tabela).
 
+Obilazak stabla u kom se vraća i brojač u heš tabeli, sa primerom šta se dobije kad se to zaboravi: [Path Sum III](problem:0437#tabela-zbirova).
+
 Izraz koji se gradi uz svoju vrednost, gde množenje popravlja poslednji sabirak: [Expression Add Operators](problem:0282#vracanje).
 
 Najpoznatiji primer je [raspored dama](problem:0051#pregled_table): postavi damu, reši red ispod, pa je skloni.

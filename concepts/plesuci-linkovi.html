@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dancing links</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Dancing links</h1><p><b>Plešući linkovi.</b> Čvor izbačen iz dvostruko povezane liste i dalje pamti svoje susede. Zato se izbacivanje poništava u O(1), bez traženja, ako se radi obrnutim redom.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Zapažanje</h3><div><p>Iz <a href="dvostruko-povezana-lista.html">dvostruko povezane liste</a> se čvor izbaci u dve izmene: njegovi susedi se povežu međusobno. Sam čvor se pritom <b>ne dira</b>. U njemu i dalje piše ko je bio ispred, a ko iza.</p>
+<div class="strip"><div class="step"><span>pre</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c active"><b>5</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>posle izbacivanja</span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>&lt;-&gt;</b></span><span class="c "><b>8</b></span></div></div><div class="step"><span>petica još pamti</span><div class="cells"><span class="c compare"><b>2</b></span><span class="c dim"><b>5</b></span><span class="c compare"><b>8</b></span></div></div></div>
+<p>To je sve što treba da se vrati na staro mesto. Opet dve izmene, i nikakvog traženja.</p></div></section>
+<section><h3>Kod</h3><div><p>Veze su indeksi u dva niza. Nula je početak liste, a poslednji indeks njen kraj, pa ivice nemaju poseban slučaj.</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Links</span> {
+    prev: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,
+    next: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Links</span> {
+    <span class="t-com">/// Čvorovi 1..=n, redom.</span>
+    <span class="t-kw">fn</span> new(n: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-ty">Links</span> {
+            prev: (<span class="t-num">0</span>..n + <span class="t-num">2</span>).map(|i: <span class="t-ty">usize</span>| i.saturating_sub(<span class="t-num">1</span>)).collect(),
+            next: (<span class="t-num">1</span>..n + <span class="t-num">3</span>).collect(),
+        }
+    }
+    <span class="t-kw">fn</span> remove(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, i: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> (p, n) = (<span class="t-kw">self</span>.prev[i], <span class="t-kw">self</span>.next[i]);
+        <span class="t-kw">self</span>.next[p] = n;
+        <span class="t-kw">self</span>.prev[n] = p;
+    }
+    <span class="t-kw">fn</span> restore(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, i: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> (p, n) = (<span class="t-kw">self</span>.prev[i], <span class="t-kw">self</span>.next[i]);
+        <span class="t-kw">self</span>.next[p] = i;
+        <span class="t-kw">self</span>.prev[n] = i;
+    }
+    <span class="t-kw">fn</span> list(&amp;<span class="t-kw">self</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; {
+        <span class="t-kw">let</span> end = <span class="t-kw">self</span>.next.len() - <span class="t-num">1</span>;
+        <span class="t-kw">let</span> step = |&amp;i: &amp;<span class="t-ty">usize</span>| <span class="t-ty">Some</span>(<span class="t-kw">self</span>.next[i]);
+        <span class="t-kw">let</span> all = std::iter::successors(<span class="t-ty">Some</span>(<span class="t-kw">self</span>.next[<span class="t-num">0</span>]), step);
+        all.take_while(|&amp;i| i != end).collect()
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> links = <span class="t-ty">Links</span>::new(<span class="t-num">5</span>);
+links.remove(<span class="t-num">3</span>);
+links.remove(<span class="t-num">4</span>); <span class="t-com">// sused trojke, izbačen posle nje</span>
+assert_eq!(links.list(), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">5</span>]);
+links.restore(<span class="t-num">4</span>);
+links.restore(<span class="t-num">3</span>);
+assert_eq!(links.list(), [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);</pre>
+<p><code>remove</code> i <code>restore</code> čitaju ista dva broja. Razlika je samo u tome šta upišu susedima.</p></div></section>
+<section><h3>Zašto obrnutim redom</h3><div><p>U trenutku izbacivanja susedi su tačni. Posle toga se lista menja, i zapamćeni sused može i sam da bude izbačen. Ako se poništava <b>od poslednjeg ka prvom</b>, lista prolazi kroz ista stanja unazad. Kad dođe red na čvor, sve je tačno onako kako je bilo kad je izbačen.</p>
+<p>Pogrešan red pokvari listu bez ikakve greške u izvršavanju:</p>
+<pre><span class="t-kw">let</span> (<span class="t-kw">mut</span> prev, <span class="t-kw">mut</span> next) = (vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>]);
+<span class="t-com">// Izbaci 2, pa 3.</span>
+<span class="t-kw">for</span> i <span class="t-kw">in</span> [<span class="t-num">2</span>, <span class="t-num">3</span>] {
+    <span class="t-kw">let</span> (p, n): (<span class="t-ty">usize</span>, <span class="t-ty">usize</span>) = (prev[i], next[i]);
+    next[p] = n;
+    prev[n] = p;
+}
+assert_eq!(next[<span class="t-num">1</span>], <span class="t-num">4</span>); <span class="t-com">// ostao je samo čvor 1</span>
+
+<span class="t-com">// Vrati 2 pre trojke: dvojka pamti da je iza nje 3, a 3 nije u listi.</span>
+<span class="t-kw">let</span> (p, n) = (prev[<span class="t-num">2</span>], next[<span class="t-num">2</span>]);
+next[p] = <span class="t-num">2</span>;
+prev[n] = <span class="t-num">2</span>;
+assert_eq!(next[<span class="t-num">2</span>], <span class="t-num">3</span>); <span class="t-com">// lista vodi u izbačen čvor</span>
+assert_eq!(prev[<span class="t-num">4</span>], <span class="t-num">1</span>); <span class="t-com">// a unazad se dvojka i ne vidi</span></pre>
+<p>To je isti red kao kod <a href="stek.html">steka</a>: poslednji izbačen se prvi vraća.</p></div></section>
+<section><h3>Primena: pretraga sa povlačenjem</h3><div><p>Knut je ideju proslavio uz <a href="algoritam-x.html">Algorithm X</a>. U svakom koraku pretrage se iz tabele izbaci mnogo redova i kolona, a kad se zaključi da izbor ne valja, sve se vrati. <a href="vracanje-unazad.html">Povlačenje</a> ionako ide obrnutim redom, pa uslov ispunjava samo od sebe. Kopiranje tabele nije potrebno.</p></div></section>
+<section><h3>Primena: vreme okrenuto unazad</h3><div><p>Uređena lista iz koje brojevi <b>izlaze</b> je laka. Ona u koju <b>ulaze</b> nije, jer svakom treba naći mesto. Ali ako se svi brojevi znaju unapred:</p>
+<ol><li>napravi punu uređenu listu;</li><li>izbaci ih od poslednjeg ka prvom;</li><li>vraćaj ih od prvog ka poslednjem.</li></ol>
+<p>Svako vraćanje je jedan ulazak u uređenu listu, u O(1).</p>
+<p>Tako radi izabrano rešenje zadatka <a href="../problems/leetcode_0480_sliding_window_median/index.html#liste_po_blokovima">Sliding Window Median</a>. Prozor je rep jednog bloka i početak sledećeg: iz prve liste brojevi izlaze, a u drugu ulaze baš ovako. Uređivanje je potrebno samo jednom po bloku.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Vraća se drugim redom nego što se izbacivalo.</b> Tada zapamćeni susedi ne važe, i mesto mora da se traži.</li><li><b>Između dva koraka se umeće nešto novo.</b> Nov čvor između starih suseda se pri vraćanju preskoči i nestane iz liste.</li><li><b>Brojevi stižu uživo.</b> Puna lista ne može da se napravi unapred.</li><li><b>Izbacivanja je malo.</b> Niz sa oznakom „izbačen“ je jednostavniji, i brže se čita redom.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Čišćenje veza izbačenog čvora.</b> Navika da se <code>prev</code> i <code>next</code> pri brisanju isprazne ovde ruši celu ideju.</li><li><b>Oslobađanje čvora.</b> Izbačen čvor mora da ostane u memoriji. Sa indeksima u nizu to je samo po sebi ispunjeno, a sa pokazivačima u Rustu bi tražilo <a href="weak.html">Rc i Weak</a> ili <code>unsafe</code>.</li><li><b>Dvostruko izbacivanje.</b> Isti čvor izbačen dvaput pokvari listu, a ništa ne prijavi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0480_sliding_window_median/index.html">480. Sliding Window Median</a>: Medijana u svakom položaju prozora od k uzastopnih brojeva.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="algoritam-x.html">Algorithm X</a><a class="tag" href="vracanje-unazad.html">Backtracking</a><a class="tag" href="dvostruko-povezana-lista.html">Doubly linked list</a><a class="tag" href="preskakanje-cvora.html">Node skipping</a><a class="tag" href="klizni-prozor.html">Sliding window</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":42,"of":202,"prev":{"name":"Cyclic sort","href":"ciklicna-zamena.html"},"next":{"name":"Deleting rows","href":"brisanje-redova.html"}}]);</script>
+</body>
+</html>

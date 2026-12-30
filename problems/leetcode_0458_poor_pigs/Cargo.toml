@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0458_poor_pigs"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

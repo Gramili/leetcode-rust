@@ -99,7 +99,7 @@ Potezi koji otpadaju ispunjavaju neki već ispunjen uslov. Njihov izbor bi ga is
 
 ## Plešući linkovi
 
-Skup deo posla je izbacivanje i vraćanje redova i kolona. Knut je predložio da se jedinice tabele povežu u dvostruko povezane liste, vodoravno i uspravno. Čvor se iz takve liste izbaci promenom dva pokazivača, a vrati promenom ista dva, jer izbačeni čvor i dalje zna svoje susede. Ta izvedba se zove Dancing Links, skraćeno DLX.
+Skup deo posla je izbacivanje i vraćanje redova i kolona. Knut je predložio da se jedinice tabele povežu u dvostruko povezane liste, vodoravno i uspravno. Čvor se iz takve liste izbaci promenom dva pokazivača, a vrati promenom ista dva, jer izbačeni čvor i dalje zna svoje susede. Ta izvedba se zove [Dancing links](pojam:plesuci-linkovi), skraćeno DLX.
 
 U Rustu bi se umesto pokazivača koristili indeksi u nizovima, jer lista sa vezama u oba smera ne ide uz pravilo o jednom vlasniku.
 

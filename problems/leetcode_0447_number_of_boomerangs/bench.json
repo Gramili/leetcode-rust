@@ -1,0 +1,18 @@
+{
+  "random": [
+    {"n": 3, "triples": 104.3, "sorted": 161.3, "hash_count": 315.1, "stamped": 148.1},
+    {"n": 10, "triples": 1377.8, "sorted": 1299.5, "hash_count": 2267.5, "stamped": 706.4},
+    {"n": 30, "triples": 31723.5, "sorted": 8816.8, "hash_count": 19123.9, "stamped": 6364.0},
+    {"n": 100, "triples": 1180067.8, "sorted": 120768.2, "hash_count": 218335.1, "stamped": 63241.5},
+    {"n": 200, "triples": 9278099.0, "sorted": 521365.9, "hash_count": 883113.6, "stamped": 244436.6},
+    {"n": 500, "triples": 143764448.0, "sorted": 3589247.0, "hash_count": 5222405.0, "stamped": 1786615.0}
+  ],
+  "grid": [
+    {"n": 3, "triples": 104.5, "sorted": 160.9, "hash_count": 311.1, "stamped": 153.6},
+    {"n": 10, "triples": 1377.9, "sorted": 1518.8, "hash_count": 2474.9, "stamped": 784.7},
+    {"n": 30, "triples": 31632.7, "sorted": 10787.4, "hash_count": 22430.2, "stamped": 7360.0},
+    {"n": 100, "triples": 1179666.0, "sorted": 147490.0, "hash_count": 233758.9, "stamped": 74810.6},
+    {"n": 200, "triples": 9251072.0, "sorted": 632022.7, "hash_count": 927767.8, "stamped": 269872.1},
+    {"n": 500, "triples": 144911116.0, "sorted": 4254872.0, "hash_count": 5608679.0, "stamped": 1670102.7}
+  ]
+}

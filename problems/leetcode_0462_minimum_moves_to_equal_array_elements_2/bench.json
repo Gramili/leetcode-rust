@@ -1,0 +1,23 @@
+{
+  "random": [
+    {"n": 10, "every_target": 79.9, "two_ends": 99.4, "quickselect": 141.5, "select_nth": 98.1, "checked": 101.0},
+    {"n": 100, "every_target": 3952.5, "two_ends": 878.1, "quickselect": 1351.3, "select_nth": 415.0, "checked": 420.4},
+    {"n": 1000, "every_target": 384736.6, "two_ends": 11464.8, "quickselect": 12742.1, "select_nth": 2565.0, "checked": 2567.6},
+    {"n": 10000, "every_target": 38389164.0, "two_ends": 150370.2, "quickselect": 124858.4, "select_nth": 22329.2, "checked": 22276.8},
+    {"n": 100000, "every_target": null, "two_ends": 1673000.5, "quickselect": 1161426.7, "select_nth": 197811.5, "checked": 197514.5}
+  ],
+  "sorted": [
+    {"n": 10, "every_target": 80.7, "two_ends": 27.4, "quickselect": 58.4, "select_nth": 30.0, "checked": 25.4},
+    {"n": 100, "every_target": 3953.8, "two_ends": 99.1, "quickselect": 604.7, "select_nth": 248.5, "checked": 104.2},
+    {"n": 1000, "every_target": 381803.4, "two_ends": 662.3, "quickselect": 5896.4, "select_nth": 2145.8, "checked": 767.8},
+    {"n": 10000, "every_target": 38532680.0, "two_ends": 6201.9, "quickselect": 59918.6, "select_nth": 23357.5, "checked": 8764.0},
+    {"n": 100000, "every_target": null, "two_ends": 64590.9, "quickselect": 612226.4, "select_nth": 193656.1, "checked": 76437.6}
+  ],
+  "few": [
+    {"n": 10, "every_target": 79.9, "two_ends": 98.9, "quickselect": 122.3, "select_nth": 97.2, "checked": 99.7},
+    {"n": 100, "every_target": 3952.5, "two_ends": 665.9, "quickselect": 921.3, "select_nth": 305.3, "checked": 313.0},
+    {"n": 1000, "every_target": 381794.8, "two_ends": 3538.8, "quickselect": 8499.8, "select_nth": 2096.9, "checked": 2104.6},
+    {"n": 10000, "every_target": 38460329.0, "two_ends": 32503.3, "quickselect": 84795.4, "select_nth": 18398.6, "checked": 18391.2},
+    {"n": 100000, "every_target": null, "two_ends": 321512.6, "quickselect": 792205.8, "select_nth": 177084.1, "checked": 180847.2}
+  ]
+}

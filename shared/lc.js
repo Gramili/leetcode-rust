@@ -81,18 +81,79 @@
       return out;
     },
     /** Oznake za celo stablo. `look(node)` vraća dodatke za čvor: { state, sub, edge }. `key` razdvaja više stabala. */
-    marks(root, { key = "", size = 36, look = () => ({}), ...where } = {}) {
-      const spots = tree.place(root, where), edges = [], nodes = [];
-      for (const { node, x, y, parent } of spots.values()) {
-        const { edge, ...o } = look(node), p = spots.get(parent);
-        if (p) {
-          const a = Math.atan2(y - p.y, x - p.x), r = size / 2 + 1;
-          edges.push(mark.link(`${key}e${node.id}`, p.x + r * Math.cos(a), p.y + r * Math.sin(a), x - r * Math.cos(a), y - r * Math.sin(a), { state: edge }));
-        }
-        nodes.push(mark.cell(`${key}n${node.id}`, x - size / 2, y - size / 2, size, size, node.val, { round: true, size: String(node.val).length > 3 ? 12 : 16, ...o }));
+    marks: (root, options) => treeMarks(tree.place, root, options),
+  };
+  function treeMarks(place, root, { key = "", size = 36, look = () => ({}), ...where } = {}) {
+    const spots = place(root, where), edges = [], nodes = [];
+    for (const { node, x, y, parent } of spots.values()) {
+      const { edge, ...o } = look(node), p = spots.get(parent);
+      if (p) {
+        const a = Math.atan2(y - p.y, x - p.x), r = size / 2 + 1;
+        edges.push(mark.link(`${key}e${node.id}`, p.x + r * Math.cos(a), p.y + r * Math.sin(a), x - r * Math.cos(a), y - r * Math.sin(a), { state: edge }));
       }
-      return [...edges, ...nodes];
+      nodes.push(mark.cell(`${key}n${node.id}`, x - size / 2, y - size / 2, size, size, node.val, { round: true, size: String(node.val).length > 3 ? 12 : 16, ...o }));
+    }
+    return [...edges, ...nodes];
+  }
+
+  // ---------- stablo sa proizvoljnim brojem dece ----------
+  // Čvor je { id, val, children }; isti oblik zapisa kao na LeetCode-u: posle korena i posle dece svakog čvora ide null.
+  const nary = {
+    /** Npr. "1, null, 3, 2, 4, null, 5, 6". Vraća koren ili null. */
+    parse(text) {
+      const items = text.replace(/[[\]\s]/g, "").split(",").filter(Boolean).map((t) => {
+        if (t === "null") return null;
+        if (!/^-?\d+$/.test(t)) throw new Error(`"${t}" nije ceo broj ni null`);
+        return Number(t);
+      });
+      if (!items.length) return null;
+      if (items[0] === null) throw new Error("Prazan koren ne može da ima decu");
+      if (items.length > 1 && items[1] !== null) throw new Error("Posle korena ide null");
+      let id = 0;
+      const node = (val) => ({ id: id++, val, children: [] }), root = node(items[0]), waiting = [root];
+      let at = 0;
+      for (const val of items.slice(2)) {
+        if (val === null) { at++; continue; }
+        if (!waiting[at]) throw new Error("Višak vrednosti: nema čvora kome bi pripale");
+        const child = node(val);
+        waiting[at].children.push(child); waiting.push(child);
+      }
+      return root;
     },
+    /** Obrnuto od parse, bez praznih mesta na kraju. */
+    format(root) {
+      if (!root) return "";
+      const out = [root.val, null], waiting = [root];
+      for (const n of waiting) { for (const c of n.children) { out.push(c.val); waiting.push(c); } out.push(null); }
+      while (out.at(-1) === null) out.pop();
+      return out.map(String).join(", ");
+    },
+    /** Čvorovi po nivoima: [[koren], [deca], ...]. */
+    levels(root) {
+      const out = [];
+      for (let level = root ? [root] : []; level.length; level = level.flatMap((n) => n.children)) out.push(level);
+      return out;
+    },
+    /** Svaki list dobija svoju kolonu, a roditelj stoji na sredini svoje dece. Vraća isto što i tree.place. */
+    place(root, { x = W / 2, y = 40, width = W - 80, dx = 56, dy = 62 } = {}) {
+      const out = new Map(), columns = new Map();
+      let leaves = 0;
+      const column = (n) => {
+        const own = n.children.map(column), at = own.length ? (own[0] + own.at(-1)) / 2 : leaves++;
+        columns.set(n.id, at);
+        return at;
+      };
+      if (root) column(root);
+      const step = Math.min(dx, leaves > 1 ? width / (leaves - 1) : dx);
+      const walk = (n, depth, parent) => {
+        out.set(n.id, { node: n, x: x + (columns.get(n.id) - (leaves - 1) / 2) * step, y: y + depth * dy, depth, parent });
+        for (const c of n.children) walk(c, depth + 1, n.id);
+      };
+      if (root) walk(root, 0, null);
+      return out;
+    },
+    /** Oznake kao tree.marks, sa istim `look`, `key` i `size`. */
+    marks: (root, options) => treeMarks(nary.place, root, options),
   };
 
   /** Tačke šestougla: ravni vrh i dno, šiljci levo i desno, u kutiji w × h. */
@@ -1163,5 +1224,5 @@
     fromHash();
   }
 
-  globalThis.LC = { W, mark, tree, diagram, memory, memoryView, lifeline, byteRows, tooLong, withMain, mainSource, start, findLines, forLeetCode, scrollFor, paint, paintSql, paintSh, sql, text, esc, examples };
+  globalThis.LC = { W, mark, tree, nary, diagram, memory, memoryView, lifeline, byteRows, tooLong, withMain, mainSource, start, findLines, forLeetCode, scrollFor, paint, paintSql, paintSh, sql, text, esc, examples };
 })();

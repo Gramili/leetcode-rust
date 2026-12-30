@@ -1,0 +1,30 @@
+{
+  "random": [
+    {"n": 10, "one_by_one": 95.1, "smallest_in_window": 96.1, "stack": 93.6, "separate": 111.3},
+    {"n": 100, "one_by_one": 854.0, "smallest_in_window": 684.0, "stack": 508.7, "separate": 565.3},
+    {"n": 1000, "one_by_one": 28015.4, "smallest_in_window": 29673.0, "stack": 4621.0, "separate": 5031.6},
+    {"n": 10000, "one_by_one": 2156389.7, "smallest_in_window": 2550805.8, "stack": 46353.3, "separate": 49872.2},
+    {"n": 100000, "one_by_one": null, "smallest_in_window": null, "stack": 458774.6, "separate": 518301.5}
+  ],
+  "rising": [
+    {"n": 10, "one_by_one": 79.6, "smallest_in_window": 92.2, "stack": 56.1, "separate": 75.9},
+    {"n": 100, "one_by_one": 3274.1, "smallest_in_window": 4533.9, "stack": 240.8, "separate": 260.5},
+    {"n": 1000, "one_by_one": 245090.3, "smallest_in_window": 402150.7, "stack": 1989.4, "separate": 2024.9},
+    {"n": 10000, "one_by_one": 23713840.2, "smallest_in_window": 39922648.8, "stack": 20453.2, "separate": 19585.6},
+    {"n": 100000, "one_by_one": null, "smallest_in_window": null, "stack": 196030.2, "separate": 234284.5}
+  ],
+  "falling": [
+    {"n": 10, "one_by_one": 80.8, "smallest_in_window": 83.5, "stack": 77.6, "separate": 92.7},
+    {"n": 100, "one_by_one": 648.5, "smallest_in_window": 343.5, "stack": 262.5, "separate": 285.5},
+    {"n": 1000, "one_by_one": 34942.7, "smallest_in_window": 7004.2, "stack": 1711.8, "separate": 1786.5},
+    {"n": 10000, "one_by_one": 2962157.6, "smallest_in_window": 509718.4, "stack": 15913.5, "separate": 15981.8},
+    {"n": 100000, "one_by_one": null, "smallest_in_window": null, "stack": 157508.8, "separate": 178332.7}
+  ],
+  "single": [
+    {"n": 10, "one_by_one": 47.8, "smallest_in_window": 77.0, "stack": 56.5, "separate": 72.3},
+    {"n": 100, "one_by_one": 51.7, "smallest_in_window": 289.9, "stack": 62.1, "separate": 75.2},
+    {"n": 1000, "one_by_one": 153.5, "smallest_in_window": 2308.4, "stack": 164.4, "separate": 185.3},
+    {"n": 10000, "one_by_one": 958.6, "smallest_in_window": 22478.3, "stack": 970.4, "separate": 1080.4},
+    {"n": 100000, "one_by_one": 9173.3, "smallest_in_window": 259919.0, "stack": 9166.9, "separate": 47913.2}
+  ]
+}

@@ -77,7 +77,7 @@ assert_eq!(reach(10, 3, (3..=10).rev()), [0, 3]);
 assert_eq!(reach(10, 3, 3..=10), [0, 3, 6, 9]);
 ```
 
-Prvi oblik se zove ranac 0/1, a drugi neograničeni ranac. Oba su na delu u susednim zadacima: [Combination Sum](problem:0039#tabela) ide naviše, a [Combination Sum II](problem:0040#tabela) naniže.
+Prvi oblik se zove ranac 0/1, a drugi neograničeni ranac. Oba su na delu u susednim zadacima: [Combination Sum](problem:0039#tabela) ide naviše, a [Combination Sum II](problem:0040#tabela) naniže. Zadatak [Partition Equal Subset Sum](problem:0416#tabela) ispod svakog reda crta i pogrešan, onaj koji bi nastao da petlja ide naviše.
 
 U neograničenom obliku se često traži i **najmanji broj predmeta**. Tada u polju stoji taj broj, a `|=` postaje najmanje od `1 + polje[s − w]`. Tako radi [tabela](problem:0279#tabela) u zadatku Perfect Squares, gde su predmeti kvadrati, a u opštem obliku [tabela](problem:0322#tabela) u zadatku Coin Change. Tamo se vidi i da petlja naviše može da se podeli na delove dužine `w`: unutar dela nijedno polje ne čita drugo, pa procesor obrađuje više zbirova odjednom.
 
@@ -116,6 +116,8 @@ assert_eq!(sequences(&[1, 2], 4), 5); // i 121 i 211
 
 Kad su predmeti spolja, svi primerci prvog se dodaju pre drugog, pa svaki izbor ima samo jedan redosled. Kad je spolja zbir, na svako mesto može da dođe bilo koji predmet. O toj razlici govori stranica [Kombinacije](pojam:kombinacije), a zadatak [Combination Sum IV](problem:0377#zadatak) pokazuje obe tabele jednu ispod druge.
 
+Kad svaki predmet sme najviše jednom, i brojanje ide naniže, ili čita iz kopije reda. Zadatak [Target Sum](problem:0494#podskup) tako broji upise znakova plus i minus: brojevi sa minusom čine grupu čiji se zbir zna unapred. Predmet težine nula tu udvostruči svako polje, jer izbor sa njim i izbor bez njega imaju isti zbir.
+
 ## Cela tabela u jednom broju
 
 Kad je odgovor samo da ili ne, polje tabele je jedan bit. Dodavanje predmeta težine `w` svim zbirovima odjednom je tada pomeranje za `w` mesta:
@@ -129,7 +131,7 @@ let sums: Vec<u32> = (0..64).filter(|s| (can >> s) & 1 == 1).collect();
 assert_eq!(sums, [0, 3, 4, 7, 9, 12, 13, 16]);
 ```
 
-Pomeranje čita staru vrednost u celini, pa se predmet troši jednom, kao kod petlje naniže. Jedna mašinska instrukcija zameni do 64 koraka. Ograničenje je da zbir stane u tip, dakle do 63 za `u64`. Više na stranici [Pomeranje bitova](pojam:pomeranje-bitova).
+Pomeranje čita staru vrednost u celini, pa se predmet troši jednom, kao kod petlje naniže. Jedna mašinska instrukcija zameni do 64 koraka. Ograničenje je da zbir stane u tip, dakle do 63 za `u64`. Za veće zbirove se bitovi rasporede u više reči; tako radi [izabrano rešenje](problem:0416#bitovi) za deljenje brojeva na dva jednaka dela. Više na stranici [Pomeranje bitova](pojam:pomeranje-bitova).
 
 ## Najveća vrednost
 
@@ -152,6 +154,30 @@ assert_eq!(best_value(&items, 10), 96); // dva puta po 5
 ```
 
 Primer pokazuje i zašto [pohlepni izbor](pojam:pohlepni-izbor) nije dovoljan. Predmet od 6 najviše vredi po jedinici težine, ali kad se on uzme, u ostatak od 4 ne staje ništa.
+
+## Dva ograničenja
+
+Kad predmet troši i težinu i zapreminu, tabela dobija još jednu dimenziju, a sve ostalo je isto. Unazad se ide po obe:
+
+```rust
+/// Najviše predmeta uz granice za težinu i zapreminu.
+fn most_items(items: &[(usize, usize)], weight: usize, volume: usize) -> u32 {
+    let mut best = vec![vec![0; volume + 1]; weight + 1];
+    for &(w, v) in items {
+        for a in (w..=weight).rev() {
+            for b in (v..=volume).rev() {
+                best[a][b] = best[a][b].max(best[a - w][b - v] + 1);
+            }
+        }
+    }
+    best[weight][volume]
+}
+
+// Najlakši po zbiru obe mere, (1, 1), ovde samo smeta.
+assert_eq!(most_items(&[(1, 1), (3, 0), (0, 3)], 3, 3), 2);
+```
+
+Polja ima koliko je proizvod granica, pa ih vredi izraziti u krupnijim jedinicama. Zadatak: [Ones and Zeroes](problem:0474#unazad).
 
 ## Kad se traže sami izbori
 

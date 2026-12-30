@@ -1,0 +1,35 @@
+{
+  "mixed": [
+    {"n": 2, "set_dp": 1085, "sorted_memo": 572, "trie": 322, "whole_trie": 470},
+    {"n": 10, "set_dp": 4836, "sorted_memo": 2897, "trie": 1304, "whole_trie": 1924},
+    {"n": 100, "set_dp": 53580, "sorted_memo": 32394, "trie": 19058, "whole_trie": 24949},
+    {"n": 1000, "set_dp": 474030, "sorted_memo": 319382, "trie": 227852, "whole_trie": 336505},
+    {"n": 10000, "set_dp": 5487404, "sorted_memo": 3636072, "trie": 3418004, "whole_trie": 5415436}
+  ],
+  "short": [
+    {"n": 2, "set_dp": 400, "sorted_memo": 330, "trie": 329, "whole_trie": 335},
+    {"n": 10, "set_dp": 1619, "sorted_memo": 1909, "trie": 816, "whole_trie": 981},
+    {"n": 100, "set_dp": 18039, "sorted_memo": 21156, "trie": 13397, "whole_trie": 15686},
+    {"n": 1000, "set_dp": 167867, "sorted_memo": 234179, "trie": 186567, "whole_trie": 209266},
+    {"n": 10000, "set_dp": 2014054, "sorted_memo": 2566331, "trie": 2773575, "whole_trie": 3457218}
+  ],
+  "random": [
+    {"n": 2, "set_dp": 771, "sorted_memo": 477, "trie": 437, "whole_trie": 468},
+    {"n": 10, "set_dp": 3545, "sorted_memo": 3293, "trie": 1530, "whole_trie": 1798},
+    {"n": 100, "set_dp": 39445, "sorted_memo": 36714, "trie": 16015, "whole_trie": 19750},
+    {"n": 1000, "set_dp": 363705, "sorted_memo": 400106, "trie": 219617, "whole_trie": 268024},
+    {"n": 10000, "set_dp": 3988858, "sorted_memo": 4148193, "trie": 3680070, "whole_trie": 4752220}
+  ],
+  "steps": [
+    {"n": 30, "set_dp": 75766, "sorted_memo": 174008, "trie": 18107, "whole_trie": 18985},
+    {"n": 100, "set_dp": 331667, "sorted_memo": 704772, "trie": 72251, "whole_trie": 75336},
+    {"n": 1000, "set_dp": 3213553, "sorted_memo": 7649129, "trie": 843490, "whole_trie": 869050},
+    {"n": 3000, "set_dp": 10661340, "sorted_memo": 26987018, "trie": 3133973, "whole_trie": 3250532}
+  ],
+  "all_a": [
+    {"n": 30, "set_dp": 30475, "sorted_memo": 48374, "trie": 6279, "whole_trie": 8001},
+    {"n": 100, "set_dp": 276809, "sorted_memo": 894291, "trie": 93228, "whole_trie": 104736},
+    {"n": 1000, "set_dp": 3142947, "sorted_memo": 12125420, "trie": 1279290, "whole_trie": 1406307},
+    {"n": 3000, "set_dp": 10361491, "sorted_memo": 36320670, "trie": 3947619, "whole_trie": 4472590}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "both": [
+    {"n": 10, "end_marker": 2039.9, "levels": 2096.5, "child_count": 1465.9, "two_links": 1175.1},
+    {"n": 100, "end_marker": 17566.8, "levels": 17240.4, "child_count": 11131.1, "two_links": 10077.1},
+    {"n": 1000, "end_marker": 194782.9, "levels": 159768.5, "child_count": 100036.8, "two_links": 90291.0},
+    {"n": 10000, "end_marker": 1900371.4, "levels": 1846694.2, "child_count": 1120171.1, "two_links": 993415.3}
+  ],
+  "write": [
+    {"n": 10, "end_marker": 696.1, "levels": 941.0, "child_count": 615.3, "two_links": 471.7},
+    {"n": 100, "end_marker": 5337.1, "levels": 6292.1, "child_count": 2830.5, "two_links": 2849.5},
+    {"n": 1000, "end_marker": 53578.7, "levels": 56653.2, "child_count": 22536.2, "two_links": 21608.1},
+    {"n": 10000, "end_marker": 631990.6, "levels": 743395.9, "child_count": 306832.5, "two_links": 263366.9}
+  ],
+  "read": [
+    {"n": 10, "end_marker": 1223.7, "levels": 1192.8, "child_count": 955.4, "two_links": 814.4},
+    {"n": 100, "end_marker": 12342.5, "levels": 13631.6, "child_count": 8903.3, "two_links": 9759.2},
+    {"n": 1000, "end_marker": 109089.3, "levels": 127599.7, "child_count": 98485.0, "two_links": 96923.9},
+    {"n": 10000, "end_marker": 1082067.5, "levels": 1203529.6, "child_count": 792610.6, "two_links": 697302.9}
+  ],
+  "deep": [
+    {"n": 10, "end_marker": 2460.6, "levels": 2187.5, "child_count": 1287.8, "two_links": 1083.5},
+    {"n": 100, "end_marker": 20702.8, "levels": 19596.5, "child_count": 12945.2, "two_links": 13063.4},
+    {"n": 1000, "end_marker": 211843.7, "levels": 200754.8, "child_count": 126822.1, "two_links": 135208.6},
+    {"n": 10000, "end_marker": 1714365.4, "levels": 1827181.4, "child_count": 1007850.9, "two_links": 954229.3}
+  ],
+  "wide": [
+    {"n": 10, "end_marker": 1793.2, "levels": 2157.0, "child_count": 1226.5, "two_links": 1196.5},
+    {"n": 100, "end_marker": 14996.6, "levels": 15961.9, "child_count": 10424.0, "two_links": 9315.9},
+    {"n": 1000, "end_marker": 136973.3, "levels": 136326.0, "child_count": 90069.5, "two_links": 78052.3},
+    {"n": 10000, "end_marker": 1422415.2, "levels": 1233797.2, "child_count": 779935.1, "two_links": 646572.6}
+  ]
+}

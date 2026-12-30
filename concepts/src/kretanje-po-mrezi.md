@@ -83,6 +83,13 @@ Nekad nije zatvoreno polje, nego pojedinačan **korak**. U zadatku [Interleaving
 - **Traži se samo šta je povezano**, ili koliko ima odvojenih delova: [popunjavanje oblasti](pojam:popunjavanje-oblasti), kao u zadatku [Number of Islands](problem:0200#poplava).
 - **Traže se svi putevi, ili put bez ponavljanja polja:** [vraćanje unazad](pojam:vracanje-unazad). Broj takvih puteva raste eksponencijalno.
 
+## Kad sused nije susedno polje
+
+Dva zadatka menjaju ono što se inače podrazumeva, da se sa polja prelazi na jedno od četiri okolna, i to besplatno:
+
+- **Prelaz je dugačak.** U zadatku [The Maze](problem:0490#oznake) kuglica se kotrlja do zida i samo tu može da skrene. Čvorovi pretrage su mesta gde staje, a polja preko kojih pređe se ne broje kao posećena. Dovoljno je zapamtiti u kom smeru je preko polja već prošla. Kad se traži i najkraći put, u zadatku [The Maze III](problem:0499#polje_po_polje), korak je opet jedno polje, a stanje je polje zajedno sa smerom.
+- **Mreža se ne vidi, a hod košta.** U zadatku [Robot Room Cleaner](problem:0489#povratak) robot ne može da skoči na polje sa steka, nego mora do njega da se vrati. Mapa nastaje usput, u koordinatama računatim od polaznog polja.
+
 ## Susedi u kodu
 
 Za četiri smera se susedi obično obilaze kroz spisak pomeraja. Indeksi su `usize`, pa oduzimanje na nultom redu ne sme da se uradi običnim minusom. Pomaže [checked_add_signed](pojam:checked-add-signed):

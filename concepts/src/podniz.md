@@ -107,6 +107,8 @@ Na ovome počivaju alati koji porede dve verzije datoteke: zajednički redovi su
 
 Umesto jednog zadatog teksta može da se traži osobina: da svaki član podniza bude veći od prethodnog. To je [najduži rastući podniz](pojam:najduzi-rastuci-podniz), i ima rešenje u O(n log n).
 
+Druga takva osobina je stalan korak: razlika od svakog člana do sledećeg je ista. Koliko takvih podnizova ima broji [zadatak 446](problem:0446#tabela_koraka). Kad preskakanje nije dozvoljeno, isto pitanje je mnogo lakše, [zadatak 413](problem:0413#zavrsava_se_ovde).
+
 ## Koliko ima različitih podnizova
 
 Iz „aa“ se brisanjem dobiju samo tri različita teksta: prazan, „a“ i „aa“, mada su izbora mesta četiri. Ako se broje tekstovi, a ne načini, svako slovo udvostruči broj, pa se oduzme ono što je isto slovo već jednom napravilo:
@@ -126,6 +128,8 @@ fn different(text: &str) -> u64 {
 assert_eq!(different("abc"), 8);
 assert_eq!(different("aa"), 3);
 ```
+
+Za **neprekidne** delove je isto pitanje drugačije: svaki je određen svojim krajem i dužinom. Kad uz to moraju da slede zadat redosled, kao azbuku u zadatku [Unique Substrings in Wraparound String](problem:0467#zavrsno_slovo), dovoljno je poslednje slovo i dužina. Zato se ništa ne nabraja: za svako slovo se pamti samo najveća dužina.
 
 Ime zadatka „Distinct Subsequences“ zbog toga ume da prevari: tamo se broje različiti **izbori mesta**, a ne različiti tekstovi.
 

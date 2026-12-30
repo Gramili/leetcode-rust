@@ -113,6 +113,19 @@ Tako radi izabrano rešenje zadatka [Largest BST Subtree](problem:0333#rastuci_d
 
 Redosled čvor, levo, desno kod stabla pretrage određuje ceo oblik, jer vrednost sama kaže na koju stranu ide. Nije svaki niz takav: kad se jednom ode desno od čvora, ništa manje od njega više ne sme da stigne. Provera je u zadatku [255](problem:0255#stek).
 
+Zato poruka u kojoj se čuva stablo pretrage ne mora da beleži prazna mesta. Dokaz i dva načina čitanja su u zadatku [449](problem:0449#zadatak).
+
+## Brisanje
+
+Čvor bez dece se samo skine, a čvoru sa jednim detetom to dete dođe na mesto. Teško je kad ima **dva** deteta: iznad je jedno mesto, a ispod dva podstabla. Na to mesto sme samo sused po veličini, na primer [sledbenik](pojam:sledbenik-u-stablu), najmanji čvor desnog podstabla. On nema levo dete, pa se sam lako skida.
+
+```niz
+briše se 50, sused je 60 | 10 20 30 40 [50] (60) 65 70 90
+posle brisanja           | 10 20 30 40 {60} 65 70 90
+```
+
+Može i kraće: celo levo podstablo se okači ispod najmanjeg u desnom. Red ostaje ispravan, ali stablo posle mnogo izmena postane višestruko dublje. Sva tri načina, sa izmerenim visinama, su u zadatku [Delete Node in a BST](problem:0450#prevezivanje).
+
 ## Intervali
 
 Na pravilo se može gledati i odozgo. Koren sme da bude bilo šta. Čim se ode levo od čvora 5, sve ispod mora da bude manje od 5. Ako se zatim ode desno od čvora 2, mora da bude i veće od 2. Svaki čvor tako dobija interval, a postavili su ga **svi** njegovi preci:

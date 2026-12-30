@@ -2,7 +2,7 @@
 title: Counting bits by position
 serbian: Brojanje bitova po mestu
 summary: Za svako od 32 mesta se posebno broji koliko brojeva tu ima jedinicu; ostatak deljenja otkriva bitove traženog broja.
-related: operacije-nad-bitovima, xor, prebrojavanje, pomeranje-bitova, konacni-automat
+related: operacije-nad-bitovima, xor, prebrojavanje, pomeranje-bitova, konacni-automat, hamingovo-rastojanje, pakovanje-u-bite
 ---
 ## Čemu služi
 
@@ -63,3 +63,23 @@ Vreme je O(32 · n): niz se pročita 32 puta. Za 30.000 brojeva to je oko milion
 ## Brojanje bez petlje po mestima
 
 Brojači za sva mesta mogu da stoje uspravno: jedan broj čuva cifru jedinica svih brojača, drugi cifru dvojki. Novi broj se tada dodaje sa nekoliko operacija, na svim mestima odjednom. U zadatku [Game of Life](problem:0289#red_bitova) su mesta kolone table, pa se živi susedi celog reda broje istovremeno.
+
+Ista zamisao postoji i u blažem obliku: brojači ostaju obični brojevi, ali ih po četiri stane u jedan `u32`, svaki u svoj bajt. Sabiranjem `(x >> k) & 0x0101_0101` poveća se brojač za mesta k, k + 8, k + 16 i k + 24. Bajt staje do 255, pa se posle najviše 255 brojeva mora isprazniti. Izmereno je u sceni [Četiri mesta odjednom](problem:0477#cetiri_mesta).
+
+## Zbir po svim parovima
+
+Broj jedinica na jednom mestu ne služi samo ostatku. Ako od n brojeva njih j ima jedinicu, onda ih n − j ima nulu, a parova koji se tu razlikuju ima **j · (n − j)**. Zbir [Hamingovih rastojanja](pojam:hamingovo-rastojanje) svih parova se zato dobija bez ijednog para:
+
+```rust
+fn all_pairs(nums: &[u32]) -> u64 {
+    let n = nums.len() as u64;
+    (0..32)
+        .map(|bit| nums.iter().filter(|&x| x >> bit & 1 == 1).count() as u64)
+        .map(|ones| ones * (n - ones))
+        .sum()
+}
+
+assert_eq!(all_pairs(&[4, 14, 2]), 2 + 2 + 2);
+```
+
+Dokaz je u zadatku [Total Hamming Distance](problem:0477#zadatak): isti zbir se prvo čita po parovima, a zatim po mestima.

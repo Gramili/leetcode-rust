@@ -52,6 +52,28 @@
 
 **Slepa proba ponovljena 30. 12. 2026**, sa svim karticama do `preracunavanje-jedinica` i skraćenim opisom skilla: 15 od 15 tačno (11 pokrivenih, među njima svih pet novih posle bloka 371, i 4 nepokrivena). Ograda: oba agenta su videla spisak ključnih reči iz opisa skilla. Po zamerkama je dopunjeno osam kartica i rečenica u skillu o izboru po težini; sa tim izmenama proba nije ponavljana. Nije urađeno: izvlačenje više dobitnika po težini bez ponavljanja, i sve greške odjednom u `exact_cover`.
 
+**Kartice posle bloka 401–410 (30. 12. 2026.):** novih nema; dopunjene `prva-promena-odgovora` (410) i `najjeftiniji-put` (407, put čija je najgora deonica najmanja). Predlog, nije urađeno: oblik „najgora deonica“ u `crates/methods`. Slepa proba nije ponovljena.
+
+**Kartice posle bloka 411–420 (30. 12. 2026.):** novih nema; dopunjene `najduzi-deo` (413), `najveci-k` (414), `izbor-do-zbira` (416), `krug-u-lancu` (418, stanje posle ogromnog broja koraka) i `povezane-oblasti` (417, 419). Predlog, nije urađeno: `reachable_from` sa uslovom nad prelazom, a ne samo nad poljem. Slepa proba nije ponovljena.
+
+**Kartice posle bloka 421–430 (30. 12. 2026.):** novih nema; dopunjene `najduzi-deo` (424, isti uz najviše k izuzetaka), `sve-kombinacije` (425) i `stablo` (427, 428, 429). Slepa proba nije ponovljena.
+
+**Kartice posle bloka 431–440 (30. 12. 2026.):** nova `najcesci-uz-promene` (432, modul `live_counts`); dopunjene `stablo` (431), `zbir-dela-niza` (437), `najmanje-koraka` (433), `najvece-istovremeno` (435, jedna sala i što više termina), `opseg-u-uredjenom` (436), `tekst-u-tekstu` (438) i `izraz-iz-teksta` (439). Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlog, nije urađeno: `most_compatible` u `overlap_peak`.
+
+**Kartice posle bloka 441–450 (30. 12. 2026.):** novih nema; dopunjene `bez-duplikata` (442), `slobodan-broj` (448), `grupisanje` (443, 447), `redosled-zavisnosti` (444, kad je redosled jedini mogući) i `stablo` (449, 450). Bez kartice su 441, 445 i 446.
+
+**Kartice posle bloka 451–460 (30. 12. 2026.):** nova `najmanji-dovoljan` (455, modul `smallest_enough`); dopunjene `grupisanje` (451), `najvece-istovremeno` (452), `izbor-do-zbira` (454), `krug-u-lancu` (457), `prva-promena-odgovora` (458), `tekst-u-tekstu` (459) i `lru-kes` (460). Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlog, nije urađeno: LFU oblik u `crates/methods`.
+
+**Kartice posle bloka 461–470 (30. 12. 2026.):** nova `poravnanje-dugova` (465, modul `settle_up`); dopunjene `najveci-k` (462), `povezane-oblasti` (463), `krug-u-lancu` (466) i `slucajan-clan` (470). Opis skilla je dopunjen, a slepa proba nije ponovljena. Predlog, nije urađeno: skok kroz krug sa budžetom u `cycle_in_chain`.
+
+**Kartice posle bloka 471–480 (30. 12. 2026.):** nova `klizni-percentil` (480, modul `rolling_ranks`); dopunjene `rastavljanje-na-reci` (472), `izbor-do-zbira` (473, 474) i `najblizi-dogadjaj` (475). Opis skilla je dopunjen, a slepa proba nije ponovljena. Zadatku 149 je dodat pojam „Cross product“.
+
+**Kartice posle bloka 481–490 (30. 12. 2026.):** novih kartica nema; dopunjene `najduzi-deo` (485, 487) i `povezane-oblasti` (490). Skill nije menjan.
+
+**Kartice posle bloka 491–500 (30. 12. 2026.):** nova `izbor-po-tezini` (497, modul `weighted_pick`); dopunjene `izbor-do-zbira` (494), `spajanje-opsega` (495), `najblizi-dogadjaj` (496), `neslaganje-redosleda` (493), `najjeftiniji-put` (499) i `najmanje-koraka`. Opis skilla je dopunjen. Predlog, nije urađeno: kartica „prvi sledeći veći ili manji“ uz zadatke 84 i 85, koji i dalje čekaju.
+
+**Slepa proba ponovljena 30. 12. 2026. uveče**, sa svim karticama do `izbor-po-tezini`: 15 od 15 tačno (11 pokrivenih, među njima svih pet novih posle bloka 431, i 4 nepokrivena). Po zamerkama je dopunjeno šest kartica, među njima netačan savet u `najduzi-deo` („oduzmi prekid“), i spisak nepokrivenog u skillu; sa tim izmenama proba nije ponavljana. Nije urađeno: opšta funkcija za stanje i zbir posle ogromnog broja koraka (418), sve greške odjednom u `exact_cover` i `parents`, oznaka slabog pogotka u `nadji.mjs`.
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.

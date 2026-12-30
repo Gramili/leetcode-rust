@@ -1,0 +1,37 @@
+{
+  "small": [
+    {"n": 1, "all_points": 30.8, "reservoir": 43.2, "prefix_sums": 37.1, "alias": 40.7, "scan": 33.7},
+    {"n": 10, "all_points": 38.6, "reservoir": 104.0, "prefix_sums": 53.4, "alias": 47.7, "scan": 47.2},
+    {"n": 100, "all_points": 32.1, "reservoir": 717.2, "prefix_sums": 61.0, "alias": 50.6, "scan": 74.6},
+    {"n": 1000, "all_points": 36.1, "reservoir": 6806.1, "prefix_sums": 76.7, "alias": 57.0, "scan": 391.3},
+    {"n": 10000, "all_points": 101.3, "reservoir": 73158.6, "prefix_sums": 120.4, "alias": 75.8, "scan": 3261.4}
+  ],
+  "large": [
+    {"n": 1, "all_points": 37.0, "reservoir": 40.8, "prefix_sums": 37.5, "alias": 41.6, "scan": 33.7},
+    {"n": 10, "all_points": null, "reservoir": 110.3, "prefix_sums": 51.9, "alias": 48.9, "scan": 45.5},
+    {"n": 100, "all_points": null, "reservoir": 738.6, "prefix_sums": 60.9, "alias": 51.2, "scan": 77.0},
+    {"n": 1000, "all_points": null, "reservoir": 6901.6, "prefix_sums": 80.9, "alias": 57.5, "scan": 362.8},
+    {"n": 10000, "all_points": null, "reservoir": 69082.9, "prefix_sums": 129.9, "alias": 87.0, "scan": 3248.7}
+  ],
+  "skewed": [
+    {"n": 1, "all_points": 94.8, "reservoir": 39.9, "prefix_sums": 37.2, "alias": 41.8, "scan": 33.6},
+    {"n": 10, "all_points": null, "reservoir": 107.6, "prefix_sums": 48.5, "alias": 48.5, "scan": 33.6},
+    {"n": 100, "all_points": null, "reservoir": 746.8, "prefix_sums": 57.4, "alias": 47.2, "scan": 88.4},
+    {"n": 1000, "all_points": null, "reservoir": 7956.9, "prefix_sums": 72.3, "alias": 44.6, "scan": 421.6},
+    {"n": 10000, "all_points": null, "reservoir": 69769.4, "prefix_sums": 98.5, "alias": 71.0, "scan": 4208.3}
+  ],
+  "build": [
+    {"n": 1, "all_points": 443818.3, "reservoir": 14.0, "prefix_sums": 38.9, "alias": 99.1, "scan": 36.3},
+    {"n": 10, "all_points": null, "reservoir": 18.2, "prefix_sums": 69.4, "alias": 341.4, "scan": 64.8},
+    {"n": 100, "all_points": null, "reservoir": 34.9, "prefix_sums": 372.4, "alias": 1754.6, "scan": 334.5},
+    {"n": 1000, "all_points": null, "reservoir": 237.0, "prefix_sums": 3201.3, "alias": 15131.1, "scan": 3069.9},
+    {"n": 10000, "all_points": null, "reservoir": 1230.5, "prefix_sums": 32053.3, "alias": 181890.6, "scan": 33271.2}
+  ],
+  "session": [
+    {"n": 1, "all_points": 398905.2, "reservoir": 434511.1, "prefix_sums": 359369.9, "alias": 470557.7, "scan": 352223.4},
+    {"n": 10, "all_points": null, "reservoir": 997948.0, "prefix_sums": 522305.8, "alias": 466616.9, "scan": 473051.7},
+    {"n": 100, "all_points": null, "reservoir": 7149650.0, "prefix_sums": 597381.2, "alias": 472263.3, "scan": 764863.8},
+    {"n": 1000, "all_points": null, "reservoir": 68945953.0, "prefix_sums": 743633.6, "alias": 531361.3, "scan": 3668373.0},
+    {"n": 10000, "all_points": null, "reservoir": 692210366.0, "prefix_sums": 1127206.0, "alias": 875906.0, "scan": 32178558.0}
+  ]
+}

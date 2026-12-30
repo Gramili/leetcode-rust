@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross product</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Cross product</h1><p><b>Vektorski proizvod.</b> Dva množenja i jedno oduzimanje kažu da li se skreće levo, desno ili ide pravo, bez uglova i bez deljenja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Mnoga pitanja o tačkama u ravni svode se na jedno: <b>sa koje strane?</b> Da li put skreće ulevo ili udesno, da li je tačka iznad ili ispod prave, da li su tri tačke na istoj pravoj. Za sva ta pitanja je dovoljan isti kratak račun nad celim brojevima.</p>
+<p>Vektor je pomeraj od jedne tačke do druge: od a = (1, 1) do b = (4, 2) vektor je (3, 1). Za dva vektora u = (x₁, y₁) i v = (x₂, y₂) vektorski proizvod u ravni je broj</p>
+<p><b>u × v = x₁ · y₂ − y₁ · x₂</b></p>
+<p>Važan je pre svega njegov znak:</p>
+<div class="scroll"><table><thead><tr><th>znak</th><th>značenje, kad y raste nagore</th></tr></thead><tbody><tr><td>pozitivan</td><td>v je okrenut ulevo od u</td></tr><tr><td>negativan</td><td>v je okrenut udesno od u</td></tr><tr><td>nula</td><td>isti ili suprotan pravac</td></tr></tbody></table></div>
+<pre>type <span class="t-ty">Point</span> = (<span class="t-ty">i64</span>, <span class="t-ty">i64</span>);
+
+<span class="t-com">/// Pozitivno: put a → b → c skreće ulevo. Negativno: udesno. Nula: pravo.</span>
+<span class="t-kw">fn</span> turn(a: <span class="t-ty">Point</span>, b: <span class="t-ty">Point</span>, c: <span class="t-ty">Point</span>) -&gt; <span class="t-ty">i64</span> {
+    (b.<span class="t-num">0</span> - a.<span class="t-num">0</span>) * (c.<span class="t-num">1</span> - b.<span class="t-num">1</span>) - (b.<span class="t-num">1</span> - a.<span class="t-num">1</span>) * (c.<span class="t-num">0</span> - b.<span class="t-num">0</span>)
+}
+
+assert!(turn((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">3</span>, <span class="t-num">1</span>)) &gt; <span class="t-num">0</span>); <span class="t-com">// ulevo</span>
+assert!(turn((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">3</span>, -<span class="t-num">1</span>)) &lt; <span class="t-num">0</span>); <span class="t-com">// udesno</span>
+assert_eq!(turn((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">5</span>, <span class="t-num">0</span>)), <span class="t-num">0</span>); <span class="t-com">// pravo</span>
+assert_eq!(turn((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>), (<span class="t-num">1</span>, <span class="t-num">0</span>)), <span class="t-num">0</span>); <span class="t-com">// nazad: i to je nula</span></pre>
+<p>Poslednji red je važan: nula znači samo da su tačke na istoj pravoj. Da li se ide dalje ili se vraća, znak ne kaže.</p></div></section>
+<section><h3>Zašto radi</h3><div><p>Proizvod je <b>površina</b> paralelograma koji razapinju dva vektora, sa znakom. Neka je u = (3, 0), dakle duž vodoravne ose. Tada je u × v = 3 · y₂: osnova puta visina. Ako v ide nagore, visina je pozitivna, a ako ide nadole, negativna. Kad se oba vektora zajedno okrenu za isti ugao, površina se ne menja, pa isto važi i u svakom drugom položaju.</p>
+<p>Trougao sa temenima a, b i c je polovina tog paralelograma. Zato je apsolutna vrednost proizvoda tačno <b>dvostruka površina trougla</b>, a ona je nula kad su tačke na istoj pravoj.</p>
+<pre><span class="t-kw">fn</span> double_area(a: (<span class="t-ty">i64</span>, <span class="t-ty">i64</span>), b: (<span class="t-ty">i64</span>, <span class="t-ty">i64</span>), c: (<span class="t-ty">i64</span>, <span class="t-ty">i64</span>)) -&gt; <span class="t-ty">i64</span> {
+    ((b.<span class="t-num">0</span> - a.<span class="t-num">0</span>) * (c.<span class="t-num">1</span> - a.<span class="t-num">1</span>) - (b.<span class="t-num">1</span> - a.<span class="t-num">1</span>) * (c.<span class="t-num">0</span> - a.<span class="t-num">0</span>)).abs()
+}
+<span class="t-com">// Osnova 4, visina 3: površina 6, dvostruka 12.</span>
+assert_eq!(double_area((<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">4</span>, <span class="t-num">0</span>), (<span class="t-num">1</span>, <span class="t-num">3</span>)), <span class="t-num">12</span>);</pre></div></section>
+<section><h3>Zašto ne nagib ili ugao</h3><div><p>Nagib je količnik (y₂ − y₁) / (x₂ − x₁). Uspravna prava tada deli nulom, a deljenje celih brojeva odbacuje ostatak. Ugao traži <code>atan2</code> i <code>f64</code>, dakle zaokruživanje. Vektorski proizvod je isto poređenje posle množenja sa oba imenioca: samo celi brojevi, tačno, i bez posebnog slučaja.</p>
+<pre><span class="t-com">// Nagibi 1/3 i 2/7 su različiti, a celobrojno deljenje oba svede na 0.</span>
+assert_eq!(<span class="t-num">1</span> / <span class="t-num">3</span>, <span class="t-num">2</span> / <span class="t-num">7</span>);
+assert_ne!(<span class="t-num">1</span> * <span class="t-num">7</span> - <span class="t-num">3</span> * <span class="t-num">2</span>, <span class="t-num">0</span>);</pre></div></section>
+<section><h3>Gde se koristi</h3><div><ul><li><b>Konveksnost.</b> U zadatku <a href="../problems/leetcode_0469_convex_polygon/index.html#skretanja">Convex Polygon</a> se znak gleda u svakom temenu. Ako ima i levih i desnih skretanja, poligon ima udubljenje.</li><li><b>Strana prave.</b> U <a href="../problems/leetcode_0469_convex_polygon/index.html#stranice">istom zadatku</a>, sporije rešenje za svaku stranicu pita sa koje je strane svako teme.</li><li><b>Omotač.</b> <a href="konveksni-omotac.html">Konveksni omotač</a> izbacuje tačku kad bi se preko nje skrenulo na pogrešnu stranu.</li><li><b>Tačke na istoj pravoj.</b> <a href="../problems/leetcode_0149_max_points_on_line/index.html#gruba_sila">Max Points on a Line</a> broji tačke za koje je proizvod nula.</li><li><b>Poredak po uglu.</b> U <a href="../problems/leetcode_0149_max_points_on_line/index.html#uredjivanje">istom zadatku</a> se smerovi uređuju proizvodom umesto uglom. To važi samo dok su svi smerovi unutar pola kruga.</li></ul></div></section>
+<section><h3>Površina celog poligona</h3><div><p>Zbir proizvoda uzastopnih temena daje dvostruku površinu bilo kog prostog poligona. Znak zbira kaže smer obilaska:</p>
+<pre><span class="t-kw">fn</span> double_area(points: &amp;[(<span class="t-ty">i64</span>, <span class="t-ty">i64</span>)]) -&gt; <span class="t-ty">i64</span> {
+    <span class="t-kw">let</span> next = points.iter().cycle().skip(<span class="t-num">1</span>);
+    points.iter().zip(next).map(|(p, q)| p.<span class="t-num">0</span> * q.<span class="t-num">1</span> - p.<span class="t-num">1</span> * q.<span class="t-num">0</span>).sum()
+}
+<span class="t-kw">let</span> square = [(<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">5</span>, <span class="t-num">0</span>), (<span class="t-num">5</span>, <span class="t-num">5</span>), (<span class="t-num">0</span>, <span class="t-num">5</span>)];
+assert_eq!(double_area(&amp;square), <span class="t-num">50</span>); <span class="t-com">// suprotno od kazaljke</span>
+<span class="t-kw">let</span> <span class="t-kw">mut</span> back = square;
+back.reverse();
+assert_eq!(double_area(&amp;back), -<span class="t-num">50</span>); <span class="t-com">// u smeru kazaljke</span></pre></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Prekoračenje.</b> Množe se dve razlike. Za koordinate do 10⁴ proizvod razlika je do 4 · 10⁸, i sve staje u <code>i32</code>. Za koordinate do 10⁶ je već 4 · 10¹², pa treba <code>i64</code>. Pretvori brojeve <b>pre</b> oduzimanja i množenja.</li><li><b>Redosled.</b> u × v i v × u imaju suprotan znak. Zamena dva argumenta okrene svaki odgovor.</li><li><b>Smer ose.</b> Na ekranu y obično raste nadole, pa su levo i desno zamenjeni.</li><li><b>Decimalne koordinate.</b> Sa <code>f64</code> rezultat blizu nule nije pouzdan: tri tačke koje su na istoj pravoj umeju da daju sićušan broj bilo kog znaka.</li><li><b>Nije skalarni proizvod.</b> x₁ · x₂ + y₁ · y₂ govori o tome da li je ugao oštar ili tup, a ne o strani.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0149_max_points_on_line/index.html">149. Max Points on a Line</a>: Najveći broj tačaka u ravni koje leže na jednoj pravoj.</li><li><a href="../problems/leetcode_0469_convex_polygon/index.html">469. Convex Polygon</a>: Da li je prost poligon, zadat redom temena, bez udubljenja?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="konveksni-omotac.html">Convex hull</a><a class="tag" href="najveci-zajednicki-delilac.html">Greatest common divisor</a><a class="tag" href="i64-from.html">i64::from</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="sort-by.html">sort_by</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":39,"of":202,"prev":{"name":"Counting bits by position","href":"brojanje-bitova-po-mestu.html"},"next":{"name":"Cycle and stride","href":"ciklus-i-korak.html"}}]);</script>
+</body>
+</html>

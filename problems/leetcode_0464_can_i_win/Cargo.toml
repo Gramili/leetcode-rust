@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0464_can_i_win"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

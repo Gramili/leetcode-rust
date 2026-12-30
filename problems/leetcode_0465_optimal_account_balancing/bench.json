@@ -1,0 +1,26 @@
+{
+  "spread": [
+    {"n": 3, "backtracking": 135.3, "zero_groups": 169.3, "zero_moments": 159.5, "greedy": 100.0},
+    {"n": 6, "backtracking": 1299.4, "zero_groups": 375.4, "zero_moments": 398.3, "greedy": 234.1},
+    {"n": 9, "backtracking": 43458.5, "zero_groups": 1392.3, "zero_moments": 1929.8, "greedy": 381.6},
+    {"n": 12, "backtracking": 507895.7, "zero_groups": 2144.2, "zero_moments": 2901.5, "greedy": 457.9}
+  ],
+  "small": [
+    {"n": 3, "backtracking": 123.0, "zero_groups": 163.4, "zero_moments": 151.7, "greedy": 99.0},
+    {"n": 6, "backtracking": 396.0, "zero_groups": 276.7, "zero_moments": 257.2, "greedy": 205.5},
+    {"n": 9, "backtracking": 1271.4, "zero_groups": 621.7, "zero_moments": 549.9, "greedy": 317.2},
+    {"n": 12, "backtracking": 1210.6, "zero_groups": 820.2, "zero_moments": 615.8, "greedy": 370.9}
+  ],
+  "trios": [
+    {"n": 3, "backtracking": 119.7, "zero_groups": 164.9, "zero_moments": 161.2, "greedy": 100.0},
+    {"n": 6, "backtracking": 202.5, "zero_groups": 431.1, "zero_moments": 416.9, "greedy": 159.1},
+    {"n": 9, "backtracking": 295.5, "zero_groups": 3304.5, "zero_moments": 2052.4, "greedy": 210.9},
+    {"n": 12, "backtracking": 288.6, "zero_groups": 68107.2, "zero_moments": 17773.5, "greedy": 265.7}
+  ],
+  "linked": [
+    {"n": 3, "backtracking": 129.6, "zero_groups": 163.7, "zero_moments": 159.8, "greedy": 98.5},
+    {"n": 6, "backtracking": 1305.4, "zero_groups": 390.3, "zero_moments": 417.4, "greedy": 236.1},
+    {"n": 9, "backtracking": 43221.2, "zero_groups": 1392.4, "zero_moments": 1906.8, "greedy": 381.4},
+    {"n": 12, "backtracking": 3309123.0, "zero_groups": 8072.4, "zero_moments": 14547.6, "greedy": 535.4}
+  ]
+}

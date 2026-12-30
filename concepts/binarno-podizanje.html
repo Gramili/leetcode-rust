@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary lifting</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Binary lifting</h1><p><b>Skokovi po stepenima dvojke.</b> Kad svako stanje vodi u tačno jedno sledeće, iz tabele za jedan korak se napravi tabela za dva, pa za četiri, osam... Bilo koji broj koraka se sastavi od nekoliko takvih skokova.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>Zamisli mesta od kojih svako pokazuje na jedno sledeće: zaposleni na svog šefa, polje na polje na koje se skače, stanje mašine na stanje posle jednog otkucaja. Pitanje je gde se stigne posle k koraka. Hodanje traži k koraka, a k ume da bude milijarda.</p>
+<p>Tabela za jedan korak već postoji. Tabela za <b>dva</b> koraka se dobije iz nje: napravi korak, pa još jedan odande. Iz tabele za dva na isti način nastane tabela za četiri, pa za osam:</p>
+<div class="strip"><div class="step"><span>mesto        </span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div><div class="step"><span>posle 1 korak</span><div class="cells"><span class="c active"><b>3</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>5</b></span><span class="c "><b>2</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>posle 2      </span><div class="cells"><span class="c "><b>5</b></span><span class="c active"><b>3</b></span><span class="c "><b>0</b></span><span class="c "><b>4</b></span><span class="c "><b>1</b></span><span class="c "><b>2</b></span></div></div><div class="step"><span>posle 4      </span><div class="cells"><span class="c "><b>2</b></span><span class="c "><b>4</b></span><span class="c active"><b>5</b></span><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>0</b></span></div></div></div>
+<p>Drugi red se čita ovako: iz 0 se jednim korakom stigne u 3, a iz 3 u 5, pa u redu za dva koraka ispod 0 piše 5. Za milijardu koraka je dovoljno 30 tabela.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Dve stvari moraju da važe:</p>
+<ul><li><b>Korak zavisi samo od mesta</b>, a ne i od toga koliko je koraka već napravljeno. Zato dva puta po četiri koraka daje isto što i osam.</li><li><b>Svaki broj je zbir različitih stepena dvojke.</b> 13 = 8 + 4 + 1, što se vidi iz <a href="binarni-zapis.html">binarnog zapisa</a> <code>1101</code>. Skokovi dužine 8, 4 i 1 zajedno čine 13 koraka, i to bilo kojim redom, jer su svi sastavljeni od istog koraka.</li></ul>
+<pre><span class="t-com">/// Gde se stigne iz mesta `from` posle k koraka.</span>
+<span class="t-kw">fn</span> after_steps(next: &amp;[<span class="t-ty">usize</span>], from: <span class="t-ty">usize</span>, <span class="t-kw">mut</span> k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> jump = next.to_vec(); <span class="t-com">// skok dužine 1</span>
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> at = from;
+    <span class="t-kw">while</span> k &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> k % <span class="t-num">2</span> == <span class="t-num">1</span> {
+            at = jump[at]; <span class="t-com">// skok ove dužine ulazi u zbir</span>
+        }
+        <span class="t-com">// dvostruko duži skok: dva ista jedan za drugim</span>
+        jump = jump.iter().map(|&amp;middle| jump[middle]).collect();
+        k /= <span class="t-num">2</span>;
+    }
+    at
+}
+
+<span class="t-kw">let</span> next = [<span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">2</span>, <span class="t-num">4</span>];
+assert_eq!(after_steps(&amp;next, <span class="t-num">0</span>, <span class="t-num">1</span>), <span class="t-num">3</span>);
+assert_eq!(after_steps(&amp;next, <span class="t-num">0</span>, <span class="t-num">4</span>), <span class="t-num">2</span>);
+assert_eq!(after_steps(&amp;next, <span class="t-num">0</span>, <span class="t-num">1_000_000_000</span>), <span class="t-num">2</span>);</pre>
+<p>Ovo je isto što i <a href="brzo-stepenovanje.html">brzo stepenovanje</a>, samo što se umesto broja množi ceo korak sa samim sobom. Kad je korak matrica, isti postupak se zove <a href="stepenovanje-matrice.html">stepenovanje matrice</a>.</p></div></section>
+<section><h3>Uz skok može da ide i zbir</h3><div><p>Često nije važno samo gde se stiglo, nego i koliko je usput skupljeno. Tada tabela pamti dva broja, a kod udvostručavanja se zbirovi saberu. U zadatku <a href="../problems/leetcode_0466_count_the_repetitions/index.html#udvostrucavanje">Count The Repetitions</a> je dovoljan i jedan broj: koliko se slova uzme u jednoj kopiji reči. Novo mesto je tada staro mesto plus taj broj, u krug.</p>
+<pre><span class="t-com">/// Koliko se ukupno skupi za k koraka, kad iz mesta p korak vodi na</span>
+<span class="t-com">/// next[p] i donosi gain[p].</span>
+<span class="t-kw">fn</span> collected(next: &amp;[<span class="t-ty">usize</span>], gain: &amp;[<span class="t-ty">u64</span>], <span class="t-kw">mut</span> k: <span class="t-ty">u64</span>) -&gt; <span class="t-ty">u64</span> {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> jump: <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">u64</span>)&gt; =
+        next.iter().copied().zip(gain.iter().copied()).collect();
+    <span class="t-kw">let</span> (<span class="t-kw">mut</span> at, <span class="t-kw">mut</span> total) = (<span class="t-num">0</span>, <span class="t-num">0</span>);
+    <span class="t-kw">while</span> k &gt; <span class="t-num">0</span> {
+        <span class="t-kw">if</span> k % <span class="t-num">2</span> == <span class="t-num">1</span> {
+            total += jump[at].<span class="t-num">1</span>;
+            at = jump[at].<span class="t-num">0</span>;
+        }
+        jump = jump
+            .iter()
+            .map(|&amp;(middle, first)| (jump[middle].<span class="t-num">0</span>, first + jump[middle].<span class="t-num">1</span>))
+            .collect();
+        k /= <span class="t-num">2</span>;
+    }
+    total
+}
+
+<span class="t-com">// 0 → 1 → 2 → 1 → 2 ... donosi 5, pa naizmenično 1 i 10</span>
+assert_eq!(collected(&amp;[<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">1</span>], &amp;[<span class="t-num">5</span>, <span class="t-num">1</span>, <span class="t-num">10</span>], <span class="t-num">4</span>), <span class="t-num">5</span> + <span class="t-num">1</span> + <span class="t-num">10</span> + <span class="t-num">1</span>);</pre></div></section>
+<section><h3>Mnogo pitanja nad istim koracima</h3><div><p>Prava korist dolazi kad se pita mnogo puta. Sve tabele se tada <b>sačuvaju</b>, i svako pitanje „gde je mesto p posle k koraka“ košta najviše jedan skok po tabeli. Najpoznatiji primer je predak k nivoa iznad u stablu:</p>
+<pre><span class="t-com">/// up[j][v]: predak čvora v, 2^j nivoa iznad. Koren pokazuje na sebe.</span>
+<span class="t-kw">fn</span> build(parent: &amp;[<span class="t-ty">usize</span>], levels: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> up = vec![parent.to_vec()];
+    <span class="t-kw">for</span> j <span class="t-kw">in</span> <span class="t-num">1</span>..levels {
+        <span class="t-kw">let</span> half = &amp;up[j - <span class="t-num">1</span>];
+        up.push(half.iter().map(|&amp;middle| half[middle]).collect());
+    }
+    up
+}
+
+<span class="t-kw">fn</span> ancestor(up: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;], v: <span class="t-ty">usize</span>, k: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">let</span> used = (<span class="t-num">0</span>..up.len()).filter(|j| k &gt;&gt; j &amp; <span class="t-num">1</span> == <span class="t-num">1</span>);
+    used.fold(v, |at, j| up[j][at])
+}
+
+<span class="t-com">// lanac 5 → 4 → 3 → 2 → 1 → 0</span>
+<span class="t-kw">let</span> up = build(&amp;[<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">4</span>], <span class="t-num">3</span>);
+assert_eq!(ancestor(&amp;up, <span class="t-num">5</span>, <span class="t-num">3</span>), <span class="t-num">2</span>);
+assert_eq!(ancestor(&amp;up, <span class="t-num">5</span>, <span class="t-num">5</span>), <span class="t-num">0</span>);
+assert_eq!(ancestor(&amp;up, <span class="t-num">2</span>, <span class="t-num">7</span>), <span class="t-num">0</span>); <span class="t-com">// preko korena se ne ide</span></pre>
+<p>Isti spisak tabela služi i za <b>traženje granice</b>: koliko se najviše koraka sme napraviti a da neki uslov još važi. Kreće se od najdužeg skoka, i skok se prihvati samo ako uslov posle njega još važi. To je <a href="binarna-pretraga.html">binarna pretraga</a> po broju koraka.</p></div></section>
+<section><h3>Cena</h3><div><p>Za n mesta i najviše K koraka priprema traje O(n log K), a jedno pitanje O(log K). Ako se čuvaju sve tabele, zauzimaju O(n log K) memorije. Za jedno pitanje je dovoljna samo poslednja, dakle O(n).</p></div></section>
+<section><h3>Ili traženje kruga</h3><div><p>Kad je mesta konačno mnogo, hod se pre ili kasnije <a href="ciklus-i-korak.html">zatvori u krug</a>, i veliki broj koraka može da se preskoči deljenjem. Koje je bolje?</p>
+<ul><li><b>Jedno pitanje iz jednog početka:</b> krug. Obilazi samo mesta na koja se stvarno stiže, a ovde se tabela pravi za sva.</li><li><b>Mnogo pitanja iz raznih početaka:</b> skokovi. Priprema se plati jednom, a mesto u krugu nije potrebno tražiti.</li><li><b>Hod koji se završava</b> (stablo, lista): kruga nema, pa ostaju skokovi.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zauzimanje cele tabele odjednom.</b> Nova tabela mora da se računa iz cele stare. Ako se upisuje u isti niz, kasnija mesta čitaju već udvostručene vrednosti.</li><li><b>Mesto sa kog nema dalje.</b> Neka pokazuje na sebe ili na posebno, dodato mesto. Inače svako čitanje traži proveru.</li><li><b>Zbir koji raste.</b> Uz skokove dužine 2ᵏ i zbirovi rastu, i poslednja tabela ume da bude i dvostruko veća od potrebne. Tip bira ona, a ne odgovor.</li><li><b>Korak koji zavisi od vremena.</b> Ako pravilo nije isto u svakom koraku, dva puta po četiri nije osam, i metoda ne važi.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0466_count_the_repetitions/index.html">466. Count The Repetitions</a>: Koliko puta zaredom ponovljena reč s2 može da se dobije brisanjem slova iz ponovljene reči s1.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="ciklus-i-korak.html">Cycle and stride</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="stepenovanje-matrice.html">Matrix exponentiation</a><a class="tag" href="memoizacija.html">Memoization</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":13,"of":202,"prev":{"name":"Bidirectional BFS","href":"dvosmerna-pretraga-u-sirinu.html"},"next":{"name":"Binary representation","href":"binarni-zapis.html"}}]);</script>
+</body>
+</html>

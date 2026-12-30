@@ -1,0 +1,37 @@
+{
+  "mixed": [
+    {"n": 5, "recursion": 53.8, "right_to_left": 81.9, "skip_branch": 51.8, "every_char": 53.7},
+    {"n": 29, "recursion": 128.6, "right_to_left": 168.2, "skip_branch": 76.1, "every_char": 90.8},
+    {"n": 101, "recursion": 385.0, "right_to_left": 429.8, "skip_branch": 113.7, "every_char": 195.5},
+    {"n": 1001, "recursion": 3434.7, "right_to_left": 3623.2, "skip_branch": 384.6, "every_char": 1399.1},
+    {"n": 10000, "recursion": 33805.0, "right_to_left": 35119.1, "skip_branch": 3293.2, "every_char": 14736.1}
+  ],
+  "first": [
+    {"n": 5, "recursion": 53.7, "right_to_left": 82.1, "skip_branch": 52.1, "every_char": 53.9},
+    {"n": 29, "recursion": 97.2, "right_to_left": 130.6, "skip_branch": 66.6, "every_char": 84.5},
+    {"n": 101, "recursion": 326.7, "right_to_left": 370.1, "skip_branch": 115.5, "every_char": 236.0},
+    {"n": 1001, "recursion": 3869.1, "right_to_left": 2508.7, "skip_branch": 581.6, "every_char": 2773.9},
+    {"n": 10000, "recursion": 44789.6, "right_to_left": 20912.9, "skip_branch": 5271.8, "every_char": 27983.4}
+  ],
+  "second": [
+    {"n": 5, "recursion": 53.8, "right_to_left": 82.2, "skip_branch": 52.3, "every_char": 54.1},
+    {"n": 29, "recursion": 102.1, "right_to_left": 134.5, "skip_branch": 58.9, "every_char": 63.5},
+    {"n": 101, "recursion": 267.5, "right_to_left": 294.6, "skip_branch": 62.4, "every_char": 64.9},
+    {"n": 1001, "recursion": 2041.8, "right_to_left": 2227.8, "skip_branch": 93.9, "every_char": 95.1},
+    {"n": 10000, "recursion": 21290.5, "right_to_left": 21613.1, "skip_branch": 439.4, "every_char": 439.3}
+  ],
+  "last": [
+    {"n": 5, "recursion": 53.7, "right_to_left": 77.3, "skip_branch": 47.1, "every_char": 49.3},
+    {"n": 29, "recursion": 100.4, "right_to_left": 107.2, "skip_branch": 60.5, "every_char": 71.8},
+    {"n": 101, "recursion": 267.5, "right_to_left": 208.5, "skip_branch": 105.4, "every_char": 152.9},
+    {"n": 1001, "recursion": 2045.9, "right_to_left": 1385.7, "skip_branch": 648.2, "every_char": 1040.2},
+    {"n": 10000, "recursion": 21371.2, "right_to_left": 13156.0, "skip_branch": 5998.5, "every_char": 9947.7}
+  ],
+  "skipped": [
+    {"n": 5, "recursion": 53.6, "right_to_left": 77.0, "skip_branch": 46.9, "every_char": 49.3},
+    {"n": 29, "recursion": 120.3, "right_to_left": 154.9, "skip_branch": 58.9, "every_char": 103.9},
+    {"n": 101, "recursion": 381.8, "right_to_left": 426.7, "skip_branch": 108.2, "every_char": 291.2},
+    {"n": 1001, "recursion": 3450.4, "right_to_left": 3611.3, "skip_branch": 576.8, "every_char": 2539.5},
+    {"n": 10000, "recursion": 33878.9, "right_to_left": 35289.1, "skip_branch": 5289.3, "every_char": 25000.8}
+  ]
+}

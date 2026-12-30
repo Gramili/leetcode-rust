@@ -88,6 +88,8 @@ assert_eq!(AREA, 144);
 assert_eq!(square(3), 9); // radi i kao obična funkcija
 ```
 
+To je korisno kad se ista stvar računa i za poznate i za nepoznate podatke. U zadatku [Keyboard Row](problem:0500#maske) jedna funkcija pravi masku slova za tri reda tastature, pri prevođenju, i za svaku reč, dok program radi.
+
 ## Greška se vidi pri prevođenju
 
 Prekoračenje ili pogrešan indeks u konstanti ne čeka pokretanje programa:

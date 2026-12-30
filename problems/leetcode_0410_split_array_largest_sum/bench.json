@@ -1,0 +1,32 @@
+{
+  "one": [
+    {"n": 10, "table": 109.6, "moving_cut": 156.2, "answer_search": 62.4, "wide": 244.5, "jumps": 86.5},
+    {"n": 100, "table": 311.0, "moving_cut": 363.8, "answer_search": 185.6, "wide": 1937.7, "jumps": 361.1},
+    {"n": 300, "table": 775.1, "moving_cut": 850.1, "answer_search": 514.2, "wide": 5677.2, "jumps": 913.4},
+    {"n": 1000, "table": 1669.2, "moving_cut": 1841.0, "answer_search": 1074.2, "wide": 18267.2, "jumps": 2374.2}
+  ],
+  "two": [
+    {"n": 10, "table": 201.5, "moving_cut": 222.1, "answer_search": 109.0, "wide": 361.4, "jumps": 173.8},
+    {"n": 100, "table": 3526.6, "moving_cut": 1104.6, "answer_search": 441.0, "wide": 2239.4, "jumps": 463.4},
+    {"n": 300, "table": 25937.3, "moving_cut": 3013.4, "answer_search": 1099.0, "wide": 6009.5, "jumps": 1108.3},
+    {"n": 1000, "table": 256112.8, "moving_cut": 8903.5, "answer_search": 2773.4, "wide": 19195.4, "jumps": 2551.0}
+  ],
+  "ten": [
+    {"n": 10, "table": 482.2, "moving_cut": 499.7, "answer_search": 163.1, "wide": 482.7, "jumps": 339.1},
+    {"n": 100, "table": 27417.3, "moving_cut": 7888.7, "answer_search": 965.7, "wide": 2964.8, "jumps": 1462.2},
+    {"n": 300, "table": 213224.4, "moving_cut": 24533.7, "answer_search": 2117.4, "wide": 7515.9, "jumps": 2286.9},
+    {"n": 1000, "table": 2205066.7, "moving_cut": 78511.7, "answer_search": 4801.1, "wide": 21803.4, "jumps": 3975.5}
+  ],
+  "many": [
+    {"n": 10, "table": 482.8, "moving_cut": 499.2, "answer_search": 163.1, "wide": 482.6, "jumps": 339.6},
+    {"n": 100, "table": 102587.5, "moving_cut": 29997.1, "answer_search": 2447.9, "wide": 4593.8, "jumps": 8465.7},
+    {"n": 300, "table": 995282.2, "moving_cut": 120140.1, "answer_search": 4460.9, "wide": 10172.2, "jumps": 10911.6},
+    {"n": 1000, "table": 11617383.0, "moving_cut": 428451.6, "answer_search": 10126.3, "wide": 27233.3, "jumps": 14179.3}
+  ],
+  "zeros": [
+    {"n": 10, "table": 483.0, "moving_cut": 308.8, "answer_search": 73.5, "wide": 112.5, "jumps": 102.5},
+    {"n": 100, "table": 27285.3, "moving_cut": 3984.9, "answer_search": 561.1, "wide": 2183.9, "jumps": 774.1},
+    {"n": 300, "table": 213923.8, "moving_cut": 12326.9, "answer_search": 2016.2, "wide": 6630.2, "jumps": 2207.9},
+    {"n": 1000, "table": 2232631.6, "moving_cut": 40318.2, "answer_search": 4755.3, "wide": 19289.6, "jumps": 3978.2}
+  ]
+}

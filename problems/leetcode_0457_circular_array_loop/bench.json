@@ -1,0 +1,26 @@
+{
+  "chain": [
+    {"n": 10, "from_each": 412.7, "slow_fast": 226.2, "tour_marks": 134.2, "side_marks": 160.4},
+    {"n": 100, "from_each": 53640.3, "slow_fast": 2433.2, "tour_marks": 1275.9, "side_marks": 1339.7},
+    {"n": 1000, "from_each": 5409597.2, "slow_fast": 24080.5, "tour_marks": 12463.8, "side_marks": 12380.6},
+    {"n": 5000, "from_each": 132779333.8, "slow_fast": 116858.0, "tour_marks": 60543.2, "side_marks": 59871.6}
+  ],
+  "circle": [
+    {"n": 10, "from_each": 117.0, "slow_fast": 226.7, "tour_marks": 118.3, "side_marks": 149.6},
+    {"n": 100, "from_each": 1091.9, "slow_fast": 2216.8, "tour_marks": 1135.5, "side_marks": 1190.5},
+    {"n": 1000, "from_each": 10899.1, "slow_fast": 22134.8, "tour_marks": 11167.7, "side_marks": 11399.1},
+    {"n": 5000, "from_each": 52958.2, "slow_fast": 107246.5, "tour_marks": 54227.2, "side_marks": 55163.6}
+  ],
+  "turns": [
+    {"n": 10, "from_each": 72.8, "slow_fast": 136.6, "tour_marks": 79.9, "side_marks": 116.4},
+    {"n": 100, "from_each": 569.4, "slow_fast": 2336.9, "tour_marks": 661.0, "side_marks": 766.2},
+    {"n": 1000, "from_each": 5423.9, "slow_fast": 25649.3, "tour_marks": 6282.6, "side_marks": 6959.8},
+    {"n": 5000, "from_each": 26960.2, "slow_fast": 128431.8, "tour_marks": 30941.3, "side_marks": 34355.6}
+  ],
+  "random": [
+    {"n": 10, "from_each": 221.1, "slow_fast": 238.3, "tour_marks": 171.3, "side_marks": 205.4},
+    {"n": 100, "from_each": 2339.6, "slow_fast": 2022.0, "tour_marks": 1301.2, "side_marks": 1400.3},
+    {"n": 1000, "from_each": 23112.1, "slow_fast": 19209.8, "tour_marks": 12338.1, "side_marks": 12855.6},
+    {"n": 5000, "from_each": 130101.4, "slow_fast": 117182.1, "tour_marks": 73887.2, "side_marks": 80183.2}
+  ]
+}

@@ -2,7 +2,7 @@
 title: Newton's method
 serbian: Njutnova metoda
 summary: Pretpostavka se popravlja pomoću nagiba funkcije, pa se broj tačnih cifara u svakom koraku približno udvostruči.
-related: binarna-pretraga, matematika, f64, interpolaciona-pretraga, leading-zeros-i-ilog2, cifra-po-cifra
+related: binarna-pretraga, matematika, f64, interpolaciona-pretraga, leading-zeros-i-ilog2, cifra-po-cifra, kvadratna-jednacina
 ---
 ## Čemu služi
 
@@ -124,6 +124,8 @@ fn cube_root(x: f64) -> f64 {
 
 assert!((cube_root(27.0) - 3.0).abs() < 1e-12);
 ```
+
+Kad je nagib drugačiji, i korak je drugi. Za k² + k = 2n nagib je 2k + 1, pa je korak (k² + 2n) / (2k + 1). Tako se broj punih redova stepenica nađe samo celim brojevima, u zadatku [Arranging Coins](problem:0441#njutn).
 
 Recipročna vrednost broja a je nula funkcije 1 / r − a. Sređen korak je `r · (2 − a · r)` i **nema deljenja**. Zato se tako deli tamo gde je množenje jeftino, a deljenja nema:
 

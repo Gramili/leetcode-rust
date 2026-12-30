@@ -82,7 +82,7 @@ Posle prolaza je na mestu i ili broj i + 1, ili nešto pogrešno. Svako pogrešn
 - broj i + 1 **nedostaje**;
 - broj koji tu stoji je **višak**: ponovljen ili van opsega.
 
-Zato isti postupak rešava celu porodicu zadataka: koji broj nedostaje, koji se ponavlja, koji su svi takvi, ili koji je najmanji pozitivan kog nema.
+Zato isti postupak rešava celu porodicu zadataka: koji broj nedostaje, koji se ponavlja, koji su svi takvi, ili koji je najmanji pozitivan kog nema. Višak se čita u zadatku [Find All Duplicates in an Array](problem:0442#svoje_mesto), a ono što nedostaje u zadatku [Find All Numbers Disappeared in an Array](problem:0448#svoje_mesto).
 
 ## Kad mesto zavisi od položaja
 

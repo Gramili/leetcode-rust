@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-ary tree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>N-ary tree</h1><p><b>Stablo sa proizvoljnim brojem dece.</b> Čvor drži spisak dece, dug koliko god. Oblik foldera, komentara i JSON-a, koji se može svesti i na binarno stablo.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>U <a href="binarno-stablo.html">binarnom stablu</a> čvor ima tačno dva mesta za decu, levo i desno, pa makar bila i prazna. Ovde čvor ima <b>spisak dece</b>. Spisak može da bude prazan, da ima jedno dete ili hiljadu.</p>
+<p>Tako izgleda većina stabala iz stvarnih programa: folder sa podfolderima, komentar sa odgovorima, kategorija sa potkategorijama, element na veb strani, JSON.</p>
+<p>Nazivi su isti kao kod svakog stabla: koren, list, podstablo, visina. Deca istog roditelja su <b>braća</b>. Slovo „n“ u engleskom nazivu (<i>n-ary tree</i>) znači „sa n dece“. Nekad se time misli na najviše n, a u zadacima na LeetCode-u granice nema.</p></div></section>
+<section><h3>Kako izgleda u Rustu</h3><div><pre><span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    children: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;,
+}
+
+<span class="t-kw">fn</span> node(val: <span class="t-ty">i32</span>, children: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;) -&gt; <span class="t-ty">Node</span> {
+    <span class="t-ty">Node</span> { val, children }
+}
+
+<span class="t-com">//       1</span>
+<span class="t-com">//     / | \</span>
+<span class="t-com">//    3  2  4</span>
+<span class="t-com">//   / \</span>
+<span class="t-com">//  5   6</span>
+<span class="t-kw">let</span> root = node(<span class="t-num">1</span>, vec![
+    node(<span class="t-num">3</span>, vec![node(<span class="t-num">5</span>, vec![]), node(<span class="t-num">6</span>, vec![])]),
+    node(<span class="t-num">2</span>, vec![]),
+    node(<span class="t-num">4</span>, vec![]),
+]);
+assert_eq!(root.children.len(), <span class="t-num">3</span>);
+assert_eq!(root.children[<span class="t-num">0</span>].children[<span class="t-num">1</span>].val, <span class="t-num">6</span>);
+assert_eq!(size_of::&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;&gt;(), <span class="t-num">24</span>);</pre>
+<p><code>Box</code> nije potreban, iako čvor sadrži čvorove: <code>Vec</code> svoje elemente već drži na heap-u, a u čvoru su samo adresa, dužina i kapacitet. Prazan <code>Vec</code> ne zauzima ništa na heap-u, pa je list jeftin.</p>
+<p>Zadaci na LeetCode-u ovaj tip nemaju u Rustu. Ovde se koristi <code>NaryNode</code>, sa decom u <code>Vec&lt;Rc&lt;RefCell&lt;NaryNode&gt;&gt;&gt;</code>, po ugledu na <code>TreeNode</code>. Zašto takav omotač, piše na stranici <a href="rc-i-refcell.html">Rc i RefCell</a>.</p></div></section>
+<section><h3>Šta se menja prema binarnom stablu</h3><div><div class="scroll"><table><thead><tr><th></th><th>Binarno stablo</th><th>Proizvoljan broj dece</th></tr></thead><tbody><tr><td>dete koje nedostaje</td><td>prazno mesto, levo ili desno</td><td>ne postoji; spisak je samo kraći</td></tr><tr><td>jedino dete</td><td>levo ili desno, dva različita stabla</td><td>samo jedan oblik</td></tr><tr><td>širina sledećeg nivoa</td><td>najviše dvostruka</td><td>bilo koja</td></tr><tr><td>obilazak u sredini (inorder)</td><td>levo, čvor, desno</td><td>nema smisla: gde je sredina petoro dece?</td></tr><tr><td>čvor pre dece, čvor posle dece</td><td>postoji</td><td>postoji</td></tr></tbody></table></div>
+<p>Postupci se zato pišu gotovo isto, samo umesto dva poziva stoji petlja:</p>
+<pre><span class="t-kw">fn</span> count(node: &amp;<span class="t-ty">Node</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-num">1</span> + node.children.iter().map(count).sum::&lt;<span class="t-ty">usize</span>&gt;()
+}
+
+<span class="t-kw">fn</span> height(node: &amp;<span class="t-ty">Node</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-num">1</span> + node.children.iter().map(height).max().unwrap_or(<span class="t-num">0</span>)
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Node</span> { val, children: vec![] };
+<span class="t-kw">let</span> root = <span class="t-ty">Node</span> { val: <span class="t-num">1</span>, children: vec![leaf(<span class="t-num">3</span>), leaf(<span class="t-num">2</span>), leaf(<span class="t-num">4</span>)] };
+assert_eq!(count(&amp;root), <span class="t-num">4</span>);
+assert_eq!(height(&amp;root), <span class="t-num">2</span>);</pre>
+<p>Osnovni slučaj rekurzije se ne vidi, ali postoji: kod lista se petlja ne izvrši nijednom. <code>unwrap_or(0)</code> je tu baš zbog njega, jer najveći od nijednog broja ne postoji.</p>
+<p>Ukupan posao je O(n), ma kako deca bila raspoređena. Jedan čvor može da ima mnogo dece, ali svako dete ima samo jednog roditelja, pa kroz sve petlje zajedno prođe n − 1 dete.</p>
+<p>Obilazak po nivoima, na tri načina, prikazan je u zadatku <a href="../problems/leetcode_0429_nary_level_order/index.html#dva-niza">N-ary Tree Level Order Traversal</a>.</p></div></section>
+<section><h3>Zapis u jednom redu</h3><div><p>Same vrednosti nisu dovoljne: treba zapisati i gde se spisak dece završava. Za stablo iz primera, redom „čvor, pa cela podstabla njegove dece“:</p>
+<div class="strip"><div class="step"><span>oznaka kraja       </span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>5</b></span><span class="c active"><b>#</b></span><span class="c "><b>6</b></span><span class="c active"><b>#</b></span><span class="c active"><b>#</b></span><span class="c "><b>2</b></span><span class="c active"><b>#</b></span><span class="c "><b>4</b></span><span class="c active"><b>#</b></span><span class="c active"><b>#</b></span></div></div><div class="step"><span>broj dece uz čvor  </span><div class="cells"><span class="c "><b>1</b><small>3</small></span><span class="c "><b>3</b><small>2</small></span><span class="c "><b>5</b><small>0</small></span><span class="c "><b>6</b><small>0</small></span><span class="c "><b>2</b><small>0</small></span><span class="c "><b>4</b><small>0</small></span></div></div><div class="step"><span>ima li dece i brata</span><div class="cells"><span class="c "><b>1</b><small>D</small></span><span class="c "><b>3</b><small>DB</small></span><span class="c "><b>5</b><small>B</small></span><span class="c "><b>6</b></span><span class="c "><b>2</b><small>B</small></span><span class="c "><b>4</b></span></div></div></div>
+<ul><li><b>Oznaka kraja</b> je isto što i zatvorena zagrada u JSON-u. Najlakše se čita, a košta po jednu oznaku za svaki čvor.</li><li><b>Broj dece</b> je <a href="prefiks-duzine.html">dužina ispred podatka</a>. Oznaka nema, ali pisac mora da zna broj pre prvog deteta.</li><li><b>Dva bita</b> kažu ima li čvor dece (D) i ima li posle njega još braće (B). To je najkraće, i dolazi iz oblika opisanog u sledećem odeljku.</li></ul>
+<p>Sva tri su, sa merenjem brzine i dužine, u zadatku <a href="../problems/leetcode_0428_serialize_deserialize_nary_tree/index.html#dete-i-brat">Serialize and Deserialize N-ary Tree</a>.</p>
+<p>LeetCode ova stabla piše po nivoima, sa <code>null</code> posle korena i između grupa dece: <code>[1,null,3,2,4,null,5,6]</code>. Pažnja: kod binarnog stabla <code>null</code> znači „ovde nema deteta“, a ovde „kraj grupe“.</p></div></section>
+<section><h3>Levo dete, desni brat</h3><div><p>Svako ovakvo stablo može da se zapiše sa <b>najviše dve veze po čvoru</b>, dakle kao binarno:</p>
+<ul><li><b>leva</b> veza vodi ka prvom detetu,</li><li><b>desna</b> veza vodi ka sledećem bratu.</li></ul>
+<p>Za stablo iz primera, prva strelica u svakom redu je leva veza, a sve ostale su desne:</p>
+<div class="strip"><div class="step"><span>deca od 1</span><div class="cells"><span class="c compare"><b>1</b></span><span class="word">→</span><span class="c "><b>3</b></span><span class="word">→</span><span class="c "><b>2</b></span><span class="word">→</span><span class="c "><b>4</b></span></div></div><div class="step"><span>deca od 3</span><div class="cells"><span class="c compare"><b>3</b></span><span class="word">→</span><span class="c "><b>5</b></span><span class="word">→</span><span class="c "><b>6</b></span></div></div></div>
+<p>Do svih petoro dece se stiže tako što se jednom siđe levo, pa se ide desno od brata do brata. Engleski naziv je <i>left-child right-sibling</i>.</p>
+<pre>#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">struct</span> <span class="t-ty">Node</span> {
+    val: <span class="t-ty">i32</span>,
+    children: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt;,
+}
+
+<span class="t-kw">struct</span> <span class="t-ty">Binary</span> {
+    val: <span class="t-ty">i32</span>,
+    child: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Binary</span>&gt;&gt;, <span class="t-com">// levo: prvo dete</span>
+    next: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Binary</span>&gt;&gt;,  <span class="t-com">// desno: sledeći brat</span>
+}
+
+<span class="t-com">/// Cela grupa braće postaje lanac desnih veza.</span>
+<span class="t-kw">fn</span> to_binary(siblings: &amp;[<span class="t-ty">Node</span>]) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Binary</span>&gt;&gt; {
+    <span class="t-kw">let</span> (first, rest) = siblings.split_first()?;
+    <span class="t-ty">Some</span>(<span class="t-ty">Box</span>::new(<span class="t-ty">Binary</span> {
+        val: first.val,
+        child: to_binary(&amp;first.children),
+        next: to_binary(rest),
+    }))
+}
+
+<span class="t-com">/// Obrnuto: lanac desnih veza postaje spisak dece.</span>
+<span class="t-kw">fn</span> to_nary(<span class="t-kw">mut</span> at: <span class="t-ty">Option</span>&lt;<span class="t-ty">Box</span>&lt;<span class="t-ty">Binary</span>&gt;&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Node</span>&gt; {
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> siblings = <span class="t-ty">Vec</span>::new();
+    <span class="t-kw">while</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(node) = at {
+        <span class="t-kw">let</span> children = to_nary(node.child);
+        siblings.push(<span class="t-ty">Node</span> { val: node.val, children });
+        at = node.next;
+    }
+    siblings
+}
+
+<span class="t-kw">let</span> leaf = |val| <span class="t-ty">Node</span> { val, children: vec![] };
+<span class="t-kw">let</span> three = <span class="t-ty">Node</span> { val: <span class="t-num">3</span>, children: vec![leaf(<span class="t-num">5</span>), leaf(<span class="t-num">6</span>)] };
+<span class="t-kw">let</span> root = <span class="t-ty">Node</span> { val: <span class="t-num">1</span>, children: vec![three, leaf(<span class="t-num">2</span>), leaf(<span class="t-num">4</span>)] };
+
+<span class="t-kw">let</span> forest = [root];
+<span class="t-kw">let</span> binary = to_binary(&amp;forest).unwrap();
+assert!(binary.next.is_none()); <span class="t-com">// koren nema brata</span>
+<span class="t-kw">let</span> three = binary.child.as_ref().unwrap();
+assert_eq!(three.val, <span class="t-num">3</span>);
+assert_eq!(three.next.as_ref().unwrap().val, <span class="t-num">2</span>);
+assert_eq!(to_nary(<span class="t-ty">Some</span>(binary)), forest);</pre>
+<p><b>Zašto se ništa ne gubi.</b> Svaki čvor osim korena je ili prvo dete ili nečiji sledeći brat, i to tačno jedno od ta dva. Zato na njega pokazuje tačno jedna veza, i iz nje se vidi šta je bio. Obrnuto, binarno stablo čiji koren nema desnu vezu daje tačno jedno stablo sa proizvoljnim brojem dece. Kad koren ima desnu vezu, dobije se više stabala, odnosno šuma.</p>
+<p>Oba smera, korak po korak i na tri načina, prikazana su u zadatku <a href="../problems/leetcode_0431_encode_nary_tree_to_binary_tree/index.html#od-kraja">Encode N-ary Tree to Binary Tree</a>. Tamo je i oblik u kom se deca drže uravnoteženo, pa se do svakog stiže u oko log₂ k koraka.</p>
+<p><b>Redosled „čvor pa deca“ ostaje isti.</b> U binarnom obliku je to čvor, pa levo (deca), pa desno (dalja braća), a baš tako ide i početno stablo.</p>
+<p><b>Visina se menja.</b> Koren sa hiljadu dece ima visinu 2, a u binarnom obliku je to lanac od hiljadu desnih veza. Rekurzija koja je bila bezbedna više ne mora da bude, a do hiljaditog deteta treba hiljadu koraka.</p>
+<p>Ovaj oblik se koristi kad čvor mora da bude stalne veličine: u nizu čvorova gde su veze indeksi, u jezgru operativnog sistema za stablo procesa, ili u nekim vrstama hipa. Dodavanje deteta na početak je O(1), bez ikakvog spiska koji raste.</p></div></section>
+<section><h3>Stablo kao redovi</h3><div><p>U bazi i u fajlovima deca se obično ne čuvaju uz roditelja, nego svaki red zna <b>svog roditelja</b> (<code>parent_id</code>). Spisak dece se tada napravi jednim prolazom:</p>
+<pre><span class="t-com">// roditelj svakog čvora; koren ga nema</span>
+<span class="t-kw">let</span> parent = [<span class="t-ty">None</span>, <span class="t-ty">Some</span>(<span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">0</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>)];
+<span class="t-kw">let</span> <span class="t-kw">mut</span> children = vec![<span class="t-ty">Vec</span>::new(); parent.len()];
+<span class="t-kw">for</span> (i, up) <span class="t-kw">in</span> parent.iter().enumerate() {
+    <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(up) = *up {
+        children[up].push(i);
+    }
+}
+assert_eq!(children[<span class="t-num">0</span>], [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>]);
+assert_eq!(children[<span class="t-num">1</span>], [<span class="t-num">4</span>, <span class="t-num">5</span>]);
+assert!(children[<span class="t-num">5</span>].is_empty());</pre>
+<p>Čvorovi su ovde redni brojevi u nizu, pa nema ni <code>Rc</code>-a ni opasnosti pri oslobađanju dubokog stabla.</p></div></section>
+<section><h3>Na šta paziti</h3><div><ul><li><b>Dubina.</b> Rekurzivno je i oslobađanje: lanac od nekoliko stotina hiljada čvorova može da prepuni stack i kad ga niko ne obilazi. Sigurno je decu izneti u sopstveni spisak, pa čvorove oslobađati jedan po jedan.</li><li><b>Širina.</b> Ko na stek stavi svu decu odjednom, kod čvora sa milion dece drži milion veza. Ako to smeta, na steku drži iterator kroz decu, po jedan za svaki nivo, kao u zadatku <a href="../problems/leetcode_0341_flatten_nested_list_iterator/index.html">Flatten Nested List Iterator</a>.</li><li><b>Redosled na steku.</b> Stek vraća poslednje ubačeno, pa deca idu na njega obrnuto da bi prvo izašlo prvo.</li><li><b>Redosled dece.</b> Nekad je bitan (odgovori po vremenu), a nekad nije (podfolderi). Dva stabla sa istom decom u drugom redosledu su različita samo u prvom slučaju.</li><li><b>Jedan roditelj.</b> Kad čvor sme da ima dva roditelja, to više nije stablo nego <a href="graf.html">graf</a>, i obilazak mora da pamti gde je već bio.</li></ul></div></section>
+<section><h3>Kad je potrebna drugačija struktura</h3><div><p>Ako se dete traži <b>po imenu ili znaku</b>, a ne redom, spisak je spor. Tada deca idu u mapu ili u niz sa po jednim mestom za svaki mogući znak, i to je <a href="trie.html">trie</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0428_serialize_deserialize_nary_tree/index.html">428. Serialize and Deserialize N-ary Tree</a>: Stablo sa proizvoljnim brojem dece pretvori u tekst, i iz tog teksta vrati isto stablo.</li><li><a href="../problems/leetcode_0429_nary_level_order/index.html">429. N-ary Tree Level Order Traversal</a>: Vrati vrednosti stabla sa proizvoljnim brojem dece po nivoima, svaki nivo kao poseban spisak.</li><li><a href="../problems/leetcode_0431_encode_nary_tree_to_binary_tree/index.html">431. Encode N-ary Tree to Binary Tree</a>: Stablo sa proizvoljnim brojem dece pretvori u binarno, i iz binarnog vrati isto stablo.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="binarno-stablo.html">Binary tree</a><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="prefiks-duzine.html">Length prefix</a><a class="tag" href="obilazak-po-nivoima.html">Level-order traversal</a><a class="tag" href="rc-i-refcell.html">Rc and RefCell</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="serijalizacija.html">Serialization</a><a class="tag" href="stek.html">Stack</a><a class="tag" href="obilazak-stabla.html">Tree traversal</a><a class="tag" href="trie.html">Trie</a><a class="tag" href="vec.html">Vec</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":42,"of":65,"prev":{"name":"Modular arithmetic","href":"modularna-aritmetika.html"},"next":{"name":"N-Queens","href":"n-dama.html"}},{"label":"Strukture podataka","href":"strukture.html","at":21,"of":33,"prev":{"name":"Matrix","href":"matrica.html"},"next":{"name":"Quadtree","href":"kvadratno-stablo.html"}}]);</script>
+</body>
+</html>

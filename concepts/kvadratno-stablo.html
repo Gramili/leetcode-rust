@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadtree</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Quadtree</h1><p><b>Kvadratno stablo.</b> Stablo u kom svaki čvor pokriva kvadrat, a njegovo četvoro dece četiri četvrtine tog kvadrata. Gde se ništa ne menja, dovoljan je jedan čvor za celu oblast.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je kvadratno stablo</h3><div><p>Koren pokriva celu tabelu. Ako je u njoj sve isto, on je <b>list</b> i nosi tu jednu vrednost. Ako nije, tabela se podeli na četiri jednaka kvadrata, svaki dobije svoje dete, i pravilo se ponavlja.</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c compare"><b>0</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c "><b>1</b></span><span class="c compare"><b>1</b></span><span class="c compare"><b>1</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div><div class="step"><span>red 3</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c "><b>1</b></span></div></div></div>
+<p>Ovde koren ima četvoro dece. Tri su listovi: gore levo 1, dole levo 0, dole desno 1. Četvrto, gore desno, ima jednu nulu, pa se deli na četiri polja. Čvorova je ukupno 9, a polja 16.</p>
+<p>Redosled dece je stvar dogovora, i mora svuda da bude isti. U zadatku <a href="../problems/leetcode_0427_construct_quad_tree/index.html#zadatak">427</a> je to gore levo, gore desno, dole levo, dole desno.</p></div></section>
+<section><h3>Po čemu se prepoznaje kada pomaže</h3><div><ul><li>Podaci su raspoređeni po <b>ravni</b>: slika, mapa, tabla, raspored predmeta u igri.</li><li>Vrednosti su <b>grudvaste</b>: velike oblasti su iste, a promene su samo uz granice.</li><li>Pitanja su o oblastima, a ne o pojedinačnim poljima: „šta je u ovom pravougaoniku“, „da li je ovde sve slobodno“.</li></ul>
+<p>Granica između dve boje je linija, a ne površina. Zato broj čvorova za sliku sa jednostavnim oblicima raste otprilike kao dužina granica, a ne kao broj polja.</p></div></section>
+<section><h3>Koliko čvorova ima</h3><div><p>Za tabelu n × n, gde je n stepen dvojke, nivoa ima najviše log₂ n + 1.</p>
+<div class="scroll"><table><thead><tr><th>Tabela 64 × 64</th><th>listova</th><th>svih čvorova</th></tr></thead><tbody><tr><td>jedne boje</td><td>1</td><td>1</td></tr><tr><td>jedno polje druge boje</td><td>19</td><td>25</td></tr><tr><td>šahovska</td><td>4.096</td><td>5.461</td></tr></tbody></table></div>
+<p>Drugi red: na svakom od šest nivoa se deli samo jedan kvadrat, i svaka podela doda četiri čvora, dakle 6 · 4 + 1. Treći red je najgori slučaj: 4.096 + 1.024 + 256 + 64 + 16 + 4 + 1. To je za trećinu više čvorova nego polja, a svaki čvor je mnogo veći od jednog polja. Kod šarenih podataka stablo zato ne štedi, nego troši.</p></div></section>
+<section><h3>Pravljenje odozdo</h3><div><p>Dete se izračuna prvo, a roditelj odlučuje samo na osnovu četiri odgovora. To je <a href="od-dece-ka-roditelju.html">račun od dece ka roditelju</a>:</p>
+<pre>#[derive(<span class="t-ty">Debug</span>, <span class="t-ty">PartialEq</span>)]
+<span class="t-kw">enum</span> <span class="t-ty">Quad</span> {
+    <span class="t-ty">Leaf</span>(<span class="t-ty">u8</span>),
+    <span class="t-ty">Split</span>(<span class="t-ty">Box</span>&lt;[<span class="t-ty">Quad</span>; <span class="t-num">4</span>]&gt;),
+}
+
+<span class="t-kw">fn</span> build(grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">u8</span>&gt;], r: <span class="t-ty">usize</span>, c: <span class="t-ty">usize</span>, size: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Quad</span> {
+    <span class="t-kw">if</span> size == <span class="t-num">1</span> {
+        <span class="t-kw">return</span> <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(grid[r][c]);
+    }
+    <span class="t-kw">let</span> h = size / <span class="t-num">2</span>;
+    <span class="t-kw">let</span> parts = [(<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">0</span>, h), (h, <span class="t-num">0</span>), (h, h)]
+        .map(|(dr, dc)| build(grid, r + dr, c + dc, h));
+    <span class="t-kw">match</span> parts {
+        <span class="t-com">// Četiri lista iste boje postaju jedan.</span>
+        [<span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(a), <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(b), <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(c), <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(d)]
+            <span class="t-kw">if</span> a == b &amp;&amp; b == c &amp;&amp; c == d =&gt;
+        {
+            <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(a)
+        }
+        parts =&gt; <span class="t-ty">Quad</span>::<span class="t-ty">Split</span>(<span class="t-ty">Box</span>::new(parts)),
+    }
+}
+
+<span class="t-kw">fn</span> count(node: &amp;<span class="t-ty">Quad</span>) -&gt; <span class="t-ty">usize</span> {
+    <span class="t-kw">match</span> node {
+        <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(_) =&gt; <span class="t-num">1</span>,
+        <span class="t-ty">Quad</span>::<span class="t-ty">Split</span>(parts) =&gt; <span class="t-num">1</span> + parts.iter().map(count).sum::&lt;<span class="t-ty">usize</span>&gt;(),
+    }
+}
+
+<span class="t-kw">let</span> grid = vec![
+    vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">0</span>, <span class="t-num">1</span>],
+    vec![<span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>],
+    vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>],
+    vec![<span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>],
+];
+<span class="t-kw">let</span> root = build(&amp;grid, <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">4</span>);
+assert_eq!(count(&amp;root), <span class="t-num">9</span>);
+assert_eq!(build(&amp;vec![vec![<span class="t-num">7</span>; <span class="t-num">8</span>]; <span class="t-num">8</span>], <span class="t-num">0</span>, <span class="t-num">0</span>, <span class="t-num">8</span>), <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(<span class="t-num">7</span>));</pre>
+<p><a href="enum.html">enum</a> ovde vredi više od polja <code>is_leaf</code>: list ne može da ima decu, a podeljen čvor ne može da ima vrednost koja ništa ne znači.</p>
+<p>Drugi način ide odozgo i za svaki kvadrat prvo pita da li je jednobojan. Tada je važno koliko to pitanje košta: pregled svih polja, <a href="prefiksni-zbirovi-u-tabeli.html">prefiksni zbirovi</a> ili <a href="pakovanje-u-bite.html">redovi spakovani u bite</a>. Sva tri su, uz pravljenje odozdo, izmerena u zadatku <a href="../problems/leetcode_0427_construct_quad_tree/index.html#poredjenje">427</a>.</p></div></section>
+<section><h3>Čitanje jednog polja</h3><div><p>Na svakom nivou se vidi u kojoj je četvrtini traženo polje, i silazi se samo u nju:</p>
+<pre><span class="t-kw">enum</span> <span class="t-ty">Quad</span> {
+    <span class="t-ty">Leaf</span>(<span class="t-ty">u8</span>),
+    <span class="t-ty">Split</span>(<span class="t-ty">Box</span>&lt;[<span class="t-ty">Quad</span>; <span class="t-num">4</span>]&gt;),
+}
+
+<span class="t-kw">fn</span> get(<span class="t-kw">mut</span> node: &amp;<span class="t-ty">Quad</span>, <span class="t-kw">mut</span> r: <span class="t-ty">usize</span>, <span class="t-kw">mut</span> c: <span class="t-ty">usize</span>, <span class="t-kw">mut</span> size: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">u8</span> {
+    <span class="t-kw">loop</span> {
+        <span class="t-kw">match</span> node {
+            <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(value) =&gt; <span class="t-kw">return</span> *value,
+            <span class="t-ty">Quad</span>::<span class="t-ty">Split</span>(parts) =&gt; {
+                size /= <span class="t-num">2</span>;
+                <span class="t-com">// Donja polovina dodaje 2, desna 1: isti red kao pri pravljenju.</span>
+                node = &amp;parts[<span class="t-num">2</span> * (r / size) + c / size];
+                r %= size;
+                c %= size;
+            }
+        }
+    }
+}
+
+<span class="t-kw">let</span> corner = [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">1</span>, <span class="t-num">1</span>].map(<span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>);
+<span class="t-kw">let</span> root = <span class="t-ty">Quad</span>::<span class="t-ty">Split</span>(<span class="t-ty">Box</span>::new([
+    <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(<span class="t-num">1</span>),
+    <span class="t-ty">Quad</span>::<span class="t-ty">Split</span>(<span class="t-ty">Box</span>::new(corner)),
+    <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(<span class="t-num">0</span>),
+    <span class="t-ty">Quad</span>::<span class="t-ty">Leaf</span>(<span class="t-num">1</span>),
+]));
+assert_eq!(get(&amp;root, <span class="t-num">0</span>, <span class="t-num">2</span>, <span class="t-num">4</span>), <span class="t-num">0</span>);
+assert_eq!(get(&amp;root, <span class="t-num">0</span>, <span class="t-num">3</span>, <span class="t-num">4</span>), <span class="t-num">1</span>);
+assert_eq!(get(&amp;root, <span class="t-num">3</span>, <span class="t-num">0</span>, <span class="t-num">4</span>), <span class="t-num">0</span>);</pre>
+<p>To je O(log n), dakle sporije od <code>grid[r][c]</code>. Stablo se ne pravi zbog čitanja pojedinačnih polja, nego zato što se cela oblast rešava jednim čvorom.</p></div></section>
+<section><h3>Druga vrsta: stablo za tačke</h3><div><p>Isto ime nosi i stablo koje čuva <b>tačke</b>, a ne boje. Kvadrat se deli kad u njemu ima više tačaka od zadate granice. Pitanje „šta je blizu“ tada preskače sve kvadrate koji traženu oblast ne dodiruju. Srodna struktura koja deli po jednoj osi, i to na mestu srednje tačke, je <a href="../data_structures/kd_tree/index.html">k-d tree</a>. Ona ostaje uravnotežena i kad su tačke zbijene, dok kvadratno stablo deli uvek na pola, pa ume da postane duboko.</p>
+<p>U tri dimenzije kocka ima osam osmina, i stablo se zove <i>octree</i>.</p></div></section>
+<section><h3>Gde se sreće</h3><div><ul><li><b>Mape na internetu.</b> Svaka pločica se pri uvećanju deli na četiri. Pločicu u kojoj je samo more ne treba deliti.</li><li><b>Skupovi oblasti.</b> Četiri susedne ćelije sa istim svojstvom se zamenjuju jednom većom, pa spisak postaje kraći.</li><li><b>Sažimanje slika.</b> List sme da bude i „skoro jednobojan“, uz dozvoljenu grešku.</li><li><b>Sudari u igrama i simulacijama.</b> Predmeti se porede samo sa onima iz iste oblasti.</li></ul>
+<p>Ista zamisao u jednoj dimenziji, sa dvoje dece umesto četvoro, je spajanje susednih opsega adresa: dva susedna bloka iste veličine, sa istim roditeljem, postaju jedan dvostruko veći.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Stranica koja nije stepen dvojke.</b> Četvrtine tada nisu jednake. Obično se tabela dopuni do prvog većeg stepena, vrednošću koja znači „izvan“.</li><li><b>Nespojeni listovi.</b> Stablo sa četiri ista lista ispod istog čvora i dalje opisuje istu tabelu, ali nije najmanje. Dve iste tabele tada mogu da imaju različita stabla, pa poređenje stabala prestaje da važi.</li><li><b>Vrednost podeljenog čvora.</b> Ako čvor ima i <code>is_leaf</code> i <code>val</code>, <code>val</code> kod podeljenog ne znači ništa, i ne sme da učestvuje u odluci o spajanju.</li><li><b>Izmena.</b> Upis jednog polja može da podeli list na svakom nivou do dna, a sledeći upis da sve to opet spoji.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0427_construct_quad_tree/index.html">427. Construct Quad Tree</a>: Od kvadratne tabele nula i jedinica napravi stablo u kom je svaki jednobojan kvadrat jedan list, a ostali imaju četvoro dece.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="prefiksni-zbirovi-u-tabeli.html">2D prefix sums</a><a class="tag" href="pakovanje-u-bite.html">Bit packing</a><a class="tag" href="od-dece-ka-roditelju.html">Bottom-up tree recursion</a><a class="tag" href="podeli-pa-vladaj.html">Divide and conquer</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="option-box.html">Option&lt;Box&lt;T&gt;&gt;</a><a class="tag" href="rekurzija.html">Recursion</a><a class="tag" href="segmentno-stablo.html">Segment tree</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/strukture.html"]); LCShell.steps([{"label":"Strukture podataka","href":"strukture.html","at":22,"of":33,"prev":{"name":"N-ary tree","href":"stablo-sa-vise-dece.html"},"next":{"name":"Queue","href":"red.html"}}]);</script>
+</body>
+</html>

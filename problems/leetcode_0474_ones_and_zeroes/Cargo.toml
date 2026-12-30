@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0474_ones_and_zeroes"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

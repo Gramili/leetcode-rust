@@ -123,7 +123,9 @@ Ako spakovana vrednost ima malo bitova, svi mogući sadržaji staju u niz. Dvade
 
 Pakovanje pomaže i kad je odgovor po mestu samo da ili ne. U zadatku [Maximal Square](problem:0221#bitovi) je bit „ovde počinje pun kvadrat strane s“, pa se jednom operacijom odgovara za 64 kolone.
 
-Pakovanje se tu pojavljuje i drugi put, u samoj tabeli: za svaki prozor su dovoljna dva bita, pa u jedan `u64` staju stanja 32 prozora.
+Isto radi i kad je indeks sam skup bitova. U zadatku [Can I Win](problem:0464#tabela_u_bitovima) najnižih šest bitova indeksa bira mesto u reči, a ostali reč, pa jedan potez menja 64 stanja odjednom.
+
+U zadatku sa DNK pakovanje se pojavljuje i drugi put, u samoj tabeli: za svaki prozor su dovoljna dva bita, pa u jedan `u64` staju stanja 32 prozora.
 
 ```rust
 /// Stanje od 0 do 3 za svaki ključ, po 32 stanja u jednom broju.

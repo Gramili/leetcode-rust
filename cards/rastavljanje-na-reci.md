@@ -1,9 +1,9 @@
 ---
 title: Tekst bez razmaka rastavljen na reči
 when: Tekst bez razmaka (hešteg, ime domena, spojene reči u pretrazi, složenica, pismo bez razmaka) treba rastaviti na reči iz rečnika: da li može, najbolje rastavljanje, ili sva.
-signals: rastaviti na reči, tekst bez razmaka, spojene reči, hešteg u reči, ime domena u reči, složenice, segmentacija, kineski bez razmaka, da li se može sastaviti od reči iz rečnika, sva rastavljanja, word break, word segmentation, split concatenated words, hashtag split, compound splitting, dictionary segmentation, no spaces
+signals: rastaviti na reči, tekst bez razmaka, spojene reči, hešteg u reči, ime domena u reči, složenice, segmentacija, kineski bez razmaka, da li se može sastaviti od reči iz rečnika, koje su reči sa spiska spojene od drugih, sva rastavljanja, word break, word segmentation, split concatenated words, hashtag split, compound splitting, dictionary segmentation, no spaces
 code: word_split
-problems: 0139, 0140
+problems: 0139, 0140, 0472
 ---
 **Prvo proveri**
 - Za stvarni jezik (kineski, japanski, tajlandski, nemačke složenice) postoji gotova biblioteka sa rečnikom i učestalostima (npr. `jieba-rs`, nije merena ovde). Sopstveni rečnik retko dostiže njen kvalitet.
@@ -16,6 +16,7 @@ problems: 0139, 0140
 
 **Drugačije ako**
 - isti rečnik služi za mnogo tekstova, a reči su dugačke ili ih je mnogo: trie napravljen jednom, pa se od svakog mesta ide niz trie, bez pravljenja podnizova (zadatak 139). Za jedan tekst se ne isplati, jer pravljenje triea traje duže od celog DP-a.
+- u samom rečniku treba naći reči sastavljene od drugih (složenice, suvišni nazivi, oznake spojene od postojećih): `split_words` bi svaku reč našao kao samu sebe. Uredi rečnik po dužini i svaku reč proveri pre nego što je dodaš u skup, a spojenu ne dodaj: umesto nje služe njeni delovi (zadatak 472). Praznu reč izbaci unapred.
 - traži se samo broj rastavljanja: isti DP, ali se umesto najbolje cene sabiraju brojevi.
 - dozvoljene su i greške u kucanju: to je kombinacija sa karticom `slican-tekst`, i znatno je skuplje.
 

@@ -1,0 +1,24 @@
+{
+  "any": [
+    {"n": 10, "search": 394, "memo": 1105, "table": 3530, "bits": 310, "in_place": 226, "whole": 313, "table_split": 1121},
+    {"n": 20, "search": 466, "memo": 987, "table": 11058, "bits": 479, "in_place": 372, "whole": 562, "table_split": 2540},
+    {"n": 30, "search": 439, "memo": 1352, "table": 23461, "bits": 567, "in_place": 604, "whole": 575, "table_split": 4764},
+    {"n": 50, "search": 688, "memo": 3171, "table": 64195, "bits": 943, "in_place": 1345, "whole": 1020, "table_split": 11915},
+    {"n": 100, "search": 1325, "memo": 11262, "table": 254930, "bits": 2017, "in_place": 4563, "whole": 2513, "table_split": 44125},
+    {"n": 200, "search": 2654, "memo": 50609, "table": 1022732, "bits": 5574, "in_place": 16460, "whole": 8192, "table_split": 192067}
+  ],
+  "none": [
+    {"n": 10, "search": 980, "memo": 3539, "table": 4427, "bits": 359, "in_place": 253, "whole": 325, "table_split": 1156},
+    {"n": 20, "search": 261508, "memo": 31897, "table": 19102, "bits": 652, "in_place": 544, "whole": 638, "table_split": 3669},
+    {"n": 30, "search": 115516408, "memo": 84091, "table": 43928, "bits": 1041, "in_place": 1021, "whole": 1046, "table_split": 7932},
+    {"n": 50, "search": null, "memo": 250408, "table": 125387, "bits": 1755, "in_place": 2428, "whole": 1704, "table_split": 20181},
+    {"n": 100, "search": null, "memo": 993199, "table": 509978, "bits": 4632, "in_place": 8885, "whole": 4742, "table_split": 78616},
+    {"n": 200, "search": null, "memo": 4175928, "table": 2104297, "bits": 14666, "in_place": 32592, "whole": 16605, "table_split": 308138}
+  ],
+  "big": [
+    {"n": 10, "search": 117, "memo": 599, "table": 763, "bits": 227, "in_place": 148, "whole": 208, "table_split": 1075},
+    {"n": 20, "search": 134, "memo": 1951, "table": 1768, "bits": 313, "in_place": 176, "whole": 277, "table_split": 2555},
+    {"n": 30, "search": 251, "memo": 4329, "table": 3076, "bits": 395, "in_place": 210, "whole": 337, "table_split": 4466},
+    {"n": 50, "search": 249, "memo": 11169, "table": 6620, "bits": 637, "in_place": 337, "whole": 584, "table_split": 9637}
+  ]
+}

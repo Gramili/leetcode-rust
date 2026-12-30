@@ -62,7 +62,7 @@ U zadatku [Contains Duplicate III](problem:0220#kante) su vrednosti podeljene na
 
 - **Dan iz vremena.** Sekunde pre 1. januara 1970. su negativne. Dan je `seconds.div_euclid(86_400)`, a vreme u danu `seconds.rem_euclid(86_400)`. Sa `/` bi poslednji dan 1969. i prvi dan 1970. bili isti.
 - **Polje mreže.** Tačka (−3, 5) na mreži polja širine 10 pripada polju (−1, 0), a ne (0, 0).
-- **Kretanje u krug.** `(i - 1).rem_euclid(n)` je prethodno mesto i kad je `i` nula.
+- **Kretanje u krug.** `(i - 1).rem_euclid(n)` je prethodno mesto i kad je `i` nula. Važi i za skok duži od celog kruga: `(i + skok).rem_euclid(n)`, dok `(i + skok + n) % n` za `skok < -n` i dalje može da bude negativno ([zadatak 457](problem:0457#zadatak)).
 
 ```rust
 let seconds = -1_i64; // sekund pre ponoći, 31. decembra 1969.

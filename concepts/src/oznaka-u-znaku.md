@@ -54,6 +54,13 @@ assert_eq!(-i32::abs(marked), -4); // oznaka ostaje
 
 Nekad je baš to korisno. Ako se oznaka menja pri svakom pojavljivanju, plus na kraju znači „paran broj puta“.
 
+## Čitanje usput i čitanje na kraju
+
+Od pitanja zavisi kada se oznaka čita:
+
+- **Ko se ponavlja** se zna pri susretu: ko na svom mestu zatekne minus, drugi je primerak. Dovoljan je jedan prolaz, kao u zadatku [Find All Duplicates in an Array](problem:0442#oznake).
+- **Ko nedostaje** se zna tek kad je ceo niz pročitan, pa posle označavanja ide još jedan prolaz, kao u zadatku [Find All Numbers Disappeared in an Array](problem:0448#oznake). Tada odgovor može da se upiše na početak istog niza, jer su oznake levo od čitača već potrošene.
+
 ## Kad ulaz ima i negativne brojeve
 
 Znak je slobodan samo ako ništa ne znači. Ako u ulazu ima negativnih ili nula, prvo moraju da se uklone. Upiše se neki pozitivan broj koji ne označava ništa, na primer n + 1:
@@ -75,7 +82,7 @@ Nula nije dobra zamena, jer nema znak: `-0` je i dalje `0`, pa takvo mesto ne bi
 
 ## Zašto ne posebna tabela
 
-Posebna tabela je jednostavnija, ne menja ulaz i u merenju je obično brža. Oznaka u znaku ima smisla samo kad je stalna dodatna memorija uslov, ili kad je niz toliko velik da za još jedan nema mesta.
+Posebna tabela je jednostavnija, ne menja ulaz i samo označavanje je u njoj obično brže. Oznaka u znaku ima smisla samo kad je stalna dodatna memorija uslov, ili kad je niz toliko velik da za još jedan nema mesta.
 
 Isto radi i [ciklična zamena](pojam:ciklicna-zamena), koja umesto znaka menja raspored. Ona je bolja kad su brojevi bez znaka, ili kad posle treba znati i koji su brojevi suvišni.
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convex hull</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Convex hull</h1><p><b>Konveksni omotač.</b> Najmanji konveksan poligon koji sadrži sve tačke, kao gumica zategnuta oko eksera; pravi se uređivanjem i jednim prolazom u svakom smeru.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Zabodi eksere u dasku i zategni gumicu oko svih. Oblik koji ona napravi je <b>konveksni omotač</b>. Neki ekseri su na njoj, a ostali unutra.</p>
+<p>Oblik je konveksan kad duž između bilo koje dve njegove tačke ostaje u njemu, dakle kad nema udubljenja. Omotač je najmanji takav oblik koji sadrži sve tačke.</p>
+<p>Koristi se kad od mnogo tačaka treba samo spoljna granica: okvir oko grupe mesta na mapi, najudaljeniji par tačaka, brza provera da li se dva oblika uopšte mogu dodirnuti.</p></div></section>
+<section><h3>Monotoni lanac</h3><div><p>Najjednostavniji brz postupak ima dva koraka:</p>
+<ol><li><b>Uredi tačke</b> po x, a na istom x po y.</li><li><b>Prođi sleva udesno</b> i gradi donju polovinu. Pre dodavanja nove tačke izbaci sa kraja svaku preko koje bi se skrenulo udesno. Zatim isto uradi zdesna ulevo za gornju polovinu.</li></ol>
+<p>Kako se skreće, kaže znak <a href="vektorski-proizvod.html">vektorskog proizvoda</a>.</p>
+<pre>type <span class="t-ty">Point</span> = (<span class="t-ty">i64</span>, <span class="t-ty">i64</span>);
+
+<span class="t-com">/// Omotač suprotno od kazaljke, samo krajevi stranica.</span>
+<span class="t-kw">fn</span> hull(<span class="t-kw">mut</span> points: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Point</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Point</span>&gt; {
+    points.sort_unstable();
+    points.dedup();
+    <span class="t-kw">if</span> points.len() &lt; <span class="t-num">3</span> {
+        <span class="t-kw">return</span> points;
+    }
+    <span class="t-kw">fn</span> half(points: <span class="t-kw">impl</span> <span class="t-ty">Iterator</span>&lt;<span class="t-ty">Item</span> = <span class="t-ty">Point</span>&gt;) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Point</span>&gt; {
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> chain: <span class="t-ty">Vec</span>&lt;<span class="t-ty">Point</span>&gt; = <span class="t-ty">Vec</span>::new();
+        <span class="t-kw">for</span> p <span class="t-kw">in</span> points {
+            <span class="t-kw">while</span> <span class="t-kw">let</span> [.., a, b] = chain[..] {
+                <span class="t-kw">let</span> turn = (b.<span class="t-num">0</span> - a.<span class="t-num">0</span>) * (p.<span class="t-num">1</span> - b.<span class="t-num">1</span>) - (b.<span class="t-num">1</span> - a.<span class="t-num">1</span>) * (p.<span class="t-num">0</span> - b.<span class="t-num">0</span>);
+                <span class="t-com">// Levo skretanje ostaje; desno i pravo izbacuju b.</span>
+                <span class="t-kw">if</span> turn &gt; <span class="t-num">0</span> {
+                    <span class="t-kw">break</span>;
+                }
+                chain.pop();
+            }
+            chain.push(p);
+        }
+        <span class="t-com">// Poslednja tačka je prva u drugoj polovini.</span>
+        chain.pop();
+        chain
+    }
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> all = half(points.iter().copied());
+    all.extend(half(points.iter().rev().copied()));
+    all
+}
+
+<span class="t-kw">let</span> points = vec![(<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">4</span>, <span class="t-num">0</span>), (<span class="t-num">2</span>, <span class="t-num">1</span>), (<span class="t-num">4</span>, <span class="t-num">4</span>), (<span class="t-num">0</span>, <span class="t-num">4</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>)];
+<span class="t-com">// (2, 1) je unutra, a (2, 0) na sredini stranice.</span>
+assert_eq!(hull(points), [(<span class="t-num">0</span>, <span class="t-num">0</span>), (<span class="t-num">4</span>, <span class="t-num">0</span>), (<span class="t-num">4</span>, <span class="t-num">4</span>), (<span class="t-num">0</span>, <span class="t-num">4</span>)]);</pre></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Donja ivica omotača, gledana sleva udesno, skreće samo ulevo. Kad tri tačke na njoj skrenu udesno, srednja leži <b>iznad</b> duži koja spaja njene susede. Ona je zato unutra, ili bar nije na donjoj ivici, i može zauvek da se izbaci: nove tačke stižu samo zdesna i ne mogu da je vrate na ivicu.</p>
+<p>Izbacivanje sa kraja je isti oblik kao <a href="monotoni-stek.html">monotoni stek</a>. Tamo se izbacuje vrednost koju nova zaklanja, a ovde tačka koju nova duž prelazi.</p></div></section>
+<section><h3>Koliko košta</h3><div><div class="scroll"><table><thead><tr><th>korak</th><th>vreme</th></tr></thead><tbody><tr><td>uređivanje</td><td>O(n log n)</td></tr><tr><td>obe polovine</td><td>O(n), jer svaka tačka jednom uđe i najviše jednom ispadne</td></tr><tr><td>memorija</td><td>O(n)</td></tr></tbody></table></div>
+<p>Ako tačke već stižu uređene, ostaje samo linearni deo.</p>
+<p>Drugi poznat postupak je <b>uvijanje</b>: kreni od krajnje leve tačke i svaki put nađi onu od koje su sve ostale sa iste strane. Traži O(n · h), gde je h broj tačaka na omotaču. Dobar je kad ih je malo, a najgori kad su sve na ivici.</p></div></section>
+<section><h3>Tačke na sredini stranice</h3><div><p>Jedan znak u uslovu odlučuje šta se sa njima dešava:</p>
+<ul><li>izbaci kad je skretanje <b>desno ili pravo</b>: ostaju samo krajevi stranica;</li><li>izbaci samo kad je <b>desno</b>: ostaju i tačke na stranicama.</li></ul>
+<p>U zadatku <a href="../problems/leetcode_0469_convex_polygon/index.html#omotac">Convex Polygon</a> mora drugi oblik. Tamo se pita da li su sva temena na omotaču, a teme na sredini stranice jeste. Prvi oblik bi takav poligon pogrešno odbio.</p></div></section>
+<section><h3>Kada ne treba</h3><div><p>Kad su tačke već date kao poligon, i pita se samo da li je on konveksan, omotač je suvišan posao. Redosled je tada poznat, pa je dovoljan <a href="../problems/leetcode_0469_convex_polygon/index.html#skretanja">jedan prolaz</a> i znak skretanja.</p>
+<p>Za pravougaoni okvir, uspravan i vodoravan, dovoljni su najmanji i najveći x i y.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Sve tačke na istoj pravoj.</b> Omotač je tada duž. Kod iznad vrati njena dva kraja, a oblik koji zadržava tačke na stranicama bi ih izbrojao dvaput, u obe polovine.</li><li><b>Ponovljene tačke.</b> Dve iste daju proizvod nula, pa ih ukloni unapred.</li><li><b>Prekoračenje.</b> Množe se razlike koordinata, pa za velike brojeve treba <code>i64</code>.</li><li><b>Decimalne koordinate.</b> Skoro ravno mesto može da ispadne i levo i desno, pa broj tačaka na omotaču nije pouzdan.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0469_convex_polygon/index.html">469. Convex Polygon</a>: Da li je prost poligon, zadat redom temena, bez udubljenja?</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="vektorski-proizvod.html">Cross product</a><a class="tag" href="pohlepni-izbor.html">Greedy</a><a class="tag" href="monotoni-stek.html">Monotonic stack</a><a class="tag" href="sortiranje.html">Sorting</a><a class="tag" href="stek.html">Stack</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":35,"of":202,"prev":{"name":"Constraint propagation","href":"sirenje-ogranicenja.html"},"next":{"name":"Coordinate compression","href":"sazimanje-koordinata.html"}}]);</script>
+</body>
+</html>

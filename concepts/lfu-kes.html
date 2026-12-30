@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFU cache</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>LFU cache</h1><p><b>LFU keš.</b> Ograničena ostava koja, kad se napuni, izbacuje ono što je najmanje puta korišćeno.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Keš čuva rezultate koje je skupo dobiti ponovo, a mesta ima ograničeno. Kad se napuni, neko mora da izađe. <a href="lru-kes.html">LRU</a> izbacuje onoga ko <b>najduže</b> nije bio potreban, a LFU (engleski: <i>least frequently used</i>, najređe korišćen) onoga ko je bio potreban <b>najmanje puta</b>.</p>
+<p>Uz svaki ključ zato stoji broj korišćenja. Nov ključ ulazi sa brojem 1, a svako čitanje koje pogodi i svaki ponovni upis ga povećavaju za jedan. Kad više ključeva ima isti najmanji broj, između njih se bira po LRU pravilu.</p></div></section>
+<section><h3>Kako izgleda na delu</h3><div><p>Kapacitet 3. U svakom polju je ključ, a ispod koliko puta je korišćen. Levo je onaj koji sledeći izlazi:</p>
+<div class="strip"><div class="step"><span>upis 1, 2, 3</span><div class="cells"><span class="c "><b>1</b><small>1</small></span><span class="c "><b>2</b><small>1</small></span><span class="c active"><b>3:1</b></span></div></div><div class="step"><span>čitaj 1</span><div class="cells"><span class="c "><b>2</b><small>1</small></span><span class="c "><b>3</b><small>1</small></span><span class="c active"><b>1:2</b></span></div></div><div class="step"><span>čitaj 2</span><div class="cells"><span class="c "><b>3</b><small>1</small></span><span class="c "><b>1</b><small>2</small></span><span class="c active"><b>2:2</b></span></div></div><div class="step"><span>upis 4</span><div class="cells"><span class="c dim"><b>3</b><small>izlazi</small></span><span class="c active"><b>4:1</b></span><span class="c "><b>1</b><small>2</small></span><span class="c "><b>2</b><small>2</small></span></div></div><div class="step"><span>upis 5</span><div class="cells"><span class="c dim"><b>4</b><small>izlazi</small></span><span class="c active"><b>5:1</b></span><span class="c "><b>1</b><small>2</small></span><span class="c "><b>2</b><small>2</small></span></div></div></div>
+<p>Ključ 4 je izašao čim je stigao sledeći nov ključ, iako je bio najskoriji. U LFU kešu se mesto zaslužuje ponavljanjem.</p></div></section>
+<section><h3>Zašto je moguće u O(1)</h3><div><p>Redosled izbacivanja se sastoji od grupa po broju, a unutar grupe od redosleda po vremenu. Dakle, za svaki broj po jedna LRU lista. Dve činjenice čine da se ništa ne traži:</p>
+<ul><li><b>Korišćen ključ ide na kraj sledeće liste.</b> Broj mu poraste za jedan, a upravo je korišćen, pa je u novoj grupi najskoriji. Ne poredi se ni sa kim.</li><li><b>Najmanji broj se prati jednom promenljivom.</b> Kad uđe nov ključ, najmanji je 1, jer manji ne postoji. Kad se iskoristi ključ koji je jedini imao najmanji broj m, svi ostali imaju bar m + 1, a on sam sada ima tačno m + 1. Najmanji zato poraste baš za jedan.</li></ul>
+<p>U Rustu su to kratke strukture. Ovde su liste, radi preglednosti, <code>VecDeque</code> po broju, pa vađenje iz sredine nije O(1); pravo rešenje na tom mestu ima <a href="dvostruko-povezana-lista.html">dvostruko povezanu listu</a>.</p>
+<pre><span class="t-kw">use</span> std::collections::{<span class="t-ty">HashMap</span>, <span class="t-ty">VecDeque</span>};
+
+<span class="t-kw">struct</span> <span class="t-ty">Lfu</span> {
+    count: <span class="t-ty">HashMap</span>&lt;<span class="t-ty">i32</span>, <span class="t-ty">usize</span>&gt;,
+    <span class="t-com">// lists[c]: ključevi sa brojem c, od najdavnijeg ka najskorijem</span>
+    lists: <span class="t-ty">Vec</span>&lt;<span class="t-ty">VecDeque</span>&lt;<span class="t-ty">i32</span>&gt;&gt;,
+    min: <span class="t-ty">usize</span>,
+    capacity: <span class="t-ty">usize</span>,
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Lfu</span> {
+    <span class="t-kw">fn</span> new(capacity: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> lists = vec![<span class="t-ty">VecDeque</span>::new(); <span class="t-num">2</span>];
+        <span class="t-ty">Lfu</span> { count: <span class="t-ty">HashMap</span>::new(), lists, min: <span class="t-num">1</span>, capacity }
+    }
+
+    <span class="t-com">/// Koristi ključ; vraća izbačeni, ako je neko morao da izađe.</span>
+    <span class="t-kw">fn</span> touch(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, key: <span class="t-ty">i32</span>) -&gt; <span class="t-ty">Option</span>&lt;<span class="t-ty">i32</span>&gt; {
+        <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(count) = <span class="t-kw">self</span>.count.get_mut(&amp;key) {
+            <span class="t-kw">let</span> old = *count;
+            *count += <span class="t-num">1</span>;
+            <span class="t-kw">self</span>.lists[old].retain(|&amp;other| other != key);
+            <span class="t-kw">if</span> old == <span class="t-kw">self</span>.min &amp;&amp; <span class="t-kw">self</span>.lists[old].is_empty() {
+                <span class="t-kw">self</span>.min += <span class="t-num">1</span>;
+            }
+            <span class="t-kw">if</span> <span class="t-kw">self</span>.lists.len() == old + <span class="t-num">1</span> {
+                <span class="t-kw">self</span>.lists.push(<span class="t-ty">VecDeque</span>::new());
+            }
+            <span class="t-kw">self</span>.lists[old + <span class="t-num">1</span>].push_back(key);
+            <span class="t-kw">return</span> <span class="t-ty">None</span>;
+        }
+        <span class="t-kw">let</span> <span class="t-kw">mut</span> evicted = <span class="t-ty">None</span>;
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.count.len() == <span class="t-kw">self</span>.capacity {
+            evicted = <span class="t-kw">self</span>.lists[<span class="t-kw">self</span>.min].pop_front();
+            <span class="t-kw">if</span> <span class="t-kw">let</span> <span class="t-ty">Some</span>(worst) = evicted {
+                <span class="t-kw">self</span>.count.remove(&amp;worst);
+            }
+        }
+        <span class="t-kw">self</span>.count.insert(key, <span class="t-num">1</span>);
+        <span class="t-kw">self</span>.lists[<span class="t-num">1</span>].push_back(key);
+        <span class="t-kw">self</span>.min = <span class="t-num">1</span>;
+        evicted
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> cache = <span class="t-ty">Lfu</span>::new(<span class="t-num">3</span>);
+<span class="t-kw">for</span> key <span class="t-kw">in</span> [<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">2</span>] {
+    assert_eq!(cache.touch(key), <span class="t-ty">None</span>);
+}
+assert_eq!(cache.touch(<span class="t-num">4</span>), <span class="t-ty">Some</span>(<span class="t-num">3</span>)); <span class="t-com">// 3 je jedini sa brojem 1</span>
+assert_eq!(cache.touch(<span class="t-num">5</span>), <span class="t-ty">Some</span>(<span class="t-num">4</span>)); <span class="t-com">// nov ključ je opet najređi</span>
+assert_eq!(cache.touch(<span class="t-num">5</span>), <span class="t-ty">None</span>); <span class="t-com">// sada svi imaju broj 2</span>
+assert_eq!(cache.min, <span class="t-num">2</span>);
+assert_eq!(cache.touch(<span class="t-num">6</span>), <span class="t-ty">Some</span>(<span class="t-num">1</span>)); <span class="t-com">// među jednakima najdavniji</span></pre></div></section>
+<section><h3>Zašto redosled među jednakima mora da se čuva</h3><div><p>Kad je svejedno ko od jednakih izlazi, dovoljna je <a href="zamena-sa-ivicom-bloka.html">zamena sa ivicom bloka</a> u jednom nizu, bez lista. Ali zamena dovede najskorije korišćen ključ na mesto starijeg, pa redosled po vremenu više ne važi. Zato LFU traži listu za svaki broj, a brojač iz zadatka <a href="../problems/leetcode_0432_all_oone_data_structure/index.html#blokovi">432</a> ne.</p></div></section>
+<section><h3>Drugi načini</h3><div><ul><li><b>Samo mapa, a najgori se traži prolazom.</b> Pogodak je najjeftiniji mogući, a izbacivanje O(n). Dobro kad je keš mali ili se retko puni.</li><li><b><a href="btreeset.html">Uređen skup</a> trojki (broj, vreme, ključ).</b> O(log n) po korišćenju, ali podnosi i pravila u kojima broj skače ili slabi.</li><li><b>Približan LFU.</b> Umesto tačnog redosleda pogleda se nekoliko nasumičnih ključeva i izbaci najgori od njih, a brojevi se vode samo okvirno. Tako rade keševi u kojima je važna memorija po ključu.</li></ul></div></section>
+<section><h3>Kada LFU, a kada LRU</h3><div><ul><li><b>LFU</b> kad postoji stalan krug popularnih podataka, a između njih prolazi mnogo onih koji se traže jednom: pregled celog kataloga, robot koji obilazi stranice, noćni izveštaj. Jednokratni podaci izbacuju samo jedni druge.</li><li><b>LRU</b> kad se interesovanje pomera: današnje vesti, dokument na kome se upravo radi. LFU bi čuvao jučerašnje, jer je njihov broj velik, a nove bi izbacivao čim uđu.</li></ul>
+<p>Čest kompromis je LFU kod kog brojevi stare: povremeno se svi prepolove, pa stara slava izbledi.</p></div></section>
+<section><h3>Zamke</h3><div><ul><li>Ponovni upis postojećeg ključa je korišćenje, i nikog ne izbacuje.</li><li>Izbacuje se pre upisa novog ključa. Obrnuto bi novi, sa brojem 1, često izbacio sam sebe.</li><li><code>min</code> raste samo kad je lista najmanjeg broja ostala prazna. Ko ga poveća pri svakom korišćenju, izbacivaće pogrešan ključ ili tražiti u praznoj listi.</li><li>Broj korišćenja u programu koji dugo radi raste bez granice, pa niz lista po broju raste sa njim. Tada treba mapa broj → lista, povezane grupe, ili gornja granica broja.</li><li>Kapacitet 0 treba proveriti posebno, jer tada nema koga da se izbaci.</li></ul>
+<p>Na delu, sa sva tri načina i merenjem: <a href="../problems/leetcode_0460_lfu_cache/index.html#liste">LFU Cache</a>.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0460_lfu_cache/index.html">460. LFU Cache</a>: Keš ograničene veličine koji izbacuje najređe korišćen ključ, a među jednakima najdavnije korišćen, u O(1).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="btreeset.html">BTreeSet</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="dvostruko-povezana-lista.html">Doubly linked list</a><a class="tag" href="cuvar-na-pocetku-liste.html">Dummy head node</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="lru-kes.html">LRU cache</a><a class="tag" href="zamena-sa-ivicom-bloka.html">Swapping to the block edge</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/teme.html","concepts/strukture.html"]); LCShell.steps([{"label":"Teme","href":"teme.html","at":35,"of":65,"prev":{"name":"Lexicographic order","href":"leksikografski-poredak.html"},"next":{"name":"Linked list","href":"povezana-lista.html"}},{"label":"Strukture podataka","href":"strukture.html","at":17,"of":33,"prev":{"name":"Hash table","href":"hes-tabela.html"},"next":{"name":"Linked list","href":"povezana-lista.html"}}]);</script>
+</body>
+</html>

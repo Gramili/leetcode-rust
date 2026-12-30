@@ -1,0 +1,38 @@
+{
+  "random": [
+    {"n": 5, "fill_slots": 219.4, "insert_tallest": 234.4, "fenwick": 264.0, "insert_people": 218.4},
+    {"n": 20, "fill_slots": 1564.3, "insert_tallest": 1077.2, "fenwick": 1278.8, "insert_people": 1087.6},
+    {"n": 100, "fill_slots": 18290.5, "insert_tallest": 7599.1, "fenwick": 9490.4, "insert_people": 8576.3},
+    {"n": 500, "fill_slots": 219453.2, "insert_tallest": 48262.6, "fenwick": 57486.1, "insert_people": 82482.9},
+    {"n": 2000, "fill_slots": 2761283.0, "insert_tallest": 301077.8, "fenwick": 271606.2, "insert_people": 904015.8},
+    {"n": 20000, "fill_slots": null, "insert_tallest": 16019123.0, "fenwick": 4150602.0, "insert_people": 103593526.0},
+    {"n": 100000, "fill_slots": null, "insert_tallest": 427136478.0, "fenwick": 32508742.0, "insert_people": null}
+  ],
+  "rising": [
+    {"n": 5, "fill_slots": 196.1, "insert_tallest": 225.4, "fenwick": 233.4, "insert_people": 206.6},
+    {"n": 20, "fill_slots": 1085.2, "insert_tallest": 1035.1, "fenwick": 985.3, "insert_people": 1072.1},
+    {"n": 100, "fill_slots": 10869.9, "insert_tallest": 7554.4, "fenwick": 6998.7, "insert_people": 10048.6},
+    {"n": 500, "fill_slots": 136241.4, "insert_tallest": 54363.5, "fenwick": 50894.3, "insert_people": 126069.5},
+    {"n": 2000, "fill_slots": 1823388.9, "insert_tallest": 414976.3, "fenwick": 244495.2, "insert_people": 1768978.3},
+    {"n": 20000, "fill_slots": null, "insert_tallest": 31038725.0, "fenwick": 3269213.5, "insert_people": 221674910.0},
+    {"n": 100000, "fill_slots": null, "insert_tallest": 908306764.0, "fenwick": 21317997.0, "insert_people": null}
+  ],
+  "falling": [
+    {"n": 5, "fill_slots": 200.4, "insert_tallest": 213.5, "fenwick": 232.8, "insert_people": 186.6},
+    {"n": 20, "fill_slots": 1030.9, "insert_tallest": 931.6, "fenwick": 981.2, "insert_people": 873.2},
+    {"n": 100, "fill_slots": 12037.9, "insert_tallest": 6530.4, "fenwick": 7041.4, "insert_people": 6225.4},
+    {"n": 500, "fill_slots": 157894.6, "insert_tallest": 36928.5, "fenwick": 51012.2, "insert_people": 35417.1},
+    {"n": 2000, "fill_slots": 2126659.7, "insert_tallest": 167480.4, "fenwick": 241219.9, "insert_people": 162431.1},
+    {"n": 20000, "fill_slots": null, "insert_tallest": 2393342.5, "fenwick": 3253535.0, "insert_people": 2326891.0},
+    {"n": 100000, "fill_slots": null, "insert_tallest": 16840415.0, "fenwick": 21320023.0, "insert_people": null}
+  ],
+  "equal": [
+    {"n": 5, "fill_slots": 218.5, "insert_tallest": 235.7, "fenwick": 263.3, "insert_people": 218.2},
+    {"n": 20, "fill_slots": 1558.6, "insert_tallest": 1076.6, "fenwick": 1260.9, "insert_people": 1076.3},
+    {"n": 100, "fill_slots": 17636.1, "insert_tallest": 7416.8, "fenwick": 8915.7, "insert_people": 8399.7},
+    {"n": 500, "fill_slots": 188110.0, "insert_tallest": 46158.7, "fenwick": 57514.9, "insert_people": 77673.6},
+    {"n": 2000, "fill_slots": 2496206.6, "insert_tallest": 285238.7, "fenwick": 270241.0, "insert_people": 822124.0},
+    {"n": 20000, "fill_slots": null, "insert_tallest": 14451123.0, "fenwick": 3592911.5, "insert_people": 89939043.0},
+    {"n": 100000, "fill_slots": null, "insert_tallest": 379316142.0, "fenwick": 30102270.0, "insert_people": null}
+  ]
+}

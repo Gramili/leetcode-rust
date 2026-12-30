@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0477_total_hamming_distance"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

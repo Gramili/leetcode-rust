@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0440_kth_smallest_in_lexicographical_order"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

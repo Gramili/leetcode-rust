@@ -105,4 +105,4 @@ Vreme je O(n + e): u svaki čvor se uđe jednom, i svaka strelica se pogleda jed
 - **Boja „gotov“ se postavlja na izlasku**, posle petlje kroz susede, nikad na ulasku.
 - **Samo put, bez gotovih**, daje tačan odgovor, ali se deo grafa iza svakog dijamanta obilazi ponovo. Posao tako može da raste eksponencijalno.
 - **Neusmeren graf** je drugi problem. Tamo svaka grana vodi i nazad, pa bi svaka izgledala kao krug od dva čvora. Za njega su pogodniji [disjunktni skupovi](pojam:disjunktni-skupovi).
-- **Kad iz svakog čvora izlazi najviše jedna strelica**, kao kod preusmeravanja, ne treba ni graf ni boje: dovoljan je [spori i brzi pokazivač](pojam:spori-i-brzi-pokazivac).
+- **Kad iz svakog čvora izlazi najviše jedna strelica**, kao kod preusmeravanja, ne treba ni graf ni boje: za jedan početak je dovoljan [spori i brzi pokazivač](pojam:spori-i-brzi-pokazivac). Kad se proverava ceo spisak, boje se vraćaju u prostijem obliku: svaki obilazak upisuje svoj broj, pa je sopstveni broj „na putu“, a tuđ „gotov“, bez rekurzije i bez farbanja na izlasku ([Circular Array Loop](problem:0457#oznaka_obilaska)).

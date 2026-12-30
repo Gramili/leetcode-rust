@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric series</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Geometric series</h1><p><b>Geometrijski zbir.</b> Zbir brojeva od kojih je svaki isti broj puta veći od prethodnog, 1 + k + k² + …, ima formulu, a po veličini ga određuje samo najveći član.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Ideja</h3><div><p>U <a href="gausov-zbir.html">aritmetičkom zbiru</a> se svaki član od prethodnog razlikuje za isti <b>sabirak</b>. Ovde se razlikuje za isti <b>činilac</b>: 1, 3, 9, 27. Zbir se i ovde dobija bez sabiranja svih članova.</p>
+<p>Pomnoži ceo zbir sa 3. Svaki član postane sledeći, pa su dva reda skoro ista:</p>
+<div class="strip"><div class="step"><span>S      </span><div class="cells"><span class="c found"><b>1</b></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span><span class="c "><b>27</b></span><span class="c ghost"><b>&nbsp;</b></span></div></div><div class="step"><span>3 · S  </span><div class="cells"><span class="c ghost"><b>&nbsp;</b></span><span class="c "><b>3</b></span><span class="c "><b>9</b></span><span class="c "><b>27</b></span><span class="c active"><b>81</b></span></div></div></div>
+<p>Kad se prvi red oduzme od drugog, sve u sredini nestane. Ostane 3 · S − S = 81 − 1, dakle S = 80 / 2 = 40. Uopšte, za k veće od 1 i najveći stepen m:</p>
+<p><b>1 + k + k² + … + kᵐ = (kᵐ⁺¹ − 1) / (k − 1)</b></p>
+<pre><span class="t-kw">fn</span> series(k: <span class="t-ty">u64</span>, power: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    (k.pow(power + <span class="t-num">1</span>) - <span class="t-num">1</span>) / (k - <span class="t-num">1</span>)
+}
+
+assert_eq!(series(<span class="t-num">3</span>, <span class="t-num">3</span>), <span class="t-num">1</span> + <span class="t-num">3</span> + <span class="t-num">9</span> + <span class="t-num">27</span>);
+assert_eq!(series(<span class="t-num">2</span>, <span class="t-num">9</span>), <span class="t-num">1_023</span>);
+assert_eq!(series(<span class="t-num">10</span>, <span class="t-num">4</span>), <span class="t-num">11_111</span>);</pre>
+<p>Za k = 1 se deli nulom, pa taj slučaj ide posebno: zbir je tada m + 1.</p></div></section>
+<section><h3>Broj od samih jedinica</h3><div><p>U osnovi k cifre vrede 1, k, k² i tako dalje. Zapis <code>1111</code> zato znači baš 1 + k + k² + k³. U osnovi 10 je to 1.111, a u osnovi 2 je 15. Zbir i zapis od samih jedinica su ista stvar.</p>
+<p>Odatle i drugi način računanja, bez stepena i bez deljenja. Dopisati jedinicu na kraj zapisa znači pomnožiti sa k i dodati 1:</p>
+<pre><span class="t-kw">fn</span> all_ones(k: <span class="t-ty">u64</span>, digits: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..digits).fold(<span class="t-num">0</span>, |sum, _| sum * k + <span class="t-num">1</span>)
+}
+
+assert_eq!(all_ones(<span class="t-num">10</span>, <span class="t-num">4</span>), <span class="t-num">1_111</span>);
+assert_eq!(all_ones(<span class="t-num">2</span>, <span class="t-num">4</span>), 0b1111);
+assert_eq!(all_ones(<span class="t-num">8</span>, <span class="t-num">5</span>), <span class="t-num">4_681</span>);</pre>
+<p>Ovaj oblik radi i za k = 1, a najveći broj koji se usput pojavi je sam rezultat. Kod formule je međurezultat kᵐ⁺¹ oko k puta veći, pa se prelije ranije.</p></div></section>
+<section><h3>Najveći član odlučuje</h3><div><p>Svi članovi pre najvećeg zajedno su manji od njega, čim je k bar 2. Kod stepena dvojke im fali tačno 1:</p>
+<pre><span class="t-kw">let</span> before: <span class="t-ty">u64</span> = (<span class="t-num">0</span>..<span class="t-num">10</span>).map(|i| 1_u64 &lt;&lt; i).sum();
+assert_eq!(before, (<span class="t-num">1</span> &lt;&lt; <span class="t-num">10</span>) - <span class="t-num">1</span>);</pre>
+<p>Zato je zbir uvek između kᵐ i 2 · kᵐ. Ovo se u računanju složenosti koristi stalno:</p>
+<ul><li><b>Niz koji raste sam.</b> <code>Vec</code> kad se napuni zauzme duplo veći prostor i sve prekopira. Kopiranja su 1 + 2 + 4 + … do n, dakle ukupno manje od 2n. Dodavanje je zato u proseku O(1).</li><li><b>Krugovi koji rastu.</b> Kad je svaki krug 1,5 puta duži od prethodnog, svi zajedno koštaju kao tri poslednja. Primer je <a href="../problems/leetcode_0481_magical_string/index.html#sirenje">Magical String</a>.</li><li><b>Polovljenje.</b> n + n / 2 + n / 4 + … nikad ne pređe 2n. Na tome počiva prosečna brzina <a href="izbor-k-tog-elementa.html">izbora k-tog elementa</a>.</li><li><b>Stablo.</b> Puno binarno stablo u poslednjem nivou ima jedan čvor više nego u svim ostalim zajedno.</li></ul>
+<pre><span class="t-kw">let</span> <span class="t-kw">mut</span> total = <span class="t-num">0</span>;
+<span class="t-kw">let</span> <span class="t-kw">mut</span> size = 1_000_000_u64;
+<span class="t-kw">while</span> size &gt; <span class="t-num">0</span> {
+    total += size;
+    size /= <span class="t-num">2</span>;
+}
+assert!(total &lt; <span class="t-num">2_000_000</span>);</pre></div></section>
+<section><h3>Kad članovi opadaju</h3><div><p>Ako je činilac q između 0 i 1, i beskonačan zbir je konačan: 1 + q + q² + … = 1 / (1 − q). Za q = 1/2 je to 2, a za q = 2/3 je 3. Iz ovog oblika dolaze i brojevi u spisku iznad.</p></div></section>
+<section><h3>Obrnuto pitanje: koje k daje zadati zbir</h3><div><p>Neka je n = 1 + k + … + kᵐ, a k se ne zna. Zbir raste sa k, pa može <a href="pretraga-po-odgovoru.html">polovljenje</a>. Ali može i odmah, jer važi</p>
+<p><b>kᵐ &lt; n &lt; (k + 1)ᵐ</b> za m od 2 naviše.</p>
+<p>Leva strana je očigledna: zbir sadrži i kᵐ, i još nešto. Desna sledi iz razvijanja (k + 1)ᵐ, gde se pojavi svaki stepen od 1 do kᵐ bar jednom, a srednji i više puta. Zato je m-ti koren iz n između k i k + 1, i k je njegov ceo deo. Kandidat je samo jedan:</p>
+<pre><span class="t-kw">let</span> n = 4_681_u64;
+<span class="t-kw">let</span> k = (n <span class="t-kw">as</span> <span class="t-ty">f64</span>).powf(<span class="t-num">1</span>.<span class="t-num">0</span> / <span class="t-num">4</span>.<span class="t-num">0</span>) <span class="t-kw">as</span> <span class="t-ty">u64</span>; <span class="t-com">// koren je oko 8,27</span>
+assert_eq!(k, <span class="t-num">8</span>);
+assert_eq!((<span class="t-num">0</span>..<span class="t-num">5</span>).fold(<span class="t-num">0</span>, |sum, _| sum * k + <span class="t-num">1</span>), n);</pre>
+<p>Na tome počiva zadatak <a href="../problems/leetcode_0483_smallest_good_base/index.html#koren">Smallest Good Base</a>.</p></div></section>
+<section><h3>Zamka: prelivanje</h3><div><p>Zbir raste brzo, pa granica tipa stigne posle malo članova. U <code>u64</code> staje 64 jedinice u osnovi 2, a samo 20 u osnovi 10. Kad se osnova tek traži, i probni brojevi mogu da budu preveliki. Tada je zgodno da račun stane na najvećoj vrednosti, umesto da se prelije:</p>
+<pre><span class="t-kw">fn</span> capped(k: <span class="t-ty">u64</span>, digits: <span class="t-ty">u32</span>) -&gt; <span class="t-ty">u64</span> {
+    (<span class="t-num">0</span>..digits).fold(<span class="t-num">0</span>, |sum: <span class="t-ty">u64</span>, _| {
+        sum.saturating_mul(k).saturating_add(<span class="t-num">1</span>)
+    })
+}
+
+assert_eq!(capped(<span class="t-num">2</span>, <span class="t-num">64</span>), <span class="t-ty">u64</span>::<span class="t-ty">MAX</span>);
+assert_eq!(capped(<span class="t-num">10</span>, <span class="t-num">20</span>), <span class="t-num">11_111_111_111_111_111_111</span>);
+assert_eq!(capped(<span class="t-num">10</span>, <span class="t-num">21</span>), <span class="t-ty">u64</span>::<span class="t-ty">MAX</span>); <span class="t-com">// prevelik, ali poređenje radi</span></pre>
+<p>Poređenje „veće od n“ je tada i dalje tačno, dok god je n manje od granice. Kad treba razlikovati prelivanje od pravog broja, koristi se <a href="checked-mul.html">checked_mul</a>.</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Činilac nije stalan.</b> 1, 2, 6, 24 nije ovakav niz: činilac raste, pa formula ne važi.</li><li><b>Decimalni račun blizu k = 1.</b> I brojilac i imenilac su skoro nula, pa se izgubi mnogo tačnih cifara. Tada je sabiranje član po član pouzdanije.</li><li><b>Zbir po modulu.</b> Deljenje sa k − 1 tada ne sme da se izvede obično. Vidi <a href="modularna-aritmetika.html">modularnu aritmetiku</a>.</li></ul></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0483_smallest_good_base/index.html">483. Smallest Good Base</a>: Najmanja osnova u kojoj su sve cifre broja n jedinice, za n do 10¹⁸.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="gausov-zbir.html">Arithmetic series</a><a class="tag" href="binarni-zapis.html">Binary representation</a><a class="tag" href="pretraga-po-odgovoru.html">Binary search on the answer</a><a class="tag" href="checked-mul.html">checked_mul</a><a class="tag" href="udvostrucavanje.html">Doubling</a><a class="tag" href="brzo-stepenovanje.html">Fast exponentiation</a><a class="tag" href="matematika.html">Math</a><a class="tag" href="njutnova-metoda.html">Newton's method</a><a class="tag" href="saturating-mul.html">saturating_mul</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":73,"of":202,"prev":{"name":"Free list","href":"spisak-slobodnih.html"},"next":{"name":"Gosper's hack","href":"gosperov-postupak.html"}}]);</script>
+</body>
+</html>

@@ -194,6 +194,8 @@ Broj koraka je isti. Koliko se time dobija izmereno je [kod balona](problem:0312
 
 ## Bez pregleda svih podela
 
+Nekad podela usred dela ne donosi ništa novo. U zadatku [Encode String with Shortest Length](problem:0471#prvi_komad) rešenje dela uvek počinje nekim komadom: slovom ili ponavljanjem. Dovoljno je zato probati samo prvi komad, a korisnih ponavljanja sa istog početka obično ima malo. [Obična tabela](problem:0471#delioci) za isti deo proba svaki rez.
+
 Ponekad se cena jedne strane sa pomeranjem podele samo povećava, a cena druge samo smanjuje. U zadatku [Guess Number Higher or Lower II](problem:0375#monotoni_red) se uzima veća od te dve, po pravilu [minimaks](pojam:minimaks). Postoji onda granica na kojoj se zamene. Sa jedne njene strane je najbolja sama granica, a sa druge najbolju podelu pamti [monotoni red](pojam:monotoni-red). Ukupno vreme padne sa O(n³) na O(n²). Obična [tabela](problem:0375#tabela) sa tri petlje je u istom zadatku, za poređenje.
 
 ## Odozdo ili odozgo

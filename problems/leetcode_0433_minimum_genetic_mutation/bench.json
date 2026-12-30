@@ -1,0 +1,30 @@
+{
+  "chain": [
+    {"n": 2, "bank_scan": 223.4, "letter_swap": 1789.5, "bidirectional": 246.4, "packed_xor": 180.9, "release": 131.1},
+    {"n": 5, "bank_scan": 443.5, "letter_swap": 4856.9, "bidirectional": 516.5, "packed_xor": 321.4, "release": 199.4},
+    {"n": 10, "bank_scan": 1044.8, "letter_swap": 10306.7, "bidirectional": 1195.5, "packed_xor": 571.1, "release": 266.4},
+    {"n": 100, "bank_scan": 41029.4, "letter_swap": 110122.4, "bidirectional": 40409.6, "packed_xor": 9476.0, "release": 1293.2},
+    {"n": 1000, "bank_scan": 2699641.2, "letter_swap": 749314.7, "bidirectional": 826454.1, "packed_xor": 445813.3, "release": 12456.7}
+  ],
+  "dense": [
+    {"n": 2, "bank_scan": 200.2, "letter_swap": 1197.1, "bidirectional": 237.1, "packed_xor": 185.7, "release": 127.5},
+    {"n": 5, "bank_scan": 312.6, "letter_swap": 1987.5, "bidirectional": 360.1, "packed_xor": 277.0, "release": 195.9},
+    {"n": 10, "bank_scan": 635.2, "letter_swap": 3915.0, "bidirectional": 662.3, "packed_xor": 445.7, "release": 265.4},
+    {"n": 100, "bank_scan": 10664.6, "letter_swap": 20936.3, "bidirectional": 7069.8, "packed_xor": 3376.3, "release": 1296.2},
+    {"n": 1000, "bank_scan": 1418787.2, "letter_swap": 401613.0, "bidirectional": 264915.9, "packed_xor": 240605.4, "release": 12501.8}
+  ],
+  "apart": [
+    {"n": 2, "bank_scan": 184.5, "letter_swap": 1477.5, "bidirectional": 228.8, "packed_xor": 173.1, "release": 130.9},
+    {"n": 5, "bank_scan": 300.6, "letter_swap": 1711.1, "bidirectional": 342.1, "packed_xor": 264.2, "release": 200.8},
+    {"n": 10, "bank_scan": 452.9, "letter_swap": 2485.3, "bidirectional": 522.7, "packed_xor": 393.9, "release": 264.5},
+    {"n": 100, "bank_scan": 3704.3, "letter_swap": 8202.3, "bidirectional": 3796.5, "packed_xor": 2134.4, "release": 1303.7},
+    {"n": 1000, "bank_scan": 199469.1, "letter_swap": 92220.9, "bidirectional": 40529.5, "packed_xor": 52750.8, "release": 12489.4}
+  ],
+  "absent": [
+    {"n": 2, "bank_scan": 219.6, "letter_swap": 285.7, "bidirectional": 166.9, "packed_xor": 171.2, "release": 132.0},
+    {"n": 5, "bank_scan": 331.5, "letter_swap": 463.9, "bidirectional": 246.9, "packed_xor": 252.6, "release": 195.8},
+    {"n": 10, "bank_scan": 746.7, "letter_swap": 811.5, "bidirectional": 332.5, "packed_xor": 363.1, "release": 265.4},
+    {"n": 100, "bank_scan": 12309.1, "letter_swap": 6223.1, "bidirectional": 2672.2, "packed_xor": 1935.3, "release": 1299.9},
+    {"n": 1000, "bank_scan": 2409974.8, "letter_swap": 59648.5, "bidirectional": 25688.7, "packed_xor": 26251.5, "release": 12491.6}
+  ]
+}

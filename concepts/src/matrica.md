@@ -2,7 +2,7 @@
 title: Matrix
 serbian: Matrica
 summary: Tabela sa redovima i kolonama. U Rustu obično niz redova ili jedan dugačak niz.
-related: retka-matrica, vec, niz, transponovanje, obilazak-po-spirali, kretanje-po-mrezi, oznake-u-prvom-redu-i-koloni, stepenicasta-pretraga, pretraga-u-dubinu, histogram, dp-po-intervalima
+related: retka-matrica, vec, niz, transponovanje, obilazak-po-spirali, kretanje-po-mrezi, oznake-u-prvom-redu-i-koloni, stepenicasta-pretraga, pretraga-u-dubinu, histogram, dp-po-intervalima, obilazak-po-dijagonalama
 ---
 ## Šta je matrica
 

@@ -1,0 +1,12 @@
+{
+  "digits": [
+    {"n": 1, "all_pairs": 160.9, "palindromes_down": 2.9, "missing_parts": 2.6, "pruned": 163.6, "eleven": 2.9},
+    {"n": 2, "all_pairs": 6254.1, "palindromes_down": 99.9, "missing_parts": 51.0, "pruned": 213.8, "eleven": 71.2},
+    {"n": 3, "all_pairs": 641181.3, "palindromes_down": 8619.5, "missing_parts": 776.8, "pruned": 73993.2, "eleven": 1825.0},
+    {"n": 4, "all_pairs": 57166113.0, "palindromes_down": 9774.0, "missing_parts": 812.6, "pruned": 41602.1, "eleven": 2437.8},
+    {"n": 5, "all_pairs": null, "palindromes_down": 232411.6, "missing_parts": 3438.2, "pruned": 20553974.0, "eleven": 44850.5},
+    {"n": 6, "all_pairs": null, "palindromes_down": 2000086.0, "missing_parts": 12162.4, "pruned": 6273044.0, "eleven": 381719.6},
+    {"n": 7, "all_pairs": null, "palindromes_down": 37835417.0, "missing_parts": 62462.1, "pruned": 6124649623.0, "eleven": 6938180.0},
+    {"n": 8, "all_pairs": null, "palindromes_down": 203256049.0, "missing_parts": 163333.2, "pruned": 850098659.0, "eleven": 36860133.0}
+  ]
+}

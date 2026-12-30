@@ -1,0 +1,20 @@
+{
+  "random": [
+    {"n": 1, "logarithm": 27.0, "table": 51.2, "multiply": 5.6, "ilog": 6.9},
+    {"n": 10, "logarithm": 40.6, "table": 255.2, "multiply": 15.3, "ilog": 16.1},
+    {"n": 100, "logarithm": 39.3, "table": 513.2, "multiply": 17.1, "ilog": 20.2},
+    {"n": 1000, "logarithm": 39.3, "table": 823.1, "multiply": 15.5, "ilog": 19.4}
+  ],
+  "one": [
+    {"n": 1, "logarithm": 26.9, "table": 46.8, "multiply": 5.6, "ilog": 6.9},
+    {"n": 10, "logarithm": 39.3, "table": 262.2, "multiply": 13.2, "ilog": 17.6},
+    {"n": 100, "logarithm": 39.3, "table": 549.4, "multiply": 14.7, "ilog": 18.0},
+    {"n": 1000, "logarithm": 39.3, "table": 889.1, "multiply": 11.2, "ilog": 15.0}
+  ],
+  "hundred": [
+    {"n": 1, "logarithm": 26.1, "table": 69.8, "multiply": 5.9, "ilog": 6.9},
+    {"n": 10, "logarithm": 33.3, "table": 1378.9, "multiply": 6.6, "ilog": 7.2},
+    {"n": 100, "logarithm": 33.3, "table": 1379.5, "multiply": 6.7, "ilog": 7.2},
+    {"n": 1000, "logarithm": 39.2, "table": 3204.6, "multiply": 6.9, "ilog": 10.3}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "vec": [
+    {"n": 10, "rejection": 334.3, "angle_root": 538.3, "square_to_disc": 529.9},
+    {"n": 100, "rejection": 3361.7, "angle_root": 5342.0, "square_to_disc": 5210.7},
+    {"n": 1000, "rejection": 31997.5, "angle_root": 55245.2, "square_to_disc": 52643.8},
+    {"n": 10000, "rejection": 334981.6, "angle_root": 533617.0, "square_to_disc": 520026.7},
+    {"n": 30000, "rejection": 958361.5, "angle_root": 1601084.8, "square_to_disc": 1563844.0}
+  ],
+  "plain": [
+    {"n": 10, "rejection": 192.2, "angle_root": 394.5, "square_to_disc": 416.6},
+    {"n": 100, "rejection": 1892.2, "angle_root": 3894.5, "square_to_disc": 4115.3},
+    {"n": 1000, "rejection": 18892.1, "angle_root": 38903.7, "square_to_disc": 41142.0},
+    {"n": 10000, "rejection": 188936.2, "angle_root": 390578.1, "square_to_disc": 411215.4},
+    {"n": 30000, "rejection": 565989.0, "angle_root": 1166180.2, "square_to_disc": 1233196.4}
+  ]
+}

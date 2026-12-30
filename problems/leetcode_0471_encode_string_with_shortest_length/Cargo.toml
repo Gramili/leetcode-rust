@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0471_encode_string_with_shortest_length"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

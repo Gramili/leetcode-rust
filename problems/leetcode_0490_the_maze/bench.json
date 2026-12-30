@@ -1,0 +1,26 @@
+{
+  "random": [
+    {"n": 10, "stops_in_depth": 1168.4, "stops_in_breadth": 1349.9, "ready_stops": 1752.1, "marked_rolls": 999.0},
+    {"n": 30, "stops_in_depth": 8052.3, "stops_in_breadth": 8963.4, "ready_stops": 11123.0, "marked_rolls": 6574.4},
+    {"n": 100, "stops_in_depth": 77989.3, "stops_in_breadth": 81891.9, "ready_stops": 112434.9, "marked_rolls": 61717.3},
+    {"n": 400, "stops_in_depth": 1584123.0, "stops_in_breadth": 1489815.8, "ready_stops": 2094646.4, "marked_rolls": 1219735.3}
+  ],
+  "open": [
+    {"n": 10, "stops_in_depth": 1642.1, "stops_in_breadth": 1699.1, "ready_stops": 2231.5, "marked_rolls": 1590.9},
+    {"n": 30, "stops_in_depth": 2490.4, "stops_in_breadth": 2568.9, "ready_stops": 7989.1, "marked_rolls": 2514.3},
+    {"n": 100, "stops_in_depth": 7715.1, "stops_in_breadth": 7723.9, "ready_stops": 73140.6, "marked_rolls": 7930.4},
+    {"n": 400, "stops_in_depth": 66705.0, "stops_in_breadth": 68663.4, "ready_stops": 1136940.1, "marked_rolls": 67092.6}
+  ],
+  "comb": [
+    {"n": 10, "stops_in_depth": 1617.3, "stops_in_breadth": 1796.1, "ready_stops": 1933.5, "marked_rolls": 1582.8},
+    {"n": 30, "stops_in_depth": 5317.9, "stops_in_breadth": 5618.7, "ready_stops": 7071.3, "marked_rolls": 4756.9},
+    {"n": 100, "stops_in_depth": 91574.9, "stops_in_breadth": 85456.5, "ready_stops": 67657.5, "marked_rolls": 39871.5},
+    {"n": 400, "stops_in_depth": 4006178.0, "stops_in_breadth": 3517187.2, "ready_stops": 1133418.4, "marked_rolls": 614318.8}
+  ],
+  "questions": [
+    {"n": 10, "stops_in_depth": 88459.9, "stops_in_breadth": 110976.4, "ready_stops": 33311.0, "marked_rolls": 86087.7},
+    {"n": 30, "stops_in_depth": 436396.7, "stops_in_breadth": 692471.0, "ready_stops": 149970.9, "marked_rolls": 475556.2},
+    {"n": 100, "stops_in_depth": 8677735.5, "stops_in_breadth": 9478636.5, "ready_stops": 2094864.6, "marked_rolls": 6901166.0},
+    {"n": 400, "stops_in_depth": 176600274.0, "stops_in_breadth": 152269189.0, "ready_stops": 49500712.0, "marked_rolls": 118016313.0}
+  ]
+}

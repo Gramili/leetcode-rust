@@ -83,6 +83,8 @@ assert_eq!(count_with_sum(&[1, 2, 3], 3), 2); // [1, 2] i [3]
 assert_eq!(count_with_sum(&[1, -1, 0], 0), 3);
 ```
 
+Isto radi i na **putu kroz stablo**, od pretka ka potomku: u mapi tada smeju da budu samo zbirovi predaka, pa se pri povratku iz čvora njegov zbir skida. Vidi [Path Sum III](problem:0437#tabela-zbirova).
+
 **Najduži deo sa zbirom tačno k** pita isto, ali se u mapi umesto broja pamti **prvo** mesto svakog zbira, jer raniji početak znači duži deo: [Maximum Size Subarray Sum Equals k](problem:0325#mapa).
 
 **Broj delova sa zbirom u opsegu** mapa više ne rešava, jer traženih ranijih zbirova ima mnogo. Tada se broje parovi, uz [sortiranje spajanjem](pojam:sortiranje-spajanjem): [Count of Range Sum](problem:0327#spajanje).

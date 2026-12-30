@@ -2,7 +2,7 @@
 title: Binary tree
 serbian: Binarno stablo
 summary: Čvorovi od kojih svaki ima najviše dva deteta, levo i desno. Prirodan oblik za podatke koji se granaju.
-related: binarno-stablo-pretrage, obilazak-stabla, od-dece-ka-roditelju, morisov-obilazak, rc-i-refcell, rekurzija, povezana-lista, pretraga-u-dubinu, pretraga-u-sirinu, trie, uravnotezeno-stablo
+related: binarno-stablo-pretrage, obilazak-stabla, od-dece-ka-roditelju, morisov-obilazak, rc-i-refcell, rekurzija, povezana-lista, pretraga-u-dubinu, pretraga-u-sirinu, stablo-sa-vise-dece, trie, uravnotezeno-stablo
 ---
 ## Šta je
 
@@ -12,6 +12,8 @@ related: binarno-stablo-pretrage, obilazak-stabla, od-dece-ka-roditelju, morisov
 - **List** je čvor bez dece.
 - **Podstablo** čvora čine on i svi ispod njega. I samo je ispravno stablo, i na tome počiva skoro svaki postupak nad stablima.
 - **Visina** h je broj čvorova na najdužem putu od korena do lista.
+
+Kad čvor sme da ima koliko god dece, to je [N-ary tree](pojam:stablo-sa-vise-dece).
 
 Levo i desno dete nisu isto. Koren 1 sa levim detetom 2 i koren 1 sa desnim detetom 2 su dva različita stabla.
 

@@ -1,0 +1,20 @@
+{
+  "solvable": [
+    {"n": 4, "breadth_first": 133174.2, "pruned_breadth_first": 15877.5, "bounded_search": 1224.4},
+    {"n": 8, "breadth_first": 356011.5, "pruned_breadth_first": 82712.0, "bounded_search": 3640.2},
+    {"n": 12, "breadth_first": 2282649.8, "pruned_breadth_first": 448734.4, "bounded_search": 10730.9},
+    {"n": 16, "breadth_first": 9392526.1, "pruned_breadth_first": 1546463.0, "bounded_search": 36022.7}
+  ],
+  "pairs": [
+    {"n": 4, "breadth_first": 406613.4, "pruned_breadth_first": 38740.9, "bounded_search": 226.2},
+    {"n": 8, "breadth_first": 2235448.1, "pruned_breadth_first": 336325.9, "bounded_search": 61891.6},
+    {"n": 12, "breadth_first": 11478084.8, "pruned_breadth_first": 1684174.4, "bounded_search": 570374.4},
+    {"n": 16, "breadth_first": 22164068.8, "pruned_breadth_first": 2733156.4, "bounded_search": 1009052.1}
+  ],
+  "mixed": [
+    {"n": 4, "breadth_first": 3445406.2, "pruned_breadth_first": 61169.2, "bounded_search": 276.5},
+    {"n": 8, "breadth_first": 18274328.1, "pruned_breadth_first": 235938.4, "bounded_search": 514.6},
+    {"n": 12, "breadth_first": 116095964.1, "pruned_breadth_first": 1044992.4, "bounded_search": 1205.8},
+    {"n": 16, "breadth_first": 271317111.6, "pruned_breadth_first": 1524778.4, "bounded_search": 2443.1}
+  ]
+}

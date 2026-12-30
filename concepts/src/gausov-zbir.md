@@ -2,7 +2,7 @@
 title: Arithmetic series
 serbian: Gausov zbir
 summary: Zbir uzastopnih brojeva se dobija formulom n · (n + 1) / 2, bez petlje, jer krajevi u paru uvek daju isto.
-related: matematika, sum-i-product, prefiksni-zbirovi, xor, checked-mul, wrapping-add, gruba-sila
+related: geometrijski-zbir, matematika, sum-i-product, prefiksni-zbirovi, xor, checked-mul, wrapping-add, gruba-sila, kvadratna-jednacina
 ---
 ## Ideja
 
@@ -74,6 +74,18 @@ assert_eq!(n * (n + 1) / 2 - nums.iter().sum::<i32>(), 4);
 
 **Zbir petlje koja se skraćuje.** Kad petlja u petlji uradi 1, pa 2, pa 3 koraka, ukupno je oko n² / 2. Polovina se u O zapisu ne vidi, ali se u merenju vidi.
 
+**Obrnuto: iz zbira nazad do n.** Koliko punih redova staje u m novčića, ako k-ti red traži k? Osam zbirova i još jedan čine potpun kvadrat, 8 · T + 1 = (2k + 1)², pa se k čita iz korena. Slika i dokaz su u zadatku [Arranging Coins](problem:0441#formula):
+
+```rust
+fn full_rows(coins: i32) -> i32 {
+    let odd_square = 8.0 * f64::from(coins) + 1.0;
+    ((odd_square.sqrt() - 1.0) / 2.0) as i32
+}
+
+assert_eq!(full_rows(14), 4); // za peti red fali jedan
+assert_eq!(full_rows(15), 5);
+```
+
 ## Zamka: prelivanje
 
 Proizvod se računa pre deljenja, pa može da ne stane i kad konačan zbir staje. U `i32` je najveći bezbedan n 46.340:
@@ -102,6 +114,6 @@ assert_eq!(expected.wrapping_sub(sum), 77); // a razlika je tačna
 
 - **Nedostaje više od jednog broja.** Jedan zbir je jedna jednačina. Za dva broja treba još jedna, na primer zbir kvadrata, a za više je bolja tabela viđenih.
 - **Ulaz nije proveren.** Ako se neki broj ponavlja, razlika je i dalje neki broj, samo pogrešan. Zbir ne ume da kaže da nešto nije u redu.
-- **Brojevi nisu na stalnom razmaku.** Za 1, 2, 4, 8 važi druga formula, a za proizvoljne vrednosti nema nijedne.
+- **Brojevi nisu na stalnom razmaku.** Za 1, 2, 4, 8 važi [druga formula](pojam:geometrijski-zbir), a za proizvoljne vrednosti nema nijedne.
 
 Ako prelivanje smeta, isti posao za jedan broj koji nedostaje radi i [XOR](pojam:xor), koji nikad ne naraste preko bitova najvećeg broja. Vidi scenu [XOR](problem:0268#xor).

@@ -1,0 +1,11 @@
+{
+  "text": [
+    {"n": 10, "expand": 166.3, "two_pointers": 37.8, "levels": 15.7, "queue": 57.5, "front": 63.8},
+    {"n": 30, "expand": 569.4, "two_pointers": 63.8, "levels": 57.9, "queue": 141.9, "front": 100.5},
+    {"n": 100, "expand": 1651.2, "two_pointers": 140.3, "levels": 189.9, "queue": 395.4, "front": 200.2},
+    {"n": 1000, "expand": 11155.4, "two_pointers": 927.9, "levels": 1860.2, "queue": 3293.8, "front": 1235.6},
+    {"n": 10000, "expand": 84898.7, "two_pointers": 8642.1, "levels": 18807.7, "queue": 31612.1, "front": 11500.9},
+    {"n": 30000, "expand": 248391.0, "two_pointers": 31843.9, "levels": 69290.8, "queue": 114541.5, "front": 42181.0},
+    {"n": 100000, "expand": 1005748.7, "two_pointers": 90639.1, "levels": 195766.0, "queue": 321571.8, "front": 119747.4}
+  ]
+}

@@ -87,6 +87,18 @@ let lengths: Vec<usize> = items
 assert_eq!(lengths, [3, 2, 1]);
 ```
 
+## Kad treba samo broj grupa
+
+Ako se pita samo **koliko** grupa ima, granice ne trebaju. Svaka grupa ima tačno jedan početak, pa je dovoljno prebrojati početke: mesta koja nisu ista kao prethodno.
+
+```rust
+let items = [1, 1, 1, 2, 2, 1];
+let changes = items.windows(2).filter(|pair| pair[0] != pair[1]).count();
+assert_eq!(changes + 1, 3); // prvi element uvek počinje grupu
+```
+
+Svako mesto se proverava samo za sebe, pa nema ni stanja koje se prenosi, ni poslednje grupe koju treba zatvoriti. Tako se broje reči u zadatku [Number of Segments in a String](problem:0434#poceci), gde se broje samo grupe koje nisu razmaci.
+
 ## Uzastopne vrednosti umesto jednakih
 
 Uslov za dva suseda ne mora da bude jednakost. Ako je „drugi je za jedan veći“, grupe su opsezi uzastopnih brojeva, kao u zadatku [Summary Ranges](problem:0228#prolaz):
@@ -120,6 +132,8 @@ assert_eq!(encode("abc"), "1a1b1c");
 ```
 
 Zadatak [Count and Say](problem:0038#zadatak) primenjuje isti postupak na sopstveni rezultat, iznova i iznova. Tamo su grupe najviše po tri, pa se tekst ne skraćuje, nego raste za oko 30 % u svakom koraku.
+
+Kad se grupa od jednog elementa piše bez broja, zapis nikad nije duži od polaznog. Zato može da se upiše preko samog ulaza, bez dodatnog niza: vidi [String Compression](problem:0443#citanje_i_pisanje), gde je i dokaz.
 
 Isti postupak je i komanda `uniq -c`. Ona takođe vidi samo susedne redove, pa pre nje ide `sort`: vidi [cevovod za brojanje reči](problem:0192#cevovod).
 

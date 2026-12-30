@@ -1,0 +1,5 @@
+[package]
+name = "leetcode_0487_max_consecutive_ones_2"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

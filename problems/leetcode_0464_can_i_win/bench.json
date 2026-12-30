@@ -1,0 +1,26 @@
+{
+  "half": [
+    {"n": 5, "backtracking": 93.1, "memo": 77.0, "packed_table": 54.9, "byte_table": 177.1},
+    {"n": 8, "backtracking": 1899.2, "memo": 606.8, "packed_table": 153.4, "byte_table": 1552.3},
+    {"n": 10, "backtracking": 37440.2, "memo": 1815.8, "packed_table": 410.6, "byte_table": 10837.3},
+    {"n": 12, "backtracking": 512679.6, "memo": 22922.6, "packed_table": 1345.4, "byte_table": 60103.1},
+    {"n": 15, "backtracking": null, "memo": 154103.8, "packed_table": 10071.4, "byte_table": 578030.2},
+    {"n": 20, "backtracking": null, "memo": 9417720.5, "packed_table": 323973.4, "byte_table": 22230607.5}
+  ],
+  "full": [
+    {"n": 5, "backtracking": 163.6, "memo": 171.3, "packed_table": 54.8, "byte_table": 210.5},
+    {"n": 8, "backtracking": 7805.3, "memo": 1425.3, "packed_table": 152.1, "byte_table": 1961.9},
+    {"n": 10, "backtracking": 99174.1, "memo": 5042.2, "packed_table": 574.0, "byte_table": 16323.0},
+    {"n": 12, "backtracking": 1466996.2, "memo": 15553.1, "packed_table": 2163.7, "byte_table": 98473.5},
+    {"n": 15, "backtracking": null, "memo": 49543.4, "packed_table": 17892.4, "byte_table": 970658.8},
+    {"n": 20, "backtracking": null, "memo": 1070719.0, "packed_table": 629465.9, "byte_table": 34400165.8}
+  ],
+  "small": [
+    {"n": 5, "backtracking": 76.8, "memo": 87.8, "packed_table": 57.7, "byte_table": 173.4},
+    {"n": 8, "backtracking": 277.2, "memo": 135.7, "packed_table": 83.1, "byte_table": 900.0},
+    {"n": 10, "backtracking": 624.7, "memo": 161.2, "packed_table": 136.9, "byte_table": 3087.7},
+    {"n": 12, "backtracking": 1312.9, "memo": 251.0, "packed_table": 203.1, "byte_table": 11393.9},
+    {"n": 15, "backtracking": null, "memo": 1010.1, "packed_table": 423.4, "byte_table": 87860.4},
+    {"n": 20, "backtracking": null, "memo": 40900.4, "packed_table": 4549.6, "byte_table": 3238380.8}
+  ]
+}

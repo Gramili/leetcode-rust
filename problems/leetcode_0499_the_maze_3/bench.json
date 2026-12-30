@@ -1,0 +1,32 @@
+{
+  "random": [
+    {"n": 10, "depth_best_pair": 13152.2, "heap_with_path": 2667.3, "letters_from_hole": 3172.9, "one_cell_at_a_time": 1930.1},
+    {"n": 30, "depth_best_pair": 802676.4, "heap_with_path": 21287.3, "letters_from_hole": 22257.7, "one_cell_at_a_time": 12402.9},
+    {"n": 100, "depth_best_pair": 299430695.0, "heap_with_path": 274616.4, "letters_from_hole": 365736.5, "one_cell_at_a_time": 138230.6},
+    {"n": 200, "depth_best_pair": null, "heap_with_path": 1217922.7, "letters_from_hole": 1845162.6, "one_cell_at_a_time": 538880.5}
+  ],
+  "open": [
+    {"n": 10, "depth_best_pair": 4531.0, "heap_with_path": 2807.5, "letters_from_hole": 2555.6, "one_cell_at_a_time": 2617.1},
+    {"n": 30, "depth_best_pair": 8351.4, "heap_with_path": 4081.2, "letters_from_hole": 5931.5, "one_cell_at_a_time": 5129.7},
+    {"n": 100, "depth_best_pair": 47839.8, "heap_with_path": 11595.7, "letters_from_hole": 25800.8, "one_cell_at_a_time": 16417.1},
+    {"n": 200, "depth_best_pair": 169838.6, "heap_with_path": 32324.3, "letters_from_hole": 76518.9, "one_cell_at_a_time": 38872.7}
+  ],
+  "comb": [
+    {"n": 10, "depth_best_pair": 4023.3, "heap_with_path": 2353.5, "letters_from_hole": 2979.4, "one_cell_at_a_time": 2338.7},
+    {"n": 30, "depth_best_pair": 942313.4, "heap_with_path": 14848.3, "letters_from_hole": 17205.6, "one_cell_at_a_time": 12248.1},
+    {"n": 100, "depth_best_pair": 390157256.0, "heap_with_path": 339744.1, "letters_from_hole": 200328.5, "one_cell_at_a_time": 175603.2},
+    {"n": 200, "depth_best_pair": null, "heap_with_path": 2466224.3, "letters_from_hole": 897482.3, "one_cell_at_a_time": 549489.1}
+  ],
+  "zigzag": [
+    {"n": 10, "depth_best_pair": 3676.9, "heap_with_path": 2514.1, "letters_from_hole": 2966.8, "one_cell_at_a_time": 2887.1},
+    {"n": 30, "depth_best_pair": 32007.8, "heap_with_path": 14373.2, "letters_from_hole": 14187.1, "one_cell_at_a_time": 12804.1},
+    {"n": 100, "depth_best_pair": 665469.7, "heap_with_path": 290314.6, "letters_from_hole": 140744.1, "one_cell_at_a_time": 127427.5},
+    {"n": 200, "depth_best_pair": 42151753.0, "heap_with_path": 2072473.2, "letters_from_hole": 557438.0, "one_cell_at_a_time": 507870.2}
+  ],
+  "key": [
+    {"n": 100, "layout": "random", "with_path": 273827.2, "length_only": 138667.7},
+    {"n": 100, "layout": "open", "with_path": 11699.5, "length_only": 11057.7},
+    {"n": 100, "layout": "comb", "with_path": 341234.0, "length_only": 111393.9},
+    {"n": 100, "layout": "zigzag", "with_path": 296798.5, "length_only": 52618.2}
+  ]
+}

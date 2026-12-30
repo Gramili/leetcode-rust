@@ -17,6 +17,8 @@ njihov par        | 50 25 20 {10} 5 4 2
 
 Levo od sredine su manji iz parova, desno veći. Kad bi oba iz para bila veća od korena, proizvod bi bio veći od n. Zato **manji nikad ne prelazi √n**, i dovoljno je ići dotle. Za deset miliona je to 3.162 broja, a ne deset miliona.
 
+Prosti činioci pomažu i kad se ne radi o brojevima: da li je tekst sastavljen od jednakih delova, dovoljno je proveriti samo za [proste brojeve delova](problem:0459#prosti).
+
 ## Tri pitanja, jedna petlja
 
 Da li je broj prost:
@@ -86,7 +88,7 @@ Nigde se ne proverava da li je `d` prost, a ipak se u rezultatu nađu samo prost
 
 ## Granica koja se pomera
 
-U poslednjem primeru se n smanjuje, a sa njim i koren do kog se ide. Za 9.999.360 petlja stane već kod broja 8, umesto kod 3.163: kad se izvade 2, 3, 5 i 7, ostane samo 31. Najgori slučaj je i dalje prost broj: ništa se ne izvadi, i ide se do kraja.
+U poslednjem primeru se n smanjuje, a sa njim i koren do kog se ide. Za 9.999.360 petlja stane već kod broja 8, umesto kod 3.163: kad se izvade 2, 3, 5 i 7, ostane samo 31. Najgori slučaj je i dalje prost broj: ništa se ne izvadi, i ide se do kraja. Kako se od tako nađenih činilaca sastavi najveći delilac do korena, pokazuje [Construct the Rectangle](problem:0492#prosti_cinioci).
 
 U zadatku [Factor Combinations](problem:0254#do_korena) isto to radi rekurzija: svaki poziv ide do korena **svog** ostatka, a ne početnog broja.
 

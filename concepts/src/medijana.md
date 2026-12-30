@@ -82,6 +82,23 @@ assert_eq!((walk(&homes, 1), walk(&homes, 2)), (7, 10));
 
 Kad je kuća paran broj, svako mesto između dve srednje je jednako dobro.
 
+Isto pitanje bez ulice je zadatak [Minimum Moves to Equal Array Elements II](problem:0462#dva_kraja): brojevi se povećavaju ili smanjuju za jedan dok ne budu jednaki.
+
+Kad korak na jednu stranu košta više nego na drugu, cilj se pomera iz sredine. Ako povećanje košta `up`, a smanjenje `down`, najbolje je mesto na udelu `down / (up + down)` uređenog niza:
+
+```rust
+let sorted = [10, 20, 30, 40]; // smanjenje je tri puta skuplje
+let (up, down) = (1, 3);
+let price = |t: i32| -> i32 {
+    let one = |x: &i32| (t - x).max(0) * up + (x - t).max(0) * down;
+    sorted.iter().map(one).sum()
+};
+let place = sorted.len() * down as usize / (up + down) as usize;
+assert_eq!(sorted[place], 40);
+assert_eq!((0..=50).map(price).min(), Some(price(40)));
+assert!(price(20) > price(40));
+```
+
 ## Šta prosek čini najmanjim
 
 I prosek je najbolji, ali po drugoj meri: on daje najmanji zbir **kvadrata** udaljenosti. Kvadrat kažnjava velike udaljenosti mnogo jače, pa prosek popušta najdaljem. Ko pomeša te dve mere, dobije rešenje koje na simetričnim primerima radi, a na ostalim ne.
@@ -104,13 +121,17 @@ Za vazdušnu liniju ovo **ne važi**: tamo ose nisu nezavisne.
 
 | Situacija | Način | Vreme |
 |---|---|---|
-| ceo spisak, jednom | [select_nth_unstable](pojam:izbor-k-tog-elementa) | O(n) |
+| ceo spisak, jednom | [select_nth_unstable](problem:0462#biblioteka) | O(n) |
 | spisak je već uređen | pročitaj sredinu | O(1) |
 | dva uređena spiska | [podela oba](problem:0004#podela) | O(log min(m, n)) |
 | brojevi stižu, a pita se stalno | [dva hipa](pojam:dva-hipa) | O(log n) po broju |
 | vrednosti iz malog raspona | [prebrojavanje](pojam:prebrojavanje) | O(raspon) po pitanju |
 
 Četvrti red, sa merenjem svih načina, je zadatak [Find Median from Data Stream](problem:0295#dva_hipa).
+
+## Medijana u prozoru
+
+Kad se traži medijana poslednjih k brojeva, u svakom koraku jedan broj uđe, a jedan izađe. Prosek se tada popravi u dve operacije, a medijana ne može: izlazak pomera brojanje, ma koji broj izašao. Za mali prozor je dovoljno držati ga [uređenog](problem:0480#uredjen_prozor), a za veliki i poznat unapred se uređuje [blok po blok](problem:0480#liste_po_blokovima).
 
 ## Zamke
 

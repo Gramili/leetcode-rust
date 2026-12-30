@@ -35,7 +35,7 @@ takođe ispravno           | {0} {2} {1} {3}
 nije: 2 mora pre 3        | 0 1 (3) (2)
 ```
 
-Jedinstven je samo kad između svake dve susedne stavke u redosledu postoji strelica, dakle kad ceo graf leži na jednom lancu. Zato se odgovor ne proverava poređenjem sa očekivanim nizom, nego ovako:
+Jedinstven je samo kad između svake dve susedne stavke u redosledu postoji strelica, dakle kad ceo graf leži na jednom lancu. Dokaz i tri načina da se to proveri su u [zadatku 444](problem:0444#zadatak). Zato se odgovor ne proverava poređenjem sa očekivanim nizom, nego ovako:
 
 ```rust
 /// Da li je `order` ispravan: sve stavke tačno jednom, i svaka strelica udesno.

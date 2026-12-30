@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapping to the block edge</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Swapping to the block edge</h1><p><b>Zamena sa ivicom bloka.</b> Uređen niz u kom se vrednosti menjaju samo za jedan ostaje uređen uz jednu zamenu i jednu pomerenu granicu, bez pomeranja ostalih.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Čemu služi</h3><div><p>Uređen niz je zgodan: najveći je na jednom kraju, najmanji na drugom, prvih k su prvih k mesta. Skup je kad se vrednost promeni, jer element treba premestiti, a to pomera sve između starog i novog mesta.</p>
+<p>Kad se vrednost menja <b>samo za jedan</b>, naviše ili naniže, pomeranja nema. Dovoljna je jedna zamena. Takvi su brojači: broj poseta, broj otvorenih zahteva, broj suseda čvora u grafu.</p></div></section>
+<section><h3>Kako radi</h3><div><p>Jednake vrednosti u uređenom nizu stoje jedna do druge i čine <b>blok</b>. Za svaki blok se zna gde počinje i gde se završava. Niz je ovde od najveće vrednosti ka najmanjoj.</p>
+<div class="strip"><div class="step"><span>pre, d raste</span><div class="cells"><span class="c "><b>a</b><small>3</small></span><span class="c "><b>b</b><small>2</small></span><span class="c "><b>c</b><small>2</small></span><span class="c compare"><b>d</b><small>2</small></span><span class="c "><b>e</b><small>2</small></span><span class="c "><b>f</b><small>1</small></span></div></div><div class="step"><span>zamena sa prvim u bloku</span><div class="cells"><span class="c "><b>a</b><small>3</small></span><span class="c active"><b>d</b><small>2</small></span><span class="c "><b>c</b><small>2</small></span><span class="c "><b>b</b><small>2</small></span><span class="c "><b>e</b><small>2</small></span><span class="c "><b>f</b><small>1</small></span></div></div><div class="step"><span>granica za jedan udesno</span><div class="cells"><span class="c "><b>a</b><small>3</small></span><span class="c found"><b>d</b><small>3</small></span><span class="c "><b>c</b><small>2</small></span><span class="c "><b>b</b><small>2</small></span><span class="c "><b>e</b><small>2</small></span><span class="c "><b>f</b><small>1</small></span></div></div></div>
+<ol><li>Element se zameni sa <b>prvim u svom bloku</b>. Oba imaju istu vrednost, pa niz vrednosti izgleda isto kao pre.</li><li>Početak bloka se pomeri za jedno mesto udesno. Element je sada izvan njega.</li><li>Ako levi blok ima baš traženu vrednost, produži se preko tog mesta. Ako nema, tu nastaje nov blok od jednog elementa.</li></ol>
+<p>Za smanjenje je sve isto, samo sa <b>poslednjim</b> u bloku i desnom granicom.</p></div></section>
+<section><h3>Zašto je tačno</h3><div><p>Neka je vrednost bila c. Levo od bloka su vrednosti veće od c. To su celi brojevi, dakle bar c + 1. Element na početku bloka sme zato da postane c + 1, a da niz ostane uređen.</p>
+<p>Isto objašnjava zašto se ciljni blok ne traži. Između c i c + 1 nema drugog celog broja, pa blok c + 1, ako postoji, stoji odmah levo. Ako tamo stoji veća vrednost, bloka c + 1 nema nigde.</p></div></section>
+<section><h3>Kod</h3><div><p>Najkraći oblik je kad su elementi brojevi od 0 do n − 1, a vrednosti samo rastu. Dovoljno je da se za svaku vrednost zna gde njen blok počinje:</p>
+<pre><span class="t-kw">struct</span> <span class="t-ty">Ranking</span> {
+    order: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,  <span class="t-com">// elementi, od najveće vrednosti</span>
+    place: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,  <span class="t-com">// element -&gt; mesto u order</span>
+    count: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,  <span class="t-com">// element -&gt; vrednost</span>
+    start: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt;,  <span class="t-com">// vrednost -&gt; početak njenog bloka</span>
+}
+
+<span class="t-kw">impl</span> <span class="t-ty">Ranking</span> {
+    <span class="t-kw">fn</span> new(n: <span class="t-ty">usize</span>) -&gt; <span class="t-kw">Self</span> {
+        <span class="t-kw">let</span> order: <span class="t-ty">Vec</span>&lt;<span class="t-ty">usize</span>&gt; = (<span class="t-num">0</span>..n).collect();
+        <span class="t-com">// Svi imaju vrednost 0, a njihov blok počinje od mesta 0.</span>
+        <span class="t-ty">Ranking</span> { place: order.clone(), order, count: vec![<span class="t-num">0</span>; n], start: vec![<span class="t-num">0</span>] }
+    }
+
+    <span class="t-kw">fn</span> increment(&amp;<span class="t-kw">mut</span> <span class="t-kw">self</span>, item: <span class="t-ty">usize</span>) {
+        <span class="t-kw">let</span> (value, from) = (<span class="t-kw">self</span>.count[item], <span class="t-kw">self</span>.place[item]);
+        <span class="t-kw">let</span> to = <span class="t-kw">self</span>.start[value];
+        <span class="t-kw">let</span> other = <span class="t-kw">self</span>.order[to];
+        <span class="t-kw">self</span>.order.swap(from, to);
+        <span class="t-kw">self</span>.place[other] = from; <span class="t-com">// i drugi menja mesto</span>
+        <span class="t-kw">self</span>.place[item] = to;
+        <span class="t-kw">self</span>.start[value] += <span class="t-num">1</span>;
+        <span class="t-kw">self</span>.count[item] += <span class="t-num">1</span>;
+        <span class="t-com">// Prvi put dostignuta vrednost: njen blok počinje baš ovde.</span>
+        <span class="t-kw">if</span> <span class="t-kw">self</span>.start.len() == value + <span class="t-num">1</span> {
+            <span class="t-kw">self</span>.start.push(to);
+        }
+    }
+}
+
+<span class="t-kw">let</span> <span class="t-kw">mut</span> ranking = <span class="t-ty">Ranking</span>::new(<span class="t-num">4</span>);
+<span class="t-kw">for</span> item <span class="t-kw">in</span> [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">2</span>, <span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>] {
+    ranking.increment(item);
+    <span class="t-com">// Posle svakog koraka niz je uređen, a mesta se slažu.</span>
+    assert!(ranking.order.is_sorted_by_key(|&amp;i| std::cmp::<span class="t-ty">Reverse</span>(ranking.count[i])));
+    assert!((<span class="t-num">0</span>..<span class="t-num">4</span>).all(|i| ranking.order[ranking.place[i]] == i));
+}
+assert_eq!(ranking.order, [<span class="t-num">2</span>, <span class="t-num">3</span>, <span class="t-num">1</span>, <span class="t-num">0</span>]);
+assert_eq!(ranking.count, [<span class="t-num">0</span>, <span class="t-num">1</span>, <span class="t-num">3</span>, <span class="t-num">2</span>]);</pre>
+<p>Kad vrednosti i padaju, a elementi nastaju i nestaju, blok pamti i početak i kraj, a element zna svoj blok. Tako radi rešenje <a href="../problems/leetcode_0432_all_oone_data_structure/index.html#blokovi">Niz sa blokovima</a>, u kom su elementi tekstovi, pa do njih vodi <a href="hashmap.html">heš mapa</a>.</p></div></section>
+<section><h3>Složenost</h3><div><p>O(1) po promeni: jedna zamena i nekoliko upisanih brojeva. Najveći, najmanji i k-ti se čitaju u O(1), a prvih k u O(k). Memorija je O(n).</p></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Vrednost skače.</b> Povećanje za 100 može da preskoči mnogo blokova. Jedan skok preko svakog bloka je jedna zamena, pa cena raste sa brojem preskočenih blokova. Tada je bolji <a href="btreeset.html">BTreeSet</a> parova (vrednost, element).</li><li><b>Vrednosti nisu celi brojevi.</b> Dokaz počiva na tome da između dve susedne vrednosti nema treće.</li><li><b>Redosled među jednakima je važan</b>, na primer ko je prvi stigao do tog broja. Zamena ga kvari. Tada su bolje grupe u <a href="dvostruko-povezana-lista.html">dvostruko povezanoj listi</a>.</li><li><b>Retko se pita.</b> Ako se najveći traži jednom u hiljadu promena, jedan prolaz kroz sve brojače je prostiji, a ume da bude i brži.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zaboravljeno mesto drugog elementa.</b> Zamena premešta dvojicu, a u pozivu se pominje samo jedan.</li><li><b>Element je već na ivici.</b> Tada se menja sam sa sobom. Kod iznad to podnosi samo zato što se njegovo mesto upisuje poslednje.</li><li><b>Prazan blok.</b> Kad iz bloka ode poslednji element, blok mora da nestane, ili bar da se nikad ne pita za njegov prvi element.</li></ul></div></section>
+<section><h3>Srodno</h3><div><p><a href="holandska-zastava.html">Holandska zastava</a> koristi isti potez, zamenu sa granicom dela, da niz tek podeli na tri dela. Ovde su delovi već tu, ima ih proizvoljno mnogo, i održavaju se dok se vrednosti menjaju. Isti niz sa blokovima se koristi i za skidanje čvorova grafa po broju suseda (k-jezgra), gde susedima skinutog čvora broj pada za jedan.</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0432_all_oone_data_structure/index.html">432. All O`one Data Structure</a>: Brojač tekstova koji u svakom trenutku zna ključ sa najvećim i sa najmanjim brojem, sa svim pozivima u O(1).</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="btreeset.html">BTreeSet</a><a class="tag" href="prebrojavanje.html">Counting</a><a class="tag" href="dvostruko-povezana-lista.html">Doubly linked list</a><a class="tag" href="holandska-zastava.html">Dutch national flag</a><a class="tag" href="grupisanje-uzastopnih.html">Grouping consecutive runs</a><a class="tag" href="hashmap.html">HashMap</a><a class="tag" href="swap-remove.html">swap_remove</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":181,"of":202,"prev":{"name":"Swapping bit groups","href":"zamena-grupa-bitova.html"},"next":{"name":"Sweep line","href":"pokretna-linija.html"}}]);</script>
+</body>
+</html>

@@ -45,6 +45,8 @@ assert_eq!(
 );
 ```
 
+Isto pitanje, ali samo za izabrane brojeve, rešava zadatak [Next Greater Element I](problem:0496#stek), gde se vidi i svaki ulazak i izlazak sa steka.
+
 Na steku su mesta, a ne vrednosti. Vrednost se iz mesta uvek može pročitati, a obrnuto ne može, i mesto je potrebno da bi se odgovor upisao ili da bi se izračunala širina.
 
 ## Zašto je dovoljno gledati vrh
@@ -90,7 +92,9 @@ Stek ne mora ni da bude poseban niz. Kad ulaz posle čitanja više ne treba, ste
 
 Metoda `pop_if` skida vrh samo ako ispunjava uslov. Postoji od Rusta 1.86, pa se u starijem kodu viđa duži oblik, sa `last` i `pop`.
 
-Skidanje može da ima i dodatni uslov. U zadatku [Remove Duplicate Letters](problem:0316#stek) veće slovo odlazi samo ako ga ima još kasnije u tekstu. Zato stek tamo nije uvek uređen, ali se svako mesto teksta i dalje stavi najviše jednom i skine najviše jednom. U zadatku [Create Maximum Number](problem:0321#podela) skidanje ima ograničen broj: manja cifra odlazi pred većom samo dok ima viška za odbacivanje.
+Skidanje može da ima i dodatni uslov. U zadatku [Remove Duplicate Letters](problem:0316#stek) veće slovo odlazi samo ako ga ima još kasnije u tekstu. Zato stek tamo nije uvek uređen, ali se svako mesto teksta i dalje stavi najviše jednom i skine najviše jednom. U zadatku [Create Maximum Number](problem:0321#podela) skidanje ima ograničen broj: manja cifra odlazi pred većom samo dok ima viška za odbacivanje. U zadatku [Remove K Digits](problem:0402#stek) je obrnuto, veća odlazi pred manjom, a neiskorišćena brisanja se na kraju potroše sa vrha.
+
+Ponekad je dovoljno da se od svih skinutih pamti samo jedan. U zadatku [132 Pattern](problem:0456#stek) se ide zdesna, a skinut broj je onaj za koji je nađen veći levo od njega. Pošto se skida od najmanjeg, poslednji skinut je uvek i najveći do tada, pa je dovoljna jedna promenljiva, bez poređenja sa prethodnom.
 
 ## Četiri varijante
 

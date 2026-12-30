@@ -57,6 +57,12 @@ assert_eq!(fewest_steps(&roads, 4, 0), None);
 
 Tip [VecDeque](pojam:vecdeque) je pravi izbor za red: dodaje na kraj i skida sa početka, oba brzo.
 
+## Red čuva i redosled izbora
+
+Ako se iz svakog stanja susedi dodaju uvek istim redom, recimo po abecedi naziva koraka, i stanja u istom sloju stoje po abecedi svojih puteva. Prvi dolazak je tada i najkraći i prvi po abecedi, bez ijednog poređenja puteva.
+
+Isto pomaže i kad veze nemaju istu dužinu, a dužine su mali celi brojevi: veza dužine pet se podeli na pet koraka po jedan. U zadatku [The Maze III](problem:0499#polje_po_polje) kuglica se tako pomera polje po polje, i gomila nije potrebna.
+
 ## Zašto se pamti šta je viđeno
 
 Bez toga bi se u mreži sa krugom vrtelo zauvek, a i bez kruga bi se isto stanje obrađivalo za svaki put koji do njega vodi. Pošto je prvi dolazak najkraći, svaki kasniji je suvišan i sme da se odbaci.

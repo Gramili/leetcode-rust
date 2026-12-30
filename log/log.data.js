@@ -393,6 +393,11 @@ window.LC_LOG = {
       "href": "../concepts/palindrom.html"
      },
      {
+      "label": "Simulation",
+      "name": "Simulation",
+      "href": "../concepts/simulacija.html"
+     },
+     {
       "label": "Strings",
       "name": "Strings",
       "href": "../concepts/tekst.html"
@@ -655,6 +660,28 @@ window.LC_LOG = {
       "href": "../concepts/zip.html"
      }
     ],
+    "topics": [
+     {
+      "label": "Greedy",
+      "name": "Greedy",
+      "href": "../concepts/pohlepni-izbor.html"
+     },
+     {
+      "label": "Roman numerals",
+      "name": "Roman numerals",
+      "href": "../concepts/rimski-brojevi.html"
+     },
+     {
+      "label": "Stack",
+      "name": "Stack",
+      "href": "../concepts/stek.html"
+     },
+     {
+      "label": "Trie",
+      "name": "Trie",
+      "href": "../concepts/trie.html"
+     }
+    ],
     "techniques": [
      {
       "label": "Greedy",
@@ -680,23 +707,6 @@ window.LC_LOG = {
       "label": "Backtracking",
       "name": "Backtracking",
       "href": "../concepts/vracanje-unazad.html"
-     }
-    ],
-    "topics": [
-     {
-      "label": "Roman numerals",
-      "name": "Roman numerals",
-      "href": "../concepts/rimski-brojevi.html"
-     },
-     {
-      "label": "Stack",
-      "name": "Stack",
-      "href": "../concepts/stek.html"
-     },
-     {
-      "label": "Trie",
-      "name": "Trie",
-      "href": "../concepts/trie.html"
      }
     ],
     "structures": [
@@ -856,6 +866,11 @@ window.LC_LOG = {
       "label": "Reversing a linked list",
       "name": "Reversing a linked list",
       "href": "../concepts/obrtanje-povezane-liste.html"
+     },
+     {
+      "label": "Bit manipulation",
+      "name": "Bit manipulation",
+      "href": "../concepts/operacije-nad-bitovima.html"
      },
      {
       "label": "Divide and conquer",
@@ -5754,6 +5769,635 @@ window.LC_LOG = {
       "label": "UTF-8",
       "name": "UTF-8",
       "href": "../concepts/utf-8.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-30 08:46",
+   "done": "2026-12-30 17:47",
+   "title": "Zadaci 401–500, deset grupa po deset",
+   "summary": "Vremena na binarnom satu, najmanji broj posle brisanja cifara, žaba i skokovi po kamenju, zbir levih listova, heksadecimalni zapis, red ljudi iz visina, voda na terenu od polja, skraćenica reči, najduži palindrom od datih slova, podela niza sa najmanjim najvećim zbirom, najkraća jedinstvena skraćenica, Fizz Buzz, delovi sa istim korakom, treći najveći broj, sabiranje brojeva iz teksta, podela na dva jednaka zbira, oticanje vode u dva okeana, rečenica na ekranu, brodovi na tabli, popravka lozinke, najveći XOR dva broja, kvadrati od reči, cifre iz ispremeštanih slova, najduži deo uz k zamena, stablo pretrage u kružnu listu, sažimanje slike u četvrtine, zapis stabla sa više dece, ravnanje liste u više nivoa, stablo sa više dece kao binarno, najčešći i najređi ključ uživo, mutacija gena, broj reči, najmanje izbačenih intervala, sledeći interval, putevi sa datim zbirom, anagrami u tekstu, uslovni izraz, k-ti broj po rečniku, stepenice od novčića, brojevi koji se javljaju dvaput, sažimanje teksta u mestu, jedinstven redosled iz delova, sabiranje lista od najviše cifre, podnizovi sa istim korakom, bumeranzi, brojevi koji nedostaju, kratak zapis stabla pretrage, brisanje iz stabla pretrage, znakovi po učestalosti, strele i baloni, izjednačavanje brojeva potezima, četiri niza sa zbirom nula, kolači i deca, obrazac 1-3-2, krug u kružnom nizu, kofe i probe, tekst od ponovljenog dela, LFU keš, broj različitih bitova, izjednačavanje preko medijane, obim ostrva, igra do zadatog zbira, poravnanje dugova, ponovljene reči, delovi kružne abecede, provera IP adrese, konveksan poligon, deset jednakih ishoda od sedam, najkraći zapis sa ponavljanjima, reči spojene od drugih reči, kvadrat od štapića, tekstovi uz dva ograničenja, poluprečnik grejalica, komplement broja, razlike bitova za sve parove, slučajna tačka u krugu, najveći palindrom kao proizvod, medijana u prozoru, niz koji opisuje sam sebe, ključ podeljen na grupe, najmanja osnova sa svim jedinicama, redosled iz slova D i I, najduži niz jedinica bez okretanja i sa jednim okretanjem, igra uzimanja sa krajeva, Zuma, robot koji čisti nepoznatu sobu, lavirint sa kuglicom koja se kotrlja, neopadajući podnizovi, najkvadratniji pravougaonik, parovi u kojima je levi više nego dvostruko veći, znakovi ispred brojeva do cilja, ukupno trajanje otrova, prvi sledeći veći, slučajna tačka u pravougaonicima, obilazak po dijagonalama, najkraći put kuglice do rupe i reči iz jednog reda tastature.",
+   "session": "0d12d444",
+   "links": {
+    "problems": [
+     {
+      "label": "401",
+      "name": "401. Binary Watch",
+      "href": "../problems/leetcode_0401_binary_watch/index.html"
+     },
+     {
+      "label": "402",
+      "name": "402. Remove K Digits",
+      "href": "../problems/leetcode_0402_remove_k_digits/index.html"
+     },
+     {
+      "label": "403",
+      "name": "403. Frog Jump",
+      "href": "../problems/leetcode_0403_frog_jump/index.html"
+     },
+     {
+      "label": "404",
+      "name": "404. Sum of Left Leaves",
+      "href": "../problems/leetcode_0404_sum_of_left_leaves/index.html"
+     },
+     {
+      "label": "405",
+      "name": "405. Convert a Number to Hexadecimal",
+      "href": "../problems/leetcode_0405_convert_a_number_to_hexadecimal/index.html"
+     },
+     {
+      "label": "406",
+      "name": "406. Queue Reconstruction by Height",
+      "href": "../problems/leetcode_0406_queue_reconstruction_by_height/index.html"
+     },
+     {
+      "label": "407",
+      "name": "407. Trapping Rain Water II",
+      "href": "../problems/leetcode_0407_trapping_rain_water_2/index.html"
+     },
+     {
+      "label": "408",
+      "name": "408. Valid Word Abbreviation",
+      "href": "../problems/leetcode_0408_valid_word_abbreviation/index.html"
+     },
+     {
+      "label": "409",
+      "name": "409. Longest Palindrome",
+      "href": "../problems/leetcode_0409_longest_palindrome/index.html"
+     },
+     {
+      "label": "410",
+      "name": "410. Split Array Largest Sum",
+      "href": "../problems/leetcode_0410_split_array_largest_sum/index.html"
+     },
+     {
+      "label": "411",
+      "name": "411. Minimum Unique Word Abbreviation",
+      "href": "../problems/leetcode_0411_minimum_unique_word_abbreviation/index.html"
+     },
+     {
+      "label": "412",
+      "name": "412. Fizz Buzz",
+      "href": "../problems/leetcode_0412_fizz_buzz/index.html"
+     },
+     {
+      "label": "413",
+      "name": "413. Arithmetic Slices",
+      "href": "../problems/leetcode_0413_arithmetic_slices/index.html"
+     },
+     {
+      "label": "414",
+      "name": "414. Third Maximum Number",
+      "href": "../problems/leetcode_0414_third_maximum_number/index.html"
+     },
+     {
+      "label": "415",
+      "name": "415. Add Strings",
+      "href": "../problems/leetcode_0415_add_strings/index.html"
+     },
+     {
+      "label": "416",
+      "name": "416. Partition Equal Subset Sum",
+      "href": "../problems/leetcode_0416_partition_equal_subset_sum/index.html"
+     },
+     {
+      "label": "417",
+      "name": "417. Pacific Atlantic Water Flow",
+      "href": "../problems/leetcode_0417_pacific_atlantic_water_flow/index.html"
+     },
+     {
+      "label": "418",
+      "name": "418. Sentence Screen Fitting",
+      "href": "../problems/leetcode_0418_sentence_screen_fitting/index.html"
+     },
+     {
+      "label": "419",
+      "name": "419. Battleships in a Board",
+      "href": "../problems/leetcode_0419_battleships_in_a_board/index.html"
+     },
+     {
+      "label": "420",
+      "name": "420. Strong Password Checker",
+      "href": "../problems/leetcode_0420_strong_password_checker/index.html"
+     },
+     {
+      "label": "421",
+      "name": "421. Maximum XOR of Two Numbers in an Array",
+      "href": "../problems/leetcode_0421_maximum_xor_of_two_numbers/index.html"
+     },
+     {
+      "label": "422",
+      "name": "422. Valid Word Square",
+      "href": "../problems/leetcode_0422_valid_word_square/index.html"
+     },
+     {
+      "label": "423",
+      "name": "423. Reconstruct Original Digits from English",
+      "href": "../problems/leetcode_0423_reconstruct_original_digits/index.html"
+     },
+     {
+      "label": "424",
+      "name": "424. Longest Repeating Character Replacement",
+      "href": "../problems/leetcode_0424_longest_repeating_character_replacement/index.html"
+     },
+     {
+      "label": "425",
+      "name": "425. Word Squares",
+      "href": "../problems/leetcode_0425_word_squares/index.html"
+     },
+     {
+      "label": "426",
+      "name": "426. Convert Binary Search Tree to Sorted Doubly Linked List",
+      "href": "../problems/leetcode_0426_convert_binary_search_tree_to_sorted_doubly_linked_list/index.html"
+     },
+     {
+      "label": "427",
+      "name": "427. Construct Quad Tree",
+      "href": "../problems/leetcode_0427_construct_quad_tree/index.html"
+     },
+     {
+      "label": "428",
+      "name": "428. Serialize and Deserialize N-ary Tree",
+      "href": "../problems/leetcode_0428_serialize_deserialize_nary_tree/index.html"
+     },
+     {
+      "label": "429",
+      "name": "429. N-ary Tree Level Order Traversal",
+      "href": "../problems/leetcode_0429_nary_level_order/index.html"
+     },
+     {
+      "label": "430",
+      "name": "430. Flatten a Multilevel Doubly Linked List",
+      "href": "../problems/leetcode_0430_flatten_a_multilevel_doubly_linked_list/index.html"
+     },
+     {
+      "label": "431",
+      "name": "431. Encode N-ary Tree to Binary Tree",
+      "href": "../problems/leetcode_0431_encode_nary_tree_to_binary_tree/index.html"
+     },
+     {
+      "label": "432",
+      "name": "432. All O`one Data Structure",
+      "href": "../problems/leetcode_0432_all_oone_data_structure/index.html"
+     },
+     {
+      "label": "433",
+      "name": "433. Minimum Genetic Mutation",
+      "href": "../problems/leetcode_0433_minimum_genetic_mutation/index.html"
+     },
+     {
+      "label": "434",
+      "name": "434. Number of Segments in a String",
+      "href": "../problems/leetcode_0434_number_of_segments_in_a_string/index.html"
+     },
+     {
+      "label": "435",
+      "name": "435. Non-overlapping Intervals",
+      "href": "../problems/leetcode_0435_non_overlapping_intervals/index.html"
+     },
+     {
+      "label": "436",
+      "name": "436. Find Right Interval",
+      "href": "../problems/leetcode_0436_find_right_interval/index.html"
+     },
+     {
+      "label": "437",
+      "name": "437. Path Sum III",
+      "href": "../problems/leetcode_0437_path_sum_3/index.html"
+     },
+     {
+      "label": "438",
+      "name": "438. Find All Anagrams in a String",
+      "href": "../problems/leetcode_0438_find_all_anagrams_in_a_string/index.html"
+     },
+     {
+      "label": "439",
+      "name": "439. Ternary Expression Parser",
+      "href": "../problems/leetcode_0439_ternary_expression_parser/index.html"
+     },
+     {
+      "label": "440",
+      "name": "440. K-th Smallest in Lexicographical Order",
+      "href": "../problems/leetcode_0440_kth_smallest_in_lexicographical_order/index.html"
+     },
+     {
+      "label": "441",
+      "name": "441. Arranging Coins",
+      "href": "../problems/leetcode_0441_arranging_coins/index.html"
+     },
+     {
+      "label": "442",
+      "name": "442. Find All Duplicates in an Array",
+      "href": "../problems/leetcode_0442_find_all_duplicates_in_an_array/index.html"
+     },
+     {
+      "label": "443",
+      "name": "443. String Compression",
+      "href": "../problems/leetcode_0443_string_compression/index.html"
+     },
+     {
+      "label": "444",
+      "name": "444. Sequence Reconstruction",
+      "href": "../problems/leetcode_0444_sequence_reconstruction/index.html"
+     },
+     {
+      "label": "445",
+      "name": "445. Add Two Numbers II",
+      "href": "../problems/leetcode_0445_add_two_numbers_2/index.html"
+     },
+     {
+      "label": "446",
+      "name": "446. Arithmetic Slices II - Subsequence",
+      "href": "../problems/leetcode_0446_arithmetic_slices_2/index.html"
+     },
+     {
+      "label": "447",
+      "name": "447. Number of Boomerangs",
+      "href": "../problems/leetcode_0447_number_of_boomerangs/index.html"
+     },
+     {
+      "label": "448",
+      "name": "448. Find All Numbers Disappeared in an Array",
+      "href": "../problems/leetcode_0448_find_all_numbers_disappeared_in_an_array/index.html"
+     },
+     {
+      "label": "449",
+      "name": "449. Serialize and Deserialize BST",
+      "href": "../problems/leetcode_0449_serialize_and_deserialize_bst/index.html"
+     },
+     {
+      "label": "450",
+      "name": "450. Delete Node in a BST",
+      "href": "../problems/leetcode_0450_delete_node_in_a_bst/index.html"
+     },
+     {
+      "label": "451",
+      "name": "451. Sort Characters By Frequency",
+      "href": "../problems/leetcode_0451_sort_characters_by_frequency/index.html"
+     },
+     {
+      "label": "452",
+      "name": "452. Minimum Number of Arrows to Burst Balloons",
+      "href": "../problems/leetcode_0452_minimum_number_of_arrows_to_burst_balloons/index.html"
+     },
+     {
+      "label": "453",
+      "name": "453. Minimum Moves to Equal Array Elements",
+      "href": "../problems/leetcode_0453_minimum_moves_to_equal_array_elements/index.html"
+     },
+     {
+      "label": "454",
+      "name": "454. 4Sum II",
+      "href": "../problems/leetcode_0454_four_sum_2/index.html"
+     },
+     {
+      "label": "455",
+      "name": "455. Assign Cookies",
+      "href": "../problems/leetcode_0455_assign_cookies/index.html"
+     },
+     {
+      "label": "456",
+      "name": "456. 132 Pattern",
+      "href": "../problems/leetcode_0456_132_pattern/index.html"
+     },
+     {
+      "label": "457",
+      "name": "457. Circular Array Loop",
+      "href": "../problems/leetcode_0457_circular_array_loop/index.html"
+     },
+     {
+      "label": "458",
+      "name": "458. Poor Pigs",
+      "href": "../problems/leetcode_0458_poor_pigs/index.html"
+     },
+     {
+      "label": "459",
+      "name": "459. Repeated Substring Pattern",
+      "href": "../problems/leetcode_0459_repeated_substring_pattern/index.html"
+     },
+     {
+      "label": "460",
+      "name": "460. LFU Cache",
+      "href": "../problems/leetcode_0460_lfu_cache/index.html"
+     },
+     {
+      "label": "461",
+      "name": "461. Hamming Distance",
+      "href": "../problems/leetcode_0461_hamming_distance/index.html"
+     },
+     {
+      "label": "462",
+      "name": "462. Minimum Moves to Equal Array Elements II",
+      "href": "../problems/leetcode_0462_minimum_moves_to_equal_array_elements_2/index.html"
+     },
+     {
+      "label": "463",
+      "name": "463. Island Perimeter",
+      "href": "../problems/leetcode_0463_island_perimeter/index.html"
+     },
+     {
+      "label": "464",
+      "name": "464. Can I Win",
+      "href": "../problems/leetcode_0464_can_i_win/index.html"
+     },
+     {
+      "label": "465",
+      "name": "465. Optimal Account Balancing",
+      "href": "../problems/leetcode_0465_optimal_account_balancing/index.html"
+     },
+     {
+      "label": "466",
+      "name": "466. Count The Repetitions",
+      "href": "../problems/leetcode_0466_count_the_repetitions/index.html"
+     },
+     {
+      "label": "467",
+      "name": "467. Unique Substrings in Wraparound String",
+      "href": "../problems/leetcode_0467_unique_substrings_in_wraparound_string/index.html"
+     },
+     {
+      "label": "468",
+      "name": "468. Validate IP Address",
+      "href": "../problems/leetcode_0468_validate_ip_address/index.html"
+     },
+     {
+      "label": "469",
+      "name": "469. Convex Polygon",
+      "href": "../problems/leetcode_0469_convex_polygon/index.html"
+     },
+     {
+      "label": "470",
+      "name": "470. Implement Rand10() Using Rand7()",
+      "href": "../problems/leetcode_0470_implement_rand10_using_rand7/index.html"
+     },
+     {
+      "label": "471",
+      "name": "471. Encode String with Shortest Length",
+      "href": "../problems/leetcode_0471_encode_string_with_shortest_length/index.html"
+     },
+     {
+      "label": "472",
+      "name": "472. Concatenated Words",
+      "href": "../problems/leetcode_0472_concatenated_words/index.html"
+     },
+     {
+      "label": "473",
+      "name": "473. Matchsticks to Square",
+      "href": "../problems/leetcode_0473_matchsticks_to_square/index.html"
+     },
+     {
+      "label": "474",
+      "name": "474. Ones and Zeroes",
+      "href": "../problems/leetcode_0474_ones_and_zeroes/index.html"
+     },
+     {
+      "label": "475",
+      "name": "475. Heaters",
+      "href": "../problems/leetcode_0475_heaters/index.html"
+     },
+     {
+      "label": "476",
+      "name": "476. Number Complement",
+      "href": "../problems/leetcode_0476_number_complement/index.html"
+     },
+     {
+      "label": "477",
+      "name": "477. Total Hamming Distance",
+      "href": "../problems/leetcode_0477_total_hamming_distance/index.html"
+     },
+     {
+      "label": "478",
+      "name": "478. Generate Random Point in a Circle",
+      "href": "../problems/leetcode_0478_generate_random_point_in_a_circle/index.html"
+     },
+     {
+      "label": "479",
+      "name": "479. Largest Palindrome Product",
+      "href": "../problems/leetcode_0479_largest_palindrome_product/index.html"
+     },
+     {
+      "label": "480",
+      "name": "480. Sliding Window Median",
+      "href": "../problems/leetcode_0480_sliding_window_median/index.html"
+     },
+     {
+      "label": "481",
+      "name": "481. Magical String",
+      "href": "../problems/leetcode_0481_magical_string/index.html"
+     },
+     {
+      "label": "482",
+      "name": "482. License Key Formatting",
+      "href": "../problems/leetcode_0482_license_key_formatting/index.html"
+     },
+     {
+      "label": "483",
+      "name": "483. Smallest Good Base",
+      "href": "../problems/leetcode_0483_smallest_good_base/index.html"
+     },
+     {
+      "label": "484",
+      "name": "484. Find Permutation",
+      "href": "../problems/leetcode_0484_find_permutation/index.html"
+     },
+     {
+      "label": "485",
+      "name": "485. Max Consecutive Ones",
+      "href": "../problems/leetcode_0485_max_consecutive_ones/index.html"
+     },
+     {
+      "label": "486",
+      "name": "486. Predict the Winner",
+      "href": "../problems/leetcode_0486_predict_the_winner/index.html"
+     },
+     {
+      "label": "487",
+      "name": "487. Max Consecutive Ones II",
+      "href": "../problems/leetcode_0487_max_consecutive_ones_2/index.html"
+     },
+     {
+      "label": "488",
+      "name": "488. Zuma Game",
+      "href": "../problems/leetcode_0488_zuma_game/index.html"
+     },
+     {
+      "label": "489",
+      "name": "489. Robot Room Cleaner",
+      "href": "../problems/leetcode_0489_robot_room_cleaner/index.html"
+     },
+     {
+      "label": "490",
+      "name": "490. The Maze",
+      "href": "../problems/leetcode_0490_the_maze/index.html"
+     },
+     {
+      "label": "491",
+      "name": "491. Non-decreasing Subsequences",
+      "href": "../problems/leetcode_0491_non_decreasing_subsequences/index.html"
+     },
+     {
+      "label": "492",
+      "name": "492. Construct the Rectangle",
+      "href": "../problems/leetcode_0492_construct_the_rectangle/index.html"
+     },
+     {
+      "label": "493",
+      "name": "493. Reverse Pairs",
+      "href": "../problems/leetcode_0493_reverse_pairs/index.html"
+     },
+     {
+      "label": "494",
+      "name": "494. Target Sum",
+      "href": "../problems/leetcode_0494_target_sum/index.html"
+     },
+     {
+      "label": "495",
+      "name": "495. Teemo Attacking",
+      "href": "../problems/leetcode_0495_teemo_attacking/index.html"
+     },
+     {
+      "label": "496",
+      "name": "496. Next Greater Element I",
+      "href": "../problems/leetcode_0496_next_greater_element_1/index.html"
+     },
+     {
+      "label": "497",
+      "name": "497. Random Point in Non-overlapping Rectangles",
+      "href": "../problems/leetcode_0497_random_point_in_non_overlapping_rectangles/index.html"
+     },
+     {
+      "label": "498",
+      "name": "498. Diagonal Traverse",
+      "href": "../problems/leetcode_0498_diagonal_traverse/index.html"
+     },
+     {
+      "label": "499",
+      "name": "499. The Maze III",
+      "href": "../problems/leetcode_0499_the_maze_3/index.html"
+     },
+     {
+      "label": "500",
+      "name": "500. Keyboard Row",
+      "href": "../problems/leetcode_0500_keyboard_row/index.html"
+     }
+    ],
+    "rust": [
+     {
+      "label": "cycle",
+      "name": "cycle",
+      "href": "../concepts/cycle.html"
+     },
+     {
+      "label": "IpAddr",
+      "name": "IpAddr",
+      "href": "../concepts/ipaddr.html"
+     }
+    ],
+    "structures": [
+     {
+      "label": "Quadtree",
+      "name": "Quadtree",
+      "href": "../concepts/kvadratno-stablo.html"
+     },
+     {
+      "label": "Doubly linked list",
+      "name": "Doubly linked list",
+      "href": "../concepts/dvostruko-povezana-lista.html"
+     },
+     {
+      "label": "N-ary tree",
+      "name": "N-ary tree",
+      "href": "../concepts/stablo-sa-vise-dece.html"
+     },
+     {
+      "label": "LFU cache",
+      "name": "LFU cache",
+      "href": "../concepts/lfu-kes.html"
+     }
+    ],
+    "topics": [
+     {
+      "label": "N-ary tree",
+      "name": "N-ary tree",
+      "href": "../concepts/stablo-sa-vise-dece.html"
+     },
+     {
+      "label": "LFU cache",
+      "name": "LFU cache",
+      "href": "../concepts/lfu-kes.html"
+     },
+     {
+      "label": "Hamming distance",
+      "name": "Hamming distance",
+      "href": "../concepts/hamingovo-rastojanje.html"
+     }
+    ],
+    "techniques": [
+     {
+      "label": "Swapping to the block edge",
+      "name": "Swapping to the block edge",
+      "href": "../concepts/zamena-sa-ivicom-bloka.html"
+     },
+     {
+      "label": "Interval scheduling",
+      "name": "Interval scheduling",
+      "href": "../concepts/rasporedjivanje-intervala.html"
+     },
+     {
+      "label": "Information-theoretic lower bound",
+      "name": "Information-theoretic lower bound",
+      "href": "../concepts/donja-granica-po-ishodima.html"
+     },
+     {
+      "label": "Rejection sampling",
+      "name": "Rejection sampling",
+      "href": "../concepts/uzorkovanje-odbacivanjem.html"
+     },
+     {
+      "label": "Cross product",
+      "name": "Cross product",
+      "href": "../concepts/vektorski-proizvod.html"
+     },
+     {
+      "label": "Convex hull",
+      "name": "Convex hull",
+      "href": "../concepts/konveksni-omotac.html"
+     },
+     {
+      "label": "Binary lifting",
+      "name": "Binary lifting",
+      "href": "../concepts/binarno-podizanje.html"
+     },
+     {
+      "label": "Quadratic equation",
+      "name": "Quadratic equation",
+      "href": "../concepts/kvadratna-jednacina.html"
+     },
+     {
+      "label": "Inverse transform sampling",
+      "name": "Inverse transform sampling",
+      "href": "../concepts/inverzna-raspodela.html"
+     },
+     {
+      "label": "Dancing links",
+      "name": "Dancing links",
+      "href": "../concepts/plesuci-linkovi.html"
+     },
+     {
+      "label": "Geometric series",
+      "name": "Geometric series",
+      "href": "../concepts/geometrijski-zbir.html"
+     },
+     {
+      "label": "Alias method",
+      "name": "Alias method",
+      "href": "../concepts/alias-metod.html"
+     },
+     {
+      "label": "Diagonal traversal",
+      "name": "Diagonal traversal",
+      "href": "../concepts/obilazak-po-dijagonalama.html"
      }
     ]
    }

@@ -1,0 +1,23 @@
+{
+  "almost": [
+    {"n": 10, "divisors": 38.1, "doubled": 79.8, "kmp": 84.4, "primes": 35.1, "find_period": 139.4},
+    {"n": 100, "divisors": 256.6, "doubled": 881.6, "kmp": 688.8, "primes": 81.7, "find_period": 988.7},
+    {"n": 1000, "divisors": 2660.9, "doubled": 7928.9, "kmp": 6537.8, "primes": 172.7, "find_period": 9213.4},
+    {"n": 9240, "divisors": 39116.7, "doubled": 72234.0, "kmp": 60151.5, "primes": 1435.6, "find_period": 84252.7},
+    {"n": 10000, "divisors": 29422.7, "doubled": 78192.2, "kmp": 65099.3, "primes": 678.0, "find_period": 91169.8}
+  ],
+  "random": [
+    {"n": 10, "divisors": 37.6, "doubled": 77.4, "kmp": 68.7, "primes": 35.1, "find_period": 174.6},
+    {"n": 100, "divisors": 222.1, "doubled": 776.3, "kmp": 524.3, "primes": 76.3, "find_period": 914.1},
+    {"n": 1000, "divisors": 2255.4, "doubled": 6463.6, "kmp": 5050.9, "primes": 105.3, "find_period": 7567.3},
+    {"n": 9240, "divisors": 20559.9, "doubled": 57533.1, "kmp": 46310.0, "primes": 179.8, "find_period": 67400.2},
+    {"n": 10000, "divisors": 22130.1, "doubled": 62208.1, "kmp": 50254.2, "primes": 179.6, "find_period": 72965.4}
+  ],
+  "repeat": [
+    {"n": 10, "divisors": 29.5, "doubled": 90.5, "kmp": 77.6, "primes": 28.9, "find_period": 148.2},
+    {"n": 100, "divisors": 86.7, "doubled": 966.6, "kmp": 560.3, "primes": 35.9, "find_period": 963.0},
+    {"n": 1000, "divisors": 464.1, "doubled": 7564.5, "kmp": 4905.0, "primes": 68.3, "find_period": 7543.2},
+    {"n": 9240, "divisors": 2236.3, "doubled": 64341.7, "kmp": 44189.9, "primes": 358.7, "find_period": 64339.5},
+    {"n": 10000, "divisors": 3182.9, "doubled": 70546.7, "kmp": 47852.0, "primes": 377.0, "find_period": 71042.5}
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Generisano: node scripts/dev/build.mjs. Ne menjati ručno. -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagonal traversal</title>
+<script src="../shared/shell.js"></script>
+<link rel="stylesheet" href="../shared/lc.css">
+</head>
+<body>
+<header class="cover"><div><div class="plain"><h1>Diagonal traversal</h1><p><b>Obilazak po dijagonalama.</b> Polja jedne dijagonale imaju isti zbir ili istu razliku reda i kolone, pa se početak i kraj svake znaju bez hodanja.</p></div></div></header>
+<main class="concept"><div class="article">
+<section><h3>Šta je</h3><div><p>Tabela se umesto red po red čita po kosim linijama. Korak gore-desno smanji red za jedan i poveća kolonu za jedan, pa se njihov <b>zbir</b> ne menja. Zato svaka takva dijagonala ima svoj broj:</p>
+<div class="strip"><div class="step"><span>red 0</span><div class="cells"><span class="c "><b>0</b></span><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="c "><b>3</b></span></div></div><div class="step"><span>red 1</span><div class="cells"><span class="c "><b>1</b></span><span class="c active"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span></div></div><div class="step"><span>red 2</span><div class="cells"><span class="c active"><b>2</b></span><span class="c "><b>3</b></span><span class="c "><b>4</b></span><span class="c "><b>5</b></span></div></div></div>
+<p>U poljima je zbir reda i kolone. Označena su ona sa zbirom 2. Tabela sa m redova i n kolona ima zbirove od 0 do m + n − 2, dakle m + n − 1 dijagonala.</p>
+<p>Kod dijagonala u drugom smeru, dole-desno, rastu i red i kolona, pa ostaje ista <b>razlika</b>. Tako se u <a href="../problems/leetcode_0051_n_queens/index.html">N-Queens</a> za svaku damu jednim brojem zna koju dijagonalu zauzima.</p></div></section>
+<section><h3>Gde počinje i gde se završava</h3><div><p>U redu r dijagonala sa zbirom s stoji u koloni s − r. Ta kolona mora da postoji, pa red ima dve granice:</p>
+<ul><li>s − r ≤ n − 1, dakle r nije manji od s − (n − 1);</li><li>s − r ≥ 0, dakle r nije veći od s.</li></ul>
+<p>Uz to je r uvek od 0 do m − 1. Odatle sledi ceo postupak:</p>
+<pre><span class="t-com">/// Polja sa zbirom `sum`, odozgo nadole.</span>
+<span class="t-kw">fn</span> diagonal(rows: <span class="t-ty">usize</span>, cols: <span class="t-ty">usize</span>, sum: <span class="t-ty">usize</span>) -&gt; <span class="t-ty">Vec</span>&lt;(<span class="t-ty">usize</span>, <span class="t-ty">usize</span>)&gt; {
+    <span class="t-kw">let</span> top = sum.saturating_sub(cols - <span class="t-num">1</span>);
+    <span class="t-kw">let</span> bottom = sum.min(rows - <span class="t-num">1</span>);
+    (top..=bottom).map(|r| (r, sum - r)).collect()
+}
+
+assert_eq!(diagonal(<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">0</span>), [(<span class="t-num">0</span>, <span class="t-num">0</span>)]);
+assert_eq!(diagonal(<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">2</span>), [(<span class="t-num">0</span>, <span class="t-num">2</span>), (<span class="t-num">1</span>, <span class="t-num">1</span>), (<span class="t-num">2</span>, <span class="t-num">0</span>)]);
+<span class="t-com">// red 0 bi tražio kolonu 4, a nje nema</span>
+assert_eq!(diagonal(<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">4</span>), [(<span class="t-num">1</span>, <span class="t-num">3</span>), (<span class="t-num">2</span>, <span class="t-num">2</span>)]);
+assert_eq!(diagonal(<span class="t-num">3</span>, <span class="t-num">4</span>, <span class="t-num">5</span>), [(<span class="t-num">2</span>, <span class="t-num">3</span>)]);
+
+<span class="t-com">// Sve dijagonale zajedno imaju svako polje tačno jednom.</span>
+<span class="t-kw">let</span> total: <span class="t-ty">usize</span> = (<span class="t-num">0</span>..<span class="t-num">3</span> + <span class="t-num">4</span> - <span class="t-num">1</span>).map(|s| diagonal(<span class="t-num">3</span>, <span class="t-num">4</span>, s).len()).sum();
+assert_eq!(total, <span class="t-num">12</span>);</pre>
+<p><code>saturating_sub</code> umesto broja ispod nule daje 0, a to je baš ono što prvom redu treba. Uglovi, jedan red i jedna kolona nisu poseban slučaj.</p>
+<p>Na delu se vidi u zadatku <a href="../problems/leetcode_0498_diagonal_traverse/index.html#granice">Diagonal Traverse</a>, gde se svaka druga dijagonala čita unazad.</p></div></section>
+<section><h3>Razvrstavanje umesto računanja</h3><div><p>Drugi način ne računa granice. Tabela se pročita običnim redom, a svako polje ode u grupu svoga zbira:</p>
+<pre><span class="t-kw">fn</span> groups(grid: &amp;[<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;]) -&gt; <span class="t-ty">Vec</span>&lt;<span class="t-ty">Vec</span>&lt;<span class="t-ty">i32</span>&gt;&gt; {
+    <span class="t-kw">let</span> longest = grid.iter().map(<span class="t-ty">Vec</span>::len).max().unwrap_or(<span class="t-num">0</span>);
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> groups = vec![<span class="t-ty">Vec</span>::new(); grid.len() + longest];
+    <span class="t-kw">for</span> (r, row) <span class="t-kw">in</span> grid.iter().enumerate() {
+        <span class="t-kw">for</span> (c, &amp;value) <span class="t-kw">in</span> row.iter().enumerate() {
+            groups[r + c].push(value);
+        }
+    }
+    groups.retain(|group| !group.is_empty());
+    groups
+}
+
+<span class="t-com">// Redovi ne moraju da budu iste dužine.</span>
+<span class="t-kw">let</span> grid = vec![vec![<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>], vec![<span class="t-num">4</span>], vec![<span class="t-num">5</span>, <span class="t-num">6</span>]];
+assert_eq!(groups(&amp;grid), vec![vec![<span class="t-num">1</span>], vec![<span class="t-num">2</span>, <span class="t-num">4</span>], vec![<span class="t-num">3</span>, <span class="t-num">5</span>], vec![<span class="t-num">6</span>]]);</pre>
+<p>Svaka grupa je uređena po redovima, jer se redovi čitaju redom. Cena su spiskovi, po jedan za svaku dijagonalu. Zato je ovo izbor kad su redovi različite dužine, a za pravilnu tabelu su granice brže. Koraci su u <a href="../problems/leetcode_0498_diagonal_traverse/index.html#grupe">prvom rešenju istog zadatka</a>.</p></div></section>
+<section><h3>Promena smera</h3><div><p>Kad se dijagonale čitaju naizmenično, smer ne mora da se pamti: zbir se na prelazu poveća za jedan, pa <a href="parnost.html">parnost</a> zbira kaže smer. Ko hoda polje po polje, mora da pazi na uglove, jer tamo važe dve ivice odjednom. To je <a href="../problems/leetcode_0498_diagonal_traverse/index.html#hod">drugo rešenje</a>.</p></div></section>
+<section><h3>Zašto baš dijagonale</h3><div><p>Kod mnogih tabela <a href="dinamicko-programiranje.html">dinamičkog programiranja</a> polje zavisi od levog, gornjeg i gornjeg levog suseda. Svi oni imaju manji zbir. Polja istog zbira zato ne zavise jedno od drugog, i smeju da se računaju bilo kojim redom, pa i istovremeno. Tako se ubrzava, na primer, <a href="rastojanje-izmene.html">rastojanje izmene</a>.</p>
+<pre><span class="t-com">// Broj puteva desno i dole, računat dijagonalu po dijagonalu.</span>
+<span class="t-kw">let</span> (rows, cols) = (<span class="t-num">4</span>, <span class="t-num">5</span>);
+<span class="t-kw">let</span> <span class="t-kw">mut</span> paths = vec![vec![1_u32; cols]; rows];
+<span class="t-kw">for</span> sum <span class="t-kw">in</span> <span class="t-num">2</span>..rows + cols - <span class="t-num">1</span> {
+    <span class="t-kw">for</span> r <span class="t-kw">in</span> <span class="t-num">1</span>..rows {
+        <span class="t-com">// samo unutrašnja polja sa ovim zbirom</span>
+        <span class="t-kw">if</span> sum &gt; r &amp;&amp; sum - r &lt; cols {
+            <span class="t-kw">let</span> c = sum - r;
+            paths[r][c] = paths[r - <span class="t-num">1</span>][c] + paths[r][c - <span class="t-num">1</span>];
+        }
+    }
+}
+assert_eq!(paths[<span class="t-num">3</span>][<span class="t-num">4</span>], <span class="t-num">35</span>);</pre></div></section>
+<section><h3>Kada ne pomaže</h3><div><ul><li><b>Redosled nije bitan.</b> Red po red je jednostavnije i brže, jer se memorija čita redom.</li><li><b>Tabela je mnogo veća od keša.</b> Susedna polja dijagonale su u različitim redovima, pa se svako donosi posebno. Tada je bolje čitati red po red, a svaki broj upisati na izračunato mesto.</li></ul></div></section>
+<section><h3>Zamke</h3><div><ul><li><b>Zbir ili razlika.</b> Dijagonale gore-desno imaju isti zbir, a dole-desno istu razliku. Razlika može da bude negativna, pa se kao mesto u nizu koristi r + (n − 1) − c.</li><li><b>Provera samo na kvadratu.</b> Kad je m = n, zamena redova i kolona u granicama ne pravi grešku. Probaj 2 × 5, 5 × 2, 1 × n i n × 1.</li><li><b>Broj dijagonala.</b> Ima ih m + n − 1, a ne m + n.</li></ul></div></section>
+<section><h3>Složenost</h3><div><p>O(m · n) vremena, jer se svako polje dodirne jednom. Sa granicama je dodatna memorija O(1), a sa grupama O(m · n).</p></div></section>
+<section><h3>Zadaci u kojima se koristi</h3><div><ul><li><a href="../problems/leetcode_0498_diagonal_traverse/index.html">498. Diagonal Traverse</a>: Pročitaj tabelu po dijagonalama, naizmenično naviše i naniže.</li></ul></div></section>
+<section><h3>Srodni pojmovi</h3><div><div class="tags"><a class="tag" href="direktno-adresiranje.html">Direct addressing</a><a class="tag" href="dinamicko-programiranje.html">Dynamic programming</a><a class="tag" href="rastojanje-izmene.html">Edit distance</a><a class="tag" href="matrica.html">Matrix</a><a class="tag" href="transponovanje.html">Matrix transpose</a><a class="tag" href="n-dama.html">N-Queens</a><a class="tag" href="parnost.html">Parity</a><a class="tag" href="rev.html">rev</a><a class="tag" href="simulacija.html">Simulation</a><a class="tag" href="obilazak-po-spirali.html">Spiral traversal</a></div></div></section>
+</div></main>
+<script>LCShell.bar("../", ["concepts/tehnike.html"]); LCShell.steps([{"label":"Tehnike","href":"tehnike.html","at":45,"of":202,"prev":{"name":"Depth-first search","href":"pretraga-u-dubinu.html"},"next":{"name":"Difference array","href":"niz-razlika.html"}}]);</script>
+</body>
+</html>

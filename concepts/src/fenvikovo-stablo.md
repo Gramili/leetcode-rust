@@ -89,6 +89,34 @@ assert_eq!(weaker_before(&[50, 70, 60, 70, 10], 100), [0, 1, 1, 2, 0]);
 
 Isto brojanje daje i broj parova u pogrešnom redosledu, odnosno [inverzija](pojam:inverzije): za svaki element koliko je ranijih većih. Zadatak [Count of Smaller Numbers After Self](problem:0315#fenwick) pita to za svako mesto posebno. Kad su vrednosti velike ili nisu celi brojevi, prvo se zamene rednim brojem u uređenom spisku; vidi [Coordinate compression](pojam:sazimanje-koordinata).
 
+## Obrnuto pitanje: koje je k-to slobodno mesto
+
+Nekad je poznat zbir, a traži se mesto: gde se nalazi prazno sedište ispred kog je tačno k praznih? Pretraga po sredini sa `prefix` bi tražila log² n koraka. Kad je dužina stepen dvojke, dovoljan je jedan silazak: skoči za pola, pa za četvrtinu, i tako dalje, i preskoči svaki blok koji ne sadrži dovoljno.
+
+```rust
+// osam mesta; free[i] pokriva onoliko mesta koliko je najniži bit od i
+let mut free: Vec<i32> = (0..8).map(|i: i32| i & -i).collect();
+let mut take = |mut before: i32| {
+    let (mut place, mut step) = (0, 4);
+    while step > 0 {
+        let count = &mut free[place + step];
+        if *count <= before {
+            before -= *count; // ceo blok je ispred traženog mesta
+            place += step;
+        } else {
+            *count -= 1; // mesto je unutra, i od sada je zauzeto
+        }
+        step /= 2;
+    }
+    place
+};
+assert_eq!(take(4), 4);
+assert_eq!(take(4), 5); // mesto 4 više nije slobodno
+assert_eq!(take(0), 0);
+```
+
+Isti prolaz mesto i nađe i zauzme. Tako radi [Queue Reconstruction by Height](problem:0406#fenwick), i tamo se vidi zašto su pogledani baš oni blokovi koji mesto pokrivaju.
+
 ## Dodavanje celom delu
 
 Kad se menja ceo deo, a čita po jedan element, struktura se napravi nad **razlikama suseda**. Početak dela dobije +v, mesto odmah iza kraja −v, a vrednost elementa je zbir svih razlika do njega. To je [niz razlika](pojam:niz-razlika) koji ume da odgovori i usred izmena.
