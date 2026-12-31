@@ -334,7 +334,7 @@
           <li><a href="../graceful_shutdown/index.html"><b>Graceful shutdown</b></a>: kako se završe niti koje traju duže od jednog poziva.</li>
           <li><a href="../scoped_access/index.html"><b>Closure scope instead of returned guard</b></a>: isti oblik za sopstveni tip, i zašto čekanje nije povereno čuvaru.</li>
           <li><a href="../lock_scope/index.html"><b>Short lock scope</b></a>: kad niti ipak pišu na isto mesto.</li>
-          <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: isto pravilo bez niti.</li></ul>`],
+          <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: isto pravilo bez niti.</li><li><a href="../local_then_merge/index.html"><b>Local results, then merge</b></a>: šta nit treba da vrati kad se traži više od zbira, i zašto se spajaju brojevi, a ne odgovori.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/thread/fn.scope.html" target="_blank" rel="noopener">thread::scope</a>, <a href="https://doc.rust-lang.org/std/thread/fn.spawn.html" target="_blank" rel="noopener">thread::spawn</a>, <a href="https://doc.rust-lang.org/std/sync/struct.Arc.html" target="_blank" rel="noopener">Arc</a>, <a href="https://doc.rust-lang.org/error_codes/E0521.html" target="_blank" rel="noopener">E0521</a>, <a href="https://docs.rs/tokio/latest/tokio/task/fn.spawn.html" target="_blank" rel="noopener">tokio::spawn</a> i <a href="https://docs.rs/rayon/latest/rayon/fn.scope.html" target="_blank" rel="noopener">rayon::scope</a>.</p>`],
       ],

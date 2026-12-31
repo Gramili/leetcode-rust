@@ -236,6 +236,33 @@ Predloženo i traženo 30. 12. 2026, radi se po 10:
 - [x] 74. False sharing: dva brojača u istoj keš liniji, repr(align(64)); sa merenjem u dve niti → `memory/false_sharing`
 - [x] 75. Scoped threads: nit sme da gleda tuđ stack jer thread::scope čeka kraj; zašto običan spawn ne sme (E0373) → `memory/scoped_threads`
 
+Predloženo i traženo 31. 12. 2026, radi se posle 35 stranica za Rust patterns, po 10 (brojevi u zagradi su iz predloga):
+- [x] 76. Large arrays and the stack: `Box::new([0; N])` ume prvo da napravi niz na stack-u, pa program padne iako je cilj heap (proveri debug i release); `vec![0; n].into_boxed_slice()` (1) → `memory/large_arrays`
+- [x] 77. Thread stacks: svaka nit ima svoj stack i svoju granicu; ista rekurzija prođe u glavnoj niti a padne u drugoj; `Builder::stack_size`. Podrazumevane veličine iz dokumentacije (2) → `memory/thread_stacks`
+- [x] 78. Cache levels: vreme pristupa skoči kad podaci prerastu L1, L2 i L3; skakanje kroz slučajan krug; sa merenjem, veličine keša pročitaj na ovom računaru (22) → `memory/cache_levels`
+- [x] 79. Shrinking a Vec: `clear` i `truncate` ne vraćaju memoriju; `shrink_to_fit`, `shrink_to` i cena; kapaciteti imaju test (6) → `memory/vec_shrink`
+- [x] 80. Collect in place: kada `into_iter().map().collect()` zadrži isti blok, a kada ne (veći tip, drugo poravnanje); to je osobina ovog izdanja a ne obećanje, i višak kapaciteta može da ostane (10) → `memory/collect_in_place`
+- [x] 81. Where a borrow ends: pogled traje do poslednje upotrebe, a ne do kraja bloka; tip sa `Drop` ga produži (E0502, E0505 po proveri) (13) → `memory/borrow_end`
+- [x] 82. Two-phase borrows: zašto `v.push(v.len())` radi, a naizgled isto napisano na duži način ne (E0502) (14) → `memory/two_phase_borrows`
+- [x] 83. Closures capture fields: od izdanja 2021 zatvaranje uzme samo polje, a ne celu strukturu; `move`; kad ipak uzme sve (tip sa `Drop`, metoda) (16) → `memory/closure_captures`
+- [x] 84. Dynamically sized types: `[T]`, `str` i `dyn Trait`: veličina nije poznata unapred, pa pokazivač ima dva dela; `?Sized`, greška E0277, i sopstvena struktura čije je poslednje polje `[T]` (17) → `memory/dynamically_sized`
+- [x] 85. What a Mutex costs: slobodna brava prema zauzetoj, i brava prema atomiku; sa merenjem u jednoj i više niti; šta je u `Mutex<T>` (veličina ima test) (24) → `memory/mutex_cost`
+- [x] 86. Arguments in registers: šta uopšte ne dođe do stack-a: mali argumenti i povratne vrednosti u registrima, a veliki preko pokazivača; tvrdnje proveri asemblerom (rustc --emit asm) i navedi izdanje i platformu (3) → `memory/register_arguments`
+- [x] 87. What is in the executable: kod, konstante, `static` sa vrednošću i `static` pun nula koji ne zauzima mesto u fajlu; proveri alatima na ovom računaru (size, readelf, nm) (4) → `memory/executable_sections`
+- [x] 88. Constant promotion: zašto `&5` sme da živi zauvek, a pogled na promenljivu ne (E0597, E0515, E0716 po proveri); šta se ne prenosi (5) → `memory/constant_promotion`
+- [x] 89. Zeroed allocation: `vec![0; n]` prema ručnom punjenju: `alloc_zeroed` i stranice koje sistem daje prazne; sa merenjem, i prvi dodir plaća kasnije (7) → `memory/zeroed_allocation`
+- [x] 90. Counting allocator: sopstveni `GlobalAlloc` koji broji zahteve i bajtove, pa se vidi šta program stvarno traži; brojanje po niti da testovi ne smetaju jedan drugom (8) → `memory/counting_allocator`
+- [x] 91. Peak memory: `collect` cele datoteke prema čitanju red po red: najviše zauzeto u jednom trenutku, izmereno brojačem u testu; duplo zauzeće pri rastu (9) → `memory/peak_memory`
+- [x] 92. Use after free: šta se vidi kroz sirovi pokazivač kad je blok već dat nekom drugom; bezbedan kod ga odbija (E0505). Nedefinisano ponašanje se ne pokreće: model je alokator nad nizom (11) → `memory/use_after_free`
+- [x] 93. CString and foreign code: nula na kraju, `CString::new` i nula u sredini, `CStr`, i pokazivač na već oslobođen tekst (`CString::new(..).unwrap().as_ptr()`, pravo upozorenje rustc-a) (12) → `memory/c_strings`
+- [x] 94. Rc::new_cyclic: vrednost koja u sebi drži `Weak` ka sebi; `upgrade` tokom pravljenja vraća `None`; brojači po koracima (18) → `memory/rc_new_cyclic`
+- [x] 95. Trait upcasting: od `Box<dyn Child>` do `Box<dyn Parent>` (proveri od kog izdanja): blok ostaje, menja se pokazivač na tabelu; ranije je trebala metoda `as_parent` (19) → `memory/trait_upcasting`
+- [x] 96. Aliasing rules: šta kompajler sme da pretpostavi o `&mut` (dva čitanja spoji u jedno), i kako ga `unsafe` prevari; samo iz zvanične dokumentacije i asemblera. Miri nije instaliran i ne instaliraj ga; nedefinisano ponašanje se ne pokreće (15) → `memory/aliasing_rules`
+- [x] 97. Compare-and-swap and ABA: vrednost je ista kao pre, a u međuvremenu se sve promenilo; stek kao spisak indeksa, bez `unsafe`; oznaka verzije uz indeks. Raspored je ulaz (25) → `memory/compare_and_swap`
+- [x] 98. Flags in one byte: osam `bool` polja prema osam bitova: veličina, upis jednog bita, i cena (nema pogleda na bit, čitanje pa upis) (20) → `memory/bit_flags`
+- [x] 99. Indices instead of pointers: `u32` umesto pokazivača od 8 bajtova u stablu: manji čvor, više čvorova u keš liniji; sa merenjem (21) → `memory/index_links`
+- [x] 100. Future size: promenljiva živa preko `await` ulazi u strukturu; kraći blok ili `drop` pre `await` (proveri šta stvarno smanji), `Box::pin`; veličine imaju test, bez tokio-a (23) → `memory/future_size`
+
 ## Data structures: sledeće strukture
 
 Celina `data_structures/` ima 45 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20, 22. i 30. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
@@ -292,7 +319,7 @@ Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve st
 
 ## Rust patterns: sledeće stranice
 
-Celina `rust_patterns/` ima 65 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
+Celina `rust_patterns/` ima 100 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
 - [x] 1. Enum state instead of flags: `bool` i `Option` polja dozvoljavaju stanja koja ne postoje → `rust_patterns/enum_state`
 - [x] 2. Flexible parameters: `&str`, `AsRef` i `Into` umesto `&String` i `&Vec<T>` → `rust_patterns/flexible_params`
 - [x] 3. Collect into Result: prva greška ili sve greške, bez ručne petlje → `rust_patterns/collect_result`
@@ -343,6 +370,43 @@ Predloženo i traženo 30. 12. 2026, radi se po 10:
 - [x] 64. Slice patterns instead of indexing: [prvi, .., poslednji], [] i [x] kao posebni slučajevi; nema panike van opsega → `rust_patterns/slice_patterns`
 - [x] 65. Scoped threads instead of Arc: podela posla nad podacima sa stack-a pozivaoca; kada Arc ipak treba → `rust_patterns/scoped_threads`
 
+Predloženo i traženo 31. 12. 2026, radi se po 10 (brojevi u zagradi su iz predloga):
+- [x] 66. Owned struct instead of a lifetime parameter: `&'a str` u polju se širi kroz sve potpise i ne može da se vrati iz funkcije koja je tekst učitala; kada pozajmica ipak vredi (kratkotrajan pogled, parser) (1) → `rust_patterns/owned_struct`
+- [x] 67. Collect changes, then apply: izmena kolekcije dok se kroz nju prolazi (E0502, E0499): prvo spisak izmena, pa primena; šta se desi sa ključem obrisanim u međuvremenu (2) → `rust_patterns/collect_then_apply`
+- [x] 68. Enum instead of bool arguments: `save(true, false)`: zamenjena dva argumenta se prevedu i naprave štetu; enum sa imenom; kad je bool u redu (6) → `rust_patterns/enum_not_bool`
+- [x] 69. Private fields for invariants: javno polje dozvoli da `start` bude veći od `end`; `new` koji proverava, metode za čitanje, greška E0616 (polje) i E0451 (pravljenje); privatnost važi po modulu, ne po tipu. Kad je običan struct sa javnim poljima bolji (7) → `rust_patterns/private_fields`
+- [x] 70. Manual Clone instead of derive: `derive(Clone)` dodaje uslov `T: Clone` i kad je unutra samo `Arc<T>`; greška E0599 kod pozivaoca (proveriti), ili tiho kloniranje pogleda umesto vrednosti; ručni `impl` (11) → `rust_patterns/manual_clone`
+- [x] 71. No side effects in map: lenji lanac koji se ne izvrši; `map` sa brojačem uz `take`, `zip` ili `rev` izvrši drugačiji broj puta ili drugim redom; `for`, `for_each`, `inspect`. Prava upozorenja rustc-a (18) → `rust_patterns/lazy_side_effects`
+- [x] 72. ExitCode instead of process::exit: `process::exit` ne pušta `Drop`, pa se `BufWriter` ne isprazni i privremeni fajl ostane; `main` koji vraća `ExitCode` ili `Result`; pokazati pravim malim programom u testu (21) → `rust_patterns/exit_code`
+- [x] 73. Snapshot behind Arc: `RwLock<Arc<Config>>`: čitalac drži bravu samo dok kopira `Arc`, pa ceo zahtev vidi istu verziju; stara verzija živi dok je neko čita. Raspored niti je ulaz (23) → `rust_patterns/arc_snapshot`
+- [x] 74. Check and act under one lock: dva zaključavanja, a između njih se stanje promeni (dva puta prodato poslednje mesto); jedna metoda koja proverava i menja; raspored niti je ulaz (24) → `rust_patterns/check_then_act`
+- [x] 75. Char boundaries instead of byte indices: isecanje po broju bajtova padne usred slova „š“; `char_indices`, `get(..n)`, `is_char_boundary`, `chars().take(n)`; znak nije uvek ono što čitalac vidi kao slovo (spojeni znaci) (28) → `rust_patterns/char_boundaries`
+- [x] 76. Cheap clone handle: `struct Client { inner: Arc<Inner> }` umesto `Arc<Client>` u svakom potpisu; klon je isti resurs, a ne kopija, i to iznenadi (3) → `rust_patterns/cheap_clone_handle`
+- [x] 77. as_, to_, into_ conversions: ime govori ko je vlasnik i koliko pretvaranje košta; `into_` bez kopije (ista adresa, sa testom), `to_` pravi novo; pravilo iz Rust API Guidelines (proveriti) (4) → `rust_patterns/conversion_names`
+- [x] 78. Least demanding closure bound: `FnOnce`, `FnMut` ili `Fn` u potpisu: šta svaki dozvoljava funkciji, a šta zabranjuje pozivaocu (E0525, E0594 ili E0507 po proveri) (5) → `rust_patterns/closure_bounds`
+- [x] 79. Operator traits only when obvious: `Add` za novac iste valute da, `+` za spajanje podešavanja ne (redosled menja ishod); različite valute: tip ili `checked_add` (8) → `rust_patterns/operator_traits`
+- [x] 80. Capability token: funkcija traži `&AdminToken` koji pravi samo provera, pa se provera ne može preskočiti; privatno polje i modul; token koji zastari (9) → `rust_patterns/capability_token`
+- [x] 81. Small required core, default methods: jedna obavezna metoda, ostale iz nje; preklapanje podrazumevane zbog brzine ili značenja; zamka: dve podrazumevane koje zovu jedna drugu (10) → `rust_patterns/default_methods`
+- [x] 82. Bounds on impl, not on struct: uslov na tipu (`struct Cache<K: Hash + Eq>`) mora da se ponovi u svakom potpisu (E0277); uslov samo tamo gde treba; izuzeci: `Drop` i pridruženi tip u polju (12) → `rust_patterns/bounds_on_impl`
+- [x] 83. FromIterator and Extend for your own type: `collect()` u sopstvenu kolekciju (E0277 bez toga); `Extend` za dopunu, `FromIterator` preko njega; kad pravljenje može da ne uspe: `collect` u `Result` (13) → `rust_patterns/from_iterator`
+- [x] 84. Multi-key ordering: `cmp().then_with()`, `Reverse` i zamka reda polja kod `derive(Ord)`: premešteno polje tiho promeni redosled; `sort_by_key` sa torkom (14) → `rust_patterns/multi_key_order`
+- [x] 85. Enum instead of Any: `downcast_ref` tiho vrati `None` za nov tip, a `match` ga traži; kada `Any` ipak treba (tuđi tipovi, dodaci) (15) → `rust_patterns/enum_not_any`
+- [x] 86. Peekable instead of a flag: čitanje brojeva i znakova iz teksta bez pojedenog sledećeg znaka: `peek`, `next_if`, `next_if_eq`; `take_while` pojede jedan previše (16) → `rust_patterns/peekable_lexer`
+- [x] 87. ControlFlow for early exit: prekid obilaska koji nije greška: `try_for_each`, `try_fold` i `ControlFlow::Break`; zloupotrebljen `Err` ili zastavica koja se ne proveri svuda (obilazak stabla) (17) → `rust_patterns/control_flow`
+- [x] 88. Cached sort key: `sort_by_cached_key` kad je ključ skup: broj računanja ključa ima test, uz merenje; kad je ključ jeftin, gubi (19) → `rust_patterns/cached_sort_key`
+- [x] 89. Opaque error with kind(): javan enum grešaka vezuje biblioteku za sve što je unutra; neproziran struct sa `kind()` i `source()`, kao `std::io::Error` (20) → `rust_patterns/error_kind`
+- [x] 90. #[track_caller]: panika pokazuje na pozivaoca, a ne na pomoćnu funkciju; `Location::caller()`; mora na svakoj funkciji u lancu; ne važi unutar zatvorenja (proveriti) (22) → `rust_patterns/track_caller`
+- [x] 91. Local results, then merge: svaka nit svoj zbir, pa spajanje na kraju, umesto zajedničkog `Mutex`-a u petlji; sa merenjem (25) → `rust_patterns/local_then_merge`
+- [x] 92. Cooperative cancellation: prekid dugog posla preko `AtomicBool` koji posao sam proverava; koliko često, i šta sa polovičnim rezultatom. Raspored je ulaz. Razgraniči od graceful_shutdown (tamo se posao u redu završava, ovde se prekida) (26) → `rust_patterns/cancellation`
+- [x] 93. Return impl Display instead of String: ispis bez međukoraka: tip ili `fmt::from_fn` (samo ako je stabilan u ovom izdanju, proveriti) sa `Display`, broj alokacija ima test; zamka: `format!` unutar `format!`, i širina `{:>10}` koju sopstveni `Display` ne poštuje bez `pad` (27) → `rust_patterns/display_fragment`
+- [x] 94. Path instead of String: `join` umesto lepljenja `/`; dupla kosa crta, apsolutna putanja u `join` zameni početak, imena koja nisu UTF-8 (`to_str` je `Option`), `extension`, `with_extension` (29) → `rust_patterns/path_not_string`
+- [x] 95. Re-export the public API: `pub use` i `pub(crate)`: putanja koju korisnik vidi ne zavisi od rasporeda fajlova; premeštanje modula pokvari tuđi `use` (E0432 ili E0603); tip koji je javan u potpisu a ne može da se imenuje (30) → `rust_patterns/public_api`
+- [x] 96. Additive features: Cargo spaja sve tražene feature-e, pa feature koji nešto isključuje (`no_cache`) pokvari drugi paket u istom građenju; `std` umesto `no_std`; proveri pravim malim workspace-om u R/tmp, bez mreže (31) → `rust_patterns/additive_features`
+- [x] 97. Compile-time assertions: `const _: () = assert!(...)` umesto provere pri pokretanju: veličina strukture, uređena tabela, stepen dvojke; greška E0080; `const` blok u generičkoj funkciji (33) → `rust_patterns/const_assert`
+- [x] 98. #[expect] instead of #[allow]: `allow` ostane i kad razlog nestane i sakrije nov problem; `expect` tada upozori (unfulfilled_lint_expectations), uz `reason`; prava upozorenja rustc-a (32) → `rust_patterns/expect_lint`
+- [x] 99. Table-driven tests: spisak slučajeva sa imenom, uz poruku koja kaže koji je pao; petlja staje na prvom, pa skupi sve; kad su posebni testovi bolji (34) → `rust_patterns/table_tests`
+- [x] 100. Test against a simple model: slučajne operacije nad brzom i očigledno tačnom verzijom; seme je ulaz, pa je pad ponovljiv; smanjivanje primera koji pada. Bez paketa (proptest se samo pominje, ako je provereno) (35) → `rust_patterns/model_tests`
+
 ## Architecture: sledeće stranice
 
 Celina `architecture/` ima 30 stranica. Prvih pet su Hexagonal architecture, Composition root, Events between modules, Anti-corruption layer i Layered architecture, a ceo ovaj spisak je urađen 22. 12. 2026. Prave se kao i postojeće (`scripts/dev/OBRASCI.md`), bez merenja brzine osim gde ima smisla.
@@ -384,10 +448,18 @@ Mikroservisi namerno nisu na spisku: to je odluka o podeli sistema, a glavne te�
 
 ## Putanje učenja: sledeće
 
-Urađeno je jedanaest (20. 12. 2026, `paths/`). Predlozi, izbor još nije potvrđen:
-- [ ] Sorting: merge sort, quicksort, heapsort, 75, 179, 215
-- [ ] Hashing: 1, hash mapa iznutra, 49, 128, 187, Bloom filter
-- [ ] Prefix sums: pojam, algoritam, 209, 238, Fenwick tree (kratka)
+Urađene su dvadeset četiri (`paths/`): jedanaest 20. 12. 2026, a trinaest 31. 12. 2026. Predlozi za ostale, izbor još nije potvrđen:
+- [x] Sorting → `paths/sorting.json`
+- [x] Hashing → `paths/hashing.json`
+- [x] Prefix sums and range queries → `paths/range_queries.json`
+- [x] Heap → `paths/heap.json`
+- [x] Reliable messaging → `paths/reliable_messaging.json` (nova grupa „Architecture“)
+- [x] Error handling, Traits and generics, Smart pointers, Memory layout and speed → `paths/error_handling.json`, `traits_and_generics.json`, `smart_pointers.json`, `memory_layout.json`
+- [x] Iterators and closures → `paths/iterators_and_closures.json`
+- [x] Dopuna posle novih 60 stranica, 31. 12. 2026: deset stanica u Error handling, Traits and generics, Iterators and closures, Memory layout and speed (po 2), Smart pointers i Threads (po 1)
+- [x] Concurrency, druga putanja → `paths/concurrency.json`
+- [x] API design → `paths/api_design.json`
+- [x] Borrow checker → `paths/borrow_checker.json`
 - [ ] Bit manipulation: binarni zapis, 191, 190, 231, 136, 137, 201
-- [ ] SQL: 175, 181, 183, 182, 176, 178, 184, 185, 180 (treća grupa u `PATH_GROUPS`)
+- [ ] SQL: 175, 181, 183, 182, 176, 178, 184, 185, 180 (nova grupa u `PATH_GROUPS`)
 - [ ] Software design: Strategy, Decorator, Adapter, Observer, slojevita, heksagonalna, composition root, događaji

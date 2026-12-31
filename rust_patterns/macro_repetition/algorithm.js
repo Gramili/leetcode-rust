@@ -407,7 +407,7 @@
           <li><a href="../dispatch/index.html"><b>Enum, dyn or generics</b></a>: kad tip nije poznat pri prevođenju, ne pomaže ni funkcija sa parametrom tipa ni makro.</li>
           <li><a href="../extension_trait/index.html"><b>Extension trait</b></a>: <code>Wire</code> je upravo to, svoj trait nad tuđim tipovima.</li>
           <li><a href="../associated_types/index.html"><b>Associated types</b></a>: kako bi trait mogao da kaže da je dužina rezultata za svaki tip druga.</li>
-          <li><a href="../../memory/integer_bytes/index.html"><b>Numbers in bytes</b></a>: šta rade <code>to_be_bytes</code> i <code>to_le_bytes</code>.</li></ul>`],
+          <li><a href="../../memory/integer_bytes/index.html"><b>Numbers in bytes</b></a>: šta rade <code>to_be_bytes</code> i <code>to_le_bytes</code>.</li><li><a href="../table_tests/index.html"><b>Table-driven tests</b></a>: red po slučaju bez makroa, i šta se dobije kad makro od svakog reda napravi poseban <code>#[test]</code></li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/reference/macros-by-example.html" target="_blank" rel="noopener">Macros by example</a> u Rust Reference, posebno <a href="https://doc.rust-lang.org/reference/macros-by-example.html#repetitions" target="_blank" rel="noopener">ponavljanja</a> i <a href="https://doc.rust-lang.org/reference/macros-by-example.html#hygiene" target="_blank" rel="noopener">odvojena imena</a>; poglavlje <a href="https://doc.rust-lang.org/book/ch20-05-macros.html" target="_blank" rel="noopener">Macros</a> iz knjige i <a href="https://doc.rust-lang.org/std/primitive.u32.html#method.to_be_bytes" target="_blank" rel="noopener">to_be_bytes</a>.</p>`],
       ],

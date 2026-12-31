@@ -198,7 +198,7 @@ unsafe { slot.assume_init() }  // pogrešno za n ≤ 5</code></pre>
           <li><a href="../raw_pointers/index.html"><b>Raw pointers</b></a>: druga vrsta tvrdnje koju prevodilac ne proverava.</li>
           <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: kada ${code("None")} ne zauzima ništa.</li>
           <li><a href="../btree_map_layout/index.html"><b>BTreeMap in memory</b></a>: čvor čija su mesta upisana samo do ${code("len")}.</li>
-          <li><a href="../../rust_patterns/safe_unsafe/index.html"><b>Safe wrapper around unsafe</b></a>: kako da ${code("len")} i mesta drži jedna struktura, pa da se spolja ne mogu razići.</li><li><a href="../union_transmute/index.html"><b>Unions and transmute</b></a>: unija, od koje je napravljen i <code>MaybeUninit</code>.</li></ul>`],
+          <li><a href="../../rust_patterns/safe_unsafe/index.html"><b>Safe wrapper around unsafe</b></a>: kako da ${code("len")} i mesta drži jedna struktura, pa da se spolja ne mogu razići.</li><li><a href="../union_transmute/index.html"><b>Unions and transmute</b></a>: unija, od koje je napravljen i <code>MaybeUninit</code>.</li><li><a href="../zeroed_allocation/index.html"><b>Zeroed allocation</b></a>: druga mogućnost za prazan blok: da stigne pun nula.</li></ul>`],
         ["Dokumentacija", `<p>${doc("std/mem/union.MaybeUninit.html", "MaybeUninit")}, ${doc("std/array/fn.from_fn.html", "array::from_fn")}, ${doc("nomicon/uninitialized.html", "Working With Uninitialized Memory")}, ${doc("reference/behavior-considered-undefined.html", "Behavior considered undefined")} i ${doc("error_codes/E0381.html", "E0381")}.</p>`],
       ],
     },

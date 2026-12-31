@@ -1,0 +1,5 @@
+[package]
+name = "mem_constant_promotion"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -359,7 +359,7 @@
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: spisak jednom pretvoren u tip sa imenovanim poljima.</li>
           <li><a href="../split_borrows/index.html"><b>Split borrows</b></a>: još načina da se dva dela iste celine menjaju odjednom.</li>
           <li><a href="../../memory/mutable_slices/index.html"><b>Mutable sub-slices</b></a>: šta je podela isečka u memoriji.</li>
-          <li><a href="../../concepts/sabloni-isecaka.html"><b>Slice patterns</b></a>: stranica pojma, sa svim oblicima zapisa.</li></ul>`],
+          <li><a href="../../concepts/sabloni-isecaka.html"><b>Slice patterns</b></a>: stranica pojma, sa svim oblicima zapisa.</li><li><a href="../char_boundaries/index.html"><b>Char boundaries instead of byte indices</b></a>: ista prećutana pretpostavka o mestu, kod teksta.</li><li><a href="../peekable_lexer/index.html"><b>Peekable instead of a flag</b></a>: isto pitanje kad elementi stižu jedan po jedan, a ne kao ceo niz.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/reference/patterns.html#slice-patterns" target="_blank" rel="noopener">Slice patterns</a>, <a href="https://doc.rust-lang.org/std/primitive.slice.html" target="_blank" rel="noopener">slice</a>, <a href="https://doc.rust-lang.org/error_codes/E0004.html" target="_blank" rel="noopener">E0004</a>, <a href="https://doc.rust-lang.org/error_codes/E0529.html" target="_blank" rel="noopener">E0529</a> i objava <a href="https://blog.rust-lang.org/2020/03/12/Rust-1.42/" target="_blank" rel="noopener">Rust 1.42</a>, gde je uveden ostatak sa <code>..</code>.</p>`],
       ],

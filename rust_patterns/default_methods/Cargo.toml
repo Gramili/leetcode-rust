@@ -1,0 +1,5 @@
+[package]
+name = "pat_default_methods"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,19 @@
+{
+  "group": "Rust",
+  "title": "Concurrency",
+  "serbian": "Istovremeni rad",
+  "summary": "Greške koje prevodilac ne vidi: pogrešna granica brave, krug čekanja i nit koja se ne gasi.",
+  "intro": "Nastavak putanje Threads. Prevodilac spreči da dve niti istovremeno diraju isti podatak bez zaštite, ali ne zna da li je brava držana dovoljno dugo, predugo ili pogrešnim redom. Na svakoj stanici pitaj šta druga nit može da uradi između dva reda koja upravo čitaš.",
+  "steps": [
+    { "page": "rust_patterns/check_then_act", "scene": "jedna", "why": "Brava držana prekratko. Svaka metoda je za sebe ispravna, ali između provere i upisa neko drugi stigne da uđe. Provera i izmena zato moraju da budu jedna metoda." },
+    { "page": "rust_patterns/lock_scope", "scene": "rezervacija", "why": "Suprotna greška: brava držana i tokom sporog posla, pa čekaju svi. Brava treba da traje koliko i odluka. Prvi tab pokazuje kako se to desi neprimetno, jer čuvar nema ime." },
+    { "page": "memory/mutex_cost", "scene": "zauzeta", "why": "Koliko čekanje zaista košta i šta se tada dešava u bravi. Uporedi sa prvim tabom: slobodna brava je jeftina, pa je nije potrebno izbegavati po svaku cenu." },
+    { "page": "rust_patterns/arc_snapshot", "scene": "snimak", "why": "Kad se mnogo čita a retko menja: brava čuva samo pokazivač, i to na trenutak. Ko je uzeo snimak, do kraja posla vidi istu verziju, a izmena ga ne čeka." },
+    { "page": "rust_patterns/lock_ordering", "scene": "red", "why": "Do sada je bila jedna brava. Sa dve može da nastane krug u kome svako čeka onog drugog, zauvek. Isti red zaključavanja za sve taj krug ukida." },
+    { "page": "rust_patterns/condvar", "scene": "uslov", "why": "Čekanje koje je namerno: nit nema posla dok ga neko ne donese. Umesto da stalno pita, spava, a posle buđenja uslov proveri ponovo." },
+    { "page": "memory/atomics_ordering", "scene": "par", "why": "Zaštita bez brave. Jedan broj se menja u jednom potezu, ali šta druga nit vidi od ostalih upisa određuje Ordering. Do sada je o tome brinula brava." },
+    { "page": "memory/compare_and_swap", "scene": "aba", "why": "Zašto kod bez brave nije početni izbor: vrednost je ista kao pre, a u međuvremenu se sve promenilo. To je greška sa prve stanice, samo teža za uočavanje. Tab „Mutex“ pokazuje kako brava to reši sama." },
+    { "page": "rust_patterns/cancellation", "scene": "strana", "why": "Najprostija korisna upotreba atomika: oznaka da je prekid zatražen. Nit se spolja ne može prekinuti, pa sama gleda oznaku pred svaki spor korak." },
+    { "page": "rust_patterns/graceful_shutdown", "scene": "zatvori", "why": "Završna stanica: ceo program se gasi, a ništa ne nestane ćutke. Prvo se zatvori kanal, pa se čeka nit. Obrnut red napravi krug čekanja kao kod dve brave, a ovde brave nema nijedne." }
+  ]
+}

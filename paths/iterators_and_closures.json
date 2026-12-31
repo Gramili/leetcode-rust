@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Iterators and closures",
+  "serbian": "Iteratori i zatvorenja",
+  "summary": "Od obične for petlje do sopstvenog iteratora koji funkcija vraća.",
+  "intro": "Na svakoj stanici pitaj dvoje: ko je vlasnik vrednosti dok prolaz traje, i kada se posao zaista radi. Prvi deo putanje iteratore koristi, a drugi ih piše.",
+  "steps": [
+    { "page": "memory/for_loop", "scene": "gledanje", "why": "Svaka for petlja već koristi iterator. Tri zapisa, &v, &mut v i v, daju tri vrste člana, i ista podela se vraća na svakoj sledećoj stanici. Pogledaj sva tri taba." },
+    { "page": "rust_patterns/iterators", "scene": "prozori", "why": "Šta se dobija kad se pita za vrednost, a ne za mesto: nema granice koja može pogrešno da se izračuna. Izabran je jedan prolaz sa pamćenjem, jer je brži, ali se na prozorima ideja lakše vidi." },
+    { "page": "memory/closures", "scene": "gleda", "why": "Lanac traži da mu se preda posao, a to je closure (zatvorenje). Ono je mala struktura, pa za ono što pamti važe ista pravila o pozajmici i vlasništvu." },
+    { "page": "memory/fn_traits", "scene": "menja", "why": "Prethodna stanica kaže šta closure pamti, a ova šta poziv sa tim radi: gleda, menja ili potroši. Zato map i filter primaju FnMut, a Option::map samo FnOnce." },
+    { "page": "memory/iterator_chains", "scene": "lanac", "why": "Sad se delovi sklapaju: lanac je struktura koja drži izvor i closure, i ne računa ništa dok ga neko ne pita. Tab „collect“ pokazuje kada se dira heap." },
+    { "page": "rust_patterns/lazy_side_effects", "scene": "racun", "why": "Posledica toga što lanac ne radi dok ga neko ne pita: izmena u map-u desi se onoliko puta i onim redom koliko kraj lanca zatraži. Zato lanac neka računa, a petlja neka menja." },
+    { "page": "rust_patterns/option_combinators", "scene": "lanac", "why": "Isti stil nad jednom vrednošću koje možda nema. Koraci se ređaju, a None ih sve preskoči. Vidi i kada je upitnik bolji od lanca." },
+    { "page": "rust_patterns/retain_drain", "scene": "retain", "why": "Closure kao pravilo za izmenu niza na mestu: kažeš ko ostaje, a ne kojim redom se briše. Petlja sa remove preskoči suseda obrisanog člana." },
+    { "page": "rust_patterns/custom_iterator", "scene": "struktura", "why": "Odavde iteratore pišeš sam. Dovoljna je struktura koja pamti dokle se stiglo i metoda next. Izabran je kraći oblik, from_fn, gde isto stanje pamti closure; pogledaj ga odmah posle." },
+    { "page": "rust_patterns/into_iterator", "scene": "tri", "why": "Tvoja zbirka u običnoj for petlji. Tri zapisa sa prve stanice postaju tri impl bloka, i sada se vidi šta for zapravo poziva." },
+    { "page": "rust_patterns/from_iterator", "scene": "collect", "why": "Obrnut smer: prethodna stanica zbirku pretvori u iterator, a ova iterator u zbirku. Posle toga collect i extend rade i sa tvojim tipom, a pravilo zbirke ostaje na jednom mestu." },
+    { "page": "rust_patterns/return_impl_trait", "scene": "impl", "why": "Završna stanica: funkcija vraća ceo lanac, čiji tip ne može da se napiše jer sadrži closure. impl Trait to rešava bez alokacije, a Box ostaje za grane koje ne mogu da se svedu na jedan tip." }
+  ]
+}

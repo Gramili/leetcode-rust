@@ -341,7 +341,7 @@ help: consider cloning the value if the performance cost is acceptable
           <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: put kojim greška, i sve u njoj, ide naviše.</li>
           <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: prvo proveri da li vrednost uopšte mora da se preda.</li>
           <li><a href="../let_else/index.html"><b>Let-else and guard clauses</b></a>: oblik <code>let Err(Full(job)) = … else</code> iz izabranog rešenja.</li>
-          <li><a href="../explicit_close/index.html"><b>Explicit close instead of Drop</b></a>: zatvaranje koje troši vrednost i može da ne uspe.</li></ul>`],
+          <li><a href="../explicit_close/index.html"><b>Explicit close instead of Drop</b></a>: zatvaranje koje troši vrednost i može da ne uspe.</li><li><a href="../conversion_names/index.html"><b>as_, to_ and into_ conversions</b></a>: šta prefiks <code>into_</code> obećava, i zašto original posle njega ne postoji.</li></ul>`],
         ["Dokumentacija", `
           <p>${doc("sync/mpsc/struct.SendError.html", "SendError")}, ${doc("sync/mpsc/enum.TrySendError.html", "TrySendError")}, ${doc("string/struct.FromUtf8Error.html", "FromUtf8Error")}, ${doc("sync/struct.OnceLock.html#method.set", "OnceLock::set")} i pravilo <a href="https://rust-lang.github.io/rust-clippy/master/index.html#result_large_err" target="_blank" rel="noopener">result_large_err</a>.</p>`],
       ],

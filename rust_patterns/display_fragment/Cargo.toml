@@ -1,0 +1,5 @@
+[package]
+name = "pat_display_fragment"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

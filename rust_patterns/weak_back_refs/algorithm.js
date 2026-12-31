@@ -324,7 +324,7 @@
           <li><a href="../arena_indices/index.html"><b>Arena indices instead of Rc&lt;RefCell&gt;</b></a>: stablo foldera u kome su sve veze brojevi.</li>
           <li><a href="../raii_guard/index.html"><b>RAII guard instead of manual cleanup</b></a>: zašto je važno da se <code>drop</code> zaista izvrši.</li>
           <li><a href="../interior_mutability/index.html"><b>Interior mutability behind a shared reference</b></a>: kad deljeno polje mora i da se menja.</li>
-          <li><a href="../../concepts/weak.html"><b>Weak</b></a> i <a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: sami tipovi, sa primerima iz zadataka.</li></ul>`],
+          <li><a href="../../concepts/weak.html"><b>Weak</b></a> i <a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: sami tipovi, sa primerima iz zadataka.</li><li><a href="../../memory/rc_new_cyclic/index.html"><b>Rc::new_cyclic</b></a>: isto pravljenje korak po korak u memoriji, i zašto <code>upgrade</code> tada vraća <code>None</code>.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/rc/struct.Rc.html#method.new_cyclic" target="_blank" rel="noopener">Rc::new_cyclic</a>, <a href="https://doc.rust-lang.org/std/rc/struct.Weak.html" target="_blank" rel="noopener">std::rc::Weak</a> i <a href="https://doc.rust-lang.org/book/ch15-06-reference-cycles.html" target="_blank" rel="noopener">Reference Cycles Can Leak Memory</a>.</p>`],
       ],

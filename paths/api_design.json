@@ -1,0 +1,18 @@
+{
+  "group": "Rust",
+  "title": "API design",
+  "serbian": "Oblikovanje javnog dela koda",
+  "summary": "Od polja jedne strukture do biblioteke koja sme da se menja a da tuđ kod ne pukne.",
+  "intro": "Na svakoj stanici zamisli nekoga ko tvoj kod koristi a nije ga pisao. Pitaj šta može pogrešno da napiše a da se ipak prevede, i šta njemu pukne kad ti nešto promeniš. Prvo ide jedan tip, zatim potpisi metoda, a na kraju cela biblioteka.",
+  "steps": [
+    { "page": "rust_patterns/owned_struct", "scene": "vlasnik", "why": "Prva odluka o tipu: čije su vrednosti u njemu. Pogled u polju proširi oznaku trajanja na svaki potpis koji tip pomene, pa struktura koja se čuva neka bude vlasnik." },
+    { "page": "rust_patterns/private_fields", "scene": "cela", "why": "Ko sme da menja ta polja. Pravilo koje vezuje dva polja važi samo ako u njih niko spolja ne upisuje. Pogledaj i drugi tab: ni metoda za svako polje nije dovoljno dobra." },
+    { "page": "rust_patterns/enum_not_bool", "scene": "enum", "why": "Sa polja na argumente. Dva bool-a mogu da se zamene a da se sve prevede; enum u samom pozivu kaže na koje pitanje odgovara." },
+    { "page": "rust_patterns/conversion_names", "scene": "prefiksi", "why": "Ime metode je takođe obećanje. Prefiksi as_, to_ i into_ kažu da li se original gleda, prepisuje ili predaje, pa niko slučajno ne kopira u petlji." },
+    { "page": "rust_patterns/closure_bounds", "scene": "upotreba", "why": "Koliko da tražiš od pozivaoca. Kad primaš zatvorenje, uslov neka bude najblaži koji telo dozvoljava. Prestrog uslov tvoji testovi ne otkriju, nego tek prvi korisnik." },
+    { "page": "rust_patterns/cheap_clone_handle", "scene": "rucka", "why": "Tip koji više delova programa koristi odjednom. Mesto polja je odluka: iza Arc-a je zajedničko, a pored njega svaka kopija ima svoje." },
+    { "page": "rust_patterns/capability_token", "scene": "vezan", "why": "Najjači oblik ideje sa druge stanice: opasna metoda traži vrednost koju pravi samo provera, pa poziv bez provere ne može ni da se napiše. Ovde pogled u polju, za razliku od prve stanice, baš treba." },
+    { "page": "rust_patterns/public_api", "scene": "izneto", "why": "Sa tipa na celu biblioteku. Javna putanja je isto obećanje kao potpis. Moduli su zato privatni, a pub use daje spisak imena, pa fajlovi smeju da se premeštaju." },
+    { "page": "rust_patterns/additive_features", "scene": "dodaje", "why": "Završna stanica, gde se korisnici ne poznaju: Cargo spoji feature-e svih paketa u jednu kopiju biblioteke. Feature zato sme samo da doda nešto, a nikad da isključi." }
+  ]
+}

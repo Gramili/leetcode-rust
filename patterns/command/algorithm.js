@@ -416,7 +416,7 @@
           <li><a href="../strategy/index.html"><b>Strategy</b></a> je takođe ponašanje u objektu. Strategija kaže <i>kako</i> se radi posao koji sledi odmah, a komanda <i>šta</i> da se uradi, možda kasnije.</li>
           <li><a href="../composite/index.html"><b>Composite</b></a> daje makro: komanda koja drži više komandi.</li>
           <li><a href="../chain_of_responsibility/index.html"><b>Chain of Responsibility</b></a> može da prosleđuje komandu dok se ne nađe ko će je izvršiti.</li>
-          <li><a href="../prototype/index.html"><b>Prototype</b></a> treba kad se ista komanda stavlja u istoriju više puta; ovde to radi <code>Copy</code>.</li></ul>`],
+          <li><a href="../prototype/index.html"><b>Prototype</b></a> treba kad se ista komanda stavlja u istoriju više puta; ovde to radi <code>Copy</code>.</li><li><a href="../../rust_patterns/collect_then_apply/index.html"><b>Collect changes, then apply</b></a>: izmena kao podatak, ovde da bi sve odluke videle isto stanje.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/command" target="_blank" rel="noopener">Command</a>.</p>`],
       ],

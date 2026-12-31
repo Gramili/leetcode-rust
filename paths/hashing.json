@@ -1,0 +1,18 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Hashing",
+  "serbian": "Heširanje",
+  "summary": "Od traženja dopune u mapi do skupa koji sme da pogreši.",
+  "intro": "Heš tabela odgovara na jedno pitanje: „da li sam ovo već video, i šta sam uz to zapisao?“ Na svakoj stanici prvo odredi šta je ključ. Zadaci se razlikuju najviše po tome.",
+  "steps": [
+    { "page": "concepts/hes-tabela", "why": "Kako se od ključa stiže pravo do mesta, i zašto uz O(1) uvek piše „u proseku“. Na kolizije se vraćaš već kod treće stanice." },
+    { "page": 1, "scene": "hash_jedan_prolaz", "why": "Najčistija upotreba. Ključ je broj, a uz njega je zapisano gde stoji. Umesto drugog broja za svaki par, tabela se pita za tačno jednu vrednost: dopunu." },
+    { "page": "data_structures/hash_map", "scene": "unazad", "why": "Sad kad znaš čemu služi, pogledaj šta je unutra: šta biva kad dva ključa dobiju isto mesto, i zašto je brisanje teže od upisa. Vredi pogledati i ulančavanje, prostiji oblik." },
+    { "page": 49, "scene": "broj_slova", "why": "Ključ više nije dat u ulazu, nego ga praviš. Dve reči pripadaju istoj grupi tačno onda kad im je napravljeni ključ jednak." },
+    { "page": 128, "scene": "pocetci", "why": "Vrednosti uz ključ više nema, dovoljan je skup. Novo je pitanje „ima li prethodnika?“, zbog kog se svaki niz broji samo od početka. Izabrano rešenje na stranici je drugo, sortiranje po bajtovima, jer u merenju pobeđuje; pogledaj zašto." },
+    { "page": 380, "scene": "niz_i_mapa", "why": "Šta tabela ne ume: da izvuče slučajnog člana. Zato radi u paru sa nizom, i pamti gde je ko. Mnoge složenije strukture su baš ovakav spoj." },
+    { "page": 187, "scene": "hes", "why": "Ključ je sada deo teksta, i to po jedan za svako mesto. Radi, ali se heš svaki put računa iz svih deset slova, iako se susedni prozori razlikuju samo na krajevima." },
+    { "page": "algorithms/rabin_karp", "scene": "rabin_karp", "why": "Odgovor na taj višak posla: heš prozora se popravi umesto da se računa iz početka. Ovde se vidi i zašto se posle poklapanja brojeva proveravaju i sama slova." },
+    { "page": "data_structures/bloom_filter", "scene": "bloom", "why": "Završna stanica. Šta ako se ključevi uopšte ne čuvaju, nego samo nekoliko bitova po ključu? Odgovor „ne“ ostaje tačan, „da“ postaje „možda“, a memorije treba višestruko manje." }
+  ]
+}

@@ -227,7 +227,7 @@
           <li>${page("refcell_runtime", "RefCell at runtime")}: isto pravilo u jednoj niti, sa panikom umesto čekanja.</li>
           <li>${page("shadowing", "Shadowing")}: čuvar koji drži bravu i kad mu se ime sakrije.</li>
           <li>${page("thread_functions", "Thread functions")}: ${code("join")} i panika kao vrednost.</li>
-          <li><a href="../../rust_patterns/lock_scope/index.html"><b>Short lock scope</b></a>: koliko dugo brava sme da traje.</li><li><a href="../../rust_patterns/lock_ordering/index.html"><b>Lock ordering</b></a>: više brava odjednom, i zašto i dva čitanja mogu da stanu.</li></ul>`],
+          <li><a href="../../rust_patterns/lock_scope/index.html"><b>Short lock scope</b></a>: koliko dugo brava sme da traje.</li><li><a href="../../rust_patterns/lock_ordering/index.html"><b>Lock ordering</b></a>: više brava odjednom, i zašto i dva čitanja mogu da stanu.</li><li><a href="../../rust_patterns/arc_snapshot/index.html"><b>Snapshot behind Arc</b></a>: kako čitalac pusti bravu pre sporog posla, a zadrži ceo podatak.</li><li><a href="../mutex_cost/index.html"><b>What a Mutex costs</b></a>: gde u <code>Mutex</code>-u stoji oznaka trovanja, i šta je oko nje.</li></ul>`],
         ["Dokumentacija", `<p>${doc("std/sync/struct.RwLock.html", "RwLock")}, ${doc("std/sync/struct.RwLock.html#poisoning", "Poisoning")}, ${doc("std/sync/struct.PoisonError.html", "PoisonError")}, ${doc("std/sync/struct.RwLock.html#method.clear_poison", "clear_poison")}, ${doc("std/sync/struct.Mutex.html#poisoning", "Mutex: Poisoning")} i ${doc("error_codes/E0277.html", "E0277")}.</p>`],
       ],
     },

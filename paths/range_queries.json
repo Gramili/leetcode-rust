@@ -1,0 +1,19 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Prefix sums and range queries",
+  "serbian": "Prefiksni zbirovi i pitanja nad opsegom",
+  "summary": "Zbir dela niza: prvo kad se niz ne menja, a zatim kad se menja između pitanja.",
+  "intro": "Na svakoj stanici pitaj dvoje: šta se dešava češće, izmena ili pitanje, i da li dolaze pomešano. Od toga zavisi šta se isplati pripremiti unapred.",
+  "steps": [
+    { "page": "concepts/prefiksni-zbirovi", "why": "Osnova: zbir bilo kog dela je razlika dva gotova broja. Obrati pažnju na nulu na početku, jer se bez nje greši na skoro svakoj sledećoj stanici." },
+    { "page": 303, "scene": "prefiksi", "why": "Ideja u najčistijem obliku. Niz se ne menja, priprema se plati jednom, a svako pitanje je jedno oduzimanje." },
+    { "page": 304, "scene": "uglovi", "why": "Isto u tabeli. Zbirovi se pamte od gornjeg levog ugla, pa se oduzmu dva dela, a ono što je oduzeto dvaput vrati se nazad." },
+    { "page": 325, "scene": "mapa", "why": "Pitanje je okrenuto: zbir je zadat, a traži se deo. Pošto je deo razlika dva zbira, dovoljno je u mapi naći gde se potreban zbir prvi put pojavio. Izabrana je ista ideja sa sopstvenom tabelom." },
+    { "page": "concepts/niz-razlika", "why": "Obrnut postupak. Kad se menjaju celi opsezi, a čita tek na kraju, pamte se promene između suseda. Zbir od početka zatim vrati vrednosti." },
+    { "page": 370, "scene": "niz_razlika", "why": "Niz razlika kao zadatak: naredba nad opsegom postaje dva upisa, ma koliko opseg bio dug. Radi samo zato što usput niko ništa ne pita." },
+    { "page": "data_structures/fenwick_tree", "scene": "fenwick", "why": "Izmene i pitanja sada dolaze pomešano. Gotovi zbirovi se kvare pri svakoj izmeni, a običan niz se sabira pri svakom pitanju. Fenwick tree čuva zbirove različitih dužina, pa su obe operacije O(log n)." },
+    { "page": 307, "scene": "fenwick", "why": "Isto kao zadatak, sa svih pet pristupa na jednom mestu. U poređenju vidi i kada prostiji pobeđuju: kratak niz, ili jedna od dve operacije koja je retka." },
+    { "page": "data_structures/segment_tree", "scene": "odlozeno", "why": "Do sada je sve počivalo na oduzimanju, a najmanji broj se oduzimanjem ne dobija. Segment tree umesto toga sklapa odgovor od gotovih delova, i ume da izmeni ceo opseg odjednom." },
+    { "page": 315, "scene": "fenwick", "why": "Završna stanica: opseg koji nigde ne piše. Stablo se pravi nad vrednostima, a ne nad mestima, pa „koliko je manjih desno“ postaje zbir od početka." }
+  ]
+}

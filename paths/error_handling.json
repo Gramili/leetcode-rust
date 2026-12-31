@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Error handling",
+  "serbian": "Obrada grešaka",
+  "summary": "Od pitanja „panika ili Result“ do grešaka koje se najlakše previde.",
+  "intro": "Na svakoj stanici pitaj ko treba da sazna za neuspeh i šta će sa tim uraditi. Čovek koji čita poruku, program koji bira sledeći korak i onaj ko održava kod traže tri različita oblika greške.",
+  "steps": [
+    { "page": "rust_patterns/panic_or_result", "scene": "razdvojeno", "why": "Prva odluka, pre svih ostalih: da li je neuspeh očekivan ili je program prekršio sopstveno pravilo. Ostatak putanje govori o očekivanim." },
+    { "page": "rust_patterns/question_mark", "scene": "upitnik", "why": "Najčešći potez sa očekivanom greškom: vrati je pozivaocu. Uporedi sa prva dva taba, gde unwrap obori program, a rezervna vrednost sakrije kvar." },
+    { "page": "rust_patterns/error_enum", "scene": "enum", "why": "Greška je stigla do pozivaoca, a on treba da reaguje na više načina. Iz teksta mora da pogađa, a iz enuma bira varijantu." },
+    { "page": "rust_patterns/from_errors", "scene": "znacenje", "why": "Kako tuđa greška postane varijanta tvog enuma. Upitnik to radi sam preko From, ali dobar je samo tamo gde već tip greške kaže šta ona znači." },
+    { "page": "memory/box_dyn_error", "scene": "upitnik", "why": "Drugi izbor, kad grešku niko ne razlikuje nego se samo ispiše: jedan tip prima sve. Ovde se vidi šta upitnik tada napravi na heap-u, a u tabu „downcast“ kako se dolazi nazad do prave greške." },
+    { "page": "rust_patterns/error_context", "scene": "lanac", "why": "Greška koja prođe kroz više slojeva kaže šta je puklo, ali ne i gde. Svaki sloj doda šta je radio, a uzrok ostaje sačuvan ispod toga." },
+    { "page": "rust_patterns/error_kind", "scene": "vrsta", "why": "Isto pitanje, ali za biblioteku koju koriste drugi. Javan enum obeća i ono što je unutra, pa zamena tipa u njemu slomi tuđ kod. Napolje zato ide samo vrsta greške, a uzrok ostaje za čitanje." },
+    { "page": "rust_patterns/collect_result", "scene": "prva", "why": "Do sada je bila jedna radnja, a sada ih je ceo spisak. Prva greška prekida sve, pa je ishod ili ceo spisak ili razlog zašto ga nema." },
+    { "page": "rust_patterns/collect_errors", "scene": "sve", "why": "Suprotna potreba: obrazac ispravlja čovek, i hoće sve greške odjednom. Upitnik tu ne pomaže, jer staje na prvoj." },
+    { "page": "rust_patterns/return_input_on_error", "scene": "vraceno", "why": "Funkcija je uzela vrednost, pa nije uspela. Greška može da nosi i tu vrednost nazad, da pozivalac ne bi za svaki slučaj pravio kopiju." },
+    { "page": "rust_patterns/exit_code", "scene": "kod", "why": "Greška je stigla do main-a, i iznad njega je samo sistem. Program vraća broj koji skripta čita, ali tek kad je sve počišćeno. Pogledaj i prvi tab, gde process::exit preskoči svaki Drop." },
+    { "page": "rust_patterns/explicit_close", "scene": "finish", "why": "Završna stanica: greška koja nema kome da se vrati. Drop ne može da javi da poslednji upis nije uspeo, pa završetak mora da bude običan poziv koji vraća Result." }
+  ]
+}

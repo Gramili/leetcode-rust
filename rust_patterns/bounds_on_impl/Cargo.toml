@@ -1,0 +1,5 @@
+[package]
+name = "pat_bounds_on_impl"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

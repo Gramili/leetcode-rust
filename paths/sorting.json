@@ -1,0 +1,19 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Sorting",
+  "serbian": "Sortiranje",
+  "summary": "Od umetanja do uređivanja bez poređenja, i šta se usput dobija osim reda.",
+  "intro": "U programu ćeš skoro uvek pozvati gotov sort. Ovi postupci se uče zbog delova od kojih su napravljeni: spajanje, podela i brojanje rešavaju i zadatke u kojima se red uopšte ne traži.",
+  "steps": [
+    { "page": "algorithms/insertion_sort", "scene": "pomeranja", "why": "Polazna tačka: posla ima koliko i nereda. Zapamti pojam para u pogrešnom redu, jer se vraća dve stanice kasnije." },
+    { "page": "algorithms/merge_sort", "scene": "spajanje", "why": "Umetanje je na dugom izmešanom nizu kvadratno. Ovde se niz podeli, a dva uređena dela se spoje u jednom prolazu, pa je O(n log n) za svaki ulaz." },
+    { "page": 493, "scene": "spajanje", "why": "Isti postupak, a red je samo sredstvo: dok su dve polovine uređene, parovi između njih mogu da se prebroje bez poređenja svakog sa svakim. Pazi zašto se broji pre spajanja, a ne tokom njega." },
+    { "page": 75, "scene": "zastava", "why": "Druga velika ideja, podela. Tri vrste brojeva razdvajaju se u jednom prolazu, u istom nizu. Prebrojavanje je ovde brže i zato je izabrano, ali ti za sledeću stanicu treba baš zastava." },
+    { "page": "algorithms/quicksort", "scene": "tri_dela", "why": "Ista podela na tri dela, sada oko izabranog broja, pa ponovljena na obe strane. Pogledaj i prva dva rešenja: na njima se vidi koji ulaz pokvari koji izbor pivota." },
+    { "page": "algorithms/quickselect", "scene": "nasumican", "why": "Kad se traži samo broj na jednom mestu, posle podele se nastavlja u jednoj strani, a druga se baca. Zato je u proseku O(n). Izabrano rešenje dodaje zaštitu za najgori slučaj." },
+    { "page": "algorithms/heapsort", "scene": "odozdo", "why": "Spajanje traži drugi niz, a quicksort ima loš najgori slučaj. Heapsort nema nijednu od te dve mane, a plaća skokovima po memoriji. Uporedi sva tri u tabeli." },
+    { "page": "algorithms/counting_radix_sort", "scene": "najniza", "why": "Svi dosadašnji porede brojeve, i zato ne mogu ispod n log n. Ovde poređenja nema: broj sam kaže gde pripada. Radi zato što je svaki prolaz stabilan." },
+    { "page": 164, "scene": "kante", "why": "Korak dalje: ne mora ni da se uredi. Brojevi se podele u kante po vrednosti, a najveći razmak ne može da bude unutar kante, pa se gledaju samo njihove ivice." },
+    { "page": 179, "scene": "tekst", "why": "Završna stanica se vraća gotovom sortiranju, a pitanje je po čemu se poredi. Pravilo „ab ili ba“ se ovde najlakše vidi; izabrano rešenje isto pravilo pretvara u ključ koji se računa jednom." }
+  ]
+}

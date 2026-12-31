@@ -325,7 +325,7 @@
           <li><a href="../flexible_params/index.html"><b>Flexible parameters</b></a>: druga strana, funkcija koja prima sve što ume da se obiđe.</li>
           <li><a href="../blanket_impl/index.html"><b>Blanket implementation</b></a>: zašto je svaki iterator i sam <code>IntoIterator</code>.</li>
           <li><a href="../associated_types/index.html"><b>Associated types vs generic parameters</b></a>: zašto su <code>Item</code> i <code>IntoIter</code> tipovi unutar trait-a.</li>
-          <li><a href="../../patterns/iterator/index.html"><b>Iterator</b></a> iz knjige i <a href="../../concepts/into-iter.html"><b>into_iter</b></a> kao pojam.</li></ul>`],
+          <li><a href="../../patterns/iterator/index.html"><b>Iterator</b></a> iz knjige i <a href="../../concepts/into-iter.html"><b>into_iter</b></a> kao pojam.</li><li><a href="../from_iterator/index.html"><b>FromIterator and Extend for your own type</b></a>: suprotan smer, od iteratora do sopstvene zbirke, pa radi i <code>collect</code></li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/iter/trait.IntoIterator.html" target="_blank" rel="noopener">IntoIterator</a>, <a href="https://doc.rust-lang.org/std/iter/index.html#the-three-forms-of-iteration" target="_blank" rel="noopener">The three forms of iteration</a>, <a href="https://doc.rust-lang.org/std/iter/struct.Flatten.html" target="_blank" rel="noopener">Flatten</a> i <a href="https://doc.rust-lang.org/edition-guide/rust-2021/IntoIterator-for-arrays.html" target="_blank" rel="noopener">IntoIterator for arrays</a>, prelaz u izdanju 2021.</p>`],
       ],
     },

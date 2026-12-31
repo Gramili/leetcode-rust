@@ -1,0 +1,10 @@
+{
+  "nule": [
+    {"n": 1000, "by_hand": null, "by_macro": null, "reused": 61.5, "first_write": null, "hand_reused": 40.1, "hand_full": null, "macro_full": null},
+    {"n": 10000, "by_hand": null, "by_macro": null, "reused": 243.8, "first_write": null, "hand_reused": 240.1, "hand_full": null, "macro_full": null},
+    {"n": 100000, "by_hand": null, "by_macro": null, "reused": 3310.1, "first_write": null, "hand_reused": 3339.4, "hand_full": null, "macro_full": null},
+    {"n": 1000000, "by_hand": 378380.4, "by_macro": 9676.1, "reused": 47003.9, "first_write": 351751.4, "hand_reused": 46139.1, "hand_full": 422549.5, "macro_full": 369658.3},
+    {"n": 10000000, "by_hand": 3914917.6, "by_macro": 11249.9, "reused": 600585.8, "first_write": 3702287.6, "hand_reused": 592050.3, "hand_full": 4648599.0, "macro_full": 3962180.4},
+    {"n": 30000000, "by_hand": 13597812.5, "by_macro": 12002.2, "reused": 3998897.6, "first_write": 13083562.0, "hand_reused": 4017919.8, "hand_full": 18037788.5, "macro_full": 13652495.5}
+  ]
+}

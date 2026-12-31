@@ -1,0 +1,11 @@
+[package]
+name = "pat_additive_features"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# Iste reči kao u paketu `kurs` sa stranice. Ovde ih niko ne uključuje:
+# test od svakog fajla napravi pravi paket, u svom radnom prostoru.
+[features]
+no_cache = []
+cache = []

@@ -1,0 +1,17 @@
+{
+  "group": "Rust",
+  "title": "Borrow checker",
+  "serbian": "Provera pozajmica",
+  "summary": "Dokle pogled traje, šta sve zauzme, i kako se kod preuredi kad ga prevodilac odbije.",
+  "intro": "Nastavak putanje Ownership and memory. Kad prevodilac odbije program, pitaj tri stvari: koji pogled još traje, gde se poslednji put koristi i šta je sve zauzeo. Prve tri stanice uče da se to pročita iz greške, sledeće tri kako se kod preuredi bez suvišne kopije, a poslednje dve zašto pravilo postoji.",
+  "steps": [
+    { "page": "memory/borrow_end", "scene": "poslednja", "why": "Prvo pitanje kod svake greške: dokle pogled traje. Do poslednje upotrebe, a ne do kraja bloka. Pogledaj i oba programa koja ne rade, gde ga Drop ipak produži do zagrade." },
+    { "page": "memory/two_phase_borrows", "scene": "radi", "why": "Isto pitanje unutar jednog reda. Zašto v.push(v.len()) prolazi, iako izgleda kao izmena i čitanje u isto vreme, a sličan red ne. Tab „Prvo broj“ je popravka koja uvek radi." },
+    { "page": "memory/closure_captures", "scene": "polje", "why": "Drugo pitanje: koliko je zauzeto. Zatvorenje uzme samo polje koje pominje, ali ako u telu pozove metodu, uzme celu vrednost." },
+    { "page": "rust_patterns/split_borrows", "scene": "delovi", "why": "Ista granica kod običnih metoda: poziv sa &mut self zauzme sva polja. Kad deo strukture postane svoj tip, metoda zauzme samo njega, i kopija iz prvog taba više nije potrebna." },
+    { "page": "rust_patterns/take_replace", "scene": "sadrzaj", "why": "Sada iz polja iza &mut treba izneti vrednost. Rupa ne sme da ostane, pa se umesto kopije ostavi prazna zamena. Uporedi sa drugim tabom, gde se iznese prerano." },
+    { "page": "rust_patterns/collect_then_apply", "scene": "spisak", "why": "Zbirka se menja dok se kroz nju prolazi. Čitanje i izmena se razdvoje: prvo spisak, pa primena. Prvi tab je pouka za sve popravke: greška nestane, a program počne da računa pogrešno." },
+    { "page": "memory/use_after_free", "scene": "citanje", "why": "Od čega te sve ovo čuva: stara adresa pokazuje na mesto koje je u međuvremenu dobio neko drugi. Tab „E0505“ je isti program koji Rust odbije, iz razloga sa prve stanice." },
+    { "page": "memory/aliasing_rules", "scene": "jedno", "why": "Završna stanica: pravilo ne služi samo bezbednosti. Pošto kroz &mut niko drugi ne gleda, prevodilac sme da izbaci suvišno čitanje. Tab „Prevara“ pokazuje šta se desi kad unsafe to obećanje prekrši." }
+  ]
+}

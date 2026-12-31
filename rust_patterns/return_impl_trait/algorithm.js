@@ -311,7 +311,7 @@
           <li><a href="../dyn_compatible/index.html"><b>Dyn-compatible trait</b></a>: zašto metoda sa <code>impl</code> ne može kroz <code>dyn</code>.</li>
           <li><a href="../../memory/iterator_chains/index.html"><b>Iterator chains</b></a>: kako lanac izgleda na stack-u.</li>
           <li><a href="../../memory/trait_objects/index.html"><b>Box&lt;dyn Trait&gt;</b></a>: dva dela pokazivača i tabela metoda.</li>
-          <li><a href="../../concepts/impl-iterator.html"><b>impl Iterator</b></a> i <a href="../../concepts/impl-fn.html"><b>impl Fn</b></a>: pojmovi, sa zadacima.</li></ul>`],
+          <li><a href="../../concepts/impl-iterator.html"><b>impl Iterator</b></a> i <a href="../../concepts/impl-fn.html"><b>impl Fn</b></a>: pojmovi, sa zadacima.</li><li><a href="../lazy_side_effects/index.html"><b>No side effects in map</b></a>: zašto vraćen lanac ne sme ništa da menja: o tome koliko će se izvršiti odlučuje pozivalac.</li><li><a href="../display_fragment/index.html"><b>Return impl Display instead of String</b></a>: isti oblik potpisa za tekst: vraća se uputstvo za ispis.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/reference/types/impl-trait.html" target="_blank" rel="noopener">Impl trait</a>, <a href="https://doc.rust-lang.org/reference/types/impl-trait.html#precise-capturing" target="_blank" rel="noopener">Precise capturing</a>, <a href="https://doc.rust-lang.org/edition-guide/rust-2024/rpit-lifetime-capture.html" target="_blank" rel="noopener">RPIT lifetime capture rules</a> iz vodiča za izdanje 2024 i <a href="https://doc.rust-lang.org/std/iter/trait.DoubleEndedIterator.html" target="_blank" rel="noopener">DoubleEndedIterator</a>.</p>`],
       ],
     },

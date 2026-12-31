@@ -372,7 +372,7 @@
           <ul><li><a href="../composite/index.html"><b>Composite</b></a> pravi stablo, a visitor radi nad njim. <code>Group</code> na ovoj stranici je composite.</li>
           <li><a href="../iterator/index.html"><b>Iterator</b></a> takođe obilazi, ali daje elemente istog tipa i prepušta pozivaocu petlju.</li>
           <li><a href="../interpreter/index.html"><b>Interpreter</b></a> ima stablo izraza; kad se nad njim traži više od računanja, operacije se pišu kao posetioci ili <code>match</code>.</li>
-          <li><a href="../strategy/index.html"><b>Strategy</b></a> menja jedan postupak za jednu vrstu podatka. Visitor je postupak sa odgovorom za svaku vrstu.</li></ul>`],
+          <li><a href="../strategy/index.html"><b>Strategy</b></a> menja jedan postupak za jednu vrstu podatka. Visitor je postupak sa odgovorom za svaku vrstu.</li><li><a href="../../rust_patterns/enum_not_any/index.html"><b>Enum instead of Any</b></a>: kad se umesto posetioca vrsta pogađa kroz <code>dyn Any</code>, i kada to ipak treba.</li><li><a href="../../rust_patterns/control_flow/index.html"><b>ControlFlow for early exit</b></a>: posetilac koji sme da zaustavi obilazak.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/visitor" target="_blank" rel="noopener">Visitor</a>.</p>`],
       ],

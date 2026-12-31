@@ -156,7 +156,7 @@
         ["Povezane stranice", `<ul><li><a href="../static_memory/index.html"><b>Static memory</b></a>: jedno mesto za ceo program.</li>
           <li><a href="../thread_functions/index.html#thread_local"><b>Thread functions</b></a>: najkraći primer, uz ostale funkcije iz <code>std::thread</code>.</li>
           <li><a href="../shared_state/index.html"><b>Shared state between threads</b></a>: kad niti stvarno treba da menjaju isto.</li>
-          <li><a href="../cell_types/index.html"><b>Cell and OnceCell</b></a>: izmena kroz <code>&amp;</code> u jednoj niti.</li></ul>`],
+          <li><a href="../cell_types/index.html"><b>Cell and OnceCell</b></a>: izmena kroz <code>&amp;</code> u jednoj niti.</li><li><a href="../counting_allocator/index.html"><b>Counting allocator</b></a>: brojač po niti, da uporedni testovi ne smetaju jedan drugom.</li><li><a href="../executable_sections/index.html"><b>What is in the executable</b></a>: ista podela na početnu vrednost i nule, za obične <code>static</code> promenljive.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/macro.thread_local.html" target="_blank" rel="noopener">thread_local!</a>, <a href="https://doc.rust-lang.org/std/thread/struct.LocalKey.html" target="_blank" rel="noopener">LocalKey</a> i <a href="https://doc.rust-lang.org/error_codes/E0521.html" target="_blank" rel="noopener">E0521</a>.</p>`],
       ],
     },

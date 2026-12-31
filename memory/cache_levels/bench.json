@@ -1,0 +1,13 @@
+{
+  "krug": [
+    {"n": 128, "random_ring": 200.1, "in_order": 199.9, "links_only": 160.5, "in_parts": 54.8, "whole": 54.9},
+    {"n": 512, "random_ring": 900.3, "in_order": 894.2, "links_only": 671.8, "in_parts": 224.9, "whole": 217.9},
+    {"n": 1024, "random_ring": 3570.2, "in_order": 3565.1, "links_only": 1350.1, "in_parts": 597.8, "whole": 1755.8},
+    {"n": 4096, "random_ring": 20385.3, "in_order": 15505.0, "links_only": 5441.9, "in_parts": 2472.1, "whole": 7851.7},
+    {"n": 16384, "random_ring": 192631.3, "in_order": 67254.3, "links_only": 37895.3, "in_parts": 10925.3, "whole": 39509.0},
+    {"n": 65536, "random_ring": 906362.1, "in_order": 273963.5, "links_only": 281664.2, "in_parts": 43975.2, "whole": 159493.3},
+    {"n": 131072, "random_ring": 3685509.0, "in_order": 654334.8, "links_only": 1025754.3, "in_parts": 95327.0, "whole": 368920.6},
+    {"n": 262144, "random_ring": 21107860.0, "in_order": 1915643.4, "links_only": 2624549.9, "in_parts": 315039.1, "whole": 1846473.4},
+    {"n": 1048576, "random_ring": 91423816.0, "in_order": 7949188.0, "links_only": 13690312.5, "in_parts": 1486616.4, "whole": 9190451.0}
+  ]
+}

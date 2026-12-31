@@ -342,7 +342,7 @@
           <ul><li><a href="../layered/index.html"><b>Layered architecture</b></a> seče program popreko: ulaz, logika, podaci. Ovde se seče uzduž, po oblastima posla. Često idu zajedno, pa svaki modul iznutra ima svoje slojeve.</li>
           <li><a href="../anti_corruption/index.html"><b>Anti-corruption layer</b></a> čuva nas od modela koji smišlja <i>neko drugi</i>. Ovde su obe strane naše, pa prevod obično ne treba: dovoljno je da lice govori jezikom posla.</li>
           <li><a href="../../patterns/facade/index.html"><b>Facade</b></a> takođe nudi jedna vrata, ali ostavlja i prolaz pored njih. Lice modula ga zatvara.</li>
-          <li><a href="../../rust_patterns/newtype/index.html"><b>Newtype</b></a> je ista brava oko jednog jedinog podatka.</li></ul>`],
+          <li><a href="../../rust_patterns/newtype/index.html"><b>Newtype</b></a> je ista brava oko jednog jedinog podatka.</li><li><a href="../../rust_patterns/public_api/index.html"><b>Re-export the public API</b></a>: isto pravilo na granici paketa, i zašto premeštanje fajla ne sme da pokvari tuđi <code>use</code>.</li></ul>`],
         ["Dokumentacija", `
           <p>Poglavlje <a href="https://doc.rust-lang.org/reference/visibility-and-privacy.html" target="_blank" rel="noopener">Visibility and privacy</a>, objašnjenje greške <a href="https://doc.rust-lang.org/error_codes/E0616.html" target="_blank" rel="noopener">E0616</a>, i <a href="https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html" target="_blank" rel="noopener">Cargo workspaces</a> za podelu na pakete.</p>`],
       ],

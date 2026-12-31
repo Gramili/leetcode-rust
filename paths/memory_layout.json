@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Memory layout and speed",
+  "serbian": "Raspored u memoriji i brzina",
+  "summary": "Od praznog bajta u strukturi do dve niti koje usporavaju jedna drugu.",
+  "intro": "Dva rešenja iste složenosti umeju da se razlikuju više puta, i obično je razlog gde podaci stoje. Prve tri stanice su o jednoj vrednosti, zatim dolaze nizovi i zbirke, a na kraju više niti.",
+  "steps": [
+    { "page": "memory/alignment", "scene": "gde_sme", "why": "Osnovno pravilo: ne sme svaki tip da počne na svakoj adresi. Iz njega nastaju prazni bajtovi na sledećoj stanici." },
+    { "page": "memory/struct_layout", "scene": "kako_pise", "why": "Deset bajtova podataka zauzme 24. Uporedi sa sledeća dva taba, gde drugi redosled polja, tvoj ili prevodiočev, isto spakuje u 16." },
+    { "page": "memory/enum_size", "scene": "broj", "why": "Ista računica za enum, gde i oznaka varijante traži mesto. Vidi i kada je oznaka besplatna, i zašto jedna velika varijanta poveća sve ostale." },
+    { "page": "memory/nested_flat_vec", "scene": "jedan_blok", "why": "Sa jedne vrednosti na mnogo njih. Tabela kao niz nizova ima blok po redu, a kao jedan niz samo jedan, sa mestom koje se izračuna." },
+    { "page": "memory/cache_lines", "scene": "po_redovima", "why": "Zašto je važno da podaci budu jedan do drugog: procesor ne dovlači broj, nego 64 bajta. Ista tabela po redovima i po kolonama ovde ima i izmereno vreme." },
+    { "page": "memory/struct_of_arrays", "scene": "kolone", "why": "Primena prethodnog: kad se čita samo jedno polje, ostala samo zauzimaju mesto u liniji. Razdvajanje po poljima to popravi, a plaća se kad treba ceo zapis." },
+    { "page": "memory/linked_list_layout", "scene": "redom", "why": "Suprotna krajnost, blok za svaki član. Umetanje u sredinu je na papiru njena prednost, a u merenju gubi od Vec-a. Pogledaj i jedini slučaj u kom vredi, spajanje." },
+    { "page": "memory/cache_levels", "scene": "slucajan_krug", "why": "Zašto je skakanje sa bloka na blok skupo. Isti skok košta malo dok podaci staju u najbliži keš, a mnogo više kad ne staju. Uporedi sa tabom „Redom“, gde procesor sledeću liniju dovuče unapred." },
+    { "page": "memory/index_links", "scene": "u32", "why": "Šta uraditi kad su veze ipak potrebne, kao u stablu. Čvorovi idu u jedan niz, a umesto adrese stoji redni broj od 4 bajta, pa ih u istu liniju staje više. Pogledaj u merenju i malo stablo, gde to ne pomaže." },
+    { "page": "memory/hash_map_layout", "scene": "delovi", "why": "Zbirka koju stalno koristiš: jedna tabela, a slova ključeva van nje. Tab „Šta se seli“ kaže šta košta kad tabela poraste." },
+    { "page": "memory/small_string", "scene": "u_vrednosti", "why": "Kako se izbegne odlazak po ta slova: kratak tekst stane u samu vrednost. Za to se plaća grananjem pri svakom čitanju, pa nije podrazumevani izbor." },
+    { "page": "memory/false_sharing", "scene": "ista_linija", "why": "Završna stanica okreće pravilo. Jednoj niti prija da su podaci blizu, a dve niti koje pišu u istu liniju usporavaju jedna drugu, iako svaka ima svoj brojač." }
+  ]
+}

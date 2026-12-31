@@ -347,7 +347,7 @@
           <ul><li><a href="../strategy/index.html"><b>Strategy</b></a> zamenjuje ceo korak predatom vrednošću i može da se promeni tokom rada. Ovde je veza tipa i koraka utvrđena pri prevođenju.</li>
           <li><a href="../factory_method/index.html"><b>Factory Method</b></a> je često jedan od koraka kostura: onaj koji pravi objekat.</li>
           <li><a href="../iterator/index.html"><b>Iterator</b></a> u Rustu je i ovaj obrazac: <code>next</code> je korak, a sve ostalo kosturi nad njim.</li>
-          <li><a href="../builder/index.html"><b>Builder</b></a> takođe deli posao na korake, ali ih zove pozivalac, svojim redom. Ovde red određuje kostur.</li></ul>`],
+          <li><a href="../builder/index.html"><b>Builder</b></a> takođe deli posao na korake, ali ih zove pozivalac, svojim redom. Ovde red određuje kostur.</li><li><a href="../../rust_patterns/default_methods/index.html"><b>Small required core, default methods</b></a>: podrazumevane metode kao odgovori izvedeni iz jednog podatka, i krug u koji mogu da upadnu.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/template-method" target="_blank" rel="noopener">Template Method</a>.</p>`],
       ],

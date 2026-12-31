@@ -1,0 +1,5 @@
+[package]
+name = "pat_enum_not_bool"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

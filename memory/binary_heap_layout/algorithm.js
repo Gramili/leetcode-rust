@@ -253,7 +253,7 @@
           <li><a href="../btree_map_layout/index.html"><b>BTreeMap in memory</b></a>: stablo koje adrese ipak čuva, ali po jednu na ceo čvor.</li>
           <li><a href="../vec_growth/index.html"><b>Vec growth and reallocation</b></a>: šta se dešava ispod kad blok postane mali.</li>
           <li><a href="../box_list/index.html"><b>Box and linked nodes</b></a>: suprotan izbor, adresa u svakom čvoru.</li>
-          <li><a href="../../concepts/binaryheap.html"><b>BinaryHeap</b></a>: kako se koristi, i zadaci u kojima se javlja.</li></ul>`],
+          <li><a href="../../concepts/binaryheap.html"><b>BinaryHeap</b></a>: kako se koristi, i zadaci u kojima se javlja.</li><li><a href="../index_links/index.html"><b>Indices instead of pointers</b></a>: stablo kome su veze potrebne, ali ne moraju da budu adrese.</li></ul>`],
         ["Dokumentacija", `<p>${doc("std/collections/struct.BinaryHeap.html", "BinaryHeap")}, ${doc("std/collections/struct.BinaryHeap.html#method.into_sorted_vec", "into_sorted_vec")}, ${doc("std/collections/binary_heap/struct.PeekMut.html", "PeekMut")}, ${doc("std/collections/struct.BinaryHeap.html#method.as_slice", "as_slice")} i ${doc("error_codes/E0594.html", "E0594")}.</p>`],
       ],
     },

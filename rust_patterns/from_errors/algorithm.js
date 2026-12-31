@@ -457,7 +457,7 @@ warning: \`map_err(|_|...\` wildcard pattern discards the original error</code><
           <li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: <code>map_err</code> koji dodaje opis, a ne varijantu.</li>
           <li><a href="../newtype/index.html"><b>Newtype</b></a>: količina i rok kao dva tipa.</li>
           <li><a href="../../memory/box_dyn_error/index.html"><b>Box&lt;dyn Error&gt;</b></a>: šta <code>From</code> napravi na heap-u kad je povratni tip kutija.</li>
-          <li><a href="../../concepts/operator-upitnik.html"><b>Operator ?</b></a>: osnove.</li></ul>`],
+          <li><a href="../../concepts/operator-upitnik.html"><b>Operator ?</b></a>: osnove.</li><li><a href="../error_kind/index.html"><b>Opaque error with kind()</b></a>: zašto javan <code>From</code> iz tuđe greške na granici biblioteke otkriva ono što je unutra.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/convert/trait.From.html" target="_blank" rel="noopener">From</a>, <a href="https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err" target="_blank" rel="noopener">Result::map_err</a>, <a href="https://doc.rust-lang.org/reference/expressions/operator-expr.html#the-try-propagation-expression" target="_blank" rel="noopener">upitnik u opisu jezika</a>, i poglavlje knjige <a href="https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html" target="_blank" rel="noopener">Recoverable Errors with Result</a>.</p>`],
       ],

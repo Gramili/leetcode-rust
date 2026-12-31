@@ -1,0 +1,18 @@
+{
+  "group": "Algorithms and data structures",
+  "title": "Heap",
+  "serbian": "Hip (gomila)",
+  "summary": "Uvek spreman najveći ili najmanji, i šta se od toga može napraviti.",
+  "intro": "Gomila zna samo jedno: ko je na vrhu. Na svakoj stanici odredi šta treba da bude na vrhu, najmanji ili najveći, i zašto se ostali ne moraju uređivati.",
+  "steps": [
+    { "page": "data_structures/binary_heap", "scene": "gomila", "why": "Šta je unutra: stablo u običnom nizu, u kom roditelj nije manji od dece. Zato ubacivanje i vađenje popravljaju samo jedan put, a ne ceo niz." },
+    { "page": "concepts/binaryheap", "why": "Gotov tip iz biblioteke, koji ćeš stvarno koristiti. Najvažnije za dalje: na vrhu je najveći, a za najmanji treba Reverse." },
+    { "page": 215, "scene": "gomila", "why": "Prvi obrt: za k najvećih čuva se gomila sa najmanjim na vrhu, jer je on prvi za izbacivanje. Izabrana je gotova metoda za izbor, ali za malo k gomila je u merenju brža." },
+    { "page": 347, "scene": "gomila", "why": "Isto pravilo, ali se poredi po broju pojavljivanja, a ne po vrednosti. U gomilu ide par. Izabrano rešenje je bez gomile; pogledaj na šta ovde zapravo odlazi vreme." },
+    { "page": 23, "scene": "hip", "why": "U gomili sada stoji po jedan predstavnik svake liste. Koji god izađe, na njegovo mesto dolazi sledeći iz iste liste. Spajanje u parovima je izabrano, ali hip ostaje rešenje kad liste nisu cele u memoriji." },
+    { "page": 253, "scene": "gomila", "why": "Gomila kao raspored: na vrhu je soba koja se prva prazni, i samo nju treba pitati. Veličina gomile je broj zauzetih soba. Izabrana su dva uređena niza, koja istu gužvu broje drugačije." },
+    { "page": 295, "scene": "dva_hipa", "why": "Traži se sredina, a gomila vidi samo vrh. Rešenje su dve, okrenute jedna ka drugoj: vrh manje i vrh veće polovine stoje baš oko sredine." },
+    { "page": "concepts/lenjo-brisanje", "why": "Ono što gomila ne ume: da izbaci nekog iz sredine. Zastareo zapis se zato ostavi, i baci tek kad izađe na vrh." },
+    { "page": 480, "scene": "dva_hipa", "why": "Završna stanica spaja prethodne dve: dva hipa za sredinu i lenjo brisanje za brojeve koji su izašli iz prozora. Na stranici je izabrano drugo rešenje, liste po blokovima; uporedi ih u tabu „Uporedo“." }
+  ]
+}

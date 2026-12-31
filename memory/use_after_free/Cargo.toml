@@ -1,0 +1,5 @@
+[package]
+name = "mem_use_after_free"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

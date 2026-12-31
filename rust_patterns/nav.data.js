@@ -8,6 +8,11 @@ window.LC_NAV = {
    "page": "must_use/index.html"
   },
   {
+   "title": "#[track_caller]",
+   "group": "Error handling",
+   "page": "track_caller/index.html"
+  },
+  {
    "title": "Collect all errors",
    "group": "Error handling",
    "page": "collect_errors/index.html"
@@ -28,6 +33,11 @@ window.LC_NAV = {
    "page": "error_enum/index.html"
   },
   {
+   "title": "ExitCode instead of process::exit",
+   "group": "Error handling",
+   "page": "exit_code/index.html"
+  },
+  {
    "title": "Explicit overflow handling",
    "group": "Error handling",
    "page": "explicit_overflow/index.html"
@@ -36,6 +46,11 @@ window.LC_NAV = {
    "title": "From for errors instead of map_err",
    "group": "Error handling",
    "page": "from_errors/index.html"
+  },
+  {
+   "title": "Opaque error with kind()",
+   "group": "Error handling",
+   "page": "error_kind/index.html"
   },
   {
    "title": "Panic or Result",
@@ -78,9 +93,24 @@ window.LC_NAV = {
    "page": "slice_patterns/index.html"
   },
   {
+   "title": "Cached sort key",
+   "group": "Iterators",
+   "page": "cached_sort_key/index.html"
+  },
+  {
+   "title": "ControlFlow for early exit",
+   "group": "Iterators",
+   "page": "control_flow/index.html"
+  },
+  {
    "title": "Custom iterator instead of returning a Vec",
    "group": "Iterators",
    "page": "custom_iterator/index.html"
+  },
+  {
+   "title": "FromIterator and Extend for your own type",
+   "group": "Iterators",
+   "page": "from_iterator/index.html"
   },
   {
    "title": "impl Trait instead of Box<dyn Iterator>",
@@ -98,14 +128,34 @@ window.LC_NAV = {
    "page": "iterators/index.html"
   },
   {
+   "title": "No side effects in map",
+   "group": "Iterators",
+   "page": "lazy_side_effects/index.html"
+  },
+  {
+   "title": "Peekable instead of a flag",
+   "group": "Iterators",
+   "page": "peekable_lexer/index.html"
+  },
+  {
    "title": "Retain and drain instead of removing in a loop",
    "group": "Iterators",
    "page": "retain_drain/index.html"
   },
   {
+   "title": "Capability token",
+   "group": "Types as guarantees",
+   "page": "capability_token/index.html"
+  },
+  {
    "title": "Const generics for sizes",
    "group": "Types as guarantees",
    "page": "const_generics/index.html"
+  },
+  {
+   "title": "Enum instead of bool arguments",
+   "group": "Types as guarantees",
+   "page": "enum_not_bool/index.html"
   },
   {
    "title": "Enum state instead of flags",
@@ -133,6 +183,11 @@ window.LC_NAV = {
    "page": "parse_dont_validate/index.html"
   },
   {
+   "title": "Private fields for invariants",
+   "group": "Types as guarantees",
+   "page": "private_fields/index.html"
+  },
+  {
    "title": "Redacted Debug for secrets",
    "group": "Types as guarantees",
    "page": "redacted_debug/index.html"
@@ -153,14 +208,29 @@ window.LC_NAV = {
    "page": "arena_indices/index.html"
   },
   {
+   "title": "as_, to_ and into_ conversions",
+   "group": "Ownership and borrowing",
+   "page": "conversion_names/index.html"
+  },
+  {
    "title": "Borrow instead of clone",
    "group": "Ownership and borrowing",
    "page": "borrow_not_clone/index.html"
   },
   {
+   "title": "Cheap clone handle",
+   "group": "Ownership and borrowing",
+   "page": "cheap_clone_handle/index.html"
+  },
+  {
    "title": "Closure scope instead of returned guard",
    "group": "Ownership and borrowing",
    "page": "scoped_access/index.html"
+  },
+  {
+   "title": "Collect changes, then apply",
+   "group": "Ownership and borrowing",
+   "page": "collect_then_apply/index.html"
   },
   {
    "title": "Entry API instead of double lookup",
@@ -183,9 +253,19 @@ window.LC_NAV = {
    "page": "interior_mutability/index.html"
   },
   {
+   "title": "Least demanding closure bound",
+   "group": "Ownership and borrowing",
+   "page": "closure_bounds/index.html"
+  },
+  {
    "title": "Look up by &str",
    "group": "Ownership and borrowing",
    "page": "borrowed_lookup/index.html"
+  },
+  {
+   "title": "Owned struct instead of a lifetime parameter",
+   "group": "Ownership and borrowing",
+   "page": "owned_struct/index.html"
   },
   {
    "title": "RAII guard instead of manual cleanup",
@@ -223,6 +303,11 @@ window.LC_NAV = {
    "page": "blanket_impl/index.html"
   },
   {
+   "title": "Bounds on impl, not on struct",
+   "group": "Traits and dispatch",
+   "page": "bounds_on_impl/index.html"
+  },
+  {
    "title": "Composition instead of Deref inheritance",
    "group": "Traits and dispatch",
    "page": "deref_polymorphism/index.html"
@@ -231,6 +316,11 @@ window.LC_NAV = {
    "title": "Dyn-compatible trait",
    "group": "Traits and dispatch",
    "page": "dyn_compatible/index.html"
+  },
+  {
+   "title": "Enum instead of Any",
+   "group": "Traits and dispatch",
+   "page": "enum_not_any/index.html"
   },
   {
    "title": "Enum, dyn or generics for dispatch",
@@ -258,6 +348,21 @@ window.LC_NAV = {
    "page": "macro_repetition/index.html"
   },
   {
+   "title": "Manual Clone instead of derive",
+   "group": "Traits and dispatch",
+   "page": "manual_clone/index.html"
+  },
+  {
+   "title": "Multi-key ordering",
+   "group": "Traits and dispatch",
+   "page": "multi_key_order/index.html"
+  },
+  {
+   "title": "Operator traits only when obvious",
+   "group": "Traits and dispatch",
+   "page": "operator_traits/index.html"
+  },
+  {
    "title": "Read and Write instead of File",
    "group": "Traits and dispatch",
    "page": "io_traits/index.html"
@@ -266,6 +371,11 @@ window.LC_NAV = {
    "title": "Sealed trait instead of open trait",
    "group": "Traits and dispatch",
    "page": "sealed_trait/index.html"
+  },
+  {
+   "title": "Small required core, default methods",
+   "group": "Traits and dispatch",
+   "page": "default_methods/index.html"
   },
   {
    "title": "Total order for floats",
@@ -283,9 +393,19 @@ window.LC_NAV = {
    "page": "channels/index.html"
   },
   {
+   "title": "Check and act under one lock",
+   "group": "Concurrency",
+   "page": "check_then_act/index.html"
+  },
+  {
    "title": "Condvar instead of a busy loop",
    "group": "Concurrency",
    "page": "condvar/index.html"
+  },
+  {
+   "title": "Cooperative cancellation",
+   "group": "Concurrency",
+   "page": "cancellation/index.html"
   },
   {
    "title": "Graceful shutdown",
@@ -296,6 +416,11 @@ window.LC_NAV = {
    "title": "LazyLock instead of static mut",
    "group": "Concurrency",
    "page": "lazy_lock/index.html"
+  },
+  {
+   "title": "Local results, then merge",
+   "group": "Concurrency",
+   "page": "local_then_merge/index.html"
   },
   {
    "title": "Lock ordering",
@@ -313,9 +438,24 @@ window.LC_NAV = {
    "page": "lock_scope/index.html"
   },
   {
+   "title": "Snapshot behind Arc",
+   "group": "Concurrency",
+   "page": "arc_snapshot/index.html"
+  },
+  {
+   "title": "Char boundaries instead of byte indices",
+   "group": "Strings and memory",
+   "page": "char_boundaries/index.html"
+  },
+  {
    "title": "Cow instead of always cloning",
    "group": "Strings and memory",
    "page": "cow/index.html"
+  },
+  {
+   "title": "Path instead of String",
+   "group": "Strings and memory",
+   "page": "path_not_string/index.html"
   },
   {
    "title": "Reserve String capacity",
@@ -323,9 +463,44 @@ window.LC_NAV = {
    "page": "string_capacity/index.html"
   },
   {
+   "title": "Return impl Display instead of String",
+   "group": "Strings and memory",
+   "page": "display_fragment/index.html"
+  },
+  {
    "title": "Reuse the read buffer",
    "group": "Strings and memory",
    "page": "buffer_reuse/index.html"
+  },
+  {
+   "title": "#[expect] instead of #[allow]",
+   "group": "Modules and testing",
+   "page": "expect_lint/index.html"
+  },
+  {
+   "title": "Additive features",
+   "group": "Modules and testing",
+   "page": "additive_features/index.html"
+  },
+  {
+   "title": "Compile-time assertions",
+   "group": "Modules and testing",
+   "page": "const_assert/index.html"
+  },
+  {
+   "title": "Re-export the public API",
+   "group": "Modules and testing",
+   "page": "public_api/index.html"
+  },
+  {
+   "title": "Table-driven tests",
+   "group": "Modules and testing",
+   "page": "table_tests/index.html"
+  },
+  {
+   "title": "Test against a simple model",
+   "group": "Modules and testing",
+   "page": "model_tests/index.html"
   }
  ]
 };

@@ -393,7 +393,7 @@
           <ul><li><a href="../bulkhead/index.html"><b>Bulkhead</b></a> ograniči koliko poziva čeka spor servis; rok ograniči koliko dugo svaki od njih čeka. Pregrada bez roka zauvek žrtvuje svoja mesta.</li>
           <li><a href="../retry_backoff/index.html"><b>Retry with backoff and jitter</b></a>: pokušaji i pauze moraju da stanu u ostatak. Inače se ponavlja za kupca koji je otišao.</li>
           <li><a href="../circuit_breaker/index.html"><b>Circuit breaker</b></a>: istekli rokovi su greške koje on broji. Odbijanje zato što je ostatak premali <b>nije</b> greška servisa i ne upisuje se.</li>
-          <li><a href="../../rust_patterns/flexible_params/index.html"><b>Flexible parameters</b></a>: rok neka ipak ostane obavezan parametar, a ne <code>Option</code>, da ne bi mogao da se preskoči.</li></ul>`],
+          <li><a href="../../rust_patterns/flexible_params/index.html"><b>Flexible parameters</b></a>: rok neka ipak ostane obavezan parametar, a ne <code>Option</code>, da ne bi mogao da se preskoči.</li><li><a href="../../rust_patterns/cancellation/index.html"><b>Cooperative cancellation</b></a>: kako jedna petlja stane na pola, i šta vrati od onoga što je do tada urađeno.</li></ul>`],
       ],
     },
   });

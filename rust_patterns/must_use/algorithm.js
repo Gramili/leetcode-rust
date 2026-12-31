@@ -318,7 +318,7 @@ unused_must_use = "deny"</code></pre>`],
           <li><a href="../explicit_close/index.html"><b>Explicit close instead of Drop</b></a>: <code>Drop</code> nema kome da vrati grešku, pa se zatvaranje piše kao poziv čiji <code>Result</code> mora da se pogleda.</li>
           <li><a href="../raii_guard/index.html"><b>RAII guard instead of manual cleanup</b></a>: vrednost koja radi samo dok postoji, i šta joj se desi sa <code>let _</code>.</li>
           <li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: kako broj dobije ime, pa i mesto za oznaku.</li>
-          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: lenji lanac koji bez potrošača ne uradi ništa.</li></ul>`],
+          <li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: lenji lanac koji bez potrošača ne uradi ništa.</li><li><a href="../lazy_side_effects/index.html"><b>No side effects in map</b></a>: lanac koji je delimično potrošen, pa upozorenja nema, a pola izmena se nije desilo.</li><li><a href="../expect_lint/index.html"><b>#[expect] instead of #[allow]</b></a>: suprotan smer: upozorenje koje se privremeno utišava, i koje se samo javi kad razlog prođe.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute" target="_blank" rel="noopener">The must_use attribute</a>, <a href="https://doc.rust-lang.org/rustc/lints/listing/warn-by-default.html#unused-must-use" target="_blank" rel="noopener">unused_must_use</a> i <a href="https://doc.rust-lang.org/std/io/trait.Write.html#tymethod.write" target="_blank" rel="noopener">Write::write</a>.</p>`],
       ],
     },

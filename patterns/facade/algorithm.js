@@ -382,7 +382,7 @@
           <ul><li><a href="../adapter/index.html"><b>Adapter</b></a> pogađa oblik koji neko već očekuje. Fasada smišlja nov, jednostavniji, i obično stoji ispred više delova.</li>
           <li><a href="../mediator/index.html"><b>Mediator</b></a> takođe stoji u sredini, ali tamo delovi znaju za njega i razgovaraju preko njega. Ovde podsistemi za fasadu ne znaju.</li>
           <li><a href="../singleton/index.html"><b>Singleton</b></a> se često pominje uz fasadu jer je dovoljna jedna. U Rustu je dovoljno napraviti je jednom i prosleđivati pozajmicu.</li>
-          <li><a href="../command/index.html"><b>Command</b></a> pomaže kad se koraci moraju zapisati da bi se kasnije poništili, a ne odmah u istoj funkciji.</li></ul>`],
+          <li><a href="../command/index.html"><b>Command</b></a> pomaže kad se koraci moraju zapisati da bi se kasnije poništili, a ne odmah u istoj funkciji.</li><li><a href="../../rust_patterns/public_api/index.html"><b>Re-export the public API</b></a>: jedan ulaz bez ijednog novog tipa: spisak <code>pub use</code> u korenu paketa.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/facade" target="_blank" rel="noopener">Facade</a>.</p>`],
       ],

@@ -341,7 +341,7 @@
           <li><a href="../atomic_updates/index.html"><b>Atomic update instead of load and store</b></a>: ista praznina između čitanja i upisa, za jedan broj.</li>
           <li><a href="../lock_scope/index.html"><b>Short lock scope</b></a>: provera i upis pod jednom bravom, kad se vrednost menja.</li>
           <li><a href="../safe_unsafe/index.html"><b>Safe wrapper around unsafe</b></a>: šta mora da važi da bi <code>unsafe</code> smeo iza obične funkcije.</li>
-          <li><a href="../../concepts/lenjo-izracunavanje.html"><b>Lazy evaluation</b></a>: ista ideja bez niti.</li></ul>`],
+          <li><a href="../../concepts/lenjo-izracunavanje.html"><b>Lazy evaluation</b></a>: ista ideja bez niti.</li><li><a href="../arc_snapshot/index.html"><b>Snapshot behind Arc</b></a>: podešavanja koja se menjaju dok program radi, a svaki zahtev vidi jednu verziju.</li><li><a href="../../memory/executable_sections/index.html"><b>What is in the executable</b></a>: gde stoji početna vrednost koju prevodilac može sam da izračuna.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/sync/struct.LazyLock.html" target="_blank" rel="noopener">LazyLock</a>, <a href="https://doc.rust-lang.org/std/sync/struct.OnceLock.html" target="_blank" rel="noopener">OnceLock</a>, <a href="https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html" target="_blank" rel="noopener">Disallow references to static mut</a> u vodiču za izdanja, i <a href="https://doc.rust-lang.org/reference/items/static-items.html" target="_blank" rel="noopener">Static items</a> u referenci jezika.</p>`],
       ],

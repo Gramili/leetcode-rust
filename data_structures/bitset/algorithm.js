@@ -332,7 +332,7 @@
         <li><a href="../../algorithms/sieve/index.html"><b>Sieve of Eratosthenes</b></a>: niz bitova u kome se precrtavaju umnošci, pa ostanu prosti brojevi.</li>
         <li><a href="../roaring_bitmap/index.html"><b>Roaring bitmap</b></a>: raspon podeljen na komade, a svaki komad bira oblik koji je manji.</li>
         <li><a href="../van_emde_boas/index.html"><b>Van Emde Boas tree</b></a>: nivoi bitova iznad reči, za sledećeg člana.</li>
-        <li><a href="../wavelet_tree/index.html"><b>Wavelet tree</b></a>: brojanje jedinica pre datog mesta kao osnova za upite nad opsegom.</li></ul>`],
+        <li><a href="../wavelet_tree/index.html"><b>Wavelet tree</b></a>: brojanje jedinica pre datog mesta kao osnova za upite nad opsegom.</li><li><a href="../../memory/bit_flags/index.html"><b>Flags in one byte</b></a>: isti postupak za osam oznaka u jednom bajtu, i kada su obična <code>bool</code> polja bolja.</li></ul>`],
     ],
   };
 

@@ -1,0 +1,5 @@
+[package]
+name = "pat_cheap_clone_handle"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

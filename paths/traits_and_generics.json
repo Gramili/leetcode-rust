@@ -1,0 +1,21 @@
+{
+  "group": "Rust",
+  "title": "Traits and generics",
+  "serbian": "Traitovi i generički tipovi",
+  "summary": "Šta prevodilac napravi od njih, kako se bira oblik i čemu služe u programu.",
+  "intro": "Trait kaže šta tip ume, a na svakoj stanici se pita ko bira tip i kada: ti pri pisanju, prevodilac pri prevođenju, ili podaci dok program radi. Prve dve stanice su slike memorije, jer iz njih sledi većina kasnijih pravila.",
+  "steps": [
+    { "page": "memory/generics", "scene": "verzije", "why": "Od jednog zapisa sa T nastaje po jedna funkcija za svaki tip. Zato je poziv običan, bez ikakvog traženja. Pogledaj i tab „E0369“: telo sme da koristi samo ono što ograničenje obećava." },
+    { "page": "memory/trait_objects", "scene": "razni", "why": "Drugi način: tip se zna tek u radu, pa uz adresu podatka putuje i adresa tabele metoda. Zato različiti oblici mogu u isti Vec, što sa prethodne stanice nije moguće." },
+    { "page": "rust_patterns/dispatch", "scene": "enum", "why": "Izbor između ta dva, uz treći oblik, enum. Ovde su i merenja, u kojima generička funkcija nije uvek najbrža." },
+    { "page": "rust_patterns/dyn_compatible", "scene": "dva", "why": "Ako izabereš dyn, neke metode ne mogu u tabelu, i prevodilac odbije ceo trait. Razlog već znaš sa druge stanice: u tabelu staje samo jedna adresa po metodi." },
+    { "page": "rust_patterns/associated_types", "scene": "podeljeno", "why": "Pisanje sopstvenog traita: koji tip bira pozivalac, a koji sledi iz toga. Prvi je parametar, drugi pridruženi tip." },
+    { "page": "rust_patterns/default_methods", "scene": "jezgro", "why": "Koliko metoda da trait traži. Dovoljna je ona iz koje se ostale izračunaju, a njih napišeš jednom, u samom traitu. Tako odgovori ne mogu da se raziđu od tipa do tipa." },
+    { "page": "rust_patterns/extension_trait", "scene": "trait", "why": "Trait može da doda metode i tipu koji nije tvoj. Vidi i kada to nije dovoljno: za tuđ trait na tuđem tipu treba omotač." },
+    { "page": "rust_patterns/bounds_on_impl", "scene": "metode", "why": "Gde se piše uslov kao K: Hash. Na strukturi ga ponavlja svaki potpis koji je pomene, a na metodi stoji samo gde se koristi. Na sledećoj stanici od takvog uslova zavisi ceo impl." },
+    { "page": "rust_patterns/blanket_impl", "scene": "opsti", "why": "Umesto za jedan tip, impl se piše za sve koji ispunjavaju uslov. Cena je što posle toga izuzetak za neki od njih više ne može da se napiše." },
+    { "page": "rust_patterns/sealed_trait", "scene": "pecat", "why": "Do sada je trait mogao da implementira bilo ko. U javnoj biblioteci to znači da nova metoda lomi tuđ kod, pa se trait zapečati." },
+    { "page": "rust_patterns/io_traits", "scene": "traitovi", "why": "Čemu sve to služi: funkcija traži samo da može da čita i piše, a ne fajl. Ista obrada tada radi nad diskom, a u testu nad običnim bajtovima." },
+    { "page": "rust_patterns/inject_clock", "scene": "argument", "why": "Završna stanica, i mera: isti cilj kao malopre, ali je izabran običan argument, a ne trait. Uporedi sa tabom „Trait Clock“ i vidi kada trait ipak treba." }
+  ]
+}

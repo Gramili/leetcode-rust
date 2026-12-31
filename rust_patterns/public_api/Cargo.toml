@@ -1,0 +1,5 @@
+[package]
+name = "pat_public_api"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

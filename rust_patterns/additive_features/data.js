@@ -1,0 +1,10 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "additive": "/// Kurs evra. `fetch` je upit banci.\npub struct Rates<F> {\n    fetch: F,\n}\n\nimpl<F: FnMut() -> u32> Rates<F> {\n    pub fn new(fetch: F) -> Self {\n        Rates { fetch }\n    }\n\n    /// Uvek pita banku, ma šta da je uključeno.\n    pub fn euro(&mut self) -> u32 {\n        (self.fetch)()\n    }\n}\n\n/// Kurs koji pamti prvi odgovor. Postoji samo uz feature.\n#[cfg(feature = \"cache\")]\npub struct Cached<F> {\n    rates: Rates<F>,\n    last: Option<u32>,\n}\n\n#[cfg(feature = \"cache\")]\nimpl<F: FnMut() -> u32> Cached<F> {\n    /// Ko hoće pamćenje, napiše to u svom kodu.\n    pub fn new(rates: Rates<F>) -> Self {\n        Cached { rates, last: None }\n    }\n\n    pub fn euro(&mut self) -> u32 {\n        *self.last.get_or_insert_with(|| self.rates.euro())\n    }\n}\n",
+  "negative": "/// Kurs evra. `fetch` je upit banci.\npub struct Rates<F> {\n    fetch: F,\n    last: Option<u32>,\n}\n\nimpl<F: FnMut() -> u32> Rates<F> {\n    pub fn new(fetch: F) -> Self {\n        Rates { fetch, last: None }\n    }\n\n    /// Pamti prvi odgovor banke, osim kad je pamćenje isključeno.\n    pub fn euro(&mut self) -> u32 {\n        // Tačno ili netačno je već upisano kad se biblioteka prevede.\n        if cfg!(feature = \"no_cache\") {\n            self.last = None;\n        }\n        *self.last.get_or_insert_with(&mut self.fetch)\n    }\n}\n",
+  "positive": "/// Kurs evra. `fetch` je upit banci.\npub struct Rates<F> {\n    fetch: F,\n    last: Option<u32>,\n}\n\nimpl<F: FnMut() -> u32> Rates<F> {\n    pub fn new(fetch: F) -> Self {\n        Rates { fetch, last: None }\n    }\n\n    /// Pamti prvi odgovor banke samo ako je pamćenje uključeno.\n    pub fn euro(&mut self) -> u32 {\n        // Ista metoda, a radi drugo čim bilo ko uključi feature.\n        if cfg!(not(feature = \"cache\")) {\n            self.last = None;\n        }\n        *self.last.get_or_insert_with(&mut self.fetch)\n    }\n}\n"
+ },
+ "bench": {},
+ "concepts": []
+};

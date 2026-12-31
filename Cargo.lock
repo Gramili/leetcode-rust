@@ -2991,6 +2991,10 @@ name = "leetcode_types"
 version = "0.1.0"
 
 [[package]]
+name = "mem_aliasing_rules"
+version = "0.1.0"
+
+[[package]]
 name = "mem_alignment"
 version = "0.1.0"
 
@@ -3019,6 +3023,14 @@ name = "mem_binding_modes"
 version = "0.1.0"
 
 [[package]]
+name = "mem_bit_flags"
+version = "0.1.0"
+
+[[package]]
+name = "mem_borrow_end"
+version = "0.1.0"
+
+[[package]]
 name = "mem_borrowing"
 version = "0.1.0"
 
@@ -3039,6 +3051,14 @@ name = "mem_bump_allocation"
 version = "0.1.0"
 
 [[package]]
+name = "mem_c_strings"
+version = "0.1.0"
+
+[[package]]
+name = "mem_cache_levels"
+version = "0.1.0"
+
+[[package]]
 name = "mem_cache_lines"
 version = "0.1.0"
 
@@ -3051,7 +3071,27 @@ name = "mem_channels_memory"
 version = "0.1.0"
 
 [[package]]
+name = "mem_closure_captures"
+version = "0.1.0"
+
+[[package]]
 name = "mem_closures"
+version = "0.1.0"
+
+[[package]]
+name = "mem_collect_in_place"
+version = "0.1.0"
+
+[[package]]
+name = "mem_compare_and_swap"
+version = "0.1.0"
+
+[[package]]
+name = "mem_constant_promotion"
+version = "0.1.0"
+
+[[package]]
+name = "mem_counting_allocator"
 version = "0.1.0"
 
 [[package]]
@@ -3067,7 +3107,15 @@ name = "mem_drop_order"
 version = "0.1.0"
 
 [[package]]
+name = "mem_dynamically_sized"
+version = "0.1.0"
+
+[[package]]
 name = "mem_enum_size"
+version = "0.1.0"
+
+[[package]]
+name = "mem_executable_sections"
 version = "0.1.0"
 
 [[package]]
@@ -3090,6 +3138,10 @@ name = "mem_for_loop"
 version = "0.1.0"
 
 [[package]]
+name = "mem_future_size"
+version = "0.1.0"
+
+[[package]]
 name = "mem_generics"
 version = "0.1.0"
 
@@ -3098,11 +3150,22 @@ name = "mem_hash_map_layout"
 version = "0.1.0"
 
 [[package]]
+name = "mem_index_links"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "mem_integer_bytes"
 version = "0.1.0"
 
 [[package]]
 name = "mem_iterator_chains"
+version = "0.1.0"
+
+[[package]]
+name = "mem_large_arrays"
 version = "0.1.0"
 
 [[package]]
@@ -3129,6 +3192,13 @@ name = "mem_mutable_slices"
 version = "0.1.0"
 
 [[package]]
+name = "mem_mutex_cost"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "mem_nested_flat_vec"
 version = "0.1.0"
 
@@ -3145,6 +3215,10 @@ name = "mem_partial_moves"
 version = "0.1.0"
 
 [[package]]
+name = "mem_peak_memory"
+version = "0.1.0"
+
+[[package]]
 name = "mem_raw_pointers"
 version = "0.1.0"
 
@@ -3154,6 +3228,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_rc_make_mut"
+version = "0.1.0"
+
+[[package]]
+name = "mem_rc_new_cyclic"
 version = "0.1.0"
 
 [[package]]
@@ -3170,6 +3248,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_refcell_runtime"
+version = "0.1.0"
+
+[[package]]
+name = "mem_register_arguments"
 version = "0.1.0"
 
 [[package]]
@@ -3245,6 +3327,10 @@ name = "mem_thread_local_storage"
 version = "0.1.0"
 
 [[package]]
+name = "mem_thread_stacks"
+version = "0.1.0"
+
+[[package]]
 name = "mem_threads"
 version = "0.1.0"
 
@@ -3253,11 +3339,23 @@ name = "mem_trait_objects"
 version = "0.1.0"
 
 [[package]]
+name = "mem_trait_upcasting"
+version = "0.1.0"
+
+[[package]]
+name = "mem_two_phase_borrows"
+version = "0.1.0"
+
+[[package]]
 name = "mem_uninitialized_memory"
 version = "0.1.0"
 
 [[package]]
 name = "mem_union_transmute"
+version = "0.1.0"
+
+[[package]]
+name = "mem_use_after_free"
 version = "0.1.0"
 
 [[package]]
@@ -3289,11 +3387,19 @@ name = "mem_vec_reuse"
 version = "0.1.0"
 
 [[package]]
+name = "mem_vec_shrink"
+version = "0.1.0"
+
+[[package]]
 name = "mem_virtual_memory"
 version = "0.1.0"
 
 [[package]]
 name = "mem_zero_sized"
+version = "0.1.0"
+
+[[package]]
+name = "mem_zeroed_allocation"
 version = "0.1.0"
 
 [[package]]
@@ -3315,6 +3421,14 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_adapter"
+version = "0.1.0"
+
+[[package]]
+name = "pat_additive_features"
+version = "0.1.0"
+
+[[package]]
+name = "pat_arc_snapshot"
 version = "0.1.0"
 
 [[package]]
@@ -3345,6 +3459,10 @@ name = "pat_borrowed_lookup"
 version = "0.1.0"
 
 [[package]]
+name = "pat_bounds_on_impl"
+version = "0.1.0"
+
+[[package]]
 name = "pat_bridge"
 version = "0.1.0"
 
@@ -3357,6 +3475,18 @@ name = "pat_builder"
 version = "0.1.0"
 
 [[package]]
+name = "pat_cached_sort_key"
+version = "0.1.0"
+
+[[package]]
+name = "pat_cancellation"
+version = "0.1.0"
+
+[[package]]
+name = "pat_capability_token"
+version = "0.1.0"
+
+[[package]]
 name = "pat_chain_of_responsibility"
 version = "0.1.0"
 
@@ -3365,11 +3495,31 @@ name = "pat_channels"
 version = "0.1.0"
 
 [[package]]
+name = "pat_char_boundaries"
+version = "0.1.0"
+
+[[package]]
+name = "pat_cheap_clone_handle"
+version = "0.1.0"
+
+[[package]]
+name = "pat_check_then_act"
+version = "0.1.0"
+
+[[package]]
+name = "pat_closure_bounds"
+version = "0.1.0"
+
+[[package]]
 name = "pat_collect_errors"
 version = "0.1.0"
 
 [[package]]
 name = "pat_collect_result"
+version = "0.1.0"
+
+[[package]]
+name = "pat_collect_then_apply"
 version = "0.1.0"
 
 [[package]]
@@ -3385,7 +3535,19 @@ name = "pat_condvar"
 version = "0.1.0"
 
 [[package]]
+name = "pat_const_assert"
+version = "0.1.0"
+
+[[package]]
 name = "pat_const_generics"
+version = "0.1.0"
+
+[[package]]
+name = "pat_control_flow"
+version = "0.1.0"
+
+[[package]]
+name = "pat_conversion_names"
 version = "0.1.0"
 
 [[package]]
@@ -3401,6 +3563,10 @@ name = "pat_decorator"
 version = "0.1.0"
 
 [[package]]
+name = "pat_default_methods"
+version = "0.1.0"
+
+[[package]]
 name = "pat_deref_polymorphism"
 version = "0.1.0"
 
@@ -3409,11 +3575,23 @@ name = "pat_dispatch"
 version = "0.1.0"
 
 [[package]]
+name = "pat_display_fragment"
+version = "0.1.0"
+
+[[package]]
 name = "pat_dyn_compatible"
 version = "0.1.0"
 
 [[package]]
 name = "pat_entry_api"
+version = "0.1.0"
+
+[[package]]
+name = "pat_enum_not_any"
+version = "0.1.0"
+
+[[package]]
+name = "pat_enum_not_bool"
 version = "0.1.0"
 
 [[package]]
@@ -3426,6 +3604,18 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_error_enum"
+version = "0.1.0"
+
+[[package]]
+name = "pat_error_kind"
+version = "0.1.0"
+
+[[package]]
+name = "pat_exit_code"
+version = "0.1.0"
+
+[[package]]
+name = "pat_expect_lint"
 version = "0.1.0"
 
 [[package]]
@@ -3458,6 +3648,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_from_errors"
+version = "0.1.0"
+
+[[package]]
+name = "pat_from_iterator"
 version = "0.1.0"
 
 [[package]]
@@ -3505,7 +3699,15 @@ name = "pat_lazy_lock"
 version = "0.1.0"
 
 [[package]]
+name = "pat_lazy_side_effects"
+version = "0.1.0"
+
+[[package]]
 name = "pat_let_else"
+version = "0.1.0"
+
+[[package]]
+name = "pat_local_then_merge"
 version = "0.1.0"
 
 [[package]]
@@ -3521,6 +3723,10 @@ name = "pat_macro_repetition"
 version = "0.1.0"
 
 [[package]]
+name = "pat_manual_clone"
+version = "0.1.0"
+
+[[package]]
 name = "pat_match_exhaustive"
 version = "0.1.0"
 
@@ -3530,6 +3736,14 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_memento"
+version = "0.1.0"
+
+[[package]]
+name = "pat_model_tests"
+version = "0.1.0"
+
+[[package]]
+name = "pat_multi_key_order"
 version = "0.1.0"
 
 [[package]]
@@ -3549,11 +3763,19 @@ name = "pat_observer"
 version = "0.1.0"
 
 [[package]]
+name = "pat_operator_traits"
+version = "0.1.0"
+
+[[package]]
 name = "pat_option_combinators"
 version = "0.1.0"
 
 [[package]]
 name = "pat_options_default"
+version = "0.1.0"
+
+[[package]]
+name = "pat_owned_struct"
 version = "0.1.0"
 
 [[package]]
@@ -3565,11 +3787,27 @@ name = "pat_parse_dont_validate"
 version = "0.1.0"
 
 [[package]]
+name = "pat_path_not_string"
+version = "0.1.0"
+
+[[package]]
+name = "pat_peekable_lexer"
+version = "0.1.0"
+
+[[package]]
+name = "pat_private_fields"
+version = "0.1.0"
+
+[[package]]
 name = "pat_prototype"
 version = "0.1.0"
 
 [[package]]
 name = "pat_proxy"
+version = "0.1.0"
+
+[[package]]
+name = "pat_public_api"
 version = "0.1.0"
 
 [[package]]
@@ -3637,6 +3875,10 @@ name = "pat_string_capacity"
 version = "0.1.0"
 
 [[package]]
+name = "pat_table_tests"
+version = "0.1.0"
+
+[[package]]
 name = "pat_take_replace"
 version = "0.1.0"
 
@@ -3646,6 +3888,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_total_order"
+version = "0.1.0"
+
+[[package]]
+name = "pat_track_caller"
 version = "0.1.0"
 
 [[package]]

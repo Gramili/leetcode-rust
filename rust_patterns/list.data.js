@@ -5,6 +5,26 @@ window.LC_LIST = {
  "store": "leetcode-rust_patterns",
  "rows": [
   {
+   "title": "Additive features",
+   "summary": "Cargo spaja feature-e svih paketa u jednu kopiju biblioteke, pa feature sme samo da doda nešto, a ne da isključi ili promeni.",
+   "page": "additive_features/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Feature dodaje tip, a kod bira"
+  },
+  {
+   "title": "Snapshot behind Arc",
+   "summary": "RwLock čuva samo pokazivač: zahtev ga kopira i pusti bravu, pa do kraja vidi istu verziju podešavanja, a objava ne čeka spore čitaoce.",
+   "page": "arc_snapshot/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Snimak iza Arc-a"
+  },
+  {
    "title": "Arena indices instead of Rc<RefCell>",
    "summary": "Čvorovi sa vezama u oba smera stoje u jednom nizu, a veza je redni broj, pa krug ne zadržava memoriju.",
    "page": "arena_indices/index.html",
@@ -65,6 +85,16 @@ window.LC_LIST = {
    "best": "get(&str)"
   },
   {
+   "title": "Bounds on impl, not on struct",
+   "summary": "Uslov na strukturi mora da se ponovi u svakom potpisu koji je pominje; na metodama stoji samo gde se koristi.",
+   "page": "bounds_on_impl/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Uslov samo gde se koristi"
+  },
+  {
    "title": "Reuse the read buffer",
    "summary": "Isti String za svaki red, uz clear pre čitanja: memorija se traži samo za najduži red. Bez clear se broji pogrešno.",
    "page": "buffer_reuse/index.html",
@@ -75,6 +105,36 @@ window.LC_LIST = {
    "best": "read_line u isti String"
   },
   {
+   "title": "Cached sort key",
+   "summary": "sort_by_key pravi po dva ključa za svako poređenje, a sort_by_cached_key po jedan za svaki element. Kad je ključ jeftin, pamćenje gubi.",
+   "page": "cached_sort_key/index.html",
+   "group": "Iterators",
+   "time": "O(m · n + n log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "sort_by_cached_key"
+  },
+  {
+   "title": "Cooperative cancellation",
+   "summary": "Dug posao sam gleda oznaku pred svaki spor korak i stane. Vraća samo cele delove, i ishod kaže da je nepotpun.",
+   "page": "cancellation/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "Provera po strani, imenovan ishod"
+  },
+  {
+   "title": "Capability token",
+   "summary": "Opasna radnja traži vrednost koju pravi samo provera. Kad je ta vrednost pozajmica iz spiska prava, ne može ni da zastari.",
+   "page": "capability_token/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "AdminToken<'a>"
+  },
+  {
    "title": "Channels instead of shared state",
    "summary": "Niti šalju rezultate kroz mpsc umesto da ih ostavljaju u Arc<Mutex<Vec>>: vidi se prvi rezultat, i zna se kada je kraj.",
    "page": "channels/index.html",
@@ -83,6 +143,46 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Kanal"
+  },
+  {
+   "title": "Char boundaries instead of byte indices",
+   "summary": "Broj bajtova je ograničenje, a ne mesto za rez: prvo nađi granicu znaka, pa seci, da slovo sa kvačicom ne obori program.",
+   "page": "char_boundaries/index.html",
+   "group": "Strings and memory",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "floor_char_boundary"
+  },
+  {
+   "title": "Cheap clone handle",
+   "summary": "Klijent u sebi drži Arc, pa se kopira kao ručka: zajedničko stoji iza Arc-a, a ono što svako ima svoje pored njega.",
+   "page": "cheap_clone_handle/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Ručka sa svojim delom"
+  },
+  {
+   "title": "Check and act under one lock",
+   "summary": "Provera i izmena su jedna metoda pod jednom bravom, jer odgovor „ima mesta“ važi samo dok je brava zaključana.",
+   "page": "check_then_act/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Provera i upis u jednoj metodi"
+  },
+  {
+   "title": "Least demanding closure bound",
+   "summary": "FnOnce ako funkcija zatvorenje zove jednom, FnMut ako ga zove redom više puta, a Fn tek kad ga zove uporedo ili kroz &self.",
+   "page": "closure_bounds/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "FnMut za posao, FnOnce za rezervu"
   },
   {
    "title": "Collect all errors",
@@ -105,6 +205,16 @@ window.LC_LIST = {
    "best": "collect u Result"
   },
   {
+   "title": "Collect changes, then apply",
+   "summary": "Kad prolaz kroz zbirku treba da je menja: prvo se izmene skupe u spisak, pa se primene, i sve odluke vide isto stanje.",
+   "page": "collect_then_apply/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Spisak izmena, pa primena"
+  },
+  {
    "title": "Condvar instead of a busy loop",
    "summary": "Nit spava dok uslov ne bude ispunjen, i proverava ga pod bravom posle svakog buđenja: wait_while umesto petlje koja pita ili jednog if.",
    "page": "condvar/index.html",
@@ -115,6 +225,16 @@ window.LC_LIST = {
    "best": "Condvar sa wait_while"
   },
   {
+   "title": "Compile-time assertions",
+   "summary": "Pravilo o konstantama, kao uređena tabela ili veličina strukture, proverava kompajler: const _: () = assert!(…).",
+   "page": "const_assert/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "assert! u konstanti"
+  },
+  {
    "title": "Const generics for sizes",
    "summary": "Broj redova i kolona kao deo tipa: tabele koje se ne slažu ne mogu ni da se pomnože, umesto da daju pogrešan račun.",
    "page": "const_generics/index.html",
@@ -123,6 +243,26 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Const generics"
+  },
+  {
+   "title": "ControlFlow for early exit",
+   "summary": "Break prekida obilazak stabla na svim nivoima i nosi odgovor. Zastavicu petlje iznad ne gledaju, a Err bi od odgovora napravio grešku.",
+   "page": "control_flow/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "ControlFlow i try_fold"
+  },
+  {
+   "title": "as_, to_ and into_ conversions",
+   "summary": "Prefiks metode kaže šta se dobija i šta košta: as_ je pogled, to_ pravi novo, a into_ predaje original bez kopije.",
+   "page": "conversion_names/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "as_, to_, into_"
   },
   {
    "title": "Cow instead of always cloning",
@@ -145,6 +285,16 @@ window.LC_LIST = {
    "best": "from_fn i impl Iterator"
   },
   {
+   "title": "Small required core, default methods",
+   "summary": "Trait traži samo ono što se ne može izračunati, a ostale metode napiše jednom, preko tog jezgra.",
+   "page": "default_methods/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "count, i dve podrazumevane"
+  },
+  {
    "title": "Composition instead of Deref inheritance",
    "summary": "Antiobrazac: Deref daje tuđe metode, ali one nikad ne zovu tvoje, pa se pravilo tiho zaobiđe. Zamena je privatno polje sa izričitim prosleđivanjem.",
    "page": "deref_polymorphism/index.html",
@@ -165,6 +315,16 @@ window.LC_LIST = {
    "best": "Enum i match"
   },
   {
+   "title": "Return impl Display instead of String",
+   "summary": "Funkcija koja pravi deo većeg teksta vraća uputstvo za ispis, pa međutekstova nema; širinu iz zagrada mora sama da primeni kroz f.pad.",
+   "page": "display_fragment/index.html",
+   "group": "Strings and memory",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "impl Display sa f.pad"
+  },
+  {
    "title": "Dyn-compatible trait",
    "summary": "Zašto dyn odbije trait (E0038): u tabelu staje samo jedna adresa po metodi. Osnovni trait za vrste, a pogodnosti u drugom.",
    "page": "dyn_compatible/index.html",
@@ -183,6 +343,26 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "match nad Entry"
+  },
+  {
+   "title": "Enum instead of Any",
+   "summary": "downcast_ref za nov tip tiho vrati None, a match nad enumom ga traži još pri prevođenju. Any ostaje za tipove koje program ne zna.",
+   "page": "enum_not_any/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Enum i match"
+  },
+  {
+   "title": "Enum instead of bool arguments",
+   "summary": "Dva bool argumenta mogu da se zamene a da se sve prevede; enum u pozivu kaže na koje pitanje odgovara, i zamena se ne prevodi.",
+   "page": "enum_not_bool/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Enum za svako pitanje"
   },
   {
    "title": "Enum state instead of flags",
@@ -213,6 +393,36 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Enum sa From i source"
+  },
+  {
+   "title": "Opaque error with kind()",
+   "summary": "Biblioteka napolje pokazuje vrstu greške, a ne ono što je unutra, pa sme da se menja a da tuđ kod ne pukne.",
+   "page": "error_kind/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Neprozirna greška sa kind()"
+  },
+  {
+   "title": "ExitCode instead of process::exit",
+   "summary": "process::exit ne pušta nijedan Drop, pa se bafer izgubi, a katanac ostane; main vraća ExitCode tek kad je sve počišćeno.",
+   "page": "exit_code/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "main -> ExitCode"
+  },
+  {
+   "title": "#[expect] instead of #[allow]",
+   "summary": "Upozorenje utišano sa expect javi se kad razlog prođe, pa stara oznaka ne sakrije nov kvar.",
+   "page": "expect_lint/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "#[expect] uz svaku funkciju"
   },
   {
    "title": "Explicit close instead of Drop",
@@ -263,6 +473,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "From gde tip određuje značenje, map_err gde ne"
+  },
+  {
+   "title": "FromIterator and Extend for your own type",
+   "summary": "collect i extend u sopstvenu zbirku, sa pravilom na jednom mestu; collect u Result napravi celu ili nijednu.",
+   "page": "from_iterator/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "FromIterator preko Extend"
   },
   {
    "title": "FromStr and Display round trip",
@@ -355,6 +575,16 @@ window.LC_LIST = {
    "best": "LazyLock"
   },
   {
+   "title": "No side effects in map",
+   "summary": "Izmena u map-u se desi onoliko puta i onim redom koliko kraj lanca zatraži; lanac neka računa, a petlja for menja.",
+   "page": "lazy_side_effects/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Lanac računa, for menja"
+  },
+  {
    "title": "Let-else and guard clauses",
    "summary": "Provera koja ne prolazi odmah napušta funkciju, sa odgovorom u sledećem redu, pa posao ostaje na kraju i bez uvlačenja.",
    "page": "let_else/index.html",
@@ -363,6 +593,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "let else i rani izlaz"
+  },
+  {
+   "title": "Local results, then merge",
+   "summary": "Svaka nit broji u svojoj mapi, a mape se spoje jednom, posle join. Brave nema, ali se spajaju brojevi, a ne gotovi odgovori.",
+   "page": "local_then_merge/index.html",
+   "group": "Concurrency",
+   "time": "O(n / niti + različitih · niti)",
+   "space": "O(različitih · niti)",
+   "solutions": 3,
+   "best": "Mapa po niti, spajanje na kraju"
   },
   {
    "title": "Lock ordering",
@@ -395,6 +635,16 @@ window.LC_LIST = {
    "best": "Funkcija, a makro samo za impl"
   },
   {
+   "title": "Manual Clone instead of derive",
+   "summary": "derive(Clone) traži T: Clone i kad je unutra samo Arc<T>; ručni impl kopira ručku bez uslova za sadržaj.",
+   "page": "manual_clone/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "impl<T> Clone bez uslova"
+  },
+  {
    "title": "Exhaustive match instead of wildcard",
    "summary": "Match bez grane _ ne da programu da se prevede dok svako novo stanje ne dobije svoj odgovor.",
    "page": "match_exhaustive/index.html",
@@ -403,6 +653,26 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Potpun match"
+  },
+  {
+   "title": "Test against a simple model",
+   "summary": "Iste slučajne operacije idu na brz kod i na prost, očigledno tačan model; niz koji pokaže razliku se smanji na nekoliko koraka.",
+   "page": "model_tests/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Model i smanjivanje"
+  },
+  {
+   "title": "Multi-key ordering",
+   "summary": "Redosled po više ključeva: derive(Ord) ga krije u rasporedu polja, torka kopira tekst, a cmp i then_with ga pišu otvoreno.",
+   "page": "multi_key_order/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "cmp i then_with"
   },
   {
    "title": "#[must_use]",
@@ -435,6 +705,16 @@ window.LC_LIST = {
    "best": "#[non_exhaustive]"
   },
   {
+   "title": "Operator traits only when obvious",
+   "summary": "Znak + ima smisla kad su obe strane iste vrste i redosled ne menja ishod. Za sve ostalo treba metoda čije ime kaže šta se dešava.",
+   "page": "operator_traits/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Add za Rsd"
+  },
+  {
    "title": "Option combinators instead of nested match",
    "summary": "Koraci od kojih svaki može da ne nađe ništa ređaju se u lanac, pa se rezerva piše jednom, a ne u svakoj grani.",
    "page": "option_combinators/index.html",
@@ -455,6 +735,16 @@ window.LC_LIST = {
    "best": "Struktura podešavanja"
   },
   {
+   "title": "Owned struct instead of a lifetime parameter",
+   "summary": "Struktura koja se čuva neka bude vlasnik svojih vrednosti; pogled u polju je veže za tuđ tekst i oznaku širi kroz sve potpise.",
+   "page": "owned_struct/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Struktura sa String poljima"
+  },
+  {
    "title": "Panic or Result",
    "summary": "Neuspeh koji se očekuje vrati kao Err, a prekršeno pravilo programa prekini panikom koja kaže koje je.",
    "page": "panic_or_result/index.html",
@@ -473,6 +763,46 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Email::parse() -> Result"
+  },
+  {
+   "title": "Path instead of String",
+   "summary": "Putanja ima delove, pa se ne lepi kao tekst: join i with_extension znaju granice, a naziv koji stiže spolja se proveri deo po deo.",
+   "page": "path_not_string/index.html",
+   "group": "Strings and memory",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Path uz proveru delova"
+  },
+  {
+   "title": "Peekable instead of a flag",
+   "summary": "next_if uzme sledeći znak samo ako odgovara. take_while pojede jedan previše, pa od bar 100 nastane tačno 100.",
+   "page": "peekable_lexer/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Peekable i next_if"
+  },
+  {
+   "title": "Private fields for invariants",
+   "summary": "Pravilo koje vezuje dva polja važi samo ako u njih niko spolja ne može da upiše, a izmena menja oba odjednom.",
+   "page": "private_fields/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Privatna polja i move_to"
+  },
+  {
+   "title": "Re-export the public API",
+   "summary": "Moduli su privatni, a pub use u korenu daje spisak javnih imena, pa premeštanje fajla ne kvari tuđi use.",
+   "page": "public_api/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Privatan mod, pub use u korenu"
   },
   {
    "title": "Question mark instead of unwrap",
@@ -605,6 +935,16 @@ window.LC_LIST = {
    "best": "with_capacity"
   },
   {
+   "title": "Table-driven tests",
+   "summary": "Slučajevi stoje u tabeli sa nazivom, petlja prođe sve, a test padne jednom, sa spiskom svega što se ne slaže.",
+   "page": "table_tests/index.html",
+   "group": "Modules and testing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Tabela sa nazivom i spiskom neslaganja"
+  },
+  {
    "title": "Take and replace instead of clone",
    "summary": "Vrednost iza &mut se iznosi tako što u polju ostane jeftina zamena, pa prelaz stanja ne kopira sadržaj.",
    "page": "take_replace/index.html",
@@ -623,6 +963,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 4,
    "best": "f64::total_cmp"
+  },
+  {
+   "title": "#[track_caller]",
+   "summary": "Panika iz pomoćne funkcije pokaže red onoga ko ju je pogrešno pozvao, ako oznaka stoji na svakoj funkciji između.",
+   "page": "track_caller/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "#[track_caller] na celom lancu"
   },
   {
    "title": "TryFrom instead of as",
@@ -661,6 +1011,9 @@ window.LC_LIST = {
   "O(n)",
   "",
   "O(k · s)",
-  "O(najduži red)"
+  "O(m · n + n log n)",
+  "O(n / niti + različitih · niti)",
+  "O(najduži red)",
+  "O(različitih · niti)"
  ]
 };

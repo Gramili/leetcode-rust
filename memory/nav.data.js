@@ -8,6 +8,11 @@ window.LC_NAV = {
    "page": "closures/index.html"
   },
   {
+   "title": "Closures capture fields",
+   "group": "Ownership",
+   "page": "closure_captures/index.html"
+  },
+  {
    "title": "Drop order",
    "group": "Ownership",
    "page": "drop_order/index.html"
@@ -36,6 +41,11 @@ window.LC_NAV = {
    "title": "Take, replace and swap",
    "group": "Ownership",
    "page": "take_replace_swap/index.html"
+  },
+  {
+   "title": "Aliasing rules",
+   "group": "Borrowing",
+   "page": "aliasing_rules/index.html"
   },
   {
    "title": "Cell and OnceCell",
@@ -93,6 +103,21 @@ window.LC_NAV = {
    "page": "borrowing/index.html"
   },
   {
+   "title": "Two-phase borrows",
+   "group": "Borrowing",
+   "page": "two_phase_borrows/index.html"
+  },
+  {
+   "title": "Where a borrow ends",
+   "group": "Borrowing",
+   "page": "borrow_end/index.html"
+  },
+  {
+   "title": "Arguments in registers",
+   "group": "Stack",
+   "page": "register_arguments/index.html"
+  },
+  {
    "title": "Function calls and stack frames",
    "group": "Stack",
    "page": "stack_frames/index.html"
@@ -101,6 +126,11 @@ window.LC_NAV = {
    "title": "Iterator chains",
    "group": "Stack",
    "page": "iterator_chains/index.html"
+  },
+  {
+   "title": "Large arrays and the stack",
+   "group": "Stack",
+   "page": "large_arrays/index.html"
   },
   {
    "title": "Panic and unwinding",
@@ -126,6 +156,11 @@ window.LC_NAV = {
    "title": "Temporaries",
    "group": "Stack",
    "page": "temporaries/index.html"
+  },
+  {
+   "title": "Thread stacks",
+   "group": "Stack",
+   "page": "thread_stacks/index.html"
   },
   {
    "title": "Uninitialized memory",
@@ -158,6 +193,21 @@ window.LC_NAV = {
    "page": "utf8_chars/index.html"
   },
   {
+   "title": "Collect in place",
+   "group": "Heap",
+   "page": "collect_in_place/index.html"
+  },
+  {
+   "title": "Counting allocator",
+   "group": "Heap",
+   "page": "counting_allocator/index.html"
+  },
+  {
+   "title": "CString and foreign code",
+   "group": "Heap",
+   "page": "c_strings/index.html"
+  },
+  {
    "title": "HashMap in memory",
    "group": "Heap",
    "page": "hash_map_layout/index.html"
@@ -178,9 +228,19 @@ window.LC_NAV = {
    "page": "nested_flat_vec/index.html"
   },
   {
+   "title": "Peak memory",
+   "group": "Heap",
+   "page": "peak_memory/index.html"
+  },
+  {
    "title": "Reusing a Vec",
    "group": "Heap",
    "page": "vec_reuse/index.html"
+  },
+  {
+   "title": "Shrinking a Vec",
+   "group": "Heap",
+   "page": "vec_shrink/index.html"
   },
   {
    "title": "String building",
@@ -191,6 +251,11 @@ window.LC_NAV = {
    "title": "String, &str and bytes",
    "group": "Heap",
    "page": "string_slices/index.html"
+  },
+  {
+   "title": "Use after free",
+   "group": "Heap",
+   "page": "use_after_free/index.html"
   },
   {
    "title": "Vec growth and reallocation",
@@ -218,6 +283,11 @@ window.LC_NAV = {
    "page": "allocator/index.html"
   },
   {
+   "title": "Zeroed allocation",
+   "group": "Heap",
+   "page": "zeroed_allocation/index.html"
+  },
+  {
    "title": "Box and linked nodes",
    "group": "Smart pointers",
    "page": "box_list/index.html"
@@ -238,6 +308,11 @@ window.LC_NAV = {
    "page": "cow_memory/index.html"
   },
   {
+   "title": "Dynamically sized types",
+   "group": "Smart pointers",
+   "page": "dynamically_sized/index.html"
+  },
+  {
    "title": "Rc, cycles and Weak",
    "group": "Smart pointers",
    "page": "rc_counts/index.html"
@@ -246,6 +321,11 @@ window.LC_NAV = {
    "title": "Rc::make_mut and copy on write",
    "group": "Smart pointers",
    "page": "rc_make_mut/index.html"
+  },
+  {
+   "title": "Rc::new_cyclic",
+   "group": "Smart pointers",
+   "page": "rc_new_cyclic/index.html"
   },
   {
    "title": "Rc::try_unwrap",
@@ -258,6 +338,16 @@ window.LC_NAV = {
    "page": "shared_strings/index.html"
   },
   {
+   "title": "Trait upcasting",
+   "group": "Smart pointers",
+   "page": "trait_upcasting/index.html"
+  },
+  {
+   "title": "Constant promotion",
+   "group": "Static",
+   "page": "constant_promotion/index.html"
+  },
+  {
    "title": "Static memory",
    "group": "Static",
    "page": "static_memory/index.html"
@@ -266,6 +356,11 @@ window.LC_NAV = {
    "title": "Thread-local storage",
    "group": "Static",
    "page": "thread_local_storage/index.html"
+  },
+  {
+   "title": "What is in the executable",
+   "group": "Static",
+   "page": "executable_sections/index.html"
   },
   {
    "title": "Alignment",
@@ -278,9 +373,19 @@ window.LC_NAV = {
    "page": "struct_of_arrays/index.html"
   },
   {
+   "title": "Cache levels",
+   "group": "Layout",
+   "page": "cache_levels/index.html"
+  },
+  {
    "title": "Cache lines",
    "group": "Layout",
    "page": "cache_lines/index.html"
+  },
+  {
+   "title": "Flags in one byte",
+   "group": "Layout",
+   "page": "bit_flags/index.html"
   },
   {
    "title": "Floats in memory",
@@ -288,9 +393,19 @@ window.LC_NAV = {
    "page": "float_bits/index.html"
   },
   {
+   "title": "Future size",
+   "group": "Layout",
+   "page": "future_size/index.html"
+  },
+  {
    "title": "Generics and monomorphization",
    "group": "Layout",
    "page": "generics/index.html"
+  },
+  {
+   "title": "Indices instead of pointers",
+   "group": "Layout",
+   "page": "index_links/index.html"
   },
   {
    "title": "Numbers in bytes",
@@ -348,6 +463,11 @@ window.LC_NAV = {
    "page": "channels_memory/index.html"
   },
   {
+   "title": "Compare-and-swap and ABA",
+   "group": "Concurrency",
+   "page": "compare_and_swap/index.html"
+  },
+  {
    "title": "False sharing",
    "group": "Concurrency",
    "page": "false_sharing/index.html"
@@ -376,6 +496,11 @@ window.LC_NAV = {
    "title": "Threads and Arc",
    "group": "Concurrency",
    "page": "threads/index.html"
+  },
+  {
+   "title": "What a Mutex costs",
+   "group": "Concurrency",
+   "page": "mutex_cost/index.html"
   }
  ]
 };

@@ -1,0 +1,5 @@
+[package]
+name = "pat_multi_key_order"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

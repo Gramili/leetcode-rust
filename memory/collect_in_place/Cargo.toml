@@ -1,0 +1,5 @@
+[package]
+name = "mem_collect_in_place"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -1,0 +1,23 @@
+{
+  "imena": [
+    {"n": 10, "borrowed": 2854.3, "cached": 1044.7, "every_compare": 3109.7},
+    {"n": 100, "borrowed": 103363.8, "cached": 16587.3, "every_compare": 76426.1},
+    {"n": 1000, "borrowed": 1844399.8, "cached": 181778.1, "every_compare": 1168587.8},
+    {"n": 10000, "borrowed": 25570705.0, "cached": 2164204.8, "every_compare": 15725665.0},
+    {"n": 100000, "borrowed": 335049951.0, "cached": 30348451.0, "every_compare": 203548589.0}
+  ],
+  "uredjena": [
+    {"n": 10, "borrowed": 1210.2, "cached": 600.1, "every_compare": 913.3},
+    {"n": 100, "borrowed": 17939.5, "cached": 7755.2, "every_compare": 9462.6},
+    {"n": 1000, "borrowed": 194450.4, "cached": 79355.4, "every_compare": 98525.9},
+    {"n": 10000, "borrowed": 1981046.2, "cached": 819250.2, "every_compare": 1025498.9},
+    {"n": 100000, "borrowed": 21333504.0, "cached": 10385305.0, "every_compare": 11632819.0}
+  ],
+  "jeftin": [
+    {"n": 10, "borrowed": 65.9, "cached": 153.1, "every_compare": 65.6},
+    {"n": 100, "borrowed": 1133.7, "cached": 2751.7, "every_compare": 1140.4},
+    {"n": 1000, "borrowed": 7153.1, "cached": 31404.9, "every_compare": 7160.2},
+    {"n": 10000, "borrowed": 82337.2, "cached": 383933.5, "every_compare": 82269.5},
+    {"n": 100000, "borrowed": 1242310.4, "cached": 5062789.0, "every_compare": 1237736.0}
+  ]
+}

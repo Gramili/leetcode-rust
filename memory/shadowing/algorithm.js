@@ -217,7 +217,7 @@
         ["Povezane stranice", `<ul><li><a href="../drop_order/index.html"><b>Drop order</b></a>: kojim redom nestaju obe vrednosti.</li>
           <li><a href="../temporaries/index.html"><b>Temporaries</b></a>: vrednost koja nema nijedno ime živi kraće, a ne duže.</li>
           <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: kad desna strana potroši staru vrednost.</li>
-          <li><a href="../../rust_patterns/raii_guard/index.html"><b>RAII guard</b></a>: vrednosti čije je trajanje cela poenta.</li></ul>`],
+          <li><a href="../../rust_patterns/raii_guard/index.html"><b>RAII guard</b></a>: vrednosti čije je trajanje cela poenta.</li><li><a href="../peak_memory/index.html"><b>Peak memory</b></a>: novo ime ne pušta staro, pa oba drže memoriju.</li></ul>`],
         ["Dokumentacija", `<p>${doc("book/ch03-01-variables-and-mutability.html#shadowing", "Shadowing")}, ${doc("reference/names/scopes.html#pattern-binding-shadowing", "Pattern binding shadowing")}, ${doc("reference/destructors.html", "Destructors")} (o dodeli i kraju bloka) i ${doc("error_codes/E0308.html", "E0308")}.</p>`],
       ],
     },

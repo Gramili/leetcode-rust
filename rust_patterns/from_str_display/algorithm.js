@@ -294,7 +294,7 @@
           <li><a href="../try_from_conversion/index.html"><b>TryFrom instead of as</b></a>: provera na kraju čitanja, da li zbir staje u <code>i64</code>.</li>
           <li><a href="../redacted_debug/index.html"><b>Redacted Debug for secrets</b></a>: <code>Debug</code> koji namerno ne kaže sve.</li>
           <li><a href="../explicit_overflow/index.html"><b>Explicit overflow handling</b></a>: zašto <code>abs</code> nad najmanjim brojem nije bezazlen.</li>
-          <li><a href="../../memory/float_bits/index.html"><b>Floats in memory</b></a>: zašto iznosi nisu <code>f64</code>.</li></ul>`],
+          <li><a href="../../memory/float_bits/index.html"><b>Floats in memory</b></a>: zašto iznosi nisu <code>f64</code>.</li><li><a href="../display_fragment/index.html"><b>Return impl Display instead of String</b></a>: isti <code>Display</code> kao deo većeg teksta, bez ijednog međuteksta, i šta bude sa širinom iz zagrada.</li><li><a href="../model_tests/index.html"><b>Test against a simple model</b></a>: kad postoji prostija verzija, ona sama računa očekivani odgovor; krug upiši pa pročitaj je za slučaj kad je nema.</li></ul>`],
         ["Dokumentacija", `
           <p>${doc("str/trait.FromStr.html", "std::str::FromStr")}, ${doc("fmt/trait.Display.html", "std::fmt::Display")}, ${doc("fmt/trait.Debug.html", "std::fmt::Debug")} i ${doc("fmt/struct.Formatter.html#method.pad_integral", "Formatter::pad_integral")}.</p>`],
       ],

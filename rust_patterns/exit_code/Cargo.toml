@@ -1,0 +1,5 @@
+[package]
+name = "pat_exit_code"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

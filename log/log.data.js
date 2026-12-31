@@ -6851,6 +6851,328 @@ window.LC_LOG = {
      }
     ]
    }
+  },
+  {
+   "when": "2026-12-31 07:48",
+   "done": "2026-12-31 09:41",
+   "title": "Rust patterns do sto, u četiri grupe",
+   "summary": "Vlasništvo i potpisi, tipovi kao garancija, traitovi, iteratori, greške, niti, tekst i putanje, i nova grupa Modules and testing.",
+   "session": "f0550155",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Owned struct instead of a lifetime parameter",
+      "name": "Owned struct instead of a lifetime parameter",
+      "href": "../rust_patterns/owned_struct/index.html"
+     },
+     {
+      "label": "Collect changes, then apply",
+      "name": "Collect changes, then apply",
+      "href": "../rust_patterns/collect_then_apply/index.html"
+     },
+     {
+      "label": "Enum instead of bool arguments",
+      "name": "Enum instead of bool arguments",
+      "href": "../rust_patterns/enum_not_bool/index.html"
+     },
+     {
+      "label": "Private fields for invariants",
+      "name": "Private fields for invariants",
+      "href": "../rust_patterns/private_fields/index.html"
+     },
+     {
+      "label": "Manual Clone instead of derive",
+      "name": "Manual Clone instead of derive",
+      "href": "../rust_patterns/manual_clone/index.html"
+     },
+     {
+      "label": "No side effects in map",
+      "name": "No side effects in map",
+      "href": "../rust_patterns/lazy_side_effects/index.html"
+     },
+     {
+      "label": "ExitCode instead of process::exit",
+      "name": "ExitCode instead of process::exit",
+      "href": "../rust_patterns/exit_code/index.html"
+     },
+     {
+      "label": "Snapshot behind Arc",
+      "name": "Snapshot behind Arc",
+      "href": "../rust_patterns/arc_snapshot/index.html"
+     },
+     {
+      "label": "Check and act under one lock",
+      "name": "Check and act under one lock",
+      "href": "../rust_patterns/check_then_act/index.html"
+     },
+     {
+      "label": "Char boundaries instead of byte indices",
+      "name": "Char boundaries instead of byte indices",
+      "href": "../rust_patterns/char_boundaries/index.html"
+     },
+     {
+      "label": "Cheap clone handle",
+      "name": "Cheap clone handle",
+      "href": "../rust_patterns/cheap_clone_handle/index.html"
+     },
+     {
+      "label": "as_, to_ and into_ conversions",
+      "name": "as_, to_ and into_ conversions",
+      "href": "../rust_patterns/conversion_names/index.html"
+     },
+     {
+      "label": "Least demanding closure bound",
+      "name": "Least demanding closure bound",
+      "href": "../rust_patterns/closure_bounds/index.html"
+     },
+     {
+      "label": "Operator traits only when obvious",
+      "name": "Operator traits only when obvious",
+      "href": "../rust_patterns/operator_traits/index.html"
+     },
+     {
+      "label": "Capability token",
+      "name": "Capability token",
+      "href": "../rust_patterns/capability_token/index.html"
+     },
+     {
+      "label": "Small required core, default methods",
+      "name": "Small required core, default methods",
+      "href": "../rust_patterns/default_methods/index.html"
+     },
+     {
+      "label": "Bounds on impl, not on struct",
+      "name": "Bounds on impl, not on struct",
+      "href": "../rust_patterns/bounds_on_impl/index.html"
+     },
+     {
+      "label": "FromIterator and Extend for your own type",
+      "name": "FromIterator and Extend for your own type",
+      "href": "../rust_patterns/from_iterator/index.html"
+     },
+     {
+      "label": "Multi-key ordering",
+      "name": "Multi-key ordering",
+      "href": "../rust_patterns/multi_key_order/index.html"
+     },
+     {
+      "label": "Enum instead of Any",
+      "name": "Enum instead of Any",
+      "href": "../rust_patterns/enum_not_any/index.html"
+     },
+     {
+      "label": "Peekable instead of a flag",
+      "name": "Peekable instead of a flag",
+      "href": "../rust_patterns/peekable_lexer/index.html"
+     },
+     {
+      "label": "ControlFlow for early exit",
+      "name": "ControlFlow for early exit",
+      "href": "../rust_patterns/control_flow/index.html"
+     },
+     {
+      "label": "Cached sort key",
+      "name": "Cached sort key",
+      "href": "../rust_patterns/cached_sort_key/index.html"
+     },
+     {
+      "label": "Opaque error with kind()",
+      "name": "Opaque error with kind()",
+      "href": "../rust_patterns/error_kind/index.html"
+     },
+     {
+      "label": "#[track_caller]",
+      "name": "#[track_caller]",
+      "href": "../rust_patterns/track_caller/index.html"
+     },
+     {
+      "label": "Local results, then merge",
+      "name": "Local results, then merge",
+      "href": "../rust_patterns/local_then_merge/index.html"
+     },
+     {
+      "label": "Cooperative cancellation",
+      "name": "Cooperative cancellation",
+      "href": "../rust_patterns/cancellation/index.html"
+     },
+     {
+      "label": "Return impl Display instead of String",
+      "name": "Return impl Display instead of String",
+      "href": "../rust_patterns/display_fragment/index.html"
+     },
+     {
+      "label": "Path instead of String",
+      "name": "Path instead of String",
+      "href": "../rust_patterns/path_not_string/index.html"
+     },
+     {
+      "label": "Re-export the public API",
+      "name": "Re-export the public API",
+      "href": "../rust_patterns/public_api/index.html"
+     },
+     {
+      "label": "Additive features",
+      "name": "Additive features",
+      "href": "../rust_patterns/additive_features/index.html"
+     },
+     {
+      "label": "Compile-time assertions",
+      "name": "Compile-time assertions",
+      "href": "../rust_patterns/const_assert/index.html"
+     },
+     {
+      "label": "#[expect] instead of #[allow]",
+      "name": "#[expect] instead of #[allow]",
+      "href": "../rust_patterns/expect_lint/index.html"
+     },
+     {
+      "label": "Table-driven tests",
+      "name": "Table-driven tests",
+      "href": "../rust_patterns/table_tests/index.html"
+     },
+     {
+      "label": "Test against a simple model",
+      "name": "Test against a simple model",
+      "href": "../rust_patterns/model_tests/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-31 07:55",
+   "done": "2026-12-31 10:52",
+   "title": "Memory do sto, u tri grupe",
+   "summary": "Veliki nizovi i stack niti, registri i sadržaj programa, smanjivanje i brojanje memorije, kraj pozajmice, tipovi bez poznate veličine, nivoi keša, cena brave i ABA.",
+   "session": "f0550155",
+   "links": {
+    "memory": [
+     {
+      "label": "Large arrays and the stack",
+      "name": "Large arrays and the stack",
+      "href": "../memory/large_arrays/index.html"
+     },
+     {
+      "label": "Thread stacks",
+      "name": "Thread stacks",
+      "href": "../memory/thread_stacks/index.html"
+     },
+     {
+      "label": "Cache levels",
+      "name": "Cache levels",
+      "href": "../memory/cache_levels/index.html"
+     },
+     {
+      "label": "Shrinking a Vec",
+      "name": "Shrinking a Vec",
+      "href": "../memory/vec_shrink/index.html"
+     },
+     {
+      "label": "Collect in place",
+      "name": "Collect in place",
+      "href": "../memory/collect_in_place/index.html"
+     },
+     {
+      "label": "Where a borrow ends",
+      "name": "Where a borrow ends",
+      "href": "../memory/borrow_end/index.html"
+     },
+     {
+      "label": "Two-phase borrows",
+      "name": "Two-phase borrows",
+      "href": "../memory/two_phase_borrows/index.html"
+     },
+     {
+      "label": "Closures capture fields",
+      "name": "Closures capture fields",
+      "href": "../memory/closure_captures/index.html"
+     },
+     {
+      "label": "Dynamically sized types",
+      "name": "Dynamically sized types",
+      "href": "../memory/dynamically_sized/index.html"
+     },
+     {
+      "label": "What a Mutex costs",
+      "name": "What a Mutex costs",
+      "href": "../memory/mutex_cost/index.html"
+     },
+     {
+      "label": "Zeroed allocation",
+      "name": "Zeroed allocation",
+      "href": "../memory/zeroed_allocation/index.html"
+     },
+     {
+      "label": "Counting allocator",
+      "name": "Counting allocator",
+      "href": "../memory/counting_allocator/index.html"
+     },
+     {
+      "label": "Peak memory",
+      "name": "Peak memory",
+      "href": "../memory/peak_memory/index.html"
+     },
+     {
+      "label": "Use after free",
+      "name": "Use after free",
+      "href": "../memory/use_after_free/index.html"
+     },
+     {
+      "label": "CString and foreign code",
+      "name": "CString and foreign code",
+      "href": "../memory/c_strings/index.html"
+     },
+     {
+      "label": "Rc::new_cyclic",
+      "name": "Rc::new_cyclic",
+      "href": "../memory/rc_new_cyclic/index.html"
+     },
+     {
+      "label": "Trait upcasting",
+      "name": "Trait upcasting",
+      "href": "../memory/trait_upcasting/index.html"
+     },
+     {
+      "label": "Arguments in registers",
+      "name": "Arguments in registers",
+      "href": "../memory/register_arguments/index.html"
+     },
+     {
+      "label": "What is in the executable",
+      "name": "What is in the executable",
+      "href": "../memory/executable_sections/index.html"
+     },
+     {
+      "label": "Constant promotion",
+      "name": "Constant promotion",
+      "href": "../memory/constant_promotion/index.html"
+     },
+     {
+      "label": "Aliasing rules",
+      "name": "Aliasing rules",
+      "href": "../memory/aliasing_rules/index.html"
+     },
+     {
+      "label": "Compare-and-swap and ABA",
+      "name": "Compare-and-swap and ABA",
+      "href": "../memory/compare_and_swap/index.html"
+     },
+     {
+      "label": "Flags in one byte",
+      "name": "Flags in one byte",
+      "href": "../memory/bit_flags/index.html"
+     },
+     {
+      "label": "Indices instead of pointers",
+      "name": "Indices instead of pointers",
+      "href": "../memory/index_links/index.html"
+     },
+     {
+      "label": "Future size",
+      "name": "Future size",
+      "href": "../memory/future_size/index.html"
+     }
+    ]
+   }
   }
  ]
 };

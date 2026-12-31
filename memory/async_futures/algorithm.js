@@ -199,7 +199,7 @@
         ["Povezane stranice", `<ul><li><a href="../self_reference/index.html"><b>Self-referential struct</b></a>: isti kvar u strukturi koju pišeš rukom, i zašto je tamo bolji opseg.</li>
           <li><a href="../closures/index.html"><b>Closures</b></a>: druga vrednost koju prevodilac pravi od koda i uhvaćenih promenljivih.</li>
           <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: zašto je vrednost velika koliko i njeno najveće stanje.</li>
-          <li><a href="../threads/index.html"><b>Threads and Arc</b></a>: svaka nit ima svoj stack.</li></ul>`],
+          <li><a href="../threads/index.html"><b>Threads and Arc</b></a>: svaka nit ima svoj stack.</li><li><a href="../future_size/index.html"><b>Future size</b></a>: šta još poveća tu vrednost: <code>drop</code> koji ne vrati mesto, pozivi napravljeni unapred i argument na svakom nivou.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/future/trait.Future.html" target="_blank" rel="noopener">Future</a>, <a href="https://doc.rust-lang.org/std/task/struct.Waker.html#method.noop" target="_blank" rel="noopener">Waker::noop</a>, <a href="https://doc.rust-lang.org/std/pin/macro.pin.html" target="_blank" rel="noopener">pin!</a>, <a href="https://doc.rust-lang.org/std/pin/index.html" target="_blank" rel="noopener">std::pin</a>, <a href="https://doc.rust-lang.org/reference/expressions/await-expr.html" target="_blank" rel="noopener">await</a> u Rust Reference i <a href="https://doc.rust-lang.org/error_codes/E0728.html" target="_blank" rel="noopener">E0728</a>.</p>`],
       ],
     },

@@ -1,0 +1,9 @@
+{
+  "stablo": [
+    {"n": 256, "boxed": 47.9, "wide_index": 52.2, "small_index": 54.0, "nonzero": 49.3, "scattered": 48.3, "small_spread": 52.3},
+    {"n": 2048, "boxed": 66.0, "wide_index": 70.9, "small_index": 71.7, "nonzero": 64.5, "scattered": 71.5, "small_spread": 74.1},
+    {"n": 16384, "boxed": 134.3, "wide_index": 125.4, "small_index": 115.6, "nonzero": 101.6, "scattered": 159.3, "small_spread": 145.7},
+    {"n": 131072, "boxed": 206.9, "wide_index": 217.2, "small_index": 183.5, "nonzero": 165.6, "scattered": 294.9, "small_spread": 223.4},
+    {"n": 524288, "boxed": 439.3, "wide_index": 306.9, "small_index": 242.7, "nonzero": 227.0, "scattered": 590.5, "small_spread": 405.4}
+  ]
+}

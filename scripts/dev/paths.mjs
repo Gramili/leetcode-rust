@@ -11,8 +11,10 @@ const root = join(import.meta.dirname, "../.."), read = (path) => readFileSync(j
 const UNITS = { algorithms: "Algoritam", data_structures: "Struktura", patterns: "Obrazac", rust_patterns: "Rust obrazac", memory: "Memorija", architecture: "Arhitektura" };
 // Redosled prikaza putanja; nova ide i ovde. Putanje iste grupe (`group`) stoje zajedno.
 const ORDER = ["sliding_window", "binary_search", "stack", "linked_list", "binary_tree", "graphs", "backtracking", "dynamic_programming",
-  "ownership_and_memory", "idiomatic_rust", "threads"];
-const PATH_GROUPS = ["Algorithms and data structures", "Rust"];
+  "hashing", "sorting", "range_queries", "heap",
+  "ownership_and_memory", "borrow_checker", "smart_pointers", "memory_layout", "idiomatic_rust", "error_handling", "traits_and_generics", "api_design", "iterators_and_closures", "threads", "concurrency",
+  "reliable_messaging"];
+const PATH_GROUPS = ["Algorithms and data structures", "Rust", "Architecture"];
 
 const window = {};
 vm.runInNewContext(read("shared/catalog.data.js"), { window });

@@ -196,7 +196,7 @@
           <li><a href="../moves/index.html"><b>Move, clone and copy</b></a>: premeštanje po značenju prepiše ono što je na stack-u; ovde se vidi kad se ni to ne desi.</li>
           <li><a href="../array_vec_slice/index.html"><b>Array, Vec and boxed slice</b></a>: niz stalne i promenljive dužine.</li>
           <li><a href="../dangling_references/index.html"><b>Dangling references</b></a>: zašto umesto vrednosti ne može da se vrati pogled na nju.</li>
-          <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: kad jedna velika varijanta poveća sve ostale.</li></ul>`],
+          <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: kad jedna velika varijanta poveća sve ostale.</li><li><a href="../large_arrays/index.html"><b>Large arrays and the stack</b></a>: šta se desi kad niz ide kroz funkcije po vrednosti, a primerci zajedno ne stanu na stack.</li><li><a href="../register_arguments/index.html"><b>Arguments in registers</b></a>: suprotan smer: kako stižu argumenti, i kad velika struktura putuje preko adrese.</li></ul>`],
         ["Dokumentacija", `<p>${doc("reference/items/external-blocks.html#abi", "ABI")} (o načinu pozivanja ${code("Rust")}), ${doc("std/boxed/index.html", "std::boxed")}, ${doc("reference/dynamically-sized-types.html", "Dynamically sized types")} i ${doc("error_codes/E0277.html", "E0277")}.</p>`],
       ],
     },

@@ -1,0 +1,19 @@
+{
+  "group": "Rust",
+  "title": "Smart pointers",
+  "serbian": "Pametni pokazivači",
+  "summary": "Box, Rc, Weak, Cell i RefCell: šta kad jedan vlasnik ili jedan pisac nije dovoljan.",
+  "intro": "Nastavak putanje Ownership and memory. Svaki od ovih tipova popušta jedno pravilo, a zauzvrat nešto traži: brojač, proveru u radu ili pažnju zbog kruga. Na svakoj stanici odredi šta je popušteno i čime je plaćeno.",
+  "steps": [
+    { "page": "memory/box_list", "scene": "gradnja", "why": "Najprostiji oblik: jedan vlasnik, a vrednost na heap-u. Pravila su ista kao i pre, samo tip koji sadrži sebe sada ima poznatu veličinu." },
+    { "page": "memory/rc_counts", "scene": "deljenje", "why": "Više vlasnika iste vrednosti, uz brojač. Obavezno pogledaj i tab „Krug“, jer sledeća stanica počinje od njega." },
+    { "page": "rust_patterns/weak_back_refs", "scene": "weak", "why": "Krug u stvarnom obliku: dete zna za roditelja. Veza nazad je slaba, ne broji se, pa zatvaranje zaista zatvori. Pogledaj i treći tab, gde veza nazad uopšte ne treba." },
+    { "page": "memory/cell_types", "scene": "broj", "why": "Kroz Rc se vrednost samo gleda. Cell dozvoljava izmenu kroz deljeni pogled, tako što nikad ne da pogled unutra, nego vrednost upiše ili iznese." },
+    { "page": "memory/refcell_runtime", "scene": "izmena", "why": "Kad pogled unutra ipak treba, pravilo o jednom piscu se ne ukida, nego se proverava u radu. Tab „Panika“ pokazuje cenu." },
+    { "page": "memory/rc_new_cyclic", "scene": "new_cyclic", "why": "Slaba veza još jednom, sada ka samom sebi. Prvi tab je upisuje naknadno i za to mu treba RefCell sa prethodne stanice; ovde je tačna od početka, pa RefCell nestaje. Vidi i tab „Prerano“." },
+    { "page": "memory/rc_try_unwrap", "scene": "jedini", "why": "Povratak iz deljenja: kad ostane jedan vlasnik, vrednost izađe bez kopije. Pogledaj i šta se vrati kad nije jedini." },
+    { "page": "memory/rc_make_mut", "scene": "dva", "why": "Izmena deljenog bez RefCell-a. Brojač odlučuje: jedan vlasnik menja na mestu, a ako ih je više, prvo se napravi kopija, pa ostali ne vide izmenu." },
+    { "page": "memory/shared_strings", "scene": "deljeno", "why": "Sve to na najčešćem primeru, tekstu. Rc<str> ima jedan skok do slova, a clone ne prepisuje slova. Vidi i tab „String u Rc<str>“, gde prelaz ipak kopira." },
+    { "page": "rust_patterns/arena_indices", "scene": "arena", "why": "Završna stanica: isti oblik sa vezama u oba smera, a bez ijednog Rc i RefCell. Čvorovi su u jednom nizu, veza je redni broj, i krug više nije opasan. Uz to je u merenju i brže." }
+  ]
+}

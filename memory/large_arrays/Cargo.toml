@@ -1,0 +1,5 @@
+[package]
+name = "mem_large_arrays"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

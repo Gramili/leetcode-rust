@@ -1,0 +1,8 @@
+[package]
+name = "mem_index_links"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

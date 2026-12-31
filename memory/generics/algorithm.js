@@ -201,7 +201,7 @@
         ["Povezane stranice", `<ul><li><a href="../struct_layout/index.html"><b>Struct layout and padding</b></a>: kako se računa mesto polja.</li>
           <li><a href="../enum_size/index.html"><b>Option and enum size</b></a>: kada <code>Option&lt;T&gt;</code> nije veći od <code>T</code>.</li>
           <li><a href="../trait_objects/index.html"><b>Box&lt;dyn Trait&gt;</b></a>: druga strana, jedna verzija i tabela.</li>
-          <li><a href="../../rust_patterns/dispatch/index.html"><b>Enum, dyn and generics</b></a>: šta izabrati u stvarnom kodu.</li></ul>`],
+          <li><a href="../../rust_patterns/dispatch/index.html"><b>Enum, dyn and generics</b></a>: šta izabrati u stvarnom kodu.</li><li><a href="../dynamically_sized/index.html"><b>Dynamically sized types</b></a>: skriveni uslov <code>Sized</code> na svakom <code>T</code>, i kako se povlači.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/book/ch10-01-syntax.html#performance-of-code-using-generics" target="_blank" rel="noopener">Performance of Code Using Generics</a> u knjizi, <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#guarantees" target="_blank" rel="noopener">Vec, Guarantees</a>, <a href="https://doc.rust-lang.org/error_codes/E0308.html" target="_blank" rel="noopener">E0308</a> i <a href="https://doc.rust-lang.org/error_codes/E0369.html" target="_blank" rel="noopener">E0369</a>.</p>`],
       ],
     },

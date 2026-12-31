@@ -1,0 +1,17 @@
+{
+  "group": "Architecture",
+  "title": "Reliable messaging",
+  "serbian": "Pouzdane poruke",
+  "summary": "Kako posao kroz više servisa preživi kvar, pad i ponovljenu poruku.",
+  "intro": "Na svakoj stanici zamisli pad na najgorem mestu i pitaj šta je ostalo zapisano. Skoro svako rešenje jedan kvar zameni drugim, lakšim, pa sledeća stanica počinje od njega.",
+  "steps": [
+    { "page": "architecture/retry_backoff", "scene": "jitter", "why": "Prvi odgovor na kvar je pokušati ponovo. Pogledaj zašto ponavljanje bez pauze obori i server koji se upravo vratio, i zašto uz rastuću pauzu treba i slučajnost." },
+    { "page": "architecture/idempotency", "scene": "zajedno", "why": "Ko ponavlja, može isti posao da uradi dvaput, jer tišina ne kaže da li je prvi zahtev stigao. Ključ zahteva to rešava, ali samo ako se upiše zajedno sa poslom. Na ovo se oslanja sve što sledi." },
+    { "page": "architecture/deadline_propagation", "scene": "putuje", "why": "Ponavljanje i čekanje troše vreme, a kupac ga ima ograničeno. Uz poziv zato putuje koliko je ostalo, pa servis ne počinje ono što ne može da stigne." },
+    { "page": "architecture/circuit_breaker", "scene": "prekidac", "why": "Rok ograniči jedan poziv, ali se kod dužeg kvara taj rok plaća iznova. Posle nekoliko grešaka zaredom prekidač prestane da zove, i povremeno proveri da li se servis vratio." },
+    { "page": "architecture/outbox", "scene": "outbox", "why": "Do sada je neko čekao odgovor. Sada se šalje poruka, a pad između upisa i slanja može da je izgubi. Zato se upiše u istu transakciju sa izmenom. Može da stigne dvaput, i tu ti treba druga stanica." },
+    { "page": "architecture/dead_letter_queue", "scene": "odlozi", "why": "Poruka je stigla, ali je primalac ne može da obradi. Ponavljanje pomaže samo kod prolaznog kvara, pa se posle nekoliko pokušaja sklanja sa razlogom i ne zaustavlja ostale." },
+    { "page": "architecture/two_phase_commit", "scene": "zapis", "why": "Teže pitanje: izmena mora da uspe u obe baze ili ni u jednoj. Obe prvo obećaju, pa se odluka zapiše na jednom mestu. Cena je zaključavanje dok koordinatora nema." },
+    { "page": "architecture/saga", "scene": "koordinator", "why": "Završna stanica, za tuđe servise koji ne umeju da obećaju. Svaki korak ima svoje poništavanje, a zapis pamti dokle se stiglo. Poništavanje se ponavlja kad zapne, pa se ovde sastaju ponavljanje, ključ i zapis." }
+  ]
+}

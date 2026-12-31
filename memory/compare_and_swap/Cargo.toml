@@ -1,0 +1,5 @@
+[package]
+name = "mem_compare_and_swap"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

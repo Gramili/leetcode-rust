@@ -188,7 +188,7 @@
           <li><a href="../cache_lines/index.html"><b>Cache lines</b></a>: zašto je sledeći ključ u istom čvoru blizu.</li>
           <li><a href="../uninitialized_memory/index.html"><b>Uninitialized memory</b></a>: kako čvor sme da ima mesta u kojima ništa nije upisano.</li>
           <li><a href="../binary_heap_layout/index.html"><b>BinaryHeap in memory</b></a>: stablo potpuno bez adresa, kad treba samo najveći.</li>
-          <li><a href="../../concepts/btreemap.html"><b>BTreeMap</b></a>: kako se koristi, i zadaci u kojima se javlja.</li></ul>`],
+          <li><a href="../../concepts/btreemap.html"><b>BTreeMap</b></a>: kako se koristi, i zadaci u kojima se javlja.</li><li><a href="../index_links/index.html"><b>Indices instead of pointers</b></a>: drugi način da na jednu liniju dođe više korisnog: manji čvor.</li></ul>`],
         ["Dokumentacija", `<p>${doc("std/collections/struct.BTreeMap.html", "BTreeMap")}, ${doc("std/collections/index.html#when-should-you-use-which-collection", "When Should You Use Which Collection?")}, ${doc("error_codes/E0594.html", "E0594")}, i kod biblioteke: ${source("node.rs", "node.rs")} i ${source("map.rs", "map.rs")}.</p>`],
       ],
     },

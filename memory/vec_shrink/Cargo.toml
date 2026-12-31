@@ -1,0 +1,5 @@
+[package]
+name = "mem_vec_shrink"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
