@@ -1,0 +1,5 @@
+[package]
+name = "pat_inject_clock"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

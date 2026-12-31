@@ -5,6 +5,26 @@ window.LC_LIST = {
  "store": "leetcode-data_structures",
  "rows": [
   {
+   "title": "Adaptive radix tree",
+   "summary": "Uređena mapa po bajtovima ključa: čvor menja oblik prema broju dece (4, 16, 48, 256), a put bez izbora se preskače, pa memorija ne zavisi od rasporeda ključeva.",
+   "page": "adaptive_radix_tree/index.html",
+   "group": "Prefix trees",
+   "time": "O(k), k je broj bajtova ključa",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Adaptivno stablo"
+  },
+  {
+   "title": "B+ tree",
+   "summary": "Uređena mapa za čitanje opsega: zapisi su samo u listovima, a listovi su povezani, pa se posle prvog ide pravo na sledeći, bez povratka naviše.",
+   "page": "b_plus_tree/index.html",
+   "group": "Ordered sets",
+   "time": "O(log n + k)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "B+ stablo"
+  },
+  {
    "title": "B-tree",
    "summary": "Uređen skup sa širokim čvorovima: pun čvor se deli, srednji ključ ide gore, i stablo raste od korena naviše, pa je O(log n) za svaki redosled.",
    "page": "b_tree/index.html",
@@ -55,6 +75,16 @@ window.LC_LIST = {
    "best": "Count-Min Sketch"
   },
   {
+   "title": "Cuckoo filter",
+   "summary": "Približan skup iz kog može i da se briše: od reči ostaje kratak otisak u jednoj od dve kante, a druga se računa iz njega samog.",
+   "page": "cuckoo_filter/index.html",
+   "group": "Hashing",
+   "time": "O(dužina reči)",
+   "space": "O(n)",
+   "solutions": 2,
+   "best": "Cuckoo filter"
+  },
+  {
    "title": "Fenwick tree",
    "summary": "Zbir dela niza koji se menja: polje i čuva zbir onoliko elemenata kolika je najniža jedinica broja i, pa su i izmena i zbir O(log n).",
    "page": "fenwick_tree/index.html",
@@ -73,6 +103,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Gap buffer"
+  },
+  {
+   "title": "Hash array mapped trie",
+   "summary": "Mapa čije stare verzije ostaju: put kroz stablo su bitovi heša, prazne grane ne zauzimaju mesto, a izmena prepiše samo nekoliko čvorova.",
+   "page": "hamt/index.html",
+   "group": "Persistent",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "HAMT"
   },
   {
    "title": "Hash map",
@@ -145,6 +185,36 @@ window.LC_LIST = {
    "best": "LSM tree"
   },
   {
+   "title": "Merkle tree",
+   "summary": "Gde se dve velike kopije razlikuju: heš para heševa, do jednog korena, pa se silazi samo ispod čvorova koji se ne slažu.",
+   "page": "merkle_tree/index.html",
+   "group": "Hashing",
+   "time": "O(razlika · log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Merkle tree"
+  },
+  {
+   "title": "Pairing heap",
+   "summary": "Red po važnosti koji se sa drugim redom spaja jednim poređenjem: veći koren postane dete manjeg. Posao se plaća pri vađenju, kad se deca spoje u dva prolaza.",
+   "page": "pairing_heap/index.html",
+   "group": "Queues",
+   "time": "O(log n) amortizovano",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Pairing heap"
+  },
+  {
+   "title": "Minimal perfect hash",
+   "summary": "Heš bez sudara i bez praznih mesta za skup reči koji se zna unapred: male kante traže seme sa kojim se uklope u tabelu od tačno n mesta.",
+   "page": "perfect_hash/index.html",
+   "group": "Hashing",
+   "time": "O(dužina reči)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Pomeraji po kantama"
+  },
+  {
    "title": "Persistent vector",
    "summary": "Niz čije stare verzije ostaju čitljive: sve dele iste delove, a izmena prepiše samo put od korena do jednog lista.",
    "page": "persistent_vector/index.html",
@@ -153,6 +223,36 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Persistent vector"
+  },
+  {
+   "title": "Piece table",
+   "summary": "Tekst kao spisak komada iz dva niza koji se nikad ne menjaju: izmena i poništavanje diraju samo spisak, ma koliki tekst bio.",
+   "page": "piece_table/index.html",
+   "group": "Text buffers",
+   "time": "O(k), k je broj komada",
+   "space": "O(n + otkucano + koraci)",
+   "solutions": 3,
+   "best": "Piece table"
+  },
+  {
+   "title": "Quadtree",
+   "summary": "Ko je u pravougaoniku, dok se predmeti pomeraju: kvadrat se deli na četiri kad se prepuni i spaja kad se isprazni, pa izmena dira samo jedan put.",
+   "page": "quadtree/index.html",
+   "group": "Range queries",
+   "time": "O(dubina) po izmeni",
+   "space": "O(n) uz ograničenu dubinu",
+   "solutions": 3,
+   "best": "Quadtree"
+  },
+  {
+   "title": "R-tree",
+   "summary": "Koji pravougaonici dodiruju prozor: bliski su u grupama sa zajedničkim okvirom, pa grupa čiji okvir prozor ne dodiruje otpada cela.",
+   "page": "r_tree/index.html",
+   "group": "Range queries",
+   "time": "O(n) najgore, malo po prozoru",
+   "space": "O(n)",
+   "solutions": 4,
+   "best": "R-tree, složen odjednom"
   },
   {
    "title": "Red-black tree",
@@ -173,6 +273,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Prsten"
+  },
+  {
+   "title": "Roaring bitmap",
+   "summary": "Skup brojeva isečen na komade, gde svaki komad bira najmanji zapis: spisak, bitove ili opsege. Presek radi i između različitih oblika.",
+   "page": "roaring_bitmap/index.html",
+   "group": "Ordered sets",
+   "time": "O(raspon / 64)",
+   "space": "O(raspon / 8), a obično mnogo manje",
+   "solutions": 3,
+   "best": "Roaring bitmap"
   },
   {
    "title": "Rope",
@@ -215,6 +325,46 @@ window.LC_LIST = {
    "best": "Slab sa generacijama"
   },
   {
+   "title": "Sparse table",
+   "summary": "Najmanji u opsegu niza koji se ne menja: dva gotova komada dužine 2ᵏ pokriju svaki opseg, i preklapanje im ne smeta, pa je pitanje O(1).",
+   "page": "sparse_table/index.html",
+   "group": "Range queries",
+   "time": "O(1)",
+   "space": "O(n log n)",
+   "solutions": 4,
+   "best": "Sparse table"
+  },
+  {
+   "title": "Splay tree",
+   "summary": "Stablo pretrage koje traženi ključ podigne u koren, po dva nivoa odjednom, pa su česti ključevi blizu vrha. Uz merenje koje pokazuje kad to ipak ne pobeđuje običan uređen niz.",
+   "page": "splay_tree/index.html",
+   "group": "Ordered sets",
+   "time": "O(log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Uređen niz"
+  },
+  {
+   "title": "SPSC queue",
+   "summary": "Red između tačno dve niti bez brave: poruka se upiše, pa se brojač objavi, a svaka strana pamti dokle je druga stigla.",
+   "page": "spsc_queue/index.html",
+   "group": "Queues",
+   "time": "O(1)",
+   "space": "O(kapacitet)",
+   "solutions": 4,
+   "best": "SPSC queue"
+  },
+  {
+   "title": "Sqrt decomposition",
+   "summary": "Koliko ih je u opsegu manjih od x, uz izmene: niz je podeljen na blokove uređene iznutra, pa se celi blokovi pitaju polovljenjem, a ivice pregledaju.",
+   "page": "sqrt_decomposition/index.html",
+   "group": "Range queries",
+   "time": "O(√n · log n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Sqrt decomposition"
+  },
+  {
    "title": "Suffix array",
    "summary": "Isti dugačak tekst, a mnogo različitih reči: svi završeci uređeni kao u rečniku, pa se svako pojavljivanje nalazi polovljenjem. Niz se pravi udvostručavanjem, O(n log n).",
    "page": "suffix_array/index.html",
@@ -225,6 +375,26 @@ window.LC_LIST = {
    "best": "Suffix array"
   },
   {
+   "title": "Swiss table",
+   "summary": "Hash tabela sa bajtom heša uz svako mesto: osam mesta se proveri jednim poređenjem, pa i skoro puna tabela brzo kaže da ključa nema.",
+   "page": "swiss_table/index.html",
+   "group": "Hashing",
+   "time": "O(n)",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Swiss table"
+  },
+  {
+   "title": "T-digest",
+   "summary": "p50, p95 i p99 toka u stalnoj memoriji: grupe su sitne na krajevima, a krupne u sredini. Uz njega i histogrami, uzorak i niz svih vrednosti.",
+   "page": "t_digest/index.html",
+   "group": "Sketches",
+   "time": "O(1)",
+   "space": "O(k)",
+   "solutions": 5,
+   "best": "Korpe koje rastu"
+  },
+  {
    "title": "Timing wheel",
    "summary": "Mnogo isteka od kojih se većina otkaže: tajmer čeka u kanti po najvišoj cifri koja se razlikuje od sata, a finije se razvrstava tek kad se vreme približi.",
    "page": "timing_wheel/index.html",
@@ -233,6 +403,16 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 4,
    "best": "Krugovi po ciframa"
+  },
+  {
+   "title": "Treap",
+   "summary": "Uređen skup u kom svaki ključ dobije slučajnu važnost: po ključu stablo pretrage, po važnosti gomila. Visinu čuva slučaj, a k-ti po redu se nalazi iz veličina podstabala.",
+   "page": "treap/index.html",
+   "group": "Ordered sets",
+   "time": "O(log n) očekivano",
+   "space": "O(n)",
+   "solutions": 3,
+   "best": "Treap"
   },
   {
    "title": "Trie",
@@ -253,25 +433,64 @@ window.LC_LIST = {
    "space": "O(n)",
    "solutions": 3,
    "best": "Union-Find"
+  },
+  {
+   "title": "Van Emde Boas tree",
+   "summary": "Skup celih brojeva iz poznatog raspona, sa pitanjem ko je sledeći: podela na kante i sažetak polovi bitove u svakom koraku, a u praksi je pretiču bitovi u nivoima po 64.",
+   "page": "van_emde_boas/index.html",
+   "group": "Ordered sets",
+   "time": "O(log₆₄ U), U je raspon",
+   "space": "O(U)",
+   "solutions": 3,
+   "best": "Bitovi u nivoima"
+  },
+  {
+   "title": "Wavelet tree",
+   "summary": "K-ti najmanji u bilo kom opsegu niza koji se ne menja, i koliko ih je manjih od x: u svakom nivou samo po jedan bit elementa i dva brojanja.",
+   "page": "wavelet_tree/index.html",
+   "group": "Range queries",
+   "time": "O(b), b je broj bitova",
+   "space": "O(n · b) bitova",
+   "solutions": 3,
+   "best": "Wavelet tree"
   }
  ],
  "order": [
   "O(1)",
   "O(log n)",
+  "O(k)",
   "O(n)",
+  "O(n log n)",
   "O(1) amortizovano, O(n) posle skoka",
   "O(1) prosečno",
   "O(1) prosečno, O(n) najgore",
   "O(1), rast u proseku O(1)",
+  "O(U)",
+  "O(b), b je broj bitova",
+  "O(dubina) po izmeni",
   "O(dužina reči + broj redova)",
   "O(dužina reči + k)",
   "O(dužina reči)",
+  "O(k), k je broj bajtova ključa",
+  "O(k), k je broj komada",
+  "O(kapacitet)",
+  "O(log n + k)",
+  "O(log n) amortizovano",
+  "O(log n) očekivano",
   "O(log n) prosečno, O(n) najgore",
   "O(log² n) prosečno, O(n) najgore",
+  "O(log₆₄ U), U je raspon",
   "O(m · log n)",
+  "O(n + otkucano + koraci)",
+  "O(n · b) bitova",
   "O(n) bitova",
+  "O(n) najgore, malo po prozoru",
+  "O(n) uz ograničenu dubinu",
   "O(raspon / 64)",
+  "O(raspon / 8), a obično mnogo manje",
+  "O(razlika · log n)",
   "O(slova)",
+  "O(√n · log n)",
   "raspon / 8 bajtova",
   "upit i dodavanje O(L)"
  ]

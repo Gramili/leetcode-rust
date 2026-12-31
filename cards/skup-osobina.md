@@ -19,7 +19,7 @@ Skup napravi jednom, pri učitavanju. Ako se pravi iznova pri svakom pitanju, sp
 
 **Drugačije ako**
 - osobina ima do 128: isto sa `u128`. Za više, niz takvih brojeva; vidi stranicu Bitset u `data_structures`.
-- osobina ima mnogo, a svaka je retka: obrnut spisak, osobina → zapisi koji je imaju, pa presek (kartica `uparivanje-po-kljucu`).
+- osobina ima mnogo, a svaka je retka: obrnut spisak, osobina → zapisi koji je imaju, pa presek (kartica `skupovi-brojeva`).
 - traži se najbolji **par** koji se ne preklapa (dva tima bez zajedničkog člana): uredi po veličini i prekini čim ostatak ne može da bude bolji (zadatak 318).
 - treba izbor skupova koji zajedno pokriju sve: to je drugi problem, i bitovi su tu samo zapis stanja.
 

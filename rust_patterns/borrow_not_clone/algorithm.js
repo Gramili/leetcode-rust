@@ -293,7 +293,7 @@
         ["Veze sa drugim stranicama", `
           <ul><li><a href="../string_capacity/index.html"><b>Reserve String capacity</b></a>: kad tekst zaista mora da se pravi, kako ga napraviti jednom.</li>
           <li><a href="../../patterns/prototype/index.html"><b>Prototype</b></a>: slučaj u kome je kopija upravo ono što se traži.</li>
-          <li><a href="../../patterns/flyweight/index.html"><b>Flyweight</b></a>: jedan primerak i mnogo onih koji ga gledaju.</li></ul>`],
+          <li><a href="../../patterns/flyweight/index.html"><b>Flyweight</b></a>: jedan primerak i mnogo onih koji ga gledaju.</li><li><a href="../return_input_on_error/index.html"><b>Return the input on failure</b></a>: kako izbeći kopiju kad vrednost mora da se preda, a poziv može da ne uspe.</li><li><a href="../scoped_threads/index.html"><b>Scoped threads instead of Arc</b></a>: ista pozajmica umesto kopije, preko granice niti.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html" target="_blank" rel="noopener">References and Borrowing</a> u knjizi o Rustu, i <a href="https://doc.rust-lang.org/std/borrow/enum.Cow.html" target="_blank" rel="noopener">std::borrow::Cow</a>.</p>`],
       ],

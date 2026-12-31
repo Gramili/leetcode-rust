@@ -286,7 +286,7 @@
         <tr><td>samo pogledaj najveći</td><td>ceo pregled, ili dodatno polje koje posle vađenja mora da se računa ponovo</td><td>poslednji element</td><td>prvi element</td></tr>
         <tr><td>izbaci element koji nije najveći</td><td>traženje, pa jedna zamena</td><td>polovljenje, pa pomeranje</td><td>traženje u O(n), ili evidencija mesta uz svaki element</td></tr>
         <tr><td>izađi po redu dolaska kad su jednaki</td><td>uzmi prvi nađen, ali ${code("swap_remove")} menja redosled</td><td>novi ide ispred jednakih</td><td>uz vrednost čuvaj i redni broj dolaska</td></tr>
-        <tr><td>spoji dva reda</td><td>dopiši jedan na drugi</td><td>${page("algorithms/merge_sort", "spajanje")}, O(n)</td><td>dopiši, pa napravi odjednom, O(n)</td></tr>
+        <tr><td>spoji dva reda</td><td>dopiši jedan na drugi</td><td>${page("algorithms/merge_sort", "spajanje")}, O(n)</td><td>dopiši, pa napravi odjednom, O(n); jednim poređenjem to radi <a href="../pairing_heap/index.html"><b>Pairing heap</b></a></td></tr>
         <tr><td>zadrži samo k najvećih iz toka</td><td>pregled na svakom novom</td><td>pomeranje do k elemenata</td><td>gomila od k sa najmanjim na vrhu, O(log k) po elementu</td></tr></tbody></table>`],
       ["Šta je izostavljeno", `
         <ul><li><b>Povezana lista</b>, uređena ili ne: ista složenost kao odgovarajući niz, uz skok kroz memoriju za svaki element.</li>
@@ -360,9 +360,10 @@
       ["Veze sa drugim strukturama", `
         <ul><li><a href="../timing_wheel/index.html"><b>Timing wheel</b></a>: kad je važnost vreme isteka, a većina se otkaže.</li><li><a href="../indexed_heap/index.html"><b>Indexed heap</b></a>: kad se važnost elementa menja i posle ubacivanja.</li><li><b>${concept("binaryheap", "BinaryHeap")}</b> je gotova struktura iz standardne biblioteke, sa najvećim na vrhu.</li>
         <li><b>${page(HEAPSORT, "Heapsort")}</b> koristi istu gomilu da uredi niz u mestu; ${page(DIJKSTRA, "Dijkstra")} kao red po udaljenosti.</li>
+        <li><a href="../../algorithms/huffman/index.html"><b>Huffman coding</b></a> iz gomile stalno vadi dva najređa znaka i vraća njihov zbir.</li>
         <li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b> je red po vremenu dolaska: tamo redosled ne zavisi od vrednosti, pa su obe operacije O(1).</li>
         <li><b>${page("data_structures/b_tree", "B-tree")}</b> čuva pun redosled; može sve što i gomila, i više od toga, za veću cenu po operaciji.</li>
-        <li>Strukturu je objavio J. W. J. Williams 1964. godine, zajedno sa uređivanjem koje je koristi, a R. W. Floyd iste godine pravljenje odjednom.</li><li><a href="../../rust_patterns/total_order/index.html"><b>Total order for floats</b></a>: kako se <code>f64</code> stavi u gomilu, koja traži <code>Ord</code>.</li></ul>`],
+        <li>Strukturu je objavio J. W. J. Williams 1964. godine, zajedno sa uređivanjem koje je koristi, a R. W. Floyd iste godine pravljenje odjednom.</li><li><a href="../../rust_patterns/total_order/index.html"><b>Total order for floats</b></a>: kako se <code>f64</code> stavi u gomilu, koja traži <code>Ord</code>.</li><li><a href="../../memory/binary_heap_layout/index.html"><b>BinaryHeap in memory</b></a>: šta <code>BinaryHeap</code> radi sa svojim blokom, i kako <code>peek_mut</code> popravi red.</li></ul>`],
     ],
     figures,
   };

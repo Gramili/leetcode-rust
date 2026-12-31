@@ -19,6 +19,6 @@ bench: klizni-percentil
 - ceo niz je već u memoriji, a prozor je dugačak: zadatak 480, rešenje `block_lists`.
 - prozor je zadat vremenom, a ne brojem: broj merenja se tada menja, pa uz uređen niz čuvaj i vreme i izbacuj istekla jedno po jedno, kao `forget_before` u kartici `maksimum-u-prozoru`.
 - traži se najveće ili najmanje, zbir ili prosek u prozoru: kartica `maksimum-u-prozoru`, mnogo jeftinije.
-- percentil celog skupa, bez prozora: kartica `najveci-k`.
+- percentil celog skupa, bez prozora: kartica `najveci-k`, a kad merenja stižu bez kraja i dovoljno je približno, `percentil-toka`.
 
 **Zamka:** percentil ima više definicija. Ovde je to najmanje merenje od kog bar toliko odsto nije veće, pa je uvek jedno od stvarnih merenja; pandas i Excel podrazumevano računaju između dva susedna, i brojke se neće poklopiti. Druga: dok prozor nije pun, p95 od nekoliko merenja je prosto najveće, pa ne diži uzbunu pre nego što `len()` dostigne dovoljno. Prosek percentila sa više servera nije percentil svih zajedno.

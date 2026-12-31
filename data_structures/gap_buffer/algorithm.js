@@ -233,7 +233,7 @@
         <tr><td>kratak, ili se piše samo na kraju</td><td>${code("String")}</td></tr>
         <tr><td>kuca se na jednom mestu, oblik teksta nepoznat</td><td>gap buffer</td></tr>
         <tr><td>običan tekst u redovima, izmene svuda, prikaz po redovima</td><td>niz redova</td></tr>
-        <tr><td>veoma velik tekst, mnogo kursora, poništavanje izmena</td><td>${page("data_structures/rope", "rope")} ili piece table; gotov paket <code>ropey</code> (nije meren ovde)</td></tr></tbody></table>`],
+        <tr><td>veoma velik tekst, mnogo kursora, poništavanje izmena</td><td>${page("data_structures/rope", "rope")} ili ${page("data_structures/piece_table", "piece table")}; gotov paket <code>ropey</code> (nije meren ovde)</td></tr></tbody></table>`],
       ["Šta se menja kad stigne zahtev", `
         <table><thead><tr><th>zahtev</th><th>String</th><th>niz redova</th><th>gap buffer</th></tr></thead><tbody>
         <tr><td>nađi reč</td><td>${code("find")}</td><td>${code("find")} u svakom redu; reč preko preloma traži posebno</td><td>pretraži oba dela, i posebno šav između njih; ili prvo pomeri rupu na kraj</td></tr>
@@ -246,7 +246,7 @@
       ["Šta je izostavljeno", `
         <ul><li><b>Dva steka.</b> Levo od kursora jedan niz, desno drugi, okrenut naopako. To je gap buffer u dva komada memorije: isti broj prepisanih bajtova, a desni deo ne može da se pročita kao tekst dok se ne okrene. Kako radi, vidi se u pojmu ${concept("dva-steka", "Dva steka")}.</li>
         <li><b>${page("data_structures/rope", "Rope")}.</b> Stablo malih komada teksta. Svaka izmena je O(log n), ma gde bila, ali je koda mnogo više i kursor pri čitanju ide kroz stablo. Ima svoju stranicu, i tamo je i ovaj gap buffer izmeren na istim izmenama.</li>
-        <li><b>Piece table.</b> Tekst se nikad ne pomera, nego se pamti spisak delova. Slika je u tabu „Dublje“.</li>
+        <li><b>Piece table.</b> Tekst se nikad ne pomera, nego se pamti spisak delova. Slika je u tabu „Dublje“, a izvedba na stranici ${page("data_structures/piece_table", "Piece table")}.</li>
         <li><b>${code("Vec<char>")}.</b> Znak je uvek četiri bajta, pa nema brige o granicama, ali je memorije do četiri puta više, a pomeranje ostatka ostaje.</li></ul>`],
     ],
   };
@@ -309,7 +309,8 @@
       ["Tekst koji se nikad ne pomera", `<p>Piece table ide korak dalje: ni skok ne pomera ništa. VS Code je 2018. prešao sa niza redova na piece table čiji su delovi u uravnoteženom stablu, i u objavi naveo razloge: manje memorije i brže otvaranje velikih datoteka. Za program u kome je tekst samo jedan od podataka, to je znatno više koda od stotinak redova gap buffer-a.</p>`],
       ["Kako se implementira", `<ol><li>Drži ${code("Vec<u8>")} i dve granice rupe. Kursor čuvaj posebno.</li><li>Svaka izmena prvo pozove ${code("bring_gap")}. Nijedna druga funkcija ne pomera tekst.</li><li>Rupu širi srazmerno tekstu, a novi niz odmah napravi sa rupom na pravom mestu, da se ostatak ne prepisuje dvaput.</li><li>Pri brisanju traži početak znaka, a ne prethodni bajt.</li><li>Testiraj prema ${code("Vec<char>")}, sa našim slovima i sa znakovima od tri i četiri bajta.</li></ol>`],
       ["Prednosti i mane", `<ul><li><b>Za:</b> jedan komad memorije i dva dela teksta; čitanje redom je prolaz kroz dva isečka.</li><li><b>Za:</b> nema lošeg oblika teksta: jedan red ili milion redova, isto je.</li><li><b>Protiv:</b> prva izmena posle dalekog skoka se oseti na velikom tekstu.</li><li><b>Protiv:</b> ceo tekst kao ${code("&str")} ne postoji dok se rupa ne skloni na kraj.</li></ul>`],
-      ["Veze sa drugim stranicama", `<ul><li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b>: i tamo je slobodan prostor na posebnom mestu u nizu, ali se on kreće ukrug i dodaje se samo na krajevima.</li><li><b>${page("rust_patterns/string_capacity", "Reserve String capacity")}</b>: prazan prostor na kraju, unapred, kad se piše samo na kraju.</li><li><b>${page("data_structures/b_tree", "B-tree")}</b>: i rope može da se napravi kao takvo stablo, čiji su listovi komadi teksta.</li><li>Pojmovi: ${concept("string", "String")}, ${concept("copy-within", "copy_within")}, ${concept("from-utf8", "from_utf8")}, ${concept("vec-insert", "Vec::insert")}.</li></ul>`],
+      ["Veze sa drugim stranicama", `<ul><li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b>: i tamo je slobodan prostor na posebnom mestu u nizu, ali se on kreće ukrug i dodaje se samo na krajevima.</li><li><b>${page("rust_patterns/string_capacity", "Reserve String capacity")}</b>: prazan prostor na kraju, unapred, kad se piše samo na kraju.</li><li><b>${page("data_structures/b_tree", "B-tree")}</b>: i rope može da se napravi kao takvo stablo, čiji su listovi komadi teksta.</li><li>Pojmovi: ${concept("string", "String")}, ${concept("copy-within", "copy_within")}, ${concept("from-utf8", "from_utf8")}, ${concept("vec-insert", "Vec::insert")}.</li>
+        <li><a href="../piece_table/index.html"><b>Piece table</b></a>: tekst se ne pomera, nego se menja spisak komada; stari spisak je ujedno i undo.</li></ul>`],
     ],
   };
 

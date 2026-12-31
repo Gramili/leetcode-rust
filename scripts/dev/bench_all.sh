@@ -17,7 +17,10 @@ done
 [ ${#keep[@]} -gt 0 ] || exit 0
 name() { sed -n 's/^name *= *"\(.*\)"/\1/p' "$1/Cargo.toml" | head -1; }
 set -- "${keep[@]}"
-for n in "$@"; do cargo build --release -q -p "$(name "$n")" --example bench; done
+# Svi programi za merenje se zovu `bench`. Kad ih jedna komanda gradi više
+# odjednom, jedan ume da dobije tuđ sadržaj, a cargo ga posle smatra svežim.
+# Zato se svaki ovde prevodi ponovo, i to jedan po jedan.
+for n in "$@"; do touch "$n/examples/bench.rs"; cargo build --release -q -p "$(name "$n")" --example bench; done
 for round in 1 2; do
   for n in "$@"; do
     cargo run --release -q -p "$(name "$n")" --example bench >/dev/null

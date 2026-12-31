@@ -460,7 +460,8 @@
         <li><b>${page("data_structures/ring_buffer", "Ring buffer")}</b>: isti račun sa ostatkom, gde mesto znači redosled dolaska.</li>
         <li><b>${page("data_structures/slab_generations", "Slab with generations")}</b>: odakle brojevi tajmera, i zašto stari broj ne sme da otkaže tuđ.</li>
         <li><b>${page("data_structures/bitset", "Bitset")}</b>: zauzete kante kao bitovi, i skok na prvi upaljen.</li>
-        <li>Krugove, i sa jednim i sa više nivoa, opisali su George Varghese i Tony Lauck; na njihov rad se poziva i izvorni kod <code>tokio</code>-a.</li></ul>`],
+        <li>Krugove, i sa jednim i sa više nivoa, opisali su George Varghese i Tony Lauck; na njihov rad se poziva i izvorni kod <code>tokio</code>-a.</li>
+        <li><a href="../van_emde_boas/index.html"><b>Van Emde Boas tree</b></a>: bitovi u nivoima, kad treba skočiti na sledeći zauzet broj.</li></ul>`],
     ],
   };
 

@@ -467,7 +467,8 @@ zbir          1 0 0 0 0 0     prenos je prošao kroz sve</pre>`],
           <li><b>Rekurzija sa pamćenjem.</b> Isti parovi početaka, drugim redosledom i uz skuplje pozive. Vidi ${concept("memoizacija", "memoizaciju")}.</li>
           <li><b>Skraćivanje zajedničkog početka i kraja.</b> Korisna priprema za svako od rešenja, ali nije poseban pristup.</li>
           <li><b>Hiršbergov postupak.</b> Daje i same izmene uz O(n) memorije, što zadatak ne traži.</li>
-          <li><b>Metoda četiri Rusa.</b> Deli tabelu na male kvadrate sa unapred izračunatim odgovorima. Istorijski važna, a u praksi sporija od bitova.</li></ul>`],
+          <li><b>Metoda četiri Rusa.</b> Deli tabelu na male kvadrate sa unapred izračunatim odgovorima. Istorijski važna, a u praksi sporija od bitova.</li>
+          <li><b>Samo umetanje i brisanje, bez zamene.</b> To je drugi zadatak, onaj koji rešava <code>git diff</code>: <a href="../../algorithms/myers_diff/index.html">Myers diff</a>.</li></ul>`],
       ],
     },
   });

@@ -315,7 +315,7 @@
         ["Veze sa drugim stranicama", `
           <ul><li><a href="../../patterns/state/index.html"><b>State</b></a>: ponašanje koje zavisi od stanja, sa istim enumom u osnovi.</li>
           <li><a href="../../patterns/visitor/index.html"><b>Visitor</b></a>: u Rustu je potpun <code>match</code> njegov kraći oblik.</li>
-          <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: šta raditi sa onim što <code>parse</code> odbije.</li></ul>`],
+          <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: šta raditi sa onim što <code>parse</code> odbije.</li><li><a href="../slice_patterns/index.html"><b>Slice patterns instead of indexing</b></a>: ista provera potpunosti, nad dužinom spiska umesto nad varijantama.</li><li><a href="../non_exhaustive/index.html"><b>#[non_exhaustive]</b></a>: suprotan savet, kad enum koriste i drugi paketi.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/book/ch06-02-match.html" target="_blank" rel="noopener">The match Control Flow Construct</a>, opis greške <a href="https://doc.rust-lang.org/error_codes/E0004.html" target="_blank" rel="noopener">E0004</a> i atribut <a href="https://doc.rust-lang.org/reference/attributes/type_system.html#the-non_exhaustive-attribute" target="_blank" rel="noopener">non_exhaustive</a>.</p>`],
       ],

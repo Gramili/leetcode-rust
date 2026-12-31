@@ -1,0 +1,14 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "both_lose": "use std::sync::Arc;\n\npub fn run(nums: &[i32]) -> String {\n    let a = Arc::new(nums.to_vec());\n    let b = Arc::clone(&a);\n    // Redosled koji dve niti mogu da naprave: obe prvo pitaju...\n    let ask_a = Arc::try_unwrap(a);\n    let ask_b = Arc::try_unwrap(b);\n    // ...pa tek onda obe odbace ono što je stiglo u grešci.\n    let got_a = ask_a.ok();\n    let got_b = ask_b.ok();\n    format!(\"{got_a:?} {got_b:?}\")\n}\n",
+  "last_one": "use std::rc::Rc;\n\npub fn run(nums: &[i32]) -> String {\n    let a = Rc::new(nums.to_vec());\n    let b = Rc::clone(&a);\n    // Svako preda svoj Rc, i niko ne zna da li je poslednji.\n    let first = Rc::into_inner(a);\n    let last = Rc::into_inner(b);\n    format!(\"{first:?} {last:?}\")\n}\n",
+  "refused": "use std::rc::Rc;\n\npub fn run(nums: &[i32]) -> String {\n    let a = Rc::new(nums.to_vec());\n    let b = Rc::clone(&a);\n    let Err(back) = Rc::try_unwrap(a) else {\n        return String::from(\"bio je jedini\");\n    };\n    // U grešci je isti Rc, pa brojač nije ni promenjen.\n    let held = Rc::strong_count(&back);\n    drop(b);\n    let Ok(own) = Rc::try_unwrap(back) else {\n        return String::from(\"ima još vlasnika\");\n    };\n    format!(\"{own:?} {held}\")\n}\n",
+  "sole": "use std::rc::Rc;\n\npub fn run(nums: &[i32]) -> String {\n    let a = Rc::new(nums.to_vec());\n    let before = a.as_ptr();\n    let Ok(mut own) = Rc::try_unwrap(a) else {\n        return String::from(\"ima još vlasnika\");\n    };\n    // Običan Vec: menja se bez ikakve provere.\n    own.reverse();\n    let same = own.as_ptr() == before;\n    format!(\"{own:?} {same}\")\n}\n",
+  "weak_link": "use std::rc::Rc;\n\npub fn run(nums: &[i32]) -> String {\n    let mut a = Rc::new(nums.to_vec());\n    let w = Rc::downgrade(&a);\n    let refused = Rc::get_mut(&mut a).is_none();\n    // Ovde se broje samo jaki vlasnici.\n    let Ok(own) = Rc::try_unwrap(a) else {\n        return String::from(\"ima još vlasnika\");\n    };\n    let lost = w.upgrade().is_none();\n    format!(\"{own:?} {refused} {lost}\")\n}\n",
+  "by_star": "use std::rc::Rc;\n\npub fn run(nums: &[i32]) -> String {\n    let a = Rc::new(nums.to_vec());\n    let b = Rc::clone(&a);\n    // Iz Box-a bi ovo prošlo, jer je njemu vlasnik uvek jedan.\n    let own = *a;\n    format!(\"{own:?} {b:?}\")\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let nums = [3, 1, 4];\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&nums);\n\n    println!(\"{nums:?} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

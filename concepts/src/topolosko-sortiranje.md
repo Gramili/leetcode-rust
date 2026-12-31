@@ -21,7 +21,7 @@ Reč „sortiranje“ ume da zavara. Ovde se ne porede vrednosti. Za dve stavke 
 
 Postoji tačno onda kad graf **nema krug**, dakle kad je [usmeren graf bez krugova](pojam:usmeren-graf-bez-krugova). Oba smera te tvrdnje su kratka.
 
-Ako krug postoji, među njegovim članovima jedan bi morao da bude prvi u redu. Ali i u njega ulazi strelica iz prethodnog člana kruga, koji stoji desno. Ta strelica ide ulevo, i redosled nije ispravan.
+Ako krug postoji, među njegovim članovima jedan bi morao da bude prvi u redu. Ali i u njega ulazi strelica iz prethodnog člana kruga, koji stoji desno. Ta strelica ide ulevo, i redosled nije ispravan. Kad krugova ima, mogu da se nađu sve grupe stavki koje čekaju jedna drugu, i to već u ispravnom redosledu grupa: [Tarjan's SCC](celina:algorithms/tarjan_scc).
 
 Ako kruga nema, kreni od bilo kog čvora i idi unazad uz strelice. Nijedan čvor ne može da se ponovi, pa hod mora da stane, i to na čvoru u koji ne ulazi nijedna strelica. On sme da bude prvi. Skloni ga: preostali graf opet nema krug, pa se isto ponavlja do kraja. Korak po korak je to prikazano u [prvoj sceni zadatka 207](problem:0207#zadatak).
 

@@ -303,7 +303,7 @@
         <p>Standardna biblioteka nema nijednu prostornu strukturu, ali ima ${code("select_nth_unstable_by")}, koja je teži deo gradnje. Paket ${code("kiddo")} je k-d tree u dva oblika: nepromenljiv, za tačke poznate unapred, i promenljiv. Uz promenljivi dokumentacija navodi ograničenje: najviše 32 tačke sa istom vrednošću na osi po kojoj se deli. Paket ${code("rstar")} je R-stablo, sa dodavanjem i brisanjem. Nijedan nije meren ovde.</p>`],
       ["Šta je izostavljeno", `
         <ul><li><b>Listovi sa više tačaka.</b> Silazak se zaustavi na, recimo, 16 tačaka, pa se one pregledaju petljom. Česta dorada, ista ideja; nije merena ovde.</li>
-        <li><b>Quadtree.</b> Kvadrat se deli na četiri jednaka, bez obzira na to gde su tačke. Prilagođava se gustini, i lako prima nove tačke, ali dubina zavisi od toga koliko su dve tačke blizu, a ne od njihovog broja.</li>
+        <li><b>Quadtree.</b> Kvadrat se deli na četiri jednaka, bez obzira na to gde su tačke. Prilagođava se gustini, i lako prima nove tačke, ali dubina zavisi od toga koliko su dve tačke blizu, a ne od njihovog broja. Napravljen je na stranici <a href="../quadtree/index.html"><b>Quadtree</b></a>, a za pravougaonike služi <a href="../r_tree/index.html"><b>R-tree</b></a>.</li>
         <li><b>Voronojev dijagram.</b> Unapred izračuna čija je najbliža svaka tačka ravni. Za čitanje odličan, ali mnogo teži za pravljenje.</li>
         <li><b>Približna pretraga.</b> Kad ne mora baš najbliža, kao kod sličnih slika ili tekstova sa stotinama dimenzija.</li></ul>`],
     ],

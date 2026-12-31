@@ -1,0 +1,23 @@
+{
+  "protok": [
+    { "n": 2, "locked": 520.47, "channel": 106.31, "ring": 55.29, "spsc": 78.04, "cached": 58.83, "apart": 77.01, "apart64": 76.89, "safe": 154.53, "blocking": 5160.88 },
+    { "n": 16, "locked": 234.76, "channel": 47.72, "ring": 27.92, "spsc": 16.53, "cached": 39.23, "apart": 29.91, "apart64": 22.66, "safe": 85.68, "blocking": 567.91 },
+    { "n": 128, "locked": 180.26, "channel": 34.35, "ring": 12.23, "spsc": 12.40, "cached": 27.22, "apart": 26.58, "apart64": 15.44, "safe": 93.53, "blocking": 33.53 },
+    { "n": 1024, "locked": 119.41, "channel": 50.11, "ring": 27.94, "spsc": 13.17, "cached": 26.90, "apart": 25.32, "apart64": 13.84, "safe": 86.45, "blocking": 38.67 },
+    { "n": 16384, "locked": 120.31, "channel": 43.52, "ring": 28.54, "spsc": 12.47, "cached": 26.47, "apart": 23.63, "apart64": 11.93, "safe": 46.86, "blocking": 30.83 }
+  ],
+  "odziv": [
+    { "n": 2, "locked": 880.65, "channel": 261.63, "ring": 179.71, "spsc": 216.26, "cached": 224.02, "apart": 263.45, "apart64": 237.76, "safe": 284.76 },
+    { "n": 16, "locked": 881.51, "channel": 260.95, "ring": 177.38, "spsc": 213.27, "cached": 221.59, "apart": 254.58, "apart64": 200.68, "safe": 267.94 },
+    { "n": 128, "locked": 835.04, "channel": 256.20, "ring": 178.64, "spsc": 209.78, "cached": 218.13, "apart": 270.23, "apart64": 203.24, "safe": 273.82 },
+    { "n": 1024, "locked": 806.91, "channel": 249.52, "ring": 186.00, "spsc": 204.91, "cached": 227.60, "apart": 265.89, "apart64": 205.47, "safe": 270.43 },
+    { "n": 16384, "locked": 811.06, "channel": 262.24, "ring": 185.35, "spsc": 204.91, "cached": 215.99, "apart": 261.20, "apart64": 209.06, "safe": 265.80 }
+  ],
+  "jedna": [
+    { "n": 2, "locked": 30.16, "channel": 26.62, "ring": 3.03, "spsc": 3.88, "cached": 3.65, "apart": 3.48, "apart64": 3.80, "safe": 33.10 },
+    { "n": 16, "locked": 30.30, "channel": 25.98, "ring": 3.02, "spsc": 3.65, "cached": 3.27, "apart": 3.55, "apart64": 3.61, "safe": 31.72 },
+    { "n": 128, "locked": 30.11, "channel": 25.59, "ring": 3.03, "spsc": 4.06, "cached": 3.27, "apart": 3.68, "apart64": 3.67, "safe": 31.72 },
+    { "n": 1024, "locked": 30.04, "channel": 25.55, "ring": 3.36, "spsc": 3.74, "cached": 3.52, "apart": 3.68, "apart64": 3.74, "safe": 32.18 },
+    { "n": 16384, "locked": 30.46, "channel": 25.92, "ring": 3.40, "spsc": 3.93, "cached": 3.47, "apart": 3.83, "apart64": 3.70, "safe": 32.02 }
+  ]
+}

@@ -1,0 +1,10 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "first_last": "/// Jedan red izveštaja za jedan putni nalog.\npub fn describe(stops: &[&str]) -> String {\n    let (Some(from), Some(to)) = (stops.first(), stops.last()) else {\n        return \"nema vožnje\".to_string();\n    };\n    // Kad opseg ne postoji, get vrati None, pa je `via` prazno.\n    let via = stops.get(1..stops.len() - 1).unwrap_or_default();\n    if via.is_empty() {\n        return format!(\"{from} → {to}\");\n    }\n    format!(\"{from} → {to}, preko: {}\", via.join(\", \"))\n}\n\n/// Ceo izveštaj: po jedan red za svaki nalog.\npub fn report(orders: &[Vec<&str>]) -> Vec<String> {\n    orders.iter().map(|stops| describe(stops)).collect()\n}\n",
+  "indexing": "/// Jedan red izveštaja za jedan putni nalog.\npub fn describe(stops: &[&str]) -> String {\n    let from = stops[0];\n    let to = stops[stops.len() - 1];\n    // Sve između prvog i poslednjeg mesta.\n    let via = &stops[1..stops.len() - 1];\n    if via.is_empty() {\n        return format!(\"{from} → {to}\");\n    }\n    format!(\"{from} → {to}, preko: {}\", via.join(\", \"))\n}\n\n/// Ceo izveštaj: po jedan red za svaki nalog.\npub fn report(orders: &[Vec<&str>]) -> Vec<String> {\n    orders.iter().map(|stops| describe(stops)).collect()\n}\n",
+  "patterns": "/// Jedan red izveštaja za jedan putni nalog.\npub fn describe(stops: &[&str]) -> String {\n    // Svaka grana kaže koliko mesta očekuje i kako se koje zove.\n    match stops {\n        [] => \"nema vožnje\".to_string(),\n        [only] => format!(\"{only}, rad u mestu\"),\n        [from, to] => format!(\"{from} → {to}\"),\n        // Dva kraja su izdvojena, a `via` je pogled na ostatak.\n        [from, via @ .., to] => {\n            format!(\"{from} → {to}, preko: {}\", via.join(\", \"))\n        }\n    }\n}\n\n/// Ceo izveštaj: po jedan red za svaki nalog.\npub fn report(orders: &[Vec<&str>]) -> Vec<String> {\n    orders.iter().map(|stops| describe(stops)).collect()\n}\n"
+ },
+ "bench": {},
+ "concepts": []
+};

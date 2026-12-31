@@ -327,7 +327,8 @@
           <ul><li><b>Pretraga u dubinu.</b> Ista stanja drugim redom. Ne daje najkraći niz poteza, a rekurzivno može da prepuni stack.</li>
           <li><b>Pretraga samo po ukupnoj količini</b>, sa koracima ± x i ± y. Stanja je upola manje, ali mora da se dokaže da sudovi to mogu da izvedu. Kad se to dokaže, jednosmerno presipanje je jednostavnije.</li>
           <li><b>Delilac oduzimanjem i pomeranjem.</b> Izmeren je uz ostala rešenja. Ideja je ista, a kod duži; opisan je na stranici ${concept("najveci-zajednicki-delilac", "Najveći zajednički delilac")}.</li>
-          <li><b>Prošireni Euklidov algoritam</b>, koji uz delilac daje i brojeve p i q. Za odgovor „da“ ili „ne“ nisu potrebni. Kod je na stranici ${concept("bezuova-jednakost", "Bezuova jednakost")}.</li></ul>`],
+          <li><b>Prošireni Euklidov algoritam</b>, koji uz delilac daje i brojeve p i q. Za odgovor „da“ ili „ne“ nisu potrebni. Kod je na stranici ${concept("bezuova-jednakost", "Bezuova jednakost")}.</li>
+          <li><b>Tri načina da se nađe delilac</b> stoje jedan uz drugi, korak po korak, na stranici <a href="../../algorithms/euclid/index.html">Euclidean algorithm</a>.</li></ul>`],
       ],
     },
   });

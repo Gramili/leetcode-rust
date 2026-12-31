@@ -85,7 +85,7 @@ Iz sredine gomile element ne može da se izbaci niti promeni. Kad se nađe bolja
 
 Za n mesta i m veza u gomilu uđe najviše m zapisa, pa je vreme O(m log m), a memorija O(n + m). U tabeli m × n svako polje ima najviše četiri suseda, i to postaje O(m · n log(m · n)).
 
-Ako treba samo jedno mesto, sme da se stane čim **ono izađe** iz gomile. Nije dovoljno da je u nju ušlo: upisana cena tada još može da se popravi.
+Ako treba samo jedno mesto, sme da se stane čim **ono izađe** iz gomile. Nije dovoljno da je u nju ušlo: upisana cena tada još može da se popravi. Kad se uz to zna i najmanje što do njega preostaje, polja na pogrešnoj strani mogu i da se preskoče: [A* search](celina:algorithms/astar).
 
 ## Kad put vredi koliko njegova najgora deonica
 

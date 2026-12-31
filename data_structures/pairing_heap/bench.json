@@ -1,0 +1,37 @@
+{
+  "spajanje": [
+    { "n": 100, "binary": 947.5, "leftist": 870.8, "pairing": 526.0 },
+    { "n": 1000, "binary": 7587.6, "leftist": 2073.8, "pairing": 1130.8 },
+    { "n": 10000, "binary": 77528.1, "leftist": 3676.5, "pairing": 1711.0 },
+    { "n": 100000, "binary": 702122.7, "leftist": 6894.8, "pairing": 3335.9 },
+    { "n": 1000000, "binary": 6623303.8, "leftist": 9093.0, "pairing": 4274.2 }
+  ],
+  "skupljanje": [
+    { "n": 100, "binary": 19.1, "leftist": 24.2, "pairing": 18.3 },
+    { "n": 1000, "binary": 32.9, "leftist": 11.0, "pairing": 3.9 },
+    { "n": 10000, "binary": 50.4, "leftist": 10.0, "pairing": 2.4 },
+    { "n": 100000, "binary": 66.6, "leftist": 14.4, "pairing": 2.1 },
+    { "n": 1000000, "binary": 79.9, "leftist": 23.9, "pairing": 3.1 }
+  ],
+  "red": [
+    { "n": 100, "binary": 30.2, "leftist": 136.3, "pairing": 98.7 },
+    { "n": 1000, "binary": 39.0, "leftist": 227.5, "pairing": 152.6 },
+    { "n": 10000, "binary": 58.1, "leftist": 362.8, "pairing": 219.3 },
+    { "n": 100000, "binary": 110.7, "leftist": 618.5, "pairing": 376.7 },
+    { "n": 1000000, "binary": 186.2, "leftist": 1532.7, "pairing": 961.8 }
+  ],
+  "sve": [
+    { "n": 100, "binary": 34.8, "leftist": 127.8, "pairing": 95.3 },
+    { "n": 1000, "binary": 40.7, "leftist": 198.7, "pairing": 128.7 },
+    { "n": 10000, "binary": 56.9, "leftist": 316.1, "pairing": 197.0 },
+    { "n": 100000, "binary": 92.4, "leftist": 543.2, "pairing": 332.1 },
+    { "n": 1000000, "binary": 152.3, "leftist": 1131.4, "pairing": 692.3 }
+  ],
+  "memorija": [
+    { "n": 100, "binary": 10.2, "leftist": 32.0, "pairing": 24.0 },
+    { "n": 1000, "binary": 8.2, "leftist": 32.0, "pairing": 24.0 },
+    { "n": 10000, "binary": 13.1, "leftist": 32.0, "pairing": 24.0 },
+    { "n": 100000, "binary": 10.5, "leftist": 32.0, "pairing": 24.0 },
+    { "n": 1000000, "binary": 8.4, "leftist": 32.0, "pairing": 24.0 }
+  ]
+}

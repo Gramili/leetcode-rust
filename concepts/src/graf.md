@@ -78,6 +78,8 @@ Stablo nema krugova, pa obilazak sam staje. Graf ih ima: reč `hot` vodi u `dot`
 
 Najkraćih puteva između dva čvora može da bude mnogo više nego čvorova. Ako reč od četiri slova treba promeniti u reč sa sva četiri slova drugačija, a sve međureči postoje, slova se mogu menjati bilo kojim redom: 4! = 24 najkraća puta kroz samo 16 reči. Zadatak [Word Ladder II](problem:0126#zadatak) zato ograničava veličinu odgovora, a dobro rešenje ne pamti puteve, nego grane, i puteve sastavlja tek na kraju.
 
+Kad veza ima granicu koliko kroz nju može da prođe, pitanje je koliko najviše stigne od jednog čvora do drugog, i šta to ograničava. Time se bavi [Max flow](celina:algorithms/max_flow), a isti račun raspoređuje i ljude na poslove.
+
 ## Na šta paziti
 
 - **Graf nije stablo.** Postupci za stabla (rekurzija bez spiska viđenih) na grafu se vrte u krug ili obilaze isto mnogo puta.

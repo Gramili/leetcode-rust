@@ -303,7 +303,7 @@
       ["Gotovo u Rustu", `
         <p>Standardna biblioteka nema segment tree. Kad podaci već stoje u bazi, ${code("MIN")} uz indeks po danu je prvi izbor, a ovakva struktura tek kad upiti stižu brže nego što baza odgovara.</p>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>Podela na blokove od √n.</b> Uz svaki blok se čuva najmanji i dug, dakle isto odlaganje u samo dva nivoa. Kraći kod, ali O(√n). Nije mereno ovde.</li>
+        <ul><li><b>Podela na blokove od √n.</b> Uz svaki blok se čuva najmanji i dug, dakle isto odlaganje u samo dva nivoa. Kraći kod, ali O(√n). Blokovi su izmereni na drugom poslu, na stranici <a href="../sqrt_decomposition/index.html"><b>Sqrt decomposition</b></a>.</li>
         <li><b>Stablo odozdo, bez rekurzije.</b> Za izmenu jednog elementa je kraće: list i je na mestu n + i, a roditelj na polovini. Izmereno je na stranici ${page("data_structures/fenwick_tree", "Fenwick tree")}. Sa odlaganjem gubi jednostavnost, jer dug mora da se predaje odozgo.</li>
         <li><b>Tabela delova dužine stepena dvojke.</b> Za niz koji se ne menja najmanji u opsegu je jedno poređenje, uz O(n log n) memorije.</li></ul>`],
     ],
@@ -381,7 +381,9 @@
         <li><a href="../interval_tree/index.html"><b>Interval tree</b></a>: pita koji se termini preklapaju, a ne koliki je zbir opsega.</li><li><b>${page("data_structures/fenwick_tree", "Fenwick tree")}</b>: ista podela na delove po stepenima dvojke, ali bez polovine čvorova. Izbačeni su baš oni koji se dobijaju oduzimanjem, i zato ume samo ono što može da se oduzme.</li>
         <li><b>${page("data_structures/binary_heap", "Binary heap")}</b>: i tamo je najmanji na vrhu, ali samo za ceo skup, ne za opseg.</li>
         <li><b>${page("data_structures/red_black_tree", "Red-black tree")}</b> i ${page("data_structures/b_tree", "B-tree")} mogu uz svako podstablo da nose isti takav zbirni podatak. Tada rade i dodavanje u sredinu i pitanje za opseg.</li>
-        <li><b>${page("algorithms/merge_sort", "Merge sort")}</b> ima isto stablo polovina, samo ga prođe jednom i ne čuva.</li></ul>`],
+        <li><b>${page("algorithms/merge_sort", "Merge sort")}</b> ima isto stablo polovina, samo ga prođe jednom i ne čuva.</li>
+        <li><a href="../merkle_tree/index.html"><b>Merkle tree</b></a>: isto stablo, sa hešom umesto zbira, da se nađe gde se dva skupa podataka razlikuju.</li>
+        <li><a href="../sparse_table/index.html"><b>Sparse table</b></a>: najmanji u opsegu kad se niz ne menja.</li></ul>`],
     ],
     figures,
   };

@@ -1,0 +1,8 @@
+[package]
+name = "ds_wavelet_tree"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+leetcode_types = { path = "../../crates/leetcode_types" }

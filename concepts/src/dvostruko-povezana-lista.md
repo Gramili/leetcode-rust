@@ -139,6 +139,8 @@ drop(a);
 assert!(watch.upgrade().is_none()); // bez raskidanja bi ostao u memoriji
 ```
 
+Gotova lista iz biblioteke, blok po blok i izmerena prema `Vec`-u: [LinkedList in memory](celina:memory/linked_list_layout).
+
 ## Kada je pravi izbor
 
 - **Redosled se menja po nekom čvoru spolja.** Mapa pamti gde je čvor, a lista kojim su redom korišćeni. To je [LRU keš](pojam:lru-kes), i strukture [LRU cache](celina:data_structures/lru_cache) i [Timing wheel](celina:data_structures/timing_wheel).

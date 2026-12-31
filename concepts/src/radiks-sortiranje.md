@@ -81,7 +81,7 @@ assert!(flip(5) < flip(i32::MAX));
 ## Prečice
 
 - **Preskakanje prolaza.** Ako svi brojevi imaju isti bajt na nekom mestu, prolaz ništa ne bi pomerio. Kod gustih vrednosti (recimo od 0 do 100.000) gornji bajt je isti za sve, pa se jedan prolaz uštedi.
-- **Svi brojači odjednom.** Jedan prolaz kroz niz može da prebroji sva četiri bajta, umesto da svaki prolaz broji posebno.
+- **Svi brojači odjednom.** Jedan prolaz kroz niz može da prebroji sva četiri bajta, umesto da svaki prolaz broji posebno. Tako radi izabrano rešenje na stranici [Counting and radix sort](celina:algorithms/counting_radix_sort), a tamo su i uređivanje od najviše cifre i `f64`.
 - **Veća cifra.** Sa 11 bita ima tri prolaza umesto četiri, ali 2.048 brojača, koji ispadaju iz najbržeg keša. Vredi tek za vrlo velike nizove.
 
 ## Složenost

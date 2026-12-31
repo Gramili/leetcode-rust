@@ -222,3 +222,5 @@ Ovde se umnošci obilaze za svaki broj, a ne samo za proste, pa je posla n/1 + n
 assert_eq!(46_341_i32.checked_mul(46_341), None);
 assert_eq!(46_340_i32.checked_mul(46_340), Some(2_147_395_600));
 ```
+
+Kako se sito ponaša kad granica poraste do milijarde, sa neparnim brojevima u bitovima i segmentima raznih dužina, meri stranica [Sieve of Eratosthenes](celina:algorithms/sieve).

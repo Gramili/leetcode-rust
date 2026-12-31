@@ -1942,6 +1942,243 @@ fn main() {
         },
     );
 
+    // Trajanja zahteva u ms: većina kratka, rep dugačak.
+    let latencies = |n: usize| {
+        let mut random = Random(71);
+        (0..n)
+            .map(|_| {
+                let share = random.below(1_000_000) as f64 / 1e6;
+                10f64.powf(share * share * 4.0)
+            })
+            .collect::<Vec<f64>>()
+    };
+    table.add(
+        "percentil-toka",
+        "merenja; sva stignu, pa se jednom pita za p50, p95 i p99",
+        &[1_000, 100_000, 10_000_000],
+        ways! {
+            "sva sačuvana i uređena", ALL, |n| { let v = latencies(n); cell(|_| (), |()| { let mut all = Vec::new(); for &x in &v { all.push(x); } all.sort_unstable_by(f64::total_cmp); [500, 950, 990].map(|p| all[(n * p).div_ceil(1000) - 1]) }) };
+            "sva sačuvana, select_nth", ALL, |n| { let v = latencies(n); cell(|_| (), |()| { let mut all = Vec::new(); for &x in &v { all.push(x); } [500, 950, 990].map(|p| *all.select_nth_unstable_by((n * p).div_ceil(1000) - 1, f64::total_cmp).1) }) };
+            "Percentiles, greška 1 %", ALL, |n| { let v = latencies(n); cell(|_| (), |()| { let mut live = stream_percentile::Percentiles::new(0.01, 0.1, 1e6); for &x in &v { live.add(x); } [50.0, 95.0, 99.0].map(|p| live.percentile(p)) }) };
+        },
+    );
+
+    // Adrese stranica: n se upiše, pa se pita za n drugih, neviđenih.
+    let urls = |from: usize, n: usize| {
+        let name = |i| format!("https://primer.rs/proizvodi/strana-{i:010}");
+        (from..from + n).map(name).collect::<Vec<String>>()
+    };
+    table.add(
+        "vec-vidjeno",
+        "adresa od 45 znakova; n unosa, pa n pitanja za neviđene",
+        &[1_000, 100_000, 3_000_000],
+        ways! {
+            "HashSet<String>", ALL, |n| { let (old, new) = (urls(0, n), urls(n, n)); cell(|_| (), |()| { let mut set = HashSet::new(); for u in &old { set.insert(u.clone()); } (new.iter().filter(|u| set.contains(*u)).count(), set) }) };
+            "HashSet<u64>, samo heš", ALL, |n| { let (old, new) = (urls(0, n), urls(n, n)); cell(|_| (), |()| { use std::hash::{BuildHasher, RandomState}; let hasher = RandomState::new(); let mut set = HashSet::new(); for u in &old { set.insert(hasher.hash_one(u)); } (new.iter().filter(|u| set.contains(&hasher.hash_one(u))).count(), set) }) };
+            "Seen, 1 % pogrešnih", ALL, |n| { let (old, new) = (urls(0, n), urls(n, n)); cell(|_| (), |()| { let mut set = seen_filter::Seen::new(n, 0.01); for u in &old { set.insert(u); } (new.iter().filter(|u| set.contains(*u)).count(), set) }) };
+            "SeenRemovable", ALL, |n| { let (old, new) = (urls(0, n), urls(n, n)); cell(|_| (), |()| { let mut set = seen_filter::SeenRemovable::new(n); for u in &old { set.insert(u).unwrap(); } (new.iter().filter(|u| set.contains(*u)).count(), set) }) };
+        },
+    );
+
+    // Mapa 100 × 100 km u metrima. Zbijeno: devet od deset je u gradu od
+    // 2 × 2 km. Pitanja su tamo gde su i predmeti.
+    type Spot = [f64; 2];
+    let spots = |seed: u64, n: usize, city: bool| {
+        let mut random = Random(seed);
+        (0..n)
+            .map(|_| {
+                let (low, side) = match city && random.below(10) > 0 {
+                    true => (40_000.0, 2_000_000),
+                    false => (0.0, 100_000_000),
+                };
+                [0; 2].map(|_: u8| low + random.below(side) as f64 / 1e3)
+            })
+            .collect::<Vec<Spot>>()
+    };
+    let around = |p: &Spot, far: f64| [p.map(|x| x - far), p.map(|x| x + far)];
+    fn touch(a: &[Spot; 2], b: &[Spot; 2]) -> bool {
+        (0..2).all(|k| a[0][k] <= b[1][k] && b[0][k] <= a[1][k])
+    }
+    fn far(a: &Spot, b: &Spot) -> f64 {
+        (a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)
+    }
+    table.add(
+        "mapa-miruje",
+        "zgrada; pravljenje, pa 1.000 pitanja šta dodiruje pogled od 200 × 200 m i 1.000 za najbližu",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "prolaz kroz sve", 10_000, |n| { let b: Vec<_> = spots(5, n, true).iter().map(|p| around(p, 10.0)).collect(); let q = spots(6, 1_000, true); cell(|_| (), |()| q.iter().map(|p| { let w = around(p, 100.0); let near = b.iter().map(|r| far(&[0, 1].map(|k| p[k].clamp(r[0][k], r[1][k])), p)).min_by(f64::total_cmp); (b.iter().filter(|r| touch(r, &w)).count(), near) }).collect::<Vec<_>>()) };
+            "Boxes", ALL, |n| { let b: Vec<_> = spots(5, n, true).iter().map(|p| around(p, 10.0)).collect(); let q = spots(6, 1_000, true); cell(|_| (), |()| { let tree = map_index::Boxes::new(&b); (q.iter().map(|p| (tree.touching(&around(p, 100.0)).len(), tree.nearest(*p))).collect::<Vec<_>>(), tree) }) };
+        },
+    );
+    // Mreža polja u heš mapi, sa stranicom kao u pogledu. Kao i stablo,
+    // za svako pitanje vraća spisak.
+    fn grid_moves(start: &[Spot], moves: &[(usize, Spot)]) -> usize {
+        let field = |p: &Spot| p.map(|x| (x / 200.0).floor() as i64);
+        let (mut at, mut grid) = (
+            start.to_vec(),
+            HashMap::<[i64; 2], Vec<(usize, Spot)>>::new(),
+        );
+        for (i, p) in start.iter().enumerate() {
+            grid.entry(field(p)).or_default().push((i, *p));
+        }
+        let one = |(id, p): &(usize, Spot)| {
+            let list = grid.get_mut(&field(&at[*id])).unwrap();
+            let place = list.iter().position(|item| item.0 == *id).unwrap();
+            list.swap_remove(place);
+            grid.entry(field(p)).or_default().push((*id, *p));
+            at[*id] = *p;
+            let w = [p.map(|x| x - 100.0), p.map(|x| x + 100.0)];
+            let (a, b) = (field(&w[0]), field(&w[1]));
+            let mut found = Vec::new();
+            for x in a[0]..=b[0] {
+                for y in a[1]..=b[1] {
+                    let list = grid.get(&[x, y]).into_iter().flatten();
+                    found.extend(list.filter(|item| touch(&[item.1; 2], &w)).map(|i| i.0));
+                }
+            }
+            black_box(found).len()
+        };
+        moves.iter().map(one).sum()
+    }
+    fn scan_moves(start: &[Spot], moves: &[(usize, Spot)]) -> usize {
+        let mut at = start.to_vec();
+        let one = |(id, p): &(usize, Spot)| {
+            at[*id] = *p;
+            let w = [p.map(|x| x - 100.0), p.map(|x| x + 100.0)];
+            at.iter().filter(|q| touch(&[**q; 2], &w)).count()
+        };
+        moves.iter().map(one).sum()
+    }
+    fn tree_moves(start: &[Spot], moves: &[(usize, Spot)]) -> usize {
+        let mut live = map_index::MovingPoints::new([[0.0; 2], [100_000.0; 2]]);
+        for (i, p) in start.iter().enumerate() {
+            live.put(i, *p);
+        }
+        let one = |(id, p): &(usize, Spot)| {
+            live.put(*id, *p);
+            let w = [p.map(|x| x - 100.0), p.map(|x| x + 100.0)];
+            black_box(live.within(&w)).len()
+        };
+        moves.iter().map(one).sum()
+    }
+    // Pomak do 50 m od početnog mesta.
+    let moves = |start: &[Spot]| {
+        let mut random = Random(8);
+        (0..10_000)
+            .map(|_| {
+                let id = random.below(start.len());
+                let p = start[id].map(|x| x + random.below(100_000) as f64 / 1e3 - 50.0);
+                (id, p)
+            })
+            .collect::<Vec<_>>()
+    };
+    table.add(
+        "mapa-krece-se",
+        "vozila, 90 % u jednom gradu; upis svih, pa 10.000 pomaka, posle svakog ko je u 200 × 200 m",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "prolaz kroz sve", 10_000, |n| { let s = spots(5, n, true); let m = moves(&s); cell(|_| (), |()| scan_moves(&s, &m)) };
+            "mreža polja u HashMap", ALL, |n| { let s = spots(5, n, true); let m = moves(&s); cell(|_| (), |()| grid_moves(&s, &m)) };
+            "MovingPoints", ALL, |n| { let s = spots(5, n, true); let m = moves(&s); cell(|_| (), |()| tree_moves(&s, &m)) };
+        },
+    );
+    table.add(
+        "mapa-krece-se-ravnomerno",
+        "vozila, ravnomerno po mapi; upis svih, pa 10.000 pomaka, posle svakog ko je u 200 × 200 m",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "prolaz kroz sve", 10_000, |n| { let s = spots(5, n, false); let m = moves(&s); cell(|_| (), |()| scan_moves(&s, &m)) };
+            "mreža polja u HashMap", ALL, |n| { let s = spots(5, n, false); let m = moves(&s); cell(|_| (), |()| grid_moves(&s, &m)) };
+            "MovingPoints", ALL, |n| { let s = spots(5, n, false); let m = moves(&s); cell(|_| (), |()| tree_moves(&s, &m)) };
+        },
+    );
+    table.add(
+        "mapa-najblizi",
+        "vozila koja se kreću; 1.000 pomaka, posle svakog najbliže vozilo zadatom mestu",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "prolaz kroz sve", 10_000, |n| { let s = spots(5, n, true); let m = moves(&s); let q = spots(6, 1_000, true); cell(|_| s.clone(), |mut at| q.iter().zip(&m).map(|(q, (id, p))| { at[*id] = *p; at.iter().map(|p| far(p, q)).min_by(f64::total_cmp) }).collect::<Vec<_>>()) };
+            "MovingPoints", ALL, |n| { let s = spots(5, n, true); let m = moves(&s); let q = spots(6, 1_000, true); let mut live = map_index::MovingPoints::new([[0.0; 2], [100_000.0; 2]]); s.iter().enumerate().for_each(|(i, p)| live.put(i, *p)); cell(|_| live.clone(), |mut live| q.iter().zip(&m).map(|(q, (id, p))| { live.put(*id, *p); live.nearest(*q) }).collect::<Vec<_>>()) };
+        },
+    );
+    let few = spots(5, 2_000, true);
+    let steps = moves(&few);
+    assert_eq!(tree_moves(&few, &steps), scan_moves(&few, &steps));
+    assert_eq!(grid_moves(&few, &steps), scan_moves(&few, &steps));
+
+    // Dve kopije se razlikuju u deset zapisa. Mreža se ne meri.
+    let copies = |n: usize| {
+        let mut random = Random(13);
+        let mine: Vec<(u64, u64)> = (0..n as u64).map(|k| (k, k * 31)).collect();
+        let mut theirs = mine.clone();
+        for _ in 0..10 {
+            theirs[random.below(n)].1 += 1;
+        }
+        (mine, theirs)
+    };
+    table.add(
+        "razlike-kopija",
+        "zapisa, razlika u deset; samo račun, bez čekanja mreže",
+        &[1_000, 100_000, 1_000_000],
+        ways! {
+            "svi heševi na jednom mestu, HashMap", ALL, |n| { let (a, b) = copies(n); cell(|_| (), |()| { let map: HashMap<u64, u64> = a.iter().copied().collect(); b.iter().filter(|(k, h)| map.get(k) != Some(h)).count() }) };
+            "CopyTree, oba stabla iznova", ALL, |n| { let (a, b) = copies(n); cell(|_| (), |()| { let [a, b] = [&a, &b].map(|c| copy_diff::CopyTree::from_records(n / 30, c.iter().copied())); a.different_parts(|q| b.answer(q)) }) };
+            "CopyTree, stabla se stalno održavaju", ALL, |n| { let (a, b) = copies(n); let [a, b] = [&a, &b].map(|c| copy_diff::CopyTree::from_records(n / 30, c.iter().copied())); cell(|_| (), |()| a.different_parts(|q| b.answer(q))) };
+        },
+    );
+
+    let pairs = |n: usize| (0..n as u64).map(|k| (k * 7919, k)).collect::<Vec<_>>();
+    table.add(
+        "stare-verzije",
+        "parova; 100 puta sačuvaj verziju pa izmeni jedan par, sve ostaju",
+        &[100, 10_000, 100_000],
+        ways! {
+            "HashMap, kopija po verziji", ALL, |n| { let map: HashMap<u64, u64> = pairs(n).into_iter().collect(); cell(|_| map.clone(), |mut map| { let mut saved = Vec::new(); for i in 0..100 { saved.push(map.clone()); map.insert((i * 37 % n as u64) * 7919, i); } (map, saved) }) };
+            "VersionedMap", ALL, |n| { let map: versioned_map::VersionedMap<u64, u64> = pairs(n).into_iter().collect(); cell(|_| map.clone(), |mut map| { let mut saved = Vec::new(); for i in 0..100 { saved.push(map.clone()); map.insert((i * 37 % n as u64) * 7919, i); } (map, saved) }) };
+        },
+    );
+    table.add(
+        "stare-verzije-obicna-mapa",
+        "parova; pravljenje i po jedno čitanje svakog, bez ijedne verzije",
+        &[100, 10_000, 1_000_000],
+        ways! {
+            "HashMap", ALL, |n| { let v = pairs(n); cell(|_| (), |()| { let map: HashMap<u64, u64> = v.iter().copied().collect(); (v.iter().map(|p| map[&p.0]).sum::<u64>(), map) }) };
+            "VersionedMap", ALL, |n| { let v = pairs(n); cell(|_| (), |()| { let map: versioned_map::VersionedMap<u64, u64> = v.iter().copied().collect(); (v.iter().map(|p| *map.get(&p.0).unwrap()).sum::<u64>(), map) }) };
+        },
+    );
+
+    // Oznake kupaca: prva polovina raspona je gusta (svaki treći), a druga
+    // retka (svaki hiljaditi).
+    let buyers = |seed: u64, n: usize| {
+        let mut random = Random(seed);
+        (0..n as u32)
+            .filter(|&i| random.below(if i < n as u32 / 2 { 3 } else { 1_000 }) == 0)
+            .collect::<Vec<u32>>()
+    };
+    table.add(
+        "skupovi-brojeva",
+        "raspon brojeva; prva polovina gusta, druga retka; presek dva gotova skupa",
+        &[1_000, 1_000_000, 100_000_000],
+        ways! {
+            "HashSet", 1_000_000, |n| { let [a, b] = [3, 4].map(|s| buyers(s, n).into_iter().collect::<HashSet<u32>>()); cell(|_| (), |()| a.intersection(&b).copied().collect::<HashSet<u32>>()) };
+            "uređen Vec", ALL, |n| { let [a, b] = [3, 4].map(|s| buyers(s, n)); cell(|_| (), |()| { let (mut i, mut j, mut out) = (0, 0, Vec::new()); while i < a.len() && j < b.len() { let (x, y) = (a[i], b[j]); if x == y { out.push(x); } i += usize::from(x <= y); j += usize::from(y <= x); } out }) };
+            "bit za svaki broj", ALL, |n| { let [a, b] = [3, 4].map(|s| { let mut w = vec![0u64; n.div_ceil(64)]; for i in buyers(s, n) { w[i as usize / 64] |= 1 << (i % 64); } w }); cell(|_| (), |()| a.iter().zip(&b).map(|(a, b)| a & b).collect::<Vec<u64>>()) };
+            "NumberSet", ALL, |n| { let [a, b] = [3, 4].map(|s| buyers(s, n).into_iter().collect::<number_set::NumberSet>()); cell(|_| (), |()| a.and(&b)) };
+        },
+    );
+    table.add(
+        "skupovi-brojeva-pravljenje",
+        "raspon brojeva, isti skup; pravljenje iz uređenog spiska, memorija je ceo skup",
+        &[1_000, 1_000_000, 100_000_000],
+        ways! {
+            "HashSet", 1_000_000, |n| { let v = buyers(3, n); cell(|_| (), |()| v.iter().copied().collect::<HashSet<u32>>()) };
+            "uređen Vec", ALL, |n| { let v = buyers(3, n); cell(|_| (), |()| v.to_vec()) };
+            "bit za svaki broj", ALL, |n| { let v = buyers(3, n); cell(|_| (), |()| { let mut w = vec![0u64; n.div_ceil(64)]; for &i in &v { w[i as usize / 64] |= 1 << (i % 64); } w }) };
+            "NumberSet", ALL, |n| { let v = buyers(3, n); cell(|_| (), |()| v.iter().copied().collect::<number_set::NumberSet>()) };
+        },
+    );
+
     assert!(!table.cards.is_empty(), "nema takve kartice");
     if table.only.is_some() {
         println!("merena je samo jedna kartica, pa se bench.json ne menja");

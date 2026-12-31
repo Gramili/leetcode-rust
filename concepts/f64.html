@@ -17,7 +17,8 @@
 <pre><span class="t-kw">let</span> big = <span class="t-num">9_007_199_254_740_992</span>.0_f64; <span class="t-com">// 2 na 53</span>
 assert_eq!(big + <span class="t-num">1</span>.<span class="t-num">0</span>, big); <span class="t-com">// sledeći ceo broj ne postoji</span>
 assert_eq!(big + <span class="t-num">2</span>.<span class="t-num">0</span>, <span class="t-num">9_007_199_254_740_994</span>.<span class="t-num">0</span>);</pre>
-<p>Do te granice su <b>celi brojevi potpuno tačni</b>, i njihovi zbirovi, razlike i proizvodi takođe.</p></div></section>
+<p>Do te granice su <b>celi brojevi potpuno tačni</b>, i njihovi zbirovi, razlike i proizvodi takođe.</p>
+<p>Bitovi, red po red i sa razmakom do sledećeg broja: <a href="../memory/float_bits/index.html">Floats in memory</a>.</p></div></section>
 <section><h3>Zašto 0.1 + 0.2 nije 0.3</h3><div><p>Broj 0.1 u binarnom zapisu nema kraja, kao što 1/3 nema u decimalnom. Čuva se najbliža vrednost koja staje, i mala razlika postaje vidljiva:</p>
 <pre>assert_ne!(<span class="t-num">0</span>.<span class="t-num">1</span> + <span class="t-num">0</span>.<span class="t-num">2</span>, <span class="t-num">0</span>.<span class="t-num">3</span>);
 assert_eq!(<span class="t-num">0</span>.<span class="t-num">1</span> + <span class="t-num">0</span>.<span class="t-num">2</span>, <span class="t-num">0</span>.<span class="t-num">30000000000000004</span>);

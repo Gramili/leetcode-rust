@@ -1,0 +1,5 @@
+[package]
+name = "pat_macro_repetition"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

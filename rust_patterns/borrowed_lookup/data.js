@@ -1,0 +1,10 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "by_str": "use std::collections::HashMap;\n\n/// Zbir cena iz porudžbine, i koliko naziva nema u cenovniku.\npub fn total(prices: &HashMap<String, u32>, order: &str) -> (u32, usize) {\n    let (mut sum, mut unknown) = (0, 0);\n    // Svaki name je pogled na deo porudžbine, bez svojih slova.\n    for name in order.split(',').map(str::trim) {\n        // String pozajmljuje svoja slova kao &str, pa može da se poredi.\n        match prices.get(name) {\n            Some(price) => sum += price,\n            None => unknown += 1,\n        }\n    }\n    (sum, unknown)\n}\n",
+  "by_string": "use std::collections::HashMap;\n\n/// Zbir cena iz porudžbine, i koliko naziva nema u cenovniku.\npub fn total(prices: &HashMap<String, u32>, order: &str) -> (u32, usize) {\n    let (mut sum, mut unknown) = (0, 0);\n    for name in order.split(',').map(str::trim) {\n        // Ključ mape je String, pa se napravi String i za pitanje.\n        let key = name.to_string();\n        match prices.get(&key) {\n            Some(price) => sum += price,\n            None => unknown += 1,\n        }\n        // Ovde key nestaje; mapa ga je samo pogledala.\n    }\n    (sum, unknown)\n}\n",
+  "own_key": "use std::borrow::Borrow;\nuse std::collections::HashMap;\n\n/// Naziv artikla. Jednakost i heš su izvedeni iz jedinog polja.\n#[derive(Debug, PartialEq, Eq, Hash)]\npub struct Item(pub String);\n\n/// Obećanje mapi: tekst iznutra ima isti heš i istu jednakost.\nimpl Borrow<str> for Item {\n    fn borrow(&self) -> &str {\n        &self.0\n    }\n}\n\n/// Zbir cena iz porudžbine, i koliko naziva nema u cenovniku.\npub fn total(prices: &HashMap<Item, u32>, order: &str) -> (u32, usize) {\n    let (mut sum, mut unknown) = (0, 0);\n    for name in order.split(',').map(str::trim) {\n        // Item se ne pravi: za pitanje su dovoljna slova.\n        match prices.get(name) {\n            Some(price) => sum += price,\n            None => unknown += 1,\n        }\n    }\n    (sum, unknown)\n}\n"
+ },
+ "bench": {},
+ "concepts": []
+};

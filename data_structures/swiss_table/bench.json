@@ -1,0 +1,58 @@
+{
+  "promasaj_pun": [
+    {"n": 128, "linear": 32653.2, "robin_hood": 27690.5, "swiss": 27043.4, "std_fast": 13663.0, "std": 30766.9},
+    {"n": 1024, "linear": 53353.8, "robin_hood": 32551.2, "swiss": 28768.8, "std_fast": 20511.3, "std": 36901.0},
+    {"n": 8192, "linear": 64427.5, "robin_hood": 35112.0, "swiss": 30007.8, "std_fast": 22939.2, "std": 35997.8},
+    {"n": 65536, "linear": 74672.3, "robin_hood": 43384.2, "swiss": 31703.0, "std_fast": 25100.5, "std": 38792.9},
+    {"n": 1048576, "linear": 129013.1, "robin_hood": 84800.4, "swiss": 40789.6, "std_fast": 31218.7, "std": 49076.0}
+  ],
+  "pogodak_pun": [
+    {"n": 128, "linear": 20231.2, "robin_hood": 24854.9, "swiss": 16939.1, "std_fast": 10139.1, "std": 26156.9},
+    {"n": 1024, "linear": 23754.1, "robin_hood": 29331.8, "swiss": 16987.6, "std_fast": 11327.1, "std": 26978.2},
+    {"n": 8192, "linear": 25615.4, "robin_hood": 32297.2, "swiss": 17254.0, "std_fast": 11860.6, "std": 27364.8},
+    {"n": 65536, "linear": 31380.6, "robin_hood": 41176.4, "swiss": 20867.3, "std_fast": 14750.6, "std": 34054.1},
+    {"n": 1048576, "linear": 57807.9, "robin_hood": 80754.7, "swiss": 33145.2, "std_fast": 21550.4, "std": 54505.3}
+  ],
+  "promasaj_pola": [
+    {"n": 128, "linear": 21798.5, "robin_hood": 21775.2, "swiss": 13155.3, "std_fast": 10610.4, "std": 25939.7},
+    {"n": 1024, "linear": 20106.2, "robin_hood": 20043.0, "swiss": 13480.5, "std_fast": 9780.9, "std": 26579.1},
+    {"n": 8192, "linear": 22189.3, "robin_hood": 21920.0, "swiss": 12968.0, "std_fast": 9227.2, "std": 26253.9},
+    {"n": 65536, "linear": 26904.3, "robin_hood": 26235.9, "swiss": 13100.3, "std_fast": 9781.8, "std": 26563.8},
+    {"n": 1048576, "linear": 43857.3, "robin_hood": 37871.1, "swiss": 15044.3, "std_fast": 12154.8, "std": 31178.6}
+  ],
+  "pogodak_pola": [
+    {"n": 128, "linear": 11878.3, "robin_hood": 12422.0, "swiss": 13354.0, "std_fast": 10007.7, "std": 25708.0},
+    {"n": 1024, "linear": 13706.4, "robin_hood": 13938.3, "swiss": 13439.7, "std_fast": 10212.4, "std": 25666.2},
+    {"n": 8192, "linear": 14687.7, "robin_hood": 15275.1, "swiss": 13536.9, "std_fast": 10314.3, "std": 25912.5},
+    {"n": 65536, "linear": 17264.2, "robin_hood": 17632.2, "swiss": 17514.3, "std_fast": 12703.6, "std": 32339.2},
+    {"n": 1048576, "linear": 31711.8, "robin_hood": 29678.6, "swiss": 28477.3, "std_fast": 16751.8, "std": 48392.3}
+  ],
+  "smena": [
+    {"n": 128, "linear": 87108.3, "robin_hood": 94153.2, "swiss": 45267.1, "std_fast": 35034.0, "std": 64885.2},
+    {"n": 1024, "linear": 96247.8, "robin_hood": 107544.6, "swiss": 46645.0, "std_fast": 36424.4, "std": 61268.9},
+    {"n": 8192, "linear": 102712.7, "robin_hood": 114820.8, "swiss": 48804.8, "std_fast": 38488.2, "std": 64584.3},
+    {"n": 65536, "linear": 120912.0, "robin_hood": 134625.3, "swiss": 59402.1, "std_fast": 50640.5, "std": 83445.7},
+    {"n": 1048576, "linear": 225567.0, "robin_hood": 237839.9, "swiss": 115595.6, "std_fast": 96379.9, "std": 140786.3}
+  ],
+  "punjenje": [
+    {"n": 128, "linear": 15761.2, "robin_hood": 23177.5, "swiss": 32159.0, "std_fast": 19570.9, "std": 47893.2},
+    {"n": 1024, "linear": 28430.3, "robin_hood": 44534.3, "swiss": 34891.8, "std_fast": 19040.1, "std": 46529.4},
+    {"n": 8192, "linear": 56024.0, "robin_hood": 85296.8, "swiss": 45100.6, "std_fast": 30787.7, "std": 56480.7},
+    {"n": 65536, "linear": 66235.2, "robin_hood": 97246.5, "swiss": 50942.1, "std_fast": 39857.6, "std": 62999.3},
+    {"n": 1048576, "linear": 104294.4, "robin_hood": 152488.6, "swiss": 58721.2, "std_fast": 43708.1, "std": 63948.0}
+  ],
+  "memorija": [
+    {"n": 128, "linear": 27.4, "robin_hood": 27.4, "swiss": 19.4, "std_fast": 19.6, "std": 19.6},
+    {"n": 1024, "linear": 27.4, "robin_hood": 27.4, "swiss": 19.4, "std_fast": 19.4, "std": 19.4},
+    {"n": 8192, "linear": 27.4, "robin_hood": 27.4, "swiss": 19.4, "std_fast": 19.4, "std": 19.4},
+    {"n": 65536, "linear": 27.4, "robin_hood": 27.4, "swiss": 19.4, "std_fast": 19.4, "std": 19.4},
+    {"n": 1048576, "linear": 27.4, "robin_hood": 27.4, "swiss": 19.4, "std_fast": 19.4, "std": 19.4}
+  ],
+  "memorija_smena": [
+    {"n": 128, "linear": 32.0, "robin_hood": 32.0, "swiss": 45.3, "std_fast": 45.5, "std": 45.5},
+    {"n": 1024, "linear": 32.0, "robin_hood": 32.0, "swiss": 45.3, "std_fast": 45.4, "std": 45.4},
+    {"n": 8192, "linear": 32.0, "robin_hood": 32.0, "swiss": 45.3, "std_fast": 45.3, "std": 45.3},
+    {"n": 65536, "linear": 32.0, "robin_hood": 32.0, "swiss": 45.3, "std_fast": 45.3, "std": 45.3},
+    {"n": 1048576, "linear": 32.0, "robin_hood": 32.0, "swiss": 45.3, "std_fast": 45.3, "std": 45.3}
+  ]
+}

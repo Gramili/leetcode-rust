@@ -320,7 +320,7 @@
           <ul><li><a href="../abstract_factory/index.html"><b>Abstract Factory</b></a> često postoji u jednom primerku, pa je iskušenje da postane singleton. Isti savet: napravi je na vrhu i prosledi.</li>
           <li><a href="../facade/index.html"><b>Facade</b></a> je takođe obično jedna, ali nema razloga da to i nameće.</li>
           <li><a href="../flyweight/index.html"><b>Flyweight</b></a> deli primerke da uštedi memoriju. Ima ih više, po jedan za svaki sadržaj, i ne menjaju se.</li>
-          <li><a href="../prototype/index.html"><b>Prototype</b></a> je suprotna želja: što lakše napraviti još jedan.</li></ul>`],
+          <li><a href="../prototype/index.html"><b>Prototype</b></a> je suprotna želja: što lakše napraviti još jedan.</li><li><a href="../../rust_patterns/lazy_lock/index.html"><b>LazyLock instead of static mut</b></a>: kako se globalna vrednost pravi tačno jednom, i zašto ne <code>static mut</code>.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/singleton" target="_blank" rel="noopener">Singleton</a>.</p>`],
       ],

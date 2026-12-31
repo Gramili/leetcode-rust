@@ -293,7 +293,7 @@
         ["Veze sa drugim obrascima", `
           <ul><li><a href="../hexagonal/index.html"><b>Hexagonal architecture</b></a>: mesto spajanja je gde se adapteri prikače na portove.</li>
           <li><a href="../../patterns/abstract_factory/index.html"><b>Abstract Factory</b></a>: kad delovi moraju da se prave i kasnije, predaje se fabrika.</li>
-          <li><a href="../../patterns/singleton/index.html"><b>Singleton</b></a>: i ovde postoji jedan primerak, ali zato što je jednom napravljen, a ne zato što ne može drugačije.</li><li><a href="../microkernel/index.html"><b>Microkernel and plugins</b></a>: mesto gde se dodaci ugrađuju u jezgro.</li></ul>`],
+          <li><a href="../../patterns/singleton/index.html"><b>Singleton</b></a>: i ovde postoji jedan primerak, ali zato što je jednom napravljen, a ne zato što ne može drugačije.</li><li><a href="../microkernel/index.html"><b>Microkernel and plugins</b></a>: mesto gde se dodaci ugrađuju u jezgro.</li><li><a href="../../rust_patterns/inject_clock/index.html"><b>Inject the clock</b></a>: kada je dovoljan trenutak, a kada treba ceo sat.</li></ul>`],
       ],
     },
   });

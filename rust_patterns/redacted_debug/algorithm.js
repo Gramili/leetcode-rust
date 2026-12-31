@@ -349,7 +349,7 @@
           <ul><li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: isti omotač, sa drugim ciljem: da se dve vrednosti ne pobrkaju.</li>
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: i tamo tip nosi znanje koje bi inače moralo da se pamti.</li>
           <li><a href="../deref_polymorphism/index.html"><b>Composition instead of Deref inheritance</b></a>: zašto omotač ne treba sam da se pretvara u ono što krije.</li>
-          <li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: greške su najčešći put kojim podešavanja stignu u dnevnik.</li></ul>`],
+          <li><a href="../error_context/index.html"><b>Error context and source chain</b></a>: greške su najčešći put kojim podešavanja stignu u dnevnik.</li><li><a href="../from_str_display/index.html"><b>FromStr and Display round trip</b></a>: zašto <code>Debug</code> nije format za fajl.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/fmt/trait.Debug.html" target="_blank" rel="noopener">std::fmt::Debug</a>, <a href="https://doc.rust-lang.org/std/fmt/struct.DebugStruct.html#method.finish_non_exhaustive" target="_blank" rel="noopener">DebugStruct::finish_non_exhaustive</a>, <a href="https://docs.rs/secrecy/latest/secrecy/" target="_blank" rel="noopener">secrecy</a>.</p>`],
       ],

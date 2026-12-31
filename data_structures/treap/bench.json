@@ -1,0 +1,44 @@
+{
+  "rang": [
+    { "n": 100, "sorted": 47.5, "counted": 165.0, "treap": 113.4, "red_black": null, "std": 113.9 },
+    { "n": 1000, "sorted": 92.1, "counted": 157.2, "treap": 158.8, "red_black": null, "std": 528.4 },
+    { "n": 10000, "sorted": 463.8, "counted": 188.7, "treap": 227.2, "red_black": null, "std": 5273.0 },
+    { "n": 100000, "sorted": 5804.8, "counted": 294.7, "treap": 406.3, "red_black": null, "std": null },
+    { "n": 1000000, "sorted": null, "counted": 494.3, "treap": 751.8, "red_black": null, "std": null }
+  ],
+  "uzlazno": [
+    { "n": 100, "sorted": 18.0, "counted": 514.9, "treap": 43.8, "red_black": 58.4, "std": 32.8 },
+    { "n": 1000, "sorted": 35.2, "counted": 5099.4, "treap": 81.1, "red_black": 78.0, "std": 58.6 },
+    { "n": 10000, "sorted": 35.2, "counted": 51063.4, "treap": 110.1, "red_black": 102.8, "std": 71.1 },
+    { "n": 100000, "sorted": 51.8, "counted": null, "treap": 140.2, "red_black": 159.6, "std": 85.0 },
+    { "n": 1000000, "sorted": 70.5, "counted": null, "treap": 177.5, "red_black": 277.9, "std": 97.2 }
+  ],
+  "dodavanje": [
+    { "n": 100, "sorted": 36.4, "counted": 74.1, "treap": 107.4, "red_black": 80.3, "std": 49.6 },
+    { "n": 1000, "sorted": 71.3, "counted": 124.2, "treap": 158.8, "red_black": 101.9, "std": 67.7 },
+    { "n": 10000, "sorted": 349.0, "counted": 186.4, "treap": 235.1, "red_black": 138.6, "std": 84.1 },
+    { "n": 100000, "sorted": 4030.6, "counted": 290.1, "treap": 396.3, "red_black": 233.3, "std": 112.3 },
+    { "n": 1000000, "sorted": null, "counted": 467.7, "treap": 618.8, "red_black": 386.1, "std": 169.4 }
+  ],
+  "kti": [
+    { "n": 100, "sorted": 32.7, "counted": 94.8, "treap": 99.2, "red_black": null, "std": 163.2 },
+    { "n": 1000, "sorted": 32.9, "counted": 124.0, "treap": 124.3, "red_black": null, "std": 1289.3 },
+    { "n": 10000, "sorted": 33.2, "counted": 167.6, "treap": 179.5, "red_black": null, "std": 15796.6 },
+    { "n": 100000, "sorted": 33.4, "counted": 288.2, "treap": 379.0, "red_black": null, "std": null },
+    { "n": 1000000, "sorted": null, "counted": 540.9, "treap": 782.8, "red_black": null, "std": null }
+  ],
+  "memorija": [
+    { "n": 100, "sorted": 5.1, "counted": 20.5, "treap": 25.6, "red_black": null, "std": 8.2 },
+    { "n": 1000, "sorted": 4.1, "counted": 16.4, "treap": 20.5, "red_black": null, "std": 9.9 },
+    { "n": 10000, "sorted": 6.6, "counted": 26.2, "treap": 32.8, "red_black": null, "std": 8.9 },
+    { "n": 100000, "sorted": 5.2, "counted": 21.0, "treap": 26.2, "red_black": null, "std": 9.0 },
+    { "n": 1000000, "sorted": null, "counted": 16.8, "treap": 21.0, "red_black": null, "std": 9.0 }
+  ],
+  "premestanje": [
+    { "n": 100, "vec": 125.8, "sequence": 740.2 },
+    { "n": 1000, "vec": 305.8, "sequence": 1102.3 },
+    { "n": 10000, "vec": 1600.3, "sequence": 1571.7 },
+    { "n": 100000, "vec": 17136.0, "sequence": 2443.4 },
+    { "n": 1000000, "vec": 211550.5, "sequence": 3542.3 }
+  ]
+}

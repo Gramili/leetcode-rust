@@ -175,7 +175,7 @@
           <li><a href="../../rust_patterns/interior_mutability/index.html"><b>Interior mutability</b></a>: izbor između ovih tipova na primeru tabele sa formulama.</li>
           <li><a href="../take_replace_swap/index.html"><b>Take, replace and swap</b></a>: isto premeštanje kroz <code>&amp;mut</code>.</li>
           <li><a href="../thread_local_storage/index.html"><b>Thread-local storage</b></a>: gde je <code>Cell</code> dovoljan i kad ima više niti.</li>
-          <li><a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: kao pojam, sa zadacima.</li></ul>`],
+          <li><a href="../../concepts/rc-i-refcell.html"><b>Rc i RefCell</b></a>: kao pojam, sa zadacima.</li><li><a href="../variance/index.html"><b>PhantomData and variance</b></a>: zašto se kroz <code>Cell</code> životni vek ne skraćuje.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/cell/index.html" target="_blank" rel="noopener">std::cell</a>, <a href="https://doc.rust-lang.org/std/cell/struct.Cell.html" target="_blank" rel="noopener">Cell</a>, <a href="https://doc.rust-lang.org/std/cell/struct.OnceCell.html" target="_blank" rel="noopener">OnceCell</a> i <a href="https://doc.rust-lang.org/error_codes/E0596.html" target="_blank" rel="noopener">E0596</a>.</p>`],
       ],
     },

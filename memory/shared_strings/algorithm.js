@@ -247,7 +247,7 @@
           <li><a href="../string_slices/index.html"><b>String, &amp;str and bytes</b></a>: pogled na tekst, i zašto je š dva bajta.</li>
           <li><a href="../array_vec_slice/index.html"><b>Array, Vec and boxed slice</b></a>: ista priča za nizove.</li>
           <li><a href="../vec_of_strings/index.html"><b>Vec of Strings</b></a>: niz u kome svaka reč ima svoj blok.</li>
-          <li><a href="../../rust_patterns/cow/index.html"><b>Cow</b></a>: kad se tekst menja samo ponekad, a vlasnik je jedan.</li></ul>`],
+          <li><a href="../../rust_patterns/cow/index.html"><b>Cow</b></a>: kad se tekst menja samo ponekad, a vlasnik je jedan.</li><li><a href="../rc_make_mut/index.html"><b>Rc::make_mut and copy on write</b></a>: isto nad nizom, sa <code>get_mut</code> i slabom vezom, korak po korak.</li><li><a href="../small_string/index.html"><b>Small string optimization</b></a>: treći način da kratak tekst košta manje.</li></ul>`],
         ["Dokumentacija", `<p><a href="https://doc.rust-lang.org/std/rc/struct.Rc.html#method.make_mut" target="_blank" rel="noopener">Rc::make_mut</a>, <a href="https://doc.rust-lang.org/std/rc/struct.Rc.html#method.get_mut" target="_blank" rel="noopener">Rc::get_mut</a>, <a href="https://doc.rust-lang.org/std/string/struct.String.html#method.into_boxed_str" target="_blank" rel="noopener">String::into_boxed_str</a> i <a href="https://doc.rust-lang.org/error_codes/E0599.html" target="_blank" rel="noopener">E0599</a>.</p>`],
       ],
     },

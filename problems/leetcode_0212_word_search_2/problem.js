@@ -439,7 +439,8 @@ i f l v</pre>
           <ul><li><b>Svi putevi sa table, pa provera u skupu reči.</b> Bez pitanja o početku nijedan put ne otpada, i svaka tabla se ponaša kao ona od jednog slova.</li>
           <li><b>Samo skidanje grana, bez brojanja slova</b>, i obrnuto. To su dve polovine četvrtog rešenja. Svaka pokriva slučaj koji druga ne pokriva.</li>
           <li><b>Čitanje reči unazad</b> kad je poslednje slovo ređe od prvog. U ${problem("0079", "word_search", "zadatku 79", "dostizna")} to mnogo pomaže, i ovde bi popravilo tablu sa retkim krajem. Ali obrnute i obične reči tada dele stablo, a ista dva slova mogu da dođu od dve reči, pa čvor mora da pamti više njih. Nije mereno.</li>
-          <li><b>Rečnik kao ${concept("btreeset", "uređen skup")}.</b> I on ume da odgovori na pitanje o početku, ali svaki korak je pretraga umesto jednog čitanja.</li></ul>`],
+          <li><b>Rečnik kao ${concept("btreeset", "uređen skup")}.</b> I on ume da odgovori na pitanje o početku, ali svaki korak je pretraga umesto jednog čitanja.</li>
+          <li><b>Mnogo reči u običnom tekstu</b> umesto na tabli: stablu reči se dodaju veze, pa se tekst čita samo jednom. Vidi <a href="../../algorithms/aho_corasick/index.html">Aho-Corasick</a>.</li></ul>`],
       ],
     },
   });

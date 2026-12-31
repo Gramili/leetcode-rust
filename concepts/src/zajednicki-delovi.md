@@ -146,6 +146,8 @@ assert_eq!(Rc::as_ptr(&mine), before);
 
 Kod stabla se pri takvoj izmeni kopiraju samo čvorovi od korena do izmenjenog mesta, a sve sa strane ostaje zajedničko. Tako rade strukture koje čuvaju sve svoje ranije verzije.
 
+Korak po korak, sa brojačima i blokovima: [Rc::make_mut and copy on write](celina:memory/rc_make_mut).
+
 ## Kada ne pomaže
 
 - **Rezultat će se menjati.** Tada svako treba da ima svoju kopiju, i ušteda nestaje.

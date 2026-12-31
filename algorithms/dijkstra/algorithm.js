@@ -232,7 +232,7 @@
         <p>U gomili je par <code>(cena, čvor)</code> umotan u <code>Reverse</code>, tip čija je jedina uloga da okrene poređenje. Obrazac <code>while let Some(Reverse((d, u)))</code> odmah ga i odmota.</p>
         <p>Funkcija vraća samo cene. Ako treba i sam put, dodaje se niz <code>prev</code>, kao u pretrazi u širinu: pri svakoj popravci upiše se <code>prev[v] = Some(u)</code>. Animacija to radi da bi na kraju mogla da iscrta put.</p>`],
       ["Kad je potreban samo jedan cilj", `
-        <p>Čim cilj izađe iz gomile, njegova cena je konačna, pa se može stati. Ako uz to postoji dobra procena preostalog puta, na primer vazdušna linija, dobija se A*: ista petlja u kojoj se čvorovi ređaju po „dosadašnja cena plus procena“.</p>`],
+        <p>Čim cilj izađe iz gomile, njegova cena je konačna, pa se može stati. Ako uz to postoji dobra procena preostalog puta, na primer vazdušna linija, dobija se A*: ista petlja u kojoj se čvorovi ređaju po „dosadašnja cena plus procena“. Koliko se time uštedi i kada procena pokvari put, pokazuje <a href="../astar/index.html"><b>A* search</b></a>.</p>`],
     ],
     frames: (input) => simulate(input, "heap"),
     draw(f, input) {
@@ -269,7 +269,7 @@
         <table><thead><tr><th>algoritam</th><th>sledeći je</th><th>kada</th></tr></thead><tbody>
         <tr><td><a href="../bfs/index.html">BFS</a></td><td>onaj ko najduže čeka</td><td>sve ivice vrede isto</td></tr>
         <tr><td>Dijkstra</td><td>najjeftiniji dosad</td><td>cene nisu negativne</td></tr>
-        <tr><td>A*</td><td>najmanji zbir cene i procene do cilja</td><td>jedan cilj i dobra procena</td></tr></tbody></table>
+        <tr><td><a href="../astar/index.html"><b>A*</b></a></td><td>najmanji zbir cene i procene do cilja</td><td>jedan cilj i dobra procena</td></tr></tbody></table>
         <p>Ako se u gomilu umesto cele cene puta stavi samo cena ivice, dobija se Primov algoritam, koji odgovara na drugo pitanje: kako najjeftinije povezati sva mesta. Vidi <a href="../kruskal/index.html#prim">Kruskal's algorithm</a>, na istom početnom grafu.</p>`],
       ["Šta je izostavljeno", `
         <ul><li><b><a href="../bellman_ford/index.html">Bellman-Ford</a>.</b> Popravlja sve ivice V − 1 puta, O(V · E). Sporiji je, ali dozvoljava negativne cene i otkriva krug koji stalno pojeftinjuje. Pravi izbor čim negativne cene postoje.</li>

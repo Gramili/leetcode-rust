@@ -313,7 +313,7 @@
           <ul><li><a href="../flexible_params/index.html"><b>Flexible parameters</b></a>: ista misao za tekst i nizove: traži najmanje što ti je dovoljno.</li>
           <li><a href="../../architecture/hexagonal/index.html"><b>Hexagonal architecture</b></a>: ista granica na nivou celog programa. Ovde su priključci već gotovi, u <code>std::io</code>.</li>
           <li><a href="../raii_guard/index.html"><b>RAII guard instead of manual cleanup</b></a>: zašto <code>drop</code> ne može da vrati grešku.</li>
-          <li><a href="../../patterns/adapter/index.html"><b>Adapter</b></a>: kad izvor nema <code>Read</code>, pa mu se napravi omotač koji ga ima.</li></ul>`],
+          <li><a href="../../patterns/adapter/index.html"><b>Adapter</b></a>: kad izvor nema <code>Read</code>, pa mu se napravi omotač koji ga ima.</li><li><a href="../explicit_close/index.html"><b>Explicit close instead of Drop</b></a>: ista progutana greška, kad je poslednji upis deo sopstvenog tipa.</li><li><a href="../inject_clock/index.html"><b>Inject the clock</b></a>: isti potez za vreme i slučajnost.</li><li><a href="../buffer_reuse/index.html"><b>Reuse the read buffer</b></a>: kako se iz <code>BufRead</code> čita bez novog teksta po redu.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/io/trait.BufRead.html" target="_blank" rel="noopener">std::io::BufRead</a>, <a href="https://doc.rust-lang.org/std/io/trait.Write.html" target="_blank" rel="noopener">std::io::Write</a>, <a href="https://doc.rust-lang.org/std/io/struct.BufWriter.html" target="_blank" rel="noopener">BufWriter</a> i <a href="https://doc.rust-lang.org/std/io/fn.copy.html" target="_blank" rel="noopener">std::io::copy</a>.</p>`],
       ],

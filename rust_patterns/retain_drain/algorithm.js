@@ -382,7 +382,7 @@
           <ul><li><a href="../iterators/index.html"><b>Iterators instead of index loop</b></a>: ista zamisao za čitanje, bez izmene niza.</li>
           <li><a href="../take_replace/index.html"><b>Take and replace instead of clone</b></a>: kad se uzima ceo niz, a na njegovo mesto stavlja prazan.</li>
           <li><a href="../arena_indices/index.html"><b>Arena indices instead of Rc&lt;RefCell&gt;</b></a>: kad drugi pamte mesta u nizu, pa brisanje ne sme da ih pomera.</li>
-          <li><a href="../../memory/borrowing/index.html"><b>Shared and exclusive borrows</b></a>: zašto niz ne može da se menja dok ga neko gleda.</li></ul>`],
+          <li><a href="../../memory/borrowing/index.html"><b>Shared and exclusive borrows</b></a>: zašto niz ne može da se menja dok ga neko gleda.</li><li><a href="../../memory/vec_insert_remove/index.html"><b>Vec insert and remove</b></a>: kako <code>remove</code> i <code>drain</code> izgledaju u bloku.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain" target="_blank" rel="noopener">Vec::retain</a>, <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain" target="_blank" rel="noopener">Vec::drain</a>, <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.extract_if" target="_blank" rel="noopener">Vec::extract_if</a> i <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap_remove" target="_blank" rel="noopener">Vec::swap_remove</a>. Pojmovi na ovom sajtu: <a href="../../concepts/retain.html">retain</a>, <a href="../../concepts/drain.html">Vec::drain</a>, <a href="../../concepts/vec-remove.html">Vec::remove</a>.</p>`],
       ],

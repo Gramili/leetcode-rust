@@ -1,0 +1,43 @@
+{
+  "dodavanje": [
+    { "n": 100, "sorted": 5.64, "sample": 4.43, "histogram": 9.34, "growing": 40.30, "t_digest": 7.60 },
+    { "n": 1000, "sorted": 4.05, "sample": 3.83, "histogram": 6.94, "growing": 36.46, "t_digest": 45.77 },
+    { "n": 10000, "sorted": 8.51, "sample": 15.42, "histogram": 6.47, "growing": 35.13, "t_digest": 72.50 },
+    { "n": 100000, "sorted": 10.21, "sample": 14.10, "histogram": 6.27, "growing": 35.64, "t_digest": 74.23 },
+    { "n": 1000000, "sorted": 9.87, "sample": 13.62, "histogram": 6.28, "growing": 37.27, "t_digest": 74.75 }
+  ],
+  "citanje": [
+    { "n": 100, "sorted": 34786.76, "sample": 87887.60, "histogram": 386.94, "growing": 1206.28, "t_digest": 8190.71 },
+    { "n": 1000, "sorted": 36549.61, "sample": 103267.42, "histogram": 328.18, "growing": 1191.62, "t_digest": 7918.11 },
+    { "n": 10000, "sorted": 44854.55, "sample": 98552.29, "histogram": 351.15, "growing": 1193.10, "t_digest": 7952.00 },
+    { "n": 100000, "sorted": 379630.56, "sample": 93243.55, "histogram": 350.03, "growing": 1194.60, "t_digest": 7899.35 },
+    { "n": 1000000, "sorted": 4172446.75, "sample": 95351.77, "histogram": 353.49, "growing": 1198.69, "t_digest": 8047.14 }
+  ],
+  "memorija": [
+    { "n": 100, "sorted": 1024.00, "sample": 11056.00, "histogram": 11064.00, "growing": 11064.00, "t_digest": 12816.00 },
+    { "n": 1000, "sorted": 8192.00, "sample": 11056.00, "histogram": 11064.00, "growing": 11064.00, "t_digest": 12816.00 },
+    { "n": 10000, "sorted": 131072.00, "sample": 11056.00, "histogram": 11064.00, "growing": 11064.00, "t_digest": 12816.00 },
+    { "n": 100000, "sorted": 1048576.00, "sample": 11056.00, "histogram": 11064.00, "growing": 11064.00, "t_digest": 12816.00 },
+    { "n": 1000000, "sorted": 8388608.00, "sample": 11056.00, "histogram": 11064.00, "growing": 11064.00, "t_digest": 12816.00 }
+  ],
+  "greska": [
+    { "oblik": "odgovori", "p": 500, "sorted": 0.0000, "sample": 1.4775, "histogram": 0.2194, "growing": 0.8550, "t_digest": 0.0222 },
+    { "oblik": "odgovori", "p": 950, "sorted": 0.0000, "sample": 6.0370, "histogram": 0.3036, "growing": 0.5099, "t_digest": 0.4314 },
+    { "oblik": "odgovori", "p": 990, "sorted": 0.0000, "sample": 12.9979, "histogram": 0.0748, "growing": 0.4951, "t_digest": 0.8962 },
+    { "oblik": "odgovori", "p": 999, "sorted": 0.0000, "sample": 27.6531, "histogram": 0.0241, "growing": 0.4944, "t_digest": 7.4597 },
+    { "oblik": "brojilo", "p": 500, "sorted": 0.0000, "sample": 0.0001, "histogram": 99.8618, "growing": 0.5137, "t_digest": 0.0000 },
+    { "oblik": "brojilo", "p": 950, "sorted": 0.0000, "sample": 0.0000, "histogram": 99.8618, "growing": 0.5182, "t_digest": 0.0000 },
+    { "oblik": "brojilo", "p": 990, "sorted": 0.0000, "sample": 0.0000, "histogram": 99.8618, "growing": 0.5186, "t_digest": 0.0000 },
+    { "oblik": "brojilo", "p": 999, "sorted": 0.0000, "sample": 0.0000, "histogram": 99.8618, "growing": 0.5187, "t_digest": 0.0000 }
+  ],
+  "mesta": [
+    { "oblik": "odgovori", "p": 500, "sorted": 0.0000, "sample": 1.1420, "histogram": 0.1696, "growing": 0.6638, "t_digest": 0.0163 },
+    { "oblik": "odgovori", "p": 950, "sorted": 0.0000, "sample": 0.5496, "histogram": 0.0308, "growing": 0.0499, "t_digest": 0.0401 },
+    { "oblik": "odgovori", "p": 990, "sorted": 0.0000, "sample": 0.2420, "histogram": 0.0022, "growing": 0.0106, "t_digest": 0.0161 },
+    { "oblik": "odgovori", "p": 999, "sorted": 0.0000, "sample": 0.0829, "histogram": 0.0006, "growing": 0.0017, "t_digest": 0.0126 },
+    { "oblik": "brojilo", "p": 500, "sorted": 0.0000, "sample": 1.0702, "histogram": 50.0000, "growing": 50.0000, "t_digest": 0.0220 },
+    { "oblik": "brojilo", "p": 950, "sorted": 0.0000, "sample": 0.3880, "histogram": 95.0000, "growing": 95.0000, "t_digest": 0.0139 },
+    { "oblik": "brojilo", "p": 990, "sorted": 0.0000, "sample": 0.2272, "histogram": 99.0000, "growing": 99.0000, "t_digest": 0.0078 },
+    { "oblik": "brojilo", "p": 999, "sorted": 0.0000, "sample": 0.0798, "histogram": 99.9000, "growing": 99.9000, "t_digest": 0.0058 }
+  ]
+}

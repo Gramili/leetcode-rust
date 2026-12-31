@@ -1,0 +1,46 @@
+{
+  "milion": [
+    {"n": 10, "counting": 1907718.1, "lsd": 771.3, "msd": 93.7, "std": 71.1, "std_unstable": 72.0},
+    {"n": 30, "counting": 2143432.7, "lsd": 922.3, "msd": 383.5, "std": 276.4, "std_unstable": 164.2},
+    {"n": 100, "counting": 2240049.8, "lsd": 1515.1, "msd": 3505.9, "std": 1217.2, "std_unstable": 796.9},
+    {"n": 300, "counting": 2267774.2, "lsd": 2948.1, "msd": 7013.5, "std": 4179.4, "std_unstable": 2858.6},
+    {"n": 1000, "counting": 2422410.4, "lsd": 9217.0, "msd": 30370.8, "std": 16452.2, "std_unstable": 10984.3},
+    {"n": 3000, "counting": 2393005.6, "lsd": 26724.6, "msd": 57612.2, "std": 53189.9, "std_unstable": 37002.4},
+    {"n": 10000, "counting": 2633411.7, "lsd": 91768.2, "msd": 165978.5, "std": 196622.0, "std_unstable": 139767.5},
+    {"n": 100000, "counting": 5288116.3, "lsd": 970742.4, "msd": 2063442.3, "std": 2328442.0, "std_unstable": 1699273.3},
+    {"n": 1000000, "counting": 42874345.7, "lsd": 11491743.7, "msd": 15792216.7, "std": 28192829.7, "std_unstable": 20263792.7}
+  ],
+  "uzak": [
+    {"n": 10, "counting": 1803.3, "lsd": 608.5, "msd": 102.2, "std": 72.3, "std_unstable": 71.8},
+    {"n": 30, "counting": 2219.3, "lsd": 716.3, "msd": 376.2, "std": 274.9, "std_unstable": 169.7},
+    {"n": 100, "counting": 2524.9, "lsd": 1683.3, "msd": 5780.0, "std": 1521.2, "std_unstable": 799.7},
+    {"n": 300, "counting": 3151.4, "lsd": 2420.1, "msd": 7851.7, "std": 4632.8, "std_unstable": 2833.4},
+    {"n": 1000, "counting": 5699.2, "lsd": 7379.1, "msd": 17470.9, "std": 16486.6, "std_unstable": 10927.3},
+    {"n": 3000, "counting": 12855.6, "lsd": 21640.2, "msd": 42736.7, "std": 54090.4, "std_unstable": 36723.8},
+    {"n": 10000, "counting": 42926.8, "lsd": 71491.0, "msd": 135071.2, "std": 185182.1, "std_unstable": 133595.9},
+    {"n": 100000, "counting": 536150.9, "lsd": 742788.0, "msd": 1374514.6, "std": 1240757.8, "std_unstable": 999922.1},
+    {"n": 1000000, "counting": 6236433.8, "lsd": 8226811.8, "msd": 16629069.8, "std": 12813131.8, "std_unstable": 9782029.8}
+  ],
+  "sirok": [
+    {"n": 10, "counting": 94044512.3, "lsd": 899.4, "msd": 49.5, "std": 21.8, "std_unstable": 23.2},
+    {"n": 30, "counting": 153730704.6, "lsd": 1084.3, "msd": 248.4, "std": 181.8, "std_unstable": 134.1},
+    {"n": 100, "counting": 153116265.5, "lsd": 1792.0, "msd": 3827.0, "std": 857.9, "std_unstable": 650.3},
+    {"n": 300, "counting": 161831030.8, "lsd": 3890.5, "msd": 6516.7, "std": 4060.8, "std_unstable": 2517.1},
+    {"n": 1000, "counting": 163491709.7, "lsd": 12704.9, "msd": 15455.3, "std": 16628.6, "std_unstable": 11195.0},
+    {"n": 3000, "counting": 164763766.2, "lsd": 33364.9, "msd": 38356.1, "std": 53178.9, "std_unstable": 37129.3},
+    {"n": 10000, "counting": 164990731.0, "lsd": 111405.4, "msd": 147025.9, "std": 200645.0, "std_unstable": 139459.5},
+    {"n": 100000, "counting": 173582622.6, "lsd": 1229867.6, "msd": 1953230.6, "std": 2346871.4, "std_unstable": 1696785.9},
+    {"n": 1000000, "counting": 260967097.2, "lsd": 13226231.2, "msd": 18649627.2, "std": 28196946.2, "std_unstable": 20312326.2}
+  ],
+  "uredjen": [
+    {"n": 10, "counting": 1906984.0, "lsd": 770.7, "msd": 31.9, "std": 8.0, "std_unstable": 10.0},
+    {"n": 30, "counting": 2173179.1, "lsd": 932.9, "msd": 55.3, "std": 38.7, "std_unstable": 17.6},
+    {"n": 100, "counting": 2262191.2, "lsd": 1507.5, "msd": 3078.5, "std": 84.4, "std_unstable": 65.5},
+    {"n": 300, "counting": 2288155.2, "lsd": 3103.3, "msd": 4652.4, "std": 189.5, "std_unstable": 168.7},
+    {"n": 1000, "counting": 2308793.7, "lsd": 9463.4, "msd": 28920.2, "std": 558.3, "std_unstable": 536.4},
+    {"n": 3000, "counting": 2369689.8, "lsd": 26641.7, "msd": 56026.7, "std": 1658.3, "std_unstable": 1594.5},
+    {"n": 10000, "counting": 2489226.2, "lsd": 89895.4, "msd": 146740.0, "std": 5236.1, "std_unstable": 5551.2},
+    {"n": 100000, "counting": 3048573.0, "lsd": 994790.9, "msd": 1338017.7, "std": 52993.5, "std_unstable": 51576.0},
+    {"n": 1000000, "counting": 8168559.2, "lsd": 12239545.2, "msd": 16801980.2, "std": 795343.4, "std_unstable": 793108.9}
+  ]
+}

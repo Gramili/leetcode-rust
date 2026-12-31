@@ -79,7 +79,7 @@ Nekad nije zatvoreno polje, nego pojedinačan **korak**. U zadatku [Interleaving
 
 - **Svaki korak vredi isto:** [pretraga u širinu](pojam:pretraga-u-sirinu).
 - **Traži se udaljenost do najbližeg od više mesta:** [pretraga iz više izvora](pojam:pretraga-iz-vise-izvora), kao u zadatku [Walls and Gates](problem:0286#sva_vrata).
-- **Polja imaju cene koje nisu negativne:** [Dajkstrin algoritam](pojam:dajkstrin-algoritam).
+- **Polja imaju cene koje nisu negativne:** [Dajkstrin algoritam](pojam:dajkstrin-algoritam). Kad je cilj jedan, isti posao uz procenu preostalog puta radi [A* search](celina:algorithms/astar).
 - **Traži se samo šta je povezano**, ili koliko ima odvojenih delova: [popunjavanje oblasti](pojam:popunjavanje-oblasti), kao u zadatku [Number of Islands](problem:0200#poplava).
 - **Traže se svi putevi, ili put bez ponavljanja polja:** [vraćanje unazad](pojam:vracanje-unazad). Broj takvih puteva raste eksponencijalno.
 

@@ -492,7 +492,8 @@ haystack = "leetcode",  needle = "leeto"  ->  -1</pre>
           <ul><li><b>Z-funkcija.</b> Za svako mesto u spojenom tekstu <code>reč#tekst</code> računa koliko se poklapa sa početkom. Ista ideja i složenost kao KMP, uz niz dužine celog teksta.</li>
           <li><b>Konačni automat.</b> KMP u kom su svi povratci izračunati unapred, za svako slovo posebno. Jedan korak po slovu, ali tabela ima 26 puta više mesta.</li>
           <li><b>Pun Bojer-Murov algoritam.</b> Horspul je njegov pojednostavljen oblik. Pun oblik ima i drugu tabelu, koja popravlja deo loših slučajeva, a znatno je teže napisati je ispravno.</li>
-          <li><b>Sufiksni niz ili stablo.</b> Priprema se tekst, a ne reč. Isplati se tek kad se u istom tekstu traži mnogo puta.</li></ul>`],
+          <li><b>Sufiksni niz ili stablo.</b> Priprema se tekst, a ne reč. Isplati se tek kad se u istom tekstu traži mnogo puta.</li>
+          <li><b>Rabin-Karp.</b> Heš prozora koji klizi. Za jednu reč ne pobeđuje, a vredi kad se traži mnogo reči iste dužine: <a href="../../algorithms/rabin_karp/index.html">Rabin-Karp</a>.</li></ul>`],
       ],
     },
   });

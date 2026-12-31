@@ -95,4 +95,4 @@ Posledica je neočekivana: rastući ulaz, najbolji slučaj za niz, za listu je n
 
 ## U Rustu
 
-U pravom programu se piše `v.sort()`. On za kratke delove sam koristi umetanje, a prepoznaje i već uređene delove ulaza, pa je skoro uređen niz brz i bez ručnog umetanja. Više na stranici [Sortiranje](pojam:sortiranje).
+U pravom programu se piše `v.sort()`. On za kratke delove sam koristi umetanje, a prepoznaje i već uređene delove ulaza, pa je skoro uređen niz brz i bez ručnog umetanja. Više na stranici [Sortiranje](pojam:sortiranje). Zamene, pomeranja, binarno umetanje i shell sort su jedni pored drugih, sa merenjem, na stranici [Insertion sort](celina:algorithms/insertion_sort).

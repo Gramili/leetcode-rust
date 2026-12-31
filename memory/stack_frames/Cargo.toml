@@ -1,0 +1,5 @@
+[package]
+name = "mem_stack_frames"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

@@ -357,7 +357,8 @@ x¹³ = x⁸ · x⁴ · x¹</pre>
           <ul><li><b>Gotova funkcija <code>powi</code>.</b> Jedan red, ali zadatak traži da se ona napiše.</li>
           <li><b>Bitovi od najvišeg ka najnižem.</b> Rezultat se kvadrira, pa po potrebi pomnoži sa x. To je rekurzija sa ove stranice bez steka, sa istim brojem množenja.</li>
           <li><b>Osnova 4 ili 8.</b> Čitaju se po dva ili tri bita odjednom, uz malu tabelu stepena. Štedi nekoliko množenja, a isplati se tek kad je jedno množenje skupo, kao kod brojeva od hiljadu cifara.</li>
-          <li><b>Petlja samo kroz jedinice</b>, pomoću <code>trailing_zeros</code>. Kvadriranja i dalje moraju sva, pa se ne dobija ništa.</li></ul>`],
+          <li><b>Petlja samo kroz jedinice</b>, pomoću <code>trailing_zeros</code>. Kvadriranja i dalje moraju sva, pa se ne dobija ništa.</li>
+          <li><b>Isti postupak po modulu</b> i oba smera čitanja bitova, sa merenjem: <a href="../../algorithms/fast_exponentiation/index.html">Fast exponentiation</a>.</li></ul>`],
       ],
     },
   });

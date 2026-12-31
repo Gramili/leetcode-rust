@@ -341,7 +341,8 @@
           <ul><li><b>Uređeni deo u istoj listi.</b> Uobičajeno rešenje u drugim jezicima drži uređeni deo na početku iste liste i pamti njegov poslednji čvor. To je isto što i pamćenje poslednjeg mesta, a u Rustu traži dve promenljive reference u istu listu.</li>
           <li><b>Čuvar ispred liste.</b> Probano je, uz pamćenje poslednjeg umetnutog čvora umesto mesta. Kod je isti po broju koraka, a zauzimanje čuvara je usporilo kratke liste.</li>
           <li><b>Uređena lista naopako.</b> Kad se gradi opadajuća lista, pa se na kraju obrne, rastući ulaz je brz, ali opadajući postaje najgori slučaj. Pamćenje poslednjeg mesta pokriva oba.</li>
-          <li><b>Rekurzija.</b> Umetanje u ostatak rekurzijom ne menja broj koraka, a za 5.000 čvorova drži 5.000 otvorenih poziva.</li></ul>`],
+          <li><b>Rekurzija.</b> Umetanje u ostatak rekurzijom ne menja broj koraka, a za 5.000 čvorova drži 5.000 otvorenih poziva.</li>
+          <li><b>Umetanje u nizu</b> umesto u listi, i zašto ga biblioteke koriste za kratke delove: <a href="../../algorithms/insertion_sort/index.html">Insertion sort</a>.</li></ul>`],
       ],
     },
   });

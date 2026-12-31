@@ -1,0 +1,8 @@
+{
+  "niti": [
+    {"n": 1000, "same_line": 36571.8, "apart": 7399.6, "local": 155.7, "reader": 8780.8, "alone": 7248.5, "one_counter": 39408.5, "siblings": 14515.6, "read_near": 1947.1, "read_far": 218.4},
+    {"n": 10000, "same_line": 394674.3, "apart": 72386.6, "local": 142.6, "reader": 85066.6, "alone": 72008.7, "one_counter": 394115.6, "siblings": 145329.0, "read_near": 19296.6, "read_far": 1964.3},
+    {"n": 100000, "same_line": 3205984.2, "apart": 720706.8, "local": 150.2, "reader": 867654.3, "alone": 724908.0, "one_counter": 3373368.1, "siblings": 1453015.4, "read_near": 193053.6, "read_far": 19582.6},
+    {"n": 1000000, "same_line": 43549126.0, "apart": 7207177.0, "local": 150.8, "reader": 8073602.5, "alone": 7197940.8, "one_counter": 44534818.0, "siblings": 14510416.0, "read_near": 1950160.3, "read_far": 195630.5}
+  ]
+}

@@ -330,7 +330,7 @@
         <tr><td>podaci su na disku</td><td>upis menja pola fajla</td><td>čitanje po poređenju</td><td>jedno čitanje po nivou; zato baze koriste ovo</td></tr></tbody></table>`],
       ["Šta je izostavljeno", `
         <ul><li><b>AVL i crveno-crno stablo.</b> Rešavaju samo jedan od dva problema binarnog stabla, oblik, a čvor im i dalje ima jedan ključ. Crveno-crno je napravljeno i izmereno na stranici <a href="../red_black_tree/index.html">Red-black tree</a>, a pravilo AVL stabla je u pojmu ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}.</li>
-        <li><b>B+ stablo.</b> Svi ključevi su u listovima, a listovi su i međusobno vezani, pa je prolaz po redu obična šetnja kroz listu. Deljenje i rast su isti. To je oblik koji se najčešće sreće u bazama.</li>
+        <li><b>B+ stablo.</b> Svi ključevi su u listovima, a listovi su i međusobno vezani, pa je prolaz po redu obična šetnja kroz listu. Deljenje i rast su isti. To je oblik koji se najčešće sreće u bazama: <a href="../b_plus_tree/index.html"><b>B+ tree</b></a>.</li>
         <li><b>Skip list.</b> Isti zadatak bez uravnotežavanja, sa visinama iz novčića: <a href="${SKIP}">posebna stranica</a>.</li>
         <li><b>Deljenje u povratku.</b> Može i da se prvo siđe do lista, pa da se puni čvorovi dele na putu naviše. Čvorovi su tada nešto puniji, ali put mora da se pamti.</li></ul>`],
     ],
@@ -413,7 +413,7 @@
         <li><b>${concept("binarno-stablo-pretrage", "Binarno stablo pretrage")}</b> je krajnost sa jednim ključem po čvoru.</li>
         <li><b><a href="../red_black_tree/index.html">Crveno-crno stablo</a></b> je B-stablo sa ${code("M = 4")} zapisano u binarnim čvorovima: crveni čvor je ključ koji pripada istom širokom čvoru kao njegov roditelj.</li>
         <li><b><a href="${SKIP}">Skip list</a></b> daje isti očekivani broj koraka bez deljenja, ali i bez ključeva koji su u memoriji zajedno.</li>
-        <li>Strukturu su objavili R. Bayer i E. McCreight početkom sedamdesetih, za podatke na disku.</li></ul>`],
+        <li>Strukturu su objavili R. Bayer i E. McCreight početkom sedamdesetih, za podatke na disku.</li><li><a href="../../memory/btree_map_layout/index.html"><b>BTreeMap in memory</b></a>: čvorovi biblioteke na heap-u: jedanaest mesta, podela i spajanje.</li></ul>`],
     ],
   };
 

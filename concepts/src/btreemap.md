@@ -41,6 +41,8 @@ Kako takvo stablo raste, korak po korak, pokazuje stranica o B-stablu u celini s
 | ključevi od a do b | O(log n + broj nađenih) | O(n) |
 | prolaz kroz sve | uređen | proizvoljan redosled |
 
+Kako su ključevi poređani po blokovima na heap-u, i šta se desi kad se čvor napuni: [BTreeMap in memory](celina:memory/btree_map_layout).
+
 ## Opseg i ivice
 
 ```rust

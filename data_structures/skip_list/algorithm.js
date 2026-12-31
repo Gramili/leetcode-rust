@@ -386,7 +386,8 @@
         <ul><li><b>${concept("povezana-lista", "Povezana lista")}</b> je skip list sa jednim nivoom.</li>
         <li><b><a href="${BTREE}">B-stablo</a></b>: ako se ključevi između dve više kule zamisle kao jedan čvor, skip list liči na B-stablo čija je širina čvora nasumična. Kod B-stabla su ti ključevi i u memoriji zajedno, i otuda razlika u brzini.</li>
         <li><b>${concept("binarno-stablo-pretrage", "Binarno stablo pretrage")}</b> bez uravnotežavanja zavisi od redosleda dodavanja. Skip list zavisi samo od novčića.</li>
-        <li>Strukturu je objavio William Pugh 1990. godine, pod naslovom „Skip lists: a probabilistic alternative to balanced trees“.</li></ul>`],
+        <li>Strukturu je objavio William Pugh 1990. godine, pod naslovom „Skip lists: a probabilistic alternative to balanced trees“.</li>
+        <li><a href="../treap/index.html"><b>Treap</b></a>: isti novčić, ali u stablu: visina zavisi od slučaja, a ne od redosleda dodavanja.</li></ul>`],
     ],
   };
 

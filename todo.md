@@ -74,10 +74,12 @@
 
 **Slepa proba ponovljena 30. 12. 2026. uveče**, sa svim karticama do `izbor-po-tezini`: 15 od 15 tačno (11 pokrivenih, među njima svih pet novih posle bloka 431, i 4 nepokrivena). Po zamerkama je dopunjeno šest kartica, među njima netačan savet u `najduzi-deo` („oduzmi prekid“), i spisak nepokrivenog u skillu; sa tim izmenama proba nije ponavljana. Nije urađeno: opšta funkcija za stanje i zbir posle ogromnog broja koraka (418), sve greške odjednom u `exact_cover` i `parents`, oznaka slabog pogotka u `nadji.mjs`.
 
+**Kartice za strukture (30. 12. 2026. uveče):** prvih šest koje potiču od stranica, a ne od zadataka (zaglavlje `pages`): `percentil-toka` (modul `stream_percentile`), `vec-vidjeno` (`seen_filter`), `mapa` (`map_index`), `razlike-kopija` (`copy_diff`), `stare-verzije` (`versioned_map`) i `skupovi-brojeva` (`number_set`). Skill je dopunjen, a slepa proba ponovljena: 15 od 15 (11 pokrivenih, 4 ne). Po zamerkama su posle probe dodati `nearest_k`, provera broja delova u `copy_diff`, i slanje i čuvanje za percentile i filter; sa tim izmenama proba nije ponavljana. Predlog, nije urađeno: rang u skupu koji se menja (treap), veliki tekst koji se uređuje (piece table).
+
 ### Koraci
 
 - [ ] Proba na **stvarnim** problemima iz drugih projekata. Zapisati šta je traženo, šta je nađeno i da li je savet bio dobar.
-- [ ] Kartice koje čekaju: 7 njih, za 9 zadataka iz prvih 100. Spisak: `node scripts/dev/check_cards.mjs`. Prvo one koje zatrebaju u praksi.
+- [ ] Kartice koje čekaju: 6 njih, za 8 zadataka iz prvih 100. Spisak: `node scripts/dev/check_cards.mjs`. Prvo one koje zatrebaju u praksi.
 - [x] Svaki zadatak ima odluku (`meta.card`): kartica, čeka ili samo vežba. `build.mjs` to traži i za nove.
 - [ ] Kad kartica bude preko 40, proveriti da li ispis svih naslova i dalje košta malo.
 - [ ] Odluka: samo za lično korišćenje, ili i `methods` kao Rust biblioteka koju projekti direktno uključe.
@@ -108,11 +110,11 @@ Algoritmi sami za sebe, nezavisno od LeetCode-a: ne moraju da se javljaju ni u j
 Van spiska je urađen i Prefix sums (`algorithms/prefix_sums`).
 
 Sortiranje:
-- [ ] 1. Sortiranje umetanjem (insertion sort)
+- [x] 1. Sortiranje umetanjem (insertion sort): `algorithms/insertion_sort`
 - [x] 2. Sortiranje spajanjem (merge sort): `algorithms/merge_sort`
 - [x] 3. Brzo sortiranje (quicksort): `algorithms/quicksort`
 - [x] 4. Sortiranje gomilom (heapsort): `algorithms/heapsort`
-- [ ] 5. Sortiranje prebrojavanjem i radix sort
+- [x] 5. Sortiranje prebrojavanjem i radix sort: `algorithms/counting_radix_sort`
 
 Pretraga:
 - [x] 6. Binarna pretraga (`algorithms/binary_search`: linearna i binarna, merenje, poređenje)
@@ -130,49 +132,34 @@ Grafovi:
 
 Tekst:
 - [x] 16. Knuth-Morris-Pratt (KMP): `algorithms/kmp`
-- [ ] 17. Rabin-Karp
+- [x] 17. Rabin-Karp: `algorithms/rabin_karp`
 - [ ] 18. Z-algoritam (predlog: preskočiti, rešava isto što i KMP)
 
 Dinamičko programiranje:
-- [ ] 19. Najduži zajednički podniz (LCS) (predlog: obraditi kroz Myers diff, 30)
+- [x] 19. Najduži zajednički podniz (LCS): prvo rešenje u `algorithms/myers_diff`
 - [x] 20. Edit distanca (Levenštajn): `algorithms/edit_distance`
 - [x] 21. Problem ranca (knapsack): `algorithms/knapsack`
 
 Ostalo:
-- [ ] 22. Euklidov algoritam (NZD)
-- [ ] 23. Eratostenovo sito
-- [ ] 24. Brzo stepenovanje
+- [x] 22. Euklidov algoritam (NZD): `algorithms/euclid`
+- [x] 23. Eratostenovo sito: `algorithms/sieve`
+- [x] 24. Brzo stepenovanje: `algorithms/fast_exponentiation`
 - [x] 25. Rezervoarsko uzorkovanje: `algorithms/reservoir_sampling`
 
-Novi predlozi (20. 12. 2026), izbor još nije potvrđen:
-- [ ] 26. A*: Dijkstra koji zna gde je cilj (nastavlja `algorithms/dijkstra`)
-- [ ] 27. Quickselect: k-ti najmanji bez sortiranja celog niza (podela kao u `algorithms/quicksort`; zadatak 215)
-- [ ] 28. Tarjan's SCC: grupe čvorova koji se međusobno dosežu, kružne zavisnosti
-- [ ] 29. Huffman coding: česta slova dobiju kraći zapis
-- [ ] 30. Myers diff: najmanje izmena između dva teksta, kao `git diff`
-- [ ] 31. Aho-Corasick: mnogo reči u jednom prolazu (nastavlja `algorithms/kmp`)
-- [ ] 32. Max flow: koliko najviše prolazi kroz mrežu i gde je usko grlo
+Dodato 20. 12. 2026, urađeno 30. 12. 2026. na zahtev korisnika:
+- [x] 26. A*: Dijkstra koji zna gde je cilj (nastavlja `algorithms/dijkstra`): `algorithms/astar`
+- [x] 27. Quickselect: k-ti najmanji bez sortiranja celog niza (podela kao u `algorithms/quicksort`; zadatak 215): `algorithms/quickselect`
+- [x] 28. Tarjan's SCC: grupe čvorova koji se međusobno dosežu, kružne zavisnosti: `algorithms/tarjan_scc`
+- [x] 29. Huffman coding: česta slova dobiju kraći zapis: `algorithms/huffman`
+- [x] 30. Myers diff: najmanje izmena između dva teksta, kao `git diff`: `algorithms/myers_diff`
+- [x] 31. Aho-Corasick: mnogo reči u jednom prolazu (nastavlja `algorithms/kmp`): `algorithms/aho_corasick`
+- [x] 32. Max flow: koliko najviše prolazi kroz mrežu i gde je usko grlo: `algorithms/max_flow`
 
-### Sledećih deset, predloženi red
-
-Brojevi su sa spiska iznad; kućice se štikliraju tamo. Preporuka je prvih pet.
-
-1. A* (26)
-2. Counting and radix sort (5)
-3. Quickselect (27)
-4. Huffman coding (29)
-5. Myers diff (30)
-6. Rabin-Karp (17)
-7. Aho-Corasick (31)
-8. Tarjan's SCC (28)
-9. Max flow (32)
-10. Sieve of Eratosthenes (23), delom u zadatku 204
-
-Za kasnije, kao kratke stranice: insertion sort (1), Euklidov algoritam (22), brzo stepenovanje (24).
+Od spiska su ostali samo 7, 13, 15 i 18, sa predlogom da se preskoče.
 
 ## Memory: primeri
 
-Celina `memory/` ima 45 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Petnaest novih (21–35) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
+Celina `memory/` ima 75 stranica. Urađen je ceo ovaj spisak, a van njega Lifetimes, Shared state between threads i Thread functions (20. 12. 2026). Petnaest novih (21–35) dodato je 22. 12. 2026. na zahtev korisnika. Svaki nov dobija isto što i postojeći: „Samo funkcija“ i „Sa main“, sva tri izgleda crteža, i bar jedan program koji namerno ne radi, gde to ima smisla.
 
 Prvih šest (preporuka):
 - [x] 1. Vec of Strings: heap u dva nivoa, niz drži `String`-ove, a svaki od njih svoja slova; zašto `let s = v[0]` ne može (E0507) → `memory/vec_of_strings`
@@ -217,9 +204,41 @@ Dodato 23. 12. 2026, na zahtev korisnika:
 - [x] 44. VecDeque in memory: dva dela u jednom bloku → `memory/vec_deque_ring`
 - [x] 45. Array of structs, struct of arrays: isti zapisi u jednom nizu ili po poljima → `memory/struct_of_arrays`
 
+Predloženo i traženo 30. 12. 2026, radi se po 10:
+- [x] 46. Function calls and stack frames: gde završe argumenti, povratna vrednost i lokalne promenljive; okvir nastane pri pozivu i nestane pri povratku → `memory/stack_frames`
+- [x] 47. What the allocator does: spisak slobodnih blokova, ponovna upotreba oslobođenog i fragmentacija; mali alokator od nule nad nizom bajtova, bez tvrdnji o tačnom ponašanju sistemskog → `memory/allocator`
+- [x] 48. Vec insert and remove: ko se sve pomera, swap_remove, drain; blok ostaje isti → `memory/vec_insert_remove`
+- [x] 49. Cache lines: procesor čita po 64 bajta: obilazak tabele po redovima i po kolonama; sa merenjem → `memory/cache_lines`
+- [x] 50. Virtual memory and pages: adresa nije mesto u RAM-u: stranice, tabela stranica, prvi dodir (page fault), i zašto veliki with_capacity ne zauzme odmah RAM. Tvrdnje o Linux-u proveri na ovom računaru (/proc/self/statm, getconf PAGESIZE) → `memory/virtual_memory`
+- [x] 51. Floats in memory: znak, izložilac i mantisa; zašto 0,1 + 0,2 nije 0,3; to_bits, razmak do sledećeg broja, NaN → `memory/float_bits`
+- [x] 52. Cow in memory: Borrowed pokazuje na tuđe, Owned nastane tek pri izmeni (to_mut) → `memory/cow_memory`
+- [x] 53. Rc::make_mut and copy on write: brojač 1: menja se u mestu; brojač 2: prvo kopija; get_mut vraća None → `memory/rc_make_mut`
+- [x] 54. Atomics and ordering: šta druga nit sme da vidi, i kojim redom: Relaxed naspram Release i Acquire; raspored niti je ulaz, pa je ponovljivo. Tvrdnje samo iz zvanične dokumentacije → `memory/atomics_ordering`
+- [x] 55. Channels in memory: send premesti vrednost: na stack-u jedne niti je nema, blok na heap-u ostaje na istoj adresi, i dobije ga druga nit → `memory/channels_memory`
+- [x] 56. Returning large values: šta se stvarno kopira kad funkcija vrati veliku strukturu: skriven pokazivač na mesto kod pozivaoca, i kada Box ima smisla. Tvrdnje o optimizaciji proveri asemblerom (rustc --emit asm) i navedi izdanje → `memory/return_values`
+- [x] 57. Shadowing: stara vrednost živi i kad joj se ime sakrije, i pusti se tek na kraju bloka; razlika od dodele → `memory/shadowing`
+- [x] 58. Dangling references: zašto pogled na lokalnu promenljivu ne sme napolje (prave greške rustc-a), i šta umesto toga → `memory/dangling_references`
+- [x] 59. Uninitialized memory: MaybeUninit: mesto bez vrednosti, zašto je čitanje nedefinisano ponašanje, niz koji se puni redom. Svaki unsafe sa SAFETY → `memory/uninitialized_memory`
+- [x] 60. BTreeMap in memory: više ključeva u jednom čvoru, pa manje skokova nego kod čvora po ključu; podaci o std-u iz zvaničnog izvornog koda → `memory/btree_map_layout`
+- [x] 61. BinaryHeap in memory: stablo u običnom nizu: deca od i su 2i+1 i 2i+2, nema pokazivača → `memory/binary_heap_layout`
+- [x] 62. LinkedList in memory: po jedan blok na heap-u za svaki član; obilazak prema Vec-u, sa merenjem; kada lista ipak vredi → `memory/linked_list_layout`
+- [x] 63. String building: plus, push_str i format!: koliko alokacija i kada stari blok ostane isti; broj alokacija ima test → `memory/string_building`
+- [x] 64. Small string optimization: kratak tekst u samoj strukturi, bez heap-a: String u std to nema, pa je sopstveni tip; veličina, grananje i cena → `memory/small_string`
+- [x] 65. Bump allocation: sve jedno za drugim iz jednog bloka, pa sve odjednom nazad; šta je sa Drop-om. Bezbedno (indeksi ili &mut [u8]) gde može → `memory/bump_allocation`
+- [x] 66. Alignment: zašto u64 ne počinje na bilo kojoj adresi; align_of, Layout, nizovi i repr(align) → `memory/alignment`
+- [x] 67. Numbers in bytes: komplement dvojke, prekoračenje, redosled bajtova (to_le_bytes, to_be_bytes), as skraćuje → `memory/integer_bytes`
+- [x] 68. Unions and transmute: isti bajtovi, drugo značenje; bezbedne zamene (to_bits, from_ne_bytes, TryFrom za enum), i zašto pogrešan bajt u bool ili enum nije dozvoljen → `memory/union_transmute`
+- [x] 69. repr(packed) and repr(transparent): packed: bez praznina, ali pogled na polje je greška (E0793); transparent: omotač istog rasporeda → `memory/packed_transparent`
+- [x] 70. Rc::try_unwrap: kako se vrednost vadi iz deljenog vlasništva kad je brojač 1, i vrati Rc kad nije; into_inner → `memory/rc_try_unwrap`
+- [x] 71. Box<dyn Error>: šta upitnik napravi na heap-u: konkretna greška iza pokazivača od dva dela; downcast; uspešan put ne alocira → `memory/box_dyn_error`
+- [x] 72. PhantomData and variance: kada duži životni vek sme na mesto kraćeg, i zašto kroz &mut T ne sme (prave greške); PhantomData bira pravilo za tip sa sirovim pokazivačem → `memory/variance`
+- [x] 73. RwLock and lock poisoning: više čitalaca ili jedan pisac; panika dok se drži brava otruje bravu, into_inner je vrati → `memory/rwlock_poison`
+- [x] 74. False sharing: dva brojača u istoj keš liniji, repr(align(64)); sa merenjem u dve niti → `memory/false_sharing`
+- [x] 75. Scoped threads: nit sme da gleda tuđ stack jer thread::scope čeka kraj; zašto običan spawn ne sme (E0373) → `memory/scoped_threads`
+
 ## Data structures: sledeće strukture
 
-Celina `data_structures/` ima 25 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20. i 22. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
+Celina `data_structures/` ima 45 stranica: prvih pet (Hash map, Ring buffer, Bloom filter, Skip list, B-tree) i ceo ovaj spisak, urađen 20, 22. i 30. 12. 2026. Svaka dobija isto što i postojeće: izvedbe od nule u Rustu, animaciju, „Dublje“, merenje dvaput i poređenje sa gotovom strukturom tamo gde je Rust ima.
 
 Prvih pet (preporuka):
 - [x] 1. Binary heap: stablo smešteno u niz, najmanji je uvek na vrhu (delom u `algorithms/heapsort`) → `data_structures/binary_heap`
@@ -247,11 +266,33 @@ Dodato 22. 12. 2026, na zahtev korisnika:
 - [x] 19. Suffix array: mnogo upita nad istim tekstom → `data_structures/suffix_array`
 - [x] 20. Persistent vector: nova verzija, a stara ostaje → `data_structures/persistent_vector`
 
+Dodato 30. 12. 2026, na zahtev korisnika:
+- [x] 21. Treap: visinu stabla čuva slučajna važnost; sve preko podele i spajanja → `data_structures/treap`
+- [x] 22. Splay tree: traženi ključ dolazi u koren; gubi od uređenog niza → `data_structures/splay_tree`
+- [x] 23. Pairing heap: dva reda se spoje jednim poređenjem → `data_structures/pairing_heap`
+- [x] 24. B+ tree: vrednosti u povezanim listovima, za čitanje opsega → `data_structures/b_plus_tree`
+- [x] 25. Adaptive radix tree: čvor menja oblik po broju dece → `data_structures/adaptive_radix_tree`
+- [x] 26. Van Emde Boas tree: sledeći veći broj u ograničenom rasponu; pobeđuju bitovi u nivoima → `data_structures/van_emde_boas`
+- [x] 27. Sparse table: najmanji u opsegu kad se niz ne menja → `data_structures/sparse_table`
+- [x] 28. Sqrt decomposition: blokovi za pitanja koja stablo ne ume lako → `data_structures/sqrt_decomposition`
+- [x] 29. Wavelet tree: k-ti najmanji u opsegu → `data_structures/wavelet_tree`
+- [x] 30. Swiss table: bajt heša po mestu, pa se osam mesta proveri odjednom → `data_structures/swiss_table`
+- [x] 31. Cuckoo filter: približan skup koji ume i da briše → `data_structures/cuckoo_filter`
+- [x] 32. Minimal perfect hash: ključevi poznati unapred, bez praznih mesta → `data_structures/perfect_hash`
+- [x] 33. Quadtree: tačke koje se pomeraju i gomilaju → `data_structures/quadtree`
+- [x] 34. R-tree: pravougaonici u grupama sa zajedničkim okvirom → `data_structures/r_tree`
+- [x] 35. Merkle tree: gde se dva velika skupa podataka razlikuju → `data_structures/merkle_tree`
+- [x] 36. Hash array mapped trie: nova verzija mape, a stara ostaje → `data_structures/hamt`
+- [x] 37. Piece table: tekst kao spisak komada, sa vraćanjem unazad → `data_structures/piece_table`
+- [x] 38. Roaring bitmap: svaki komad raspona bira manji oblik → `data_structures/roaring_bitmap`
+- [x] 39. T-digest: percentili toka u maloj memoriji; izabrane su korpe koje rastu → `data_structures/t_digest`
+- [x] 40. SPSC queue: jedna nit šalje, jedna prima, bez brave → `data_structures/spsc_queue`
+
 Fenwick tree i Segment tree rešavaju sličan problem; predlog je da budu dve stranice, povezane međusobno. Postojećem B-tree nedostaje brisanje; to je posebna dopuna.
 
 ## Rust patterns: sledeće stranice
 
-Celina `rust_patterns/` ima 45 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
+Celina `rust_patterns/` ima 65 stranica. Novih petnaest, 22. 12. 2026, na zahtev korisnika:
 - [x] 1. Enum state instead of flags: `bool` i `Option` polja dozvoljavaju stanja koja ne postoje → `rust_patterns/enum_state`
 - [x] 2. Flexible parameters: `&str`, `AsRef` i `Into` umesto `&String` i `&Vec<T>` → `rust_patterns/flexible_params`
 - [x] 3. Collect into Result: prva greška ili sve greške, bez ručne petlje → `rust_patterns/collect_result`
@@ -279,6 +320,28 @@ Dodato 23. 12. 2026, na zahtev korisnika:
 - [x] 23. Panic or Result: greška u programu naspram očekivanog kvara → `rust_patterns/panic_or_result`
 - [x] 24. Atomic update instead of load and store: izgubljena izmena, `fetch_update` i kad je bolji `Mutex` → `rust_patterns/atomic_updates`
 - [x] 25. Closure scope instead of returned guard: kraj posla koji ne zavisi od pozivaoca → `rust_patterns/scoped_access`
+
+Predloženo i traženo 30. 12. 2026, radi se po 10:
+- [x] 46. Return the input on failure: greška vrati i vrednost, umesto da nestane (kao SendError); inače pozivalac mora unapred da klonira → `rust_patterns/return_input_on_error`
+- [x] 47. Explicit close instead of Drop: Drop ne ume da vrati grešku pri upisu, npr. BufWriter; finish(self) -> Result. Pisac koji pada je determinističan ulaz → `rust_patterns/explicit_close`
+- [x] 48. FromStr and Display round trip: ispis i čitanje koji se slažu, provereno testom u oba smera; Debug nije za to → `rust_patterns/from_str_display`
+- [x] 49. Inject the clock: vreme i slučajnost kao ulaz, pa je test ponovljiv; prosto: prosledi now, trait tek kad zatreba → `rust_patterns/inject_clock`
+- [x] 50. Dyn-compatible trait: zašto dyn odbije trait (E0038), where Self: Sized, i razdvajanje na dva traita → `rust_patterns/dyn_compatible`
+- [x] 51. LazyLock instead of static mut: jednom napravljena globalna vrednost; static mut i pogled na njega; OnceLock kad vrednost stiže spolja; bolje je i proslediti → `rust_patterns/lazy_lock`
+- [x] 52. Lock ordering: dve brave i zastoj: isti red uvek, ili jedna brava; raspored niti je ulaz, bez pravog zastoja u testu → `rust_patterns/lock_ordering`
+- [x] 53. Graceful shutdown: zatvori kanal, pa sačekaj niti (join); zaboravljen Sender drži petlju živom; šta je sa poslom u redu → `rust_patterns/graceful_shutdown`
+- [x] 54. From for errors instead of map_err: upitnik sam pretvara; kada map_err ipak treba (kontekst, dva puta isti izvor) → `rust_patterns/from_errors`
+- [x] 55. Condvar instead of a busy loop: čekanje bez trošenja procesora; zašto petlja ili wait_while (lažno buđenje), i izgubljeno buđenje kad se uslov menja bez brave → `rust_patterns/condvar`
+- [x] 56. Look up by &str: traženje u HashMap<String, _> bez pravljenja String-a: Borrow i njegov ugovor → `rust_patterns/borrowed_lookup`
+- [x] 57. Reuse the read buffer: read_line u isti String, clear; lines() pravi nov po redu; zamka: zaboravljen clear. Broj alokacija ima test, uz merenje → `rust_patterns/buffer_reuse`
+- [x] 58. #[non_exhaustive]: nova varijanta bez kvarenja tuđeg koda, i cena: korisnik mora da ima _; važi samo preko granice crate-a, pa primer mora to da pokaže → `rust_patterns/non_exhaustive`
+- [x] 59. #[must_use]: zanemaren rezultat postane upozorenje; na tipu i na funkciji; prava upozorenja rustc-a → `rust_patterns/must_use`
+- [x] 60. IntoIterator for your own type: for x in &moj_tip: tri oblika (T, &T, &mut T) i iter() → `rust_patterns/into_iterator`
+- [x] 61. impl Trait instead of Box<dyn Iterator>: povratni tip bez alokacije; dva različita tipa u granama ne može (E0308), i kada Box ostaje; pozajmice u izdanju 2024 → `rust_patterns/return_impl_trait`
+- [x] 62. macro_rules! only for repetition: kada je dovoljna obična ili generička funkcija, a kada makro vredi (impl za mnogo tipova); poruka greške i višestruko izračunavanje argumenta → `rust_patterns/macro_repetition`
+- [x] 63. Collect all errors: sve greške obrasca odjednom, ne samo prva → `rust_patterns/collect_errors`
+- [x] 64. Slice patterns instead of indexing: [prvi, .., poslednji], [] i [x] kao posebni slučajevi; nema panike van opsega → `rust_patterns/slice_patterns`
+- [x] 65. Scoped threads instead of Arc: podela posla nad podacima sa stack-a pozivaoca; kada Arc ipak treba → `rust_patterns/scoped_threads`
 
 ## Architecture: sledeće stranice
 

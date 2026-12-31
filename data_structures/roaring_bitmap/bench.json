@@ -1,0 +1,50 @@
+{
+  "mesovito": [
+    { "n": 100000, "bitset": 836.04, "ranges": 140951.72, "roaring": 10245.05 },
+    { "n": 1000000, "bitset": 9282.87, "ranges": 333239.86, "roaring": 20135.80 },
+    { "n": 10000000, "bitset": 126801.72, "ranges": 4253317.00, "roaring": 94458.14 },
+    { "n": 100000000, "bitset": 3215251.00, "ranges": 49009135.00, "roaring": 1194641.33 }
+  ],
+  "retko": [
+    { "n": 100000, "bitset": 890.89, "ranges": 893.05, "roaring": 934.39 },
+    { "n": 1000000, "bitset": 12000.42, "ranges": 7944.85, "roaring": 7771.49 },
+    { "n": 10000000, "bitset": 130376.71, "ranges": 79186.64, "roaring": 77564.76 },
+    { "n": 100000000, "bitset": 3261902.00, "ranges": 789001.50, "roaring": 772496.67 }
+  ],
+  "gusto": [
+    { "n": 100000, "bitset": 740.59, "ranges": 253113.42, "roaring": 9204.88 },
+    { "n": 1000000, "bitset": 10774.93, "ranges": 2551376.00, "roaring": 35459.75 },
+    { "n": 10000000, "bitset": 127573.29, "ranges": 25357948.00, "roaring": 278116.50 },
+    { "n": 100000000, "bitset": 3184942.00, "ranges": 249885017.00, "roaring": 4583090.00 }
+  ],
+  "uzastopno": [
+    { "n": 100000, "bitset": 848.70, "ranges": 408.02, "roaring": 609.72 },
+    { "n": 1000000, "bitset": 11622.61, "ranges": 2793.77, "roaring": 4405.87 },
+    { "n": 10000000, "bitset": 130534.17, "ranges": 27101.63, "roaring": 56620.80 },
+    { "n": 100000000, "bitset": 3234317.00, "ranges": 367753.00, "roaring": 631720.71 }
+  ],
+  "pitanje": [
+    { "n": 100000, "bitset": 11.52, "ranges": 36.64, "roaring": 26.65 },
+    { "n": 1000000, "bitset": 12.13, "ranges": 42.29, "roaring": 41.31 },
+    { "n": 10000000, "bitset": 12.58, "ranges": 85.20, "roaring": 50.79 },
+    { "n": 100000000, "bitset": 21.48, "ranges": 186.20, "roaring": 71.09 }
+  ],
+  "dodavanje": [
+    { "n": 100000, "bitset": 8.17, "ranges": 1196.46, "roaring": 127.03 },
+    { "n": 1000000, "bitset": 9.99, "ranges": 4725.42, "roaring": 95.54 },
+    { "n": 10000000, "bitset": 775.83, "ranges": 69270.63, "roaring": 94.77 },
+    { "n": 100000000, "bitset": 31.78, "ranges": 1641963.99, "roaring": 294.85 }
+  ],
+  "sve": [
+    { "n": 10000000, "vrsta": "mesovito", "clanova": 2098779, "bitset": 127097.00, "ranges": 4378886.00, "roaring": 94722.38, "sorted": 13437376.00, "hashed": 96533610.00 },
+    { "n": 10000000, "vrsta": "retko", "clanova": 10122, "bitset": 127348.88, "ranges": 78526.05, "roaring": 76995.92, "sorted": 67836.87, "hashed": 170903.72 },
+    { "n": 10000000, "vrsta": "gusto", "clanova": 2998052, "bitset": 126877.40, "ranges": 26634164.00, "roaring": 325811.27, "sorted": 25527030.00, "hashed": 224355507.00 },
+    { "n": 10000000, "vrsta": "uzastopno", "clanova": 4870658, "bitset": 130538.06, "ranges": 27018.82, "roaring": 56131.14, "sorted": 29064722.00, "hashed": 684735080.00 }
+  ],
+  "bajtovi": [
+    { "n": 10000000, "vrsta": "mesovito", "clanova": 2098779, "bitset": 1245008.00, "ranges": 3433944.00, "roaring": 268064.00, "sorted": 8395116.00, "hashed": 20971536.00 },
+    { "n": 10000000, "vrsta": "retko", "clanova": 10122, "bitset": 1249992.00, "ranges": 80880.00, "roaring": 29460.00, "sorted": 40488.00, "hashed": 81936.00 },
+    { "n": 10000000, "vrsta": "gusto", "clanova": 2998052, "bitset": 1250000.00, "ranges": 16789776.00, "roaring": 1262592.00, "sorted": 11992208.00, "hashed": 20971536.00 },
+    { "n": 10000000, "vrsta": "uzastopno", "clanova": 4870658, "bitset": 1249992.00, "ranges": 20080.00, "roaring": 23360.00, "sorted": 19482632.00, "hashed": 41943056.00 }
+  ]
+}

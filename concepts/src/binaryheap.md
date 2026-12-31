@@ -81,6 +81,10 @@ assert_eq!(heap.pop(), Some(Reverse(2)));
 
 Za razliku od njega, hip u Javi i u Pajtonu na vrhu drži najmanji. Pri prevođenju rešenja iz tih jezika to je prva stvar na koju treba paziti.
 
+Isti oblik, najmanji na vrhu, koristi i [Huffman coding](celina:algorithms/huffman): stalno se vade dva najređa znaka, a njihov zbir se vraća u gomilu.
+
+Sam blok na heap-u i put broja kroz njega: [BinaryHeap in memory](celina:memory/binary_heap_layout).
+
 ## Uz vrednost ide i podatak
 
 Retko je dovoljno znati samo broj. Obično treba znati i **čiji** je. U hip se tada stavlja torka, a ona se poredi redom: prvo prvi član, pa kod jednakih drugi.

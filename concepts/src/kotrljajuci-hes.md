@@ -113,3 +113,7 @@ Isti princip radi i kad elementi nisu slova. U zadatku [Substring with Concatena
 Korak po korak, uključujući i sudar: [rešenje u zadatku 28](problem:0028#hes).
 
 Tekst može da se čita i sa oba kraja: ako su heš unapred i heš unazad jednaki, verovatno je palindrom. Oba se produže jednim slovom u stalnom broju koraka, kao u [zadatku 214](problem:0214#hes).
+
+Heš celog dela umesto samog dela poredi i [Merkle tree](celina:data_structures/merkle_tree): tamo se heševi slažu u stablo, pa se nađe gde se dva velika skupa podataka razlikuju.
+
+Mnogo reči iste dužine jednim prolazom, sa prostim modulom i nasumičnom osnovom, i izmereno prema heš tabeli i `str::find`: [Rabin-Karp](celina:algorithms/rabin_karp).

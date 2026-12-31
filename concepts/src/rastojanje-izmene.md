@@ -135,3 +135,4 @@ Za poslednju je `ab` od `ba` na rastojanju 1, a za Levenštajnovu na 2. Kod gre�
 - **Dužina utiče na značenje.** Rastojanje 2 je malo za rečenicu, a ogromno za reč od tri slova. Za poređenje različitih parova se zato često deli sa dužinom dužeg teksta.
 - **Sličan zapis nije slično značenje.** Reči `most` i `post` su na rastojanju 1.
 - Za traženje najbliže reči u velikom rečniku računanje sa svakom rečju je sporo. Pomaže [trie](pojam:trie), kroz koji se prenosi jedan red tabele.
+- Kad zamena nije dozvoljena, nego samo brisanje i umetanje celih redova, kao u pregledu izmena fajla, posao radi [Myers diff](celina:algorithms/myers_diff).

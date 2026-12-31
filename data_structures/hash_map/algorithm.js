@@ -422,7 +422,7 @@
         <tr><td>obilazak po redu, sledeći veći</td><td>ne može</td><td>može</td></tr>
         <tr><td>šta traži od ključa</td><td>${code("Hash + Eq")}</td><td>${code("Ord")}</td></tr></tbody></table>`],
       ["Veze", `
-        <p>Gde šta stoji u memoriji kod <code>HashMap</code>-a iz biblioteke crta <a href="../../memory/hash_map_layout/index.html">HashMap in memory</a>. Tabela bez vrednosti je ${concept("hashset", "HashSet")}. Kad ni sami ključevi ne moraju da se čuvaju, nego je dovoljno „verovatno ima“, dolazi se do <a href="../bloom_filter/index.html">Bloom filtera</a>. O tome kada hash tabela pomaže u zadacima govori ${concept("hes-tabela", "Heš tabela")}, a tipična upotreba je <a href="../../problems/leetcode_0001_two_sum/index.html">zadatak 1</a>.</p>`],
+        <p>Gde šta stoji u memoriji kod <code>HashMap</code>-a iz biblioteke crta <a href="../../memory/hash_map_layout/index.html">HashMap in memory</a>. Tabela bez vrednosti je ${concept("hashset", "HashSet")}. Kad ni sami ključevi ne moraju da se čuvaju, nego je dovoljno „verovatno ima“, dolazi se do <a href="../bloom_filter/index.html">Bloom filtera</a>. O tome kada hash tabela pomaže u zadacima govori ${concept("hes-tabela", "Heš tabela")}, a tipična upotreba je <a href="../../problems/leetcode_0001_two_sum/index.html">zadatak 1</a>. Tabela kakvu koristi biblioteka je napravljena od nule na stranici <a href="../swiss_table/index.html"><b>Swiss table</b></a>, a kad se svi ključevi znaju unapred, dovoljan je <a href="../perfect_hash/index.html"><b>Minimal perfect hash</b></a>.</p>`],
     ],
   };
 

@@ -460,7 +460,8 @@
         ["Šta je izostavljeno", `
           <ul><li><b>Gomila od svih n, pa k skidanja.</b> O(n + k log n). Ista struktura, ali traži ceo niz u memoriji, pa gubi ono zbog čega se gomila uzima.</li>
           <li><b>Medijana medijana, ručno.</b> O(n) u najgorem slučaju, ali sporija od običnog pivota na skoro svakom ulazu. Opisana je uz biblioteku, koja je koristi samo kao osigurač.</li>
-          <li><b>${concept("binarna-pretraga", "Polovljenje")} po vrednosti.</b> Za pogođenu vrednost se prebroji koliko ih je većih. O(n log R), ne menja niz i ne traži memoriju. Petnaest prolaza kroz niz umesto oko tri.</li></ul>`],
+          <li><b>${concept("binarna-pretraga", "Polovljenje")} po vrednosti.</b> Za pogođenu vrednost se prebroji koliko ih je većih. O(n log R), ne menja niz i ne traži memoriju. Petnaest prolaza kroz niz umesto oko tri.</li>
+          <li><b>Izbor pivota podrobnije.</b> Nasumičan pivot, medijana medijana i zaštita od najgoreg slučaja: <a href="../../algorithms/quickselect/index.html">Quickselect</a>.</li></ul>`],
       ],
     },
   });

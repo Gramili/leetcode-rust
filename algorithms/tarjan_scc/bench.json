@@ -1,0 +1,26 @@
+{
+  "slucajan": [
+    {"n": 10, "grupa": 2, "najveca": 9, "both_ways": 2188.7, "kosaraju": 1683.5, "recursive": 745.8, "tarjan": 972.5},
+    {"n": 100, "grupa": 4, "najveca": 97, "both_ways": 27565.9, "kosaraju": 16441.7, "recursive": 4114.7, "tarjan": 5620.8},
+    {"n": 1000, "grupa": 59, "najveca": 942, "both_ways": 1051914.8, "kosaraju": 146082.2, "recursive": 37120.2, "tarjan": 44359.0},
+    {"n": 10000, "grupa": 602, "najveca": 9399, "both_ways": 135911386.0, "kosaraju": 1987200.4, "recursive": 585948.1, "tarjan": 671905.3},
+    {"n": 100000, "grupa": 6016, "najveca": 93985, "both_ways": null, "kosaraju": 38377420.0, "recursive": 15882937.0, "tarjan": 11627508.0},
+    {"n": 1000000, "grupa": 59444, "najveca": 940557, "both_ways": null, "kosaraju": 911799327.0, "recursive": 307246891.0, "tarjan": 317753083.0}
+  ],
+  "moduli": [
+    {"n": 10, "grupa": 6, "najveca": 5, "both_ways": 3102.5, "kosaraju": 1379.6, "recursive": 719.5, "tarjan": 922.8},
+    {"n": 100, "grupa": 80, "najveca": 5, "both_ways": 109431.5, "kosaraju": 15864.3, "recursive": 5955.3, "tarjan": 7491.9},
+    {"n": 1000, "grupa": 800, "najveca": 5, "both_ways": 3828719.0, "kosaraju": 157316.2, "recursive": 67469.3, "tarjan": 72426.7},
+    {"n": 10000, "grupa": 8000, "najveca": 5, "both_ways": 208157915.0, "kosaraju": 1582280.6, "recursive": 658190.9, "tarjan": 694187.9},
+    {"n": 100000, "grupa": 80000, "najveca": 5, "both_ways": null, "kosaraju": 24895438.0, "recursive": 9155669.0, "tarjan": 8673997.0},
+    {"n": 1000000, "grupa": 800000, "najveca": 5, "both_ways": null, "kosaraju": 472710432.0, "recursive": 155975723.0, "tarjan": 142066683.0}
+  ],
+  "lanac": [
+    {"n": 10, "grupa": 10, "najveca": 1, "both_ways": 4042.1, "kosaraju": 1266.8, "recursive": 931.0, "tarjan": 1091.8},
+    {"n": 100, "grupa": 100, "najveca": 1, "both_ways": 148439.4, "kosaraju": 12333.4, "recursive": 9029.7, "tarjan": 9335.6},
+    {"n": 1000, "grupa": 1000, "najveca": 1, "both_ways": 7033437.0, "kosaraju": 123668.1, "recursive": 87202.3, "tarjan": 78308.4},
+    {"n": 10000, "grupa": 10000, "najveca": 1, "both_ways": 596978598.0, "kosaraju": 1226579.1, "recursive": 858359.2, "tarjan": 761996.1},
+    {"n": 100000, "grupa": 100000, "najveca": 1, "both_ways": null, "kosaraju": 13625848.0, "recursive": 10050291.0, "tarjan": 8273338.0},
+    {"n": 1000000, "grupa": 1000000, "najveca": 1, "both_ways": null, "kosaraju": 185411109.0, "recursive": 119810976.0, "tarjan": 110074744.0}
+  ]
+}

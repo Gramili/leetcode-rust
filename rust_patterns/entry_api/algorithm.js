@@ -355,7 +355,7 @@ visits
           <ul><li><a href="../take_replace/index.html"><b>Take and replace instead of clone</b></a>: isto pitanje kod <code>Option</code>, kako izvaditi vrednost i ostaviti nešto na mestu.</li>
           <li><a href="../borrow_not_clone/index.html"><b>Borrow instead of clone</b></a>: zašto kopija <code>String</code> ključa košta.</li>
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: ista misao na drugom mestu; provera treba da vrati nešto što je dokazuje.</li>
-          <li><a href="../../data_structures/hash_map/index.html"><b>Hash map</b></a>: šta je jedno traženje iznutra.</li><li><a href="../hash_eq_contract/index.html"><b>Hash and Eq that agree</b></a>: šta mapa očekuje od ključa.</li></ul>`],
+          <li><a href="../../data_structures/hash_map/index.html"><b>Hash map</b></a>: šta je jedno traženje iznutra.</li><li><a href="../hash_eq_contract/index.html"><b>Hash and Eq that agree</b></a>: šta mapa očekuje od ključa.</li><li><a href="../borrowed_lookup/index.html"><b>Look up by &amp;str</b></a>: kad se mapa samo pita: <code>get(&amp;str)</code> bez novog ključa.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.entry" target="_blank" rel="noopener">HashMap::entry</a>, <a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html" target="_blank" rel="noopener">Entry</a> i <a href="https://doc.rust-lang.org/std/collections/hash_map/struct.OccupiedEntry.html" target="_blank" rel="noopener">OccupiedEntry</a>.</p>`],
       ],

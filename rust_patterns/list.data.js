@@ -55,6 +55,26 @@ window.LC_LIST = {
    "best": "Pozajmica &[String]"
   },
   {
+   "title": "Look up by &str",
+   "summary": "Mapa sa ključem String pita se pogledom na tekst: get(name) umesto get(&name.to_string()), a Borrow kaže kada to sme.",
+   "page": "borrowed_lookup/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "get(&str)"
+  },
+  {
+   "title": "Reuse the read buffer",
+   "summary": "Isti String za svaki red, uz clear pre čitanja: memorija se traži samo za najduži red. Bez clear se broji pogrešno.",
+   "page": "buffer_reuse/index.html",
+   "group": "Strings and memory",
+   "time": "O(n)",
+   "space": "O(najduži red)",
+   "solutions": 4,
+   "best": "read_line u isti String"
+  },
+  {
    "title": "Channels instead of shared state",
    "summary": "Niti šalju rezultate kroz mpsc umesto da ih ostavljaju u Arc<Mutex<Vec>>: vidi se prvi rezultat, i zna se kada je kraj.",
    "page": "channels/index.html",
@@ -65,6 +85,16 @@ window.LC_LIST = {
    "best": "Kanal"
   },
   {
+   "title": "Collect all errors",
+   "summary": "Obrazac vraća sve greške odjednom: svako polje ostavi Option i, po potrebi, problem u spisku, pa pravilo o dva polja ne izmišlja greške.",
+   "page": "collect_errors/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Option po polju i spisak problema"
+  },
+  {
    "title": "Collect into Result",
    "summary": "Niz pojedinačnih ishoda postaje jedan: ceo spisak ili prva greška, umesto da se loši elementi tiho preskoče.",
    "page": "collect_result/index.html",
@@ -73,6 +103,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "collect u Result"
+  },
+  {
+   "title": "Condvar instead of a busy loop",
+   "summary": "Nit spava dok uslov ne bude ispunjen, i proverava ga pod bravom posle svakog buđenja: wait_while umesto petlje koja pita ili jednog if.",
+   "page": "condvar/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Condvar sa wait_while"
   },
   {
    "title": "Const generics for sizes",
@@ -125,6 +165,16 @@ window.LC_LIST = {
    "best": "Enum i match"
   },
   {
+   "title": "Dyn-compatible trait",
+   "summary": "Zašto dyn odbije trait (E0038): u tabelu staje samo jedna adresa po metodi. Osnovni trait za vrste, a pogodnosti u drugom.",
+   "page": "dyn_compatible/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Osnovni i dodatni trait"
+  },
+  {
    "title": "Entry API instead of double lookup",
    "summary": "Jedno traženje vrati mesto u mapi, pa se na njemu upiše, izmeni ili izbriše, umesto da se isti ključ traži dva ili tri puta.",
    "page": "entry_api/index.html",
@@ -165,6 +215,16 @@ window.LC_LIST = {
    "best": "Enum sa From i source"
   },
   {
+   "title": "Explicit close instead of Drop",
+   "summary": "Drop ne ume da vrati grešku pri poslednjem upisu; finish(self) je javi pozivaocu i usput ukine zatvorenu vrednost.",
+   "page": "explicit_close/index.html",
+   "group": "Ownership and borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "finish(self) -> Result"
+  },
+  {
    "title": "Explicit overflow handling",
    "summary": "Šta se dešava kad račun izađe iz tipa piše u kodu, prema značenju broja, umesto da debug padne a release ćutke premota.",
    "page": "explicit_overflow/index.html",
@@ -195,6 +255,36 @@ window.LC_LIST = {
    "best": "&str za čitanje, Into za čuvanje"
   },
   {
+   "title": "From for errors instead of map_err",
+   "summary": "From samo za greške čiji tip kaže šta znače, a map_err tamo gde to zna jedino mesto poziva.",
+   "page": "from_errors/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "From gde tip određuje značenje, map_err gde ne"
+  },
+  {
+   "title": "FromStr and Display round trip",
+   "summary": "Display ispisuje oblik koji FromStr čita nazad bez gubitka, i test to proverava u oba smera; Debug nije format za fajl.",
+   "page": "from_str_display/index.html",
+   "group": "Types as guarantees",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Display i FromStr kao par"
+  },
+  {
+   "title": "Graceful shutdown",
+   "summary": "Program se gasi u dva koraka: zatvori kanal, pa sačekaj niti. Ono što je u redu tada ili stigne, ili se vrati, a ne nestane.",
+   "page": "graceful_shutdown/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": "Zatvaranje kanala, pa join"
+  },
+  {
    "title": "Hash and Eq that agree",
    "summary": "Ključ koji ne razlikuje velika i mala slova: izveden Hash uz ručni Eq gubi zapise, a sređen ključ ne može.",
    "page": "hash_eq_contract/index.html",
@@ -205,6 +295,16 @@ window.LC_LIST = {
    "best": "Ključ sređen pri pravljenju"
   },
   {
+   "title": "Inject the clock",
+   "summary": "Vreme i slučajnost su ulaz: sat se pročita jednom, na ivici programa, a pravilo dobije now kao podatak.",
+   "page": "inject_clock/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "now i broj kao argumenti"
+  },
+  {
    "title": "Interior mutability behind a shared reference",
    "summary": "Upis kroz &self bez sudara: OnceCell za ono što se upiše jednom, Cell za male vrednosti, RefCell samo sa kratkom pozajmicom.",
    "page": "interior_mutability/index.html",
@@ -213,6 +313,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 4,
    "best": "OnceCell po polju"
+  },
+  {
+   "title": "IntoIterator for your own type",
+   "summary": "Sopstvena zbirka dobija for x in &z, &mut z i z, pa pravilo o tome šta je član stoji na jednom mestu, a ne u svakoj petlji.",
+   "page": "into_iterator/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Tri impl IntoIterator"
   },
   {
    "title": "Read and Write instead of File",
@@ -235,6 +345,16 @@ window.LC_LIST = {
    "best": "Prolaz sa pamćenjem"
   },
   {
+   "title": "LazyLock instead of static mut",
+   "summary": "Globalna vrednost koja se napravi jednom, pri prvoj upotrebi, i kad dve niti pitaju istovremeno. OnceLock kad stiže spolja.",
+   "page": "lazy_lock/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "LazyLock"
+  },
+  {
    "title": "Let-else and guard clauses",
    "summary": "Provera koja ne prolazi odmah napušta funkciju, sa odgovorom u sledećem redu, pa posao ostaje na kraju i bez uvlačenja.",
    "page": "let_else/index.html",
@@ -243,6 +363,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "let else i rani izlaz"
+  },
+  {
+   "title": "Lock ordering",
+   "summary": "Kad posao traži dve brave, uvek ih uzimaj istim redom: tada nijedan raspored niti ne može da napravi krug čekanja.",
+   "page": "lock_ordering/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Manji broj računa prvo"
   },
   {
    "title": "Short lock scope",
@@ -255,6 +385,16 @@ window.LC_LIST = {
    "best": "Rezervacija pod kratkom bravom"
   },
   {
+   "title": "macro_rules! only for repetition",
+   "summary": "Makro kao zamena za funkciju izračuna argument dvaput; pravo mesto mu je tamo gde se isti impl ponavlja za više tipova, a zajedničkog trait-a nema.",
+   "page": "macro_repetition/index.html",
+   "group": "Traits and dispatch",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Funkcija, a makro samo za impl"
+  },
+  {
    "title": "Exhaustive match instead of wildcard",
    "summary": "Match bez grane _ ne da programu da se prevede dok svako novo stanje ne dobije svoj odgovor.",
    "page": "match_exhaustive/index.html",
@@ -265,6 +405,16 @@ window.LC_LIST = {
    "best": "Potpun match"
   },
   {
+   "title": "#[must_use]",
+   "summary": "Vraćena vrednost koju pozivalac ne sme da previdi dobija oznaku, pa zanemaren odgovor postane upozorenje prevodioca.",
+   "page": "must_use/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "#[must_use] na tipu"
+  },
+  {
    "title": "Newtype instead of primitive",
    "summary": "Dva broja različitog značenja dobiju dva tipa, pa se zamenjeni argumenti ne prevode umesto da otkažu tuđu narudžbinu.",
    "page": "newtype/index.html",
@@ -273,6 +423,16 @@ window.LC_LIST = {
    "space": "O(1)",
    "solutions": 2,
    "best": "Svaki broj ima svoj tip"
+  },
+  {
+   "title": "#[non_exhaustive]",
+   "summary": "Javni enum koji će rasti: drugi paketi moraju da imaju granu _, pa nova varijanta ne kvari tuđ kod. Cena je što za nju niko ne sazna.",
+   "page": "non_exhaustive/index.html",
+   "group": "Enums and matching",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "#[non_exhaustive]"
   },
   {
    "title": "Option combinators instead of nested match",
@@ -355,6 +515,26 @@ window.LC_LIST = {
    "best": "retain i drain"
   },
   {
+   "title": "impl Trait instead of Box<dyn Iterator>",
+   "summary": "Funkcija vraća lanac kao impl Trait, bez alokacije; kutija ostaje za oblike koji ne mogu da se svedu na jedan tip.",
+   "page": "return_impl_trait/index.html",
+   "group": "Iterators",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "impl DoubleEndedIterator"
+  },
+  {
+   "title": "Return the input on failure",
+   "summary": "Funkcija koja uzme vrednost pa ne uspe vrati je u samoj grešci, da pozivalac ne bi morao unapred da pravi kopiju.",
+   "page": "return_input_on_error/index.html",
+   "group": "Error handling",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Err(Full(item))"
+  },
+  {
    "title": "Safe wrapper around unsafe",
    "summary": "Uslov se proveri pre unsafe bloka ili ga čuvaju privatna polja, pa bezbedan potpis zaista važi za svaki ulaz.",
    "page": "safe_unsafe/index.html",
@@ -375,6 +555,16 @@ window.LC_LIST = {
    "best": "Posao kao zatvorenje"
   },
   {
+   "title": "Scoped threads instead of Arc",
+   "summary": "Kad se posao podeli na niti i sačeka u istoj funkciji, dovoljna je pozajmica; Arc treba tek kad nit nadživi poziv.",
+   "page": "scoped_threads/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "Pozajmica u bloku scope"
+  },
+  {
    "title": "Sealed trait instead of open trait",
    "summary": "Javni trait koji spolja svako zove, a niko ne implementira, pa nova metoda ne lomi tuđ kod.",
    "page": "sealed_trait/index.html",
@@ -383,6 +573,16 @@ window.LC_LIST = {
    "space": "",
    "solutions": 3,
    "best": "Sealed trait"
+  },
+  {
+   "title": "Slice patterns instead of indexing",
+   "summary": "Obrazac nad isečkom istovremeno proveri dužinu i imenuje članove, pa prazan i jednočlan spisak ne mogu da se zaborave.",
+   "page": "slice_patterns/index.html",
+   "group": "Enums and matching",
+   "time": "",
+   "space": "",
+   "solutions": 3,
+   "best": "match nad isečkom"
   },
   {
    "title": "Split borrows instead of borrowing all of self",
@@ -460,6 +660,7 @@ window.LC_LIST = {
   "O(1) po pozivu",
   "O(n)",
   "",
-  "O(k · s)"
+  "O(k · s)",
+  "O(najduži red)"
  ]
 };

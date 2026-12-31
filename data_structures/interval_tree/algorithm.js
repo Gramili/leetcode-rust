@@ -366,7 +366,8 @@
         <ul><li><b>${page("data_structures/red_black_tree", "Red-black tree")}</b>: drugi način da se drži ravnoteža; dopuna je ista.</li>
         <li><b>${page("data_structures/segment_tree", "Segment tree")}</b>: uz svaki <b>deo niza</b> stoji gotov odgovor. Ovde uz svako podstablo termina.</li>
         <li><b>${page("data_structures/kd_tree", "K-d tree")}</b>: termin je i tačka (početak, kraj), a pitanje traži sve tačke u jednom uglu ravni.</li>
-        <li>Zadaci ${`<a href="../../problems/leetcode_0056_merge_intervals/index.html">56</a>`}, ${`<a href="../../problems/leetcode_0057_insert_interval/index.html">57</a>`} i ${`<a href="../../problems/leetcode_0253_meeting_rooms_2/index.html">253</a>`}: isti podaci, ali svi poznati unapred, pa je dovoljan jedan prolaz.</li></ul>`],
+        <li>Zadaci ${`<a href="../../problems/leetcode_0056_merge_intervals/index.html">56</a>`}, ${`<a href="../../problems/leetcode_0057_insert_interval/index.html">57</a>`} i ${`<a href="../../problems/leetcode_0253_meeting_rooms_2/index.html">253</a>`}: isti podaci, ali svi poznati unapred, pa je dovoljan jedan prolaz.</li>
+        <li><a href="../r_tree/index.html"><b>R-tree</b></a>: isto pitanje o preklapanju, ali u dve ose.</li></ul>`],
     ],
   };
 

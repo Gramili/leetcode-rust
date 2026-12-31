@@ -1,0 +1,30 @@
+{
+  "otvoreno": [
+    {"n": 100, "dijkstra": 1329.7, "dijkstra_polja": 35, "dijkstra_cena": 8.2, "greedy": 572.6, "greedy_polja": 9, "greedy_cena": 8.2, "astar": 647.8, "astar_polja": 9, "astar_cena": 8.2},
+    {"n": 900, "dijkstra": 30926.7, "dijkstra_polja": 506, "dijkstra_cena": 27.9, "greedy": 2084.2, "greedy_polja": 34, "greedy_cena": 30.1, "astar": 5489.5, "astar_polja": 59, "astar_cena": 27.9},
+    {"n": 10000, "dijkstra": 372735.4, "dijkstra_polja": 5330, "dijkstra_cena": 89.4, "greedy": 10874.9, "greedy_polja": 117, "greedy_cena": 102.8, "astar": 49260.5, "astar_polja": 403, "astar_cena": 89.4},
+    {"n": 90000, "dijkstra": 3477795.5, "dijkstra_polja": 46010, "dijkstra_cena": 277.8, "greedy": 33783.5, "greedy_polja": 335, "greedy_cena": 308.5, "astar": 430218.5, "astar_polja": 3141, "astar_cena": 277.8},
+    {"n": 1000000, "dijkstra": 53237557.5, "dijkstra_polja": 521119, "dijkstra_cena": 865.2, "greedy": 165814.6, "greedy_polja": 1123, "greedy_cena": 1008.5, "astar": 4140055.8, "astar_polja": 25452, "astar_cena": 865.2}
+  ],
+  "teren": [
+    {"n": 100, "dijkstra": 1466.2, "dijkstra_polja": 41, "dijkstra_cena": 63.7, "greedy": 923.0, "greedy_polja": 19, "greedy_cena": 71.9, "astar": 1569.1, "astar_polja": 38, "astar_cena": 63.7},
+    {"n": 900, "dijkstra": 34925.5, "dijkstra_polja": 491, "dijkstra_cena": 115.2, "greedy": 2029.1, "greedy_polja": 33, "greedy_cena": 151.2, "astar": 32209.4, "astar_polja": 391, "astar_cena": 115.2},
+    {"n": 10000, "dijkstra": 479628.7, "dijkstra_polja": 6001, "dijkstra_cena": 378.0, "greedy": 10625.5, "greedy_polja": 119, "greedy_cena": 538.2, "astar": 445462.8, "astar_polja": 4867, "astar_cena": 378.0},
+    {"n": 90000, "dijkstra": 3924373.3, "dijkstra_polja": 42517, "dijkstra_cena": 839.2, "greedy": 30417.3, "greedy_polja": 301, "greedy_cena": 1282.8, "astar": 3212982.2, "astar_polja": 31156, "astar_cena": 839.2},
+    {"n": 1000000, "dijkstra": 71354722.5, "dijkstra_polja": 509207, "dijkstra_cena": 3397.3, "greedy": 198221.6, "greedy_polja": 1154, "greedy_cena": 5214.5, "astar": 61485369.5, "astar_polja": 395443, "astar_cena": 3397.3}
+  ],
+  "lavirint": [
+    {"n": 100, "dijkstra": 1132.0, "dijkstra_polja": 31, "dijkstra_cena": 16.1, "greedy": 864.4, "greedy_polja": 23, "greedy_cena": 16.1, "astar": 1003.3, "astar_polja": 24, "astar_cena": 16.1},
+    {"n": 900, "dijkstra": 9591.2, "dijkstra_polja": 236, "dijkstra_cena": 112.2, "greedy": 5837.4, "greedy_polja": 158, "greedy_cena": 112.2, "astar": 9138.7, "astar_polja": 206, "astar_cena": 112.2},
+    {"n": 10000, "dijkstra": 133514.6, "dijkstra_polja": 2484, "dijkstra_cena": 714.6, "greedy": 67312.2, "greedy_polja": 1388, "greedy_cena": 714.6, "astar": 129035.2, "astar_polja": 2206, "astar_cena": 714.6},
+    {"n": 90000, "dijkstra": 1745421.7, "dijkstra_polja": 29398, "dijkstra_cena": 6491.2, "greedy": 1051216.3, "greedy_polja": 19390, "greedy_cena": 6491.2, "astar": 1765965.7, "astar_polja": 28340, "astar_cena": 6491.2},
+    {"n": 1000000, "dijkstra": 22719244.5, "dijkstra_polja": 293352, "dijkstra_cena": 40579.7, "greedy": 11423314.3, "greedy_polja": 186420, "greedy_cena": 40579.7, "astar": 22974722.8, "astar_polja": 291198, "astar_cena": 40579.7}
+  ],
+  "nema": [
+    {"n": 100, "dijkstra": 3811.0, "greedy": 3709.5, "astar": 4930.7},
+    {"n": 900, "dijkstra": 51201.5, "greedy": 62850.8, "astar": 71263.5},
+    {"n": 10000, "dijkstra": 647352.9, "greedy": 782537.2, "astar": 864614.1},
+    {"n": 90000, "dijkstra": 6370222.0, "greedy": 8042337.3, "astar": 8699546.2},
+    {"n": 1000000, "dijkstra": 93484815.7, "greedy": 91285110.5, "astar": 101728321.0}
+  ]
+}

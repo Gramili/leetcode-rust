@@ -1,0 +1,14 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "cloning": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let view: Cow<str> = Cow::Borrowed(&s);\n    let ready: Cow<str> = Cow::Owned(String::from(\"nov\"));\n    let view2 = view.clone();\n    let ready2 = ready.clone();\n    // Porede se adrese slova, a ne sama slova.\n    let same_view = view2.as_ptr() == view.as_ptr();\n    let same_ready = ready2.as_ptr() == ready.as_ptr();\n    format!(\"{same_view} {same_ready}\")\n}\n",
+  "into_owned": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let view: Cow<str> = Cow::Borrowed(&s);\n    let ready: Cow<str> = Cow::Owned(String::from(\"nov\"));\n    // Isti poziv dvaput, a posao nije isti.\n    let a: String = view.into_owned();\n    let b: String = ready.into_owned();\n    // Pogleda na s više nema, pa s sme da nestane.\n    drop(s);\n    format!(\"{a} {b}\")\n}\n",
+  "on_write": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let mut c: Cow<str> = Cow::Borrowed(&s);\n    for at in 0..s.len() {\n        if s.as_bytes()[at] == b'_' {\n            // Prvi poziv pravi kopiju, a svaki sledeći je zatekne.\n            c.to_mut().replace_range(at..at + 1, \"-\");\n        }\n    }\n    let owned = matches!(c, Cow::Owned(_));\n    format!(\"{c} {owned}\")\n}\n",
+  "then_push": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let mut c: Cow<str> = Cow::Borrowed(&s);\n    let copy: &mut String = c.to_mut();\n    let before = copy.capacity();\n    // Kopija je tačno po meri, pa za još jedan znak nema mesta.\n    copy.push('!');\n    let after = copy.capacity();\n    format!(\"{c} {before} {after}\")\n}\n",
+  "two_forms": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let view: Cow<str> = Cow::Borrowed(&s);\n    let own: Cow<str> = Cow::Owned(String::from(text));\n    // Oba se čitaju isto, iako slova stoje na dva mesta.\n    let same = view == own;\n    format!(\"{same} {} {}\", size_of_val(&view), size_of_val(&own))\n}\n",
+  "no_to_mut": "use std::borrow::Cow;\n\npub fn run(text: &str) -> String {\n    let s = String::from(text);\n    let mut c: Cow<str> = Cow::Borrowed(&s);\n    // Fali to_mut: slova na koja c pokazuje možda nisu njegova.\n    c.make_ascii_uppercase();\n    format!(\"{c} {s}\")\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"a_b_c\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

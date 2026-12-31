@@ -426,7 +426,8 @@
           <li>${HASH} je polovina izabranog rešenja: ona nalazi, a ništa ne zna o redosledu.</li>
         <li>${concept("povezana-lista", "Povezana lista")} je druga polovina, i jedan od retkih slučajeva gde je lista pravi izbor: vadi se iz sredine, a mesto je već poznato.</li>
         <li><a href="../ring_buffer/index.html">Ring buffer</a> daje red dolaska. Kad čitanje ne treba da osvežava, on je dovoljan i mnogo jeftiniji.</li>
-        <li>${concept("lru-kes", "LRU keš")} je stranica pojma, sa spiskom zadataka.</li></ul>`],
+        <li>${concept("lru-kes", "LRU keš")} je stranica pojma, sa spiskom zadataka.</li>
+        <li><a href="../splay_tree/index.html"><b>Splay tree</b></a>: i tamo skoro tražen ključ dolazi na početak, samo što je početak koren stabla.</li></ul>`],
     ],
   };
 

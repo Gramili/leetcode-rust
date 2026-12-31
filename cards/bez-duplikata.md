@@ -1,7 +1,7 @@
 ---
 title: Uklanjanje duplikata
 when: Isti zapis se javlja više puta, a treba da ostane jednom.
-signals: duplikati, dupli, ponovljeni, jedinstveni, samo jednom, prvo pojavljivanje, ponovljen zahtev, unique, distinct, dedupe, deduplicate, duplicates, first occurrence, retries, idempotent, event id
+signals: prijavljen više puta, uneto više puta, svaka adresa jednom, samo prvo pojavljivanje, zadrži redosled, spisak bez ponavljanja, duplikati, dupli, ponovljeni, jedinstveni, samo jednom, prvo pojavljivanje, ponovljen zahtev, unique, distinct, dedupe, deduplicate, duplicates, first occurrence, retries, idempotent, event id
 code: unique
 problems: 0026, 0080, 0182, 0187, 0196, 0217, 0219, 0220, 0359, 0442
 ---

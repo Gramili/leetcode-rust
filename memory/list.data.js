@@ -5,6 +5,26 @@ window.LC_LIST = {
  "store": "leetcode-memory",
  "rows": [
   {
+   "title": "Alignment",
+   "summary": "Zašto u64 ne sme da počne na bilo kojoj adresi: provera adrese, čitanje broja usred bajtova, Layout, i šta repr(align) košta.",
+   "page": "alignment/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "What the allocator does",
+   "summary": "Mali alokator od nule: spisak slobodnih delova, isto mesto za novog vlasnika, spajanje suseda i usitnjen prostor.",
+   "page": "allocator/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Array, Vec and boxed slice",
    "summary": "Isti brojevi kao [T; N], Vec<T> i Box<[T]>: šta je na stack-u, šta na heap-u, i ko pamti dužinu.",
    "page": "array_vec_slice/index.html",
@@ -19,6 +39,26 @@ window.LC_LIST = {
    "summary": "Šta vrati poziv async fn, šta u toj vrednosti ostane dok se čeka, koliko ona zauzima, i zašto posle prvog poll ne sme da se pomeri.",
    "page": "async_futures/index.html",
    "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Atomics and ordering",
+   "summary": "Šta druga nit sme da vidi, i kojim redom: zastavica sa Relaxed, par Release i Acquire, i kada treba SeqCst.",
+   "page": "atomics_ordering/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "BinaryHeap in memory",
+   "summary": "Stablo u običnom nizu, bez ijedne adrese: deca se nalaze računom, selidba bloka ne kvari ništa, a ni uređivanje ne traži nov blok.",
+   "page": "binary_heap_layout/index.html",
+   "group": "Heap",
    "time": "",
    "space": "",
    "solutions": 5,
@@ -45,6 +85,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Box<dyn Error>",
+   "summary": "Šta upitnik napravi na heap-u kad naiđe na grešku, a šta kad je nema. Kako se do prave greške dolazi nazad, zašto prolazak kroz više funkcija ne pravi nov blok, i šta traži druga nit.",
+   "page": "box_dyn_error/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
    "title": "Box and linked nodes",
    "summary": "Lanac čvorova na heap-u: ko koga drži, kako se skida čvor po čvor, i zašto bez Box-a tip nema veličinu.",
    "page": "box_list/index.html",
@@ -55,10 +105,50 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "BTreeMap in memory",
+   "summary": "Do jedanaest ključeva u jednom bloku, podela na dvanaestom i spajanje pri brisanju; koliko se blokova pročita pri traženju, i šta radi velika vrednost.",
+   "page": "btree_map_layout/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Bump allocation",
+   "summary": "Delovi se izdaju jedan za drugim iz jednog bloka, a vraćaju svi odjednom: praznine, novi krug, mesta kao brojevi i Drop koji se ne zove.",
+   "page": "bump_allocation/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Cache lines",
+   "summary": "Procesor memoriju dovlači po 64 bajta: ista tabela pročitana po redovima i po kolonama, broj čekanja na slici i izmereno vreme.",
+   "page": "cache_lines/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
    "title": "Cell and OnceCell",
    "summary": "Izmena kroz deljeni pogled bez brojača pozajmica: Cell premešta vrednost i ne daje pogled, a OnceCell se popuni jednom pa daje pogled.",
    "page": "cell_types/index.html",
    "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Channels in memory",
+   "summary": "Šta se dešava sa vrednošću koja prođe kroz kanal: ko je kada vlasnik, gde su slova, i šta bude sa porukom koju niko ne primi.",
+   "page": "channels_memory/index.html",
+   "group": "Concurrency",
    "time": "",
    "space": "",
    "solutions": 5,
@@ -75,6 +165,26 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Cow in memory",
+   "summary": "Isti tip jednom pokazuje na tuđa slova, a jednom drži svoja: šta je na stack-u, kada nastane drugi blok, i šta rade to_mut, into_owned i clone.",
+   "page": "cow_memory/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Dangling references",
+   "summary": "Zašto pogled na nešto napravljeno u funkciji ili petlji ne sme napolje, tri greške kojima prevodilac to kaže, i tri ispravna oblika umesto njih.",
+   "page": "dangling_references/index.html",
+   "group": "Borrowing",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
    "title": "Drop order",
    "summary": "Kojim redom vrednosti nestaju: na kraju bloka, preko drop, i kad ih je preuzeo Vec.",
    "page": "drop_order/index.html",
@@ -88,6 +198,26 @@ window.LC_LIST = {
    "title": "Option and enum size",
    "summary": "Gde stoji oznaka varijante: zašto je Option<u64> dvaput veći od broja, a Option<Box<T>> isti kao Box.",
    "page": "enum_size/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "False sharing",
+   "summary": "Dve niti pišu svaka u svoj brojač, a usporavaju jedna drugu jer su brojači u istoj keš liniji: prelasci linije na slici, i izmereno vreme.",
+   "page": "false_sharing/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "Floats in memory",
+   "summary": "Znak, izložilac i značajni deo u 32 bita: zašto 0,1 + 0,1 + 0,1 nije 0,3, kada + 1 ne promeni broj, i zašto NaN nije jednak sebi.",
+   "page": "float_bits/index.html",
    "group": "Layout",
    "time": "",
    "space": "",
@@ -135,6 +265,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Numbers in bytes",
+   "summary": "Kako bajt zapiše negativan broj, zašto u8 i i8 dele isto sabiranje, kojim redom stoje bajtovi, i šta as odbaci ili doda.",
+   "page": "integer_bytes/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Iterator chains",
    "summary": "Lanac map i filter je struktura na stack-u koja ne računa ništa dok je neko ne pita. Heap dira tek collect.",
    "page": "iterator_chains/index.html",
@@ -152,6 +292,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "LinkedList in memory",
+   "summary": "Po jedan blok na heap-u za svaki član: obilazak, umetanje i spajanje na slici, uporedo sa Vec-om, i izmereno kada lista ipak vredi.",
+   "page": "linked_list_layout/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 4,
    "best": ""
   },
   {
@@ -189,6 +339,16 @@ window.LC_LIST = {
    "summary": "Ista tabela kao Vec<Vec<T>>, jedan Vec<T> i Vec<[T; N]>: koliko je blokova na heap-u, kako se računa mesto i kako se menjaju dva reda odjednom.",
    "page": "nested_flat_vec/index.html",
    "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "repr(packed) and repr(transparent)",
+   "summary": "Zapis bez ijednog praznog bajta, i zašto na njegovo polje ne sme pogled. Uz to omotač koji je u memoriji isto što i broj u njemu, pa se ceo niz preimenuje bez kopije.",
+   "page": "packed_transparent/index.html",
+   "group": "Layout",
    "time": "",
    "space": "",
    "solutions": 6,
@@ -235,6 +395,26 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Rc::make_mut and copy on write",
+   "summary": "Brojač odlučuje: sa jednim vlasnikom se menja na mestu, sa dva se prvo kopira. Uz to get_mut koji odbija, slaba veza koja ostane bez vrednosti i tabela koja deli redove.",
+   "page": "rc_make_mut/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Rc::try_unwrap",
+   "summary": "Kako vrednost izađe iz deljenog vlasništva, bez kopije, kad ostane jedan vlasnik. Šta se vrati kad nije jedan, ko je poslednji uz into_inner, i kako ok() može da izgubi vrednost.",
+   "page": "rc_try_unwrap/index.html",
+   "group": "Smart pointers",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
    "title": "Reborrowing",
    "summary": "Zašto r = &mut s važi i posle poziva f(r), iako &mut nije Copy; kada kraća pozajmica ne nastane sama, i ko u kom redu sme da piše.",
    "page": "reborrowing/index.html",
@@ -265,6 +445,36 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Returning large values",
+   "summary": "Gde nastane velika vrednost koju funkcija vraća: skrivena adresa kod pozivaoca, kada se 256 bajtova ipak kopira, i kad Box ima smisla.",
+   "page": "return_values/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "RwLock and lock poisoning",
+   "summary": "Više čitalaca ili jedan pisac, i šta ostane u bravi kad nit padne između dva upisa: oznaka, greška, i kako se vrednost ipak uzme nazad.",
+   "page": "rwlock_poison/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 6,
+   "best": ""
+  },
+  {
+   "title": "Scoped threads",
+   "summary": "Nit sme da gleda tuđ stack samo ako on ne nestane pre nje. Šta thread::scope broji, kada čeka, i zašto obična nit to ne sme.",
+   "page": "scoped_threads/index.html",
+   "group": "Concurrency",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Self-referential struct",
    "summary": "Zašto struktura ne može da čuva pogled na sopstvene podatke, ni kad su na heap-u, i šta se umesto toga koristi: opseg, vlasnik posebno ili Rc.",
    "page": "self_reference/index.html",
@@ -272,6 +482,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Shadowing",
+   "summary": "Drugi let sa istim imenom ne briše prvu vrednost: ona živi do kraja bloka. Kako se to razlikuje od dodele, i dva kvara koji iz toga nastanu.",
+   "page": "shadowing/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   },
   {
@@ -295,6 +515,26 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Small string optimization",
+   "summary": "Kratak tekst u samoj vrednosti, bez heap-a: sopstveni tip od 24 bajta, prelaz na heap kod šesnaestog, i zašto se slova tada sele.",
+   "page": "small_string/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Function calls and stack frames",
+   "summary": "Gde stoje argumenti, lokalne promenljive i rezultat; okvir nastaje pri pozivu, nestaje pri povratku, a sledeći poziv koristi isto mesto.",
+   "page": "stack_frames/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Static memory",
    "summary": "Treći prostor, pored stack-a i heap-a: tekst između navodnika i promenljive static, koji postoje od početka do kraja programa.",
    "page": "static_memory/index.html",
@@ -302,6 +542,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 4,
+   "best": ""
+  },
+  {
+   "title": "String building",
+   "summary": "Plus, format!, concat i write! na istom tekstu: koliko puta se traži memorija, i kada novi tekst ostane u starom bloku.",
+   "page": "string_building/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 6,
    "best": ""
   },
   {
@@ -395,10 +645,40 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Uninitialized memory",
+   "summary": "Mesto koje postoji pre vrednosti: zašto čitanje pre upisa nije „slučajan broj“, kako se niz puni redom uz MaybeUninit, i kada je Option dovoljan.",
+   "page": "uninitialized_memory/index.html",
+   "group": "Stack",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Unions and transmute",
+   "summary": "Isti bajtovi pod drugim tipom: unija, transmute i bezbedne zamene, i zašto bajt 3 ne sme da postane bool ili enum sa tri varijante.",
+   "page": "union_transmute/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Chars in UTF-8",
    "summary": "Isti znak kao char od četiri bajta i kao jedan do četiri bajta u tekstu: sečenje usred slova, rez na granici i Vec<char>.",
    "page": "utf8_chars/index.html",
    "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "PhantomData and variance",
+   "summary": "Kada pogled koji traje duže sme na mesto kraćeg, zašto kroz &mut T ne sme, i kako PhantomData isto pravilo da tipu sa sirovim pokazivačem.",
+   "page": "variance/index.html",
+   "group": "Borrowing",
    "time": "",
    "space": "",
    "solutions": 5,
@@ -425,6 +705,16 @@ window.LC_LIST = {
    "best": ""
   },
   {
+   "title": "Vec insert and remove",
+   "summary": "Ko se pomera unutar bloka kod insert, remove, swap_remove i drain, i zašto zapamćeno mesto posle brisanja pokazuje na drugi element.",
+   "page": "vec_insert_remove/index.html",
+   "group": "Heap",
+   "time": "",
+   "space": "",
+   "solutions": 5,
+   "best": ""
+  },
+  {
    "title": "Vec of Strings",
    "summary": "Heap u dva nivoa: niz drži String-ove, a svaki od njih svoja slova. Šta se desi kad se jedan iznese.",
    "page": "vec_of_strings/index.html",
@@ -442,6 +732,16 @@ window.LC_LIST = {
    "time": "",
    "space": "",
    "solutions": 5,
+   "best": ""
+  },
+  {
+   "title": "Virtual memory and pages",
+   "summary": "Adresa nije mesto u RAM-u: stranice od 4096 bajtova, tabela koja ih prevodi, i zašto veliki with_capacity ne zauzme RAM dok se ne upiše.",
+   "page": "virtual_memory/index.html",
+   "group": "Layout",
+   "time": "",
+   "space": "",
+   "solutions": 4,
    "best": ""
   },
   {

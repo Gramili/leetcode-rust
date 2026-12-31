@@ -458,7 +458,7 @@
         <p>Tu su dve boje dovoljne. Poprečnih strelica nema: da je veza postojala, prvi od dva čvora bi kroz nju ušao u drugi dok je još na putu. Ostaje jedna zamka, dve uporedne veze između istih čvorova. One jesu krug, pa tada roditelja treba prepoznati po broju veze, a ne po broju čvora.</p>`],
       ["Šta se još dobija iz istog obilaska", `
         <ul><li><b>Predak u stablu</b>: dva poređenja vremena umesto penjanja. Isti trik pretvara podstablo u neprekidan deo niza, pa se zbir po podstablu računa kao <a href="../prefix_sums/index.html">zbir odsečka</a>.</li>
-        <li><b>Jako povezane komponente</b>: grupe čvorova iz kojih se stiže jedni do drugih. Algoritam Kosaraju pusti DFS, pa još jedan po obrnutim strelicama, redom od poslednjeg završenog. Tarjanov to radi u jednom prolazu.</li>
+        <li><b>Jako povezane komponente</b>: grupe čvorova iz kojih se stiže jedni do drugih. Algoritam Kosaraju pusti DFS, pa još jedan po obrnutim strelicama, redom od poslednjeg završenog. Tarjanov to radi u jednom prolazu: <a href="../tarjan_scc/index.html"><b>Tarjan's SCC</b></a>.</li>
         <li><b>Mostovi</b>: veze čijim se uklanjanjem mreža raspadne. To su grane stabla ispod kojih nijedna strelica unazad ne prelazi iznad njih.</li></ul>`],
     ],
     figures: { "Četiri vrste strelica": kinds },
@@ -503,7 +503,7 @@
         <ul><li><b>Kanov algoritam</b>, iz razloga iznad: nije pretraga u dubinu.</li>
         <li><b>Stek sa oznakom izlaza</b>, gde čvor na stek ide dvaput. Ista ideja kao izabrano rešenje, a troši više memorije.</li>
         <li><b>Dve boje sa skidanjem oznake pri povratku.</b> Tačno, ali eksponencijalno na nizu dijamanata.</li>
-        <li><b>Tarjanov algoritam</b> za jako povezane komponente. Nadogradnja na isti obilazak, odgovara na šire pitanje: svi krugovi odjednom, a ne jedan.</li>
+        <li><b>Tarjanov algoritam</b> za jako povezane komponente (<a href="../tarjan_scc/index.html"><b>Tarjan's SCC</b></a>). Nadogradnja na isti obilazak, odgovara na šire pitanje: svi krugovi odjednom, a ne jedan.</li>
         <li><b>Najkraći krug.</b> DFS vrati krug na koji je prvi naišao. Za najkraći treba pretraga u širinu iz svakog čvora.</li></ul>`],
     ],
   };

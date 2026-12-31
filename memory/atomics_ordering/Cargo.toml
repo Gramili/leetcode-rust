@@ -1,0 +1,5 @@
+[package]
+name = "mem_atomics_ordering"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

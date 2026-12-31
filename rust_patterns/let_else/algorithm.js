@@ -364,7 +364,7 @@
           <ul><li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: rani izlaz koji nosi razlog.</li>
           <li><a href="../option_combinators/index.html"><b>Option combinators instead of nested match</b></a>: kad svaki neuspeh vodi na istu rezervu.</li>
           <li><a href="../match_exhaustive/index.html"><b>Exhaustive match instead of wildcard</b></a>: <code>let … else</code> na <code>enum</code>-u ima istu slabost kao <code>_</code>, jer nova varijanta tiho ide u <code>else</code>.</li>
-          <li><a href="../../concepts/let-else.html"><b>let else</b></a>: stranica pojma, sa primerima iz zadataka.</li></ul>`],
+          <li><a href="../../concepts/let-else.html"><b>let else</b></a>: stranica pojma, sa primerima iz zadataka.</li><li><a href="../slice_patterns/index.html"><b>Slice patterns instead of indexing</b></a>: kad kratak spisak nije razlog za izlaz, nego traži svoj odgovor.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/book/ch06-03-if-let.html#staying-on-the-happy-path-with-letelse" target="_blank" rel="noopener">Staying on the “Happy Path” with let...else</a>, <a href="https://doc.rust-lang.org/reference/statements.html#let-statements" target="_blank" rel="noopener">let statements</a> i <a href="https://doc.rust-lang.org/std/num/enum.IntErrorKind.html" target="_blank" rel="noopener">IntErrorKind</a>.</p>`],
       ],

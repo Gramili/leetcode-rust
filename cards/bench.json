@@ -525,5 +525,104 @@
       [1000, [9761167, 0], [312594, 12288], [235856, 34240]],
       [10000, [95449064, 0], [478518, 196608], [519430, 403840]]
     ]
+  },
+  "mapa-krece-se-ravnomerno": {
+    "n": "vozila, ravnomerno po mapi; upis svih, pa 10.000 pomaka, posle svakog ko je u 200 × 200 m",
+    "ways": ["prolaz kroz sve", "mreža polja u HashMap", "MovingPoints"],
+    "rows": [
+      [100, [1556686, 1600], [3929984, 54624], [2650695, 7704]],
+      [10000, [148927204, 160000], [7721968, 1955472], [5748421, 865536]],
+      [1000000, null, [277411340, 72854592], [159322146, 59400960]]
+    ]
+  },
+  "mapa-krece-se": {
+    "n": "vozila, 90 % u jednom gradu; upis svih, pa 10.000 pomaka, posle svakog ko je u 200 × 200 m",
+    "ways": ["prolaz kroz sve", "mreža polja u HashMap", "MovingPoints"],
+    "rows": [
+      [100, [1530670, 1600], [4309971, 28224], [3585543, 7704]],
+      [10000, [148865254, 160000], [27503741, 664992], [29699581, 901440]],
+      [1000000, null, [1824221273, 68793936], [874011354, 60166560]]
+    ]
+  },
+  "mapa-miruje": {
+    "n": "zgrada; pravljenje, pa 1.000 pitanja šta dodiruje pogled od 200 × 200 m i 1.000 za najbližu",
+    "ways": ["prolaz kroz sve", "Boxes"],
+    "rows": [
+      [100, [736126, 24000], [629885, 36080]],
+      [10000, [80704028, 24000], [5045923, 416800]],
+      [1000000, null, [392595133, 38363200]]
+    ]
+  },
+  "mapa-najblizi": {
+    "n": "vozila koja se kreću; 1.000 pomaka, posle svakog najbliže vozilo zadatom mestu",
+    "ways": ["prolaz kroz sve", "MovingPoints"],
+    "rows": [
+      [100, [310792, 16000], [590246, 24064]],
+      [10000, [25573773, 16000], [1451963, 177960]],
+      [1000000, null, [5233367, 1881984]]
+    ]
+  },
+  "percentil-toka": {
+    "n": "merenja; sva stignu, pa se jednom pita za p50, p95 i p99",
+    "ways": ["sva sačuvana i uređena", "sva sačuvana, select_nth", "Percentiles, greška 1 %"],
+    "rows": [
+      [1000, [20451, 12288], [10405, 12288], [39345, 6456]],
+      [100000, [3942554, 1572864], [935012, 1572864], [3836680, 6456]],
+      [10000000, [468064302, 201326592], [133209423, 201326592], [386008919, 6456]]
+    ]
+  },
+  "razlike-kopija": {
+    "n": "zapisa, razlika u deset; samo račun, bez čekanja mreže",
+    "ways": ["svi heševi na jednom mestu, HashMap", "CopyTree, oba stabla iznova", "CopyTree, stabla se stalno održavaju"],
+    "rows": [
+      [1000, [53852, 34832], [42658, 7120], [1942, 2560]],
+      [100000, [7909343, 2228240], [3568014, 75312], [3716, 5120]],
+      [1000000, [172170001, 35651600], [39358293, 1123984], [4779, 5120]]
+    ]
+  },
+  "skupovi-brojeva-pravljenje": {
+    "n": "raspon brojeva, isti skup; pravljenje iz uređenog spiska, memorija je ceo skup",
+    "ways": ["HashSet", "uređen Vec", "bit za svaki broj", "NumberSet"],
+    "rows": [
+      [1000, [4420, 1296], [233, 628], [316, 128], [806, 776]],
+      [1000000, [5754988, 1310736], [240585, 668512], [299377, 125000], [710897, 147664]],
+      [100000000, null, [23671959, 66886356], [32679295, 12500000], [72362629, 6454336]]
+    ]
+  },
+  "skupovi-brojeva": {
+    "n": "raspon brojeva; prva polovina gusta, druga retka; presek dva gotova skupa",
+    "ways": ["HashSet", "uređen Vec", "bit za svaki broj", "NumberSet"],
+    "rows": [
+      [1000, [6679, 512], [1223, 384], [59, 128], [1238, 232]],
+      [1000000, [9176763, 491552], [1453256, 393216], [52197, 125000], [35612, 66152]],
+      [100000000, null, [155425954, 50331648], [3255631, 12500000], [2819354, 6277584]]
+    ]
+  },
+  "stare-verzije-obicna-mapa": {
+    "n": "parova; pravljenje i po jedno čitanje svakog, bez ijedne verzije",
+    "ways": ["HashMap", "VersionedMap"],
+    "rows": [
+      [100, [6044, 2192], [15891, 5520]],
+      [10000, [685773, 278544], [2145558, 545208]],
+      [1000000, [173337701, 35651600], [831280030, 65306592]]
+    ]
+  },
+  "stare-verzije": {
+    "n": "parova; 100 puta sačuvaj verziju pa izmeni jedan par, sve ostaju",
+    "ways": ["HashMap, kopija po verziji", "VersionedMap"],
+    "rows": [
+      [100, [88772, 225344], [50974, 96160]],
+      [10000, [11715994, 27860544], [125994, 197632]],
+      [100000, [124180319, 222830144], [181128, 259648]]
+    ]
+  },
+  "vec-vidjeno": {
+    "n": "adresa od 45 znakova; n unosa, pa n pitanja za neviđene",
+    "ways": ["HashSet<String>", "HashSet<u64>, samo heš", "Seen, 1 % pogrešnih", "SeenRemovable"],
+    "rows": [
+      [1000, [260055, 117197], [176732, 27680], [109818, 1200], [90106, 4096]],
+      [100000, [28176570, 7776816], [18533499, 1769504], [11927746, 119816], [11154082, 262144]],
+      [3000000, [2281297911, 239861837], [953912495, 56623136], [686998373, 3594400], [728263326, 8388608]]
+    ]
   }
 }

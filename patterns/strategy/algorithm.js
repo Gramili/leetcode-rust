@@ -338,7 +338,7 @@
           <ul><li><a href="../state/index.html"><b>State</b></a> ima isti crtež, ali stanja znaju jedno za drugo i sama prelaze. Tarifa nikad ne odluči da se zameni drugom.</li>
           <li><a href="../template_method/index.html"><b>Template Method</b></a> rešava isti problem drugačije: kostur je u trait-u, a korak popunjava tip. Strategija se bira tokom rada, a kostur pri pisanju tipa.</li>
           <li><a href="../decorator/index.html"><b>Decorator</b></a> dodaje nešto oko postojećeg računa, a strategija ceo račun zamenjuje. Popust na bilo koju tarifu bio bi dekorator.</li>
-          <li><a href="../factory_method/index.html"><b>Factory Method</b></a>: funkcija <code>tariff</code>, koja od naziva pravi objekat, rešava pitanje odakle strategija dolazi.</li><li><a href="../../architecture/microkernel/index.html"><b>Microkernel and plugins</b></a>: više zamenljivih delova odjednom, koje jezgro ne poznaje unapred.</li></ul>`],
+          <li><a href="../factory_method/index.html"><b>Factory Method</b></a>: funkcija <code>tariff</code>, koja od naziva pravi objekat, rešava pitanje odakle strategija dolazi.</li><li><a href="../../architecture/microkernel/index.html"><b>Microkernel and plugins</b></a>: više zamenljivih delova odjednom, koje jezgro ne poznaje unapred.</li><li><a href="../../rust_patterns/inject_clock/index.html"><b>Inject the clock</b></a>: sat kao strategija sa jednom metodom, i zašto je često dovoljno proslediti samo <code>now</code>.</li></ul>`],
         ["Više na refactoring.guru", `
           <p>Isti obrazac sa ilustracijama i primerima u drugim jezicima: <a href="https://refactoring.guru/design-patterns/strategy" target="_blank" rel="noopener">Strategy</a>.</p>`],
       ],

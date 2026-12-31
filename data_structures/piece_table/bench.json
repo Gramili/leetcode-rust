@@ -1,0 +1,44 @@
+{
+  "izmene": [
+    { "n": 1000, "copies": 144.98, "inverse": 71.17, "pieces": 390.18 },
+    { "n": 10000, "copies": 2549.21, "inverse": 180.32, "pieces": 615.83 },
+    { "n": 100000, "copies": 30958.49, "inverse": 1209.31, "pieces": 725.26 },
+    { "n": 1000000, "copies": null, "inverse": 21654.38, "pieces": 688.67 },
+    { "n": 10000000, "copies": null, "inverse": 276238.37, "pieces": 689.23 }
+  ],
+  "ponistavanje": [
+    { "n": 1000, "copies": 35.97, "inverse": 73.61, "pieces": 142.89 },
+    { "n": 10000, "copies": 2578.54, "inverse": 186.82, "pieces": 238.43 },
+    { "n": 100000, "copies": 4062.52, "inverse": 1223.13, "pieces": 255.88 },
+    { "n": 1000000, "copies": null, "inverse": 21662.00, "pieces": 267.06 },
+    { "n": 10000000, "copies": null, "inverse": 269563.17, "pieces": 263.57 }
+  ],
+  "kucanje": [
+    { "n": 1000, "copies": 29.61, "inverse": 26.04, "pieces": 10.94 },
+    { "n": 10000, "copies": 161.34, "inverse": 28.07, "pieces": 8.10 },
+    { "n": 100000, "copies": 1912.93, "inverse": 21.44, "pieces": 8.12 },
+    { "n": 1000000, "copies": 27078.56, "inverse": 25.25, "pieces": 8.10 },
+    { "n": 10000000, "copies": 278571.57, "inverse": 21.12, "pieces": 8.10 }
+  ],
+  "citanje": [
+    { "n": 1000, "copies": 59.15, "inverse": 114.53, "pieces": 2073.83 },
+    { "n": 10000, "copies": 258.54, "inverse": 774.71, "pieces": 9115.62 },
+    { "n": 100000, "copies": 4329.93, "inverse": 9857.57, "pieces": 14735.02 },
+    { "n": 1000000, "copies": null, "inverse": 238991.00, "pieces": 89308.30 },
+    { "n": 10000000, "copies": null, "inverse": 2716820.00, "pieces": 1784349.00 }
+  ],
+  "memorija": [
+    { "n": 1000, "copies": 923410.00, "inverse": 43861.00, "pieces": 137168.00 },
+    { "n": 10000, "copies": 9914982.00, "inverse": 44993.00, "pieces": 186872.00 },
+    { "n": 100000, "copies": 100044622.00, "inverse": 56165.00, "pieces": 189920.00 },
+    { "n": 1000000, "copies": null, "inverse": 168699.00, "pieces": 190112.00 },
+    { "n": 10000000, "copies": null, "inverse": 1293669.00, "pieces": 190208.00 }
+  ],
+  "komadi": [
+    { "n": 0, "inverse": 21238.30, "pieces": 309.03 },
+    { "n": 100, "inverse": 21612.28, "pieces": 432.30 },
+    { "n": 1000, "inverse": 21433.49, "pieces": 1625.82 },
+    { "n": 10000, "inverse": 21255.06, "pieces": 15689.35 },
+    { "n": 100000, "inverse": 21309.18, "pieces": 117370.04 }
+  ]
+}

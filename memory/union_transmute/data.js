@@ -1,0 +1,13 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "bad_level": "use std::mem::transmute;\n\n#[derive(Debug, Clone, Copy)]\n#[repr(u8)]\npub enum Level {\n    Low = 0,\n    Mid = 1,\n    High = 2,\n}\n\npub fn run(n: u8) -> String {\n    let byte = n;\n    // POGREŠNO, namerno: varijante sa brojem 3 i više nema.\n    let level = unsafe { transmute::<u8, Level>(byte) };\n    format!(\"{level:?}\")\n}\n",
+  "checked_level": "#[derive(Debug, Clone, Copy, PartialEq)]\n#[repr(u8)]\npub enum Level {\n    Low = 0,\n    Mid = 1,\n    High = 2,\n}\n\nimpl TryFrom<u8> for Level {\n    type Error = u8;\n\n    fn try_from(byte: u8) -> Result<Self, u8> {\n        match byte {\n            0 => Ok(Level::Low),\n            1 => Ok(Level::Mid),\n            2 => Ok(Level::High),\n            // Nepoznat bajt se vraća onome ko je pitao.\n            other => Err(other),\n        }\n    }\n}\n\npub fn run(n: u8) -> String {\n    let known = Level::try_from(1);\n    let unknown = Level::try_from(n);\n    format!(\"{known:?} {unknown:?}\")\n}\n",
+  "one_place": "// Dva polja na istom mestu: oba počinju od bajta 0.\n#[repr(C)]\npub union Cell {\n    pub num: u32,\n    pub byte: u8,\n}\n\npub fn run(n: u8) -> String {\n    let mut cell = Cell { num: 1000 };\n    let size = size_of_val(&cell);\n    // Upis je bezbedan: samo prepiše jedan bajt.\n    cell.byte = n;\n    // SAFETY: sva četiri bajta su upisana, a svaki u32 je ispravan.\n    let num = unsafe { cell.num };\n    format!(\"{size} {num}\")\n}\n",
+  "same_bytes": "use std::mem::transmute;\n\n/// Četiri bajta kao jedan broj, na dva načina.\n// Bez ovoga prevodilac javi da za ovo postoji bezbedna funkcija.\n#[allow(unnecessary_transmutes)]\npub fn run(n: u8) -> String {\n    let bytes = [n, 1, 0, 0];\n    // SAFETY: oba tipa imaju 4 bajta, i svaki u32 je ispravan.\n    let raw = unsafe { transmute::<[u8; 4], u32>(bytes) };\n    let named = u32::from_ne_bytes(bytes);\n    format!(\"{raw} {named}\")\n}\n",
+  "with_text": "// Vrednost je ili broj ili tekst, na istom mestu.\npub union Value {\n    pub num: u64,\n    pub text: String,\n}\n\npub fn run(n: u64) -> u64 {\n    let value = Value { num: n };\n    // SAFETY: upisan je baš broj.\n    unsafe { value.num }\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let count = 3;\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(count);\n\n    println!(\"{count} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

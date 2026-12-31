@@ -156,3 +156,5 @@ Ako se množenje zameni sabiranjem, dobije se proizvod umesto stepena: 13 · x =
 ## Složenost
 
 O(log n) množenja: po jedno kvadriranje za svaki bit i još najviše toliko množenja. Memorija je O(1) za petlju, a O(log n) za rekurziju. Kad množenje nije jeftino, na primer kod brojeva od hiljadu cifara, ukupnu cenu određuju poslednja, najveća množenja.
+
+Oba smera čitanja bitova, jedan pored drugog i izmerena po modulu od 64 bita, su na stranici [Fast exponentiation](celina:algorithms/fast_exponentiation). Tamo je i zašto trajanje odaje izložilac.

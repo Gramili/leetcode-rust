@@ -43,6 +43,11 @@ window.LC_NAV = {
    "page": "cell_types/index.html"
   },
   {
+   "title": "Dangling references",
+   "group": "Borrowing",
+   "page": "dangling_references/index.html"
+  },
+  {
    "title": "Lifetimes",
    "group": "Borrowing",
    "page": "lifetimes/index.html"
@@ -56,6 +61,11 @@ window.LC_NAV = {
    "title": "Pattern binding modes",
    "group": "Borrowing",
    "page": "binding_modes/index.html"
+  },
+  {
+   "title": "PhantomData and variance",
+   "group": "Borrowing",
+   "page": "variance/index.html"
   },
   {
    "title": "Raw pointers",
@@ -83,6 +93,11 @@ window.LC_NAV = {
    "page": "borrowing/index.html"
   },
   {
+   "title": "Function calls and stack frames",
+   "group": "Stack",
+   "page": "stack_frames/index.html"
+  },
+  {
    "title": "Iterator chains",
    "group": "Stack",
    "page": "iterator_chains/index.html"
@@ -98,14 +113,44 @@ window.LC_NAV = {
    "page": "recursion/index.html"
   },
   {
+   "title": "Returning large values",
+   "group": "Stack",
+   "page": "return_values/index.html"
+  },
+  {
+   "title": "Shadowing",
+   "group": "Stack",
+   "page": "shadowing/index.html"
+  },
+  {
    "title": "Temporaries",
    "group": "Stack",
    "page": "temporaries/index.html"
   },
   {
+   "title": "Uninitialized memory",
+   "group": "Stack",
+   "page": "uninitialized_memory/index.html"
+  },
+  {
    "title": "Array, Vec and boxed slice",
    "group": "Heap",
    "page": "array_vec_slice/index.html"
+  },
+  {
+   "title": "BinaryHeap in memory",
+   "group": "Heap",
+   "page": "binary_heap_layout/index.html"
+  },
+  {
+   "title": "BTreeMap in memory",
+   "group": "Heap",
+   "page": "btree_map_layout/index.html"
+  },
+  {
+   "title": "Bump allocation",
+   "group": "Heap",
+   "page": "bump_allocation/index.html"
   },
   {
    "title": "Chars in UTF-8",
@@ -116,6 +161,11 @@ window.LC_NAV = {
    "title": "HashMap in memory",
    "group": "Heap",
    "page": "hash_map_layout/index.html"
+  },
+  {
+   "title": "LinkedList in memory",
+   "group": "Heap",
+   "page": "linked_list_layout/index.html"
   },
   {
    "title": "Memory leaks",
@@ -133,6 +183,11 @@ window.LC_NAV = {
    "page": "vec_reuse/index.html"
   },
   {
+   "title": "String building",
+   "group": "Heap",
+   "page": "string_building/index.html"
+  },
+  {
    "title": "String, &str and bytes",
    "group": "Heap",
    "page": "string_slices/index.html"
@@ -141,6 +196,11 @@ window.LC_NAV = {
    "title": "Vec growth and reallocation",
    "group": "Heap",
    "page": "vec_growth/index.html"
+  },
+  {
+   "title": "Vec insert and remove",
+   "group": "Heap",
+   "page": "vec_insert_remove/index.html"
   },
   {
    "title": "Vec of Strings",
@@ -153,9 +213,19 @@ window.LC_NAV = {
    "page": "vec_deque_ring/index.html"
   },
   {
+   "title": "What the allocator does",
+   "group": "Heap",
+   "page": "allocator/index.html"
+  },
+  {
    "title": "Box and linked nodes",
    "group": "Smart pointers",
    "page": "box_list/index.html"
+  },
+  {
+   "title": "Box<dyn Error>",
+   "group": "Smart pointers",
+   "page": "box_dyn_error/index.html"
   },
   {
    "title": "Box<dyn Trait>",
@@ -163,9 +233,24 @@ window.LC_NAV = {
    "page": "trait_objects/index.html"
   },
   {
+   "title": "Cow in memory",
+   "group": "Smart pointers",
+   "page": "cow_memory/index.html"
+  },
+  {
    "title": "Rc, cycles and Weak",
    "group": "Smart pointers",
    "page": "rc_counts/index.html"
+  },
+  {
+   "title": "Rc::make_mut and copy on write",
+   "group": "Smart pointers",
+   "page": "rc_make_mut/index.html"
+  },
+  {
+   "title": "Rc::try_unwrap",
+   "group": "Smart pointers",
+   "page": "rc_try_unwrap/index.html"
   },
   {
    "title": "Rc<str>, Box<str> and String",
@@ -183,9 +268,24 @@ window.LC_NAV = {
    "page": "thread_local_storage/index.html"
   },
   {
+   "title": "Alignment",
+   "group": "Layout",
+   "page": "alignment/index.html"
+  },
+  {
    "title": "Array of structs, struct of arrays",
    "group": "Layout",
    "page": "struct_of_arrays/index.html"
+  },
+  {
+   "title": "Cache lines",
+   "group": "Layout",
+   "page": "cache_lines/index.html"
+  },
+  {
+   "title": "Floats in memory",
+   "group": "Layout",
+   "page": "float_bits/index.html"
   },
   {
    "title": "Generics and monomorphization",
@@ -193,14 +293,39 @@ window.LC_NAV = {
    "page": "generics/index.html"
   },
   {
+   "title": "Numbers in bytes",
+   "group": "Layout",
+   "page": "integer_bytes/index.html"
+  },
+  {
    "title": "Option and enum size",
    "group": "Layout",
    "page": "enum_size/index.html"
   },
   {
+   "title": "repr(packed) and repr(transparent)",
+   "group": "Layout",
+   "page": "packed_transparent/index.html"
+  },
+  {
+   "title": "Small string optimization",
+   "group": "Layout",
+   "page": "small_string/index.html"
+  },
+  {
    "title": "Struct layout and padding",
    "group": "Layout",
    "page": "struct_layout/index.html"
+  },
+  {
+   "title": "Unions and transmute",
+   "group": "Layout",
+   "page": "union_transmute/index.html"
+  },
+  {
+   "title": "Virtual memory and pages",
+   "group": "Layout",
+   "page": "virtual_memory/index.html"
   },
   {
    "title": "Zero-sized types",
@@ -211,6 +336,31 @@ window.LC_NAV = {
    "title": "Async functions and futures",
    "group": "Concurrency",
    "page": "async_futures/index.html"
+  },
+  {
+   "title": "Atomics and ordering",
+   "group": "Concurrency",
+   "page": "atomics_ordering/index.html"
+  },
+  {
+   "title": "Channels in memory",
+   "group": "Concurrency",
+   "page": "channels_memory/index.html"
+  },
+  {
+   "title": "False sharing",
+   "group": "Concurrency",
+   "page": "false_sharing/index.html"
+  },
+  {
+   "title": "RwLock and lock poisoning",
+   "group": "Concurrency",
+   "page": "rwlock_poison/index.html"
+  },
+  {
+   "title": "Scoped threads",
+   "group": "Concurrency",
+   "page": "scoped_threads/index.html"
   },
   {
    "title": "Shared state between threads",

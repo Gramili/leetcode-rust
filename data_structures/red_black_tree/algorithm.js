@@ -425,7 +425,8 @@
         <ul><li><a href="../interval_tree/index.html"><b>Interval tree</b></a>: stablo pretrage kome svaki čvor pamti i najveći kraj ispod sebe.</li><li><b>${page("data_structures/b_tree", "B-tree")}</b>: ista ravnoteža sa širim čvorovima, i manje skokova kroz memoriju.</li>
         <li><b>${page("data_structures/skip_list", "Skip list")}</b>: ravnoteža iz slučajnosti umesto iz pravila.</li>
         <li><b>${page("data_structures/segment_tree", "Segment tree")}</b>: uz svako podstablo stoji gotov odgovor. Ista ideja može da se doda i ovde, kad treba i ubacivanje u sredinu.</li>
-        <li><b>${concept("rotacija-stabla", "Rotacija stabla")}</b> i ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}: korak i cilj, objašnjeni nezavisno od boja.</li></ul>`],
+        <li><b>${concept("rotacija-stabla", "Rotacija stabla")}</b> i ${concept("uravnotezeno-stablo", "uravnoteženo stablo")}: korak i cilj, objašnjeni nezavisno od boja.</li>
+        <li><a href="../treap/index.html"><b>Treap</b></a>: visinu čuva slučajna važnost, pa nema pravila o bojama ni posebnih slučajeva.</li></ul>`],
     ],
   };
 

@@ -1,0 +1,5 @@
+[package]
+name = "mem_rc_try_unwrap"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

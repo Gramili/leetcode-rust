@@ -397,7 +397,7 @@
           <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a>: šta se dešava u memoriji kad nema jednog vlasnika.</li>
           <li><a href="../../patterns/command/index.html"><b>Command</b></a>: poruka je komanda koju izvršava neko drugi, kasnije.</li>
           <li><a href="../../patterns/mediator/index.html"><b>Mediator</b></a>: i on je jedno mesto kroz koje svi idu, ali bez svoje niti i sandučića.</li>
-          <li><a href="../saga/index.html"><b>Saga</b></a>: kad jedan posao prolazi kroz više vlasnika.</li><li><a href="../../memory/panic_unwind/index.html"><b>Panic and unwinding</b></a>: šta ostane posle panike uhvaćene u jednom poslu.</li></ul>`],
+          <li><a href="../saga/index.html"><b>Saga</b></a>: kad jedan posao prolazi kroz više vlasnika.</li><li><a href="../../memory/panic_unwind/index.html"><b>Panic and unwinding</b></a>: šta ostane posle panike uhvaćene u jednom poslu.</li><li><a href="../../rust_patterns/graceful_shutdown/index.html"><b>Graceful shutdown</b></a>: kako se akter gasi, a da sandučić ne propadne.</li></ul>`],
         ["Dokumentacija", `
           <p>Modul <a href="https://doc.rust-lang.org/std/sync/mpsc/index.html" target="_blank" rel="noopener">std::sync::mpsc</a>, funkcija <a href="https://doc.rust-lang.org/std/panic/fn.catch_unwind.html" target="_blank" rel="noopener">catch_unwind</a>, i <a href="https://www.erlang.org/doc/system/sup_princ.html" target="_blank" rel="noopener">Supervisor Behaviour</a> u dokumentaciji Erlanga.</p>`],
       ],

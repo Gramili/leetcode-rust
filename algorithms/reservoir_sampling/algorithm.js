@@ -573,6 +573,7 @@ z ^ (z &gt;&gt; 31)</pre>
         <ul><li><b>Slučajan ključ i gomila od k.</b> Svakom elementu daj ključ i čuvaj k najmanjih u ${concept("binaryheap", "gomili")}, kao kod <a href="../../problems/leetcode_0215_kth_largest_element_in_an_array/index.html">k najvećih</a>. To je Algoritam L u kom ključevi zaista postoje. Za jednake šanse radi više posla, ali ume dve stvari koje R i L ne umeju. <b>Težine:</b> za element težine w ključ je <code>u<sup>1/w</sup></code>, i čuva se k najvećih (Efraimidis i Spirakis). <b>Spajanje:</b> uzorci sa više servera se spoje tako što se iz svih zadrži k najboljih ključeva. Dva gola rezervoara ne smeju samo da se pomešaju, jer jedan server možda predstavlja deset puta više redova.</li>
         <li><b>Algoritmi X i Z.</b> Stariji postupci sa preskakanjem (Viter, <i>Vitter</i>). Ideja je ista kao kod L, a računanje preskoka je složenije.</li>
         <li><b>Klizni prozor.</b> Pošten uzorak samo iz poslednjeg sata. Rezervoar to ne ume, jer bi izabrani zastareli, a odbačeni se ne vraćaju.</li>
+        <li><b>Percentil iz uzorka.</b> p99 iz malog uzorka zavisi od nekoliko izabranih vrednosti. Sažeci namenjeni percentilima su na stranici <a href="../../data_structures/t_digest/index.html"><b>T-digest</b></a>.</li>
         <li><b>Svaki n-ti red.</b> Jednostavno i ravnomerno raspoređeno, ali nije pošteno za skupove; primer je u <a href="#zadatak">zadatku</a>.</li></ul>`],
     ],
   };

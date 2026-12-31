@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const FIELDS = ["title", "when", "signals", "code", "problems"];
+const FIELDS = ["title", "when", "signals", "code"];
 const list = (text) => text.split(",").map((s) => s.trim()).filter(Boolean);
 
 const WAITS = "čeka: ", EXERCISE = "samo vežba: ";
@@ -40,12 +40,16 @@ export function loadCards(root) {
     const [, head, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(join(dir, file), "utf8")) ?? fail("nema zaglavlja");
     const meta = Object.fromEntries(head.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
     for (const f of FIELDS) if (!meta[f]) fail(`nedostaje ${f}`);
+    // Kartica potiče od zadataka, od stranica drugih celina (`pages`), ili od oba.
+    if (!meta.problems && !meta.pages) fail("nedostaje problems ili pages");
+    const pages = list(meta.pages ?? "");
+    for (const page of pages) if (!existsSync(join(root, page, "index.html"))) fail(`nema stranice ${page}`);
     const slug = file.slice(0, -3), code = `crates/methods/src/${meta.code}.rs`;
     if (!existsSync(join(root, code))) fail(`nema ${code}`);
-    const problems = list(meta.problems).map((n) => folders.find((d) => d.startsWith(`leetcode_${n}_`)) ?? fail(`nema zadatka ${n}`));
+    const problems = list(meta.problems ?? "").map((n) => folders.find((d) => d.startsWith(`leetcode_${n}_`)) ?? fail(`nema zadatka ${n}`));
     const tables = list(meta.bench ?? slug).map((id) => bench[id] ?? fail(`nema merenja ${id} u cards/bench.json`));
     for (const part of ["**Prvo proveri**", "**Uzmi", "**Drugačije ako**", "**Zamka:**"]) if (!body.includes(part)) fail(`nema dela ${part}`);
-    return { slug, ...meta, code, problems, tables, body: body.trim() };
+    return { slug, ...meta, code, problems, pages, tables, body: body.trim() };
   });
 }
 
@@ -76,5 +80,6 @@ const size = (b) => (b < 1e3 ? `${b} B` : b < 1e6 ? `${+(b / 1e3).toPrecision(3)
 export function show(root, card) {
   const tables = card.tables.map(({ n, ways, rows }) => [`| n | ${ways.join(" | ")} |`, `|${"---|".repeat(ways.length + 1)}`,
     ...rows.map(([at, ...cells]) => `| ${at.toLocaleString("sr-Latn")} | ${cells.map((c) => (c ? `${time(c[0])}, ${size(c[1])}` : "presporo")).join(" | ")} |`), `n: ${n}`].join("\n"));
-  return `# ${card.title}\n${card.when}\n\n${card.body}\n\n**Izmereno** (Rust, jedna nit; vreme, najveća dodatna memorija)\n\n${tables.join("\n\n")}\n\n**Kod:** ${join(root, card.code)}\n**Detaljno:** ${join(root, "problems")}/<ime>/src, gde je ime: ${card.problems.join(", ")}`;
+  const from = (dir, names) => (names.length ? `\n**Detaljno:** ${join(root, dir)}/<ime>/src, gde je ime: ${names.join(", ")}` : "");
+  return `# ${card.title}\n${card.when}\n\n${card.body}\n\n**Izmereno** (Rust, jedna nit; vreme, najveća dodatna memorija)\n\n${tables.join("\n\n")}\n\n**Kod:** ${join(root, card.code)}${from("problems", card.problems)}${from("", card.pages)}`;
 }

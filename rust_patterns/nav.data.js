@@ -3,6 +3,16 @@ window.LC_NAV = {
  "title": "Rust patterns",
  "items": [
   {
+   "title": "#[must_use]",
+   "group": "Error handling",
+   "page": "must_use/index.html"
+  },
+  {
+   "title": "Collect all errors",
+   "group": "Error handling",
+   "page": "collect_errors/index.html"
+  },
+  {
    "title": "Collect into Result",
    "group": "Error handling",
    "page": "collect_result/index.html"
@@ -23,6 +33,11 @@ window.LC_NAV = {
    "page": "explicit_overflow/index.html"
   },
   {
+   "title": "From for errors instead of map_err",
+   "group": "Error handling",
+   "page": "from_errors/index.html"
+  },
+  {
    "title": "Panic or Result",
    "group": "Error handling",
    "page": "panic_or_result/index.html"
@@ -31,6 +46,16 @@ window.LC_NAV = {
    "title": "Question mark instead of unwrap",
    "group": "Error handling",
    "page": "question_mark/index.html"
+  },
+  {
+   "title": "Return the input on failure",
+   "group": "Error handling",
+   "page": "return_input_on_error/index.html"
+  },
+  {
+   "title": "#[non_exhaustive]",
+   "group": "Enums and matching",
+   "page": "non_exhaustive/index.html"
   },
   {
    "title": "Exhaustive match instead of wildcard",
@@ -48,9 +73,24 @@ window.LC_NAV = {
    "page": "option_combinators/index.html"
   },
   {
+   "title": "Slice patterns instead of indexing",
+   "group": "Enums and matching",
+   "page": "slice_patterns/index.html"
+  },
+  {
    "title": "Custom iterator instead of returning a Vec",
    "group": "Iterators",
    "page": "custom_iterator/index.html"
+  },
+  {
+   "title": "impl Trait instead of Box<dyn Iterator>",
+   "group": "Iterators",
+   "page": "return_impl_trait/index.html"
+  },
+  {
+   "title": "IntoIterator for your own type",
+   "group": "Iterators",
+   "page": "into_iterator/index.html"
   },
   {
    "title": "Iterators instead of index loop",
@@ -71,6 +111,11 @@ window.LC_NAV = {
    "title": "Enum state instead of flags",
    "group": "Types as guarantees",
    "page": "enum_state/index.html"
+  },
+  {
+   "title": "FromStr and Display round trip",
+   "group": "Types as guarantees",
+   "page": "from_str_display/index.html"
   },
   {
    "title": "Newtype instead of primitive",
@@ -123,6 +168,11 @@ window.LC_NAV = {
    "page": "entry_api/index.html"
   },
   {
+   "title": "Explicit close instead of Drop",
+   "group": "Ownership and borrowing",
+   "page": "explicit_close/index.html"
+  },
+  {
    "title": "Flexible parameters",
    "group": "Ownership and borrowing",
    "page": "flexible_params/index.html"
@@ -131,6 +181,11 @@ window.LC_NAV = {
    "title": "Interior mutability behind a shared reference",
    "group": "Ownership and borrowing",
    "page": "interior_mutability/index.html"
+  },
+  {
+   "title": "Look up by &str",
+   "group": "Ownership and borrowing",
+   "page": "borrowed_lookup/index.html"
   },
   {
    "title": "RAII guard instead of manual cleanup",
@@ -173,6 +228,11 @@ window.LC_NAV = {
    "page": "deref_polymorphism/index.html"
   },
   {
+   "title": "Dyn-compatible trait",
+   "group": "Traits and dispatch",
+   "page": "dyn_compatible/index.html"
+  },
+  {
    "title": "Enum, dyn or generics for dispatch",
    "group": "Traits and dispatch",
    "page": "dispatch/index.html"
@@ -186,6 +246,16 @@ window.LC_NAV = {
    "title": "Hash and Eq that agree",
    "group": "Traits and dispatch",
    "page": "hash_eq_contract/index.html"
+  },
+  {
+   "title": "Inject the clock",
+   "group": "Traits and dispatch",
+   "page": "inject_clock/index.html"
+  },
+  {
+   "title": "macro_rules! only for repetition",
+   "group": "Traits and dispatch",
+   "page": "macro_repetition/index.html"
   },
   {
    "title": "Read and Write instead of File",
@@ -213,6 +283,31 @@ window.LC_NAV = {
    "page": "channels/index.html"
   },
   {
+   "title": "Condvar instead of a busy loop",
+   "group": "Concurrency",
+   "page": "condvar/index.html"
+  },
+  {
+   "title": "Graceful shutdown",
+   "group": "Concurrency",
+   "page": "graceful_shutdown/index.html"
+  },
+  {
+   "title": "LazyLock instead of static mut",
+   "group": "Concurrency",
+   "page": "lazy_lock/index.html"
+  },
+  {
+   "title": "Lock ordering",
+   "group": "Concurrency",
+   "page": "lock_ordering/index.html"
+  },
+  {
+   "title": "Scoped threads instead of Arc",
+   "group": "Concurrency",
+   "page": "scoped_threads/index.html"
+  },
+  {
    "title": "Short lock scope",
    "group": "Concurrency",
    "page": "lock_scope/index.html"
@@ -226,6 +321,11 @@ window.LC_NAV = {
    "title": "Reserve String capacity",
    "group": "Strings and memory",
    "page": "string_capacity/index.html"
+  },
+  {
+   "title": "Reuse the read buffer",
+   "group": "Strings and memory",
+   "page": "buffer_reuse/index.html"
   }
  ]
 };

@@ -324,7 +324,8 @@
         <ul><li><b>${page(KRUSKAL, "Kruskal's algorithm")}</b>: najčešća primena, sa merenjem cele primene.</li>
         <li><b>${page("data_structures/binary_heap", "Binary heap")}</b> je takođe stablo u nizu, ali se tamo roditelj računa iz mesta, a ovde se pamti. Zato ovde oblik može da se menja.</li>
         <li><b>${page("rust_patterns/arena_indices", "Arena indices")}</b>: ${code("parent")} je primer veza između elemenata zapisanih kao redni brojevi umesto pokazivača.</li>
-        <li>Stabla roditelja su objavili B. Galler i M. Fischer 1964. godine.</li></ul>`],
+        <li>Stabla roditelja su objavili B. Galler i M. Fischer 1964. godine.</li>
+        <li><a href="../splay_tree/index.html"><b>Splay tree</b></a>: još jedna struktura u kojoj i samo traženje popravlja oblik.</li></ul>`],
     ],
     figures,
   };

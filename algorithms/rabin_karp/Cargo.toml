@@ -1,0 +1,9 @@
+[package]
+name = "algo_rabin_karp"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# Samo za merenje: KMP pušten za svaku reč posebno.
+[dev-dependencies]
+algo_kmp = { path = "../kmp" }

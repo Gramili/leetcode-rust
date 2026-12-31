@@ -275,7 +275,8 @@
         <ul><li><b>Sortiranje mehurićima i izborom.</b> Takođe O(n²), a od umetanja lošija: mehurići rade zamene umesto pomeranja, a izbor radi isti posao i na sortiranom nizu.</li>
         <li><b><a href="../quicksort/index.html">Quicksort</a>.</b> Bez pomoćnog niza i često najbrži, ali nije stabilan, a loš izbor ključnog elementa daje O(n²).</li>
         <li><b><a href="../heapsort/index.html">Heapsort</a>.</b> O(n log n) i O(1) memorije, ali nestabilan i skače po memoriji.</li>
-        <li><b>Sortiranje brojanjem.</b> Bez poređenja, O(n + k), kad su vrednosti mali celi brojevi.</li></ul>`],
+        <li><b>Sortiranje brojanjem.</b> Bez poređenja, O(n + k), kad su vrednosti mali celi brojevi: <a href="../counting_radix_sort/index.html"><b>Counting and radix sort</b></a>.</li>
+        <li><b>Umetanje podrobnije.</b> Binarno traženje mesta, veći razmaci i granica do koje umetanje pobeđuje: <a href="../insertion_sort/index.html"><b>Insertion sort</b></a>.</li></ul>`],
     ],
   };
 

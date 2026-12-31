@@ -1,0 +1,38 @@
+{
+  "obican": [
+    {"n": 1, "word_by_word": 225934, "window_map": 1260896, "letter_sum": 1071932, "rabin_karp": 424116, "std": 29927, "kmp": 93178, "hits": 1},
+    {"n": 3, "word_by_word": 516014, "window_map": 1278783, "letter_sum": 1085690, "rabin_karp": 374398, "std": 115540, "kmp": 286752, "hits": 4},
+    {"n": 10, "word_by_word": 1631900, "window_map": 1327180, "letter_sum": 1166492, "rabin_karp": 355981, "std": 407628, "kmp": 1036088, "hits": 10},
+    {"n": 30, "word_by_word": 4696489, "window_map": 1303986, "letter_sum": 1189198, "rabin_karp": 406650, "std": 1126493, "kmp": 2730188, "hits": 39},
+    {"n": 100, "word_by_word": 14979864, "window_map": 1459453, "letter_sum": 1359830, "rabin_karp": 391923, "std": 3880102, "kmp": 9543130, "hits": 73},
+    {"n": 300, "word_by_word": 44267124, "window_map": 1377900, "letter_sum": 1757251, "rabin_karp": 404005, "std": 11454731, "kmp": 27890783, "hits": 432},
+    {"n": 1000, "word_by_word": 146952332, "window_map": 1593202, "letter_sum": 2396625, "rabin_karp": 578056, "std": 39974403, "kmp": 94230152, "hits": 1560}
+  ],
+  "dnk": [
+    {"n": 1, "word_by_word": 225629, "window_map": 1332610, "letter_sum": 1087942, "rabin_karp": 430995, "std": 133610, "kmp": 180113, "hits": 1},
+    {"n": 3, "word_by_word": 519410, "window_map": 1346752, "letter_sum": 1108536, "rabin_karp": 372999, "std": 449747, "kmp": 543941, "hits": 2},
+    {"n": 10, "word_by_word": 1539392, "window_map": 1379384, "letter_sum": 1260948, "rabin_karp": 356782, "std": 1492111, "kmp": 1815600, "hits": 5},
+    {"n": 30, "word_by_word": 4665341, "window_map": 1380284, "letter_sum": 1465398, "rabin_karp": 412218, "std": 4122317, "kmp": 5360786, "hits": 15},
+    {"n": 100, "word_by_word": 14960101, "window_map": 1527973, "letter_sum": 1679643, "rabin_karp": 395145, "std": 13996757, "kmp": 18133811, "hits": 50},
+    {"n": 300, "word_by_word": 44353304, "window_map": 1443478, "letter_sum": 2141350, "rabin_karp": 415374, "std": 41612799, "kmp": 53939454, "hits": 150},
+    {"n": 1000, "word_by_word": 147399435, "window_map": 1544245, "letter_sum": 3684870, "rabin_karp": 580837, "std": 140133018, "kmp": 178395976, "hits": 500}
+  ],
+  "duge": [
+    {"n": 1, "word_by_word": 225481, "window_map": 8949438, "letter_sum": 1067620, "rabin_karp": 425515, "std": 12120, "kmp": 95253, "hits": 1},
+    {"n": 3, "word_by_word": 520549, "window_map": 8894126, "letter_sum": 1065306, "rabin_karp": 380391, "std": 35348, "kmp": 267413, "hits": 2},
+    {"n": 10, "word_by_word": 1551264, "window_map": 8987011, "letter_sum": 1103534, "rabin_karp": 376838, "std": 130599, "kmp": 924897, "hits": 6},
+    {"n": 30, "word_by_word": 4679972, "window_map": 8963824, "letter_sum": 1104765, "rabin_karp": 468972, "std": 351319, "kmp": 2862844, "hits": 15},
+    {"n": 100, "word_by_word": 14943618, "window_map": 9112020, "letter_sum": 1244929, "rabin_karp": 597314, "std": 1179639, "kmp": 9769753, "hits": 52},
+    {"n": 300, "word_by_word": 44446538, "window_map": 9137232, "letter_sum": 1237587, "rabin_karp": 1017354, "std": 3712893, "kmp": 27585872, "hits": 152},
+    {"n": 1000, "word_by_word": 166450984, "window_map": 11407939, "letter_sum": 1833775, "rabin_karp": 3108132, "std": 15031824, "kmp": 114825048, "hits": 514}
+  ],
+  "anagrami": [
+    {"n": 1, "word_by_word": 266713, "window_map": 1574302, "letter_sum": 1668382, "rabin_karp": 324656, "std": 91107, "kmp": 104446, "hits": 0},
+    {"n": 3, "word_by_word": 613543, "window_map": 1585886, "letter_sum": 2106152, "rabin_karp": 314207, "std": 273313, "kmp": 296143, "hits": 0},
+    {"n": 10, "word_by_word": 1827979, "window_map": 1627012, "letter_sum": 3556962, "rabin_karp": 309423, "std": 678614, "kmp": 1005660, "hits": 0},
+    {"n": 30, "word_by_word": 5522740, "window_map": 1618404, "letter_sum": 8394088, "rabin_karp": 274428, "std": 2109522, "kmp": 2671122, "hits": 0},
+    {"n": 100, "word_by_word": 14915683, "window_map": 1445320, "letter_sum": 20049531, "rabin_karp": 277976, "std": 6943242, "kmp": 10355413, "hits": 0},
+    {"n": 300, "word_by_word": 52266628, "window_map": 1701031, "letter_sum": 67625782, "rabin_karp": 303773, "std": 20330140, "kmp": 26526851, "hits": 0},
+    {"n": 1000, "word_by_word": 147262693, "window_map": 1529876, "letter_sum": 188591112, "rabin_karp": 399870, "std": 69306569, "kmp": 88387172, "hits": 0}
+  ]
+}

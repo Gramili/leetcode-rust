@@ -255,7 +255,7 @@
         <p>Standardna biblioteka nema nijednu strukturu za ovaj posao. Postoje paketi, ali kod je kratak: dve petlje i pomoćna funkcija, pa se obično prepiše u program.</p>`],
       ["Šta je izostavljeno", `
         <ul><li><b>${page("data_structures/segment_tree", "Segment tree")}.</b> Suštinski drugačije i moćnije, sa više memorije i više koda. Gore je meren njegov najkraći oblik, samo za zbirove; na posebnoj stranici je onaj koji ume i najmanji, najveći i izmenu celog opsega.</li>
-        <li><b>Podela na blokove od √n.</b> Uz niz se čuva zbir svakog bloka: izmena je O(1), a zbir O(√n). Lako se piše, ali na velikom nizu zaostaje. Nije mereno ovde.</li>
+        <li><b>Podela na blokove od √n.</b> Uz niz se čuva zbir svakog bloka: izmena je O(1), a zbir O(√n). Lako se piše, ali na velikom nizu zaostaje. Nije mereno ovde; kad blokovi pobeđuju, pokazuje <a href="../sqrt_decomposition/index.html"><b>Sqrt decomposition</b></a>.</li>
         <li><b>Uređeno stablo sa zbirovima u čvorovima.</b> Potrebno tek kad se elementi i ubacuju u sredinu.</li></ul>`],
     ],
   };

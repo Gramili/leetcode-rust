@@ -447,7 +447,8 @@
         <ul><li><b>${page("data_structures/binary_heap", "Binary heap")}</b>: gomila bez evidencije, i zašto popravka ide jednim putem.</li>
         <li><b>${page("algorithms/dijkstra", "Dijkstra's algorithm")}</b>: najpoznatiji korisnik; tamo je oblik sa lenjim brisanjem.</li>
         <li><b>${page("data_structures/timing_wheel", "Timing wheel")}</b>: isti posao kad je važnost trenutak na satu.</li>
-        <li><b>${page("data_structures/slab_generations", "Slab with generations")}</b>: odakle mali brojevi za ključeve kad se zapisi stalno dodaju i brišu.</li></ul>`],
+        <li><b>${page("data_structures/slab_generations", "Slab with generations")}</b>: odakle mali brojevi za ključeve kad se zapisi stalno dodaju i brišu.</li>
+        <li><a href="../pairing_heap/index.html"><b>Pairing heap</b></a>: kad se redovi stalno spajaju, a važnost se ne menja.</li></ul>`],
     ],
   };
 

@@ -137,3 +137,5 @@ U merenju uz zadatak [Range Sum Query - Mutable](problem:0307#poredjenje) blokov
 - **Poslednji blok je kraći.** Kraj bloka je manji od `(b + 1) * s` i dužine niza.
 - **Zapamćen odgovor zastareva.** Svaka izmena elementa mora da dotakne i njegov blok. Dva niza menja uvek ista funkcija.
 - **√n nije malo.** Za milion elemenata je hiljadu, prema dvadesetak kod stabla. Za čist zbir uz mnogo pitanja uzmi Fenvikovo stablo.
+
+Posao u kom su blokovi izabrani, brojanje manjih od x uz izmene, i merenje dužine bloka pokazuje posebna stranica [Sqrt decomposition](celina:data_structures/sqrt_decomposition).

@@ -280,7 +280,7 @@
       ["Šta je izostavljeno", `
         <ul><li><b>Mapa dece umesto niza od 26 mesta.</b> Ista ideja kao druga scena, sa manje praznih mesta i sporijim korakom. Obrađena je u zadatku 208.</li>
         <li><b>Trie sa tri grane (ternary search tree).</b> Deca su u malom binarnom stablu po slovu. Štedi prazna mesta, a korak po slovu je duži. Nije meren ovde.</li>
-        <li><b>Adaptivno stablo (ART).</b> Zbijeni trie u kome čvor menja oblik prema broju dece: 4, 16, 48 ili 256 mesta. Koriste ga baze u memoriji.</li>
+        <li><b>Adaptivno stablo (ART).</b> Zbijeni trie u kome čvor menja oblik prema broju dece: 4, 16, 48 ili 256 mesta. Koriste ga baze u memoriji: <a href="../adaptive_radix_tree/index.html"><b>Adaptive radix tree</b></a>.</li>
         <li><b>Spojeni i završeci reči (DAWG, FST).</b> Deli i krajeve, pa je rečnik još manji, ali se teško menja posle pravljenja. U Rustu je to paket ${code("fst")}, koji ovde nije meren.</li></ul>`],
     ],
   };
@@ -361,7 +361,7 @@
         <li><b>Igre i provera reči slovo po slovo.</b> Pretraga po tabli može da odustane čim početak ne postoji.</li>
         <li><b>Ne</b> samo za pitanje da li je reč u skupu: za to je ${concept("hashset", "HashSet")} jednostavniji.</li>
         <li><b>Ne</b> za pogodak u sredini reči. Za to služi sufiksno stablo, njegov štedljiviji oblik <a href="../suffix_array/index.html#udvostrucavanje">suffix array</a>, ili indeks po delovima reči.</li></ul>`],
-      ["Veze sa drugim strukturama", `<ul><li><a href="../suffix_array/index.html"><b>Suffix array</b></a>: kad se traži bilo gde u tekstu, a ne samo od početka reči.</li><li>${concept("trie", "Trie")} je stranica pojma, sa spiskom zadataka u kojima se koristi.</li>
+      ["Veze sa drugim strukturama", `<ul><li><a href="../../algorithms/aho_corasick/index.html"><b>Aho-Corasick</b></a>: stablo reči sa vezama za neuspeh, pa se sve reči traže u dugačkom tekstu jednim prolazom.</li><li><a href="../suffix_array/index.html"><b>Suffix array</b></a>: kad se traži bilo gde u tekstu, a ne samo od početka reči.</li><li>${concept("trie", "Trie")} je stranica pojma, sa spiskom zadataka u kojima se koristi.</li>
         <li><a href="../b_tree/index.html">B-stablo</a> bira dete poređenjem celog ključa, a trie jednim njegovim slovom. Zato dubina B-stabla zavisi od broja ključeva, a dubina stabla slova od njihove dužine.</li>
         <li><a href="../hash_map/index.html">Hash map</a> nalazi ceo ključ, ali ne zna ništa o početku ni o redosledu.</li>
         <li>${concept("btreeset", "BTreeSet")} sa opsegom od zadatog početka je gotova zamena za uređen niz kad se reči stalno dodaju.</li>

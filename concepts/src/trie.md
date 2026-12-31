@@ -148,3 +148,5 @@ assert!(root.children.contains_key(&'č'));
 - **Samo „da li postoji“.** Dovoljan je [HashSet](pojam:hashset).
 - **Nepoznato slovo na početku.** Kad u upitu na nekom mestu sme da stoji bilo koje slovo, mora da se uđe u svu decu. Na kraju reči to malo košta, a na početku otvori ceo vrh stabla. Vidi [grananje na tački](problem:0211#grananje) i [skupove po mestu i slovu](problem:0211#skupovi), koji taj problem nemaju.
 - **Reči se ne menjaju, a pita se za početak.** Sortiran niz i [binarna pretraga](pojam:binarna-pretraga) daju isti odgovor uz mnogo manje memorije. Kad se reči dodaju i usput, isto radi [uređen skup](problem:0208#uredjen_skup).
+
+Kad se reči traže svuda u dugačkom tekstu, stablo dobije i veze za promašaj, pa se tekst čita samo jednom: [Aho-Corasick](celina:algorithms/aho_corasick).

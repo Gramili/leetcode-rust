@@ -1,0 +1,9 @@
+[package]
+name = "ds_quadtree"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+ds_kd_tree = { path = "../kd_tree" }
+leetcode_types = { path = "../../crates/leetcode_types" }

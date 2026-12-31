@@ -384,7 +384,7 @@
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: <code>TryFrom</code> je uobičajen zapis za ono što se tamo zove <code>parse</code>, kad ulaz nije tekst.</li>
           <li><a href="../newtype/index.html"><b>Newtype instead of primitive</b></a>: tip oko jednog broja, tamo zbog značenja, ovde zbog granica.</li>
           <li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: kuda <code>Err</code> ide dalje.</li>
-          <li><a href="../../concepts/try-from.html"><b>try_from</b></a>: sve o samoj metodi, sa više primera nad brojevima i isečcima.</li></ul>`],
+          <li><a href="../../concepts/try-from.html"><b>try_from</b></a>: sve o samoj metodi, sa više primera nad brojevima i isečcima.</li><li><a href="../../memory/integer_bytes/index.html"><b>Numbers in bytes</b></a>: koje bajtove <code>as</code> odbaci, a koje doda.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/convert/trait.TryFrom.html" target="_blank" rel="noopener">std::convert::TryFrom</a>, <a href="https://doc.rust-lang.org/std/convert/trait.From.html" target="_blank" rel="noopener">std::convert::From</a> i <a href="https://doc.rust-lang.org/reference/expressions/operator-expr.html#numeric-cast" target="_blank" rel="noopener">tačna pravila za <code>as</code></a>.</p>`],
       ],

@@ -353,7 +353,8 @@
         <li><b><a href="${BLOOM}">Bloom filter</a></b> je ovde na svom najpoznatijem poslu: stoji ispred skupog čitanja.</li>
         <li><b><a href="${SKIP}">Skip list</a></b> stoji na mestu tabele u memoriji <a href="https://github.com/facebook/rocksdb/wiki/MemTable">u RocksDB-u</a>, gde je ovde ${code("BTreeMap")}.</li>
         <li><b><a href="${MERGE}">Merge sort</a></b> spaja delove istim korakom, a i pravilo o sličnim veličinama ima isti razlog: mali deo ne treba stalno spajati u ogroman.</li>
-        <li><b>${concept("lenjo-brisanje", "Lenjo brisanje")}</b> je opšti naziv za ideju oznake ✝.</li></ul>`],
+        <li><b>${concept("lenjo-brisanje", "Lenjo brisanje")}</b> je opšti naziv za ideju oznake ✝.</li>
+        <li><a href="../cuckoo_filter/index.html"><b>Cuckoo filter</b></a>: zamena za Bloom filter kad ključevi treba i da se brišu.</li></ul>`],
     ],
   };
 

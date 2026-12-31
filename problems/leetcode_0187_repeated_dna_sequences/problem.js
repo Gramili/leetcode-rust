@@ -441,7 +441,8 @@
           <ul><li><b>HashMap sa brojem kao ključem.</b> Ista ideja kao drugo rešenje, samo sa kraćim ključem. Izmereno je uz ostala, i pomenuto gore.</li>
           <li><b>Sopstvena heš tabela srazmerna tekstu.</b> Niz od bar dvaput više mesta nego slova, u kome uz broj prozora stoje ista dva bita. Na kratkom tekstu nema skupo brisanje, pa je to najbrža od isprobanih varijanti od stotinak do nekoliko hiljada slova, a na najdužem slučajnom tekstu gubi od tabele. Traži svoj heš i rešavanje sudara, za dobitak od najviše desetak mikrosekundi.</li>
           <li><b>Radiks sortiranje.</b> Broj od 20 bitova se sortira u dva prolaza po deset bitova. Ubrzava treće rešenje na dugom tekstu, ali ne stiže tabelu.</li>
-          <li><b>Sufiksni niz ili stablo.</b> Nalazi ponavljanja svih dužina odjednom. Za jednu poznatu, kratku dužinu je to mnogo više posla nego što treba. Nije mereno ovde.</li></ul>`],
+          <li><b>Sufiksni niz ili stablo.</b> Nalazi ponavljanja svih dužina odjednom. Za jednu poznatu, kratku dužinu je to mnogo više posla nego što treba. Nije mereno ovde.</li>
+          <li><b>Kotrljajući heš za proizvoljna slova.</b> Ovde prozor staje u 20 bitova, pa se heš ne sudara. Šta kad ne staje: <a href="../../algorithms/rabin_karp/index.html">Rabin-Karp</a>.</li></ul>`],
       ],
     },
   });

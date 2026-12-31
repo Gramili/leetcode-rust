@@ -138,4 +138,4 @@ Automat pamti samo stanje, pa ne ume da broji bez ograničenja. Ne može, recimo
 - **Opšta grana `_`** hvata i ono na šta se nije mislilo. Stavi je poslednju i neka znači „nije dozvoljeno“.
 - **Previše stanja za mali zadatak.** Kad delovi idu strogo jedan za drugim, jednostavniji je [jedan prolaz](problem:0008#jedan_prolaz) sa nekoliko uzastopnih petlji.
 
-Pretraga teksta može da se posmatra kao automat čije je stanje broj poklopljenih slova: [Knut-Moris-Pratov algoritam](pojam:kmp).
+Pretraga teksta može da se posmatra kao automat čije je stanje broj poklopljenih slova: [Knut-Moris-Pratov algoritam](pojam:kmp). Isto za mnogo reči odjednom, sa svim prelazima u gotovoj tabeli: [Aho-Corasick](celina:algorithms/aho_corasick).

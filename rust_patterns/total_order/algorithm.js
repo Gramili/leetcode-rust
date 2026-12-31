@@ -372,7 +372,7 @@
           <li><a href="../newtype/index.html"><b>Newtype</b></a>: omotač kao poseban tip, i kada se isplati.</li>
           <li><a href="../option_combinators/index.html"><b>Option combinators</b></a>: kada je <code>unwrap_or</code> pravi izbor, a kada krije pitanje.</li>
           <li><a href="../../data_structures/binary_heap/index.html"><b>Binary heap</b></a>: šta gomila radi sa poređenjem koje dobije.</li>
-          <li><a href="../../concepts/ordering.html"><b>Ordering</b></a> i <a href="../../concepts/sort-by.html"><b>sort_by</b></a>: osnovna pravila za poređenje.</li><li><a href="../panic_or_result/index.html"><b>Panic or Result</b></a>: kad je <code>unwrap</code> opravdan, a kad je NaN očekivan kvar.</li></ul>`],
+          <li><a href="../../concepts/ordering.html"><b>Ordering</b></a> i <a href="../../concepts/sort-by.html"><b>sort_by</b></a>: osnovna pravila za poređenje.</li><li><a href="../panic_or_result/index.html"><b>Panic or Result</b></a>: kad je <code>unwrap</code> opravdan, a kad je NaN očekivan kvar.</li><li><a href="../../memory/float_bits/index.html"><b>Floats in memory</b></a>: od kojih je bitova broj sastavljen, i zašto NaN nije jednak sebi.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/primitive.f64.html#method.total_cmp" target="_blank" rel="noopener">f64::total_cmp</a>, <a href="https://doc.rust-lang.org/std/primitive.f32.html#nan-bit-patterns" target="_blank" rel="noopener">NaN bit patterns</a>, <a href="https://doc.rust-lang.org/std/primitive.slice.html#method.sort_by" target="_blank" rel="noopener">slice::sort_by</a> i <a href="https://doc.rust-lang.org/std/cmp/trait.Ord.html" target="_blank" rel="noopener">Ord</a>.</p>`],
       ],

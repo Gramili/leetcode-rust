@@ -474,7 +474,8 @@ granica         =  δ + 2 · p + 1</pre>
         <p>Ako zamena košta 2 ili više, nikad nije bolja od izbacivanja i ubacivanja, pa ostaju samo ta dva poteza. To je poređenje po najdužem zajedničkom podnizu, od kog polaze i programi za poređenje fajlova.</p>
         <p>Traka traži više pažnje, jer njena granica računa da svaki korak u stranu košta bar 1. Postupak sa bitovima iz ${P72("bitovi", "zadatka 72")} sa proizvoljnim cenama ne radi.</p>`],
       ["Šta je izostavljeno", `
-        <ul><li><b>Gola rekurzija.</b> Ista tri pitanja bez pamćenja odgovora. Prikazana je kao ${P72("gruba_sila", "gruba sila")} u zadatku 72.</li>
+        <ul><li><b>Samo umetanje i brisanje.</b> Kad zamena nije dozvoljena, dobija se poređenje kakvo ispisuje ${code("git diff")}, i tada postoji postupak koji troši vreme prema broju razlika: <a href="../myers_diff/index.html"><b>Myers diff</b></a>.</li>
+        <li><b>Gola rekurzija.</b> Ista tri pitanja bez pamćenja odgovora. Prikazana je kao ${P72("gruba_sila", "gruba sila")} u zadatku 72.</li>
         <li><b>Zamena mesta susednih slova.</b> Damerau–Levenštajnovo rastojanje i ${code("ab")} u ${code("ba")} broji kao jednu izmenu, a ovde su to dve. U tabelu se dodaje četvrti sused, dva reda više i dve kolone levo.</li>
         <li><b>Sitnija tabela.</b> Umesto cene se može pamtiti samo smer, u jednom bajtu ili u dva bita. To je 4, odnosno 16 puta manje od ovde merene tabele, ali i dalje raste sa proizvodom dužina.</li>
         <li><b>Zajednički početak i kraj.</b> Pre bilo kog rešenja se mogu odseći bez gubitka. Kod dve verzije istog teksta to često ukloni skoro sve.</li>

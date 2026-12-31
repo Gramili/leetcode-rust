@@ -1,0 +1,9 @@
+{
+  "redovi": [
+    {"n": 100, "by_rows": 254.8, "by_columns": 250.3, "first_column": 62.7, "column_totals": 188.6, "wide_rows": 262.1, "wide_columns": 325.4},
+    {"n": 1000, "by_rows": 2533.4, "by_columns": 3395.9, "first_column": 843.0, "column_totals": 2312.2, "wide_rows": null, "wide_columns": null},
+    {"n": 10000, "by_rows": 32286.1, "by_columns": 75089.6, "first_column": 18835.0, "column_totals": 31908.2, "wide_rows": 32214.2, "wide_columns": 45290.9},
+    {"n": 100000, "by_rows": 324603.0, "by_columns": 757214.6, "first_column": 194090.3, "column_totals": 319895.5, "wide_rows": null, "wide_columns": null},
+    {"n": 1000000, "by_rows": 5235865.2, "by_columns": 18353874.0, "first_column": 4577966.8, "column_totals": 5167232.2, "wide_rows": 5231116.2, "wide_columns": 20849180.0}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "nasumicno": [
+    { "n": 10, "scan": 13.82, "tree": 20.17, "sparse": 6.41, "blocks": 14.19 },
+    { "n": 100, "scan": 27.64, "tree": 37.65, "sparse": 6.45, "blocks": 15.16 },
+    { "n": 1000, "scan": 105.26, "tree": 58.81, "sparse": 6.31, "blocks": 9.09 },
+    { "n": 10000, "scan": 871.23, "tree": 79.76, "sparse": 8.15, "blocks": 8.65 },
+    { "n": 100000, "scan": 9184.81, "tree": 104.88, "sparse": 13.90, "blocks": 14.55 },
+    { "n": 1000000, "scan": 94312.79, "tree": 135.49, "sparse": 32.01, "blocks": 28.37 }
+  ],
+  "kratko": [
+    { "n": 10, "scan": 14.41, "tree": 17.88, "sparse": 6.63, "blocks": 14.26 },
+    { "n": 100, "scan": 18.80, "tree": 25.04, "sparse": 6.39, "blocks": 16.93 },
+    { "n": 1000, "scan": 18.33, "tree": 24.53, "sparse": 6.45, "blocks": 16.99 },
+    { "n": 10000, "scan": 18.53, "tree": 24.67, "sparse": 7.59, "blocks": 17.19 },
+    { "n": 100000, "scan": 20.95, "tree": 25.91, "sparse": 12.11, "blocks": 19.95 },
+    { "n": 1000000, "scan": 24.74, "tree": 31.37, "sparse": 26.23, "blocks": 29.46 }
+  ],
+  "pravljenje": [
+    { "n": 10, "scan": 4.03, "tree": 12.43, "sparse": 26.65, "blocks": 29.82 },
+    { "n": 100, "scan": 2.12, "tree": 6.44, "sparse": 14.54, "blocks": 13.51 },
+    { "n": 1000, "scan": 1.74, "tree": 4.93, "sparse": 16.70, "blocks": 6.04 },
+    { "n": 10000, "scan": 1.65, "tree": 7.69, "sparse": 20.74, "blocks": 9.10 },
+    { "n": 100000, "scan": 1.63, "tree": 6.20, "sparse": 24.10, "blocks": 8.79 },
+    { "n": 1000000, "scan": 1.79, "tree": 4.41, "sparse": 28.67, "blocks": 10.27 }
+  ],
+  "memorija": [
+    { "n": 10, "scan": 4.00, "tree": 12.80, "sparse": 21.20, "blocks": 14.80 },
+    { "n": 100, "scan": 4.00, "tree": 10.24, "sparse": 25.12, "blocks": 13.28 },
+    { "n": 1000, "scan": 4.00, "tree": 8.19, "sparse": 36.33, "blocks": 12.73 },
+    { "n": 10000, "scan": 4.00, "tree": 13.11, "sparse": 49.49, "blocks": 12.96 },
+    { "n": 100000, "scan": 4.00, "tree": 10.49, "sparse": 62.77, "blocks": 13.34 },
+    { "n": 1000000, "scan": 4.00, "tree": 8.39, "sparse": 75.81, "blocks": 13.74 }
+  ]
+}

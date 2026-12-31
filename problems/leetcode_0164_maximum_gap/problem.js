@@ -361,7 +361,8 @@
           <ul><li><b>n − 1 kanti bez lo i hi.</b> Drugi poznat oblik: n − 2 unutrašnja broja u n − 1 kanti ostavljaju bar jednu praznu, pa najveći razmak sigurno preskače kantu. Ista ideja i isti rad, samo drugačije brojanje.</li>
           <li><b>Kante sa ${code("Option")} i deljenje u 64 bita.</b> Prva verzija izabranog rešenja; ispravna, ali u probnom merenju, koje nije u tabeli, otprilike dvaput sporija od sadašnje.</li>
           <li><b>Niz oznaka po vrednosti</b> (kanta širine 1). Opseg je do 10⁹, pa bi to bilo 125 MB i za tri broja.</li>
-          <li><b>${code("BTreeSet")}.</b> Uređen skup, pa prolaz: isto što i sortiranje, samo sporije.</li></ul>`],
+          <li><b>${code("BTreeSet")}.</b> Uređen skup, pa prolaz: isto što i sortiranje, samo sporije.</li>
+          <li><b>Radix sort podrobnije,</b> od najniže i od najviše cifre, sa merenjem prema biblioteci: <a href="../../algorithms/counting_radix_sort/index.html">Counting and radix sort</a>.</li></ul>`],
       ],
     },
   });

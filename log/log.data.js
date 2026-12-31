@@ -6401,6 +6401,456 @@ window.LC_LOG = {
      }
     ]
    }
+  },
+  {
+   "when": "2026-12-30 19:31",
+   "done": "2026-12-30 21:19",
+   "title": "Dvadeset novih struktura podataka",
+   "summary": "Stabla sa slučajnom važnošću i u nivoima bitova, upiti nad opsegom, filteri i heš tabele, prostorna stabla, verzije mape i teksta, percentili toka i red bez brave, sve napravljeno od nule i izmereno.",
+   "session": "c6b6fe0d",
+   "links": {
+    "data_structures": [
+     {
+      "label": "Treap",
+      "name": "Treap",
+      "href": "../data_structures/treap/index.html"
+     },
+     {
+      "label": "Splay tree",
+      "name": "Splay tree",
+      "href": "../data_structures/splay_tree/index.html"
+     },
+     {
+      "label": "Pairing heap",
+      "name": "Pairing heap",
+      "href": "../data_structures/pairing_heap/index.html"
+     },
+     {
+      "label": "B+ tree",
+      "name": "B+ tree",
+      "href": "../data_structures/b_plus_tree/index.html"
+     },
+     {
+      "label": "Adaptive radix tree",
+      "name": "Adaptive radix tree",
+      "href": "../data_structures/adaptive_radix_tree/index.html"
+     },
+     {
+      "label": "Van Emde Boas tree",
+      "name": "Van Emde Boas tree",
+      "href": "../data_structures/van_emde_boas/index.html"
+     },
+     {
+      "label": "Sparse table",
+      "name": "Sparse table",
+      "href": "../data_structures/sparse_table/index.html"
+     },
+     {
+      "label": "Sqrt decomposition",
+      "name": "Sqrt decomposition",
+      "href": "../data_structures/sqrt_decomposition/index.html"
+     },
+     {
+      "label": "Wavelet tree",
+      "name": "Wavelet tree",
+      "href": "../data_structures/wavelet_tree/index.html"
+     },
+     {
+      "label": "Swiss table",
+      "name": "Swiss table",
+      "href": "../data_structures/swiss_table/index.html"
+     },
+     {
+      "label": "Cuckoo filter",
+      "name": "Cuckoo filter",
+      "href": "../data_structures/cuckoo_filter/index.html"
+     },
+     {
+      "label": "Minimal perfect hash",
+      "name": "Minimal perfect hash",
+      "href": "../data_structures/perfect_hash/index.html"
+     },
+     {
+      "label": "Quadtree",
+      "name": "Quadtree",
+      "href": "../data_structures/quadtree/index.html"
+     },
+     {
+      "label": "R-tree",
+      "name": "R-tree",
+      "href": "../data_structures/r_tree/index.html"
+     },
+     {
+      "label": "Merkle tree",
+      "name": "Merkle tree",
+      "href": "../data_structures/merkle_tree/index.html"
+     },
+     {
+      "label": "Hash array mapped trie",
+      "name": "Hash array mapped trie",
+      "href": "../data_structures/hamt/index.html"
+     },
+     {
+      "label": "Piece table",
+      "name": "Piece table",
+      "href": "../data_structures/piece_table/index.html"
+     },
+     {
+      "label": "Roaring bitmap",
+      "name": "Roaring bitmap",
+      "href": "../data_structures/roaring_bitmap/index.html"
+     },
+     {
+      "label": "T-digest",
+      "name": "T-digest",
+      "href": "../data_structures/t_digest/index.html"
+     },
+     {
+      "label": "SPSC queue",
+      "name": "SPSC queue",
+      "href": "../data_structures/spsc_queue/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-30 22:25",
+   "done": "2026-12-30 23:42",
+   "title": "Trinaest algoritama",
+   "summary": "Umetanje, brojanje i radix, k-ti najmanji, A*, grupe čvorova koji se međusobno dosežu, najveći protok, tri algoritma nad tekstom, zajednički delilac, sito, brzo stepenovanje i Hafmanov kod.",
+   "session": "c6b6fe0d",
+   "links": {
+    "algorithms": [
+     {
+      "label": "Insertion sort",
+      "name": "Insertion sort",
+      "href": "../algorithms/insertion_sort/index.html"
+     },
+     {
+      "label": "Counting and radix sort",
+      "name": "Counting and radix sort",
+      "href": "../algorithms/counting_radix_sort/index.html"
+     },
+     {
+      "label": "Quickselect",
+      "name": "Quickselect",
+      "href": "../algorithms/quickselect/index.html"
+     },
+     {
+      "label": "A* search",
+      "name": "A* search",
+      "href": "../algorithms/astar/index.html"
+     },
+     {
+      "label": "Tarjan's SCC",
+      "name": "Tarjan's SCC",
+      "href": "../algorithms/tarjan_scc/index.html"
+     },
+     {
+      "label": "Max flow",
+      "name": "Max flow",
+      "href": "../algorithms/max_flow/index.html"
+     },
+     {
+      "label": "Rabin-Karp",
+      "name": "Rabin-Karp",
+      "href": "../algorithms/rabin_karp/index.html"
+     },
+     {
+      "label": "Aho-Corasick",
+      "name": "Aho-Corasick",
+      "href": "../algorithms/aho_corasick/index.html"
+     },
+     {
+      "label": "Myers diff",
+      "name": "Myers diff",
+      "href": "../algorithms/myers_diff/index.html"
+     },
+     {
+      "label": "Euclidean algorithm",
+      "name": "Euclidean algorithm",
+      "href": "../algorithms/euclid/index.html"
+     },
+     {
+      "label": "Sieve of Eratosthenes",
+      "name": "Sieve of Eratosthenes",
+      "href": "../algorithms/sieve/index.html"
+     },
+     {
+      "label": "Fast exponentiation",
+      "name": "Fast exponentiation",
+      "href": "../algorithms/fast_exponentiation/index.html"
+     },
+     {
+      "label": "Huffman coding",
+      "name": "Huffman coding",
+      "href": "../algorithms/huffman/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "when": "2026-12-30 22:36",
+   "done": "2026-12-31 03:13",
+   "title": "Memory i Rust patterns, pet grupa po deset",
+   "summary": "Okviri funkcija i alokator, keš linije i virtuelna memorija, zapis brojeva, Cow i Rc pri izmeni, atomici i kanali u memoriji, vraćanje velikih vrednosti, BTreeMap, BinaryHeap i LinkedList iznutra, poravnanje i bajtovi, variance, lažno deljenje linije; zatvaranje, brave i gašenje niti, greške i sat kao ulaz.",
+   "session": "c6b6fe0d",
+   "links": {
+    "rust_patterns": [
+     {
+      "label": "Return the input on failure",
+      "name": "Return the input on failure",
+      "href": "../rust_patterns/return_input_on_error/index.html"
+     },
+     {
+      "label": "Explicit close instead of Drop",
+      "name": "Explicit close instead of Drop",
+      "href": "../rust_patterns/explicit_close/index.html"
+     },
+     {
+      "label": "FromStr and Display round trip",
+      "name": "FromStr and Display round trip",
+      "href": "../rust_patterns/from_str_display/index.html"
+     },
+     {
+      "label": "Inject the clock",
+      "name": "Inject the clock",
+      "href": "../rust_patterns/inject_clock/index.html"
+     },
+     {
+      "label": "Dyn-compatible trait",
+      "name": "Dyn-compatible trait",
+      "href": "../rust_patterns/dyn_compatible/index.html"
+     },
+     {
+      "label": "LazyLock instead of static mut",
+      "name": "LazyLock instead of static mut",
+      "href": "../rust_patterns/lazy_lock/index.html"
+     },
+     {
+      "label": "Lock ordering",
+      "name": "Lock ordering",
+      "href": "../rust_patterns/lock_ordering/index.html"
+     },
+     {
+      "label": "Graceful shutdown",
+      "name": "Graceful shutdown",
+      "href": "../rust_patterns/graceful_shutdown/index.html"
+     },
+     {
+      "label": "From for errors instead of map_err",
+      "name": "From for errors instead of map_err",
+      "href": "../rust_patterns/from_errors/index.html"
+     },
+     {
+      "label": "Condvar instead of a busy loop",
+      "name": "Condvar instead of a busy loop",
+      "href": "../rust_patterns/condvar/index.html"
+     },
+     {
+      "label": "Look up by &str",
+      "name": "Look up by &str",
+      "href": "../rust_patterns/borrowed_lookup/index.html"
+     },
+     {
+      "label": "Reuse the read buffer",
+      "name": "Reuse the read buffer",
+      "href": "../rust_patterns/buffer_reuse/index.html"
+     },
+     {
+      "label": "#[non_exhaustive]",
+      "name": "#[non_exhaustive]",
+      "href": "../rust_patterns/non_exhaustive/index.html"
+     },
+     {
+      "label": "#[must_use]",
+      "name": "#[must_use]",
+      "href": "../rust_patterns/must_use/index.html"
+     },
+     {
+      "label": "IntoIterator for your own type",
+      "name": "IntoIterator for your own type",
+      "href": "../rust_patterns/into_iterator/index.html"
+     },
+     {
+      "label": "impl Trait instead of Box<dyn Iterator>",
+      "name": "impl Trait instead of Box<dyn Iterator>",
+      "href": "../rust_patterns/return_impl_trait/index.html"
+     },
+     {
+      "label": "macro_rules! only for repetition",
+      "name": "macro_rules! only for repetition",
+      "href": "../rust_patterns/macro_repetition/index.html"
+     },
+     {
+      "label": "Collect all errors",
+      "name": "Collect all errors",
+      "href": "../rust_patterns/collect_errors/index.html"
+     },
+     {
+      "label": "Slice patterns instead of indexing",
+      "name": "Slice patterns instead of indexing",
+      "href": "../rust_patterns/slice_patterns/index.html"
+     },
+     {
+      "label": "Scoped threads instead of Arc",
+      "name": "Scoped threads instead of Arc",
+      "href": "../rust_patterns/scoped_threads/index.html"
+     }
+    ],
+    "memory": [
+     {
+      "label": "Function calls and stack frames",
+      "name": "Function calls and stack frames",
+      "href": "../memory/stack_frames/index.html"
+     },
+     {
+      "label": "What the allocator does",
+      "name": "What the allocator does",
+      "href": "../memory/allocator/index.html"
+     },
+     {
+      "label": "Vec insert and remove",
+      "name": "Vec insert and remove",
+      "href": "../memory/vec_insert_remove/index.html"
+     },
+     {
+      "label": "Cache lines",
+      "name": "Cache lines",
+      "href": "../memory/cache_lines/index.html"
+     },
+     {
+      "label": "Virtual memory and pages",
+      "name": "Virtual memory and pages",
+      "href": "../memory/virtual_memory/index.html"
+     },
+     {
+      "label": "Floats in memory",
+      "name": "Floats in memory",
+      "href": "../memory/float_bits/index.html"
+     },
+     {
+      "label": "Cow in memory",
+      "name": "Cow in memory",
+      "href": "../memory/cow_memory/index.html"
+     },
+     {
+      "label": "Rc::make_mut and copy on write",
+      "name": "Rc::make_mut and copy on write",
+      "href": "../memory/rc_make_mut/index.html"
+     },
+     {
+      "label": "Atomics and ordering",
+      "name": "Atomics and ordering",
+      "href": "../memory/atomics_ordering/index.html"
+     },
+     {
+      "label": "Channels in memory",
+      "name": "Channels in memory",
+      "href": "../memory/channels_memory/index.html"
+     },
+     {
+      "label": "Returning large values",
+      "name": "Returning large values",
+      "href": "../memory/return_values/index.html"
+     },
+     {
+      "label": "Shadowing",
+      "name": "Shadowing",
+      "href": "../memory/shadowing/index.html"
+     },
+     {
+      "label": "Dangling references",
+      "name": "Dangling references",
+      "href": "../memory/dangling_references/index.html"
+     },
+     {
+      "label": "Uninitialized memory",
+      "name": "Uninitialized memory",
+      "href": "../memory/uninitialized_memory/index.html"
+     },
+     {
+      "label": "BTreeMap in memory",
+      "name": "BTreeMap in memory",
+      "href": "../memory/btree_map_layout/index.html"
+     },
+     {
+      "label": "BinaryHeap in memory",
+      "name": "BinaryHeap in memory",
+      "href": "../memory/binary_heap_layout/index.html"
+     },
+     {
+      "label": "LinkedList in memory",
+      "name": "LinkedList in memory",
+      "href": "../memory/linked_list_layout/index.html"
+     },
+     {
+      "label": "String building",
+      "name": "String building",
+      "href": "../memory/string_building/index.html"
+     },
+     {
+      "label": "Small string optimization",
+      "name": "Small string optimization",
+      "href": "../memory/small_string/index.html"
+     },
+     {
+      "label": "Bump allocation",
+      "name": "Bump allocation",
+      "href": "../memory/bump_allocation/index.html"
+     },
+     {
+      "label": "Alignment",
+      "name": "Alignment",
+      "href": "../memory/alignment/index.html"
+     },
+     {
+      "label": "Numbers in bytes",
+      "name": "Numbers in bytes",
+      "href": "../memory/integer_bytes/index.html"
+     },
+     {
+      "label": "Unions and transmute",
+      "name": "Unions and transmute",
+      "href": "../memory/union_transmute/index.html"
+     },
+     {
+      "label": "repr(packed) and repr(transparent)",
+      "name": "repr(packed) and repr(transparent)",
+      "href": "../memory/packed_transparent/index.html"
+     },
+     {
+      "label": "Rc::try_unwrap",
+      "name": "Rc::try_unwrap",
+      "href": "../memory/rc_try_unwrap/index.html"
+     },
+     {
+      "label": "Box<dyn Error>",
+      "name": "Box<dyn Error>",
+      "href": "../memory/box_dyn_error/index.html"
+     },
+     {
+      "label": "PhantomData and variance",
+      "name": "PhantomData and variance",
+      "href": "../memory/variance/index.html"
+     },
+     {
+      "label": "RwLock and lock poisoning",
+      "name": "RwLock and lock poisoning",
+      "href": "../memory/rwlock_poison/index.html"
+     },
+     {
+      "label": "False sharing",
+      "name": "False sharing",
+      "href": "../memory/false_sharing/index.html"
+     },
+     {
+      "label": "Scoped threads",
+      "name": "Scoped threads",
+      "href": "../memory/scoped_threads/index.html"
+     }
+    ]
+   }
   }
  ]
 };

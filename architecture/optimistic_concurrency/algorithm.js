@@ -426,7 +426,7 @@
           <li><a href="../idempotency/index.html"><b>Idempotency and retries</b></a>: tamo ista izmena stigne dvaput, ovde dve različite stignu zajedno. Često su potrebna oba.</li>
           <li><a href="../event_sourcing/index.html"><b>Event sourcing</b></a> uz odluku šalje broj događaja koje je videla. To je verzija, samo se zove drugačije.</li>
           <li><a href="../cache_aside/index.html"><b>Cache-aside</b></a>: zapis pročitan iz keša ima staru verziju. Upis će tada biti odbijen, umesto da vrati staro stanje.</li>
-          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a>: ista trka u jednom programu, gde je kratka brava obično dovoljna.</li><li><a href="../quorum/index.html"><b>Quorum reads and writes</b></a>: broj verzije kaže i koja je od više kopija najnovija.</li><li><a href="../../rust_patterns/atomic_updates/index.html"><b>Atomic update instead of load and store</b></a>: ista provera „da li je vrednost još ona koju sam pročitao“, u memoriji.</li></ul>`],
+          <li><a href="../../memory/shared_state/index.html"><b>Shared state between threads</b></a>: ista trka u jednom programu, gde je kratka brava obično dovoljna.</li><li><a href="../quorum/index.html"><b>Quorum reads and writes</b></a>: broj verzije kaže i koja je od više kopija najnovija.</li><li><a href="../../rust_patterns/atomic_updates/index.html"><b>Atomic update instead of load and store</b></a>: ista provera „da li je vrednost još ona koju sam pročitao“, u memoriji.</li><li><a href="../../rust_patterns/lock_ordering/index.html"><b>Lock ordering</b></a>: kad se ipak zaključava, i to dve stvari odjednom.</li></ul>`],
       ],
     },
   });

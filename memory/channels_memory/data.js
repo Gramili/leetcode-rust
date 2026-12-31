@@ -1,0 +1,13 @@
+// Generisano: node scripts/dev/build_algorithms.mjs. Ne menjati ručno.
+window.LC_DATA = {
+ "sources": {
+  "bounded": "use std::sync::mpsc;\nuse std::thread;\n\npub fn run(text: &str) -> usize {\n    let (tx, rx) = mpsc::sync_channel(1);\n    let s = String::from(text);\n    let other = thread::spawn(move || {\n        for _ in 0..3 {\n            // Kad je red pun, nit ovde stoji dok se mesto ne oslobodi.\n            tx.send(s.clone()).unwrap();\n        }\n    });\n    let total = rx.iter().map(|one| one.len()).sum();\n    other.join().unwrap();\n    total\n}\n",
+  "returned": "use std::sync::mpsc;\n\npub fn run(text: &str) -> String {\n    let (tx, rx) = mpsc::channel();\n    let s = String::from(text);\n    let before = s.as_ptr();\n    // Primalac odlazi pre nego što je išta poslato.\n    drop(rx);\n    // Greška u sebi nosi vrednost koja nije poslata.\n    let back = tx.send(s).unwrap_err().0;\n    format!(\"{back} {}\", back.as_ptr() == before)\n}\n",
+  "sent": "use std::sync::mpsc;\nuse std::thread;\n\npub fn run(text: &str) -> String {\n    let (tx, rx) = mpsc::channel::<String>();\n    let other = thread::spawn(move || {\n        let got = rx.recv().unwrap();\n        // Gde su slova, i koliko ih je.\n        (got.as_ptr() as usize, got.len())\n    });\n    let s = String::from(text);\n    let before = s.as_ptr() as usize;\n    tx.send(s).unwrap();\n    let (after, len) = other.join().unwrap();\n    format!(\"{len} {}\", before == after)\n}\n",
+  "unread": "use std::sync::mpsc;\nuse std::thread;\n\npub fn run(text: &str) -> String {\n    let (tx, rx) = mpsc::channel();\n    let first = String::from(text);\n    let second = first.clone();\n    tx.send(first).unwrap();\n    tx.send(second).unwrap();\n    // Uzme jednu poruku i završi. Tada nestaje i rx.\n    let other = thread::spawn(move || rx.recv().unwrap().len());\n    let len = other.join().unwrap();\n    let late = tx.send(String::new()).is_err();\n    format!(\"{len} {late}\")\n}\n",
+  "sent_view": "use std::sync::mpsc;\nuse std::thread;\n\npub fn run(text: &str) -> usize {\n    let (tx, rx) = mpsc::channel::<&str>();\n    let other = thread::spawn(move || rx.recv().unwrap().len());\n    let s = String::from(text);\n    tx.send(&s).unwrap();\n    other.join().unwrap()\n}\n"
+ },
+ "main": "fn main() {\n    let name = String::from(\"Ana\");\n    let year = 2026;\n    // Niko je ne čita, ali stoji na stack-u do kraja.\n    let _spare = 7;\n    let word = String::from(\"hvala\");\n    println!(\"Zdravo, {name}!\");\n\n    let result = run(&word);\n\n    println!(\"{word} -> {result}\");\n    println!(\"{name}, {year}\");\n}\n",
+ "bench": {},
+ "concepts": []
+};

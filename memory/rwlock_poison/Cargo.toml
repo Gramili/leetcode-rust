@@ -1,0 +1,5 @@
+[package]
+name = "mem_rwlock_poison"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

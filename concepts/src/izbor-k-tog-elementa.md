@@ -71,7 +71,7 @@ assert!(smaller.iter().all(|&x| x <= 3)); // ali nisu uređeni
 assert!(larger.iter().all(|&x| x >= 3));
 ```
 
-Za razliku od ručne podele, ova metoda obećava **O(n) i u najgorem slučaju**. [Kako to postiže](problem:0215#biblioteka) je opisano uz isti zadatak.
+Za razliku od ručne podele, ova metoda obećava **O(n) i u najgorem slučaju**. [Kako to postiže](problem:0215#biblioteka) je opisano uz isti zadatak. Kako se to obećanje dokazuje, i koliko košta, pokazuje stranica [Quickselect](celina:algorithms/quickselect).
 
 Niz se pri tome izmeni. Ako original treba da ostane, prvo ga kopiraj.
 

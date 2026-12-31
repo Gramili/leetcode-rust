@@ -335,7 +335,7 @@
           <li><a href="../parse_dont_validate/index.html"><b>Parse, don't validate</b></a>: sređen podatak kao tip.</li>
           <li><a href="../entry_api/index.html"><b>Entry API</b></a>: kad se isti ključ prvo traži, pa upisuje.</li>
           <li><a href="../total_order/index.html"><b>Total order for floats</b></a>: isto pitanje za <code>Ord</code>, ugovor koji prevodilac ne proverava.</li>
-          <li><a href="../../data_structures/hash_map/index.html"><b>Hash map</b></a>: šta je zaista na polici, i kako mapa raste.</li></ul>`],
+          <li><a href="../../data_structures/hash_map/index.html"><b>Hash map</b></a>: šta je zaista na polici, i kako mapa raste.</li><li><a href="../borrowed_lookup/index.html"><b>Look up by &amp;str</b></a>: isto obećanje između ključa i teksta kojim se pita.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/hash/trait.Hash.html#hash-and-eq" target="_blank" rel="noopener">Hash and Eq</a>, <a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html" target="_blank" rel="noopener">HashMap</a>, <a href="https://doc.rust-lang.org/std/borrow/trait.Borrow.html" target="_blank" rel="noopener">Borrow</a> i <a href="https://rust-lang.github.io/rust-clippy/master/index.html#derived_hash_with_manual_eq" target="_blank" rel="noopener">derived_hash_with_manual_eq</a>.</p>`],
       ],

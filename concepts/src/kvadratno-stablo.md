@@ -131,7 +131,7 @@ To je O(log n), dakle sporije od `grid[r][c]`. Stablo se ne pravi zbog čitanja 
 
 ## Druga vrsta: stablo za tačke
 
-Isto ime nosi i stablo koje čuva **tačke**, a ne boje. Kvadrat se deli kad u njemu ima više tačaka od zadate granice. Pitanje „šta je blizu“ tada preskače sve kvadrate koji traženu oblast ne dodiruju. Srodna struktura koja deli po jednoj osi, i to na mestu srednje tačke, je [k-d tree](celina:data_structures/kd_tree). Ona ostaje uravnotežena i kad su tačke zbijene, dok kvadratno stablo deli uvek na pola, pa ume da postane duboko.
+Isto ime nosi i stablo koje čuva **tačke**, a ne boje. Kvadrat se deli kad u njemu ima više tačaka od zadate granice. Pitanje „šta je blizu“ tada preskače sve kvadrate koji traženu oblast ne dodiruju. Srodna struktura koja deli po jednoj osi, i to na mestu srednje tačke, je [k-d tree](celina:data_structures/kd_tree). Ona ostaje uravnotežena i kad su tačke zbijene, dok kvadratno stablo deli uvek na pola, pa ume da postane duboko. Napravljeno je i izmereno na stranici [Quadtree](celina:data_structures/quadtree).
 
 U tri dimenzije kocka ima osam osmina, i stablo se zove *octree*.
 

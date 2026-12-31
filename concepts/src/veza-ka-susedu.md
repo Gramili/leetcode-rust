@@ -22,7 +22,7 @@ Poslednji čvor nivoa nema suseda, pa je kod njega `next` prazno. To je i znak d
 
 - **Nivo se čita bez dodatne memorije.** Dovoljno je znati prvi čvor nivoa, a dalje vodi `next`.
 - **Sledeći posao na istom stablu je jeftiniji.** Veze se naprave jednom, a koriste se koliko puta treba.
-- **Isti oblik imaju stvarne strukture na disku.** Listovi B+ stabla u bazama podataka su povezani baš ovako. Upit „sve od 100 do 200“ nađe prvi list silaskom od korena, a zatim ide samo udesno.
+- **Isti oblik imaju stvarne strukture na disku.** Listovi B+ stabla u bazama podataka su povezani baš ovako. Upit „sve od 100 do 200“ nađe prvi list silaskom od korena, a zatim ide samo udesno. Korak po korak: [B+ tree](celina:data_structures/b_plus_tree).
 
 ## Ključna ideja: gornji nivo je već lista
 

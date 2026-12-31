@@ -1,0 +1,44 @@
+{
+  "slucajan": [
+    {"n": 4, "scan": 310.6, "heap": 338.4, "two_queues": 258.9},
+    {"n": 16, "scan": 1307.4, "heap": 1063.7, "two_queues": 801.0},
+    {"n": 64, "scan": 9808.7, "heap": 4499.2, "two_queues": 2445.5},
+    {"n": 256, "scan": 107453.7, "heap": 21741.1, "two_queues": 9218.2},
+    {"n": 1024, "scan": 1477366.9, "heap": 112904.9, "two_queues": 38317.0},
+    {"n": 4096, "scan": 23732378.2, "heap": 599876.4, "two_queues": 207878.8},
+    {"n": 65536, "scan": null, "heap": 15803357.8, "two_queues": 3750728.0}
+  ],
+  "zipf": [
+    {"n": 4, "scan": 273.5, "heap": 278.3, "two_queues": 211.8},
+    {"n": 16, "scan": 1279.3, "heap": 1076.2, "two_queues": 687.4},
+    {"n": 64, "scan": 9747.6, "heap": 4751.2, "two_queues": 2254.9},
+    {"n": 256, "scan": 110177.9, "heap": 22738.8, "two_queues": 8637.2},
+    {"n": 1024, "scan": 1498100.0, "heap": 107646.8, "two_queues": 35252.3},
+    {"n": 4096, "scan": 22676046.2, "heap": 535699.8, "two_queues": 163933.4},
+    {"n": 65536, "scan": null, "heap": 15959218.5, "two_queues": 3751548.5}
+  ],
+  "uredjen": [
+    {"n": 4, "scan": 252.5, "heap": 269.3, "two_queues": 200.6},
+    {"n": 16, "scan": 1142.0, "heap": 1025.1, "two_queues": 604.1},
+    {"n": 64, "scan": 9758.7, "heap": 4197.7, "two_queues": 1472.4},
+    {"n": 256, "scan": 107944.2, "heap": 20819.9, "two_queues": 4522.3},
+    {"n": 1024, "scan": 1543398.6, "heap": 102373.5, "two_queues": 15772.2},
+    {"n": 4096, "scan": 22876341.0, "heap": 503220.8, "two_queues": 62579.6},
+    {"n": 65536, "scan": null, "heap": 12310436.5, "two_queues": 1634929.8}
+  ],
+  "jednake": [
+    {"n": 4, "scan": 245.3, "heap": 261.4, "two_queues": 190.0},
+    {"n": 16, "scan": 947.0, "heap": 1010.0, "two_queues": 515.6},
+    {"n": 64, "scan": 7223.9, "heap": 3897.1, "two_queues": 1232.1},
+    {"n": 256, "scan": 108531.8, "heap": 19230.5, "two_queues": 3576.0},
+    {"n": 1024, "scan": 1628731.6, "heap": 99026.2, "two_queues": 13205.9},
+    {"n": 4096, "scan": 25061025.8, "heap": 496656.1, "two_queues": 51856.0},
+    {"n": 65536, "scan": null, "heap": 12384429.5, "two_queues": 1403443.6}
+  ],
+  "tekst": [
+    {"text": "page", "kinds": 98, "longest": 13, "entropy": 4.960, "bits": 4.999, "by_bit": 15.70, "by_table": 6.58},
+    {"text": "random", "kinds": 256, "longest": 8, "entropy": 7.998, "bits": 8.000, "by_bit": 15.56, "by_table": 4.66},
+    {"text": "few", "kinds": 10, "longest": 9, "entropy": 1.993, "bits": 1.993, "by_bit": 11.75, "by_table": 6.00},
+    {"text": "rare", "kinds": 2, "longest": 1, "entropy": 0.081, "bits": 1.000, "by_bit": 3.10, "by_table": 4.53}
+  ]
+}

@@ -383,7 +383,8 @@ n = 1   ->  0</pre>`],
           <li><b>Bit umesto bajta po broju.</b> Niz od 2,5 MB postane 312 KB. U probnom merenju je na najvećem ulazu bilo jednako brzo kao bajtovi, a na manjim sporije, jer svaki upis mora prvo da pročita celu reč.</li>
           <li><b>Probno deljenje samo prostim brojevima.</b> U probi oko pet puta brže od ispitivanja svih delilaca, ali i dalje preko pola sekunde na najvećem ulazu.</li>
           <li><b>Preskakanje i umnožaka brojeva 3 i 5.</b> Od svakih trideset brojeva se čuva osam. Štedi još memorije i upisa, uz računicu mesta koja sakrije zamisao. Nije mereno.</li>
-          <li><b>Brojanje bez nabrajanja</b> (Mejselov i Lemerov postupak) za ogromne granice. Ne nalazi proste brojeve, nego samo njihov broj, i prevazilazi ovaj zadatak.</li></ul>`],
+          <li><b>Brojanje bez nabrajanja</b> (Mejselov i Lemerov postupak) za ogromne granice. Ne nalazi proste brojeve, nego samo njihov broj, i prevazilazi ovaj zadatak.</li>
+          <li><b>Sito po delovima.</b> Za mnogo veće granice niz se obrađuje komad po komad, da uvek stane u keš: <a href="../../algorithms/sieve/index.html">Sieve of Eratosthenes</a>.</li></ul>`],
       ],
     },
   });

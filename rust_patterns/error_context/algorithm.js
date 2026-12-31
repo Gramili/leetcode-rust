@@ -334,7 +334,7 @@
           <ul><li><a href="../question_mark/index.html"><b>Question mark instead of unwrap</b></a>: kako greška uopšte stigne do vrha.</li>
           <li><a href="../error_enum/index.html"><b>Error enum instead of String errors</b></a>: kad po grešci odlučuje program.</li>
           <li><a href="../extension_trait/index.html"><b>Extension trait for foreign types</b></a>: kako <code>Result</code> dobije novu metodu.</li>
-          <li><a href="../collect_result/index.html"><b>Collect into Result</b></a>: prva greška ili sve greške iz niza.</li><li><a href="../redacted_debug/index.html"><b>Redacted Debug for secrets</b></a>: šta ne sme da uđe u poruku greške.</li></ul>`],
+          <li><a href="../collect_result/index.html"><b>Collect into Result</b></a>: prva greška ili sve greške iz niza.</li><li><a href="../redacted_debug/index.html"><b>Redacted Debug for secrets</b></a>: šta ne sme da uđe u poruku greške.</li><li><a href="../../memory/box_dyn_error/index.html"><b>Box&lt;dyn Error&gt;</b></a>: koliko blokova traži greška, i zašto ih prolaz kroz funkcije ne dodaje.</li><li><a href="../from_errors/index.html"><b>From for errors instead of map_err</b></a>: <code>map_err</code> koji bira varijantu, umesto da dodaje opis.</li></ul>`],
         ["Dokumentacija", `
           <p><a href="https://doc.rust-lang.org/std/error/trait.Error.html" target="_blank" rel="noopener">std::error::Error</a>, <a href="https://doc.rust-lang.org/std/error/trait.Error.html#method.source" target="_blank" rel="noopener">Error::source</a>, <a href="https://docs.rs/anyhow/latest/anyhow/struct.Error.html" target="_blank" rel="noopener">anyhow::Error</a> i <a href="https://docs.rs/thiserror/latest/thiserror/" target="_blank" rel="noopener">thiserror</a>.</p>`],
       ],

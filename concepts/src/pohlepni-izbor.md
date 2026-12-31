@@ -157,3 +157,5 @@ Najkraći primer dokaza zamenom je [Is Subsequence](problem:0392#zadatak): svako
 U zadatku [Patching Array](problem:0330#domet) se pamti samo dokle su svi zbirovi pokriveni, a dodaje se baš prvi koji nedostaje. Izbor je bezbedan jer veći domet nikad ne smeta: sve što može sa manjim, može i sa većim.
 
 U zadatku [Strong Password Checker](problem:0420#gomila) uštede imaju cenu, a kupuje se od najjeftinije. To je tačno zato što u svakom nizu istih znakova skuplja ušteda dolazi tek posle jeftinije, pa najjeftinije uvek mogu da se uzmu prve.
+
+Na stranici [Huffman coding](celina:algorithms/huffman) se u svakom koraku spajaju dva najređa slova. I tu je dokaz zamena: ako je često slovo dublje u stablu od retkog, zamena mesta skrati ceo tekst.

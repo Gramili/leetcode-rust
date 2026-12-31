@@ -49,7 +49,7 @@ assert_eq!(kth(&amp;[], &amp;[<span class="t-num">7</span>, <span class="t-num">
 assert_eq!(*kth, <span class="t-num">3</span>);
 assert!(smaller.iter().all(|&amp;x| x &lt;= <span class="t-num">3</span>)); <span class="t-com">// ali nisu uređeni</span>
 assert!(larger.iter().all(|&amp;x| x &gt;= <span class="t-num">3</span>));</pre>
-<p>Za razliku od ručne podele, ova metoda obećava <b>O(n) i u najgorem slučaju</b>. <a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html#biblioteka">Kako to postiže</a> je opisano uz isti zadatak.</p>
+<p>Za razliku od ručne podele, ova metoda obećava <b>O(n) i u najgorem slučaju</b>. <a href="../problems/leetcode_0215_kth_largest_element_in_an_array/index.html#biblioteka">Kako to postiže</a> je opisano uz isti zadatak. Kako se to obećanje dokazuje, i koliko košta, pokazuje stranica <a href="../algorithms/quickselect/index.html">Quickselect</a>.</p>
 <p>Niz se pri tome izmeni. Ako original treba da ostane, prvo ga kopiraj.</p>
 <p>Kad treba zbir k najvećih, poredak se okrene, a onda se uzme sve ispred mesta k. Uslov <code>k &lt; dužina</code> je obavezan, jer mesto mora da postoji:</p>
 <pre><span class="t-kw">let</span> <span class="t-kw">mut</span> gains = vec![<span class="t-num">1</span>, <span class="t-num">5</span>, <span class="t-num">8</span>, <span class="t-num">4</span>];

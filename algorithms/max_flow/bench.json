@@ -1,0 +1,29 @@
+{
+  "slucajna": [
+    {"n": 10, "greedy_protok": 795.8, "greedy": 23095.7, "ford_fulkerson_protok": 902.6, "ford_fulkerson": 82378.5, "edmonds_karp_protok": 902.6, "edmonds_karp": 21482.1, "dinic_protok": 902.6, "dinic": 13096.2},
+    {"n": 30, "greedy_protok": 708.1, "greedy": 86357.5, "ford_fulkerson_protok": 1022.7, "ford_fulkerson": 809846.4, "edmonds_karp_protok": 1022.7, "edmonds_karp": 68305.8, "dinic_protok": 1022.7, "dinic": 43902.2},
+    {"n": 100, "greedy_protok": 565.7, "greedy": 363226.5, "ford_fulkerson_protok": 910.3, "ford_fulkerson": 4888438.0, "edmonds_karp_protok": 910.3, "edmonds_karp": 208732.2, "dinic_protok": 910.3, "dinic": 119685.3},
+    {"n": 300, "greedy_protok": 698.7, "greedy": 1796764.2, "ford_fulkerson_protok": 1014.7, "ford_fulkerson": 17458687.7, "edmonds_karp_protok": 1014.7, "edmonds_karp": 706281.5, "dinic_protok": 1014.7, "dinic": 353911.9},
+    {"n": 1000, "greedy_protok": 629.3, "greedy": 10379972.3, "ford_fulkerson_protok": 1053.7, "ford_fulkerson": 102358410.3, "edmonds_karp_protok": 1053.7, "edmonds_karp": 3991999.7, "dinic_protok": 1053.7, "dinic": 1449542.3},
+    {"n": 3000, "greedy_protok": 624.0, "greedy": 46368683.0, "ford_fulkerson_protok": 1040.3, "ford_fulkerson": 301152402.7, "edmonds_karp_protok": 1040.3, "edmonds_karp": 14066059.3, "dinic_protok": 1040.3, "dinic": 4715496.3},
+    {"n": 10000, "greedy_protok": 697.0, "greedy": 174719125.3, "ford_fulkerson_protok": 987.0, "ford_fulkerson": 1031082411.7, "edmonds_karp_protok": 987.0, "edmonds_karp": 54377289.3, "dinic_protok": 987.0, "dinic": 17590332.0}
+  ],
+  "slojevi": [
+    {"n": 10, "greedy_protok": 1600.0, "greedy": 2430.3, "ford_fulkerson_protok": 1600.0, "ford_fulkerson": 2771.7, "edmonds_karp_protok": 1600.0, "edmonds_karp": 2941.5, "dinic_protok": 1600.0, "dinic": 1531.2},
+    {"n": 30, "greedy_protok": 927.3, "greedy": 15892.7, "ford_fulkerson_protok": 956.8, "ford_fulkerson": 38830.7, "edmonds_karp_protok": 956.8, "edmonds_karp": 32299.6, "dinic_protok": 956.8, "dinic": 11114.4},
+    {"n": 100, "greedy_protok": 599.0, "greedy": 81677.2, "ford_fulkerson_protok": 671.7, "ford_fulkerson": 2054454.2, "edmonds_karp_protok": 671.7, "edmonds_karp": 325327.9, "dinic_protok": 671.7, "dinic": 55875.7},
+    {"n": 300, "greedy_protok": 546.3, "greedy": 357185.6, "ford_fulkerson_protok": 632.0, "ford_fulkerson": 8443486.0, "edmonds_karp_protok": 632.0, "edmonds_karp": 2747373.3, "dinic_protok": 632.0, "dinic": 328691.7},
+    {"n": 1000, "greedy_protok": 467.0, "greedy": 1775137.8, "ford_fulkerson_protok": 526.7, "ford_fulkerson": 25455397.7, "edmonds_karp_protok": 526.7, "edmonds_karp": 18398774.7, "dinic_protok": 526.7, "dinic": 1595142.5},
+    {"n": 3000, "greedy_protok": 501.3, "greedy": 8931652.3, "ford_fulkerson_protok": 544.3, "ford_fulkerson": 82270376.3, "edmonds_karp_protok": 544.3, "edmonds_karp": 76983676.7, "dinic_protok": 544.3, "dinic": 6270994.0},
+    {"n": 10000, "greedy_protok": 427.7, "greedy": 29739785.7, "ford_fulkerson_protok": 482.7, "ford_fulkerson": 248852978.7, "edmonds_karp_protok": 482.7, "edmonds_karp": 235015405.3, "dinic_protok": 482.7, "dinic": 27270343.3}
+  ],
+  "uparivanje": [
+    {"n": 10, "greedy_protok": 3.5, "greedy": 1517.1, "ford_fulkerson_protok": 4.0, "ford_fulkerson": 2336.9, "edmonds_karp_protok": 4.0, "edmonds_karp": 2457.1, "dinic_protok": 4.0, "dinic": 2007.3},
+    {"n": 30, "greedy_protok": 12.0, "greedy": 6287.8, "ford_fulkerson_protok": 13.4, "ford_fulkerson": 10398.1, "edmonds_karp_protok": 13.4, "edmonds_karp": 12499.6, "dinic_protok": 13.4, "dinic": 7471.8},
+    {"n": 100, "greedy_protok": 38.7, "greedy": 37952.5, "ford_fulkerson_protok": 44.7, "ford_fulkerson": 64173.3, "edmonds_karp_protok": 44.7, "edmonds_karp": 84446.3, "dinic_protok": 44.7, "dinic": 33595.4},
+    {"n": 300, "greedy_protok": 121.3, "greedy": 182001.7, "ford_fulkerson_protok": 141.7, "ford_fulkerson": 319126.9, "edmonds_karp_protok": 141.7, "edmonds_karp": 545183.1, "dinic_protok": 141.7, "dinic": 158043.0},
+    {"n": 1000, "greedy_protok": 411.7, "greedy": 1178757.8, "ford_fulkerson_protok": 468.3, "ford_fulkerson": 2111278.8, "edmonds_karp_protok": 468.3, "edmonds_karp": 4829076.0, "dinic_protok": 468.3, "dinic": 614113.1},
+    {"n": 3000, "greedy_protok": 1233.3, "greedy": 10444363.0, "ford_fulkerson_protok": 1407.7, "ford_fulkerson": 18912921.0, "edmonds_karp_protok": 1407.7, "edmonds_karp": 53600832.7, "dinic_protok": 1407.7, "dinic": 2607488.3},
+    {"n": 10000, "greedy_protok": 4118.3, "greedy": 139922828.0, "ford_fulkerson_protok": 4687.7, "ford_fulkerson": 217506621.7, "edmonds_karp_protok": 4687.7, "edmonds_karp": 697987736.0, "dinic_protok": 4687.7, "dinic": 10482983.3}
+  ]
+}

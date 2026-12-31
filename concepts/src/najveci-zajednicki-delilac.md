@@ -101,3 +101,5 @@ Na delu: [Max Points on a Line](problem:0149#nzd_mapa), gde skraćen smer postaj
 U zadatku [Rotate Array](problem:0189#blokovi) se pojavljuje i bez računanja: od dužeg dela se oduzima kraći, baš kao u Euklidovom algoritmu, a broj [krugova](problem:0189#krugovi) kod pomeranja za k je nzd(n, k).
 
 Da li se od dva koraka može sastaviti treći, odlučuje upravo ovaj delilac. To tvrdi [Bezuova jednakost](pojam:bezuova-jednakost), a na delu se vidi u zadatku [Water and Jug Problem](problem:0365#delilac).
+
+Stranica [Euclidean algorithm](celina:algorithms/euclid) prikazuje oba postupka kao popločavanje poda kvadratima, i meri kada binarni zaista pobeđuje ostatak.

@@ -400,9 +400,11 @@
         <p>Registar pojmova na kraju knjige, ali takav da u njemu nisu samo izabrani pojmovi, nego <b>svako mesto</b> u tekstu, sa svime što iza njega sledi. Čitalac otvori slovo, nađe prvi red koji počinje traženim rečima, i čita dok redovi tako počinju. Pored svakog piše strana.</p>`],
       ["Veze sa drugim strukturama", `
         <ul><li><b>${page("algorithms/kmp", "Knuth-Morris-Pratt")}</b>: priprema se <b>reč</b>, pa se tekst čita jednom. Ovde se priprema tekst, pa se reč nađe bez čitanja teksta.</li>
+        <li><a href="../../algorithms/rabin_karp/index.html"><b>Rabin-Karp</b></a>: mnogo reči iste dužine odjednom, bez pripreme teksta, preko heša prozora.</li>
         <li><b>${page("data_structures/trie", "Trie")}</b>: pitanje o početku reči. Suffix array je isto pitanje, postavljeno svim završecima.</li>
         <li><b>${page("algorithms/binary_search", "Binary search")}</b>: dve granice u uređenom nizu, isti postupak kao za opseg brojeva.</li>
-        <li>Suffix array su opisali Udi Manber i Gene Myers, kao štedljiviju zamenu za sufiksno stablo, i njihov postupak pravljenja je takođe udvostručavanje.</li></ul>`],
+        <li>Suffix array su opisali Udi Manber i Gene Myers, kao štedljiviju zamenu za sufiksno stablo, i njihov postupak pravljenja je takođe udvostručavanje.</li>
+        <li><a href="../sparse_table/index.html"><b>Sparse table</b></a>: najmanji u opsegu LCP niza daje zajednički početak dva završetka.</li></ul>`],
     ],
   };
 

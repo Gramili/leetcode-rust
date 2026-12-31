@@ -1,13 +1,21 @@
 #!/usr/bin/env node
-// Proverava da sve adrese Rust dokumentacije u pojmovima i zadacima postoje, zajedno sa #mestom na stranici.
+// Proverava da sve adrese Rust dokumentacije u pojmovima, zadacima i celinama postoje, zajedno sa #mestom na stranici.
 //   node scripts/dev/check_docs.mjs
 // Treba internet, pa nije deo verify.sh. Pustiti posle novih stranica pojmova.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "../.."), uses = new Map();
 const files = [...readdirSync(join(root, "concepts/src")).map((f) => `concepts/src/${f}`), ...readdirSync(join(root, "problems")).map((d) => `problems/${d}/problem.js`)];
-for (const file of files) for (const [url] of readFileSync(join(root, file), "utf8").matchAll(/https:\/\/doc\.rust-lang\.org\/[^\s)"'`|<>]+/g)) uses.set(url, [...(uses.get(url) ?? []), file]);
+for (const section of ["algorithms", "data_structures", "patterns", "rust_patterns", "memory", "architecture"])
+  for (const d of readdirSync(join(root, section), { withFileTypes: true })) if (d.isDirectory() && existsSync(join(root, section, d.name, "algorithm.js"))) files.push(`${section}/${d.name}/algorithm.js`);
+for (const file of files) {
+  const text = readFileSync(join(root, file), "utf8"), add = (url) => uses.set(url, [...(uses.get(url) ?? []), file]);
+  for (const [url] of text.matchAll(/https:\/\/doc\.rust-lang\.org\/[^\s)"'`|<>]+/g)) if (!url.includes("${")) add(url);
+  // Pomoćna funkcija `doc("staza", "naziv")`: početak adrese piše u njoj, a staza u pozivu.
+  const base = text.match(/const doc = \(path[^\n]*?(https:\/\/doc\.rust-lang\.org\/[^$"]*)\$\{path\}/)?.[1];
+  if (base) for (const [, path] of text.matchAll(/\bdoc\(\s*["'`]([^"'`$]+)["'`]/g)) add(base + path);
+}
 
 const pages = Map.groupBy(uses.keys(), (url) => url.split("#")[0]), queue = [...pages.keys()];
 const total = queue.length;

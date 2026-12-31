@@ -297,7 +297,8 @@ start 0, cilj 8  →  None                   puta nema</pre>`],
       ["Šta je izostavljeno", `
         <ul><li><b>Dvosmerni BFS.</b> Širi talase i od starta i od cilja dok se ne sretnu. Kad se slojevi brzo šire, obiđe daleko manje čvorova, ali cilj mora da bude poznat i ivice moraju da se mogu pratiti unazad.</li>
         <li><b>DFS sa sve većom dozvoljenom dubinom.</b> Nalazi najkraći put uz malo memorije, po cenu ponovljenog posla. Koristi se kad stanja ima previše da bi se pamtila.</li>
-        <li><b>0-1 BFS.</b> Kad ivice koštaju 0 ili 1: jeftine idu na početak reda, a ostale na kraj.</li></ul>`],
+        <li><b>0-1 BFS.</b> Kad ivice koštaju 0 ili 1: jeftine idu na početak reda, a ostale na kraj.</li>
+        <li><b>Najveći protok.</b> BFS tamo iznova traži najkraći put kroz mrežu cevi, dok više ne može da prođe ništa: <a href="../max_flow/index.html"><b>Max flow</b></a>.</li></ul>`],
     ],
   };
 

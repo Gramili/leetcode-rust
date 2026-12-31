@@ -1,0 +1,5 @@
+[package]
+name = "pat_condvar"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true

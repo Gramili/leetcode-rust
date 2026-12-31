@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "algo_aho_corasick"
+version = "0.1.0"
+dependencies = [
+ "algo_rabin_karp",
+]
+
+[[package]]
+name = "algo_astar"
+version = "0.1.0"
+
+[[package]]
 name = "algo_bellman_ford"
 version = "0.1.0"
 
@@ -12,6 +23,10 @@ version = "0.1.0"
 
 [[package]]
 name = "algo_binary_search"
+version = "0.1.0"
+
+[[package]]
+name = "algo_counting_radix_sort"
 version = "0.1.0"
 
 [[package]]
@@ -27,6 +42,14 @@ name = "algo_edit_distance"
 version = "0.1.0"
 
 [[package]]
+name = "algo_euclid"
+version = "0.1.0"
+
+[[package]]
+name = "algo_fast_exponentiation"
+version = "0.1.0"
+
+[[package]]
 name = "algo_floyd_warshall"
 version = "0.1.0"
 
@@ -37,6 +60,14 @@ dependencies = [
  "algo_merge_sort",
  "algo_quicksort",
 ]
+
+[[package]]
+name = "algo_huffman"
+version = "0.1.0"
+
+[[package]]
+name = "algo_insertion_sort"
+version = "0.1.0"
 
 [[package]]
 name = "algo_kmp"
@@ -51,7 +82,15 @@ name = "algo_kruskal"
 version = "0.1.0"
 
 [[package]]
+name = "algo_max_flow"
+version = "0.1.0"
+
+[[package]]
 name = "algo_merge_sort"
+version = "0.1.0"
+
+[[package]]
+name = "algo_myers_diff"
 version = "0.1.0"
 
 [[package]]
@@ -59,11 +98,30 @@ name = "algo_prefix_sums"
 version = "0.1.0"
 
 [[package]]
+name = "algo_quickselect"
+version = "0.1.0"
+
+[[package]]
 name = "algo_quicksort"
 version = "0.1.0"
 
 [[package]]
+name = "algo_rabin_karp"
+version = "0.1.0"
+dependencies = [
+ "algo_kmp",
+]
+
+[[package]]
 name = "algo_reservoir_sampling"
+version = "0.1.0"
+
+[[package]]
+name = "algo_sieve"
+version = "0.1.0"
+
+[[package]]
+name = "algo_tarjan_scc"
 version = "0.1.0"
 
 [[package]]
@@ -197,6 +255,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_adaptive_radix_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_b_plus_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_b_tree"
 version = "0.1.0"
 dependencies = [
@@ -232,6 +304,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_cuckoo_filter"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_fenwick_tree"
 version = "0.1.0"
 dependencies = [
@@ -240,6 +319,13 @@ dependencies = [
 
 [[package]]
 name = "ds_gap_buffer"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_hamt"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -295,7 +381,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_merkle_tree"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_pairing_heap"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_perfect_hash"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_persistent_vector"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_piece_table"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_quadtree"
+version = "0.1.0"
+dependencies = [
+ "ds_kd_tree",
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_r_tree"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -311,6 +440,13 @@ dependencies = [
 
 [[package]]
 name = "ds_ring_buffer"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_roaring_bitmap"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -346,7 +482,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_sparse_table"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_splay_tree"
+version = "0.1.0"
+dependencies = [
+ "ds_red_black_tree",
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_spsc_queue"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_sqrt_decomposition"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_suffix_array"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_swiss_table"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_t_digest"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -360,6 +539,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds_treap"
+version = "0.1.0"
+dependencies = [
+ "ds_red_black_tree",
+ "leetcode_types",
+]
+
+[[package]]
 name = "ds_trie"
 version = "0.1.0"
 dependencies = [
@@ -368,6 +555,20 @@ dependencies = [
 
 [[package]]
 name = "ds_union_find"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_van_emde_boas"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "ds_wavelet_tree"
 version = "0.1.0"
 dependencies = [
  "leetcode_types",
@@ -2790,11 +2991,27 @@ name = "leetcode_types"
 version = "0.1.0"
 
 [[package]]
+name = "mem_alignment"
+version = "0.1.0"
+
+[[package]]
+name = "mem_allocator"
+version = "0.1.0"
+
+[[package]]
 name = "mem_array_vec_slice"
 version = "0.1.0"
 
 [[package]]
 name = "mem_async_futures"
+version = "0.1.0"
+
+[[package]]
+name = "mem_atomics_ordering"
+version = "0.1.0"
+
+[[package]]
+name = "mem_binary_heap_layout"
 version = "0.1.0"
 
 [[package]]
@@ -2806,7 +3023,23 @@ name = "mem_borrowing"
 version = "0.1.0"
 
 [[package]]
+name = "mem_box_dyn_error"
+version = "0.1.0"
+
+[[package]]
 name = "mem_box_list"
+version = "0.1.0"
+
+[[package]]
+name = "mem_btree_map_layout"
+version = "0.1.0"
+
+[[package]]
+name = "mem_bump_allocation"
+version = "0.1.0"
+
+[[package]]
+name = "mem_cache_lines"
 version = "0.1.0"
 
 [[package]]
@@ -2814,7 +3047,19 @@ name = "mem_cell_types"
 version = "0.1.0"
 
 [[package]]
+name = "mem_channels_memory"
+version = "0.1.0"
+
+[[package]]
 name = "mem_closures"
+version = "0.1.0"
+
+[[package]]
+name = "mem_cow_memory"
+version = "0.1.0"
+
+[[package]]
+name = "mem_dangling_references"
 version = "0.1.0"
 
 [[package]]
@@ -2823,6 +3068,17 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_enum_size"
+version = "0.1.0"
+
+[[package]]
+name = "mem_false_sharing"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
+
+[[package]]
+name = "mem_float_bits"
 version = "0.1.0"
 
 [[package]]
@@ -2842,12 +3098,23 @@ name = "mem_hash_map_layout"
 version = "0.1.0"
 
 [[package]]
+name = "mem_integer_bytes"
+version = "0.1.0"
+
+[[package]]
 name = "mem_iterator_chains"
 version = "0.1.0"
 
 [[package]]
 name = "mem_lifetimes"
 version = "0.1.0"
+
+[[package]]
+name = "mem_linked_list_layout"
+version = "0.1.0"
+dependencies = [
+ "leetcode_types",
+]
 
 [[package]]
 name = "mem_memory_leaks"
@@ -2863,6 +3130,10 @@ version = "0.1.0"
 
 [[package]]
 name = "mem_nested_flat_vec"
+version = "0.1.0"
+
+[[package]]
+name = "mem_packed_transparent"
 version = "0.1.0"
 
 [[package]]
@@ -2882,6 +3153,14 @@ name = "mem_rc_counts"
 version = "0.1.0"
 
 [[package]]
+name = "mem_rc_make_mut"
+version = "0.1.0"
+
+[[package]]
+name = "mem_rc_try_unwrap"
+version = "0.1.0"
+
+[[package]]
 name = "mem_reborrowing"
 version = "0.1.0"
 
@@ -2894,7 +3173,23 @@ name = "mem_refcell_runtime"
 version = "0.1.0"
 
 [[package]]
+name = "mem_return_values"
+version = "0.1.0"
+
+[[package]]
+name = "mem_rwlock_poison"
+version = "0.1.0"
+
+[[package]]
+name = "mem_scoped_threads"
+version = "0.1.0"
+
+[[package]]
 name = "mem_self_reference"
+version = "0.1.0"
+
+[[package]]
+name = "mem_shadowing"
 version = "0.1.0"
 
 [[package]]
@@ -2906,7 +3201,19 @@ name = "mem_shared_strings"
 version = "0.1.0"
 
 [[package]]
+name = "mem_small_string"
+version = "0.1.0"
+
+[[package]]
+name = "mem_stack_frames"
+version = "0.1.0"
+
+[[package]]
 name = "mem_static_memory"
+version = "0.1.0"
+
+[[package]]
+name = "mem_string_building"
 version = "0.1.0"
 
 [[package]]
@@ -2946,7 +3253,19 @@ name = "mem_trait_objects"
 version = "0.1.0"
 
 [[package]]
+name = "mem_uninitialized_memory"
+version = "0.1.0"
+
+[[package]]
+name = "mem_union_transmute"
+version = "0.1.0"
+
+[[package]]
 name = "mem_utf8_chars"
+version = "0.1.0"
+
+[[package]]
+name = "mem_variance"
 version = "0.1.0"
 
 [[package]]
@@ -2958,11 +3277,19 @@ name = "mem_vec_growth"
 version = "0.1.0"
 
 [[package]]
+name = "mem_vec_insert_remove"
+version = "0.1.0"
+
+[[package]]
 name = "mem_vec_of_strings"
 version = "0.1.0"
 
 [[package]]
 name = "mem_vec_reuse"
+version = "0.1.0"
+
+[[package]]
+name = "mem_virtual_memory"
 version = "0.1.0"
 
 [[package]]
@@ -3014,7 +3341,15 @@ name = "pat_borrow_not_clone"
 version = "0.1.0"
 
 [[package]]
+name = "pat_borrowed_lookup"
+version = "0.1.0"
+
+[[package]]
 name = "pat_bridge"
+version = "0.1.0"
+
+[[package]]
+name = "pat_buffer_reuse"
 version = "0.1.0"
 
 [[package]]
@@ -3030,6 +3365,10 @@ name = "pat_channels"
 version = "0.1.0"
 
 [[package]]
+name = "pat_collect_errors"
+version = "0.1.0"
+
+[[package]]
 name = "pat_collect_result"
 version = "0.1.0"
 
@@ -3039,6 +3378,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_composite"
+version = "0.1.0"
+
+[[package]]
+name = "pat_condvar"
 version = "0.1.0"
 
 [[package]]
@@ -3066,6 +3409,10 @@ name = "pat_dispatch"
 version = "0.1.0"
 
 [[package]]
+name = "pat_dyn_compatible"
+version = "0.1.0"
+
+[[package]]
 name = "pat_entry_api"
 version = "0.1.0"
 
@@ -3079,6 +3426,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_error_enum"
+version = "0.1.0"
+
+[[package]]
+name = "pat_explicit_close"
 version = "0.1.0"
 
 [[package]]
@@ -3106,7 +3457,23 @@ name = "pat_flyweight"
 version = "0.1.0"
 
 [[package]]
+name = "pat_from_errors"
+version = "0.1.0"
+
+[[package]]
+name = "pat_from_str_display"
+version = "0.1.0"
+
+[[package]]
+name = "pat_graceful_shutdown"
+version = "0.1.0"
+
+[[package]]
 name = "pat_hash_eq_contract"
+version = "0.1.0"
+
+[[package]]
+name = "pat_inject_clock"
 version = "0.1.0"
 
 [[package]]
@@ -3115,6 +3482,10 @@ version = "0.1.0"
 
 [[package]]
 name = "pat_interpreter"
+version = "0.1.0"
+
+[[package]]
+name = "pat_into_iterator"
 version = "0.1.0"
 
 [[package]]
@@ -3130,11 +3501,23 @@ name = "pat_iterators"
 version = "0.1.0"
 
 [[package]]
+name = "pat_lazy_lock"
+version = "0.1.0"
+
+[[package]]
 name = "pat_let_else"
 version = "0.1.0"
 
 [[package]]
+name = "pat_lock_ordering"
+version = "0.1.0"
+
+[[package]]
 name = "pat_lock_scope"
+version = "0.1.0"
+
+[[package]]
+name = "pat_macro_repetition"
 version = "0.1.0"
 
 [[package]]
@@ -3150,7 +3533,15 @@ name = "pat_memento"
 version = "0.1.0"
 
 [[package]]
+name = "pat_must_use"
+version = "0.1.0"
+
+[[package]]
 name = "pat_newtype"
+version = "0.1.0"
+
+[[package]]
+name = "pat_non_exhaustive"
 version = "0.1.0"
 
 [[package]]
@@ -3198,6 +3589,14 @@ name = "pat_retain_drain"
 version = "0.1.0"
 
 [[package]]
+name = "pat_return_impl_trait"
+version = "0.1.0"
+
+[[package]]
+name = "pat_return_input_on_error"
+version = "0.1.0"
+
+[[package]]
 name = "pat_safe_unsafe"
 version = "0.1.0"
 
@@ -3206,11 +3605,19 @@ name = "pat_scoped_access"
 version = "0.1.0"
 
 [[package]]
+name = "pat_scoped_threads"
+version = "0.1.0"
+
+[[package]]
 name = "pat_sealed_trait"
 version = "0.1.0"
 
 [[package]]
 name = "pat_singleton"
+version = "0.1.0"
+
+[[package]]
+name = "pat_slice_patterns"
 version = "0.1.0"
 
 [[package]]

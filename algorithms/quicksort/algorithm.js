@@ -417,6 +417,7 @@
         <p>Quicksort ne traži pomoćni niz, ali nije stabilan i nema garanciju. <a href="../merge_sort/index.html">Merge sort</a> ima oboje, a plaća memorijom. Sva tri sortiranja, zajedno sa heapsortom, izmerena su na istim ulazima u <a href="../heapsort/index.html#poredjenje">poređenju na stranici Heapsort</a>.</p>`],
       ["Šta je izostavljeno", `
         <ul><li><b>Horova podela.</b> Dva pokazivača jedan prema drugom. Pravi manje zamena, a na jednakima staje sa obe strane, pa ih deli napola i ostaje O(n log n). Ista ideja, ali granice su teže za objašnjenje.</li>
+        <li><b>Samo jedan element po redu.</b> Kad treba medijana ili k-ti najmanji, posle podele se nastavlja samo na jednoj strani: <a href="../quickselect/index.html"><b>Quickselect</b></a>.</li>
         <li><b>Umetanje za kratke delove.</b> Uobičajeno ubrzanje, koriste ga i biblioteke: deo ispod dvadesetak elemenata ne deliti dalje. Ideja je objašnjena na stranici <a href="../merge_sort/index.html#poredjenje">Merge sort</a>.</li>
         <li><b>Prava medijana u O(n).</b> Postoji postupak koji garantuje dobar pivot, ali pre svake podele radi još nekoliko prolaza kroz deo.</li>
         <li><b>Podela sa dva pivota.</b> Tri dela prema dva različita broja; koristi je Java za nizove brojeva.</li></ul>`],

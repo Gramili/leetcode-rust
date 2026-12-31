@@ -1,0 +1,21 @@
+{
+  "redom": [
+    {"n": 100, "trial_division": 1048.7, "full_table": 159.1, "odd_bits": 89.6, "segmented": 206.6},
+    {"n": 1000, "trial_division": 15588.8, "full_table": 1501.4, "odd_bits": 840.1, "segmented": 1244.1},
+    {"n": 10000, "trial_division": 256143.3, "full_table": 15750.8, "odd_bits": 9612.7, "segmented": 10586.5},
+    {"n": 100000, "trial_division": 4058311.0, "full_table": 212112.8, "odd_bits": 110201.4, "segmented": 120541.7},
+    {"n": 1000000, "trial_division": 71482861.0, "full_table": 3004755.2, "odd_bits": 1249468.6, "segmented": 1336984.1},
+    {"n": 10000000, "trial_division": 1409406831.0, "full_table": 36637904.0, "odd_bits": 15640741.0, "segmented": 14688153.0},
+    {"n": 100000000, "trial_division": null, "full_table": 1091073708.0, "odd_bits": 181101088.0, "segmented": 158836439.0},
+    {"n": 1000000000, "trial_division": null, "full_table": null, "odd_bits": 4447695453.0, "segmented": 1702391690.0}
+  ],
+  "segment": [
+    {"n": 1, "segmented": 2397269799.0},
+    {"n": 8, "segmented": 1774753951.0},
+    {"n": 32, "segmented": 1703811705.0},
+    {"n": 128, "segmented": 1788407179.0},
+    {"n": 1024, "segmented": 2061724236.0},
+    {"n": 8192, "segmented": 2142658042.0},
+    {"n": 65536, "segmented": 4545064771.0}
+  ]
+}
